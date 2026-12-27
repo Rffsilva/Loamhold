@@ -4,13 +4,13 @@ This folder is one game, made with Cubiq, the voxel engine. You build the game; 
 and build. When you need a decision from them, offer two to four concrete
 options with one recommended, never an open question.
 
-This game lives in the studio repository (see `../../CLAUDE.md`). Its name is
+This folder is the whole game; the repository around it is described in `../CLAUDE.md`. Its name is
 Loamhold everywhere: files, commits, releases. Everything in it is our own:
 models in Clay, movement in Kata, sounds in Hum. No borrowed look-alikes.
 
 ## Check the setup first
 
-1. `../../tools/cubiq --version` works. It finds the engine by itself, or
+1. `../tools/cubiq --version` works. It finds the engine by itself, or
    says how to install it.
 2. The `voxel` MCP server is connected (its tools are named
    `mcp__voxel__*`). It comes from `.mcp.json` in this folder and serves
@@ -40,7 +40,7 @@ Work in small loops, and look at your work after every step:
    tests (`play_test_save`, `test_save`) and run them all
    (`play_test_run`, `test_run`) before you call a milestone done.
 5. **Commit** with git after each working step, with a plain message.
-6. **Show the owner**: tell them to run `../../tools/cubiq play .` (or `../../tools/cubiq edit .`
+6. **Show the owner**: tell them to run `../tools/cubiq play .` (or `../tools/cubiq edit .`
    to look around), and attach a picture from `render_view`.
 
 If the engine has the game kit (`kit_list`, `template_list` tools), start
@@ -51,14 +51,14 @@ everything by hand.
 
 | Command | What it does |
 |---|---|
-| `../../tools/cubiq play .` | Plays the game the way players will (Esc pauses, Esc again quits) |
-| `../../tools/cubiq edit .` | The editor. Add `--mcp-port 7801` to let you build in the same window while they watch |
-| `../../tools/cubiq serve . --port 7800` | A multiplayer server; others join from the editor (Play > Join) |
-| `../../tools/cubiq package .` | A Mac app for players, in `dist/` |
-| `../../tools/cubiq selftest` | Checks the engine and GPU on this machine |
+| `../tools/cubiq play .` | Plays the game the way players will (Esc pauses, Esc again quits) |
+| `../tools/cubiq edit .` | The editor. Add `--mcp-port 7801` to let you build in the same window while they watch |
+| `../tools/cubiq serve . --port 7800` | A multiplayer server; others join from the editor (Play > Join) |
+| `../tools/cubiq package .` | A Mac app for players, in `dist/` |
+| `../tools/cubiq selftest` | Checks the engine and GPU on this machine |
 
 Only one program can write the project at a time. If the owner has
-`../../tools/cubiq edit .` open, the MCP server opens the project read-only: ask them
+`../tools/cubiq edit .` open, the MCP server opens the project read-only: ask them
 to start the editor with `--mcp-port 7801` and connect to
 `http://127.0.0.1:7801/mcp` instead, or to close the editor.
 
@@ -78,7 +78,7 @@ tools, which check and undo. Text files you write (scripts) are fine.
 
 ## Shipping to players
 
-`../../tools/cubiq package .` makes `dist/<Name>.app` and a zip. `--platform
+`../tools/cubiq package .` makes `dist/<Name>.app` and a zip. `--platform
 mac,windows` also makes a Windows build (`dist/<Name>/` and a zip); on a
 Mac the first one downloads the matching Windows engine from the engine's
 GitHub release. Optional defaults go in `package.toml` here (`name`, `id`,
@@ -92,7 +92,7 @@ Privacy & Security. The engine's `docs/shipping.md` has the one-time setup.
 On a Linux machine without a screen (a cloud session), the MCP server
 works and renders in software (slower), but windows (`edit`, `play`) need
 the owner's Mac. Push the game to GitHub; the owner pulls it on the Mac
-and runs `../../tools/cubiq play .`.
+and runs `../tools/cubiq play .`.
 
 ## Sound and aim: two rules
 

@@ -1,0 +1,35 @@
+# Loamhold
+
+![A wayfarer on the shore](media/shore.jpg)
+
+A survival game in a world of blocks, with far more to do than survive. Dig,
+craft, build and farm; run a town of villagers from above; wear twelve suits
+that fly, swing, burrow and leap; fight with thirteen class weapons; wake six
+bosses; and break five dead cities down to the ground. Alone or together.
+
+**[The website](https://rffsilva.github.io/Loamhold/)** ·
+[How to play](game/README.md) ·
+[All versions](https://github.com/Rffsilva/Loamhold/releases)
+
+| Download | |
+|---|---|
+| **Mac** (Apple silicon) | [Loamhold 0.19.0 for Mac](https://github.com/Rffsilva/Loamhold/releases/download/loamhold-v0.19.0/Loamhold-0.19.0-mac.zip): open the zip, then open Loamhold |
+| **Windows** 10 or 11 | [Loamhold 0.19.0 for Windows](https://github.com/Rffsilva/Loamhold/releases/download/loamhold-v0.19.0/Loamhold-0.19.0-windows.zip): unpack the zip, then run Loamhold |
+
+Windows may warn about an unknown publisher: choose More info, then Run anyway.
+
+![Harrowgate, one of the dead cities](media/harrowgate.jpg)
+
+## Working on the game
+
+Loamhold is made with [Cubiq](https://github.com/Rffsilva/Cubiq-Engine).
+
+```sh
+tools/cubiq play game       # play it from source
+tools/cubiq edit game       # open it in the editor
+tools/cubiq check game      # run its play tests
+```
+
+`tools/cubiq` finds the engine, or says how to install it. `CLAUDE.md` says how
+to release. Found a problem in the game?
+[Tell us here](https://github.com/Rffsilva/Loamhold/issues).

@@ -269,11 +269,11 @@ engine 0.16 or newer.
 
 | Do this | Command |
 |---|---|
-| Play it | `../../tools/cubiq play .` |
-| Build it by hand (the editor) | `../../tools/cubiq edit .` |
+| Play it | `../tools/cubiq play .` |
+| Build it by hand (the editor) | `../tools/cubiq edit .` |
 | Build it with Claude | open Claude Code in this folder (see `CLAUDE.md`) |
-| Make a Mac app for players | `../../tools/cubiq package .` (the app lands in `dist/`) |
-| Also make a Windows build | `../../tools/cubiq package . --platform mac,windows` |
-| Host a multiplayer game | `../../tools/cubiq serve . --port 7800` |
+| Make a Mac app for players | `../tools/cubiq package .` (the app lands in `dist/`) |
+| Also make a Windows build | `../tools/cubiq package . --platform mac,windows` |
+| Host a multiplayer game | `../tools/cubiq serve . --port 7800` |
 
 `tools/cubiq` finds the engine, or says how to install it.

@@ -1,0 +1,6 @@
+# Engine builds, videos and other things that stay on this computer
+/workshop/
+.voxel/
+dist/
+.DS_Store
+__pycache__/

@@ -1,0 +1,27 @@
+# Loamhold: notes for Claude
+
+The home of Loamhold, a voxel survival game made with
+[Cubiq](https://github.com/Rffsilva/Cubiq-Engine). It moved here from
+Rffsilva/Cubiq-game-studio at version 0.19.0, with its history.
+
+- `game/` is the complete Cubiq project. Read `game/CLAUDE.md` before changing it.
+- `docs/` is the website, https://rffsilva.github.io/Loamhold/. Plain HTML with no
+  build step; GitHub Pages publishes it when `main` changes.
+- `server/` sets up an always-on game server (none is running yet).
+- `tools/cubiq` runs the engine. `workshop/` is this computer's own and is never committed.
+- We make the game, not the engine. An engine problem becomes an issue on
+  Rffsilva/Cubiq-Engine with the label `from-loamhold`: what happened, where in
+  the engine it comes from, and how to check it.
+- The game is called Loamhold everywhere. Art and sound are our own, made with
+  Clay, Kata and Hum. Anything borrowed needs a licence that allows it and a credit.
+- Other sessions push here too: fetch first, look at every branch, never force-push.
+- This repository is public: no private names, addresses or paths.
+
+## Releasing
+
+1. Raise `version` in `game/package.toml`; `tools/cubiq check game` must pass. Commit and push.
+2. `tools/cubiq package game --platform mac,windows`
+3. `tools/release "What is new"` makes the tag `loamhold-v<version>` and uploads both builds.
+4. Raise the version in the download links of `README.md` and `docs/index.html`. The
+   website also moves its links to the newest release by itself.
+5. Until 1.0, older releases are deleted once the new downloads work. Keep the tags.
