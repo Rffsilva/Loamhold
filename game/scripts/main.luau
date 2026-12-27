@@ -3067,7 +3067,7 @@ function enter_world(p, hero, first)
     s.restoring, s.menu = true, "title"
     local who = heroes.BY_ID[hero] or heroes.LIST[1]
     saves.show_log(p)
-    game.set_prop(p, "body", who.rig)
+    game.set_prop(p, "own_rig", who.rig) -- not "body": the engine reads that as the physics of a thing
     game.set_prop(p, "arm", who.arm)
     game.rig(p, who.rig)
     s.food = saves.data(p, "food") or 100
@@ -3120,6 +3120,9 @@ function enter_world(p, hero, first)
             if not combat.room(at) then
                 at.y = ground_at(at.x, at.z) or at.y
             end
+            at = combat.beside(p, at, ground_at, function(q)
+                return not st(q).menu
+            end)
             game.move(p, { x = at.x, y = at.y + 0.1, z = at.z })
         end
         s.restoring, s.menu, s.last_y = nil, nil, nil

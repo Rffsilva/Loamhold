@@ -1,7 +1,9 @@
 # The game server
 
 One rented computer that keeps a shared Loamhold world open all the time. No
-such computer runs yet, so the game's **Play online** button has nothing to join.
+such computer runs yet, so the game shows
+**Play online** as not available. Once a server runs, set `ONLINE_OPEN` to true in
+`game/scripts/friends.luau` and release.
 The scripts can look after several games; each runs by itself, with its own
 version, port, password, saves and memory limit.
 

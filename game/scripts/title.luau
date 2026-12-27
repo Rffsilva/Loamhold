@@ -329,6 +329,7 @@ function fill.main(p)
     game.ui_set(p, "t_have", #list > 0 and not on_server)
     game.ui_set(p, "t_own", friends.is_host(p))
     game.ui_set(p, "t_home", not friends.is_host(p))
+    game.ui_set(p, "t_shut", if friends.ONLINE_OPEN then nil else "Not available for now")
     game.ui_set(p, "t_who", (hero_by_id(host.hero(p))).name)
 end
 
@@ -480,7 +481,9 @@ function press.t_friends(p)
 end
 
 function press.t_online(p)
-    turn(p, "online")
+    if friends.ONLINE_OPEN then
+        turn(p, "online")
+    end
 end
 
 function press.t_back(p)
