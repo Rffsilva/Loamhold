@@ -23,25 +23,31 @@ panel at=center w=1250 enter=grow,0.15 gap=16
         text "Walk, Shift runs, Space jumps" grow=1
       row gap=14 w=full across=start
         text "Left click" color=accent w=165
-        text "Mine (hold), or hit" grow=1
+        text "Use your tool: mine, hit, shoot, till" grow=1
       row gap=14 w=full across=start
         text "Right click" color=accent w=165
-        text "Place, open, eat, draw the bow" grow=1
+        text "Use the thing chosen: place, eat. Or open" grow=1
       row gap=14 w=full across=start
         text "E" color=accent w=165
         text "Inventory and crafting" grow=1
       row gap=14 w=full across=start
+        text "Tab" color=accent w=165
+        text "Change between your two tools" grow=1
+      row gap=14 w=full across=start
+        text "X" color=accent w=165
+        text "Bare hands, and back" grow=1
+      row gap=14 w=full across=start
         text "1 to 9, wheel" color=accent w=165
-        text "Pick what to hold" grow=1
+        text "Choose a thing; a tool goes to your hand" grow=1
+      row gap=14 w=full across=start
+        text "1 to 5" color=accent w=165
+        text "Skills, with a class weapon out" grow=1
+      row gap=14 w=full across=start
+        text "F, R" color=accent w=165
+        text "Your suit: its way to move, its big move" grow=1
       row gap=14 w=full across=start
         text "Q" color=accent w=165
         text "Drop one" grow=1
-      row gap=14 w=full across=start
-        text "R" color=accent w=165
-        text "Special move of your suit" grow=1
-      row gap=14 w=full across=start
-        text "1 to 5" color=accent w=165
-        text "Skills, while you hold a class weapon" grow=1
       row gap=14 w=full across=start
         text "Shift+click" color=accent w=165
         text "In a chest or the bag: move a whole stack" grow=1

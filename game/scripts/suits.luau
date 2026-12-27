@@ -1,5 +1,10 @@
 -- Twelve suits, and what each does to the way you move. Worn from the
--- inventory; Space, Shift and R do the rest. No fall hurts in a suit.
+-- inventory, with armour on as ever. No fall hurts in a suit.
+-- One rule for all of them: a suit never takes a key that everyone has. Space
+-- jumps and Shift runs, in every suit (some jump higher or run faster). What
+-- the suit itself does is on its own two keys: F is its way of moving, held or
+-- pressed, from the ground or in the air; R is its one big move, which rests
+-- between uses.
 -- world: none
 
 local sounds = require("sound")
@@ -12,42 +17,43 @@ local acts = require("moves")
 
 local M = {}
 
--- id, name, what it is, what Space does, what R does
+-- id, name, what it is, what F does, what R does
 M.LIST = {
-    { "cinderwing", "Cinderwing", "A copper stove you wear. It flies", "Space in the air: take off. W flies where you look, Shift faster, Space climbs. Space twice: engine off", "R: afterburner" },
-    { "threadneedle", "Threadneedle", "A tailor's suit with a mile of thread", "Hold Space in the air: swing from a thread, let go to fly on. Hold it at a wall: climb", "R: slingshot where you look" },
-    { "morel", "Morel", "One bite to grow, one to shrink", "Space: jumps as big as you are. Small: fits through one-block gaps. Giant: walks through trees", "R: small, giant, your own size" },
-    { "anvilgale", "Anvilgale", "A smith who never learned to let go", "Space while flying: let go and leap on", "R: throw the maul and be dragged behind it. R again: slam" },
-    { "marshleap", "Marshleap", "Ninety percent legs", "Hold Space: wind up, let go to leap up to 80 m. Hold it at a wall: cling and leap again", "R in the air: belly flop" },
-    { "harebell", "Harebell", "Late for something, since forever", "Hold Shift: faster and faster, over water and straight up walls", "R: full speed at once" },
-    { "lamplighter", "Lamplighter", "Is wherever the light is", "Space in the air: flicker forward, three times", "R: throw the lamp. R again: be where it is" },
-    { "rimewalker", "Rimewalker", "Makes the road as it goes", "Hold Space in the air: slide on ice where you look", "R: a pillar of ice lifts you" },
-    { "moldwarp", "Moldwarp", "Swims in soil", "Space underground: burst out", "R: dive into the ground and swim where you look. It closes behind you" },
-    { "kitewright", "Kitewright", "Paper, string and nerve", "Space in the air: open the wings. Dive for speed, pull up to climb", "R: a gust from below" },
-    { "jackspring", "Jackspring", "Out of the box and not going back", "Space in the air: three more jumps, or a kick off a wall. Hold Space: bounce higher each time", "R in the air: stomp, and bounce off it" },
-    { "linesman", "Linesman", "Has a rope for that", "Space on the line: let go and fly on", "R: shoot a line up to 80 m and ride it. Hang there, shoot the next" },
+    { "cinderwing", "Cinderwing", "A copper stove you wear. It flies", "F: take off; W flies where you look, Shift faster. Hold F: climb. Tap F: engine off", "R: afterburner" },
+    { "threadneedle", "Threadneedle", "A tailor's suit with a mile of thread", "Hold F: swing from a thread, let go to fly on. Hold it at a wall: climb", "R: slingshot where you look" },
+    { "morel", "Morel", "One bite to grow, one to shrink", "F: small, giant, your own size. Small runs through one-block gaps, giant walks through trees", "R: a leap as big as you are" },
+    { "anvilgale", "Anvilgale", "A smith who never learned to let go", "F: throw the maul and be dragged behind it. F again: let go and leap on", "R: slam down" },
+    { "marshleap", "Marshleap", "Ninety percent legs", "Hold F: wind up, let go to leap up to 80 m. Hold it at a wall: cling and leap again", "R in the air: belly flop" },
+    { "harebell", "Harebell", "Late for something, since forever", "Hold F and run: faster and faster, over water and straight up walls", "R: full speed at once" },
+    { "lamplighter", "Lamplighter", "Is wherever the light is", "F: flicker to where you look, three times, also in the air", "R: throw the lamp. R again: be where it is" },
+    { "rimewalker", "Rimewalker", "Makes the road as it goes", "Hold F: slide on ice where you look, up into the air too", "R: a pillar of ice lifts you" },
+    { "moldwarp", "Moldwarp", "Swims in soil", "F: dive into the ground and swim where you look, Shift faster. It closes behind you. F again: burst out", "R: rush through the ground" },
+    { "kitewright", "Kitewright", "Paper, string and nerve", "F: open the wings, F again: fold them. Dive for speed, pull up to climb", "R: a gust from below" },
+    { "jackspring", "Jackspring", "Out of the box and not going back", "F: spring up, three more times in the air, or kick off a wall. Hold F: bounce higher each time", "R in the air: stomp, and bounce off it" },
+    { "linesman", "Linesman", "Has a rope for that", "F: shoot a line up to 80 m and ride it. Hang there, shoot the next", "R: let go and leap on" },
 }
 -- The same in three short lines, for the corner of the screen.
 local KEYS = {
-    cinderwing = { "Space in the air: take off, climb", "Space twice: engine off", "R: afterburner" },
-    threadneedle = { "Hold Space in the air: swing", "Hold Space at a wall: climb", "R: slingshot" },
-    morel = { "R: small, giant, your own size", "Small: run at one-block gaps", "Giant: run through trees" },
-    anvilgale = { "R: throw the maul, fly behind it", "Space: let go and leap on", "R again: slam down" },
-    marshleap = { "Hold Space, let go: leap", "Hold Space at a wall: cling", "R in the air: belly flop" },
-    harebell = { "Hold Shift: ever faster", "Over water, up walls", "R: full speed at once" },
-    lamplighter = { "Space in the air: flicker, 3 times", "R: throw the lamp", "R again: be where it is" },
-    rimewalker = { "Hold Space in the air: ice slide", "Look up or down to steer", "R: ice pillar" },
-    moldwarp = { "R: dive into the ground", "Shift: swim faster", "Space: burst out" },
-    kitewright = { "Space in the air: wings on, off", "Look down: speed. Up: height", "R: gust from below" },
-    jackspring = { "Space in the air: jump again, 3 times", "Hold Space: bounce higher", "R in the air: stomp" },
-    linesman = { "R: shoot a line and ride it", "Space: let go and fly on", "Hanging: R shoots the next" },
+    cinderwing = { "F: take off. Hold: climb", "Tap F in the air: engine off", "R: afterburner" },
+    threadneedle = { "Hold F: swing from a thread", "Hold F at a wall: climb", "R: slingshot" },
+    morel = { "F: change your size", "Small: gaps. Giant: trees", "R: a leap as big as you are" },
+    anvilgale = { "F: fly behind your maul", "F again: let go and leap on", "R: slam down" },
+    marshleap = { "Hold F, let go: leap", "Hold F at a wall: cling", "R in the air: belly flop" },
+    harebell = { "Hold F and run: ever faster", "Over water, up walls", "R: full speed at once" },
+    lamplighter = { "F: flicker ahead, 3 times", "R: throw the lamp", "R again: be where it is" },
+    rimewalker = { "Hold F: slide on ice", "Look up or down to steer", "R: ice pillar" },
+    moldwarp = { "F: dive into the ground", "F again: burst out", "R: rush through the ground" },
+    kitewright = { "F: wings on, off", "Look down: speed. Up: height", "R: gust from below" },
+    jackspring = { "F: spring, 3 more in the air", "Hold F: bounce higher", "R in the air: stomp" },
+    linesman = { "F: shoot a line and ride it", "Hanging: F shoots the next", "R: let go and leap on" },
 }
 M.BY_ID = {}
 for i, s in M.LIST do
-    local t = { number = i, id = s[1], name = s[2], about = s[3], space = s[4], r = s[5] }
+    local t = { number = i, id = s[1], name = s[2], about = s[3], f = s[4], r = s[5] }
     M.LIST[i], M.BY_ID[t.id] = t, t
 end
 
+M.say = nil -- function(p, word): a word to show, from the F key
 M.on_smash = nil -- function(p, x, y, z): the giant Morel walks through a tree
 local DT = 1 / 30
 local worn = {} -- player -> u
@@ -196,6 +202,20 @@ local function free(u)
     end
 end
 
+-- Off the ground first, for what only works in the air: the press of F counts
+-- again as soon as the feet are up.
+local function hop(u)
+    u.pend = u.now + 0.4
+    go(u, { x = u.v.x, y = 9, z = u.v.z })
+    u.sent = nil
+end
+
+local function say(u, word)
+    if word and M.say then
+        M.say(u.p, word)
+    end
+end
+
 local function drop_thing(u)
     if u.thing and game.entity(u.thing.id) then
         game.remove(u.thing.id)
@@ -228,21 +248,25 @@ S.cinderwing = {
     tick = function(u)
         if u.mode ~= "fly" then
             moves(u, { jump = 1.6 })
-            if u.press and not u.ground then
-                u.mode, u.since = "fly", u.now
+            if u.press then
+                u.mode, u.since, u.tap = "fly", u.now, nil
                 sound("suit_jet", u, 0.22)
                 go(u, { x = u.v.x, y = math.max(u.v.y, 6), z = u.v.z })
             end
             return
         end
         moves(u, { walk = 13, run = 28, gravity = 1, jump = 1.6 })
-        if (u.press and u.now - (u.tap or -1) < 0.32) or (u.ground and u.now - u.since > 0.4 and not u.jump) then
+        if u.press then
+            u.tap = u.now
+        end
+        local tapped = u.tap and not u.hold and u.now - u.tap < 0.25
+        if not u.hold then
+            u.tap = nil
+        end
+        if tapped or (u.ground and u.now - u.since > 0.4 and not u.hold) then
             free(u)
             sound("suit_off", u, 0.2)
             return
-        end
-        if u.press then
-            u.tap = u.now
         end
         local v, s = u.v, level(u.v)
         if u.burn and u.now < u.burn then
@@ -254,7 +278,7 @@ S.cinderwing = {
                 local along = (v.x * u.aim.x + v.z * u.aim.z) / s / math.max(0.15, level(u.aim))
                 want = math.clamp(u.aim.y / math.max(0.3, level(u.aim)) * s * along, -26, 26)
             end
-            if u.jump then
+            if u.hold then
                 want = math.max(want, 0) + 11
             end
             local q = u.sent
@@ -312,7 +336,7 @@ end
 S.threadneedle = {
     tick = function(u)
         moves(u, { walk = 5.5, run = 8.5, jump = 2.2, gravity = 20 })
-        if u.jump and not u.rope and not (u.mode == "soar" and u.v.y > 4) then
+        if u.hold and not u.rope and not (u.mode == "soar" and u.v.y > 4) then
             local w = wall(u, u.aim, 0.75)
             if w then
                 u.mode = "climb"
@@ -324,7 +348,10 @@ S.threadneedle = {
                 return
             end
         end
-        if u.press and not u.ground and not u.rope then
+        if u.press and u.ground then
+            hop(u)
+            return
+        elseif u.press and not u.rope then
             local at = catch(u, 42)
             u.rope = { at = at, long = math.max(6, kit.dist(at, u.at) * 0.92) }
             u.mode = "swing"
@@ -340,7 +367,7 @@ S.threadneedle = {
             local to = { x = r.at.x - u.at.x, y = r.at.y - u.at.y - 1.2, z = r.at.z - u.at.z }
             local d = size(to)
             local n = unit(to.x, to.y, to.z)
-            if not u.jump or d < 2.5 then
+            if not u.hold or d < 2.5 then
                 -- let go: the swing carries on, and a little more
                 free(u)
                 u.mode = "soar"
@@ -374,7 +401,7 @@ S.threadneedle = {
             else
                 soar(u, 1.2)
             end
-        elseif u.mode == "climb" and not u.jump then
+        elseif u.mode == "climb" and not u.hold then
             free(u)
         end
         if u.ground then
@@ -400,23 +427,29 @@ S.threadneedle = {
 
 -- Morel: three sizes.
 local SIZES = {
-    [0] = { rig = "suit_morel", arm = "arm_morel", moves = { walk = 4.8, run = 7.5, jump = 1.6 }, name = "Your own size" },
-    { rig = "suit_morel_small", arm = "arm_morel_small", moves = { walk = 6.5, run = 13, jump = 4, gravity = 14, step = 1.05 }, name = "Small" },
-    { rig = "suit_morel_giant", arm = "arm_morel_giant", moves = { walk = 9, run = 17, jump = 7, gravity = 28, step = 2 }, name = "Giant" },
+    [0] = { rig = "suit_morel", arm = "arm_morel", moves = { walk = 4.8, run = 7.5, jump = 1.6 }, name = "Your own size", leap = 13 },
+    { rig = "suit_morel_small", arm = "arm_morel_small", moves = { walk = 6.5, run = 13, jump = 4, gravity = 14, step = 1.05 }, name = "Small", leap = 16 },
+    { rig = "suit_morel_giant", arm = "arm_morel_giant", moves = { walk = 9, run = 17, jump = 7, gravity = 28, step = 2 }, name = "Giant", leap = 22 },
 }
 S.morel = {
     on = function(u)
         u.size = 0
     end,
     tick = function(u)
-        local z = SIZES[u.size]
-        moves(u, z.moves)
+        if u.press then
+            u.size = (u.size + 1) % 3
+            shape(u, SIZES[u.size].rig, SIZES[u.size].arm)
+            game.effect("nature_burst", add(u.at, SIDES[1], 0))
+            sound("suit_size", u, 0.24)
+            say(u, SIZES[u.size].name)
+        end
+        moves(u, SIZES[u.size].moves)
         if u.size == 1 and u.ground then
             -- a gap one block high: through it
             local f = flat(u.aim)
             local head = ray(u, add(u.at, { x = 0, y = 1.45, z = 0 }, 1), f, 0.9)
             local feet = head and ray(u, add(u.at, { x = 0, y = 0.5, z = 0 }, 1), f, 1.6)
-            if head and not head.id and not feet and (u.run or u.jump) then
+            if head and not head.id and not feet and u.run then
                 for k = 1.5, 12, 0.5 do
                     local q = add(u.at, f, k)
                     if game.voxel({ x = q.x, y = q.y + 0.5, z = q.z }) then
@@ -461,12 +494,15 @@ S.morel = {
         end
     end,
     r = function(u)
-        u.size = (u.size + 1) % 3
-        local z = SIZES[u.size]
-        shape(u, z.rig, z.arm)
-        game.effect("nature_burst", add(u.at, SIDES[1], 0))
-        sound("suit_size", u, 0.24)
-        return 0.35, z.name
+        if not u.ground then
+            return nil, "From the ground only"
+        end
+        local f, k = flat(u.aim), SIZES[u.size].leap
+        go(u, { x = f.x * k, y = k * 1.1, z = f.z * k })
+        u.sent = nil
+        game.effect("earth_hit", u.at)
+        sound("leap", u, 0.24, "dirt")
+        return 1.5
     end,
     off = function(u)
         u.size = 0
@@ -474,6 +510,16 @@ S.morel = {
 }
 
 -- Anvilgale: the maul flies, the smith follows.
+local function throw_maul(u)
+    local at = add(add(u.at, { x = 0, y = 1.3, z = 0 }, 1), u.aim, 1.2)
+    local dir = if u.ground then unit(u.aim.x, math.max(u.aim.y, 0.18), u.aim.z) else u.aim
+    u.mode = "haul"
+    u.thing = { id = game.spawn({ kind = "maul", pos = at, model = "maul", props = {} }), at = at, dir = dir, speed = 20, ends = u.now + 2.4, hit = {} }
+    acts.swing(u.p, "slash")
+    sound("throw", u, 0.24)
+    u.thrown = u.now
+end
+
 S.anvilgale = {
     tick = function(u)
         moves(u, { jump = 1.6 })
@@ -520,6 +566,8 @@ S.anvilgale = {
                 free(u)
                 slam(u, 7, 34, "fire_hit")
             end
+        elseif u.press and u.now - (u.thrown or -1) > 0.25 then
+            throw_maul(u)
         elseif u.mode == "soar" then
             if u.ground then
                 free(u)
@@ -529,35 +577,31 @@ S.anvilgale = {
         end
     end,
     r = function(u)
-        if u.thing then
-            drop_thing(u)
-            free(u)
-            u.mode = "slam"
-            return 0.2
+        if u.ground and not u.thing then
+            acts.swing(u.p, "slash")
+            slam(u, 5, 24, "fire_hit")
+            return 3
         end
-        local at = add(add(u.at, { x = 0, y = 1.3, z = 0 }, 1), u.aim, 1.2)
-        local dir = if u.ground then unit(u.aim.x, math.max(u.aim.y, 0.18), u.aim.z) else u.aim
-        u.mode = "haul"
-        u.thing = { id = game.spawn({ kind = "maul", pos = at, model = "maul", props = {} }), at = at, dir = dir, speed = 20, ends = u.now + 2.4, hit = {} }
-        acts.swing(u.p, "slash")
-        sound("throw", u, 0.24)
-        return 0.25
+        drop_thing(u)
+        free(u)
+        u.mode = "slam"
+        return 0.5
     end,
 }
 
 -- Marshleap: the longer the wind-up, the further the leap.
 S.marshleap = {
     tick = function(u)
-        moves(u, { walk = 4.6, run = 7, jump = 0, gravity = 20 })
-        local cling = not u.ground and u.jump and (u.mode == "cling" or u.v.y < 6) and any_wall(u, 0.75)
+        moves(u, { walk = 4.6, run = 7, jump = 1.8, gravity = 20 })
+        local cling = not u.ground and u.hold and (u.mode == "cling" or u.v.y < 6) and any_wall(u, 0.75)
         if cling then
             u.mode = "cling"
             go(u, { x = -cling.normal.x * 0.5, y = 20 * DT, z = -cling.normal.z * 0.5 })
-        elseif u.mode == "cling" and u.jump then
+        elseif u.mode == "cling" and u.hold then
             free(u)
         end
         if u.ground or u.mode == "cling" then
-            if u.jump then
+            if u.hold then
                 u.charge = math.min(1, (u.charge or 0) + DT / 0.9)
                 meter(u, u.charge)
             elseif u.charge then
@@ -577,7 +621,7 @@ S.marshleap = {
                 u.mode = if c < 0.2 then nil else "soar"
                 return
             end
-        elseif u.charge and not u.jump then
+        elseif u.charge and not u.hold then
             u.charge = nil
             meter(u, nil)
         end
@@ -622,15 +666,16 @@ S.harebell = {
     end,
     tick = function(u)
         local s = level(u.v)
-        if u.run and (s > 4 or u.mode == "wall") then
+        if u.hold and (s > 4 or u.mode == "wall") then
             u.pace = math.min(28, u.pace + 9 * DT)
         else
             u.pace = math.max(8, u.pace - 40 * DT)
         end
-        moves(u, { walk = 5.5, run = math.floor(u.pace * 2) / 2, jump = 2.4, step = 1.05 })
+        local pace = math.floor(u.pace * 2) / 2
+        moves(u, { walk = if u.hold then pace else 5.5, run = if u.hold then pace else 8, jump = 2.4, step = 1.05 })
         u.fast = if s > 9 then u.now else u.fast
-        local quick = u.run and u.now - (u.fast or -9) < 0.5
-        local w = u.run and (quick or u.mode == "wall") and wall(u, u.aim, 0.9)
+        local quick = u.hold and u.now - (u.fast or -9) < 0.5
+        local w = u.hold and (quick or u.mode == "wall") and wall(u, u.aim, 0.9)
         if w and (u.climbed or 0) < 3 then
             u.mode = "wall"
             u.climbed = (u.climbed or 0) + DT
@@ -648,7 +693,7 @@ S.harebell = {
             u.climbed = 0
         end
         -- quick feet do not sink
-        if u.run and s > 6 and u.v.y < 3 then
+        if u.hold and s > 6 and u.v.y < 3 then
             local top = surface(u.at)
             if top then
                 go(u, { x = u.v.x, y = math.clamp((top + 0.12 - u.at.y) * 12, -2, 9) + 0.8, z = u.v.z }, true)
@@ -678,16 +723,16 @@ S.harebell = {
 S.lamplighter = {
     tick = function(u)
         moves(u, { walk = 5, run = 8, jump = 2.2, gravity = 16 })
-        if u.ground then
+        if u.ground and u.now - (u.flicked or -9) > 0.8 then
             u.flicks = 0
         end
-        if u.press and not u.ground and (u.flicks or 0) < 3 then
+        if u.press and (u.flicks or 0) < 3 then
             local from = add(u.at, { x = 0, y = 1.2, z = 0 }, 1)
             local h = ray(u, from, u.aim, 10)
             for far = (if h then h.distance - 0.5 else 9), 1.5, -0.5 do
                 local q = add(u.at, u.aim, far)
                 if C.room(q) then
-                    u.flicks = (u.flicks or 0) + 1
+                    u.flicks, u.flicked = (u.flicks or 0) + 1, u.now
                     game.effect("holy_burst", from)
                     game.move(u.p, q)
                     game.beam(from, add(q, { x = 0, y = 1.2, z = 0 }, 1), { color = "#ffe08a", size = 6, seconds = 0.35 })
@@ -801,12 +846,12 @@ end)
 S.rimewalker = {
     tick = function(u)
         moves(u, { walk = 5, run = 8.5, jump = 1.8 })
-        if u.press and not u.ground then
+        if u.press then
             u.mode, u.pace = "slide", math.max(12, level(u.v))
             sound("ice_cast", u, 0.16)
         end
         if u.mode == "slide" then
-            if not u.jump then
+            if not u.hold then
                 free(u)
                 u.mode = "soar"
                 soar(u, 0)
@@ -917,11 +962,24 @@ local function earth_near(u, dir)
     return false
 end
 
+-- Into the ground, or why not.
+local function dive(u)
+    if not u.ground and not earth_near(u, u.aim) then
+        return "No ground to dive into"
+    end
+    u.mode, u.since = "swim", u.now
+    game.effect("earth_burst", u.at)
+    sound("dig", u, 0.3, "dirt")
+    return nil
+end
+
 S.moldwarp = {
     tick = function(u)
         moves(u, { walk = 4.8, run = 7.5, jump = 1.3 })
         if u.mode ~= "swim" then
-            if u.mode == "soar" then
+            if u.press then
+                say(u, dive(u))
+            elseif u.mode == "soar" then
                 if u.ground then
                     free(u)
                 else
@@ -934,7 +992,7 @@ S.moldwarp = {
         if u.now - u.since < 0.45 then
             dir = unit(dir.x, math.min(dir.y, -0.75), dir.z)
         end
-        if u.press or (u.now - u.since > 0.6 and not earth_near(u, dir)) then
+        if (u.press and u.now - u.since > 0.2) or (u.now - u.since > 0.6 and not earth_near(u, dir)) then
             free(u)
             u.mode = "soar"
             go(u, { x = dir.x * 14, y = math.max(dir.y * 14, 0) + 11, z = dir.z * 14 })
@@ -944,7 +1002,8 @@ S.moldwarp = {
         end
         local clear = true
         u.out = {} -- the cells to empty, all in one change
-        local next_ = add(u.at, dir, 0.75)
+        local rush = u.rush and u.now < u.rush
+        local next_ = add(u.at, dir, if rush then 1.2 else 0.75)
         for x = math.floor(math.min(u.at.x, next_.x) - 0.34), math.floor(math.max(u.at.x, next_.x) + 0.34) do
             for z = math.floor(math.min(u.at.z, next_.z) - 0.34), math.floor(math.max(u.at.z, next_.z) + 0.34) do
                 for y = math.floor(math.min(u.at.y, next_.y) - 0.04), math.floor(math.max(u.at.y, next_.y) + 1.84) do
@@ -955,7 +1014,7 @@ S.moldwarp = {
         if #u.out > 0 then
             game.edits(u.out)
         end
-        local s = if u.run then 16 else 10
+        local s = if rush then 24 elseif u.run then 16 else 10
         go(u, { x = dir.x * s, y = dir.y * s + 24 * DT, z = dir.z * s })
         if u.n % 5 == 0 then
             -- a crumb of glowshard, to see by; the ground closes over it
@@ -972,17 +1031,15 @@ S.moldwarp = {
         end
     end,
     r = function(u)
-        if u.mode == "swim" then
-            free(u)
-            return 0.3
+        if u.mode ~= "swim" then
+            local why = dive(u)
+            if why then
+                return nil, why
+            end
         end
-        if not u.ground and not earth_near(u, u.aim) then
-            return nil, "No ground to dive into"
-        end
-        u.mode, u.since = "swim", u.now
-        game.effect("earth_burst", u.at)
+        u.rush = u.now + 0.7
         sound("dig", u, 0.3, "dirt")
-        return 0.3
+        return 2.5
     end,
 }
 
@@ -990,7 +1047,10 @@ S.moldwarp = {
 S.kitewright = {
     tick = function(u)
         moves(u, { walk = 4.8, run = 8, jump = 2.4, gravity = 20 })
-        if u.press and not u.ground then
+        if u.press and u.ground then
+            hop(u)
+            return
+        elseif u.press then
             if u.mode == "glide" then
                 free(u)
             else
@@ -1051,13 +1111,13 @@ S.kitewright = {
 S.jackspring = {
     tick = function(u)
         moves(u, { walk = 5, run = 8.5, jump = 1.8, gravity = 24 })
-        if u.ground and not u.jump and u.mode ~= "stomp" then
+        if u.ground and not u.hold and u.mode ~= "stomp" then
             u.bounce = 0
         end
         if u.ground then
             u.jumps = 3
         end
-        if u.landed and (u.jump or u.mode == "stomp") then
+        if u.landed and (u.hold or u.mode == "stomp") then
             u.bounce = if u.mode == "stomp" then math.max(4, (u.bounce or 0) + 1) else math.min(5, (u.bounce or 0) + 1)
             if u.mode == "stomp" then
                 slam(u, 4, 20, "steel_hit")
@@ -1065,7 +1125,6 @@ S.jackspring = {
             u.mode = nil
             go(u, { x = u.v.x, y = math.min(30, 9 + 4 * u.bounce), z = u.v.z })
             u.sent = nil
-            u.hold_press = true
             sound("suit_spring", u, 0.2)
             game.ring(u.at, 0.4, { to_radius = 1.6, seconds = 0.3, color = "#7fdcb4" })
             return
@@ -1074,7 +1133,11 @@ S.jackspring = {
             go(u, { x = u.v.x * 0.9, y = -40, z = u.v.z * 0.9 })
             return
         end
-        if u.press and not u.ground then
+        if u.press and u.ground then
+            go(u, { x = u.v.x, y = 12, z = u.v.z })
+            u.sent = nil
+            sound("suit_spring", u, 0.18)
+        elseif u.press then
             local w = any_wall(u, 0.8)
             if w then
                 u.jumps = 3
@@ -1111,21 +1174,32 @@ S.jackspring = {
 }
 
 -- Linesman: a straight line to anywhere.
+-- Shoot the line, or why not.
+local function shoot(u)
+    local from = add(u.at, { x = 0, y = 1.5, z = 0 }, 1)
+    local h = ray(u, from, u.aim, 80)
+    if not h or h.distance < 2 then
+        return if h then "Too close" else "Nothing to hold on to there (80 m)"
+    end
+    free(u)
+    u.mode = "line"
+    u.line = { at = add(h.point, h.normal, 0.6), speed = 12, since = u.now }
+    u.mark = game.beam(u.p, h.point, { color = "#e8d2a6", size = 5, seconds = 0, height = 1.1 })
+    sound("suit_rope", u, 0.24)
+    sounds.at("arrow_hit", h.point, 0.4)
+    return nil
+end
+
 S.linesman = {
     tick = function(u)
         moves(u, { walk = 5, run = 8, jump = 1.8 })
+        if u.press then
+            say(u, shoot(u))
+        end
         local l = u.line
         if l then
             local to = { x = l.at.x - u.at.x, y = l.at.y - u.at.y - 1.3, z = l.at.z - u.at.z }
             local d = size(to)
-            if u.press then
-                local v = if l.hang then { x = u.aim.x * 12, y = math.max(u.aim.y * 12, 0) + 8, z = u.aim.z * 12 } else { x = u.v.x, y = math.max(u.v.y, 0) + 6, z = u.v.z }
-                free(u)
-                u.mode = "soar"
-                go(u, v)
-                sound("whoosh", u, 0.10)
-                return
-            end
             if l.hang then
                 go(u, { x = to.x * 4, y = to.y * 4 + 24 * DT, z = to.z * 4 })
                 return
@@ -1153,17 +1227,15 @@ S.linesman = {
         end
     end,
     r = function(u)
-        local from = add(u.at, { x = 0, y = 1.5, z = 0 }, 1)
-        local h = ray(u, from, u.aim, 80)
-        if not h or h.distance < 2 then
-            return nil, if h then "Too close" else "Nothing to hold on to there (80 m)"
+        local l = u.line
+        if not l then
+            return nil, "Shoot a line first (F)"
         end
+        local v = if l.hang then { x = u.aim.x * 12, y = math.max(u.aim.y * 12, 0) + 8, z = u.aim.z * 12 } else { x = u.v.x, y = math.max(u.v.y, 0) + 6, z = u.v.z }
         free(u)
-        u.mode = "line"
-        u.line = { at = add(h.point, h.normal, 0.6), speed = 12, since = u.now }
-        u.mark = game.beam(u.p, h.point, { color = "#e8d2a6", size = 5, seconds = 0, height = 1.1 })
-        sound("suit_rope", u, 0.24)
-        sounds.at("arrow_hit", h.point, 0.4)
+        u.mode = "soar"
+        go(u, v)
+        sound("whoosh", u, 0.10)
         return 0.4
     end,
 }
@@ -1201,10 +1273,10 @@ function M.wear(p, id)
     game.ui_set(p, "suit_i", suit and { icon = "i_su_" .. id } or nil)
     if not suit then
         C.soften(p, 4)
-        game.rig(p, game.prop(p, "body") or "player")
+        game.rig(p, game.prop(p, "own_rig") or "player")
         return nil
     end
-    u = { p = p, suit = suit, v = { x = 0, y = 0, z = 0 }, n = 0, ready = 0, jump = true, now = game.time() }
+    u = { p = p, suit = suit, v = { x = 0, y = 0, z = 0 }, n = 0, ready = 0, hold = true, now = game.time() }
     worn[p] = u
     shape(u, "suit_" .. id, "arm_" .. id)
     if S[id].on then
@@ -1225,6 +1297,13 @@ function M.forget(p)
         free(u)
     end
     worn[p] = nil
+end
+
+-- The F key went down. (`game.held` says if it still is; a quick tap may be over by the next tick.)
+function M.down(p)
+    if worn[p] then
+        worn[p].tapped = true
+    end
 end
 
 -- The R key. Returns a word to show, if there is one.
@@ -1262,7 +1341,7 @@ function M.let_go(p)
         drop_thing(u)
     end
     C.undrive(p)
-    u.last, u.jump = nil, true
+    u.last, u.hold, u.tapped, u.pend = nil, true, nil, nil
     u.charge, u.want = nil, nil
 end
 
@@ -1282,14 +1361,16 @@ function M.tick(busy)
             u.v, u.last = v, e.pos
             local aim = game.aim(p)
             u.aim = aim or u.aim or { x = 1, y = 0, z = 0 }
-            local j = game.held(p, "jump")
-            u.press, u.jump = j and not u.jump, j
+            u.press, u.tapped = u.tapped == true, nil
+            u.hold = u.press or game.held(p, "suit")
             u.run = game.held(p, "run")
             local g = standing(u)
             u.landed = if g and not u.ground then math.max(0.1, -before.y) else nil
             u.ground = g
-            if g and u.press then
-                u.press = false -- the jump itself
+            if u.pend and not g then
+                u.press, u.pend = true, nil
+            elseif u.pend and u.now > u.pend then
+                u.pend = nil
             end
             u.steady = nil
             S[u.suit.id].tick(u)

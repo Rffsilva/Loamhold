@@ -187,7 +187,7 @@ function C.unbuff(p, key)
         m.buffs[key] = nil
         if game.entity(p) then
             if b.rig then
-                game.rig(p, m.rig or game.prop(p, "body") or "player")
+                game.rig(p, m.rig or game.prop(p, "own_rig") or "player")
             end
             body(p)
             if b.on_end then

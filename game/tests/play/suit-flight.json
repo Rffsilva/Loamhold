@@ -79,7 +79,9 @@
         {
           "bot": "ana",
           "yaw": 0.0,
-          "jump": true
+          "controls": {
+            "suit": true
+          }
         }
       ]
     },
@@ -88,7 +90,10 @@
       "inputs": [
         {
           "bot": "ana",
-          "yaw": 0.0
+          "yaw": 0.0,
+          "controls": {
+            "suit": false
+          }
         }
       ]
     },
@@ -102,7 +107,9 @@
             0.0
           ],
           "yaw": 0.0,
-          "jump": true
+          "controls": {
+            "suit": true
+          }
         }
       ]
     },
@@ -117,7 +124,10 @@
           ],
           "yaw": 0.0,
           "pitch": 0.0,
-          "run": true
+          "run": true,
+          "controls": {
+            "suit": false
+          }
         }
       ]
     }

@@ -105,6 +105,20 @@ and runs `../tools/cubiq play .`.
 - A new move needs a clip on the body (seen by others and from behind), not only on the
   first person arm. Look at it from behind and beside, standing and running.
 
+## Tools, suits and keys: the rules
+
+A tool is a way to play: whoever has it out is a miner, a mage, a farmer. New
+things follow these rules.
+
+- Two tools at most are equipped (bag slots 41 and 42), and work only from there. Tab
+  changes them, X is bare hands. A new tool gets `equip = true` in `scripts/items.luau`.
+- There is one bar, and the tool that is out says what it is: things, or a class
+  weapon's skills. Never show two bars, or make the wheel the only way to something.
+- Left click is the tool (`held`), right click the thing chosen on the bar (`chosen`).
+- A suit has two keys: F, its way of moving (`u.press`, `u.hold` in `scripts/suits.luau`),
+  and R, its big move. No suit or tool takes Space, Shift, W A S D or E, or changes what
+  they do; a suit may jump higher or run faster. Armour works under every suit.
+
 ## Friends and helpers
 
 - `scripts/friends.luau` is the page "Play with friends". The game number is the host's

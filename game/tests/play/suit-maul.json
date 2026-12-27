@@ -80,7 +80,9 @@
           "bot": "ana",
           "yaw": 0.0,
           "pitch": 15.0,
-          "act": "key0"
+          "controls": {
+            "suit": true
+          }
         }
       ]
     }

@@ -3,7 +3,7 @@ description = "From one house of people to a town that holds."
 
 [[steps]]
 id = "found"
-text = "Hold the Town center (9) and right click open ground"
+text = "Choose the Town center (9) and right click open ground"
 goal = "flag"
 target = "founded"
 

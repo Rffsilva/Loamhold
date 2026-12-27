@@ -66,10 +66,10 @@ item("raw_meat", "Raw meat", "Better cooked in a kiln", { food = 10 })
 item("cooked_meat", "Cooked meat", "Hold right click to eat", { food = 45 })
 item("bread", "Bread", "Hold right click to eat", { food = 35 })
 item("tonic", "Glow tonic", "Hold right click to drink: heals you", { heals = 80, food = 0, max = 16 })
-item("bow", "Bow", "Hold right click to draw, let go to shoot", { max = 1, uses = 240, damage = 5 })
+item("bow", "Bow", "Hold left click to draw, let go to shoot", { max = 1, uses = 240, damage = 5 })
 item("town_center", "Town center", "Right click on open ground to found your town.\nInside, press E at the map table to run it from above", { max = 1 })
 item("gold", "Gold nugget", "Your town pays its soldiers with it")
-item("hoe", "Hoe", "Right click on grass or dirt to till it", { max = 1, uses = 130, damage = 5 })
+item("hoe", "Hoe", "Left click on grass or dirt to till it", { max = 1, uses = 130, damage = 5 })
 
 M.TIERS = { wood = 1, stone = 2, iron = 3, star = 4 }
 local TIER_NAME = { wood = "Wooden", stone = "Stone", iron = "Iron", star = "Starstone", hide = "Hide" }
@@ -108,8 +108,14 @@ item("breach_charge", "Breach charge", "Right click to throw it. It sticks, and 
 
 -- The class weapons (classes.luau): they never wear out, and bring five skills.
 for _, c in require("classes").LIST do
-    item(c.weapon, c.label, c.name .. ". " .. c.about .. "\nIn the hand, 1 to 5 are its skills", { max = 1, class = c.id })
+    item(c.weapon, c.label, c.name .. ". " .. c.about .. "\nIn the hand, the bar at the bottom is its skills: 1 to 5", { max = 1, class = c.id })
 end
+
+-- What goes in the two tool slots, and works only from there.
+for _, d in I do
+    d.equip = d.tool ~= nil or d.class ~= nil or nil
+end
+I.bow.equip, I.hoe.equip = true, true
 
 M.NUMBER = {}
 for i, id in M.ORDER do

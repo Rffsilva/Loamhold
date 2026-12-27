@@ -780,6 +780,43 @@ max = "100"
 click = true
 
 [[elements]]
+id = "t1"
+kind = "slot"
+anchor = "center"
+offset = [85.0, -196.0]
+size = [62.0, 62.0]
+font = 20.0
+color = "#FFFFFF"
+background = "#574231FF"
+value = "t1"
+max = "100"
+click = true
+
+[[elements]]
+id = "t2"
+kind = "slot"
+anchor = "center"
+offset = [85.0, -130.0]
+size = [62.0, 62.0]
+font = 20.0
+color = "#FFFFFF"
+background = "#574231FF"
+value = "t2"
+max = "100"
+click = true
+
+[[elements]]
+id = "tl"
+kind = "text"
+anchor = "center"
+offset = [85.0, -240.0]
+size = [110.0, 24.0]
+text = "Tools"
+font = 18.0
+color = "#F0DDB8"
+max = "100"
+
+[[elements]]
 id = "gd"
 kind = "text"
 anchor = "center"

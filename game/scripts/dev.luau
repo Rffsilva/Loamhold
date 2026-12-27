@@ -372,7 +372,7 @@ local function clear_bag(p)
     end
     d.sure = nil
     local s = host.st(p)
-    for i = 1, 40 do
+    for i = 1, 42 do
         s.inv[i] = nil
     end
     s.dirty = true
@@ -783,7 +783,7 @@ local LISTS = {
     su = function(p)
         local list = {}
         for _, s in suits.LIST do
-            table.insert(list, { icon = "i_su_" .. s.id, on = suits.of(p) == s, tip = s.name .. "\n" .. s.about .. "\n" .. s.space .. "\n" .. s.r, run = function()
+            table.insert(list, { icon = "i_su_" .. s.id, on = suits.of(p) == s, tip = s.name .. "\n" .. s.about .. "\n" .. s.f .. "\n" .. s.r, run = function()
                 local d = of(p)
                 if d.fly then
                     d.fly = false
@@ -799,21 +799,13 @@ local LISTS = {
     cl = function(p)
         local list = {}
         for _, c in classes.LIST do
-            table.insert(list, { icon = "i_" .. c.weapon, on = bag.count(host.st(p).inv, 1, 36, c.weapon) > 0, tip = c.label .. "\n" .. c.name .. ". " .. c.about, run = function()
+            table.insert(list, { icon = "i_" .. c.weapon, on = bag.count(host.st(p).inv, 1, 42, c.weapon) > 0, tip = c.label .. "\n" .. c.name .. ". " .. c.about, run = function()
                 local s = host.st(p)
-                if bag.count(s.inv, 1, 36, c.weapon) == 0 and not give(p, c.weapon, 1) then
+                if bag.count(s.inv, 1, 42, c.weapon) == 0 and not give(p, c.weapon, 1) then
                     note(p, "The bag is full.")
                     return
                 end
-                -- into the hand: change places with what is held
-                for i = 1, 36 do
-                    if s.inv[i] and s.inv[i].id == c.weapon then
-                        s.inv[i], s.inv[s.sel] = s.inv[s.sel], s.inv[i]
-                        break
-                    end
-                end
-                s.dirty = true
-                host.refresh(p)
+                host.take_out(p, c.weapon)
                 note(p, c.label .. " is in your hand.")
             end })
         end

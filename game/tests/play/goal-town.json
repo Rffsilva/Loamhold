@@ -40,7 +40,7 @@
     {
       "expect": "hud",
       "bot": "ana",
-      "contains": "Your own town: Hold the Town center (9) and right click open ground"
+      "contains": "Your own town: Choose the Town center (9) and right click open ground"
     }
   ]
 }
