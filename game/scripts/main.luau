@@ -3121,7 +3121,7 @@ function enter_world(p, hero, first)
                 at.y = ground_at(at.x, at.z) or at.y
             end
             at = combat.beside(p, at, ground_at, function(q)
-                return not st(q).menu
+                return st(q).menu ~= "title"
             end)
             game.move(p, { x = at.x, y = at.y + 0.1, z = at.z })
         end
