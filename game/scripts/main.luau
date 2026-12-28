@@ -3386,7 +3386,7 @@ function enter_world(p, hero, first)
         game.set_time_of_day(server_hour or saves.data(p, "hour") or 7, DAY_MINUTES)
         first_clock, was_night = true, false
     end
-    local old_levels = trees.enter(p)
+    local starts_over = trees.enter(p)
     show_body(p)
     show_tree(p)
     health.heal(p, 200)
@@ -3443,8 +3443,8 @@ function enter_world(p, hero, first)
         if title.settings(p).tips then
             hint(p, "Hold left click: mine     Right click: place or use     E: inventory     1-9 or wheel: pick     Tab: change tool", 14)
         end
-        if old_levels > 0 and trees.free(p) == old_levels then
-            hint(p, "Levels are gone: your " .. old_levels .. " are points now, for any tree you like. Press T.", 14)
+        if starts_over then
+            hint(p, "Levels are gone and everyone starts over: grow your trees and win the suits from the bosses. Press T.", 14)
         elseif not saves.data(p, "wore_suit") then
             game.after(15, function()
                 if state[p] == s and title.settings(p).tips and not s.menu and not saves.data(p, "wore_suit") then

@@ -103,7 +103,7 @@ end
 
 ---------------------------------------------------------------- what a player has
 
--- mine[p] = { trees = { [id] = { bar, earned, ranks = {}, deeds = {} } }, free, lands = { [land] = { [tree] = n } }, suits = {}, seen = {}, dirty }
+-- mine[p] = { trees = { [id] = { bar, earned, ranks = {}, deeds = {} } }, lands = { [land] = { [tree] = n } }, suits = {}, seen = {}, dirty }
 local mine = {}
 
 -- "a=1,b=2" and back.
@@ -140,21 +140,9 @@ function M.spent(p, id)
     return n
 end
 
--- Points from the levels of older versions go into any tree. The points a tree has
--- earned are used before them.
-function M.free(p)
-    local m = mine[p]
-    local left = m.free
-    for id, t in m.trees do
-        left -= math.max(0, M.spent(p, id) - t.earned)
-    end
-    return math.max(0, left)
-end
-
--- Points that can be put into this tree now, and how many of them are its own.
+-- Points that can be put into this tree now.
 function M.points(p, id)
-    local own = math.max(0, mine[p].trees[id].earned - M.spent(p, id))
-    return own + M.free(p), own
+    return math.max(0, mine[p].trees[id].earned - M.spent(p, id))
 end
 
 function M.earned(p, id)
@@ -167,13 +155,12 @@ function M.rank(p, id)
     return m and m.trees[M.CHOICE[id].tree.id].ranks[id] or 0
 end
 
--- Health and strength of a player. What levels gave in older versions is the least there is:
--- nobody comes back weaker than they left.
+-- Health and strength of a player.
 function M.health(p)
-    return 100 + math.max(20 * M.rank(p, "skin"), 5 * (mine[p] and mine[p].free or 0))
+    return 100 + 20 * M.rank(p, "skin")
 end
 function M.power(p)
-    return 1 + math.max(0.1 * M.rank(p, "arm"), 0.05 * (mine[p] and mine[p].free or 0))
+    return 1 + 0.1 * M.rank(p, "arm")
 end
 
 -- Why one more point cannot go into a choice, or nil.
@@ -221,8 +208,26 @@ end
 
 ---------------------------------------------------------------- coming in, saving, leaving
 
+-- A world from before the trees starts over: its levels, beaten bosses and suit are cleared,
+-- what was built and carried stays. True the one time that this happens.
+local function start_over(p)
+    if saves.data(p, "tr_start") then
+        return false
+    end
+    saves.set_data(p, "tr_start", 1)
+    local old = saves.data(p, "xp") ~= nil or saves.data(p, "suit") ~= nil
+    saves.set_data(p, "xp", nil)
+    saves.set_data(p, "suit", nil)
+    for _, l in M.LANDS do
+        old = old or M.beaten(p, l.boss)
+        saves.set_data(p, "won_" .. l.boss, nil)
+    end
+    return old
+end
+
 function M.enter(p)
-    local m = { trees = {}, lands = {}, suits = {}, seen = {}, free = saves.data(p, "tr_free") }
+    local old = start_over(p)
+    local m = { trees = {}, lands = {}, suits = {}, seen = {} }
     for _, tree in M.LIST do
         local bar, earned, ranks, deeds = string.match(saves.data(p, "tr_" .. tree.id) or "", "^(%d+);(%d+);([^;]*);([^;]*)$")
         m.trees[tree.id] = { bar = tonumber(bar) or 0, earned = tonumber(earned) or 0, ranks = read(ranks), deeds = read(deeds) }
@@ -235,17 +240,6 @@ function M.enter(p)
     end
     for i = 1, #(saves.data(p, "tr_seen") or "") do
         m.seen[i] = string.byte(saves.data(p, "tr_seen"), i) - 48
-    end
-    if not m.free then
-        -- a world from before the trees: each level is a point (20 at most, as levels gave no
-        -- more after that), and the suit that was worn stays open
-        m.free = math.min(20, (saves.data(p, "xp") or 0) // 100)
-        saves.set_data(p, "tr_free", m.free)
-        local suit = saves.data(p, "suit")
-        if suit then
-            m.suits[suit] = true
-        end
-        m.dirty = true
     end
     mine[p] = m
     -- a land is worked on together: whoever comes in has what the others did, and they what they bring
@@ -260,7 +254,7 @@ function M.enter(p)
         end
         o.dirty = o.dirty or q ~= p
     end
-    return m.free
+    return old
 end
 
 function M.save(p)
@@ -559,8 +553,8 @@ function M.draw(p)
     game.ui_set(p, "tr_name", at.name)
     game.ui_set(p, "tr_about", at.about .. (if at.drawback then " " .. at.drawback else ""))
     game.ui_set(p, "tr_color", at.color)
-    local all, own = M.points(p, at.id)
-    game.ui_set(p, "tr_points", (if all == 1 then "1 point" else all .. " points") .. " to spend" .. (if all > own then ", " .. (all - own) .. " from old levels for any tree" else ""))
+    local all = M.points(p, at.id)
+    game.ui_set(p, "tr_points", (if all == 1 then "1 point" else all .. " points") .. " to spend")
     game.ui_set(p, "tr_spent", M.spent(p, at.id))
     local picks = {}
     for _, pair in at.pairs do

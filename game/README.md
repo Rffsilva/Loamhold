@@ -114,8 +114,8 @@ Choices stand side by side in pairs: you go one way or the other. Taking the poi
 back is free, at any time, and nothing you earned is ever lost. You can grow all the
 trees. The choices so far are examples; more will come.
 
-A world from before the trees keeps its health and strength, and each of its levels
-(20 at most) is a point for any tree. The suit you wore stays yours.
+In a world from before the trees everyone starts over: levels, beaten bosses and suits
+are gone, while buildings, towns and what you carry stay.
 
 ## Your own town
 
