@@ -1,0 +1,301 @@
+{
+  "description": "A woodcutters' camp is built and staffed without an order to anyone",
+  "world": "main",
+  "bots": [
+    "ana"
+  ],
+  "steps": [
+    {
+      "ticks": 30
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "t_play"
+        }
+      ]
+    },
+    {
+      "ticks": 206
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "key9"
+        }
+      ]
+    },
+    {
+      "ticks": 8,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "secondary",
+          "aim_at": [
+            40,
+            4.5,
+            25
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 500
+    },
+    {
+      "ticks": 6,
+      "inputs": [
+        {
+          "bot": "ana",
+          "cheat": {
+            "teleport": [
+              43,
+              4.1,
+              25.5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 20,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "interact",
+          "aim_at": [
+            40.5,
+            4.8,
+            25.5
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 1,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "t_ok"
+        }
+      ]
+    },
+    {
+      "ticks": 5,
+      "inputs": [
+        {
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 3,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "ta3"
+        }
+      ]
+    },
+    {
+      "ticks": 3,
+      "inputs": [
+        {
+          "bot": "ana",
+          "pointer": {
+            "phase": "move",
+            "at": [
+              47.5,
+              3.0,
+              37.5
+            ],
+            "screen": [
+              0.3,
+              0.45
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 1,
+      "inputs": [
+        {
+          "bot": "ana",
+          "pointer": {
+            "phase": "press",
+            "at": [
+              47.5,
+              3.0,
+              37.5
+            ],
+            "screen": [
+              0.3,
+              0.45
+            ],
+            "button": "left",
+            "start": [
+              0.3,
+              0.45
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 1,
+      "inputs": [
+        {
+          "bot": "ana",
+          "pointer": {
+            "phase": "release",
+            "at": [
+              47.5,
+              3.0,
+              37.5
+            ],
+            "screen": [
+              0.3,
+              0.45
+            ],
+            "button": "left",
+            "start": [
+              0.3,
+              0.45
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 3,
+      "inputs": [
+        {
+          "bot": "ana",
+          "pointer": {
+            "phase": "move",
+            "at": [
+              47.5,
+              3.0,
+              37.5
+            ],
+            "screen": [
+              0.3,
+              0.45
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 900
+    },
+    {
+      "ticks": 3,
+      "inputs": [
+        {
+          "bot": "ana",
+          "pointer": {
+            "phase": "move",
+            "at": [
+              47.5,
+              3.0,
+              37.5
+            ],
+            "screen": [
+              0.3,
+              0.45
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 1,
+      "inputs": [
+        {
+          "bot": "ana",
+          "pointer": {
+            "phase": "press",
+            "at": [
+              47.5,
+              3.0,
+              37.5
+            ],
+            "screen": [
+              0.3,
+              0.45
+            ],
+            "button": "left",
+            "start": [
+              0.3,
+              0.45
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 1,
+      "inputs": [
+        {
+          "bot": "ana",
+          "pointer": {
+            "phase": "release",
+            "at": [
+              47.5,
+              3.0,
+              37.5
+            ],
+            "screen": [
+              0.3,
+              0.45
+            ],
+            "button": "left",
+            "start": [
+              0.3,
+              0.45
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 3,
+      "inputs": [
+        {
+          "bot": "ana",
+          "pointer": {
+            "phase": "move",
+            "at": [
+              47.5,
+              3.0,
+              37.5
+            ],
+            "screen": [
+              0.3,
+              0.45
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 12
+    }
+  ],
+  "expect": [
+    {
+      "expect": "no_errors"
+    },
+    {
+      "expect": "hud",
+      "bot": "ana",
+      "contains": "2 of 2 woodcutters"
+    }
+  ]
+}

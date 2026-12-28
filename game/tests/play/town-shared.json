@@ -1,0 +1,218 @@
+{
+  "description": "A friend runs the founder's town from the map table and takes goods out",
+  "world": "main",
+  "bots": [
+    "ana",
+    "ben"
+  ],
+  "steps": [
+    {
+      "ticks": 30
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "t_play"
+        }
+      ]
+    },
+    {
+      "ticks": 60
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ben",
+          "click": "t_play"
+        }
+      ]
+    },
+    {
+      "ticks": 206
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "key9"
+        }
+      ]
+    },
+    {
+      "ticks": 8,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "secondary",
+          "aim_at": [
+            40,
+            4.5,
+            25
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 500
+    },
+    {
+      "ticks": 6,
+      "inputs": [
+        {
+          "bot": "ben",
+          "cheat": {
+            "teleport": [
+              43,
+              4.1,
+              25.5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 20,
+      "inputs": [
+        {
+          "bot": "ben",
+          "act": "interact",
+          "aim_at": [
+            40.5,
+            4.8,
+            25.5
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 1,
+      "inputs": [
+        {
+          "bot": "ben",
+          "click": "t_ok"
+        }
+      ]
+    },
+    {
+      "ticks": 5,
+      "inputs": [
+        {
+          "bot": "ben"
+        }
+      ]
+    },
+    {
+      "ticks": 3,
+      "inputs": [
+        {
+          "bot": "ben",
+          "pointer": {
+            "phase": "move",
+            "at": [
+              36.165,
+              4.0,
+              25.262
+            ],
+            "screen": [
+              0.526,
+              0.368
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 1,
+      "inputs": [
+        {
+          "bot": "ben",
+          "pointer": {
+            "phase": "press",
+            "at": [
+              36.165,
+              4.0,
+              25.262
+            ],
+            "screen": [
+              0.526,
+              0.368
+            ],
+            "button": "left",
+            "start": [
+              0.526,
+              0.368
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 1,
+      "inputs": [
+        {
+          "bot": "ben",
+          "pointer": {
+            "phase": "release",
+            "at": [
+              36.165,
+              4.0,
+              25.262
+            ],
+            "screen": [
+              0.526,
+              0.368
+            ],
+            "button": "left",
+            "start": [
+              0.526,
+              0.368
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 3,
+      "inputs": [
+        {
+          "bot": "ben",
+          "pointer": {
+            "phase": "move",
+            "at": [
+              36.165,
+              4.0,
+              25.262
+            ],
+            "screen": [
+              0.526,
+              0.368
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ben",
+          "click": "ta4"
+        }
+      ]
+    }
+  ],
+  "expect": [
+    {
+      "expect": "no_errors"
+    },
+    {
+      "expect": "event",
+      "event": "track",
+      "trigger": "town_took"
+    }
+  ]
+}

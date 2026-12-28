@@ -568,7 +568,7 @@ local LISTS = {
         for _, k in KITS do
             table.insert(list, { name = k[1], run = function(p)
                 give_all(p, k[2], k[1])
-                local t = town.towns[p]
+                local t = town.of(p)
                 if k[1] == "Town supplies" and t then
                     for res in t.stock do
                         t.stock[res] += 2000
@@ -591,7 +591,7 @@ local LISTS = {
                 go(p, h and { x = h.pos.x + 2, y = h.pos.y + 0.1, z = h.pos.z + 3 }, "The Hall of Oaths", true)
             end },
             { name = "Your town", run = function(p)
-                local t = town.towns[p]
+                local t = town.of(p)
                 if t and t.builds[1] then
                     go(p, town.door_of(t.builds[1], 3), "Your town")
                 else
@@ -681,7 +681,7 @@ local LISTS = {
                 note(p, "Morning of the next day.")
             end },
             { name = "Raid the town", run = function(p)
-                local t = town.towns[p]
+                local t = town.of(p)
                 if not t or not t.builds[1] then
                     note(p, "You have no town yet: place a Town center first.")
                     return
@@ -715,7 +715,7 @@ local LISTS = {
         end
         for _, kind in { "gloomling", "rattler" } do
             table.insert(list, { name = if kind == "rattler" then "Raider, bow" else "Raider", run = function(p)
-                local t = town.towns[p]
+                local t = town.of(p)
                 for _, at in in_front(p, of(p).many) do
                     if t and t.builds[1] and raid.one then
                         raid.one(t, kind, at)

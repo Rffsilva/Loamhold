@@ -135,6 +135,17 @@ things follow these rules.
 - Nothing assumes a group size. The arena shuts when a boss wakes, and its strength is set then
   from who is inside (`M.SHARE` and `hard` in `scripts/bosses.luau`).
 
+## Towns: the rules
+
+- Players plan, villagers do the work: a new way to make a good is one building in `B` of
+  `scripts/town.luau` with `staff`, `makes`, `every`, `act` and `who`. Staffing (`T.manage`), the
+  panel, the stores and the time away (`T.while_away`) follow. New kinds go at the end of
+  `NUMBERED`; new goods at the end of `KINDS`, and in `T.OUT`, `TAKES` in main.luau and `town.toml`.
+- Room in the stores is the limit on what a town makes: goods come in through `T.room`.
+- Everything is shared by everyone in the world. `towns` is by founder's name, `t.p` is nil while they are
+  away: use `T.of(p)`, `T.own(p)`, `T.rank(id)` and `T.tell(t, text)`, never `t.p` alone.
+- The town does not shape the land; that is the crafter's.
+
 ## Friends and helpers
 
 - `scripts/friends.luau` is the page "Play with friends". The game number is the host's

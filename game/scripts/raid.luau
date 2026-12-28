@@ -13,10 +13,9 @@ local combat = require("combat")
 local town = require("town")
 local walk = require("walk")
 local foes = require("foes")
-local trees = require("trees")
 local R = {}
 
-local FAR = 120 -- a town further away than this from its player gets no raids
+local FAR = 120 -- a town further away than this from every player gets no raids
 local ASLEEP = 1e8
 
 local host = {}
@@ -168,8 +167,8 @@ function R.raid(t, n)
     end
     if made > 0 then
         t.alarmed = game.time() + 8
-        host.note(t.p, "Raiders from the " .. COMPASS[side + 1] .. "! " .. made .. " of them")
-        sound.to(t.p, "horn", 0.35)
+        town.tell(t, "Raiders from the " .. COMPASS[side + 1] .. "! " .. made .. " of them")
+        sound.at("horn", m, 0.6)
     end
     return made
 end
@@ -185,11 +184,14 @@ end
 
 -- Called when night falls.
 function R.nightfall(day)
-    for p, t in town.towns do
-        local e = game.entity(p)
-        if e and not t.loading and t.builds[1].done and kit.dist(e.pos, town.middle_of(t.builds[1])) < FAR then
+    for _, t in town.towns do
+        local near = false
+        for _, q in kit.players() do
+            near = near or (t.builds[1] ~= nil and kit.dist(q.pos, town.middle_of(t.builds[1])) < FAR)
+        end
+        if near and not t.loading and t.builds[1].done then
             t.nights = (t.nights or 0) + 1
-            if t.nights > 1 and game.random() >= 0.12 * trees.rank(p, "quiet") then -- the first night is quiet
+            if t.nights > 1 and game.random() >= 0.12 * town.rank("quiet") then -- the first night is quiet
                 R.raid(t, math.min(14, 2 + t.nights + #t.units // 6))
             end
             t.dirty = true

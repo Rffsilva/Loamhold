@@ -25,6 +25,11 @@ function M.current()
     return cur
 end
 
+-- A name for the world being played that no other world has while the game runs.
+function M.key()
+    return cur and cur.key
+end
+
 function M.inside(p)
     return inside[p] == true
 end
@@ -86,7 +91,7 @@ function M.play(p, slot)
         at.found = {}
         known[w.uid] = at
     end
-    cur = { uid = w.uid, slot = slot, name = w.name, land = w.land, seed = w.seed, hard = lands.HARD[w.hard] or lands.HARD.normal, at = at, owner = p }
+    cur = { uid = w.uid, slot = slot, name = w.name, land = w.land, seed = w.seed, hard = lands.HARD[w.hard] or lands.HARD.normal, at = at, owner = p, key = if on_server then w.uid else game.entity(p).name .. "/" .. w.uid }
     game.set_data(p, "me_last", slot)
     game.set_data(p, "me_hero", w.hero)
     saves.use(w.uid)

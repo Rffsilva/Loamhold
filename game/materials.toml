@@ -41623,3 +41623,1355 @@ variation = 0.06
 [material.surface]
 relief = 1.0
 round = 1.0
+
+[[material]]
+id = 3539
+name = "ld_coal_0"
+description = "a colour of the model ld_coal"
+color = "#15111b"
+roughness = 0.7007159
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3540
+name = "ld_coal_1"
+description = "a colour of the model ld_coal"
+color = "#332f43"
+roughness = 0.7007159
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3541
+name = "ld_coal_2"
+description = "a colour of the model ld_coal"
+color = "#322314"
+roughness = 0.7007159
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3542
+name = "ld_coal_3"
+description = "a colour of the model ld_coal"
+color = "#3b364f"
+roughness = 0.7007159
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3543
+name = "ld_coal_4"
+description = "a colour of the model ld_coal"
+color = "#412718"
+roughness = 0.7007159
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3544
+name = "ld_coal_5"
+description = "a colour of the model ld_coal"
+color = "#3d2319"
+roughness = 0.7007159
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3545
+name = "ld_coal_6"
+description = "a colour of the model ld_coal"
+color = "#462d19"
+roughness = 0.7007159
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3546
+name = "ld_coal_7"
+description = "a colour of the model ld_coal"
+color = "#4e351c"
+roughness = 0.7007159
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3547
+name = "ld_coal_8"
+description = "a colour of the model ld_coal"
+color = "#4f311d"
+roughness = 0.7007159
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3548
+name = "ld_coal_9"
+description = "a colour of the model ld_coal"
+color = "#4b321e"
+roughness = 0.7007159
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3549
+name = "ld_coal_10"
+description = "a colour of the model ld_coal"
+color = "#51516a"
+roughness = 0.7007159
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3550
+name = "ld_coal_11"
+description = "a colour of the model ld_coal"
+color = "#545468"
+roughness = 0.7007159
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3551
+name = "ld_coal_12"
+description = "a colour of the model ld_coal"
+color = "#553c1e"
+roughness = 0.7007159
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3552
+name = "ld_coal_13"
+description = "a colour of the model ld_coal"
+color = "#7e5431"
+roughness = 0.7007159
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3553
+name = "ld_coal_14"
+description = "a colour of the model ld_coal"
+color = "#91643c"
+roughness = 0.7007159
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3554
+name = "town_stores_0"
+description = "a colour of the model town_stores"
+color = "#5c3919"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3555
+name = "town_stores_1"
+description = "a colour of the model town_stores"
+color = "#5f473d"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3556
+name = "town_stores_2"
+description = "a colour of the model town_stores"
+color = "#5f110f"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3557
+name = "town_stores_3"
+description = "a colour of the model town_stores"
+color = "#685140"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3558
+name = "town_stores_4"
+description = "a colour of the model town_stores"
+color = "#777f8c"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3559
+name = "town_stores_5"
+description = "a colour of the model town_stores"
+color = "#871a13"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3560
+name = "town_stores_6"
+description = "a colour of the model town_stores"
+color = "#8c5b27"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3561
+name = "town_stores_7"
+description = "a colour of the model town_stores"
+color = "#a12015"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3562
+name = "town_stores_8"
+description = "a colour of the model town_stores"
+color = "#9b662d"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3563
+name = "town_stores_9"
+description = "a colour of the model town_stores"
+color = "#b3956c"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3564
+name = "town_stores_10"
+description = "a colour of the model town_stores"
+color = "#aa7133"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3565
+name = "town_stores_11"
+description = "a colour of the model town_stores"
+color = "#c12719"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3566
+name = "town_stores_12"
+description = "a colour of the model town_stores"
+color = "#c0813b"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3567
+name = "town_stores_13"
+description = "a colour of the model town_stores"
+color = "#c8a778"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3568
+name = "town_stores_14"
+description = "a colour of the model town_stores"
+color = "#d82d1d"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3569
+name = "town_stores_15"
+description = "a colour of the model town_stores"
+color = "#dda54f"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3570
+name = "town_stores_16"
+description = "a colour of the model town_stores"
+color = "#debb85"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3571
+name = "town_stores_17"
+description = "a colour of the model town_stores"
+color = "#f13320"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3572
+name = "town_stores_18"
+description = "a colour of the model town_stores"
+color = "#f5d193"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3573
+name = "town_stores_19"
+description = "a colour of the model town_stores"
+color = "#ffe39e"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3574
+name = "i_t_camp_0"
+description = "a colour of the model i_t_camp"
+color = "#4b475c"
+roughness = 0.73564184
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3575
+name = "i_t_camp_1"
+description = "a colour of the model i_t_camp"
+color = "#5a3d2d"
+roughness = 0.73564184
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3576
+name = "i_t_camp_2"
+description = "a colour of the model i_t_camp"
+color = "#5a566f"
+roughness = 0.73564184
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3577
+name = "i_t_camp_3"
+description = "a colour of the model i_t_camp"
+color = "#704b37"
+roughness = 0.73564184
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3578
+name = "i_t_camp_4"
+description = "a colour of the model i_t_camp"
+color = "#868d9e"
+roughness = 0.73564184
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3579
+name = "i_t_camp_5"
+description = "a colour of the model i_t_camp"
+color = "#875b42"
+roughness = 0.73564184
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3580
+name = "i_t_camp_6"
+description = "a colour of the model i_t_camp"
+color = "#996c4a"
+roughness = 0.73564184
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3581
+name = "i_t_camp_7"
+description = "a colour of the model i_t_camp"
+color = "#a5b1bf"
+roughness = 0.73564184
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3582
+name = "i_t_camp_8"
+description = "a colour of the model i_t_camp"
+color = "#b3bfce"
+roughness = 0.73564184
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3583
+name = "i_t_camp_9"
+description = "a colour of the model i_t_camp"
+color = "#c5d2e2"
+roughness = 0.73564184
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3584
+name = "i_t_camp_10"
+description = "a colour of the model i_t_camp"
+color = "#cd8232"
+roughness = 0.73564184
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3585
+name = "i_t_camp_11"
+description = "a colour of the model i_t_camp"
+color = "#d29c63"
+roughness = 0.73564184
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3586
+name = "i_t_camp_12"
+description = "a colour of the model i_t_camp"
+color = "#e39037"
+roughness = 0.73564184
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3587
+name = "i_t_camp_13"
+description = "a colour of the model i_t_camp"
+color = "#f9d084"
+roughness = 0.73564184
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3588
+name = "i_t_quarry_0"
+description = "a colour of the model i_t_quarry"
+color = "#504d5c"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3589
+name = "i_t_quarry_1"
+description = "a colour of the model i_t_quarry"
+color = "#52585d"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3590
+name = "i_t_quarry_2"
+description = "a colour of the model i_t_quarry"
+color = "#5f5d6b"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3591
+name = "i_t_quarry_3"
+description = "a colour of the model i_t_quarry"
+color = "#61686d"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3592
+name = "i_t_quarry_4"
+description = "a colour of the model i_t_quarry"
+color = "#645f73"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3593
+name = "i_t_quarry_5"
+description = "a colour of the model i_t_quarry"
+color = "#675f78"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3594
+name = "i_t_quarry_6"
+description = "a colour of the model i_t_quarry"
+color = "#697276"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3595
+name = "i_t_quarry_7"
+description = "a colour of the model i_t_quarry"
+color = "#726e80"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3596
+name = "i_t_quarry_8"
+description = "a colour of the model i_t_quarry"
+color = "#717b80"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3597
+name = "i_t_quarry_9"
+description = "a colour of the model i_t_quarry"
+color = "#899197"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3598
+name = "i_t_quarry_10"
+description = "a colour of the model i_t_quarry"
+color = "#959ea3"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3599
+name = "i_t_quarry_11"
+description = "a colour of the model i_t_quarry"
+color = "#9fa9ae"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3759
+name = "i_t_quarry_12"
+description = "a colour of the model i_t_quarry"
+color = "#bbc1ca"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3760
+name = "i_t_quarry_13"
+description = "a colour of the model i_t_quarry"
+color = "#c5ced0"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3761
+name = "i_t_quarry_14"
+description = "a colour of the model i_t_quarry"
+color = "#cdd3d8"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3762
+name = "i_t_quarry_15"
+description = "a colour of the model i_t_quarry"
+color = "#d2dcde"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3763
+name = "i_t_quarry_16"
+description = "a colour of the model i_t_quarry"
+color = "#dae2e7"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3764
+name = "i_t_quarry_17"
+description = "a colour of the model i_t_quarry"
+color = "#e4edf2"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3765
+name = "i_t_quarry_18"
+description = "a colour of the model i_t_quarry"
+color = "#edf6fb"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3766
+name = "i_t_coalpit_0"
+description = "a colour of the model i_t_coalpit"
+color = "#391e0f"
+roughness = 0.69268084
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3767
+name = "i_t_coalpit_1"
+description = "a colour of the model i_t_coalpit"
+color = "#3c230f"
+roughness = 0.69268084
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3768
+name = "i_t_coalpit_2"
+description = "a colour of the model i_t_coalpit"
+color = "#606078"
+roughness = 0.69268084
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3769
+name = "i_t_coalpit_3"
+description = "a colour of the model i_t_coalpit"
+color = "#b77231"
+roughness = 0.69268084
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3770
+name = "i_t_push_0"
+description = "a colour of the model i_t_push"
+color = "#482505"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3771
+name = "i_t_push_1"
+description = "a colour of the model i_t_push"
+color = "#542e05"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3772
+name = "i_t_push_2"
+description = "a colour of the model i_t_push"
+color = "#623906"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3773
+name = "i_t_push_3"
+description = "a colour of the model i_t_push"
+color = "#734c0f"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3774
+name = "i_t_push_4"
+description = "a colour of the model i_t_push"
+color = "#865b0f"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3775
+name = "i_t_push_5"
+description = "a colour of the model i_t_push"
+color = "#93540a"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3776
+name = "i_t_push_6"
+description = "a colour of the model i_t_push"
+color = "#9c6713"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3777
+name = "i_t_push_7"
+description = "a colour of the model i_t_push"
+color = "#a47015"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3778
+name = "i_t_push_8"
+description = "a colour of the model i_t_push"
+color = "#af650e"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3779
+name = "i_t_push_9"
+description = "a colour of the model i_t_push"
+color = "#b57f23"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3780
+name = "i_t_push_10"
+description = "a colour of the model i_t_push"
+color = "#b47b19"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3781
+name = "i_t_push_11"
+description = "a colour of the model i_t_push"
+color = "#ba8536"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3782
+name = "i_t_push_12"
+description = "a colour of the model i_t_push"
+color = "#c27310"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3783
+name = "i_t_push_13"
+description = "a colour of the model i_t_push"
+color = "#be841f"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3784
+name = "i_t_push_14"
+description = "a colour of the model i_t_push"
+color = "#c6902b"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3785
+name = "i_t_push_15"
+description = "a colour of the model i_t_push"
+color = "#c78a1c"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3786
+name = "i_t_push_16"
+description = "a colour of the model i_t_push"
+color = "#d0921e"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3787
+name = "i_t_push_17"
+description = "a colour of the model i_t_push"
+color = "#d49d30"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3788
+name = "i_t_push_18"
+description = "a colour of the model i_t_push"
+color = "#db991d"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3789
+name = "i_t_push_19"
+description = "a colour of the model i_t_push"
+color = "#dc9f28"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3790
+name = "i_t_push_20"
+description = "a colour of the model i_t_push"
+color = "#e7a31e"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3791
+name = "i_t_push_21"
+description = "a colour of the model i_t_push"
+color = "#ecad2b"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3792
+name = "i_t_push_22"
+description = "a colour of the model i_t_push"
+color = "#e9b03a"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3793
+name = "i_t_push_23"
+description = "a colour of the model i_t_push"
+color = "#f2ac22"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3794
+name = "i_t_push_24"
+description = "a colour of the model i_t_push"
+color = "#f8bd3c"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3795
+name = "i_t_push_25"
+description = "a colour of the model i_t_push"
+color = "#fbb82c"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3796
+name = "i_t_push_26"
+description = "a colour of the model i_t_push"
+color = "#ffc536"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3797
+name = "i_t_push_27"
+description = "a colour of the model i_t_push"
+color = "#ffcf3d"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3798
+name = "i_t_push_28"
+description = "a colour of the model i_t_push"
+color = "#ffdb44"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3799
+name = "i_t_push_29"
+description = "a colour of the model i_t_push"
+color = "#ffe94d"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3800
+name = "i_t_push_30"
+description = "a colour of the model i_t_push"
+color = "#fff251"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3801
+name = "i_t_push_31"
+description = "a colour of the model i_t_push"
+color = "#fffd58"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0

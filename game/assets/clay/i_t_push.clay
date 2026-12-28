@@ -1,0 +1,7 @@
+model i_t_push "a bell to call everyone to work"
+style painted round=0
+color gold #e2a83a to=#ffd76a along=up
+color dark #8a5a20
+lathe 0.34,0.12 0.3,0.2 0.22,0.4 0.18,0.62 0.08,0.72 smooth color=gold
+ball at=0,0.1,0 size=0.14 color=dark
+ring at=0,0.8,0 r=0.08 thick=0.04 turn=90,0,0 color=dark

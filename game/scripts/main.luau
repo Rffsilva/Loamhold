@@ -997,7 +997,7 @@ local function close_menu(p)
     elseif s.menu == "bag" or s.menu == "bench" then
         sound.to(p, "bag_open", 0.2)
     end
-    s.menu, s.chest, s.kiln = nil, nil, nil
+    s.menu, s.chest, s.kiln, s.stores = nil, nil, nil, nil
     s.shut = game.time()
     game.ui(p, "hud")
     game.ui_set(p, "cur", nil)
@@ -1017,12 +1017,9 @@ local function open_menu(p, menu)
 end
 
 -- At the map table: up above the town.
-local function open_table(p, owner)
-    if owner ~= p then
-        hint(p, "This town is " .. kit.name(owner) .. "'s.", 3)
-        return
-    end
-    local t = town.towns[p]
+local function open_table(p, pos)
+    local b = town.building_at(pos.x, pos.z)
+    local t = b and b.t
     local s = st(p)
     stop_mining(p)
     suits.let_go(p)
@@ -1034,6 +1031,65 @@ local function open_table(p, owner)
         s.menu = nil
     end
 end
+
+local TAKES = { food = "3 bread", wood = "8 logs", stone = "8 stone", gold = "4 gold nuggets", coal = "8 coal" } -- (as in town.OUT)
+
+-- At the goods in a warehouse: everyone takes from it and puts in.
+local function draw_stores(p)
+    local t = st(p).stores
+    if not t or not town.towns[t.name] then
+        close_menu(p)
+        return
+    end
+    local cap, goods, posts, busy, wait = town.cap(t), {}, 0, 0, 0
+    for i, res in town.KINDS do
+        local o, have = town.OUT[res], math.floor(t.stock[res])
+        goods[i] = { name = string.upper(string.sub(res, 1, 1)) .. string.sub(res, 2), icon = { icon = "i_" .. o[1] }, have = have, cap = math.max(1, cap), text = have .. " / " .. cap, color = town.TINT[res], full = have >= cap, off = have < o[3], take = "Take " .. TAKES[res] .. " for " .. o[3] }
+    end
+    for _, b in t.builds do
+        posts += if b.done then b.want or 0 else 0
+    end
+    for _, u in t.units do
+        busy += if u.job.type == "staff" then 1 else 0
+        wait += if u.job.type == "idle" and not u.def.soldier then 1 else 0
+    end
+    game.ui_set(p, "st_goods", goods)
+    game.ui_set(p, "st_line", busy .. " of " .. posts .. " places at work are filled. " .. wait .. (if wait == 1 then " villager has" else " villagers have") .. " nothing to do.")
+end
+
+local function open_stores(p, pos)
+    local b = town.building_at(pos.x, pos.z)
+    if not b then
+        return
+    end
+    st(p).stores = b.t
+    game.ui_set(p, "st_note", nil)
+    draw_stores(p)
+    open_menu(p, "stores")
+    sound.at("chest_open", pos, 0.35)
+end
+
+local function click_stores(p, id)
+    local t, res, why = st(p).stores, town.KINDS[tonumber(string.match(id, "^take%.(%d+)$") or "") or 0], nil
+    if not t then
+        return
+    elseif res then
+        why = town.withdraw(t, res, p)
+        game.ui_set(p, "st_note", why)
+    elseif id == "put" then
+        game.ui_set(p, "st_note", town.deposit(t, p))
+    end
+    sound.to(p, if why then "ui_error" else "ui_click", 0.2)
+    draw_stores(p)
+end
+
+game.every(0.5, function()
+    for _, p in game.players() do
+        if state[p] and state[p].menu == "stores" then
+            draw_stores(p)
+        end
+    end
+end)
 
 local function made(p, r, times)
     local id = r.out
@@ -1238,6 +1294,8 @@ game.on("ui_click", function(p, id, screen, button, shift)
         local why, changed = trees.click(p, id)
         trees.draw(p)
         sound.to(p, if why then "ui_error" elseif changed then "level_up_chime" else "ui_click", if why then 0.12 else 0.25)
+    elseif screen == "stores" and id ~= "close" then
+        click_stores(p, id)
     elseif not title.mine(screen) and screen ~= "dev" then
         click_slot(p, id, button == "right", shift)
     end
@@ -1343,7 +1401,7 @@ game.every(1, function()
         if here and how_many then
             text = here.name .. ": " .. how_many.nests .. (if how_many.nests == 1 then " nest" else " nests") .. " left, " .. how_many.near .. " dead about"
         end
-        local mine = town.towns[q.id]
+        local mine = town.of(q.id)
         local way = mine and mine.builds[1] and heading(q.pos, town.middle_of(mine.builds[1]))
         if way then
             text ..= "   Town " .. way
@@ -2136,7 +2194,10 @@ function use_hall(p, id)
         return false
     end
     if e.kind == "war_table" then
-        open_table(p, e.props.owner)
+        open_table(p, e.pos)
+        return true
+    elseif e.kind == "stores" then
+        open_stores(p, e.pos)
         return true
     elseif e.kind == "altar" then
         bosses.summon(p, e.props.boss)
@@ -2785,7 +2846,10 @@ game.on("action", function(p, which, aim, eye)
         local hit = which == "interact" and game.hit_scan(eye, aim, REACH, past(p, eye))
         local at = hit and hit.id and game.entity(hit.id)
         if at and at.kind == "war_table" then
-            open_table(p, at.props.owner)
+            open_table(p, at.pos)
+            return
+        elseif at and at.kind == "stores" then
+            open_stores(p, at.pos)
             return
         end
         if hit and not hit.id then
@@ -3181,12 +3245,22 @@ guide.setup({
         return it and it.id
     end,
     in_town = function(p)
-        local t, e = town.towns[p], game.entity(p)
+        local t, e = town.of(p), game.entity(p)
         return t ~= nil and t.builds[1] ~= nil and (st(p).menu == "town" or kit.dist(town.middle_of(t.builds[1]), e.pos) < 22)
     end,
 })
 town.setup({
     give = give, take = take, count = count, spawn_foe = spawn_foe,
+    inside = function()
+        local out = {}
+        for _, p in game.players() do
+            if worlds.inside(p) and game.entity(p) then
+                table.insert(out, p)
+            end
+        end
+        return out
+    end,
+    world = worlds.key,
     note = function(p, text, seconds)
         hint(p, (string.gsub(text .. ".", "!%.$", "!")), seconds or 4)
     end,
@@ -3214,7 +3288,7 @@ town.setup({
     founded = function(p)
         flag(p, "founded")
         kit.message(p, "Your town center stands", 4)
-        hint(p, "Go in and press E at the map table: run your town from above", 12)
+        hint(p, "Go in and press E at the map table: run the town from above", 12)
     end,
 })
 function at_start(x, z)
@@ -3406,8 +3480,7 @@ function enter_world(p, hero, first)
         saves.set_data(p, "town_kit", true)
         refresh(p)
     end
-    town.forget(p)
-    town.restore(p)
+    town.enter(p, first)
     local function finish()
         if state[p] ~= s then
             return -- gone again meanwhile
@@ -3454,7 +3527,7 @@ function enter_world(p, hero, first)
         end
         if not saves.data(p, "founded") then
             game.after(27, function()
-                if state[p] == s and title.settings(p).tips and not town.towns[p] then
+                if state[p] == s and title.settings(p).tips and not town.own(p) then
                     hint(p, "You carry a Town center (9): right click open ground with it to found your own town.", 10)
                 end
             end)
@@ -3567,7 +3640,7 @@ function leave_world(p)
     state[p] = nil
     trees.forget(p)
     overview.forget(p)
-    town.forget(p)
+    town.leave(p)
     suits.forget(p)
     spells.forget(p)
     land.forget_player(p)

@@ -1,0 +1,13 @@
+model i_t_coalpit "a cart of coal"
+style painted round=0
+color wood #7d5530
+color iron #6a7078
+color a #2b2b32 rough=0.5
+color b #4a4a58 rough=0.3
+box at=0,0.34,0 size=0.5,0.34,0.76 color=wood
+box at=0.26,0.48,0 size=0.03,0.06,0.8 color=iron
+box at=0.26,0.2,0 size=0.03,0.06,0.8 color=iron
+ball at=0,0.58,-0.16 size=0.42,0.34,0.42 sides=6 color=a
+ball at=0,0.6,0.18 size=0.4,0.36,0.38 sides=5 color=b
+cyl 0.2,0.12,-0.22 0.3,0.12,-0.22 r=0.12 color=iron
+cyl 0.2,0.12,0.22 0.3,0.12,0.22 r=0.12 color=iron

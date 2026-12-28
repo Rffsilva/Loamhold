@@ -130,7 +130,7 @@ list of the keys shows; F1 or "All keys" brings it back.
 | Left click | Choose a person (twice: everyone like them in view) or a building; on open ground: nobody |
 | Pull a box with the left button | Choose everyone in it (soldiers and villagers together: the soldiers) |
 | Shift + click or box | Add people, or take them out |
-| Right click | Send them: a tree, berry bush, boulder or gold to gather, a building to work on or mend, a farm, a raider to fight, or just there, in rows |
+| Right click | Send them: a tree, berry bush, boulder or gold to gather, a building to work on or mend, a place to work, a raider to fight, or just there, in rows |
 | Right click, with a hall or barracks chosen | Where its new people go |
 | W A S D, arrows, the edge of the screen, the middle button | Move the view |
 | Wheel, Q, R | Change its height, turn it left and right |
@@ -138,7 +138,7 @@ list of the keys shows; F1 or "All keys" brings it back.
 | . (dot) | The next villager with nothing to do |
 | F / G | All soldiers / all villagers |
 | Space / H | Go to those chosen / to the town center |
-| Z X C V B N M J K L | The slots at the bottom, from the left: build, hire, stop... |
+| Z X C V B N M J K L O P | The slots at the bottom, from the left: build, hire, stop... |
 | Delete, wait 2 seconds, Delete | Tear the chosen building down (or click its button twice) |
 | Esc | Cancel what you are placing, then choose nobody, then back to the table |
 | E | Back to the table |
@@ -149,16 +149,37 @@ than one. Pull a wall from where it starts to where it ends. A ring round
 someone chosen is green, yellow or red by their health.
 
 Villagers have a tool for each kind of work and carry their load on their
-back. They carry 10 at a time to the town center or the nearest storehouse.
+back. They carry 10 at a time to the town center or the nearest warehouse.
 Food, wood, stone and gold pay for people and buildings. Build: house (room
-for 5 people), farm (food that never runs out, 2 farmers), storehouse,
-barracks (war villagers), archery range (archer villagers), stone walls, gates
+for 5 people), warehouse, barracks (war villagers), archery range (archer villagers), stone walls, gates
 (they shut when raiders are near) and watchtowers (they shoot by themselves).
 From the second night on raiders come for the town: they go for your people
 and break walls and buildings. Soldiers fight by themselves; "Guard me" makes
-them come along when you leave the table. At the town center you can also
-store what you carry, or take supplies out. A town holds 30 people and is
-there again when you come back.
+them come along when you leave the table. A town holds 30 people.
+
+### A town that runs itself
+
+| Building | Makes | Cost |
+|---|---|---|
+| Farm | Food | 60 wood |
+| Woodcutters' camp | Wood | 50 wood |
+| Quarry | Stone | 80 wood |
+| Coal pit | Coal | 80 wood, 40 stone |
+
+- Each has places for 2 villagers. Whoever has nothing to do builds what is
+  waiting, takes a free place where the town has least, or mends what is broken.
+  Those you send somewhere yourself stay with it; "Stop and wait" keeps them out of it.
+- What they make goes to the town center and the warehouses, without end, until those
+  are full. The hall holds 500 of each good and every warehouse 500 more.
+- Press E at the goods in a warehouse to take things out for crafting, or to put in what you
+  carry. The map table can do it too.
+- Everyone in the world runs the towns and takes from them. A friend's town goes on
+  while they are away.
+- Choose a building to set how many work there, or to have its good made half as fast
+  again for 3 minutes, for 40 food. That is for whoever is there to look after the town.
+- When everybody has left the world, the towns go on making goods until the warehouses are full, and
+  you are told what came in. This counts as long as the game or the server runs; the time
+  after you quit the game on your own computer does not count yet.
 
 ## Biome bosses
 

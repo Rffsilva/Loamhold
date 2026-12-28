@@ -1,9 +1,16 @@
 -- Your town: buildings, the people in it, what they do, raids and saving.
 -- world: none
 --
--- Each player can found one town (the Town center item). Its stores, people
--- and buildings are in towns[p]. The view from above, where the player gives
--- orders, is overview.luau; what lies on the ground to gather is nodes.luau.
+-- Each player can found one town (the Town center item); everybody in the world
+-- runs it and takes from its stores. Its stores, people and buildings are in
+-- towns[founder's name]; t.p is the founder, nil while they are away: the town
+-- goes on without them. The view from above, where players give orders, is
+-- overview.luau; what lies on the ground to gather is nodes.luau.
+--
+-- Buildings with `staff` make goods by themselves: villagers with nothing to do
+-- take the posts (T.manage), make goods without end and carry them to the stores,
+-- until those are full. What a town made while nobody was there is worked out when
+-- the world opens again (T.while_away).
 
 local sound = require("sound")
 local kit = require("kit/core")
@@ -23,15 +30,66 @@ function T.setup(h)
     host = h
 end
 
-local towns = {} -- player -> town
+local towns = {} -- name of the founder -> town
 T.towns = towns
 local used = {} -- "x,z" -> the building standing there
 
-local KINDS = { "food", "wood", "stone", "gold" }
+local KINDS = { "food", "wood", "stone", "gold", "coal" }
 T.KINDS = KINDS
-local TINT = { food = "#ff9a8a", wood = "#e0b070", stone = "#d0d6dc", gold = "#ffd95e" }
+local TINT = { food = "#ff9a8a", wood = "#e0b070", stone = "#d0d6dc", gold = "#ffd95e", coal = "#8f95a8" }
 T.TINT = TINT
 local MOST = 30 -- people in one town
+local PUSH = { food = 40, seconds = 180, faster = 1.5 } -- what "Work harder" costs, how long it lasts, what it does
+T.PUSH = PUSH
+
+---------------------------------------------------------------- whose it is
+
+function T.own(p)
+    return towns[kit.name(p)]
+end
+
+-- The town a player means: their own, else the nearest one.
+function T.of(p)
+    local own, e = T.own(p), game.entity(p)
+    if own or not e then
+        return own
+    end
+    local best, at
+    for _, t in towns do
+        local b = t.builds[1]
+        local d = b and kit.dist({ x = b.x, y = b.y, z = b.z }, e.pos)
+        if d and (not best or d < best) then
+            best, at = d, t
+        end
+    end
+    return at
+end
+
+-- Whoever stands for the town: its founder, else someone who is there.
+local function hand(t)
+    return t.p or host.inside()[1]
+end
+
+-- A choice in the builder's tree helps every town: the best anyone here has.
+function T.rank(id)
+    local n = 0
+    for _, p in host.inside() do
+        n = math.max(n, trees.rank(p, id))
+    end
+    return n
+end
+
+-- Tell the founder, and whoever is near.
+local NEAR = 150
+function T.tell(t, text, seconds)
+    local b = t.builds[1]
+    for _, p in host.inside() do
+        local e = game.entity(p)
+        if p == t.p or (b and e and kit.dist(e.pos, { x = b.x, y = b.y, z = b.z }) < NEAR) then
+            host.note(p, text, seconds)
+        end
+    end
+end
 
 ---------------------------------------------------------------- buildings
 
@@ -70,10 +128,12 @@ local function roof(box, s, h, mat, trim, steps)
 end
 
 -- size: of the square it stands on; tall: how much air it needs; work:
--- seconds for one villager; plan: its boxes, the lowest first.
+-- seconds for one villager; plan: its boxes, the lowest first; holds: room for
+-- this much of every good. Buildings that make something: `staff` posts, each
+-- making one `makes` every `every` seconds; `act` is the work's clip, `who` does it.
 local B = {
     center = {
-        name = "Town center", about = "Villagers are hired here and bring here what they gather", icon = "town_center", size = 11, tall = 14, hp = 900, work = 14, homes = 8, cost = {}, store = true,
+        name = "Town center", about = "Villagers are hired here and bring here what they gather", icon = "town_center", size = 11, tall = 14, hp = 900, work = 14, homes = 8, cost = {}, store = true, holds = 500,
         trains = { "villager" },
         plan = function()
             local l, box = shell(11, 5, "planks", "lib_bark", "lib_stone", 3)
@@ -104,7 +164,7 @@ local B = {
         end,
     },
     store = {
-        name = "Storehouse", about = "Villagers can bring what they gather here too: build it near the work", icon = "t_store", size = 5, tall = 5, hp = 250, work = 10, cost = { wood = 60 }, store = true,
+        name = "Warehouse", about = "Room for 500 more of everything. Build it near the work; press E inside to take goods out", icon = "t_store", size = 5, tall = 5, hp = 250, work = 10, cost = { wood = 60 }, store = true, holds = 500,
         plan = function()
             local l = { { 0, -1, 0, 5, 0, 5, "lib_stone" } }
             for _, c in { { 0, 0 }, { 4, 0 }, { 0, 4 }, { 4, 4 } } do
@@ -119,7 +179,7 @@ local B = {
         end,
     },
     farm = {
-        name = "Farm", about = "Food that never runs out, for up to 2 farmers", icon = "t_farm", size = 7, tall = 3, hp = 120, work = 8, cost = { wood = 60 }, flat = true,
+        name = "Farm", about = "Makes food: 2 villagers come to work here by themselves", icon = "t_farm", size = 7, tall = 3, hp = 120, work = 8, cost = { wood = 60 }, flat = true, staff = 2, makes = "food", every = 1, act = "hoe", who = "farmers",
         plan = function()
             local l = { { 0, -1, 0, 7, 0, 7, "tilled" } }
             for x = 1, 5, 2 do
@@ -130,6 +190,88 @@ local B = {
             for _, c in { { 0, 0 }, { 6, 0 }, { 0, 6 }, { 6, 6 } } do
                 table.insert(l, { c[1] + 0.375, 0, c[2] + 0.375, c[1] + 0.625, 1, c[2] + 0.625, "lib_wood_dark" })
             end
+            return l
+        end,
+    },
+    camp = {
+        name = "Woodcutters' camp", about = "Makes wood: 2 villagers come to work here by themselves", icon = "t_camp", size = 7, tall = 5, hp = 180, work = 10, cost = { wood = 50 }, staff = 2, makes = "wood", every = 1.2, act = "chop", who = "woodcutters",
+        plan = function()
+            local l = { { 0, -1, 0, 7, 0, 7, "dirt" } }
+            local function box(...)
+                table.insert(l, { ... })
+            end
+            for _, c in { { 0, 0 }, { 6, 0 }, { 0, 3 }, { 6, 3 } } do
+                box(c[1] + 0.25, 0, c[2] + 0.25, c[1] + 0.75, 3, c[2] + 0.75, "lib_wood_dark")
+            end
+            -- logs under a roof, the ends showing
+            for i, row in { { 1, 0 }, { 1.5, 1 }, { 2, 2 } } do
+                for k = 0, 4 - i do
+                    box(row[1] + k * 1.125, row[2] * 0.875, 0.75, row[1] + k * 1.125 + 1, row[2] * 0.875 + 0.875, 3, "lib_bark")
+                    box(row[1] + k * 1.125 + 0.125, row[2] * 0.875 + 0.125, 3, row[1] + k * 1.125 + 0.875, row[2] * 0.875 + 0.75, 3.0625, "planks")
+                end
+            end
+            box(-0.25, 3, -0.25, 7.25, 3.25, 4, "lib_wood_dark")
+            box(0.25, 3.25, 0.25, 6.75, 3.5, 3.5, "su_hood")
+            -- a chopping block, sawn planks, and young trees for later
+            box(3, 0, 4.75, 4, 0.75, 5.75, "lib_bark")
+            box(3.0625, 0.75, 4.8125, 3.9375, 0.8125, 5.6875, "planks")
+            box(5, 0, 4.5, 6.75, 0.5, 6.5, "planks")
+            box(5.25, 0.5, 4.75, 6.5, 0.875, 6.25, "planks")
+            for _, z in { 4.5, 6 } do
+                box(0.75, 0, z, 1, 0.75, z + 0.25, "lib_bark")
+                box(0.375, 0.625, z - 0.375, 1.375, 1.375, z + 0.625, "crop_green")
+                box(0.625, 1.375, z - 0.125, 1.125, 1.875, z + 0.375, "crop_green")
+            end
+            return l
+        end,
+    },
+    quarry = {
+        name = "Quarry", about = "Makes stone: 2 villagers come to work here by themselves", icon = "t_quarry", size = 7, tall = 6, hp = 260, work = 14, cost = { wood = 80 }, staff = 2, makes = "stone", every = 1.5, act = "mine", who = "stonecutters",
+        plan = function()
+            local l = { { 0, -1, 0, 7, 0, 7, "lib_stone_dark" } }
+            local function box(...)
+                table.insert(l, { ... })
+            end
+            -- the rock, cut away in steps
+            box(0, 0, 0, 7, 2, 1.5, "lib_stone")
+            box(0, 2, 0, 5, 3, 1, "lib_stone_dark")
+            box(0, 0, 1.5, 3, 1, 3, "lib_stone")
+            box(0, 1, 1.5, 1.5, 2, 2.5, "lib_stone_dark")
+            -- cut blocks
+            box(0.5, 0, 4.5, 1.75, 0.875, 6.25, "lib_stone")
+            box(0.625, 0.875, 4.75, 1.625, 1.625, 5.75, "lib_stone")
+            box(2.25, 0, 5, 3.25, 0.75, 6, "lib_stone")
+            -- a crane with a block on its rope
+            box(5.5, 0, 3.5, 6, 4.5, 4, "lib_bark")
+            box(3, 4.25, 3.5, 6.5, 4.5, 4, "lib_wood_dark")
+            box(3.1875, 2, 3.6875, 3.25, 4.25, 3.75, "straw")
+            box(2.75, 1.25, 3.25, 3.75, 2, 4.25, "lib_stone")
+            return l
+        end,
+    },
+    coalpit = {
+        name = "Coal pit", about = "Makes coal: 2 villagers come to work here by themselves", icon = "t_coalpit", size = 7, tall = 6, hp = 260, work = 16, cost = { wood = 80, stone = 40 }, staff = 2, makes = "coal", every = 2, act = "mine", who = "coal miners",
+        plan = function()
+            local l = { { 0, -1, 0, 7, 0, 7, "lib_stone_dark" } }
+            local function box(...)
+                table.insert(l, { ... })
+            end
+            -- a mound with the way down in it
+            box(0, 0, 0, 7, 2, 3, "lib_stone_dark")
+            box(0.75, 2, 0, 6.25, 3, 2.5, "dirt")
+            box(1.75, 3, 0.25, 5.25, 3.5, 2, "dirt")
+            box(2.5, 0, 2.5, 4.5, 2.25, 3.0625, "lib_black")
+            box(2, 0, 3, 2.5, 2.75, 3.5, "lib_bark")
+            box(4.5, 0, 3, 5, 2.75, 3.5, "lib_bark")
+            box(1.75, 2.25, 3, 5.25, 2.75, 3.5, "lib_wood_dark")
+            -- a cart on its rails, and heaps of coal
+            box(2.75, 0, 3.0625, 2.875, 0.125, 7, "lib_stone")
+            box(4.125, 0, 3.0625, 4.25, 0.125, 7, "lib_stone")
+            box(2.625, 0.25, 4.5, 4.375, 1.125, 6, "lib_wood_dark")
+            box(2.875, 1.125, 4.75, 4.125, 1.375, 5.75, "lib_black")
+            box(0.25, 0, 4.25, 1.75, 0.5, 6.25, "lib_black")
+            box(0.5, 0.5, 4.625, 1.375, 0.875, 5.75, "lib_black")
+            box(5.375, 0, 4.5, 6.75, 0.625, 6, "lib_black")
             return l
         end,
     },
@@ -193,8 +335,8 @@ local B = {
     gate = { name = "Gate", about = "Opens for your people, shuts when raiders are near", icon = "t_gate", hp = 400, work = 10, cost = { stone = 30, wood = 10 }, line = true },
 }
 T.B = B
-T.BUILD = { "house", "farm", "store", "barracks", "range", "wall", "gate", "tower" }
-local NUMBERED = { "center", "house", "store", "farm", "barracks", "range", "tower", "wall", "gate" } -- only add at the end
+T.BUILD = { "house", "farm", "camp", "quarry", "coalpit", "store", "barracks", "range", "wall", "gate", "tower" }
+local NUMBERED = { "center", "house", "store", "farm", "barracks", "range", "tower", "wall", "gate", "camp", "quarry", "coalpit" } -- only add at the end
 local NUMBER = {}
 for i, k in NUMBERED do
     NUMBER[k] = i
@@ -232,8 +374,8 @@ end
 T.cost_text = cost_text
 
 -- What a building costs this town (the builder's tree makes them cheaper).
-local function price(t, kind)
-    local out, share = {}, 1 - 0.06 * trees.rank(t.p, "frugal")
+local function price(_t, kind)
+    local out, share = {}, 1 - 0.06 * T.rank("frugal")
     for k, n in B[kind].cost do
         out[k] = n * share
     end
@@ -271,6 +413,29 @@ local function lacks(t, cost, times)
     return nil
 end
 T.lacks = lacks
+
+-- How much of each good the stores hold, and what still fits of one.
+function T.cap(t)
+    local n = 0
+    for _, b in t.builds do
+        n += if b.done then B[b.kind].holds or 0 else 0
+    end
+    return n
+end
+function T.room(t, res)
+    return math.max(0, T.cap(t) - t.stock[res])
+end
+
+-- Villagers at work in a building that makes something.
+function T.staff(t, b)
+    local out = {}
+    for _, u in t.units do
+        if u.job.type == "staff" and u.job.b == b then
+            table.insert(out, u)
+        end
+    end
+    return out
+end
 
 function T.homes(t)
     local n = 0
@@ -445,8 +610,13 @@ local function furnish(t, b)
         if b.table_id and game.entity(b.table_id) then
             game.remove(b.table_id)
         end
-        b.table_id = game.spawn({ kind = "war_table", name = "Map table", pos = m, yaw = if b.turn % 2 == 0 then 0 else 90, model = "war_table", size = { x = 2, y = 1.1, z = 2 }, props = { owner = t.p } })
+        b.table_id = game.spawn({ kind = "war_table", name = "Map table", pos = m, yaw = if b.turn % 2 == 0 then 0 else 90, model = "war_table", size = { x = 2, y = 1.1, z = 2 } })
         b.flag = game.spawn({ kind = "flag", pos = { x = m.x, y = b.y + 11, z = m.z }, yaw = 45, model = "town_flag" })
+    elseif b.kind == "store" then
+        if b.table_id and game.entity(b.table_id) then
+            game.remove(b.table_id)
+        end
+        b.table_id = game.spawn({ kind = "stores", name = "Warehouse", pos = middle_of(b), yaw = -90 * b.turn, model = "town_stores", size = { x = 1.2, y = 1.2, z = 1.2 } })
     end
 end
 
@@ -507,7 +677,7 @@ end
 ---------------------------------------------------------------- putting buildings down
 
 local function new_build(t, kind, x, y, z, turn, len)
-    local b = { kind = kind, x = x, y = y, z = z, turn = turn, len = len, prog = 0, up = 0, queue = {}, left = 0, t = t }
+    local b = { kind = kind, x = x, y = y, z = z, turn = turn, len = len, prog = 0, up = 0, queue = {}, left = 0, t = t, want = B[kind].staff }
     b.max = B[kind].hp * (if kind == "wall" then len else 1)
     b.hp = b.max
     if kind == "wall" then
@@ -610,14 +780,14 @@ local function send_builders(t, b, who)
 end
 
 -- Lay a building down at a point on the ground. Returns it, or nil and why not.
-function T.build(t, kind, pos, who)
+function T.build(t, kind, pos, who, by)
     local def = B[kind]
     local why = lacks(t, price(t, kind)) or (#t.builds > 170 and "The town is as big as it can be")
     if why then
         return nil, why
     end
     if kind == "gate" then
-        return T.gate(t, pos, who)
+        return T.gate(t, pos, who, by)
     end
     local at, no = room_for(kind, pos.x, pos.z)
     if not at then
@@ -627,6 +797,7 @@ function T.build(t, kind, pos, who)
     local home = t.builds[1]
     local turn = turn_to({ x = at.x + def.size / 2, z = at.z + def.size / 2 }, if home then middle_of(home) else pos)
     local b = new_build(t, kind, at.x, at.y, at.z, turn)
+    b.by = by
     site(b)
     sound.at("build", middle_of(b), 0.3, "planks")
     send_builders(t, b, who)
@@ -671,7 +842,7 @@ local function runs(a, b)
 end
 
 -- A wall from one place to another, in pieces of at most 6 m.
-function T.wall(t, a, b, who)
+function T.wall(t, a, b, who, by)
     local list = {}
     for _, c in runs(a, b) do
         local y = nodes.ground(c[1] + 0.5, c[2] + 0.5)
@@ -711,6 +882,7 @@ function T.wall(t, a, b, who)
             nodes.clear_tree(math.floor(tree.x), tree.y, math.floor(tree.z), tree.top, tree.wide)
         end
         local piece = new_build(t, "wall", x, c[3], z, if dx ~= 0 then 0 else 1, n)
+        piece.by = by
         first = first or piece
         i += n
     end
@@ -789,7 +961,7 @@ local function gate_spot(t, pos)
 end
 
 -- A gate where a wall is (it takes the wall's place), or on open ground.
-function T.gate(t, pos, who)
+function T.gate(t, pos, who, by)
     local at, no = gate_spot(t, pos)
     if not at then
         return nil, no
@@ -821,6 +993,7 @@ function T.gate(t, pos, who)
         end
     end
     local b = new_build(t, "gate", x, low, z, turn, 5)
+    b.by = by
     for k = 0, 4 do
         local cx, cz = x + (if turn == 0 then k else 0), z + (if turn == 0 then 0 else k)
         land.box({ x = cx, y = low, z = cz }, { x = cx + 1, y = low + 7, z = cz + 1 }, nil)
@@ -916,7 +1089,7 @@ end)
 
 local function add_unit(t, kind, pos, hp)
     local def = U[kind]
-    local id = game.spawn({ kind = "town", name = def.name, pos = { x = pos.x, y = pos.y + 0.05, z = pos.z }, rig = "town_" .. kind, script = "townsman", props = { role = kind, owner = t.p, max_hp = def.hp, hp = hp or def.hp } })
+    local id = game.spawn({ kind = "town", name = def.name, pos = { x = pos.x, y = pos.y + 0.05, z = pos.z }, rig = "town_" .. kind, script = "townsman", props = { role = kind, owner = hand(t), max_hp = def.hp, hp = hp or def.hp } })
     t.count = (t.count or 0) + 1
     local u = { id = id, n = t.count, kind = kind, def = def, t = t, job = { type = "idle" }, carry = nil, wait = 0, next_hit = 0, lost = 0 }
     table.insert(t.units, u)
@@ -927,12 +1100,15 @@ local function add_unit(t, kind, pos, hp)
     return u
 end
 
--- (move with `now`: soldiers go without stopping to fight)
--- order: { type = "move" | "gather" | "farm" | "build" | "attack" | "follow" | "idle", ... }
+-- (move with `now`: soldiers go without stopping to fight; with `rest`: they stay
+-- that many seconds before they look for work; `hold`: they wait there until told
+-- otherwise. staff with `told`: a player sent them, so they are not moved to other work)
+-- order: { type = "move" | "gather" | "staff" | "build" | "attack" | "follow" | "idle", ... }
 function T.order(t, u, job)
-    if u.job.type == "gather" or u.job.type == "farm" then
+    if u.job.type == "gather" or u.job.type == "staff" then
         u.before = u.job
     end
+    u.hold = job.hold
     u.job, u.seek, u.back, u.lost = job, nil, nil, 0
     if job.type == "move" then
         u.post = job.pos
@@ -962,7 +1138,7 @@ local DOES = { wood = "chop", stone = "mine", gold = "mine", food = "gather" }
 -- The clip for what a villager is set to do.
 local function doing(u)
     local job = u.job
-    return if job.type == "gather" then DOES[job.res] elseif job.type == "farm" then "hoe" elseif job.type == "build" then "hammer" else nil
+    return if job.type == "gather" then DOES[job.res] elseif job.type == "staff" then B[job.b.kind].act elseif job.type == "build" then "hammer" else nil
 end
 
 -- The tool in the hand and the load on the back: put on only when they change.
@@ -1137,7 +1313,8 @@ local function deliver(t, u, e)
         return true
     end
     local store = nearest_store(t, e.pos)
-    if not store then
+    if not store or T.room(t, u.carry.res) < 1 then
+        clip(u, nil)
         return false
     end
     if u.back ~= store then
@@ -1148,9 +1325,10 @@ local function deliver(t, u, e)
     end
     if go(u, e, u.drop, 1.3) then
         local c = u.carry
+        c.n = math.min(c.n, T.room(t, c.res)) -- (what does not fit is lost)
         t.stock[c.res] += c.n
         t.got[c.res] = (t.got[c.res] or 0) + c.n
-        game.float_text({ x = e.pos.x, y = e.pos.y + 2, z = e.pos.z }, "+" .. c.n .. " " .. c.res, { color = TINT[c.res], height = 0, size = 24, player = t.p })
+        game.float_text({ x = e.pos.x, y = e.pos.y + 2, z = e.pos.z }, "+" .. c.n .. " " .. c.res, { color = TINT[c.res], height = 0, size = 24 })
         u.carry, u.back = nil, nil
         t.dirty = true
         return true
@@ -1159,6 +1337,23 @@ local function deliver(t, u, e)
 end
 
 local LOAD = 10
+local function load_of()
+    return LOAD + 3 * T.rank("loads")
+end
+-- Everyone who makes this good is told to work harder.
+function T.pushed(t, res)
+    return t.push ~= nil and t.push.res == res and game.time() < t.push.till
+end
+-- Working on `res`: is it time to carry? Another good still in the hands goes to the stores
+-- first, or is dropped when those are full of it.
+local function loaded(t, u, res)
+    if u.carry and u.carry.res ~= res and T.room(t, u.carry.res) < 1 then
+        u.carry, u.full = nil, nil
+    elseif u.carry and (u.carry.res ~= res or u.carry.n >= load_of()) then
+        u.full = true
+    end
+    return u.full
+end
 local BETWEEN = { wood = 0.75, stone = 0.8, gold = 0.9, food = 0.7 }
 
 local work = {}
@@ -1174,7 +1369,7 @@ function work.idle(t, u, e)
             local q = game.entity(o.id)
             if q and math.abs(q.pos.x - e.pos.x) < 0.6 and math.abs(q.pos.z - e.pos.z) < 0.6 then
                 -- not in one another's place
-                T.order(t, u, { type = "move", pos = T.spread(e.pos, u.n % 9 + 2) })
+                T.order(t, u, { type = "move", pos = T.spread(e.pos, u.n % 9 + 2), hold = u.hold })
                 return
             end
         end
@@ -1183,16 +1378,18 @@ end
 
 function work.move(t, u, e)
     if go(u, e, u.job.pos, 0.9, true) then
-        T.order(t, u, { type = "idle" })
+        u.rest = game.time() + (u.job.rest or 0)
+        T.order(t, u, { type = "idle", hold = u.job.hold })
     end
 end
 
 function work.gather(t, u, e, now)
     local job = u.job
-    if u.carry and (u.carry.res ~= job.res or u.carry.n >= LOAD + 3 * trees.rank(t.p, "loads")) then
-        u.full = true
-    end
-    if u.full then
+    if T.room(t, job.res) < 1 then
+        T.tell(t, "The warehouses are full of " .. job.res)
+        T.order(t, u, { type = "idle" })
+        return
+    elseif loaded(t, u, job.res) then
         if deliver(t, u, e) then
             u.full = nil
         end
@@ -1215,7 +1412,7 @@ function work.gather(t, u, e, now)
             if not deliver(t, u, e) then
                 return
             end
-            host.note(t.p, "No more " .. job.res .. " near here: a villager is waiting")
+            T.tell(t, "No more " .. job.res .. " near here: a villager looks for other work")
             T.order(t, u, { type = "idle" })
         end
         return
@@ -1227,8 +1424,8 @@ function work.gather(t, u, e, now)
             clip(u, doing(u))
             u.wait = now + BETWEEN[job.res]
         elseif now >= u.wait then
-            u.wait = now + BETWEEN[job.res]
-            local n, last = nodes.take(t.p, node, 1)
+            u.wait = now + BETWEEN[job.res] / (if T.pushed(t, job.res) then PUSH.faster else 1)
+            local n, last = nodes.take(hand(t), node, 1)
             u.carry = u.carry or { res = job.res, n = 0 }
             u.carry.n += n
             if last and node.tree then
@@ -1239,34 +1436,49 @@ function work.gather(t, u, e, now)
     end
 end
 
-function work.farm(t, u, e, now)
+-- At a post in a building that makes something.
+function work.staff(t, u, e, now)
     local b = u.job.b
-    if u.carry and (u.carry.res ~= "food" or u.carry.n >= LOAD + 3 * trees.rank(t.p, "loads")) then
-        u.full = true
-    end
-    if u.full then
+    local def = B[b.kind]
+    if b.gone or T.room(t, def.makes) < 1 then
+        T.order(t, u, { type = "idle" })
+        return
+    elseif loaded(t, u, def.makes) then
         if deliver(t, u, e) then
             u.full = nil
         end
         return
     end
-    if b.gone then
-        T.order(t, u, { type = "gather", res = "food", at = e.pos })
-        return
+    if not u.job.at then
+        if def.flat then
+            local k = u.n % 4
+            u.job.at = { x = b.x + (if k % 2 == 0 then 2.5 else 4.5), y = b.y, z = b.z + (if k < 2 then 2 else 5) }
+        else
+            local d = door_of(b, 1)
+            u.job.at = edge_of(b, d, u.n)
+        end
     end
-    local k = u.n % 4
-    local at = { x = b.x + (if k % 2 == 0 then 2.5 else 4.5), y = b.y, z = b.z + (if k < 2 then 2 else 5) }
-    if go(u, e, at, 0.9) then
+    if go(u, e, u.job.at, 0.9) then
+        local every = def.every / (if T.pushed(t, def.makes) then PUSH.faster else 1)
         if u.clip ~= doing(u) then
             face(u, e, middle_of(b))
             clip(u, doing(u))
-            u.wait = now + 1
+            u.wait = now + every
         elseif now >= u.wait then
-            u.wait = now + 1
-            u.carry = u.carry or { res = "food", n = 0 }
+            u.wait = now + every
+            u.carry = u.carry or { res = def.makes, n = 0 }
             u.carry.n += 1
         end
     end
+end
+
+local function has_posts(t)
+    for _, b in t.builds do
+        if b.want then
+            return true
+        end
+    end
+    return false
 end
 
 -- After building: the next thing to build, then work that fits, then the old job.
@@ -1283,11 +1495,11 @@ local function next_job(t, u, b)
     end
     if at then
         T.order(t, u, { type = "build", b = at })
-    elseif b.kind == "farm" then
-        T.order(t, u, { type = "farm", b = b })
-    elseif u.before and not (u.before.b and u.before.b.gone) then
+    elseif b.want and #T.staff(t, b) < b.want then
+        T.order(t, u, { type = "staff", b = b })
+    elseif u.before and not (u.before.b and (u.before.b.gone or #T.staff(t, u.before.b) >= u.before.b.want)) then
         T.order(t, u, u.before)
-    elseif b.kind == "store" or b.kind == "center" then
+    elseif b.kind == "store" and not has_posts(t) then
         T.order(t, u, { type = "gather", res = "wood", at = middle_of(b) })
     else
         T.order(t, u, { type = "idle" })
@@ -1317,11 +1529,11 @@ function work.build(t, u, e, now)
             raise(b)
             if b.prog >= 1 then
                 finish(t, b)
-                host.raised(t.p, b, middle_of(b))
+                host.raised(if b.by and game.entity(b.by) then b.by else hand(t), b, middle_of(b))
                 sound.at("build", middle_of(b), 0.4, "planks")
                 if b.kind ~= "wall" then
-                    host.note(t.p, def.name .. " is ready")
-                    game.track("built_" .. b.kind, t.p)
+                    T.tell(t, def.name .. " is ready")
+                    game.track("built_" .. b.kind, hand(t))
                 end
             end
         else
@@ -1354,6 +1566,178 @@ end
 function work.attack(t, u, e)
     -- (fighting comes first, below; nothing left to fight)
     T.order(t, u, { type = "idle" })
+end
+
+---------------------------------------------------------------- who does what
+
+-- How full the stores are of a good: 0 to 1.
+local function full(t, res)
+    return t.stock[res] / math.max(1, T.cap(t))
+end
+
+-- Villagers with nothing to do find it themselves: first what is being built, then the
+-- posts, beginning with the good the town has least of, then what is broken. A few
+-- change places when one good runs out while another is plenty.
+function T.manage(t, now)
+    local free, posts, counts, sites = {}, {}, {}, {}
+    for _, u in t.units do
+        local job = u.job
+        if job.type == "staff" then
+            counts[job.b] = (counts[job.b] or 0) + 1
+            if counts[job.b] > job.b.want then
+                T.order(t, u, { type = "idle" }) -- the players want fewer here
+            end
+        elseif job.type == "build" then
+            sites[job.b] = true
+        end
+        if u.kind == "villager" and u.job.type == "idle" and not u.hold and now >= (u.rest or 0) and now >= (u.scared or 0) and game.entity(u.id) then
+            table.insert(free, u)
+        end
+    end
+    local function send(b, job)
+        local best, at
+        for i, u in free do
+            local d = kit.dist(game.entity(u.id).pos, middle_of(b))
+            if not best or d < best then
+                best, at = d, i
+            end
+        end
+        if at then
+            T.order(t, table.remove(free, at), job)
+        end
+    end
+    local broken = {}
+    for _, b in t.builds do
+        local def = B[b.kind]
+        if not b.done then
+            if b.kind ~= "center" and not sites[b] then
+                send(b, { type = "build", b = b })
+            end
+        elseif def.staff and T.room(t, def.makes) > T.cap(t) * 0.05 then
+            for _ = (counts[b] or 0) + 1, b.want do
+                table.insert(posts, b)
+            end
+        end
+        if b.done and b.hp < b.max * 0.95 and not sites[b] then
+            table.insert(broken, b)
+        end
+    end
+    local function need(b)
+        return full(t, B[b.kind].makes) - (if T.pushed(t, B[b.kind].makes) then 1 else 0)
+    end
+    -- (one post of each kind at a time: two friends short of hands get a bit of everything)
+    local given = {}
+    while #free > 0 and #posts > 0 do
+        local best, at
+        for i, b in posts do
+            local n = need(b) + (given[b.kind] or 0)
+            if not best or n < best then
+                best, at = n, i
+            end
+        end
+        local b = table.remove(posts, at)
+        given[b.kind] = (given[b.kind] or 0) + 0.25
+        send(b, { type = "staff", b = b })
+    end
+    for _, b in broken do
+        if #free > 0 then
+            send(b, { type = "build", b = b })
+        end
+    end
+    if #posts > 0 then
+        table.sort(posts, function(a, b)
+            return need(a) < need(b)
+        end)
+        local most, who
+        for _, u in t.units do
+            if u.job.type == "staff" and not u.job.told and not u.carry then
+                local n = need(u.job.b)
+                if not most or n > most then
+                    most, who = n, u
+                end
+            end
+        end
+        if who and most - need(posts[1]) > 0.4 then
+            T.order(t, who, { type = "staff", b = posts[1] })
+        end
+    end
+end
+
+game.every(1.5, function()
+    for _, t in towns do
+        if not t.loading and t.builds[1].done then
+            T.manage(t, game.time())
+        end
+    end
+end)
+
+-- More or fewer hands in a building: 2, 1, none, and round again.
+function T.set_staff(t, b)
+    b.want = (b.want - 1) % (B[b.kind].staff + 1)
+    t.dirty = true
+end
+
+-- Whoever is there can have one good made faster for a while. It costs a meal.
+function T.push(t, res)
+    if T.pushed(t, res) then
+        return "They work as hard as they can already"
+    elseif t.stock.food < PUSH.food then
+        return "Not enough food: " .. PUSH.food .. " food"
+    end
+    t.stock.food -= PUSH.food
+    t.push = { res = res, till = game.time() + PUSH.seconds }
+    t.dirty = true
+    game.track("town_push", hand(t))
+    return nil
+end
+
+-- What the town did in `seconds` with nobody there: buildings are finished, and the posts
+-- make what they would have made, until the stores are full. Returns what came in.
+function T.while_away(t, seconds)
+    local people, got = 0, {}
+    for _, u in t.units do
+        people += if u.kind == "villager" and not u.hold then 1 else 0
+    end
+    if people == 0 or seconds < 30 then
+        return got
+    end
+    for _, b in t.builds do
+        local all = B[b.kind].work * (if b.kind == "wall" then b.len else 1)
+        if not b.done and seconds * people > all * (1 - b.prog) then
+            finish(t, b)
+        end
+    end
+    local load, crew = load_of(), {}
+    for _, b in t.builds do
+        local def = B[b.kind]
+        local store = b.done and def.staff and nearest_store(t, middle_of(b))
+        if store then
+            local trip = 2 * kit.dist(door_of(store), middle_of(b)) / 4.2 + 2
+            table.insert(crew, { b = b, res = def.makes, rate = load / (load * def.every + trip) })
+        end
+    end
+    local step = math.max(60, seconds / 200)
+    for _ = 1, math.ceil(seconds / step) do
+        table.sort(crew, function(a, b)
+            return full(t, a.res) < full(t, b.res)
+        end)
+        local left = people
+        for _, c in crew do
+            local n = math.min(c.b.want, left)
+            local made = math.min(n * c.rate * math.min(step, seconds), T.room(t, c.res))
+            if made > 0 then
+                left -= n
+                t.stock[c.res] += made
+                got[c.res] = (got[c.res] or 0) + made
+            end
+        end
+    end
+    for _, res in KINDS do
+        t.stock[res] = math.floor(t.stock[res] + 0.001)
+        got[res] = got[res] and got[res] >= 1 and math.floor(got[res] + 0.001) or nil
+    end
+    t.dirty = true
+    return got
 end
 
 ---------------------------------------------------------------- fighting
@@ -1472,8 +1856,13 @@ end
 
 -- Can the player hear this (a town works on when they are far off)?
 function T.heard(t, pos)
-    local e = game.entity(t.p)
-    return e ~= nil and kit.dist(e.pos, pos) < 45
+    for _, p in host.inside() do
+        local e = game.entity(p)
+        if e and kit.dist(e.pos, pos) < 45 then
+            return true
+        end
+    end
+    return false
 end
 
 -- The tool of `u` lands: its sound. With many at work each is heard only every
@@ -1557,7 +1946,7 @@ game.on("tick", function(dt)
                             b.left = U[b.queue[1]].time
                         end
                         sound.at("door_creak", middle_of(b), 0.2)
-                        game.track("hired_" .. kind, t.p)
+                        game.track("hired_" .. kind, hand(t))
                         local r = b.rally
                         if r then
                             T.order(t, u, if r.node and kind == "villager" and not r.node.gone then { type = "gather", res = r.node.res, node = r.node } else { type = "move", pos = r.pos })
@@ -1614,7 +2003,7 @@ kit.on("death", function(id)
         if e then
             game.effect("poof", e.pos)
         end
-        host.note(t.p, "You lost a " .. string.lower(u.def.name))
+        T.tell(t, "You lost a " .. string.lower(u.def.name))
     end
 end)
 
@@ -1671,7 +2060,7 @@ end)
 -- Raiders break a building down.
 function T.hurt(b, n, pos)
     local t = b.t
-    b.hp -= n * (1 - 0.2 * trees.rank(t.p, "walls"))
+    b.hp -= n * (1 - 0.2 * T.rank("walls"))
     sound.at("dig", pos, 0.25, "rock")
     game.effect("earth_hit", { x = pos.x, y = pos.y + 1, z = pos.z })
     T.alarm(t, "Raiders are breaking your " .. string.lower(B[b.kind].name) .. "!")
@@ -1681,7 +2070,7 @@ function T.hurt(b, n, pos)
         else
             game.effect("explosion", middle_of(b))
             sound.at("rock_break", middle_of(b), 0.35)
-            host.note(t.p, "Your " .. string.lower(B[b.kind].name) .. " fell")
+            T.tell(t, "Your " .. string.lower(B[b.kind].name) .. " fell")
             wreck(t, b)
         end
     end
@@ -1691,29 +2080,31 @@ function T.alarm(t, text)
     local now = game.time()
     if now > (t.alarmed or 0) then
         t.alarmed = now + 12
-        host.note(t.p, text)
-        sound.to(t.p, "bell", 0.25)
+        T.tell(t, text)
+        for _, p in host.inside() do
+            sound.to(p, "bell", 0.25)
+        end
     end
 end
 
 ---------------------------------------------------------------- founding
 
-local function new_town(p)
-    local t = { p = p, stock = { food = 200, wood = 200, stone = 100, gold = 60 }, got = {}, builds = {}, units = {}, by_id = {}, felled = {}, fell_order = {}, extra = {}, dirty = true }
-    towns[p] = t
+local function new_town(name, p)
+    local t = { p = p, name = name, stock = { food = 200, wood = 200, stone = 100, gold = 60, coal = 0 }, got = {}, builds = {}, units = {}, by_id = {}, felled = {}, fell_order = {}, extra = {}, dirty = true }
+    towns[name] = t
     return t
 end
 
 -- Right click with the Town center in the hand. Returns why not, or nil.
 function T.found(p, pos)
-    if towns[p] then
+    if T.own(p) then
         return "You have a town already"
     end
     local at, no = room_for("center", pos.x, pos.z)
     if not at then
         return no
     end
-    local t = new_town(p)
+    local t = new_town(kit.name(p), p)
     local e = game.entity(p)
     local b = new_build(t, "center", at.x, at.y, at.z, turn_to({ x = at.x + 5.5, z = at.z + 5.5 }, e.pos))
     site(b)
@@ -1740,97 +2131,123 @@ function T.settled(t)
         end
     end
     t.dirty = true
-    host.founded(t.p)
+    host.founded(hand(t))
 end
 
 ---------------------------------------------------------------- what the player carries, and the stores
 
 T.WORTH = {
     log = { "wood", 5 }, planks = { "wood", 1 }, stone = { "stone", 5 }, gold = { "gold", 10 }, berries = { "food", 4 }, wheat = { "food", 4 }, bread = { "food", 12 },
-    raw_meat = { "food", 8 }, cooked_meat = { "food", 12 },
+    raw_meat = { "food", 8 }, cooked_meat = { "food", 12 }, coal = { "coal", 5 },
 }
-T.OUT = { wood = { "log", 8, 40 }, stone = { "stone", 8, 40 }, gold = { "gold", 4, 40 }, food = { "bread", 3, 45 } }
+T.OUT = { wood = { "log", 8, 40 }, stone = { "stone", 8, 40 }, gold = { "gold", 4, 40 }, food = { "bread", 3, 45 }, coal = { "coal", 8, 40 } }
 
--- Everything of use the player carries goes into the stores.
-function T.deposit(t)
-    local got = {}
+-- Everything of use a player carries goes into the stores, as far as it fits.
+function T.deposit(t, p)
+    local got, over = {}, false
     for id, w in T.WORTH do
-        local n = host.count(t.p, id)
-        if n > 0 and host.take(t.p, id, n) then
+        local have = host.count(p, id)
+        local n = math.min(have, T.room(t, w[1]) // w[2])
+        over = over or n < have
+        if n > 0 and host.take(p, id, n) then
             got[w[1]] = (got[w[1]] or 0) + n * w[2]
             t.stock[w[1]] += n * w[2]
         end
     end
     t.dirty = true
-    return if next(got) then "Stored " .. cost_text(got) else "You carry nothing the town can use"
+    return if next(got) then "Stored " .. cost_text(got) elseif over then "The warehouses are full" else "You carry nothing the town can use"
 end
 
-function T.withdraw(t, res)
+function T.withdraw(t, res, p)
     local o = T.OUT[res]
     if t.stock[res] < o[3] then
         return "Not enough " .. res
     end
     t.stock[res] -= o[3]
     t.dirty = true
-    host.give(t.p, o[1], o[2])
+    host.give(p, o[1], o[2])
+    game.track("town_took", p)
     return nil
 end
 
 ---------------------------------------------------------------- saving
 
 local num = bag.num
-local JOBS = { "food", "wood", "stone", "gold", "farm" }
+local JOBS = { "food", "wood", "stone", "gold", "hold" } -- (who has a post finds it again by themselves)
 
-local function save_list(p, key, list, per, most)
+local function save_list(set, key, list, per, most)
     for i = 1, most do
         local part = {}
         for k = (i - 1) * per + 1, math.min(#list, i * per) do
             table.insert(part, list[k])
         end
-        saves.set_data(p, key .. i, if #part > 0 then table.concat(part) else nil)
+        set(key .. i, if #part > 0 then table.concat(part) else nil)
     end
 end
 
-function T.save(p)
-    local t = towns[p]
-    if not t or t.loading or (not t.dirty and game.time() < (t.saved or 0) + 20) then
-        return
+-- Everything about a town as texts: set(key, text).
+local function write(t, set)
+    local s = table.clone(t.stock)
+    for _, b in t.builds do
+        for _, kind in b.queue do -- who was hired but has not come: the price is given back
+            for k, n in U[kind].cost do
+                s[k] += n
+            end
+        end
     end
-    t.dirty, t.saved = false, game.time()
-    local s = t.stock
-    saves.set_data(p, "town", string.format("%d,%d,%d,%d,%d", s.food, s.wood, s.stone, s.gold, t.nights or 0))
+    set("town", string.format("%d,%d,%d,%d,%d,%d", s.food, s.wood, s.stone, s.gold, t.nights or 0, s.coal))
     local list = {}
+    for _, b in t.builds do
+        table.insert(list, tostring(b.want or "-"))
+    end
+    set("ts", table.concat(list))
+    list = {}
     for _, b in t.builds do
         table.insert(list, num(NUMBER[b.kind], 1) .. num(b.x + 100000, 3) .. num(b.z + 100000, 3) .. num(b.y + 64, 2) .. num(b.turn, 1) .. num(b.len or 0, 1) .. num(math.ceil(60 * math.max(0, b.hp) / b.max), 1) .. num(math.floor(60 * b.prog), 1))
     end
-    save_list(p, "tb", list, 23, 8)
+    save_list(set, "tb", list, 23, 8)
     list = {}
     for _, u in t.units do
         local e = game.entity(u.id)
         if e then
             local j = u.job.type == "build" and u.before or u.job
-            local job = if j.type == "gather" then table.find(JOBS, j.res) elseif j.type == "farm" then 5 else 0
+            local job = if j.type == "gather" then table.find(JOBS, j.res) elseif u.hold then 5 else 0
             table.insert(list, num(table.find(ROLES, u.kind), 1) .. num(math.floor(e.pos.x) + 100000, 3) .. num(math.floor(e.pos.z) + 100000, 3) .. num(job or 0, 1))
         end
     end
-    save_list(p, "tu", list, 30, 1)
+    save_list(set, "tu", list, 30, 1)
     list = {}
     for k = math.max(1, #t.fell_order - 179), #t.fell_order do
         local f = t.felled[t.fell_order[k]]
         table.insert(list, num(f[1] + 100000, 3) .. num(f[2] + 100000, 3) .. num(f[3] + 64, 2) .. num(math.min(63, f[4]), 1) .. num(f[5], 1))
     end
-    save_list(p, "tf", list, 30, 6)
+    save_list(set, "tf", list, 30, 6)
     list = {}
     for _, x in t.extra do
         table.insert(list, num(x[1], 1) .. num(x[2] + 100000, 3) .. num(x[3] + 100000, 3))
     end
-    save_list(p, "tx", list, 30, 1)
+    save_list(set, "tx", list, 30, 1)
 end
 
-local function read_list(p, key, per, most)
+function T.save(p)
+    local t = T.own(p)
+    if not t or t.p ~= p or t.loading or (not t.dirty and game.time() < (t.saved or 0) + 20) then
+        return
+    end
+    t.dirty, t.saved = false, game.time()
+    write(t, function(key, text)
+        saves.set_data(p, key, text)
+    end)
+end
+
+-- Towns of worlds that are closed now, for as long as the game runs: { [world] = { [founder] =
+-- { data, at } } }, newer than what their founders' saves say. `at`: when it closed.
+local kept = {}
+
+local function read_list(get, key, per, most)
     local out = {}
     for i = 1, most do
-        local text = saves.data(p, key .. i)
+        local text = get(key .. i)
         for at = 1, #(text or "") - per + 1, per do
             table.insert(out, string.sub(text, at, at + per - 1))
         end
@@ -1840,29 +2257,35 @@ end
 
 -- Before land.restore: the buildings and felled trees are queued first, so
 -- that what the player changed afterwards goes on top.
-function T.restore(p)
-    local text = saves.data(p, "town")
+-- p: whose coming brings it; they wake it too.
+local function restore(name, p, get, away)
+    local text = get("town")
     if not text then
-        return false
+        return
     end
     local read = bag.read
-    local t = new_town(p)
-    t.loading = true
-    local f, w, s, g, nights = string.match(text, "^(%d+),(%d+),(%d+),(%d+),(%d+)$")
-    t.stock = { food = tonumber(f) or 0, wood = tonumber(w) or 0, stone = tonumber(s) or 0, gold = tonumber(g) or 0 }
-    t.nights = tonumber(nights) or 0
-    for _, q in read_list(p, "tf", 10, 6) do
+    local t = new_town(name, if kit.name(p) == name then p else nil)
+    t.loading, t.get, t.away = p, get, away
+    local n = {}
+    for d in string.gmatch(text, "%d+") do
+        table.insert(n, tonumber(d))
+    end
+    t.stock = { food = n[1] or 0, wood = n[2] or 0, stone = n[3] or 0, gold = n[4] or 0, coal = n[6] or 0 }
+    t.nights = n[5] or 0
+    local want = get("ts") or ""
+    for _, q in read_list(get, "tf", 10, 6) do
         local x, z, y, h, wide = read(q, 1, 3) - 100000, read(q, 4, 3) - 100000, read(q, 7, 2) - 64, read(q, 9, 1), read(q, 10, 1)
         t.felled[x .. "," .. z] = { x, z, y, h, wide }
         table.insert(t.fell_order, x .. "," .. z)
         nodes.clear_tree(x, y, z, y + h, wide)
     end
-    for _, q in read_list(p, "tb", 13, 8) do
+    for i, q in read_list(get, "tb", 13, 8) do
         local kind = NUMBERED[read(q, 1, 1)]
         local len = read(q, 11, 1)
         local b = new_build(t, kind, read(q, 2, 3) - 100000, read(q, 8, 2) - 64, read(q, 5, 3) - 100000, read(q, 10, 1), if len > 0 then len else nil)
         b.hp = math.max(1, b.max * read(q, 12, 1) / 60)
         b.prog = read(q, 13, 1) / 60
+        b.want = b.want and math.min(b.want, tonumber(string.sub(want, i, i)) or b.want)
         if not b.len then
             site(b)
         elseif kind == "gate" then
@@ -1881,22 +2304,39 @@ function T.restore(p)
             raise(b)
         end
     end
-    return true
+end
+
+-- Someone comes into the world. first: nobody is in it yet, so its towns come back too.
+function T.enter(p, first)
+    if first then
+        for name, k in kept[host.world()] or {} do
+            restore(name, p, function(key)
+                return k.data[key]
+            end, game.time() - k.at)
+        end
+    end
+    local t = T.own(p)
+    if t then
+        t.p, t.dirty = p, true
+        for _, u in t.units do
+            game.set_prop(u.id, "owner", p)
+        end
+    else
+        restore(kit.name(p), p, function(key)
+            return saves.data(p, key)
+        end, 0)
+    end
 end
 
 -- After land.restore: the people, and what they were doing.
-function T.wake(p)
-    local t = towns[p]
-    if not t or not t.loading then
-        return
-    end
-    local read = bag.read
-    for _, q in read_list(p, "tx", 7, 1) do
+local function wake(t)
+    local read, get = bag.read, t.get
+    for _, q in read_list(get, "tx", 7, 1) do
         local x = { read(q, 1, 1), read(q, 2, 3) - 100000, read(q, 5, 3) - 100000 }
         table.insert(t.extra, x)
         nodes.put(KINDS[x[1]], x[2], x[3])
     end
-    for _, q in read_list(p, "tu", 8, 1) do
+    for _, q in read_list(get, "tu", 8, 1) do
         local x, z, job = read(q, 2, 3) - 99999.5, read(q, 5, 3) - 99999.5, JOBS[read(q, 8, 1)]
         local y = nodes.ground(x, z)
         if not y or not combat.room({ x = x, y = y, z = z }) then
@@ -1905,29 +2345,37 @@ function T.wake(p)
         end
         local u = add_unit(t, ROLES[read(q, 1, 1)], { x = x, y = y, z = z })
         u.post = { x = x, y = y, z = z }
-        if job == "farm" then
-            local best, at
-            for _, b in t.builds do
-                local d = b.kind == "farm" and b.done and kit.dist(middle_of(b), u.post)
-                if d and (not best or d < best) then
-                    best, at = d, b
-                end
-            end
-            if at then
-                T.order(t, u, { type = "farm", b = at })
-            end
+        if job == "hold" then
+            u.hold = true
         elseif job then
             T.order(t, u, { type = "gather", res = job, at = { x = x, y = y, z = z } })
         end
     end
-    t.loading = nil
+    t.loading, t.get = nil, nil
+    local got = T.while_away(t, t.away)
+    if next(got) then
+        t.news = "While you were away your people brought in " .. cost_text(got)
+    end
 end
 
-function T.forget(p)
-    local t = towns[p]
-    if not t then
-        return
+function T.wake(p)
+    for _, t in towns do
+        if t.loading == p then
+            wake(t)
+        end
+        if t.news then
+            local news = t.news
+            t.news = nil
+            game.after(4, function()
+                if game.entity(p) then
+                    kit.message(p, news, 8)
+                end
+            end)
+        end
     end
+end
+
+local function drop(t)
     for _, u in t.units do
         if game.entity(u.id) then
             game.remove(u.id)
@@ -1941,7 +2389,45 @@ function T.forget(p)
             end
         end
     end
-    towns[p] = nil
+    towns[t.name] = nil
+end
+
+-- Someone goes. The towns go on as long as anybody is in the world; the last one out shuts
+-- them, and they are kept until someone opens the world again.
+function T.leave(p)
+    local heir
+    for _, q in host.inside() do
+        heir = if q ~= p then q else heir
+    end
+    for _, t in table.clone(towns) do
+        if heir then
+            if t.p == p then
+                t.p = nil
+                for _, u in t.units do
+                    game.set_prop(u.id, "owner", heir)
+                end
+            end
+            if t.loading == p then
+                t.loading = heir
+                land.after_edits(function()
+                    if t.loading == heir then
+                        wake(t)
+                    end
+                end)
+            end
+        else
+            if not t.loading then
+                local data = {}
+                write(t, function(key, text)
+                    data[key] = text
+                end)
+                local world = host.world()
+                kept[world] = kept[world] or {}
+                kept[world][t.name] = { data = data, at = game.time() }
+            end
+            drop(t)
+        end
+    end
 end
 
 return T
