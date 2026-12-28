@@ -1,8 +1,8 @@
 # The game server
 
-One rented computer that keeps a shared Loamhold world open all the time. No
-such computer runs yet, so the game shows
-**Play online** as not available. Once a server runs, set `ONLINE_OPEN` to true in
+One rented computer that keeps a shared Loamhold world open all the time, for
+**Play online** in the main menu. It runs the newest main version, not the beta.
+If the server ever closes, set `ONLINE_OPEN` to false in
 `game/scripts/friends.luau` and release.
 The scripts can look after several games; each runs by itself, with its own
 version, port, password, saves and memory limit.
@@ -27,7 +27,7 @@ version, port, password, saves and memory limit.
    ```sh
    curl -fsSL https://raw.githubusercontent.com/Rffsilva/Loamhold/main/server/setup.sh | sudo bash -s -- loamhold 'the password'
    ```
-3. Point `play.cubiqengine.com` at its IPv4 address: a DNS record of type A, in
+3. Point `loamhold.cubiqengine.com` at its IPv4 address: a DNS record of type A, in
    Cloudflare set to **DNS only** (the grey cloud: the orange one cannot carry the games).
 
 The games are on a few minutes later. Ubuntu's own firewall is taken care of;

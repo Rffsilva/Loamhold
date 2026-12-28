@@ -6,10 +6,10 @@ local M = {}
 
 local PORT = 7800
 local OPEN = "loamhold" -- the key when there is no password: every Loamhold knows it
-local ONLINE = "play.cubiqengine.com:7800" -- the server that is always on (server/README.md)
+local ONLINE = "loamhold.cubiqengine.com:7800" -- the server that is always on (server/README.md)
 
--- No such server runs yet: the menu shows "Play online" as not available. True brings it back.
-M.ONLINE_OPEN = false
+-- False when no such server runs: the menu then shows "Play online" as not available.
+M.ONLINE_OPEN = true
 
 -- Whoever's computer runs the game: the first one in it. On the server: nobody.
 function M.is_host(p)
