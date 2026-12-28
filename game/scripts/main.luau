@@ -1965,10 +1965,11 @@ end
 local RUIN_SPOTS = { { 44, -58 }, { -106, 46 }, { 4, 112 }, { -126, -118 } } -- from where players start
 
 -- The flattest dry place near a spot.
-local function flat_place(x, z)
+local function flat_place(x, z, rest)
     local best, at
     for r = 0, 4 do
         for a = 0, 7 do
+            rest()
             local cx, cz = math.floor(x + math.cos(a * 0.785) * r * 9), math.floor(z + math.sin(a * 0.785) * r * 9)
             local low, high = math.huge, -math.huge
             for dx = 0, 9, 3 do
@@ -2030,10 +2031,11 @@ end)
 
 ---------------------------------------------------------------- the Hall of Oaths: thirteen weapons, and something to try them on
 
-local function build_hall(sx, sz, found) -- where players start
+local function hall_place(sx, sz, rest) -- where players start
     local best, at
     for r = 22, 46, 8 do
         for a = 0, 11 do
+            rest()
             local cx, cz = math.floor(sx + math.cos(a * 0.5236) * r), math.floor(sz + math.sin(a * 0.5236) * r)
             local low, high = math.huge, -math.huge
             for dx = -9, 9, 6 do
@@ -2048,11 +2050,13 @@ local function build_hall(sx, sz, found) -- where players start
             end
         end
     end
-    at = found.hall or at
+    return at
+end
+
+local function build_hall(at)
     if not at then
         return
     end
-    found.hall = at
     local x, y, z = at[1], at[2], at[3]
     local function box(x0, y0, z0, x1, y1, z1, m)
         land.box({ x = x + x0, y = y + y0, z = z + z0 }, { x = x + x1, y = y + y1, z = z + z1 }, m)
@@ -2089,21 +2093,31 @@ local function build_hall(sx, sz, found) -- where players start
     hall = { pos = { x = x + 0.5, y = y, z = z + 0.5 } }
 end
 
--- Everything a world has that the land itself has not, at its own places.
-function build_world(at)
+-- Where the ruins and the hall of a world go, if that is not known yet. rest(): called often,
+-- may wait for the next tick.
+function find_places(at, rest)
     local sx, sz = at.start[1], at.start[2]
     for i, spot in RUIN_SPOTS do
-        local place = at.found["ruin" .. i]
         for far = 1, 3, 0.25 do
             local x, z = sx + spot[1] * far, sz + spot[2] * far
-            place = place or (not on_site(at, x, z) and flat_place(x, z) or nil)
+            if not at.found["ruin" .. i] and not on_site(at, x, z) then
+                at.found["ruin" .. i] = flat_place(x, z, rest)
+            end
         end
+    end
+    at.found.hall = at.found.hall or hall_place(sx, sz, rest)
+end
+
+-- Everything a world has that the land itself has not, at its own places.
+function build_world(at)
+    find_places(at, function() end)
+    for i in RUIN_SPOTS do
+        local place = at.found["ruin" .. i]
         if place then
-            at.found["ruin" .. i] = place
             build_ruin(i, place)
         end
     end
-    build_hall(sx, sz, at.found)
+    build_hall(at.found.hall)
     bosses.place(at)
     city.place(at, ground_at)
     nodes.on = true
@@ -3729,7 +3743,7 @@ function pause(p)
 end
 
 worlds.setup({
-    build = build_world, clear = clear_world, enter = enter_world, leave = leave_world, back = to_title, ground = ground_at,
+    find = find_places, build = build_world, clear = clear_world, enter = enter_world, leave = leave_world, back = to_title, ground = ground_at,
     day = function()
         return day
     end,

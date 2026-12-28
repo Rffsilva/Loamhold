@@ -71,9 +71,28 @@ local function go_in(p, hero, first)
     main.enter(p, hero, first)
 end
 
+-- Opening a world is too much for one tick, and what runs over its time is cut short: first its
+-- places are looked for, a bit each tick; then it is built; and going in has a tick of its own,
+-- so that it happens whatever became of the rest.
+local opening = false
+
 function M.play(p, slot)
     if inside[p] or busy[p] then
         return false
+    elseif opening then -- by someone else: after them
+        busy[p] = true
+        local function wait()
+            if opening then
+                game.after(0, wait)
+                return
+            end
+            busy[p] = nil
+            if game.entity(p) and not M.play(p, slot) then
+                main.back(p)
+            end
+        end
+        game.after(0, wait)
+        return true
     elseif cur and next(inside) then
         go_in(p, M.hero(p), false)
         return true
@@ -91,13 +110,51 @@ function M.play(p, slot)
         at.found = {}
         known[w.uid] = at
     end
+    busy[p], opening = true, true
+    local job = coroutine.create(function()
+        main.find(at, function()
+            if game.time_left() < 25 then
+                coroutine.yield()
+            end
+        end)
+    end)
+    local function enter()
+        busy[p], opening = nil, false
+        if game.entity(p) then
+            go_in(p, w.hero, true)
+        else -- gone meanwhile
+            cur = nil
+            saves.use(nil)
+            main.clear()
+        end
+    end
+    local function open()
+        local ok, err = coroutine.resume(job)
+        if ok and coroutine.status(job) ~= "dead" then
+            game.after(0, open)
+            return
+        end
+        game.after(0, function()
+            game.after(0, enter)
+            M.open(p, w, slot, at)
+        end)
+        if not ok then
+            error(err) -- (it opens all the same: main.build looks for what is missing)
+        end
+    end
+    open()
+    return true
+end
+
+function M.open(p, w, slot, at)
+    if not game.entity(p) then
+        return
+    end
     cur = { uid = w.uid, slot = slot, name = w.name, land = w.land, seed = w.seed, hard = lands.HARD[w.hard] or lands.HARD.normal, at = at, owner = p, key = if on_server then w.uid else game.entity(p).name .. "/" .. w.uid }
     game.set_data(p, "me_last", slot)
     game.set_data(p, "me_hero", w.hero)
     saves.use(w.uid)
     main.build(at)
-    go_in(p, w.hero, true)
-    return true
 end
 
 -- spec: name, land, hard, seed_text, hero. Returns false when the list is full.
