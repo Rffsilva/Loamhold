@@ -36,6 +36,7 @@ local TAN = math.tan(math.rad(FOV / 2)) -- half the screen's width, one metre aw
 local UP = { 15, 20, 26, 33, 41, 50 } -- heights the wheel goes through
 local EDGE = 0.006 -- this close to the screen's edge (of its width or height) the mouse pushes the view
 local TURN_TIME = 0.3
+local PULL_X, PULL_Y = 0.008, 0.012 -- of the screen: a mouse that went further with a button down pulls, it does not click
 local TAPS = 0.21 -- seconds: presses of one key closer than this are taps, not the first repeat
 local CONFIRM = 2 -- seconds a key must have been quiet to say yes: longer than any keyboard waits to repeat
 local GREEN, AMBER, RED = "#8CFF6A", "#FFD95E", "#FF5A4A"
@@ -141,6 +142,7 @@ end
 -- Straight to another place. The camera is held there by itself while the
 -- player's body follows, so that both change in the same picture.
 local function jump(v, at)
+    v.grab = nil
     v.vx, v.vz = 0, 0
     motion(v, 0, 0, 0)
     v.at = eye_over(v, at)
@@ -188,7 +190,7 @@ local function on_screen(v, from, e)
 end
 
 local function turn(v, way)
-    if v.turning then
+    if v.turning or (v.grab and v.grab.land) then
         return
     end
     v.turning = { from = v.yaw, to = v.yaw + 45 * way, at = focus(v), since = game.time(), up = game.entity(v.p).pos.y + v.eye }
@@ -262,22 +264,65 @@ local function pushed(v, now)
     if not at then
         return 0, 0, 0
     end
-    if v.mid and at.buttons.middle and now - v.ptr_at >= 0.25 then
-        return 0, 0, 0 -- let go outside the window, maybe
-    elseif v.mid and at.buttons.middle then
-        -- pulled with the middle button: the further, the faster
-        a, r = v.mid.y - at.y, (at.x - v.mid.x) * TAN / v.tv
-        hard = math.min(1.6, math.max(0, math.sqrt(a * a + r * r) - 0.02) * 6)
-    elseif not v.box and now - v.ptr_at < 0.25 and now > v.since + 0.6 then
+    if not v.box and now - v.ptr_at < 0.25 and now > v.since + 0.6 then
         -- (the pointer speaks up every tick while the view moves; silent, it left the window)
         a = if at.y < EDGE then 1 elseif at.y > 1 - EDGE then -1 else 0
         r = if at.x < EDGE then -1 elseif at.x > 1 - EDGE then 1 else 0
+        if a == 0 and r == 0 then
+            v.pulled = nil
+        elseif v.pulled then
+            return 0, 0, 0 -- a pull ended at the edge: not straight back again
+        end
     end
     return a, r, hard
 end
 
 local function ease(from, to, step)
     return if from < to then math.min(to, from + step) else math.max(to, from - step)
+end
+
+-- The right (or middle) button took hold of the land: it stays under the
+-- pointer, so the view goes exactly as far as the hand does. The camera is
+-- told its place every tick, which the player's machine draws smoothly; the
+-- body, which decides what is loaded, comes along.
+local function pull(v, now, dt)
+    local g, at = v.grab, v.ptr
+    local function ray(x, y)
+        local across, up = (x * 2 - 1) * TAN, (1 - y * 2) * v.tv
+        local f, r, u = v.f, v.r, v.u
+        return f.x + r.x * across + u.x * up, math.min(-0.12, f.y + u.y * up), f.z + r.z * across + u.z * up
+    end
+    local x, y, z = ray(at.x, at.y)
+    if not g.land then
+        local eye = at.from
+        local over = at.point and at.point.y -- what is under the pointer: the ground, a roof, a tree
+        local high = if over and over < eye.y - 6 then over else v.level
+        local k = (high - eye.y) / y
+        g.land = { x = eye.x + x * k, y = high, z = eye.z + z * k }
+        g.up = eye.y
+        v.zooming = nil
+        motion(v, 0, 0, 0)
+    end
+    v.vx, v.vz = 0, 0
+    v.level = ease(v.level, v.want, 5 * dt)
+    g.up += (v.level + UP[v.up] - g.up) * math.min(1, 7 * dt)
+    local k = (g.land.y - g.up) / y
+    local eye = { x = g.land.x - x * k, y = g.up, z = g.land.z - z * k }
+    -- not away from the town
+    local far = (v.level - eye.y) / v.f.y
+    local ox, oz = eye.x + v.f.x * far - v.home.x, eye.z + v.f.z * far - v.home.z
+    local out = math.sqrt(ox * ox + oz * oz)
+    if out > v.reach then
+        eye.x -= ox * (1 - v.reach / out)
+        eye.z -= oz * (1 - v.reach / out)
+    end
+    v.held_till = now + 0.2
+    if v.at and math.abs(v.at.x - eye.x) + math.abs(v.at.y - eye.y) + math.abs(v.at.z - eye.z) < 1e-3 then
+        return
+    end
+    v.at = eye
+    camera(v)
+    game.move(v.p, { x = eye.x, y = eye.y - v.eye, z = eye.z })
 end
 
 -- One tick of the view. Holding a key gives one steady speed: the player's own
@@ -298,6 +343,10 @@ local function fly(v, now, dt)
             game.move(v.p, { x = v.at.x, y = v.at.y - v.eye, z = v.at.z })
         end
         camera(v)
+        return
+    end
+    if v.grab and v.grab.pulls then
+        pull(v, now, dt)
         return
     end
     if v.at then
@@ -358,7 +407,8 @@ local function land_level(v)
     local at = focus(v)
     local sum, n = 0, 0
     for _, q in { { 0, 0 }, { 9, 0 }, { -9, 0 }, { 0, 9 }, { 0, -9 } } do
-        local y = game.ground(at.x + q[1], at.z + q[2])
+        local b = town.building_at(at.x + q[1], at.z + q[2])
+        local y = if b then b.y else nodes.ground(at.x + q[1], at.z + q[2])
         if y then
             sum += math.max(0, y)
             n += 1
@@ -407,6 +457,65 @@ local function mark(v)
             local q = { x = rally.pos.x, y = rally.pos.y + 0.2, z = rally.pos.z }
             table.insert(v.marks, game.ring(q, 0.9, { color = AMBER, size = 5, seconds = 0, player = v.p }))
             table.insert(v.marks, game.beam({ x = m.x, y = m.y + 0.3, z = m.z }, q, { color = "#FFD95E90", size = 2, seconds = 0, player = v.p }))
+        end
+    end
+end
+
+-- What is ordered and not built yet stays drawn in its place, over trees and
+-- hills: blue while it waits, amber once somebody works on it. While a wall or
+-- gate is being placed the walls that stand shine too, so that they can be joined.
+local PLANNED, BEGUN, STANDS = "#5FD0FF", "#FFC23D", "#FFFFFF"
+
+local function draw_plans(v)
+    local joins = v.place == "wall" or v.place == "gate"
+    local list, key = {}, {}
+    for _, b in v.t.builds do
+        local color = if not b.done then (if b.prog > 0 then BEGUN else PLANNED) elseif joins and b.len then STANDS else nil
+        if color then
+            table.insert(list, { b, color })
+            table.insert(key, b.kind .. b.x .. "," .. b.z .. "," .. (b.len or 0) .. color)
+        end
+    end
+    local now = table.concat(key, " ")
+    if now == v.planned then
+        return
+    end
+    v.planned = now
+    wipe(v.plans)
+    local function line(color, size, x0, y0, z0, x1, y1, z1)
+        table.insert(v.plans, game.beam({ x = x0, y = y0, z = z0 }, { x = x1, y = y1, z = z1 }, { color = color, size = size, seconds = 0, player = v.p }))
+    end
+    for _, q in list do
+        local b, color = q[1], q[2]
+        if b.len then
+            -- a broad line along it, on the ground (on top, where it stands), up and down with the land
+            local along = b.turn == 0
+            local up = if b.done then 3.1 else 0.15
+            local from = 1
+            for k = 1, b.len do
+                local y = b.ys and b.ys[k] or b.y
+                if k == b.len or (b.ys and b.ys[k + 1] or b.y) ~= y then
+                    -- its two sides, and a broad pale middle
+                    for side, size in { [0] = 5, [0.5] = 14, [1] = 5 } do
+                        local c = if side == 0.5 then color .. "70" else color
+                        if along then
+                            line(c, size, b.x + from - 1, y + up, b.z + side, b.x + k, y + up, b.z + side)
+                        else
+                            line(c, size, b.x + side, y + up, b.z + from - 1, b.x + side, y + up, b.z + k)
+                        end
+                    end
+                    from = k + 1
+                end
+            end
+        else
+            local d, y = B[b.kind].size, b.y + 0.15
+            local x, z = b.x, b.z
+            line(color, 6, x, y, z, x + d, y, z)
+            line(color, 6, x + d, y, z, x + d, y, z + d)
+            line(color, 6, x + d, y, z + d, x, y, z + d)
+            line(color, 6, x, y, z + d, x, y, z)
+            line(color, 2, x, y, z, x + d, y, z + d)
+            line(color, 2, x + d, y, z, x, y, z + d)
         end
     end
 end
@@ -668,7 +777,7 @@ function O.open(p, t)
     local aim, eye = game.aim(p)
     local yaw = if aim and math.abs(aim.x) + math.abs(aim.z) > 0.05 then math.round(math.deg(math.atan2(aim.z, aim.x)) / 45) * 45 else 0
     local v = {
-        p = p, t = t, from = { x = e.pos.x, y = e.pos.y, z = e.pos.z }, since = game.time(), units = {}, marks = {}, ghost = {}, lines = {},
+        p = p, t = t, from = { x = e.pos.x, y = e.pos.y, z = e.pos.z }, since = game.time(), units = {}, marks = {}, ghost = {}, lines = {}, plans = {},
         home = m, up = 3, yaw = yaw, level = m.y, want = m.y, eye = if eye then eye.y - e.pos.y else 1.62, tv = TAN * 9 / 16, vx = 0, vz = 0,
         keys = {}, down = {}, presses = {}, did = {}, wait = 0.55, long = 1,
     }
@@ -702,6 +811,7 @@ function O.forget(p)
         wipe(v.marks)
         wipe(v.ghost)
         wipe(v.lines)
+        wipe(v.plans)
         views[p] = nil
     end
 end
@@ -738,7 +848,7 @@ game.every(0.25, function()
                 end
             end
         end
-        if not v.turning and not v.at then
+        if not v.turning and (not v.at or v.grab) then
             land_level(v)
         end
         -- who was lost is not selected any more
@@ -1277,18 +1387,27 @@ game.on("pointer", function(p, at)
                 put(v, at)
                 v.pulling = v.corner
             end
-        elseif at.button == "right" then
-            right_click(v, at)
-        elseif at.button == "middle" then
-            v.mid = { x = at.x, y = at.y }
+        elseif not v.grab then
+            -- right: an order, or the land in hand; which one shows when it moves or is let go
+            v.grab = { button = at.button, at = at }
         end
     elseif at.phase == "drag" then
+        local g = v.grab
+        if g and not at.buttons[g.button] then
+            v.grab = nil -- let go outside the window
+        elseif g and not g.pulls and not v.turning then
+            g.pulls = math.abs(at.x - g.at.x) > PULL_X or math.abs(at.y - g.at.y) > PULL_Y
+        end
         local a = v.press
         if a and at.buttons.left and not v.place and not v.box then
-            v.box = math.abs(at.x - a.x) > 0.008 or math.abs(at.y - a.y) > 0.012 or nil
+            v.box = math.abs(at.x - a.x) > PULL_X or math.abs(at.y - a.y) > PULL_Y or nil
         end
-    elseif at.phase == "release" and at.button == "middle" then
-        v.mid = nil
+    elseif at.phase == "release" and v.grab and at.button == v.grab.button then
+        local g = v.grab
+        v.grab, v.pulled = nil, g.pulls
+        if not g.pulls and g.button == "right" and math.abs(at.x - g.at.x) <= PULL_X and math.abs(at.y - g.at.y) <= PULL_Y then
+            right_click(v, g.at) -- (where it was pressed: the view may have moved since)
+        end
     elseif at.phase == "release" and at.button == "left" and v.press then
         local a, box, pulling = v.press, v.box, v.pulling
         v.press, v.box, v.pulling = nil, nil, nil
@@ -1297,13 +1416,13 @@ game.on("pointer", function(p, at)
             if not pulling or (pos and kit.dist(pos, pulling) > 1.5) then
                 put(v, at)
             end
-        elseif box or math.abs(at.x - a.x) > 0.008 or math.abs(at.y - a.y) > 0.012 then
+        elseif box or math.abs(at.x - a.x) > PULL_X or math.abs(at.y - a.y) > PULL_Y then
             box_select(v, a, at)
         else
             left_click(v, at)
         end
     elseif at.phase == "move" then
-        v.press, v.box, v.mid, v.pulling = nil, nil, nil, nil -- let go outside the window
+        v.press, v.box, v.grab, v.pulling = nil, nil, nil, nil -- let go outside the window
     end
 end)
 
@@ -1522,6 +1641,7 @@ game.on("tick", function(dt)
         if views[p] then
             fly(v, now, dt)
             preview(v)
+            draw_plans(v)
             if v.box or #v.lines > 0 then
                 draw_box(v)
             end

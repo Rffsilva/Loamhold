@@ -10,7 +10,7 @@ down for ore, and get home before dark.
 | W A S D, Space, Shift | Walk, jump, run |
 | Left click (hold) | Your tool: mine, hit, draw the bow, till |
 | Right click (hold) | The thing chosen on the bar: place, eat, throw, put on armour. Also opens things |
-| Tab | Change between your two tools |
+| G (or Tab) | Change between your two tools |
 | X | Bare hands, and back to the tool |
 | 1 to 9, wheel | Choose a thing on the bar; the number of a tool takes it in your hand |
 | 1 to 5, with a class weapon out | Its five skills |
@@ -24,7 +24,7 @@ down for ore, and get home before dark.
 ## Tools: two at a time
 
 Beside the bar are two tool slots. Any pick, axe, shovel, sword, bow, hoe,
-maul or class weapon goes in them, two at most, and Tab changes which one is
+maul or class weapon goes in them, two at most, and G changes which one is
 out. The one that is out is how you play right now:
 
 - **No tool, or a tool to work with**: the bar is your nine things. The tool
@@ -130,9 +130,10 @@ list of the keys shows; F1 or "All keys" brings it back.
 | Left click | Choose a person (twice: everyone like them in view) or a building; on open ground: nobody |
 | Pull a box with the left button | Choose everyone in it (soldiers and villagers together: the soldiers) |
 | Shift + click or box | Add people, or take them out |
-| Right click | Send them: a tree, berry bush, boulder or gold to gather, a building to work on or mend, a place to work, a raider to fight, or just there, in rows |
+| Right click (without pulling) | Send them: a tree, berry bush, boulder or gold to gather, a building to work on or mend, a place to work, a raider to fight, or just there, in rows |
 | Right click, with a hall or barracks chosen | Where its new people go |
-| W A S D, arrows, the edge of the screen, the middle button | Move the view |
+| Pull with the right button (or the middle one) | Take hold of the land and move the view with it |
+| W A S D, arrows, the edge of the screen | Move the view |
 | Wheel, Q, R | Change its height, turn it left and right |
 | Ctrl (or Cmd) + 1 to 9 | Make a group; 1 to 9 chooses it, twice goes there |
 | . (dot) | The next villager with nothing to do |
@@ -142,6 +143,10 @@ list of the keys shows; F1 or "All keys" brings it back.
 | Delete, wait 2 seconds, Delete | Tear the chosen building down (or click its button twice) |
 | Esc | Cancel what you are placing, then choose nobody, then back to the table |
 | E | Back to the table |
+
+What you ordered stays drawn on the ground until it is built: blue while it
+waits, amber once somebody works on it. While you place a wall or a gate, the
+walls that stand shine white.
 
 What you are about to build shows as an outline under the mouse: green where
 it may stand, red where it may not (the panel says why). Shift puts down more
@@ -322,7 +327,7 @@ right click. While you hold one:
 |---|---|
 | 1 to 5 | The five skills of its class |
 | Left click (hold) | Its plain strike |
-| Tab, or X | Your other tool, or bare hands |
+| G, or X | Your other tool, or bare hands |
 | E | The inventory shows the skills: point at one to read it |
 
 The practice dummies cannot die; the bell calls three waves of creatures.
