@@ -51,7 +51,7 @@ M.LIST = {
             { { "frugal", "Good foundations", "Town buildings cost 6% less", 5 }, { "quiet", "Quiet nights", "12% chance that a night raid stays away", 5 } },
             { { "loads", "Strong backs", "Villagers carry 3 more each time", 3 }, { "walls", "Thick walls", "Raiders do 20% less to your buildings", 3 } },
         },
-        land = { "Build here (a town building counts 10)", 40 },
+        land = { "Build here (a town house is 10)", 40 },
     },
     {
         id = "explorer", name = "Explorer", color = "#8FD07A", icon = "compass",
