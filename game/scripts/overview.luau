@@ -31,6 +31,7 @@ local combat = require("combat")
 local nodes = require("nodes")
 local town = require("town")
 local walk = require("walk")
+local raid = require("raid")
 local O = {}
 
 local host = {}
@@ -59,7 +60,7 @@ local PAN = { -- control -> name, keys, how far forward and right
     drop = { "left", { "A", "Left" }, 0, -1 },
     inventory = { "right", { "D", "Right" }, 0, 1 },
 }
-local HOTKEYS = { "Z", "X", "C", "V", "B", "N", "M", "J", "K", "L", "O", "P", "I" } -- of the slots in the panel
+local HOTKEYS = { "Z", "X", "C", "V", "B", "N", "M", "J", "K", "L", "O", "P", "I", "U" } -- of the slots in the panel
 local OTHER = {
     { "cancel", { "Escape" } }, { "turn_left", { "Q" } }, { "turn_right", { "R" } }, { "look", { "Space" } }, { "home", { "H" } }, { "idle", { "Period", "Tab" } },
     { "soldiers", { "F" } }, { "workers", { "G" } }, { "raze", { "Delete", "Backspace" } }, { "help", { "F1" } },
@@ -67,6 +68,7 @@ local OTHER = {
 for i, key in HOTKEYS do
     table.insert(OTHER, { "slot" .. i, { key } })
 end
+table.insert(OTHER, { "raid", { "T" } })
 
 local KEYS = { forward = false, back = false, left = false, right = false, jump = false, run = false, menu = false, interact = "E", own_menu = true, key0 = {}, controls = { dev = "F3" } }
 local CODE = {} -- two numbers (tens and ones) -> what the key does
@@ -418,6 +420,15 @@ end
 
 ---------------------------------------------------------------- what is selected
 
+-- The engine draws at most 256 marks for everybody together. When they are all in use a
+-- line is left out; nothing else stops.
+local function draw(list, fn, ...)
+    local ok, id = pcall(fn, ...)
+    if ok and id then
+        table.insert(list, id)
+    end
+end
+
 local function wipe(list)
     for _, id in list do
         game.unmark(id)
@@ -430,24 +441,46 @@ local function well(u)
     return if k > 0.66 then GREEN elseif k > 0.33 then AMBER else RED
 end
 
+-- Lines between a workplace and the houses that make it faster (or a house and the workplaces
+-- it helps), for a building of a kind at a corner. Returns how much faster, 0 to 1, or how many.
+function O.links(v, list, kind, x, z)
+    local def, n = B[kind], 0
+    if not def.size or (kind ~= "house" and not def.staff) then
+        return 0
+    end
+    for _, o in v.t.builds do
+        local od = B[o.kind]
+        if o.done and (if kind == "house" then od.staff ~= nil else o.kind == "house") then
+            local gap = math.max(math.abs(o.x + od.size / 2 - x - def.size / 2), math.abs(o.z + od.size / 2 - z - def.size / 2)) - (od.size + def.size) / 2
+            if gap <= town.NEARBY.gap and (o.x ~= x or o.z ~= z) then
+                n += 1
+                local m = town.middle_of(o)
+                draw(list, game.beam, { x = m.x, y = m.y + 1, z = m.z }, { x = x + def.size / 2, y = m.y + 1, z = z + def.size / 2 }, { color = "#8CFF6AC0", size = 5, seconds = 0, player = v.p })
+            end
+        end
+    end
+    return if kind == "house" then n else town.nearby(v.t, x, z, def.size)
+end
+
 local function mark(v)
     wipe(v.marks)
     local look = {}
     for _, u in v.units do
         local color = well(u)
         table.insert(look, color)
-        table.insert(v.marks, game.ring(u.id, 0.75, { color = color, size = 5, seconds = 0, player = v.p }))
+        draw(v.marks, game.ring, u.id, 0.75, { color = color, size = 5, seconds = 0, player = v.p })
     end
     v.health = table.concat(look)
     if v.build then
         local m = town.middle_of(v.build)
         local r = if v.build.len then v.build.len / 2 + 0.6 else B[v.build.kind].size * 0.74
-        table.insert(v.marks, game.ring({ x = m.x, y = m.y + 0.3, z = m.z }, r, { color = GREEN, size = 6, seconds = 0, player = v.p }))
+        draw(v.marks, game.ring, { x = m.x, y = m.y + 0.3, z = m.z }, r, { color = GREEN, size = 6, seconds = 0, player = v.p })
+        O.links(v, v.marks, v.build.kind, v.build.x, v.build.z)
         local rally = v.build.rally
         if rally then
             local q = { x = rally.pos.x, y = rally.pos.y + 0.2, z = rally.pos.z }
-            table.insert(v.marks, game.ring(q, 0.9, { color = AMBER, size = 5, seconds = 0, player = v.p }))
-            table.insert(v.marks, game.beam({ x = m.x, y = m.y + 0.3, z = m.z }, q, { color = "#FFD95E90", size = 2, seconds = 0, player = v.p }))
+            draw(v.marks, game.ring, q, 0.9, { color = AMBER, size = 5, seconds = 0, player = v.p })
+            draw(v.marks, game.beam, { x = m.x, y = m.y + 0.3, z = m.z }, q, { color = "#FFD95E90", size = 2, seconds = 0, player = v.p })
         end
     end
 end
@@ -461,7 +494,7 @@ local function draw_plans(v)
     local joins = v.place == "wall" or v.place == "gate"
     local list, key = {}, {}
     for _, b in v.t.builds do
-        local color = if not b.done then (if b.prog > 0 then BEGUN else PLANNED) elseif joins and b.len then STANDS else nil
+        local color = if not b.done then (if b.prog > 0 then BEGUN else PLANNED) elseif b.grow then (if b.grow > 0 then BEGUN else PLANNED) elseif joins and b.len then STANDS else nil
         if color then
             table.insert(list, { b, color })
             table.insert(key, b.kind .. b.x .. "," .. b.z .. "," .. (b.len or 0) .. color)
@@ -474,7 +507,7 @@ local function draw_plans(v)
     v.planned = now
     wipe(v.plans)
     local function line(color, size, x0, y0, z0, x1, y1, z1)
-        table.insert(v.plans, game.beam({ x = x0, y = y0, z = z0 }, { x = x1, y = y1, z = z1 }, { color = color, size = size, seconds = 0, player = v.p }))
+        draw(v.plans, game.beam, { x = x0, y = y0, z = z0 }, { x = x1, y = y1, z = z1 }, { color = color, size = size, seconds = 0, player = v.p })
     end
     for _, q in list do
         local b, color = q[1], q[2]
@@ -511,7 +544,102 @@ local function draw_plans(v)
     end
 end
 
-local function select(v, units, build)
+-- Over each building: what it is, how many of its workers are there, how far the builders are.
+local ROMAN = { "", " II", " III" }
+
+local function tag_of(t, b, now, crew)
+    local def = B[b.kind]
+    if b.len then
+        return nil
+    elseif not b.done then
+        return def.name .. "  " .. (if b.prog > 0 then math.floor(b.prog * 100) .. "%" else "waits for builders"), if b.prog > 0 then BEGUN else PLANNED
+    end
+    local name = def.name .. ROMAN[b.level]
+    if b.hit and now - b.hit < 4 then
+        return name .. "  under attack", RED
+    elseif b.grow then
+        return name .. "  level " .. b.level + 1 .. ": " .. math.floor(b.grow * 100) .. "%", BEGUN
+    elseif b.ore == 0 then
+        return name .. "  empty", "#B0B4BC"
+    elseif def.staff then
+        local n = crew[b] or 0
+        if b.want == 0 then
+            return name .. "  closed", "#B0B4BC"
+        elseif town.room(t, def.makes) < 1 then
+            return name .. "  stores full", AMBER
+        end
+        return name .. "  " .. n .. "/" .. b.want .. (if n < b.want then " workers" else ""), if n < b.want then AMBER else GREEN
+    elseif def.army then
+        local have, want = town.heads(t, def.trains[1]), ({ town.army(t, def.trains[1]) })[2]
+        return name .. "  " .. have .. "/" .. want, if have < want then AMBER else GREEN
+    elseif b.kind == "center" and t.aging then
+        return town.AGES[t.age + 1].name .. " age in " .. math.ceil(t.aging) .. " s", "#FFE9A8"
+    elseif b.queue[1] then
+        return name .. "  +" .. #b.queue, "#FFE9A8"
+    end
+    return nil
+end
+
+local function draw_tags(v)
+    local now, crew, seen = game.time(), {}, {}
+    for _, u in v.t.units do
+        if u.job.type == "staff" then
+            crew[u.job.b] = (crew[u.job.b] or 0) + 1
+        end
+    end
+    for _, b in v.t.builds do
+        local text, color = tag_of(v.t, b, now, crew)
+        if text then
+            seen[b] = true
+            local tag = v.tags[b]
+            if not tag or tag.key ~= text .. color or now > tag.till then
+                if tag then
+                    wipe(tag.ids)
+                end
+                tag = { ids = {}, key = text .. color, till = now + 600 }
+                v.tags[b] = tag
+                local m = town.middle_of(b)
+                local up = if b.kind == "house" then 3 + 3 * b.level else math.min(B[b.kind].tall, 7)
+                draw(tag.ids, game.float_text, { x = m.x, y = b.y + up, z = m.z }, text, { color = color, size = 19, seconds = 3600, rise = 0, height = 0, player = v.p })
+            end
+        end
+    end
+    for b, tag in v.tags do
+        if not seen[b] then
+            wipe(tag.ids)
+            v.tags[b] = nil
+        end
+    end
+end
+
+-- Where raiders come from: an arrow on the land into the town, amber while they gather.
+local function draw_raid(v)
+    local r = v.t.raid
+    local key = r and (r.side .. (if r.at then "a" else "b"))
+    if key == v.raided then
+        return
+    end
+    v.raided = key
+    wipe(v.arrow)
+    if not r then
+        return
+    end
+    local color = if r.at then "#FFC23D" else "#FF4A3A"
+    local a = r.side * math.pi / 4
+    local dx, dz = math.cos(a), math.sin(a)
+    local function at(out, side)
+        local x, z = v.home.x + dx * out - dz * side, v.home.z + dz * out + dx * side
+        return { x = x, y = math.max(v.home.y, nodes.ground(x, z) or 0) + 1, z = z }
+    end
+    for _, side in { -1, 1 } do
+        draw(v.arrow, game.beam, at(34, side), at(17, side), { color = color, size = 9, seconds = 0, player = v.p })
+        draw(v.arrow, game.beam, at(17, side), at(17, side * 3.5), { color = color, size = 9, seconds = 0, player = v.p })
+        draw(v.arrow, game.beam, at(17, side * 3.5), at(12, 0), { color = color, size = 9, seconds = 0, player = v.p })
+    end
+    draw(v.arrow, game.beam, at(34, -1), at(34, 1), { color = color, size = 9, seconds = 0, player = v.p })
+end
+
+local function choose(v, units, build)
     v.units, v.build = units or {}, build
     v.place, v.corner, v.sure = nil, nil, nil
     wipe(v.ghost)
@@ -530,7 +658,7 @@ local function add(v, units, toggle)
             table.remove(out, i)
         end
     end
-    select(v, out)
+    choose(v, out)
 end
 
 local function chosen(v, soldier)
@@ -583,12 +711,28 @@ local function actions(v)
             local u = U[kind]
             table.insert(out, { do_ = "train", arg = kind, icon = u.icon, tip = "Hire a " .. string.lower(u.name) .. "\n" .. town.cost_text(u.cost), dim = not b.done or not town.can_pay(t, u.cost) })
         end
-        if def.army then
-            table.insert(out, { do_ = "army", icon = def.icon, count = b.army, tip = "Soldiers this " .. string.lower(def.name) .. " keeps: " .. b.army .. "\nWho falls is replaced by itself. Click for fewer, after none it is " .. def.army .. " again" })
+        if b.kind == "center" then
+            local a = town.next_age(t)
+            if a then
+                local list = {}
+                for _, r in a.rows do
+                    table.insert(list, (if r[2] then "+ " else "- ") .. r[1])
+                end
+                table.insert(out, { do_ = "age", icon = "t_up", tip = "Become a " .. a.name .. "\n" .. table.concat(list, "\n") .. "\nOpens: " .. a.opens, dim = not a.ready and not t.aging, on = t.aging ~= nil })
+            end
+        end
+        local up = town.up_cost(t, b)
+        if up and not b.grow then
+            table.insert(out, { do_ = "up", icon = "t_up", tip = "Upgrade to level " .. b.level + 1 .. ": " .. town.cost_text(up) .. "\n" .. town.up_brings(b) .. (if town.up_short(t, b) then "\n" .. town.up_short(t, b) else ""), dim = not b.done or town.up_short(t, b) ~= nil })
+        end
+        if def.army or def.staff then
+            local n = b.want or b.army
+            local whom = if def.army then "soldiers" else "workers"
+            table.insert(out, { do_ = "less", icon = "t_less", tip = "Fewer " .. whom .. " here\nNow " .. n .. " wanted", dim = n == 0 })
+            table.insert(out, { do_ = "more", icon = "t_more", tip = "More " .. whom .. " here\nNow " .. n .. " wanted, room for " .. town.amount(b, def.grows), dim = n >= town.amount(b, def.grows) })
         end
         if def.staff then
             local res = def.makes
-            table.insert(out, { do_ = "staff", icon = "t_villager", count = b.want, tip = "Workers wanted here: " .. b.want .. "\nClick for fewer, after none it is " .. def.staff .. " again" })
             table.insert(out, { do_ = "push", arg = res, icon = "t_push", tip = "Work harder on " .. res .. ": " .. town.PUSH.food .. " food\nHalf as much again for " .. town.PUSH.seconds // 60 .. " minutes, from everyone who makes it. One good at a time", dim = t.stock.food < town.PUSH.food, on = town.pushed(t, res) })
         end
         if def.store and b.done then
@@ -612,7 +756,7 @@ local function actions(v)
         table.insert(kinds, town.special(t))
         for _, kind in kinds do
             local def = B[kind]
-            table.insert(out, { do_ = "place", arg = kind, icon = def.icon, tip = def.name .. ": " .. town.cost_text(town.price(t, kind)) .. (if kind == "wall" then " a metre" else "") .. "\n" .. def.about .. (if def.land then "\nWith " .. string.lower(town.TREATS[def.makes].name) .. ", " .. town.TREATS[def.makes].does else ""), dim = not town.can_pay(t, town.price(t, kind)), on = v.place == kind })
+            table.insert(out, { do_ = "place", arg = kind, icon = def.icon, tip = def.name .. ": " .. town.cost_text(town.price(t, kind)) .. (if kind == "wall" then " a metre" else "") .. "\n" .. def.about .. (if def.land then "\nWith " .. string.lower(town.TREATS[def.makes].name) .. ", " .. town.TREATS[def.makes].does else "") .. (if town.locked(t, kind) then "\n" .. town.locked(t, kind) else ""), dim = town.locked(t, kind) ~= nil or not town.can_pay(t, town.price(t, kind)), on = v.place == kind })
         end
         if #v.units > 0 then
             local free = waiting(v)
@@ -622,40 +766,69 @@ local function actions(v)
     return out
 end
 
+-- Two lines of the panel at most: broken between words.
+local function fold(text)
+    if #text <= 62 then
+        return text
+    end
+    local at = 62
+    while at > 20 and string.sub(text, at, at) ~= " " do
+        at -= 1
+    end
+    return string.sub(text, 1, at - 1) .. "\n" .. string.sub(text, at + 1)
+end
+
 -- What would help the town most now.
 local function next_step(t)
-    local have, soldiers, busy, wall = {}, 0, 0, false
+    local have, soldiers, busy, idle, posts = {}, 0, 0, 0, 0
     for _, b in t.builds do
         have[b.kind] = true
+        posts += if b.done and b.want and b.ore ~= 0 then b.want else 0
     end
     for _, u in t.units do
         soldiers += if u.def.soldier then 1 else 0
         busy += if u.job.type ~= "idle" then 1 else 0
+        idle += if u.job.type == "idle" and not u.def.soldier then 1 else 0
+        posts -= if u.job.type == "staff" then 1 else 0
     end
-    if busy == 0 and #t.units > 0 then
+    local a = town.next_age(t)
+    if busy == 0 and #t.units > 0 and not have.house and not have.camp then
         return "Pull a box over your villagers, then right click a tree, a bush or a rock"
-    elseif town.heads(t, "villager") >= town.homes(t) then
-        return "No room for more people: build houses"
-    elseif #t.units < 6 and t.stock.food >= 50 then
-        return "Click the town center to hire more villagers"
-    elseif not have.farm then
-        return "Berries run out: build a farm. Villagers go and work there by themselves"
-    elseif not have.camp or not have.quarry then
-        return "A woodcutters' camp and a quarry bring in wood and stone by themselves"
-    elseif town.special(t) and not have[town.special(t)] and soldiers > 0 then
-        local def = B[town.special(t)]
-        return "Only this land has a " .. string.lower(def.name) .. ". With " .. string.lower(town.TREATS[def.makes].name) .. ", " .. town.TREATS[def.makes].does
-    elseif not have.barracks and not have.range then
-        return "Raiders come at night: build a barracks"
-    elseif soldiers == 0 then
-        return "No soldiers yet: they need food, stone and coal, or wood for bows"
-    elseif not have.wall then
-        return "Walls keep raiders out. Put gates in them for your people"
+    elseif a and a.ready and not t.aging then
+        return "Everything is ready: press the button on the left to become a " .. a.name
+    elseif idle >= 3 and posts <= 0 then
+        return idle .. " villagers have no work: build or upgrade a workplace, or press the dot and right click a tree"
+    elseif posts > 0 and idle == 0 and town.heads(t, "villager") < town.homes(t) then
+        return "Work for " .. posts .. (if posts == 1 then " more villager" else " more villagers") .. ": hire them at the town center"
+    elseif town.heads(t, "villager") >= town.homes(t) and town.homes(t) < 40 then
+        return "No room for more people: build or upgrade houses. Close to workplaces they make them faster"
     end
     for _, res in town.KINDS do
         if town.room(t, res) < 1 then
             return "The warehouses are full of " .. res .. ": use it, or build another one"
         end
+    end
+    if #t.units < 6 and t.stock.food >= 50 then
+        return "Click the town center to hire more villagers"
+    elseif not have.farm then
+        return "Berries run out: build a farm. Villagers go and work there by themselves"
+    elseif not have.camp then
+        return "A woodcutter camp brings in wood by itself"
+    elseif t.age >= 2 and not have.quarry then
+        return "A quarry brings in stone by itself: you need it for walls, upgrades and the next age"
+    elseif t.age >= 2 and not have.goldmine then
+        return "Gold comes from gold mines. They stand on gold rocks: choose the mine to see where some are"
+    elseif t.age >= 2 and not have.barracks and not have.range then
+        return "Raiders come at night: build an archery range"
+    elseif t.age >= 3 and town.special(t) and not have[town.special(t)] then
+        local def = B[town.special(t)]
+        return "Only this land has a " .. string.lower(def.name) .. ". With " .. string.lower(town.TREATS[def.makes].name) .. ", " .. town.TREATS[def.makes].does
+    elseif t.age >= 2 and soldiers == 0 then
+        return "No soldiers yet: they need food, and wood for bows, or stone and coal"
+    elseif t.age >= 2 and not have.wall then
+        return "Walls keep raiders out. Put gates in them for your people"
+    elseif a then
+        return "On the left: what your town needs to become a " .. a.name
     end
     return "Pull a box over people to choose them. Right click: send them"
 end
@@ -665,14 +838,14 @@ local function info(v)
     if v.place == "wall" then
         return "Stone wall", v.why or (if v.corner then v.long .. " m, " .. v.long * 3 .. " stone. Click where it ends. Right click: done" else "Press where it starts and pull to where it ends")
     elseif v.place then
-        return B[v.place].name, v.why or "Click where it goes. Shift: more than one. Right click: cancel"
+        return B[v.place].name, v.why or v.good or "Click where it goes. Shift: more than one. Right click: cancel"
     end
     local b = v.build
     if b then
         local def = B[b.kind]
         local line
-        if not b.done then
-            line = if b.prog == 0 then "Waiting for a builder" else "Being built: " .. math.floor(b.prog * 100) .. "%"
+        if not b.done or b.grow then
+            line = if b.grow then "Builders are at work on level " .. b.level + 1 .. ": " .. math.floor(b.grow * 100) .. "%" elseif b.prog == 0 then "Waiting for a builder" else "Being built: " .. math.floor(b.prog * 100) .. "%"
         elseif b.queue[1] then
             line = "Training: " .. string.lower(U[b.queue[1]].name) .. ", " .. math.ceil(b.left) .. " s" .. (if #b.queue > 1 then " (" .. #b.queue - 1 .. " more waiting)" else "")
         elseif def.army then
@@ -683,11 +856,16 @@ local function info(v)
         elseif def.trains then
             line = "Right click the ground: where new people go"
         elseif def.staff then
-            line = #town.staff(t, b) .. " of " .. b.want .. " " .. def.who .. ". " .. (if town.room(t, def.makes) < 1 then "They rest: the warehouses are full" elseif town.pushed(t, def.makes) then "Working hard: " .. math.ceil(t.push.till - game.time()) .. " s" elseif b.want == 0 then "Closed" else "They come by themselves")
+            line = #town.staff(t, b) .. " of " .. b.want .. " " .. def.who .. ". " .. (if town.room(t, def.makes) < 1 then "They rest: the warehouses are full" elseif town.pushed(t, def.makes) then "Working hard: " .. math.ceil(t.push.till - game.time()) .. " s" elseif b.want == 0 then "Closed" elseif #town.staff(t, b) < b.want then "Hire more: they come by themselves" else "All at work")
+            local near = town.nearby(t, b.x, b.z, def.size)
+            line ..= if near > 0 then ". Houses close by: " .. math.floor(near * 100 + 0.5) .. "% faster" else ". A house close by would make it faster"
+            if b.ore then
+                line = b.ore .. " gold left in the rocks. " .. line
+            end
         else
             line = def.about
         end
-        return def.name .. "   " .. math.ceil(b.hp) .. " / " .. b.max, line
+        return def.name .. (if def.grows then ", level " .. b.level else "") .. "   " .. math.ceil(b.hp) .. " / " .. b.max, line
     elseif #v.units == 1 then
         local u = v.units[1]
         return u.def.name .. "   " .. math.ceil(health.get(u.id)) .. " / " .. u.def.hp, "Is " .. doing(u) .. (if u.carry and u.carry.n > 0 then ", carries " .. u.carry.n .. " " .. u.carry.res else "")
@@ -704,15 +882,32 @@ local function info(v)
         end
         return table.concat(parts, ", "), "Right click: send them there, to work, to build or to fight"
     end
-    return town.title(t) .. "   a raid now: " .. town.raiders(t) .. " raiders", next_step(t)
+    return town.title(t) .. ", a " .. town.AGES[t.age].name, next_step(t)
 end
 
 function O.show(v)
     local p, t = v.p, v.t
     local treats = {}
+    local income, crew, posts = town.income(t), {}, {}
+    for _, b in t.builds do
+        local res = B[b.kind].makes
+        if res and b.done and b.ore ~= 0 then
+            posts[res] = (posts[res] or 0) + b.want
+        end
+    end
+    for _, u in t.units do
+        local res = if u.job.type == "staff" then B[u.job.b.kind].makes elseif u.job.type == "gather" then u.job.res else nil
+        if res then
+            crew[res] = (crew[res] or 0) + 1
+        end
+    end
     for i, k in town.KINDS do
         if i <= town.BASICS then
             game.ui_set(p, "t_" .. k, math.floor(t.stock[k]) .. " / " .. town.cap(t))
+            game.ui_set(p, "tc_" .. k, if town.room(t, k) < 1 then AMBER else "#FFFFFF")
+            local n, of = crew[k] or 0, posts[k] or 0
+            game.ui_set(p, "tr_" .. k, "+" .. (income[k] or 0) .. "/min  " .. n .. (if of > 0 then "/" .. math.max(of, n) else "") .. " at work")
+            game.ui_set(p, "tq_" .. k, if n < of then AMBER elseif n > 0 then "#A8E898" else "#9A9AA4")
         elseif t.stock[k] >= 1 then
             table.insert(treats, town.TREATS[k].name .. " " .. math.floor(t.stock[k]))
         end
@@ -728,7 +923,16 @@ function O.show(v)
     end
     local homes = town.homes(t)
     game.ui_set(p, "t_pop", #t.units - soldiers .. " / " .. homes)
-    game.ui_set(p, "t_idle", if idle > 0 then idle .. " idle: press . (dot)" else nil)
+    game.ui_set(p, "t_idle", if idle > 0 then "Choose " .. idle .. " idle (dot)" else nil)
+    game.ui_set(p, "t_popq", if #t.units - soldiers >= homes then "homes full" else homes - #t.units + soldiers .. " more fit")
+    local a = town.next_age(t)
+    game.ui_set(p, "t_age", if t.aging then town.AGES[t.age + 1].name .. " age in " .. math.ceil(t.aging) .. " s" elseif a then "Next age: " .. a.name else nil)
+    for i = 1, 8 do
+        local r = a and not t.aging and a.rows[i]
+        game.ui_set(p, "t_g" .. i, if r then r[1] else nil)
+        game.ui_set(p, "t_gc" .. i, if r then (if r[2] then GREEN else "#E8E8EC") else nil)
+    end
+    game.ui_set(p, "t_agego", a ~= nil and a.ready and not t.aging or nil)
     game.ui_set(p, "t_night", host.clock())
     local groups = {}
     for i = 1, 9 do
@@ -743,7 +947,7 @@ function O.show(v)
     game.ui_set(p, "t_groups", if #groups > 0 then "Groups  " .. table.concat(groups, "   ") else nil)
     local title, line = info(v)
     game.ui_set(p, "t_title", title)
-    game.ui_set(p, "t_line", line)
+    game.ui_set(p, "t_line", fold(line))
     v.acts = actions(v)
     for i = 1, #HOTKEYS do
         local a = v.acts[i]
@@ -768,8 +972,8 @@ function O.open(p, t)
     local aim, eye = game.aim(p)
     local yaw = if aim and math.abs(aim.x) + math.abs(aim.z) > 0.05 then math.round(math.deg(math.atan2(aim.z, aim.x)) / 45) * 45 else 0
     local v = {
-        p = p, t = t, from = { x = e.pos.x, y = e.pos.y, z = e.pos.z }, since = game.time(), units = {}, marks = {}, ghost = {}, lines = {}, plans = {}, foes = {},
-        home = m, up = 3, yaw = yaw, level = m.y, want = m.y, eye = if eye then eye.y - e.pos.y else 1.62, tv = TAN * 9 / 16, vx = 0, vz = 0,
+        p = p, t = t, from = { x = e.pos.x, y = e.pos.y, z = e.pos.z }, since = game.time(), units = {}, marks = {}, ghost = {}, lines = {}, plans = {}, foes = {}, tags = {}, arrow = {},
+        home = m, up = 4, yaw = yaw, level = m.y, want = m.y, eye = if eye then eye.y - e.pos.y else 1.62, tv = TAN * 9 / 16, vx = 0, vz = 0,
         keys = {}, down = {}, heard = {}, presses = {}, did = {}, wait = 0.55, long = 1,
     }
     v.f, v.r, v.u = basis(yaw)
@@ -808,6 +1012,13 @@ function O.forget(p)
         wipe(v.ghost)
         wipe(v.lines)
         wipe(v.plans)
+        wipe(v.arrow)
+        if v.lamp then
+            game.unmark(v.lamp)
+        end
+        for _, tag in v.tags do
+            wipe(tag.ids)
+        end
         for _, ring in v.foes do
             game.unmark(ring)
         end
@@ -848,7 +1059,11 @@ game.every(0.25, function()
                 if e and me and n < 40 and kit.dist(e.pos, me.pos) < 90 and e.pos.y > (walk.height(math.floor(e.pos.x), math.floor(e.pos.z)) or 0) - 2 then
                     n += 1
                     near[id] = true
-                    v.foes[id] = v.foes[id] or game.ring(id, 0.9, { color = "#FF4A3A", size = 5, seconds = 0, player = v.p })
+                    if not v.foes[id] then
+                        local one = {}
+                        draw(one, game.ring, id, 0.9, { color = "#FF4A3A", size = 5, seconds = 0, player = v.p })
+                        v.foes[id] = one[1]
+                    end
                 end
             end
         end
@@ -861,6 +1076,19 @@ game.every(0.25, function()
         if not v.at or v.grab then
             land_level(v)
         end
+        draw_tags(v)
+        draw_raid(v)
+        -- a soft light over the town at night: whoever looks down has to see
+        local hour = game.time_of_day() or 12
+        local dark = hour >= 19 or hour < 5.5
+        if dark and not v.lamp then
+            local one = {}
+            draw(one, game.light, { x = v.home.x, y = v.home.y + 26, z = v.home.z }, 70, { color = "#C8D4FF", strength = 1.1, seconds = 0, player = v.p })
+            v.lamp = one[1]
+        elseif v.lamp and not dark then
+            game.unmark(v.lamp)
+            v.lamp = nil
+        end
         -- who was lost is not selected any more
         local left = {}
         for _, u in v.units do
@@ -869,7 +1097,7 @@ game.every(0.25, function()
             end
         end
         if #left ~= #v.units or (v.build and v.build.gone) then
-            select(v, left, if v.build and v.build.gone then nil else v.build)
+            choose(v, left, if v.build and v.build.gone then nil else v.build)
         else
             local look = {}
             for _, u in v.units do
@@ -980,9 +1208,9 @@ local function frame(v, q, color)
     local c = { { x0, z0 }, { x1, z0 }, { x1, z1 }, { x0, z1 } }
     for i = 1, 4 do
         local a, b = c[i], c[i % 4 + 1]
-        table.insert(v.ghost, game.beam({ x = a[1], y = y, z = a[2] }, { x = b[1], y = y, z = b[2] }, { color = color, size = 5, seconds = 0, player = v.p }))
-        table.insert(v.ghost, game.beam({ x = a[1], y = top, z = a[2] }, { x = b[1], y = top, z = b[2] }, { color = color .. "A0", size = 2, seconds = 0, player = v.p }))
-        table.insert(v.ghost, game.beam({ x = a[1], y = y, z = a[2] }, { x = a[1], y = top, z = a[2] }, { color = color .. "A0", size = 2, seconds = 0, player = v.p }))
+        draw(v.ghost, game.beam, { x = a[1], y = y, z = a[2] }, { x = b[1], y = y, z = b[2] }, { color = color, size = 5, seconds = 0, player = v.p })
+        draw(v.ghost, game.beam, { x = a[1], y = top, z = a[2] }, { x = b[1], y = top, z = b[2] }, { color = color .. "A0", size = 2, seconds = 0, player = v.p })
+        draw(v.ghost, game.beam, { x = a[1], y = y, z = a[2] }, { x = a[1], y = top, z = a[2] }, { color = color .. "A0", size = 2, seconds = 0, player = v.p })
     end
 end
 
@@ -1010,7 +1238,7 @@ local function preview(v)
     end
     v.cell, v.drawn = cell, now
     wipe(v.ghost)
-    local why
+    local why, good
     if v.place == "wall" then
         local runs
         runs, v.long, why = town.wall_outline(v.t, v.corner or pos, pos)
@@ -1023,12 +1251,34 @@ local function preview(v)
             end
         end
     else
-        local q
-        q, why = town.outline(v.t, v.place, pos)
+        local q, bad, rocks
+        q, why, bad, rocks = town.outline(v.t, v.place, pos)
         frame(v, q, if why then RED else GREEN)
+        if bad then -- what is in the way
+            local x, z, y = (bad[1] + bad[3]) / 2, (bad[2] + bad[4]) / 2, bad[5]
+            draw(v.ghost, game.ring, { x = x, y = y + 0.3, z = z }, 1.1, { color = RED, size = 7, seconds = 0, player = v.p })
+            draw(v.ghost, game.beam, { x = x, y = y, z = z }, { x = x, y = y + 5, z = z }, { color = RED, size = 5, seconds = 0, player = v.p })
+        end
+        if v.place ~= "gate" then
+            good = O.links(v, v.ghost, v.place, q[1], q[2])
+            good = if good == 0 then (if B[v.place].staff then "A house close by would make it faster" elseif v.place == "house" then "Close to workplaces it makes them faster" else nil)
+                elseif v.place == "house" then "Makes " .. good .. (if good == 1 then " workplace" else " workplaces") .. " faster by " .. town.NEARBY.each * 100 .. "%"
+                else "Houses close by: " .. math.floor(good * 100 + 0.5) .. "% faster"
+            if rocks and #rocks > 0 and not B[v.place].on then
+                good = "Clears the " .. (if rocks[1].res == "food" then "berry bushes" else "rocks") .. " here. " .. (good or "")
+            end
+        end
+        if B[v.place].on then -- where such rocks are
+            for i, node in town.rocks_near(v.t, B[v.place].on) do
+                draw(v.ghost, game.ring, { x = node.x, y = node.y + 0.3, z = node.z }, 3.5, { color = town.TINT.gold, size = 7, seconds = 0, player = v.p })
+                if i == 1 then
+                    draw(v.ghost, game.beam, { x = v.home.x, y = v.home.y + 1, z = v.home.z }, { x = node.x, y = node.y + 1, z = node.z }, { color = "#FFD95E80", size = 4, seconds = 0, player = v.p })
+                end
+            end
+        end
     end
-    if why ~= v.why or v.corner then
-        v.why = why
+    if why ~= v.why or good ~= v.good or v.corner then
+        v.why, v.good = why, good
         O.show(v)
     end
 end
@@ -1048,7 +1298,7 @@ local function draw_box(v)
     end
     local x0, x1, y0, y1 = math.min(a.x, at.x), math.max(a.x, at.x), math.min(a.y, at.y), math.max(a.y, at.y)
     local function line(ax, ay, bx, by, color, size)
-        table.insert(v.lines, game.beam(corner(ax, ay), corner(bx, by), { color = color, size = size, seconds = 0, player = v.p }))
+        draw(v.lines, game.beam, corner(ax, ay), corner(bx, by), { color = color, size = size, seconds = 0, player = v.p })
     end
     line(x0, y0, x1, y0, "#D8FFC8", 2)
     line(x0, y1, x1, y1, "#D8FFC8", 2)
@@ -1119,17 +1369,17 @@ local function left_click(v, at)
         if at.shift then
             add(v, who, not twice)
         else
-            select(v, who)
+            choose(v, who)
         end
         v.last, v.last_at = hit.unit, now
         sound.to(v.p, "ui_click", 0.08)
     elseif at.shift then
         return -- a miss does not lose the group
     elseif hit.build and hit.build.t == v.t then
-        select(v, {}, hit.build)
+        choose(v, {}, hit.build)
         sound.to(v.p, "ui_click", 0.08)
     else
-        select(v, {})
+        choose(v, {})
     end
 end
 
@@ -1153,7 +1403,7 @@ local function box_select(v, a, at)
     if at.shift then
         add(v, who)
     else
-        select(v, who)
+        choose(v, who)
     end
     if #who > 0 then
         sound.to(v.p, "ui_click", 0.08)
@@ -1249,7 +1499,7 @@ local function right_click(v, ptr)
     end
     local color = "#FFFFFF"
     local workers = 0
-    local posts = at.build and B[at.build.kind].staff
+    local posts = at.build and at.build.ore ~= 0 and town.amount(at.build, "staff")
     if posts then
         for _, u in town.staff(t, at.build) do
             workers += if table.find(who, u) then 0 else 1
@@ -1279,7 +1529,7 @@ local function right_click(v, ptr)
                 color = town.TINT[B[at.build.kind].makes]
                 town.order(t, u, { type = "staff", b = at.build, told = true })
             else
-                no(v.p, "All " .. posts .. " places here are taken")
+                no(v.p, "All " .. posts .. " places here are taken: upgrade it for more")
             end
         else
             table.insert(walkers, u)
@@ -1312,7 +1562,7 @@ local function raze(v, sure)
     if why then
         no(v.p, why)
     else
-        select(v, {})
+        choose(v, {})
     end
 end
 
@@ -1320,7 +1570,7 @@ end
 local function use(v, a, sure)
     local p, why = v.p, nil
     if a.do_ == "place" then
-        why = town.lacks(v.t, town.price(v.t, a.arg))
+        why = town.locked(v.t, a.arg) or town.lacks(v.t, town.price(v.t, a.arg))
         if not why then
             v.place, v.corner, v.cell, v.why = a.arg, nil, nil, nil
         end
@@ -1345,10 +1595,12 @@ local function use(v, a, sure)
         for _, u in v.units do
             town.order(v.t, u, { type = "idle" })
         end
-    elseif a.do_ == "staff" then
-        town.set_staff(v.t, v.build)
-    elseif a.do_ == "army" then
-        town.set_army(v.t, v.build)
+    elseif a.do_ == "less" or a.do_ == "more" then
+        why = town.set_staff(v.t, v.build, if a.do_ == "less" then -1 else 1)
+    elseif a.do_ == "up" then
+        why = town.upgrade(v.t, v.build)
+    elseif a.do_ == "age" then
+        why = town.advance(v.t)
     elseif a.do_ == "push" then
         why = town.push(v.t, a.arg)
     end
@@ -1370,6 +1622,12 @@ function O.click(p, id)
         host.close(p)
     elseif id == "t_keys" or id == "t_ok" then
         help(v, not v.help)
+    elseif id == "tt_idle" then
+        O.idle(v)
+    elseif id == "t_look" then
+        O.look_raid(v)
+    elseif id == "t_ages" then
+        use(v, { do_ = "age" }, true)
     else
         local a = v.acts and v.acts[tonumber(string.match(id, "^ta(%d+)$") or "") or 0]
         if a then
@@ -1474,7 +1732,7 @@ local function group(v, i, ctrl)
     if v.group == i and now < v.group_at + 0.5 then
         jump(v, middle_of(who) or v.home)
     end
-    select(v, who)
+    choose(v, who)
     v.group, v.group_at = i, now
 end
 
@@ -1486,7 +1744,7 @@ function KEY.cancel(v)
     elseif v.place then
         drop_place(v)
     elseif #v.units > 0 or v.build then
-        select(v, {})
+        choose(v, {})
     else
         host.close(v.p, true)
     end
@@ -1512,7 +1770,8 @@ function KEY.help(v)
     help(v, not v.help)
 end
 
-function KEY.idle(v)
+-- Everybody with nothing to do; again, while they are chosen: one after the other.
+function O.idle(v)
     local idle = pick_all(v, function(u)
         return not u.def.soldier and u.job.type == "idle"
     end)
@@ -1520,13 +1779,36 @@ function KEY.idle(v)
         say(v.p, "Everybody is at work")
         return
     end
-    v.turn = (v.turn or 0) % #idle + 1
-    select(v, { idle[v.turn] })
+    local same = #v.units == #idle or (v.turn ~= nil and #v.units == 1)
+    for _, u in v.units do
+        same = same and table.find(idle, u) ~= nil
+    end
+    if same and #idle > 1 then
+        v.turn = (v.turn or 0) % #idle + 1
+        choose(v, { idle[v.turn] })
+    else
+        v.turn = nil
+        choose(v, idle)
+        say(v.p, if #idle == 1 then "1 villager with nothing to do" else #idle .. " villagers with nothing to do: right click where they should go. Again: one by one", 5)
+    end
     jump(v, middle_of(v.units) or v.home)
 end
+KEY.idle = O.idle
+
+-- Where the raiders are, or will come from.
+function O.look_raid(v)
+    local r = v.t.raid
+    if not r then
+        say(v.p, "No raid now. One tonight would bring " .. town.raiders(v.t) .. " raiders", 5)
+        return
+    end
+    local a = r.side * math.pi / 4
+    jump(v, (raid.where(v.t)) or { x = v.home.x + math.cos(a) * 28, z = v.home.z + math.sin(a) * 28 }, 0.3)
+end
+KEY.raid = O.look_raid
 
 function KEY.soldiers(v)
-    select(v, pick_all(v, function(u)
+    choose(v, pick_all(v, function(u)
         return u.def.soldier
     end))
     if #v.units == 0 then
@@ -1535,7 +1817,7 @@ function KEY.soldiers(v)
 end
 
 function KEY.workers(v)
-    select(v, pick_all(v, function(u)
+    choose(v, pick_all(v, function(u)
         return not u.def.soldier
     end))
 end

@@ -688,6 +688,18 @@ local LISTS = {
                 end
                 note(p, raid.raid(t, 8) .. " raiders are on their way to the town.")
             end },
+            { name = "Next age of the town", run = function(p)
+                local t = town.of(p)
+                if not t or not t.builds[1] then
+                    note(p, "You have no town yet: place a Town center first.")
+                    return
+                end
+                for _, res in town.KINDS do
+                    t.stock[res] = math.max(t.stock[res], if table.find(town.KINDS, res) <= town.BASICS then 450 else 0)
+                end
+                town.age_up(t)
+                note(p, "Your town is a " .. town.AGES[t.age].name .. " now.")
+            end },
         }
     end,
     mr = marks("ruins", ruin_marks),

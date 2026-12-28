@@ -1515,7 +1515,7 @@
     {
       "expect": "hud",
       "bot": "ana",
-      "contains": "House   "
+      "contains": "House, level 1"
     },
     {
       "expect": "hud",

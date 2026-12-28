@@ -583,12 +583,15 @@
       ]
     },
     {
-      "ticks": 500,
+      "ticks": 50,
       "inputs": [
         {
           "bot": "ana"
         }
       ]
+    },
+    {
+      "ticks": 1150
     },
     {
       "ticks": 1,

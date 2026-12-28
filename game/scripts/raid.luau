@@ -35,7 +35,11 @@ local function over(w)
     end
     g.left -= 1
     if g.left <= 0 and g.t.builds[1] and town.towns[g.t.name] == g.t then
-        town.tell(g.t, if next(g.took) then "The raid is over. They got away with " .. town.cost_text(g.took) else "The raid is over: they got nothing", 7)
+        local t = g.t
+        local lost = t.raid and t.raid.lost or 0
+        town.tell(t, "The raid is over: " .. g.fell .. " of " .. g.n .. " fell. " .. (if next(g.took) then "They got away with " .. town.cost_text(g.took) else "They got nothing") .. (if lost > 0 then ", and you lost " .. lost .. " people" else ""), 9)
+        t.raid = nil
+        sound.at("bell", town.middle_of(t.builds[1]), 0.3)
     end
 end
 
@@ -45,6 +49,9 @@ kit.on("death", function(id)
     if w then
         all[id] = nil
         walk.halt(w)
+        if w.group then
+            w.group.fell += 1
+        end
         if w.bag then
             town.recover(w.t, w.bag.res, w.bag.n)
             town.tell(w.t, "Taken back: " .. w.bag.n .. " " .. w.bag.res)
@@ -235,15 +242,30 @@ game.on("tick", function()
     end
 end)
 
+-- Which side raiders could come from: over land.
+local function open_side(t)
+    local m = town.middle_of(t.builds[1])
+    local side = game.random(0, 7)
+    for k = 0, 7 do
+        local a = (side + k) * math.pi / 4
+        local y = nodes.ground(m.x + math.cos(a) * 38, m.z + math.sin(a) * 38)
+        if y and y >= 1 then
+            return (side + k) % 8
+        end
+    end
+    return side
+end
+
 local COMPASS = { "east", "south-east", "south", "south-west", "west", "north-west", "north", "north-east" }
 
 -- A raid comes out of the dark towards the town.
-function R.raid(t, n)
+-- `side`: 0 to 7, from the east round to the south; nil: any.
+function R.raid(t, n, side)
     local home = t.builds[1]
     local m = town.middle_of(home)
-    local side = game.random(0, 7)
+    side = side or open_side(t)
     local made = 0
-    local group = { t = t, took = {}, left = 0 }
+    local group = { t = t, took = {}, left = 0, fell = 0, n = 0 }
     for try = 1, n * 8 do
         if made >= n then
             break
@@ -260,13 +282,14 @@ function R.raid(t, n)
             if id then
                 all[id] = { id = id, t = t, next = 0, group = group }
                 made += 1
-                group.left = made
+                group.left, group.n = made, made
             end
         end
     end
     if made > 0 then
         t.alarmed = game.time() + 8
-        town.tell(t, "Raiders from the " .. COMPASS[side + 1] .. "! " .. made .. " of them")
+        t.raid = { side = side, from = COMPASS[side + 1], n = made, group = group, lost = 0 }
+        town.tell(t, "Raiders from the " .. COMPASS[side + 1] .. ": " .. made .. " of them", 6)
         sound.at("horn", m, 0.6)
     end
     return made
@@ -281,6 +304,83 @@ function R.one(t, kind, pos)
     return id
 end
 
+-- Called at dusk, `seconds` before night: who will come tonight, and from where, is known now.
+function R.dusk(seconds)
+    for _, t in town.towns do
+        if not t.loading and t.builds[1].done and not t.raid then
+            if (t.nights or 0) >= 1 and game.random() >= 0.12 * town.rank("quiet") then
+                local side = open_side(t)
+                t.raid = { side = side, from = COMPASS[side + 1], n = town.raiders(t), at = game.time() + seconds, lost = 0 }
+                town.tell(t, "Raiders gather in the " .. COMPASS[side + 1] .. ": " .. t.raid.n .. " of them. They come at nightfall", 9)
+                sound.at("horn", town.middle_of(t.builds[1]), 0.35)
+            else
+                t.calm = true
+            end
+        end
+    end
+end
+
+-- Where the raiders of a town are now, all together: a place, and how many; or nil.
+function R.where(t)
+    local x, z, n = 0, 0, 0
+    for id, w in all do
+        local e = w.t == t and w.group and game.entity(id)
+        if e then
+            x, z, n = x + e.pos.x, z + e.pos.z, n + 1
+        end
+    end
+    return if n > 0 then { x = x / n, z = z / n } else nil, n
+end
+
+-- How the raid on a town stands, in a line (nil: none), and its colour.
+function R.news(t)
+    local r = t.raid
+    if not r then
+        return nil
+    elseif r.at then
+        return "Raiders gather in the " .. r.from .. ": " .. r.n .. " come in " .. math.max(1, math.ceil(r.at - game.time())) .. " s", "#FFC23D"
+    end
+    local g, now = r.group, game.time()
+    local m, near, robbed, runs = town.middle_of(t.builds[1]), math.huge, false, 0
+    for id, w in all do
+        local e = w.group == g and game.entity(id)
+        if e then
+            near = math.min(near, kit.dist(e.pos, m))
+            robbed = robbed or (w.bag ~= nil and not w.flee)
+            runs += if w.flee and w.bag then 1 else 0
+        end
+    end
+    local what
+    if robbed then
+        what = "they are in your warehouse"
+    elseif runs > 0 then
+        what = runs .. " run off with your goods"
+    else
+        for _, b in t.builds do
+            if b.hit and now - b.hit < 4 then
+                what = "they break your " .. string.lower(town.B[b.kind].name)
+                break
+            end
+        end
+    end
+    what = what or (if near < 1e6 then math.floor(near) .. " m from the hall" else "far off")
+    return "Raid from the " .. r.from .. ": " .. g.left .. " left, " .. what, "#FF6A5A"
+end
+
+-- Whoever is near a town that is raided, or founded it, sees it at the top of the screen.
+game.every(0.5, function()
+    for _, q in kit.players() do
+        local text, color
+        for _, t in town.towns do
+            if t.raid and t.builds[1] and (t.p == q.id or kit.dist(q.pos, town.middle_of(t.builds[1])) < FAR) then
+                text, color = R.news(t)
+            end
+        end
+        game.ui_set(q.id, "t_raid", text)
+        game.ui_set(q.id, "t_raidc", color)
+    end
+end)
+
 -- Called when night falls.
 function R.nightfall()
     for _, t in town.towns do
@@ -290,10 +390,14 @@ function R.nightfall()
         end
         if not t.loading and t.builds[1].done then
             t.nights = (t.nights or 0) + 1
-            if t.nights > 1 and game.random() >= 0.12 * town.rank("quiet") then -- the first night is quiet
-                local n = town.raiders(t)
+            local plan, calm = t.raid, t.calm
+            t.raid, t.calm = nil, nil
+            if plan and not plan.at then
+                t.raid = plan -- the last one is still here
+            elseif plan or (not calm and t.nights > 1 and game.random() >= 0.12 * town.rank("quiet")) then -- the first night is quiet
+                local n = if plan then plan.n else town.raiders(t)
                 if near then
-                    R.raid(t, n)
+                    R.raid(t, n, plan and plan.side)
                 else -- nobody is there to see it
                     local text = town.raid_news(town.raid_unseen(t, n))
                     for _, q in kit.players() do
@@ -308,6 +412,7 @@ end
 
 function R.clear()
     table.clear(all)
+    game.ui_set(nil, "t_raid", nil)
 end
 
 return R

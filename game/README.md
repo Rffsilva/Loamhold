@@ -136,10 +136,11 @@ list of the keys shows; F1 or "All keys" brings it back.
 | W A S D, arrows, the edge of the screen | Move the view |
 | Wheel, Q, R | Change its height, turn it left and right |
 | Ctrl (or Cmd) + 1 to 9 | Make a group; 1 to 9 chooses it, twice goes there |
-| . (dot) | The next villager with nothing to do |
+| . (dot), or the orange button | Everybody with nothing to do; again: one after the other |
 | F / G | All soldiers / all villagers |
+| T | Where raiders are, or will come from |
 | Space / H | Go to those chosen / to the town center |
-| Z X C V B N M J K L O P | The slots at the bottom, from the left: build, hire, stop... |
+| Z X C V B N M J K L O P I U | The slots at the bottom, from the left: build, hire, stop... |
 | Delete, wait 2 seconds, Delete | Tear the chosen building down (or click its button twice) |
 | Esc | Cancel what you are placing, then choose nobody, then back to the table |
 | E | Back to the table |
@@ -149,22 +150,47 @@ waits, amber once somebody works on it. While you place a wall or a gate, the
 walls that stand shine white.
 
 What you are about to build shows as an outline under the mouse: green where
-it may stand, red where it may not (the panel says why). Shift puts down more
-than one. Pull a wall from where it starts to where it ends. A ring round
+it may stand, red where it may not (the panel says why, and a red ring shows what is
+in the way). The ground may be one block higher or lower than the building; trees,
+bushes and boulders are cleared, and the building moves up to 4 m aside to fit. Shift puts
+down more than one. Pull a wall from where it starts to where it ends. A ring round
 someone chosen is green, yellow or red by their health.
 
 Villagers have a tool for each kind of work and carry their load on their
 back. They carry 10 at a time to the town center or the nearest warehouse.
-Food, wood, stone and gold pay for people and buildings. Build: house (room
-for 5 people), warehouse, barracks (war villagers), archery range (archer villagers), stone walls, gates
-(they shut when raiders are near) and watchtowers (they shoot by themselves).
+Food, wood, stone and gold pay for people and buildings. Under each good at the top stands
+what came in during the last minute, and how many of its places for workers are taken. Over
+each building stands how many of its workers are there: green when all are, amber when some
+are missing.
 From the second night on raiders come for the town (see "Soldiers and raids"). Soldiers fight by themselves; "Guard me" makes
-them come along when you leave the table. A town holds 30 villagers and 20 soldiers.
+them come along when you leave the table. A town holds 40 villagers and 20 soldiers.
+
+### Ages
+
+A town begins as a settlement and grows through three more ages. The list at the left says what
+the next one needs; when all of it is green, press the button under it (or the arrow at the
+town center).
+
+| Age | Needs | Opens |
+|---|---|---|
+| Settlement | | House, farm, woodcutter camp, warehouse |
+| Village | 2 houses, a farm, a woodcutter camp, 8 villagers; 300 food, 250 wood | Quarry, gold mine, archery range, walls, gates; level 2 |
+| Town | A warehouse, a quarry, a gold mine, 16 villagers; 600 food, 450 wood, 250 stone | Barracks, watchtower, coal pit, the land's own building |
+| City | A barracks, a coal pit, 2 watchtowers, 26 villagers; 1200 food, 800 stone, 500 gold | Level 3 |
+
+### Levels and neighbours
+
+- Choose a building and press the green arrow to upgrade it, instead of building another one. Levels 2 and 3
+  give a workplace room for 8 and 12 villagers, a house for 8 and 12 people, a warehouse for 1000 and
+  1500 of each good, a barracks or range for 8 and 12 soldiers, and make watchtowers shoot further and harder.
+- A house within 5 m of a workplace makes it 10% faster, a house of level 2 or 3 20% or 30%; that is
+  the most. Green lines show which buildings help each other while you place one or choose it.
+- Villagers walk less when a warehouse is near their work.
 
 ### A town in every land
 
 Each player can found one town in each kind of land: five in all. Craft another Town center and
-place it there. Each land has one building that stands nowhere else (2 villagers work in it):
+place it there. Each land has one building that stands nowhere else (4 villagers work in it, more when it is upgraded). It opens in the Town age:
 
 | Land | Building | Makes | While a town has some |
 |---|---|---|---|
@@ -184,7 +210,10 @@ place it there. Each land has one building that stands nowhere else (2 villagers
   archers (40 food, 30 wood). They fill up by themselves, and who falls is replaced from the
   warehouses. The last 50 food stay with the villagers. Set a smaller army in the panel.
 - Soldiers live in their barracks and take no room in the houses.
-- The bigger the town and the fuller its warehouses, the more raiders come: up to 20. The panel
+- At dusk you hear whether raiders gather, how many and on which side, and an arrow on the land
+  shows where they will come in. During the raid a line at the top says how many are left and what they are
+  doing; press T to look at them.
+- The bigger the town and the fuller its warehouses, the more raiders come: up to 20. T
   says how many a raid would bring now. More friends at home bring more raiders too.
 - Raiders go for the warehouses. Each carries off up to 45 of one good and runs; bring them down
   before they are gone and the goods come back. The last 100 of each good are safe.
@@ -196,11 +225,14 @@ place it there. Each land has one building that stands nowhere else (2 villagers
 | Building | Makes | Cost |
 |---|---|---|
 | Farm | Food | 60 wood |
-| Woodcutters' camp | Wood | 50 wood |
-| Quarry | Stone | 80 wood |
-| Coal pit | Coal | 80 wood, 40 stone |
+| Woodcutter camp | Wood | 60 wood |
+| Quarry | Stone | 100 wood |
+| Gold mine | Gold, until its rocks are empty | 120 wood |
+| Coal pit | Coal | 100 wood, 60 stone |
 
-- Each has places for 2 villagers. Whoever has nothing to do builds what is
+- A gold mine stands on gold rocks: yellow rings show where some are while you place it. A whole patch
+  holds 700 gold for a mine. Gathering gold by hand is very slow.
+- Each has places for 4 villagers, more when it is upgraded. Whoever has nothing to do builds what is
   waiting, takes a free place where the town has least, or mends what is broken.
   Those you send somewhere yourself stay with it; "Stop and wait" keeps them out of it.
 - What they make goes to the town center and the warehouses, without end, until those

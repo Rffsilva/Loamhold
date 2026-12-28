@@ -141,6 +141,17 @@ things follow these rules.
   `scripts/town.luau` with `staff`, `makes`, `every`, `act` and `who`. Staffing (`T.manage`), the
   panel, the stores and the time away (`T.while_away`) follow. New kinds go at the end of
   `NUMBERED`; new goods at the end of `KINDS`, and in `T.OUT`, `TAKES` in main.luau and `town.toml`.
+- Ages (`AGES`) open buildings (`age` in `B`) and levels (`LEVELS`). `T.next_age` says what is missing and is what the
+  screen shows; keep its rows to 8. Order `T.BUILD` by age. The panel has 14 slots (`HOTKEYS`).
+- A building with `grows` has levels: read posts, beds, rooms and room for goods with `T.amount(b, what)`, never from
+  `B` directly. `grown` draws what a level adds; it comes after the plan's own boxes. `b.grow` is an upgrade being built.
+- Placing (`fits`, `room_for`): the ground may lie 1 block above or below the floor (`slack`). Only water, steep ground,
+  other buildings, ruins, gold and what players built are in the way; everything else is cleared. Looking at the land costs 0.2 ms a cell:
+  use `level_at`.
+- Pace: a post gives about 14 goods a minute with the walk. A scripted average player reached the Village age after about
+  10 minutes. It should stay slow and tactical: never a big town in 15 minutes.
+- What the player must see from above: `tag_of` (over buildings), `raid.news` (one line), `draw_raid` (arrow). All marks go through
+  `draw`, since the engine throws an error above 256 marks for everybody together.
 - Room in the stores is the limit on what a town makes: goods come in through `T.room`.
 - Everything is shared by everyone in the world. `towns` is by `t.name` (the founder's name, with a number from the second
   town on), `t.p` is nil while they are away: use `T.of(p)` (the nearest), `T.own(p)` (a list), `T.rank(id)` and `T.tell(t, text)`, never `t.p` alone.

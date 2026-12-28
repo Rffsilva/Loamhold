@@ -60,6 +60,58 @@
       ]
     },
     {
+      "ticks": 2,
+      "inputs": [
+        {
+          "bot": "ana",
+          "controls": {
+            "dev": true
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 2,
+      "inputs": [
+        {
+          "bot": "ana",
+          "controls": {
+            "dev": false
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "tab_world"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "we_5"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "close"
+        }
+      ]
+    },
+    {
+      "ticks": 10
+    },
+    {
       "ticks": 6,
       "inputs": [
         {
@@ -178,7 +230,7 @@
       "inputs": [
         {
           "bot": "ana",
-          "click": "ta9"
+          "click": "ta8"
         }
       ]
     },
@@ -460,7 +512,7 @@
     {
       "expect": "hud",
       "bot": "ana",
-      "contains": "46 / 500"
+      "contains": "390 / 500"
     }
   ]
 }

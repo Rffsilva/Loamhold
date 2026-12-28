@@ -612,6 +612,18 @@ show_if = "suit"
 align = "left"
 
 [[elements]]
+id = "raidt"
+kind = "text"
+anchor = "top"
+offset = [0.0, 86.0]
+size = [1100.0, 34.0]
+text = "{t_raid}"
+font = 23.0
+color = "{t_raidc}"
+show_if = "t_raid"
+max = "100"
+
+[[elements]]
 id = "hint"
 kind = "text"
 anchor = "top"

@@ -154,7 +154,7 @@ end
 -- used again, so what is left of them does no harm).
 local function keys(fn)
     for _, k in {
-        "started", "bag1", "bag2", "food", "day", "hour", "at", "home", "satchel", "satchel_at", "xp", "suit", "wolf", "oath", "founded", "town", "ts", "town_kit",
+        "started", "bag1", "bag2", "food", "day", "hour", "at", "home", "satchel", "satchel_at", "xp", "suit", "wolf", "oath", "founded", "town", "ts", "ta", "town_kit",
         "town_keys", "wore_suit", "trial_won", "ran_town", "opened_bag", "ate", "planted", "loot1", "loot2", "loot3", "loot4",
         "won_harrow", "won_bramble", "won_crag", "won_dune", "won_rime", "won_heart",
         "tr_start", "tr_suits", "tr_seen", "tr_fighter", "tr_crafter", "tr_builder", "tr_explorer",
@@ -168,19 +168,20 @@ local function keys(fn)
             fn(k)
         end
     end
-    for name, n in { w = 400, tb = 8, tu = 2, tf = 6, tx = 1 } do
+    for name, n in { w = 400, tv = 4, tb = 8, tu = 2, tf = 6, tx = 1 } do
         for i = 1, n do
             fn(name .. i)
         end
     end
     for slot = 2, 5 do -- the second to fifth town
-        for name, n in { tb = 8, tu = 2, tf = 6, tx = 1 } do
+        for name, n in { tv = 4, tb = 8, tu = 2, tf = 6, tx = 1 } do
             for i = 1, n do
                 fn("c" .. slot .. "_" .. name .. i)
             end
         end
         fn("c" .. slot .. "_town")
         fn("c" .. slot .. "_ts")
+        fn("c" .. slot .. "_ta")
     end
 end
 

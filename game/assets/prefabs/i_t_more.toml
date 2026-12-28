@@ -1,0 +1,24 @@
+format = 1
+model = "e41bda8813ec5e16af664a939d3fa26d"
+size = [
+    3,
+    12,
+    11,
+]
+solid = 171
+description = "a plus: more workers"
+source = "written in Clay (assets/clay/i_t_more.clay)"
+created = "2026-12-28T22:53:53Z"
+materials = [[
+    3842,
+    171,
+]]
+
+[fine]
+model = "edd7c20be309206950150310ca192f52"
+size = [
+    12,
+    45,
+    44,
+]
+detail = 4

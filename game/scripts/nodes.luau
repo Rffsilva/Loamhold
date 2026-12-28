@@ -67,13 +67,20 @@ local function lay(res, x, z)
     if not base then
         return nil
     end
+    for _, o in M.list do
+        if not o.gone and o.res == res and math.abs(o.x - x - 0.5) < 4 and math.abs(o.z - z - 0.5) < 4 then
+            return o -- laid already
+        end
+    end
     local node = { res = res, x = x + 0.5, y = base, z = z + 0.5, cells = {}, left = EACH[res] }
     for _, c in SHAPES[res] do
         local cx, cz = x + c[1], z + c[2]
         local y = ground(cx + 0.5, cz + 0.5)
         if y and math.abs(y - base) <= 1 and free(cx, cz) then
             for up = 0, (c[3] or 1) - 1 do
-                if land.name(cx, y + up, cz) == "air" and not land.changed(cx, y + up, cz) then
+                if land.name(cx, y + up, cz) == BLOCK[res] then
+                    table.insert(node.cells, { cx, y + up, cz }) -- (there already: put back by M.heap)
+                elseif land.name(cx, y + up, cz) == "air" and not land.changed(cx, y + up, cz) then
                     land.set(nil, BLOCK[res], cx, y + up, cz, 0, true)
                     table.insert(node.cells, { cx, y + up, cz })
                 end
@@ -102,6 +109,21 @@ local function fair(x, z)
         end
     end
     return low >= 1 and high - low <= 1.1 and GROUNDS[land.name(x, math.round(low) - 1, z)] == true
+end
+
+-- Rocks of n blocks at a place, whatever was there before (p: who changes the land).
+function M.heap(p, res, x, y, z, n)
+    local node = { res = res, x = x + 0.5, y = y, z = z + 0.5, cells = {}, left = EACH[res] }
+    for _, c in SHAPES[res] do
+        for up = 0, (c[3] or 1) - 1 do
+            if #node.cells < n then
+                land.set(p, BLOCK[res], x + c[1], y + up, z + c[2], 0, true)
+                table.insert(node.cells, { x + c[1], y + up, z + c[2] })
+            end
+        end
+    end
+    table.insert(M.list, node)
+    return node
 end
 
 function M.put(res, x, z)

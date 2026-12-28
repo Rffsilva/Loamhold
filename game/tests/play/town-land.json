@@ -47,6 +47,67 @@
       "ticks": 500
     },
     {
+      "ticks": 2,
+      "inputs": [
+        {
+          "bot": "ana",
+          "controls": {
+            "dev": true
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 2,
+      "inputs": [
+        {
+          "bot": "ana",
+          "controls": {
+            "dev": false
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "tab_world"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "we_5"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "we_5"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "close"
+        }
+      ]
+    },
+    {
+      "ticks": 10
+    },
+    {
       "ticks": 6,
       "inputs": [
         {
@@ -97,7 +158,7 @@
       "inputs": [
         {
           "bot": "ana",
-          "click": "ta12"
+          "click": "ta13"
         }
       ]
     },
@@ -275,7 +336,7 @@
     {
       "expect": "hud",
       "bot": "ana",
-      "contains": "of 2 jam makers"
+      "contains": "of 4 jam makers"
     }
   ]
 }

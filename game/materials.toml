@@ -43482,3 +43482,55 @@ variation = 0.06
 [material.surface]
 relief = 1.0
 round = 1.0
+
+[[material]]
+id = 3841
+name = "i_t_up_0"
+description = "a colour of the model i_t_up"
+color = "#329614"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3842
+name = "i_t_up_1"
+description = "a colour of the model i_t_up"
+color = "#64e132"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3843
+name = "i_t_goldmine_0"
+description = "a colour of the model i_t_goldmine"
+color = "#191923"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3844
+name = "i_t_goldmine_1"
+description = "a colour of the model i_t_goldmine"
+color = "#ffc81e"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0

@@ -1313,6 +1313,7 @@ end)
 local day = 1
 local server_hour = nil -- the hour the always-on server stopped at when the last one left
 local was_night = false
+local was_part = ""
 local raining = 0
 local first_clock = true
 game.set_time_of_day(7, if on_server then 0 else DAY_MINUTES)
@@ -1370,7 +1371,10 @@ game.every(1, function()
     elseif night and not was_night and not first_clock then
         kit.message(nil, "Night falls. Creatures stay away from lanterns.", 5)
         raid.nightfall()
+    elseif part == "Dusk" and was_part ~= "Dusk" and not first_clock then
+        raid.dusk((20 - game.time_of_day()) * DAY_MINUTES * 60 / 24)
     end
+    was_part = part
     first_clock = false
     was_night = night
     game.ui_set(nil, "clock", "Day " .. day .. "  " .. part .. (if raining > 0 then "  Rain" else ""))
@@ -3289,7 +3293,7 @@ town.setup({
         if bosses.near_lair(x, z, r) or city.at(x, z, 14 + r) then
             return true
         end
-        if hall and math.abs(x - hall.pos.x) < 15 + r and math.abs(z - hall.pos.z) < 15 + r then
+        if hall and math.abs(x - hall.pos.x) < 13 + r and math.abs(z - hall.pos.z) < 13 + r then
             return true
         end
         for _, ruin in ruins do

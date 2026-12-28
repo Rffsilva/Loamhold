@@ -1,5 +1,5 @@
 {
-  "description": "A woodcutters' camp is built and staffed without an order to anyone",
+  "description": "A woodcutter camp is built and staffed without an order to anyone",
   "world": "main",
   "bots": [
     "ana"
@@ -295,7 +295,7 @@
     {
       "expect": "hud",
       "bot": "ana",
-      "contains": "2 of 2 woodcutters"
+      "contains": "3 of 4 woodcutters"
     }
   ]
 }
