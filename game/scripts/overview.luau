@@ -48,7 +48,7 @@ local PAN = { -- control -> name, keys, how far forward and right
     drop = { "left", { "A", "Left" }, 0, -1 },
     inventory = { "right", { "D", "Right" }, 0, 1 },
 }
-local HOTKEYS = { "Z", "X", "C", "V", "B", "N", "M", "J", "K", "L", "O", "P" } -- of the slots in the panel
+local HOTKEYS = { "Z", "X", "C", "V", "B", "N", "M", "J", "K", "L", "O", "P", "I" } -- of the slots in the panel
 local OTHER = {
     { "cancel", { "Escape" } }, { "turn_left", { "Q" } }, { "turn_right", { "R" } }, { "look", { "Space" } }, { "home", { "H" } }, { "idle", { "Period", "Tab" } },
     { "soldiers", { "F" } }, { "workers", { "G" } }, { "raze", { "Delete", "Backspace" } }, { "help", { "F1" } },
@@ -453,7 +453,7 @@ local function pick_all(v, fn)
     return out
 end
 
-local WORKING = { food = "farming", wood = "cutting wood", stone = "cutting stone", coal = "digging coal" }
+local WORKING = { food = "farming", wood = "cutting wood", stone = "cutting stone", coal = "digging coal", jam = "making jam", coffee = "picking coffee", tea = "picking tea", dates = "picking dates", fish = "smoking fish" }
 local DOING = { idle = "waiting", move = "walking", build = "building", attack = "fighting", follow = "guarding you" }
 
 local function doing(u)
@@ -492,9 +492,12 @@ local function actions(v)
             table.insert(out, { do_ = "push", arg = res, icon = "t_push", tip = "Work harder on " .. res .. ": " .. town.PUSH.food .. " food\nHalf as much again for " .. town.PUSH.seconds // 60 .. " minutes, from everyone who makes it. One good at a time", dim = t.stock.food < town.PUSH.food, on = town.pushed(t, res) })
         end
         if def.store and b.done then
-            table.insert(out, { do_ = "deposit", icon = "t_gift", tip = "Give the town what you carry\nLogs, stone, gold, wheat, berries, meat" })
-            for _, res in town.KINDS do
+            table.insert(out, { do_ = "deposit", icon = "t_gift", tip = "Give the town what you carry\nLogs, stone, gold, wheat, berries, meat, and treats from other towns" })
+            for i, res in town.KINDS do
                 local o = town.OUT[res]
+                if i > town.BASICS and t.stock[res] < 1 then
+                    continue
+                end
                 table.insert(out, { do_ = "withdraw", arg = res, icon = o[1], count = o[2], tip = "Take " .. o[2] .. " " .. host.label(o[1]) .. " for yourself\n" .. o[3] .. " " .. res, dim = t.stock[res] < o[3] })
             end
         end
@@ -505,9 +508,11 @@ local function actions(v)
         table.insert(out, { do_ = "guard", icon = "t_follow", tip = "Guard me\nThey come with you when you leave the table" })
         table.insert(out, { do_ = "stop", icon = "t_stop", tip = "Stay here" })
     else
-        for _, kind in town.BUILD do
+        local kinds = table.clone(town.BUILD)
+        table.insert(kinds, town.special(t))
+        for _, kind in kinds do
             local def = B[kind]
-            table.insert(out, { do_ = "place", arg = kind, icon = def.icon, tip = def.name .. ": " .. town.cost_text(town.price(t, kind)) .. (if kind == "wall" then " a metre" else "") .. "\n" .. def.about, dim = not town.can_pay(t, town.price(t, kind)), on = v.place == kind })
+            table.insert(out, { do_ = "place", arg = kind, icon = def.icon, tip = def.name .. ": " .. town.cost_text(town.price(t, kind)) .. (if kind == "wall" then " a metre" else "") .. "\n" .. def.about .. (if def.land then "\nWith " .. string.lower(town.TREATS[def.makes].name) .. ", " .. town.TREATS[def.makes].does else ""), dim = not town.can_pay(t, town.price(t, kind)), on = v.place == kind })
         end
         if #v.units > 0 then
             local free = waiting(v)
@@ -537,6 +542,9 @@ local function next_step(t)
         return "Berries run out: build a farm. Villagers go and work there by themselves"
     elseif not have.camp or not have.quarry then
         return "A woodcutters' camp and a quarry bring in wood and stone by themselves"
+    elseif town.special(t) and not have[town.special(t)] and soldiers > 0 then
+        local def = B[town.special(t)]
+        return "Only this land has a " .. string.lower(def.name) .. ". With " .. string.lower(town.TREATS[def.makes].name) .. ", " .. town.TREATS[def.makes].does
     elseif not have.barracks and not have.range then
         return "Raiders come at night: build a barracks"
     elseif soldiers == 0 then
@@ -596,14 +604,20 @@ local function info(v)
         end
         return table.concat(parts, ", "), "Right click: send them there, to work, to build or to fight"
     end
-    return "Your town   a raid now: " .. town.raiders(t) .. " raiders", next_step(t)
+    return town.title(t) .. "   a raid now: " .. town.raiders(t) .. " raiders", next_step(t)
 end
 
 function O.show(v)
     local p, t = v.p, v.t
-    for _, k in town.KINDS do
-        game.ui_set(p, "t_" .. k, math.floor(t.stock[k]) .. " / " .. town.cap(t))
+    local treats = {}
+    for i, k in town.KINDS do
+        if i <= town.BASICS then
+            game.ui_set(p, "t_" .. k, math.floor(t.stock[k]) .. " / " .. town.cap(t))
+        elseif t.stock[k] >= 1 then
+            table.insert(treats, town.TREATS[k].name .. " " .. math.floor(t.stock[k]))
+        end
     end
+    game.ui_set(p, "t_treats", if #treats > 0 then table.concat(treats, "    ") else nil)
     local idle, soldiers = 0, 0
     for _, u in t.units do
         if u.def.soldier then

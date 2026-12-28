@@ -17,6 +17,7 @@ M.ORDER = {
     "town_center", "gold",
     "harrow_crown", "bramble_mantle", "crag_greaves", "dune_treads", "rimefang", "loamsong",
     "maul", "breach_charge",
+    "jam", "coffee", "tea", "dates", "smoked_fish",
 }
 
 local I = {}
@@ -67,8 +68,13 @@ item("cooked_meat", "Cooked meat", "Hold right click to eat", { food = 45 })
 item("bread", "Bread", "Hold right click to eat", { food = 35 })
 item("tonic", "Glow tonic", "Hold right click to drink: heals you", { heals = 80, food = 0, max = 16 })
 item("bow", "Bow", "Hold left click to draw, let go to shoot", { max = 1, uses = 240, damage = 5 })
-item("town_center", "Town center", "Right click on open ground to found your town.\nInside, press E at the map table to run it from above", { max = 1 })
-item("gold", "Gold nugget", "Your town pays its soldiers with it")
+item("town_center", "Town center", "Right click on open ground to found a town, one in each kind of land.\nInside, press E at the map table to run it from above", { max = 1 })
+item("gold", "Gold nugget", "Towns pay for their special buildings with it")
+item("jam", "Jam", "From the plains. In a town's warehouse: villagers carry more.\nHold right click to eat", { food = 15 })
+item("coffee", "Coffee", "From the forest. In a town's warehouse: villagers work faster.\nHold right click to drink", { food = 5 })
+item("tea", "Tea", "From the mountains. In a town's warehouse: villagers build faster.\nHold right click to drink", { food = 5 })
+item("dates", "Dates", "From the desert. In a town's warehouse: soldiers hit harder.\nHold right click to eat", { food = 15 })
+item("smoked_fish", "Smoked fish", "From the snow. In a town's warehouse: soldiers heal.\nHold right click to eat", { food = 25 })
 item("hoe", "Hoe", "Left click on grass or dirt to till it", { max = 1, uses = 130, damage = 5 })
 
 M.TIERS = { wood = 1, stone = 2, iron = 3, star = 4 }

@@ -297,7 +297,7 @@ function R.nightfall()
                 else -- nobody is there to see it
                     local text = town.raid_news(town.raid_unseen(t, n))
                     for _, q in kit.players() do
-                        host.note(q.id, "Word from " .. t.name .. "'s town: " .. text, 9)
+                        host.note(q.id, "Word from the " .. string.lower(town.title(t)) .. ": " .. text, 9)
                     end
                 end
             end

@@ -1,0 +1,14 @@
+model i_dates "a bunch of brown dates on a stem"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color stem #b08a3a
+color a #8a4a1e rough=0.35
+color b #b0652a rough=0.35
+tube 0,0.8,0 0,0.6,0.02 0,0.4,0 r=0.035 color=stem
+tube 0,0.6,0 0,0.4,-0.14 0,0.26,-0.24 r=0.025 color=stem
+tube 0,0.6,0 0,0.4,0.14 0,0.24,0.24 r=0.025 color=stem
+ball at=0.06,0.5,-0.16 size=0.2,0.3,0.2 color=a
+ball at=0.08,0.48,0.16 size=0.2,0.3,0.2 color=b
+ball at=0.14,0.38,0 size=0.2,0.3,0.2 color=a
+ball at=0,0.22,-0.24 size=0.2,0.3,0.2 color=b
+ball at=0,0.2,0.24 size=0.2,0.3,0.2 color=a
+ball at=0.12,0.16,-0.06 size=0.2,0.3,0.2 color=b

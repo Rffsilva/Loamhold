@@ -156,6 +156,23 @@ for 5 people), warehouse, barracks (war villagers), archery range (archer villag
 From the second night on raiders come for the town (see "Soldiers and raids"). Soldiers fight by themselves; "Guard me" makes
 them come along when you leave the table. A town holds 30 villagers and 20 soldiers.
 
+### A town in every land
+
+Each player can found one town in each kind of land: five in all. Craft another Town center and
+place it there. Each land has one building that stands nowhere else (2 villagers work in it):
+
+| Land | Building | Makes | While a town has some |
+|---|---|---|---|
+| Plains | Jam kitchen | Jam | Villagers carry 4 more each time |
+| Forest | Coffee garden | Coffee | Villagers work 20% faster |
+| Mountains | Tea terraces | Tea | Villagers build and mend half as fast again |
+| Desert | Date grove | Dates | Soldiers hit 25% harder |
+| Snow | Smokehouse | Smoked fish | Soldiers heal between fights |
+
+- A town uses up one of each treat a minute for every 10 people. It works in any town: take some
+  out of one warehouse and put it in another. You can also eat it.
+- A town with nobody near goes on. What it did is worked out each minute.
+
 ### Soldiers and raids
 
 - A barracks keeps 5 war villagers (60 food, 10 stone and 10 coal each), an archery range 5

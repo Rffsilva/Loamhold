@@ -11,9 +11,9 @@ panel at=center w=1080 gap=16
     button close "Back" icon=arrow-left .quiet key="Esc" w=240
   small "What the town makes comes here, also while you are away, until it is full. Everybody may take from it."
   rule
-  col gap=12 w=full across=fill
+  col gap=10 w=full across=fill
     row each=st_goods gap=20 w=full across=middle
-      slot value=it.icon w=64 h=64
+      slot value=it.icon w=52 h=52
       col gap=8 grow=1 across=fill
         row along=apart w=full
           text "{it.name}" size=26
@@ -21,7 +21,7 @@ panel at=center w=1080 gap=16
             small "Full" color=accent if=it.full
             text "{it.text}" size=24
         bar value=it.have max=it.cap h=12 full={it.color}
-      button take "{it.take}" off=it.off w=330 min_h=58
+      button take "{it.take}" off=it.off w=330 min_h=52
   rule
   row along=apart w=full across=middle gap=20
     col gap=4 grow=1 across=fill

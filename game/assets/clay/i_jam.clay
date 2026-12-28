@@ -1,0 +1,12 @@
+model i_jam "a jar of red jam with a cloth lid"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color jam #c22c48 rough=0.25
+color glass #e88a9a rough=0.2
+color cloth #f2ead8
+color tie #b2382c
+cyl 0,0.02,0 0,0.52,0 r=0.3 color=jam
+cyl 0,0.52,0 0,0.6,0 r=0.24 color=glass
+ball at=0,0.66,0 size=0.62,0.2,0.62 color=cloth
+ring at=0,0.6,0 r=0.25 thick=0.05 color=tie
+box at=0.29,0.28,0 size=0.04,0.24,0.3 color=cloth
+ball at=0.32,0.28,0 size=0.04,0.14,0.14 color=tie

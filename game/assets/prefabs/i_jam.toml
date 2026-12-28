@@ -1,0 +1,38 @@
+format = 1
+model = "5f568981b095cfc5dad33e6d98bae471"
+size = [
+    11,
+    12,
+    10,
+]
+solid = 834
+description = "a jar of red jam with a cloth lid"
+source = "written in Clay (assets/clay/i_jam.clay)"
+created = "2026-12-28T20:53:00Z"
+materials = [
+    [
+    3803,
+    600,
+],
+    [
+    3805,
+    166,
+],
+    [
+    3804,
+    52,
+],
+    [
+    3802,
+    16,
+],
+]
+
+[fine]
+model = "c394997e3417a743e1dc29e0d23618e6"
+size = [
+    42,
+    48,
+    40,
+]
+detail = 4

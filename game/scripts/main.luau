@@ -1032,7 +1032,7 @@ local function open_table(p, pos)
     end
 end
 
-local TAKES = { food = "3 bread", wood = "8 logs", stone = "8 stone", gold = "4 gold nuggets", coal = "8 coal" } -- (as in town.OUT)
+local TAKES = { food = "3 bread", wood = "8 logs", stone = "8 stone", gold = "4 gold nuggets", coal = "8 coal", jam = "20 jam", coffee = "20 coffee", tea = "20 tea", dates = "20 dates", fish = "20 smoked fish" } -- (as in town.OUT)
 
 -- At the goods in a warehouse: everyone takes from it and puts in.
 local function draw_stores(p)
@@ -1042,9 +1042,15 @@ local function draw_stores(p)
         return
     end
     local cap, goods, posts, busy, wait = town.cap(t), {}, 0, 0, 0
+    local ids = {}
+    st(p).goods = ids
     for i, res in town.KINDS do
         local o, have = town.OUT[res], math.floor(t.stock[res])
-        goods[i] = { name = string.upper(string.sub(res, 1, 1)) .. string.sub(res, 2), icon = { icon = "i_" .. o[1] }, have = have, cap = math.max(1, cap), text = have .. " / " .. cap, color = town.TINT[res], full = have >= cap, off = have < o[3], take = "Take " .. TAKES[res] .. " for " .. o[3] }
+        if i > town.BASICS and have < 1 then
+            continue -- (a treat the town does not have)
+        end
+        ids[#ids + 1] = res
+        goods[#ids] = { name = string.upper(string.sub(res, 1, 1)) .. string.sub(res, 2), icon = { icon = "i_" .. o[1] }, have = have, cap = math.max(1, cap), text = have .. " / " .. cap, color = town.TINT[res], full = have >= cap, off = have < o[3], take = "Take " .. TAKES[res] .. " for " .. o[3] }
     end
     for _, b in t.builds do
         posts += if b.done then b.want or 0 else 0
@@ -1070,7 +1076,7 @@ local function open_stores(p, pos)
 end
 
 local function click_stores(p, id)
-    local t, res, why = st(p).stores, town.KINDS[tonumber(string.match(id, "^take%.(%d+)$") or "") or 0], nil
+    local t, res, why = st(p).stores, (st(p).goods or {})[tonumber(string.match(id, "^take%.(%d+)$") or "") or 0], nil
     if not t then
         return
     elseif res then
@@ -1404,7 +1410,7 @@ game.every(1, function()
         local mine = town.of(q.id)
         local way = mine and mine.builds[1] and heading(q.pos, town.middle_of(mine.builds[1]))
         if way then
-            text ..= "   Town " .. way
+            text ..= "   " .. town.title(mine) .. " " .. way
         end
         game.ui_set(q.id, "where", text)
     end
@@ -3527,7 +3533,7 @@ function enter_world(p, hero, first)
         end
         if not saves.data(p, "founded") then
             game.after(27, function()
-                if state[p] == s and title.settings(p).tips and not town.own(p) then
+                if state[p] == s and title.settings(p).tips and not town.own(p)[1] then
                     hint(p, "You carry a Town center (9): right click open ground with it to found your own town.", 10)
                 end
             end)
@@ -3547,6 +3553,9 @@ function enter_world(p, hero, first)
         elseif not city.built then
             game.busy("Making the land ready", nil)
             game.after(0.1, begin)
+            return
+        elseif town.enter_next(p) then
+            game.after(0.05, begin)
             return
         end
         game.not_busy("Making the land ready")

@@ -142,13 +142,19 @@ things follow these rules.
   panel, the stores and the time away (`T.while_away`) follow. New kinds go at the end of
   `NUMBERED`; new goods at the end of `KINDS`, and in `T.OUT`, `TAKES` in main.luau and `town.toml`.
 - Room in the stores is the limit on what a town makes: goods come in through `T.room`.
-- Everything is shared by everyone in the world. `towns` is by founder's name, `t.p` is nil while they are
-  away: use `T.of(p)`, `T.own(p)`, `T.rank(id)` and `T.tell(t, text)`, never `t.p` alone.
+- Everything is shared by everyone in the world. `towns` is by `t.name` (the founder's name, with a number from the second
+  town on), `t.p` is nil while they are away: use `T.of(p)` (the nearest), `T.own(p)` (a list), `T.rank(id)` and `T.tell(t, text)`, never `t.p` alone.
 - A barracks or range has `army` in `B`: beds, and `b.army` is how many the players want. `T.recruit` keeps
   the town at that; soldiers and villagers are counted apart (`T.heads(t, kind)`).
 - Raids: `T.raiders` says how many come (nights, people, buildings, goods, friends near). With someone near,
   raid.luau plays it: raiders steal with `T.steal`. Otherwise `T.raid_unseen` works it out, also in
   `T.while_away`. Keep the floors (`SAFE`, 3 villagers, no building falls): a town must be able to come back.
+- Each land has a treat (`TREATS`, `LANDS`) and one building with `land` in `B`. A treat does its work while
+  the town has 1 or more: read it with `treat(t, res, what, or_else)`.
+- With nobody within `AWAKE` metres a town is asleep: nobody thinks or walks, `doze` runs `T.produce` each minute.
+- Towns come back one a tick (`T.enter_next`), and before `land.restore`.
+- The project is near the engine's limit of 3840 materials. New models: `style painted round=0 shade=0 light=0
+  edges=0 grain=0 patina=0 warm=0` takes 1 to 6 instead of 30. Check `grep -c '^\[\[material' materials.toml`.
 - The town does not shape the land; that is the crafter's.
 
 ## Friends and helpers
