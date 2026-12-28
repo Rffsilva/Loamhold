@@ -8,6 +8,8 @@ Rffsilva/Cubiq-game-studio at version 0.19.0, with its history.
 - `docs/` is the website, https://rffsilva.github.io/Loamhold/. Plain HTML with no
   build step; GitHub Pages publishes it when `main` changes.
 - `server/` sets up the always-on game server behind "Play online" (loamhold.cubiqengine.com).
+- The version at the bottom of the main menu is put in by `tools/cubiq package` (`game/scripts/version.luau`),
+  so always package through it; "beta" comes from the name "Loamhold Beta".
 - `tools/cubiq` runs the engine. `workshop/` is this computer's own and is never committed.
 - We make the game, not the engine. An engine problem becomes an issue on
   Rffsilva/Cubiq-Engine with the label `from-loamhold`: what happened, where in
