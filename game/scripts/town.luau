@@ -796,7 +796,6 @@ local function bars(b, shut)
         return
     end
     b.shut = shut
-    walk.changed()
     for k = 1, 3 do
         local lo = if b.turn == 0 then { x = b.x + k + 0.25, y = b.y, z = b.z + 0.25 } else { x = b.x + 0.25, y = b.y, z = b.z + k + 0.25 }
         land.box(lo, { x = lo.x + 0.5, y = b.y + 4, z = lo.z + 0.5 }, if shut then "lib_wood_dark" else nil)
@@ -840,6 +839,7 @@ local function site(b)
     land.box({ x = b.x - 1, y = b.y, z = b.z - 1 }, { x = b.x + s + 1, y = b.y + B[b.kind].tall, z = b.z + s + 1 }, nil)
     land.box({ x = b.x, y = b.y - 6, z = b.z }, { x = b.x + s, y = b.y - 1, z = b.z + s }, "dirt")
     land.box({ x = b.x, y = b.y - 1, z = b.z }, { x = b.x + s, y = b.y, z = b.z + s }, "dirt")
+    walk.changed(b.x - 2, b.z - 2, b.x + s + 1, b.z + s + 1)
 end
 
 local function finish(t, b)
@@ -851,7 +851,8 @@ end
 
 local function wreck(t, b)
     claim(b, false)
-    walk.changed()
+    local cs = cells_of(b)
+    walk.changed(cs[1][1] - 2, cs[1][2] - 2, cs[#cs][1] + 2, cs[#cs][2] + 2)
     local i = table.find(t.builds, b)
     if i then
         table.remove(t.builds, i)
@@ -889,7 +890,6 @@ local function new_build(t, kind, x, y, z, turn, len)
     end
     table.insert(t.builds, b)
     claim(b, true)
-    walk.changed()
     t.dirty = true
     return b
 end
