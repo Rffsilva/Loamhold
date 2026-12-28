@@ -144,6 +144,11 @@ things follow these rules.
 - Room in the stores is the limit on what a town makes: goods come in through `T.room`.
 - Everything is shared by everyone in the world. `towns` is by founder's name, `t.p` is nil while they are
   away: use `T.of(p)`, `T.own(p)`, `T.rank(id)` and `T.tell(t, text)`, never `t.p` alone.
+- A barracks or range has `army` in `B`: beds, and `b.army` is how many the players want. `T.recruit` keeps
+  the town at that; soldiers and villagers are counted apart (`T.heads(t, kind)`).
+- Raids: `T.raiders` says how many come (nights, people, buildings, goods, friends near). With someone near,
+  raid.luau plays it: raiders steal with `T.steal`. Otherwise `T.raid_unseen` works it out, also in
+  `T.while_away`. Keep the floors (`SAFE`, 3 villagers, no building falls): a town must be able to come back.
 - The town does not shape the land; that is the crafter's.
 
 ## Friends and helpers

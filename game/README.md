@@ -153,9 +153,21 @@ back. They carry 10 at a time to the town center or the nearest warehouse.
 Food, wood, stone and gold pay for people and buildings. Build: house (room
 for 5 people), warehouse, barracks (war villagers), archery range (archer villagers), stone walls, gates
 (they shut when raiders are near) and watchtowers (they shoot by themselves).
-From the second night on raiders come for the town: they go for your people
-and break walls and buildings. Soldiers fight by themselves; "Guard me" makes
-them come along when you leave the table. A town holds 30 people.
+From the second night on raiders come for the town (see "Soldiers and raids"). Soldiers fight by themselves; "Guard me" makes
+them come along when you leave the table. A town holds 30 villagers and 20 soldiers.
+
+### Soldiers and raids
+
+- A barracks keeps 5 war villagers (60 food, 10 stone and 10 coal each), an archery range 5
+  archers (40 food, 30 wood). They fill up by themselves, and who falls is replaced from the
+  warehouses. The last 50 food stay with the villagers. Set a smaller army in the panel.
+- Soldiers live in their barracks and take no room in the houses.
+- The bigger the town and the fuller its warehouses, the more raiders come: up to 20. The panel
+  says how many a raid would bring now. More friends at home bring more raiders too.
+- Raiders go for the warehouses. Each carries off up to 45 of one good and runs; bring them down
+  before they are gone and the goods come back. The last 100 of each good are safe.
+- A town far from everyone is raided too, and you get word of it. While the world is closed
+  at most 3 raids come, and at least 3 villagers are left to start again.
 
 ### A town that runs itself
 

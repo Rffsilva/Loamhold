@@ -15,7 +15,7 @@ local walk = require("walk")
 local foes = require("foes")
 local R = {}
 
-local FAR = 120 -- a town further away than this from every player gets no raids
+local FAR = 120 -- a town further away than this from every player has its raids worked out
 local ASLEEP = 1e8
 
 local host = {}
@@ -24,6 +24,80 @@ function R.setup(h)
 end
 
 local all = {} -- id -> raider
+local BAG, GRAB = 45, 15 -- what one raider carries off, and takes at a time
+local GONE = 44 -- this far from the town center they are away with it
+
+-- The last of a raid is dead or away: how it went.
+local function over(w)
+    local g = w.group
+    if not g then
+        return
+    end
+    g.left -= 1
+    if g.left <= 0 and g.t.builds[1] and town.towns[g.t.name] == g.t then
+        town.tell(g.t, if next(g.took) then "The raid is over. They got away with " .. town.cost_text(g.took) else "The raid is over: they got nothing", 7)
+    end
+end
+
+-- They fall: what they carried goes back.
+kit.on("death", function(id)
+    local w = all[id]
+    if w then
+        all[id] = nil
+        walk.halt(w)
+        if w.bag then
+            town.recover(w.t, w.bag.res, w.bag.n)
+            town.tell(w.t, "Taken back: " .. w.bag.n .. " " .. w.bag.res)
+        end
+        over(w)
+    end
+end)
+
+local function away(w, e)
+    if w.group and w.bag then
+        w.group.took[w.bag.res] = (w.group.took[w.bag.res] or 0) + w.bag.n
+    end
+    all[w.id] = nil
+    walk.halt(w)
+    game.effect("poof", e.pos)
+    game.remove(w.id)
+    over(w)
+end
+
+-- The warehouse nearest to a raider.
+local function store_near(t, pos)
+    local best, at
+    for _, b in t.builds do
+        if b.done and town.B[b.kind].store then
+            local d = kit.dist(town.middle_of(b), pos)
+            if not best or d < best then
+                best, at = d, b
+            end
+        end
+    end
+    return at or t.builds[1]
+end
+
+-- A hand in the warehouse: one good into the bag.
+local function grab(w, e)
+    if w.bag then
+        w.bag.n += select(2, town.steal(w.t, GRAB, w.bag.res))
+    else
+        local res, n = town.steal(w.t, GRAB)
+        if n > 0 then
+            w.bag = { res = res, n = n }
+            game.attach(w.id, if e.kind == "rattler" then "torso" else "body", "ld_" .. res, { offset = { x = -0.3, y = 0.3, z = 0 } })
+        end
+    end
+    town.alarm(w.t, "Raiders are in your warehouse!")
+    sound.at("dig", e.pos, 0.25, "planks")
+    if w.bag and (w.bag.n >= BAG or w.bag.n == w.bag.last) then
+        w.flee = game.time() + 30
+    end
+    if w.bag then
+        w.bag.last = w.bag.n
+    end
+end
 
 local function clip(w, name)
     if w.clip ~= name then
@@ -48,9 +122,13 @@ end
 
 local function think(w, now)
     local e = game.entity(w.id)
-    if not e then
+    if not e then -- let go in the morning, or far from everyone
+        if w.group and w.bag then
+            w.group.took[w.bag.res] = (w.group.took[w.bag.res] or 0) + w.bag.n
+        end
         all[w.id] = nil
         walk.halt(w)
+        over(w)
         return
     end
     local busy = game.prop(w.id, "busy_until") or 0
@@ -64,6 +142,21 @@ local function think(w, now)
     end
     local t = w.t
     if not t.builds[1] or now < (w.stay or 0) then -- in the middle of a blow
+        return
+    end
+    if w.flee then
+        local m = town.middle_of(t.builds[1])
+        local d = combat.flat({ x = e.pos.x - m.x, y = 0, z = e.pos.z - m.z })
+        if now > w.flee or kit.dist(e.pos, m) > GONE then
+            away(w, e)
+            return
+        end
+        local x, z = e.pos.x + d.x * 10, e.pos.z + d.z * 10
+        local how = walk.go(w, e, { x = x, y = nodes.ground(x, z) or e.pos.y, z = z }, 3, 3.8, 700)
+        clip(w, if how == "walking" then "walk" else nil)
+        if how == "stuck" then
+            w.flee = math.min(w.flee, now + 8)
+        end
         return
     end
     local far = e.kind == "rattler"
@@ -82,7 +175,7 @@ local function think(w, now)
             best, prey = d, game.entity(q.id)
         end
     end
-    local goal = if prey then prey.pos else town.middle_of(t.builds[1])
+    local goal = if prey then prey.pos else town.middle_of(store_near(t, e.pos))
     if prey and best < (if far then 11 else 1.7) and (not far or game.can_see(w.id, prey.id)) then
         walk.halt(w)
         if now >= w.next then
@@ -120,7 +213,11 @@ local function think(w, now)
                 w.clip = nil
                 w.stay = now + 0.6
                 foes.blow(w.id, "attack", 0.6, 0.35, function(at)
-                    town.hurt(b, 9, at.pos)
+                    if town.B[b.kind].store and b.done and not b.gone and town.rich(t) then
+                        grab(w, at)
+                    else
+                        town.hurt(b, 9, at.pos)
+                    end
                 end)
             end
         end
@@ -146,6 +243,7 @@ function R.raid(t, n)
     local m = town.middle_of(home)
     local side = game.random(0, 7)
     local made = 0
+    local group = { t = t, took = {}, left = 0 }
     for try = 1, n * 8 do
         if made >= n then
             break
@@ -160,8 +258,9 @@ function R.raid(t, n)
             local roll = game.random()
             local id = host.spawn_foe(if roll < 0.7 then "gloomling" else "rattler", { x = x, y = y + 0.05, z = z }, false, 1, { raid = true, busy_until = ASLEEP * 2 })
             if id then
-                all[id] = { id = id, t = t, next = 0 }
+                all[id] = { id = id, t = t, next = 0, group = group }
                 made += 1
+                group.left = made
             end
         end
     end
@@ -183,16 +282,24 @@ function R.one(t, kind, pos)
 end
 
 -- Called when night falls.
-function R.nightfall(day)
+function R.nightfall()
     for _, t in town.towns do
         local near = false
         for _, q in kit.players() do
             near = near or (t.builds[1] ~= nil and kit.dist(q.pos, town.middle_of(t.builds[1])) < FAR)
         end
-        if near and not t.loading and t.builds[1].done then
+        if not t.loading and t.builds[1].done then
             t.nights = (t.nights or 0) + 1
             if t.nights > 1 and game.random() >= 0.12 * town.rank("quiet") then -- the first night is quiet
-                R.raid(t, math.min(14, 2 + t.nights + #t.units // 6))
+                local n = town.raiders(t)
+                if near then
+                    R.raid(t, n)
+                else -- nobody is there to see it
+                    local text = town.raid_news(town.raid_unseen(t, n))
+                    for _, q in kit.players() do
+                        host.note(q.id, "Word from " .. t.name .. "'s town: " .. text, 9)
+                    end
+                end
             end
             t.dirty = true
         end

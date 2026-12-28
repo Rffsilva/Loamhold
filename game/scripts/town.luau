@@ -38,7 +38,11 @@ local KINDS = { "food", "wood", "stone", "gold", "coal" }
 T.KINDS = KINDS
 local TINT = { food = "#ff9a8a", wood = "#e0b070", stone = "#d0d6dc", gold = "#ffd95e", coal = "#8f95a8" }
 T.TINT = TINT
-local MOST = 30 -- people in one town
+local MOST = 30 -- villagers in one town
+local MOST_SOLDIERS = 20
+local SPARE = 50 -- food a town keeps for its villagers when soldiers are replaced
+local SAFE = 100 -- of each good, hidden too well for raiders to find
+local NIGHT = 840 -- seconds from one night to the next (DAY_MINUTES in main.luau)
 local PUSH = { food = 40, seconds = 180, faster = 1.5 } -- what "Work harder" costs, how long it lasts, what it does
 T.PUSH = PUSH
 
@@ -131,6 +135,7 @@ end
 -- seconds for one villager; plan: its boxes, the lowest first; holds: room for
 -- this much of every good. Buildings that make something: `staff` posts, each
 -- making one `makes` every `every` seconds; `act` is the work's clip, `who` does it.
+-- army: how many soldiers of the kind it trains live there; the town keeps it at that.
 local B = {
     center = {
         name = "Town center", about = "Villagers are hired here and bring here what they gather", icon = "town_center", size = 11, tall = 14, hp = 900, work = 14, homes = 8, cost = {}, store = true, holds = 500,
@@ -276,7 +281,7 @@ local B = {
         end,
     },
     barracks = {
-        name = "Barracks", about = "Trains war villagers: sword and shield", icon = "t_barracks", size = 9, tall = 8, hp = 500, work = 22, cost = { wood = 120, stone = 20 }, trains = { "warrior" },
+        name = "Barracks", about = "Keeps 5 war villagers. Who falls is replaced from the warehouses", icon = "t_barracks", size = 9, tall = 8, hp = 500, work = 22, cost = { wood = 120, stone = 20 }, trains = { "warrior" }, army = 5,
         plan = function()
             local l, box = shell(9, 4, "lib_stone", "lib_stone_dark", "lib_stone_dark", 3)
             box(-0.5, 4, -0.5, 9.5, 4.5, 9.5, "lib_wood_dark")
@@ -293,7 +298,7 @@ local B = {
         end,
     },
     range = {
-        name = "Archery range", about = "Trains archer villagers: they shoot from afar", icon = "t_range", size = 9, tall = 7, hp = 350, work = 18, cost = { wood = 120 }, trains = { "archer" },
+        name = "Archery range", about = "Keeps 5 archer villagers. Who falls is replaced from the warehouses", icon = "t_range", size = 9, tall = 7, hp = 350, work = 18, cost = { wood = 120 }, trains = { "archer" }, army = 5,
         plan = function()
             local l = { { 0, -1, 0, 9, 0, 9, "dirt" } }
             local function box(...)
@@ -345,8 +350,8 @@ end
 -- People. every: seconds between blows.
 local U = {
     villager = { name = "Villager", plural = "villagers", icon = "t_villager", cost = { food = 50 }, hp = 35, time = 7, damage = 4, range = 1.9, every = 1.2 },
-    warrior = { name = "War villager", plural = "war villagers", icon = "t_warrior", cost = { food = 60, gold = 20 }, hp = 90, time = 9, damage = 12, range = 2.1, every = 0.9, soldier = true, sight = 13 },
-    archer = { name = "Archer villager", plural = "archer villagers", icon = "t_archer", cost = { wood = 30, gold = 30 }, hp = 45, time = 9, damage = 9, range = 14, every = 1.4, soldier = true, sight = 16 },
+    warrior = { name = "War villager", plural = "war villagers", icon = "t_warrior", cost = { food = 60, stone = 10, coal = 10 }, hp = 90, time = 9, damage = 12, range = 2.1, every = 0.9, soldier = true, sight = 13 },
+    archer = { name = "Archer villager", plural = "archer villagers", icon = "t_archer", cost = { food = 40, wood = 30 }, hp = 45, time = 9, damage = 9, range = 14, every = 1.4, soldier = true, sight = 16 },
 }
 T.U = U
 local ROLES = { "villager", "warrior", "archer" }
@@ -447,13 +452,35 @@ function T.homes(t)
     return math.min(n, MOST)
 end
 
--- People there are, and on the way.
-function T.heads(t)
-    local n = #t.units
+-- People of one kind there are, and on the way. (Soldiers live in their barracks, not in houses.)
+function T.heads(t, kind)
+    local n = 0
+    for _, u in t.units do
+        n += if u.kind == kind then 1 else 0
+    end
     for _, b in t.builds do
-        n += #b.queue
+        for _, q in b.queue do
+            n += if q == kind then 1 else 0
+        end
     end
     return n
+end
+
+-- How many soldiers of a kind have a bed, and how many of them the players want.
+function T.army(t, kind)
+    local beds, want = 0, 0
+    for _, b in t.builds do
+        local def = B[b.kind]
+        if b.done and def.army and def.trains[1] == kind then
+            beds += def.army
+            want += b.army
+        end
+    end
+    return beds, want
+end
+
+function T.soldiers(t)
+    return T.heads(t, "warrior") + T.heads(t, "archer")
 end
 
 -- Every cell a building stands on.
@@ -677,7 +704,7 @@ end
 ---------------------------------------------------------------- putting buildings down
 
 local function new_build(t, kind, x, y, z, turn, len)
-    local b = { kind = kind, x = x, y = y, z = z, turn = turn, len = len, prog = 0, up = 0, queue = {}, left = 0, t = t, want = B[kind].staff }
+    local b = { kind = kind, x = x, y = y, z = z, turn = turn, len = len, prog = 0, up = 0, queue = {}, left = 0, t = t, want = B[kind].staff, army = B[kind].army }
     b.max = B[kind].hp * (if kind == "wall" then len else 1)
     b.hp = b.max
     if kind == "wall" then
@@ -1579,6 +1606,7 @@ end
 -- posts, beginning with the good the town has least of, then what is broken. A few
 -- change places when one good runs out while another is plenty.
 function T.manage(t, now)
+    T.recruit(t)
     local free, posts, counts, sites = {}, {}, {}, {}
     for _, u in t.units do
         local job = u.job
@@ -1691,15 +1719,193 @@ function T.push(t, res)
     return nil
 end
 
--- What the town did in `seconds` with nobody there: buildings are finished, and the posts
--- make what they would have made, until the stores are full. Returns what came in.
+-- How many of its soldiers a barracks keeps: one fewer, down to none, and round again.
+function T.set_army(t, b)
+    b.army = (b.army - 1) % (B[b.kind].army + 1)
+    t.dirty = true
+end
+
+-- What stands between the town and its next soldier of a kind; nil: nothing.
+function T.short(t, kind)
+    local cost = table.clone(U[kind].cost)
+    cost.food += SPARE
+    for _, k in KINDS do
+        if cost[k] and t.stock[k] < cost[k] then
+            return cost[k] .. " " .. k
+        end
+    end
+    return nil
+end
+
+-- A soldier short: the barracks trains the next one by itself. at_once: they are there
+-- already (while nobody was looking).
+function T.recruit(t, at_once)
+    for _, b in t.builds do
+        local kind = b.army and b.done and B[b.kind].trains[1]
+        while kind and #b.queue == 0 do
+            local _, want = T.army(t, kind)
+            if T.heads(t, kind) >= want or T.short(t, kind) or T.soldiers(t) >= MOST_SOLDIERS then
+                break
+            elseif at_once then
+                pay(t, U[kind].cost)
+                local u = add_unit(t, kind, T.spread(door_of(b, 4), (t.count or 0) % 12 + 1))
+                u.post = game.entity(u.id).pos
+            elseif T.train(t, b, kind) then
+                break
+            end
+        end
+    end
+end
+
+---------------------------------------------------------------- raids nobody sees
+
+-- How many raiders a town draws: more for every night it stood, for its people, its buildings
+-- and above all for what lies in its warehouses; and for every friend there to help.
+function T.raiders(t)
+    local goods, builds, friends = 0, 0, 0
+    for _, k in KINDS do
+        goods += t.stock[k]
+    end
+    for _, b in t.builds do
+        builds += if b.done and not b.len then 1 else 0
+    end
+    for _, p in host.inside() do
+        local e = game.entity(p)
+        friends += if e and kit.dist(e.pos, middle_of(t.builds[1])) < NEAR then 1 else 0
+    end
+    local n = 2 + math.min(4, (t.nights or 0) // 2) + #t.units // 6 + builds // 4 + goods // 800
+    return math.min(20, math.floor(n * (1 + 0.25 * math.max(0, friends - 1))))
+end
+
+-- Up to n of the good the town has most of, gone from a warehouse. Returns which, and how much.
+-- (res: more of the same)
+function T.steal(t, n, res)
+    if not res then
+        res = KINDS[1]
+        for _, k in KINDS do
+            res = if t.stock[k] > t.stock[res] then k else res
+        end
+    end
+    n = math.max(0, math.min(n, math.floor(t.stock[res]) - SAFE))
+    t.stock[res] -= n
+    t.dirty = true
+    return res, n
+end
+
+-- Is there anything raiders would find?
+function T.rich(t)
+    for _, k in KINDS do
+        if t.stock[k] >= SAFE + 1 then
+            return true
+        end
+    end
+    return false
+end
+
+-- Goods taken from a raider who fell.
+function T.recover(t, res, n)
+    t.stock[res] += math.min(n, T.room(t, res))
+    t.dirty = true
+end
+
+local function dismiss(t, u)
+    T.lost(u.id)
+    if game.entity(u.id) then
+        game.remove(u.id)
+    end
+end
+
+-- A raid on a town that nobody is near: who wins is worked out. Returns
+-- { n, held, took = { [good] = n }, soldiers, villagers }: the last two were killed.
+function T.raid_unseen(t, n)
+    local out = { n = n, took = {}, soldiers = 0, villagers = 0 }
+    local army, folk, power, wall = {}, {}, 0, 0
+    for _, u in t.units do
+        table.insert(if u.def.soldier then army else folk, u)
+        power += if u.kind == "warrior" then 1.5 elseif u.kind == "archer" then 1.3 else 0
+    end
+    for _, b in t.builds do
+        if b.done then
+            power += if b.kind == "tower" then 2 else 0
+            wall += if b.kind == "wall" then b.len else 0
+        end
+    end
+    power *= 1 + math.min(0.4, wall / 200)
+    local through = math.ceil(n - power)
+    out.held = through <= 0
+    out.soldiers = math.min(#army, math.floor(#army * math.min(0.8, 0.4 * n / math.max(power, 1)) + game.random()))
+    for i = 1, out.soldiers do
+        dismiss(t, army[#army + 1 - i])
+    end
+    if not out.held then
+        for _ = 1, through do
+            local res, took = T.steal(t, 45)
+            if took > 0 then
+                out.took[res] = (out.took[res] or 0) + took
+            end
+        end
+        out.villagers = math.clamp(through // 4, 0, math.max(0, #folk - 3))
+        for i = 1, out.villagers do
+            dismiss(t, folk[#folk + 1 - i])
+        end
+        for _ = 1, math.min(through, 5) do -- (nothing falls while nobody can mend it)
+            local b = t.builds[game.random(1, #t.builds)]
+            if b.done then
+                b.hp = math.max(b.max * 0.15, b.hp - b.max * 0.35 * (1 - 0.2 * T.rank("walls")))
+            end
+        end
+    end
+    t.dirty = true
+    return out
+end
+
+-- What such a raid did, in words.
+function T.raid_news(r)
+    local lost = {}
+    if next(r.took) then
+        table.insert(lost, "they took " .. cost_text(r.took))
+    end
+    if r.villagers > 0 then
+        table.insert(lost, "killed " .. r.villagers .. (if r.villagers == 1 then " villager" else " villagers"))
+    end
+    if r.soldiers > 0 then
+        table.insert(lost, r.soldiers .. (if r.soldiers == 1 then " soldier fell" else " soldiers fell"))
+    end
+    return r.n .. " raiders came and " .. (if r.held then "were beaten" elseif next(r.took) then "broke in" else "broke in but found nothing") .. (if #lost > 0 then ": " .. table.concat(lost, ", ") else "")
+end
+
+-- What the town did in `seconds` with nobody there: its work, and now and then a raid.
+-- Returns what came in, and the raids. However long it was, no more than AWAY raids came.
+local AWAY = 3
 function T.while_away(t, seconds)
-    local people, got = 0, {}
+    local got, raids = {}, {}
+    local nights = seconds // NIGHT
+    local parts = math.min(AWAY, nights)
+    for _ = 1, parts do
+        T.produce(t, seconds / (parts + 1), got)
+        T.recruit(t, true)
+        t.nights = (t.nights or 0) + nights // parts
+        if t.nights > 1 and game.random() >= 0.12 * T.rank("quiet") then
+            table.insert(raids, T.raid_unseen(t, T.raiders(t)))
+        end
+    end
+    T.produce(t, seconds / (parts + 1), got)
+    T.recruit(t, true)
+    for _, res in KINDS do
+        got[res] = got[res] and got[res] >= 1 and math.floor(got[res] + 0.001) or nil
+    end
+    return got, raids
+end
+
+-- Buildings are finished, and the posts make what they would have made, until the stores
+-- are full. Adds what came in to `got`.
+function T.produce(t, seconds, got)
+    local people = 0
     for _, u in t.units do
         people += if u.kind == "villager" and not u.hold then 1 else 0
     end
     if people == 0 or seconds < 30 then
-        return got
+        return
     end
     for _, b in t.builds do
         local all = B[b.kind].work * (if b.kind == "wall" then b.len else 1)
@@ -1734,10 +1940,8 @@ function T.while_away(t, seconds)
     end
     for _, res in KINDS do
         t.stock[res] = math.floor(t.stock[res] + 0.001)
-        got[res] = got[res] and got[res] >= 1 and math.floor(got[res] + 0.001) or nil
     end
     t.dirty = true
-    return got
 end
 
 ---------------------------------------------------------------- fighting
@@ -1967,7 +2171,13 @@ function T.train(t, b, kind)
         return "It is not built yet"
     elseif #b.queue >= 5 then
         return "Five are waiting already"
-    elseif T.heads(t) >= T.homes(t) then
+    elseif U[kind].soldier then
+        if T.soldiers(t) >= MOST_SOLDIERS then
+            return "A town can keep " .. MOST_SOLDIERS .. " soldiers"
+        elseif T.heads(t, kind) >= T.army(t, kind) then
+            return "Every bed is taken: build another " .. string.lower(B[b.kind].name)
+        end
+    elseif T.heads(t, kind) >= T.homes(t) then
         return if T.homes(t) >= MOST then "The town is full" else "No room: build a house"
     end
     local why = lacks(t, U[kind].cost)
@@ -2090,7 +2300,7 @@ end
 ---------------------------------------------------------------- founding
 
 local function new_town(name, p)
-    local t = { p = p, name = name, stock = { food = 200, wood = 200, stone = 100, gold = 60, coal = 0 }, got = {}, builds = {}, units = {}, by_id = {}, felled = {}, fell_order = {}, extra = {}, dirty = true }
+    local t = { p = p, name = name, stock = { food = 200, wood = 200, stone = 100, gold = 60, coal = 40 }, got = {}, builds = {}, units = {}, by_id = {}, felled = {}, fell_order = {}, extra = {}, dirty = true }
     towns[name] = t
     return t
 end
@@ -2198,7 +2408,7 @@ local function write(t, set)
     set("town", string.format("%d,%d,%d,%d,%d,%d", s.food, s.wood, s.stone, s.gold, t.nights or 0, s.coal))
     local list = {}
     for _, b in t.builds do
-        table.insert(list, tostring(b.want or "-"))
+        table.insert(list, tostring(b.want or b.army or "-"))
     end
     set("ts", table.concat(list))
     list = {}
@@ -2215,7 +2425,7 @@ local function write(t, set)
             table.insert(list, num(table.find(ROLES, u.kind), 1) .. num(math.floor(e.pos.x) + 100000, 3) .. num(math.floor(e.pos.z) + 100000, 3) .. num(job or 0, 1))
         end
     end
-    save_list(set, "tu", list, 30, 1)
+    save_list(set, "tu", list, 30, 2)
     list = {}
     for k = math.max(1, #t.fell_order - 179), #t.fell_order do
         local f = t.felled[t.fell_order[k]]
@@ -2285,7 +2495,9 @@ local function restore(name, p, get, away)
         local b = new_build(t, kind, read(q, 2, 3) - 100000, read(q, 8, 2) - 64, read(q, 5, 3) - 100000, read(q, 10, 1), if len > 0 then len else nil)
         b.hp = math.max(1, b.max * read(q, 12, 1) / 60)
         b.prog = read(q, 13, 1) / 60
-        b.want = b.want and math.min(b.want, tonumber(string.sub(want, i, i)) or b.want)
+        local set = tonumber(string.sub(want, i, i))
+        b.want = b.want and math.min(b.want, set or b.want)
+        b.army = b.army and math.min(b.army, set or b.army)
         if not b.len then
             site(b)
         elseif kind == "gate" then
@@ -2336,7 +2548,7 @@ local function wake(t)
         table.insert(t.extra, x)
         nodes.put(KINDS[x[1]], x[2], x[3])
     end
-    for _, q in read_list(get, "tu", 8, 1) do
+    for _, q in read_list(get, "tu", 8, 2) do
         local x, z, job = read(q, 2, 3) - 99999.5, read(q, 5, 3) - 99999.5, JOBS[read(q, 8, 1)]
         local y = nodes.ground(x, z)
         if not y or not combat.room({ x = x, y = y, z = z }) then
@@ -2352,10 +2564,15 @@ local function wake(t)
         end
     end
     t.loading, t.get = nil, nil
-    local got = T.while_away(t, t.away)
+    local got, raids = T.while_away(t, t.away)
+    local news = {}
     if next(got) then
-        t.news = "While you were away your people brought in " .. cost_text(got)
+        table.insert(news, "While you were away your people brought in " .. cost_text(got))
     end
+    for _, r in raids do
+        table.insert(news, T.raid_news(r))
+    end
+    t.news = if #news > 0 then table.concat(news, ". ") else nil
 end
 
 function T.wake(p)
@@ -2368,7 +2585,7 @@ function T.wake(p)
             t.news = nil
             game.after(4, function()
                 if game.entity(p) then
-                    kit.message(p, news, 8)
+                    kit.message(p, news, 8 + #news // 30)
                 end
             end)
         end

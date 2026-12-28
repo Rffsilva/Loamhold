@@ -45,7 +45,7 @@ target = "town_guard"
 
 [[steps]]
 id = "soldiers"
-text = "Train three soldiers there"
+text = "Have three soldiers: they come by themselves for food, stone and coal, or wood"
 goal = "flag"
 target = "town_soldiers"
 

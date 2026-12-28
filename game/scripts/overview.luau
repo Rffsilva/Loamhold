@@ -483,6 +483,9 @@ local function actions(v)
             local u = U[kind]
             table.insert(out, { do_ = "train", arg = kind, icon = u.icon, tip = "Hire a " .. string.lower(u.name) .. "\n" .. town.cost_text(u.cost), dim = not b.done or not town.can_pay(t, u.cost) })
         end
+        if def.army then
+            table.insert(out, { do_ = "army", icon = def.icon, count = b.army, tip = "Soldiers this " .. string.lower(def.name) .. " keeps: " .. b.army .. "\nWho falls is replaced by itself. Click for fewer, after none it is " .. def.army .. " again" })
+        end
         if def.staff then
             local res = def.makes
             table.insert(out, { do_ = "staff", icon = "t_villager", count = b.want, tip = "Workers wanted here: " .. b.want .. "\nClick for fewer, after none it is " .. def.staff .. " again" })
@@ -526,7 +529,7 @@ local function next_step(t)
     end
     if busy == 0 and #t.units > 0 then
         return "Pull a box over your villagers, then right click a tree, a bush or a rock"
-    elseif town.heads(t) >= town.homes(t) then
+    elseif town.heads(t, "villager") >= town.homes(t) then
         return "No room for more people: build houses"
     elseif #t.units < 6 and t.stock.food >= 50 then
         return "Click the town center to hire more villagers"
@@ -537,7 +540,7 @@ local function next_step(t)
     elseif not have.barracks and not have.range then
         return "Raiders come at night: build a barracks"
     elseif soldiers == 0 then
-        return "Click the barracks to train war villagers"
+        return "No soldiers yet: they need food, stone and coal, or wood for bows"
     elseif not have.wall then
         return "Walls keep raiders out. Put gates in them for your people"
     end
@@ -564,6 +567,11 @@ local function info(v)
             line = if b.prog == 0 then "Waiting for a builder" else "Being built: " .. math.floor(b.prog * 100) .. "%"
         elseif b.queue[1] then
             line = "Training: " .. string.lower(U[b.queue[1]].name) .. ", " .. math.ceil(b.left) .. " s" .. (if #b.queue > 1 then " (" .. #b.queue - 1 .. " more waiting)" else "")
+        elseif def.army then
+            local kind = def.trains[1]
+            local _, want = town.army(t, kind)
+            local have, short = town.heads(t, kind), town.short(t, kind)
+            line = have .. " of " .. want .. " " .. U[kind].plural .. ". " .. (if have >= want then "Who falls is replaced" elseif short then "The next one waits for " .. short else "The next one comes soon")
         elseif def.trains then
             line = "Right click the ground: where new people go"
         elseif def.staff then
@@ -588,7 +596,7 @@ local function info(v)
         end
         return table.concat(parts, ", "), "Right click: send them there, to work, to build or to fight"
     end
-    return "Your town", next_step(t)
+    return "Your town   a raid now: " .. town.raiders(t) .. " raiders", next_step(t)
 end
 
 function O.show(v)
@@ -605,7 +613,7 @@ function O.show(v)
         end
     end
     local homes = town.homes(t)
-    game.ui_set(p, "t_pop", #t.units .. " / " .. homes)
+    game.ui_set(p, "t_pop", #t.units - soldiers .. " / " .. homes)
     game.ui_set(p, "t_idle", if idle > 0 then idle .. " idle: press . (dot)" else nil)
     game.ui_set(p, "t_night", host.clock())
     local groups = {}
@@ -1205,6 +1213,8 @@ local function use(v, a, sure)
         end
     elseif a.do_ == "staff" then
         town.set_staff(v.t, v.build)
+    elseif a.do_ == "army" then
+        town.set_army(v.t, v.build)
     elseif a.do_ == "push" then
         why = town.push(v.t, a.arg)
     end
