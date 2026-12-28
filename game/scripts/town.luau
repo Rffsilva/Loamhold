@@ -2806,17 +2806,19 @@ function T.enter(p, first)
     end
     local name = kit.name(p)
     for slot = 1, MOST_TOWNS do
-        table.insert(list, function()
-            if not closed[name_of(name, slot)] then
-                restore(name, slot, p, function(key)
-                    return saves.data(p, key_of(slot, key))
-                end, 0)
-            end
-        end)
+        if saves.data(p, key_of(slot, "town")) then
+            table.insert(list, function()
+                if not closed[name_of(name, slot)] then
+                    restore(name, slot, p, function(key)
+                        return saves.data(p, key_of(slot, key))
+                    end, 0)
+                end
+            end)
+        end
     end
 end
 
--- The next town of those lined up. False: there is none left.
+-- The next town of those lined up. True: there are more, for the next tick.
 function T.enter_next(p)
     local list = coming[p]
     local fn = list and table.remove(list, 1)
@@ -2825,7 +2827,7 @@ function T.enter_next(p)
         return false
     end
     fn()
-    return true
+    return #list > 0
 end
 
 -- After land.restore: the people, and what they were doing.
