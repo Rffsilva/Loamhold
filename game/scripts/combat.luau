@@ -768,6 +768,33 @@ function C.room(pos)
     return true
 end
 
+-- This place, or the nearest one beside it when another player stands on it:
+-- two in one spot see only the inside of each other. here(q): is q in the world, not at a menu?
+function C.beside(p, at, ground, here)
+    local function free(pos)
+        for _, q in game.players() do
+            local e = q ~= p and here(q) and game.entity(q)
+            if e and math.abs(e.pos.x - pos.x) < 1 and math.abs(e.pos.z - pos.z) < 1 and math.abs(e.pos.y - pos.y) < 2 then
+                return false
+            end
+        end
+        return true
+    end
+    if free(at) then
+        return at
+    end
+    for _, far in { 1.5, 2.5, 3.5 } do
+        for k = 0, 7 do
+            local x, z = at.x + far * math.cos(k * math.pi / 4), at.z + far * math.sin(k * math.pi / 4)
+            local pos = { x = x, y = ground(x, z) or at.y, z = z }
+            if math.abs(pos.y - at.y) <= 2 and C.room(pos) and free(pos) then
+                return pos
+            end
+        end
+    end
+    return at
+end
+
 -- The furthest place along a flat direction a person can stand, up to `far`.
 function C.beyond(pos, dir, far)
     local d = flat(dir)

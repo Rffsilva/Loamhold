@@ -1,7 +1,7 @@
 glass title_friends "Play with friends: let them in with a password or none, or join by a short number."
 look loam
 menu
-preview f_mine=true f_open=true f_number="276" f_pw="" f_locked=false f_auto=true f_to="276" f_to_pw="" f_note="" j_any=true j_name_1="Our server" j_to_1="Always open" j_name_2="Mia" j_to_2="Game 276" j_name_3="" j_to_3="Game 301" j_name_4="" j_to_4=""
+preview f_mine=true f_open=true f_number="276" f_pw="" f_locked=false f_auto=true f_to="276" f_to_pw="" f_note="" j_any=true j_name_1="Home" j_to_1="Game 12" j_name_2="Mia" j_to_2="Game 276" j_name_3="" j_to_3="Game 301" j_name_4="" j_to_4=""
 
 page main
   veil fill=deep/55
@@ -54,5 +54,5 @@ page main
       text "You are in a friend's game."
       button f_leave "Back to my own game" icon=house min_h=60
     text "{f_note}" color=accent if=f_note
-    small "A friend's game must be on the same network, such as the same Wi-Fi. Our server is open from anywhere." color=ink if=f_mine
+    small "A friend's game must be on the same network, such as the same Wi-Fi." color=ink if=f_mine
     button t_back "Done" icon=check key="Esc" min_h=60 w=full

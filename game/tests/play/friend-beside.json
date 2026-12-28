@@ -1,0 +1,69 @@
+{
+  "description": "A friend who comes into the same world stands beside the host, not inside them",
+  "world": "main",
+  "bots": [
+    "ana",
+    "ben"
+  ],
+  "steps": [
+    {
+      "ticks": 30
+    },
+    {
+      "ticks": 60,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "t_play"
+        }
+      ]
+    },
+    {
+      "ticks": 60,
+      "inputs": [
+        {
+          "bot": "ben",
+          "click": "t_play"
+        }
+      ]
+    },
+    {
+      "ticks": 30
+    }
+  ],
+  "expect": [
+    {
+      "expect": "no_errors"
+    },
+    {
+      "expect": "near",
+      "bot": "ana",
+      "at": [
+        36.5,
+        5.0,
+        18.5
+      ],
+      "within": 0.6
+    },
+    {
+      "expect": "far",
+      "bot": "ben",
+      "at": [
+        36.5,
+        5.0,
+        18.5
+      ],
+      "beyond": 1
+    },
+    {
+      "expect": "near",
+      "bot": "ben",
+      "at": [
+        36.5,
+        5.0,
+        18.5
+      ],
+      "within": 5
+    }
+  ]
+}

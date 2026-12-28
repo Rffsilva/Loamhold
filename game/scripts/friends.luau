@@ -8,6 +8,9 @@ local PORT = 7800
 local OPEN = "loamhold" -- the key when there is no password: every Loamhold knows it
 local ONLINE = "play.cubiqengine.com:7800" -- the server that is always on (server/README.md)
 
+-- No such server runs yet: the menu shows "Play online" as not available. True brings it back.
+M.ONLINE_OPEN = false
+
 -- Whoever's computer runs the game: the first one in it. On the server: nobody.
 function M.is_host(p)
     if on_server then
@@ -83,7 +86,8 @@ local function joined(p)
     local out = {}
     for i = 1, KEEP do
         local to, name, k = string.match(game.data(p, "me_joined" .. i) or "", "^([^|]*)|([^|]*)|(.*)$")
-        if to then
+        -- a try from before the server was closed can have been noted as joined
+        if to and (M.ONLINE_OPEN or to ~= ONLINE) then
             table.insert(out, { to = to, name = name, key = k })
         end
     end
@@ -224,7 +228,7 @@ function M.show_online(p, note)
 end
 
 local function join_online(p)
-    if not M.is_host(p) then
+    if not (M.ONLINE_OPEN and M.is_host(p)) then
         return
     end
     M.show_online(p, "Looking for the server. This can take a few seconds.")
