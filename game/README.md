@@ -16,6 +16,7 @@ down for ore, and get home before dark.
 | 1 to 5, with a class weapon out | Its five skills |
 | F, R | The suit you wear: its way of moving, and its one big move |
 | E | Inventory and crafting (Shift+click moves a stack quickly) |
+| T | The trees: your points, and what each boss asks |
 | Q | Drop one |
 | Esc | The pause menu: the keys, settings, main menu, save and quit |
 | F3 | The developer menu |
@@ -98,8 +99,23 @@ near, and comes to you when you are close, unless your bag is full.
 F3, or the button in the pause menu. It is for trying things quickly: switch
 on no damage, flying, free crafting or no waiting between skills; take any
 item; go to any lair, city, ruin or kind of land; set the time and weather;
-wake a boss or call creatures; put on any suit; and see the numbers. What you
+wake a boss or call creatures; put on any suit; get points for the trees; and see the numbers. What you
 switch on goes off when you leave the world. What you take stays.
+
+## The trees
+
+There is no level. Each way of playing has a tree: **fighter**, **crafter**, **builder**
+and **explorer**. What you do fills the bar of the tree it belongs to, and a full bar
+is a point for that tree's choices (T). Being near a creature when it falls counts as
+much as striking it. Every tool belongs to a tree, and the bar at the bottom shows the
+tree of the tool that is out.
+
+Choices stand side by side in pairs: you go one way or the other. Taking the points
+back is free, at any time, and nothing you earned is ever lost. You can grow all the
+trees. The choices so far are examples; more will come.
+
+A world from before the trees keeps its health and strength, and each of its levels
+(20 at most) is a point for any tree. The suit you wore stays yours.
 
 ## Your own town
 
@@ -148,10 +164,16 @@ there again when you come back.
 
 Five lairs stand around the world, each in its own kind of land (the game
 asks the world where its plains, forest, mountains, desert and tundra are). The top-right line points to the nearest lair you
-have not beaten. Right click the altar in the middle to wake its boss. They
-are made for four players: one to hold the boss (a warrior, paladin, death
-knight, demon hunter, druid or monk weapon draws its eye), one to heal, two
-to hit hard.
+have not beaten. A boss sleeps until its land's four tasks are done, one from each
+tree: beat creatures there, dig, build, and find its dead city. Friends share them
+out; alone you do a little of each. T, then "Lands and suits", shows what is left.
+
+Then right click the altar in the middle. The arena closes around whoever stands
+in it, and the boss is as strong as they are many: 4,000 or so health for each of
+you, whether you are one, three or eight. If a friend stands outside, the altar
+tells you first. A warrior, paladin, death knight, demon hunter, druid or monk weapon
+draws the boss's eye away from the others. Whoever falls waits outside for the end.
+A beaten boss opens its two suits for everyone in the world:
 
 | Boss | Lair | What to watch for |
 |---|---|---|
@@ -163,8 +185,8 @@ to hit hard.
 | The Loam Heart | Far north | The last one: every trick above. Wakes only for someone who beat the other five |
 
 Rings on the ground warn where a blow lands; those blows go straight
-through armour, so step out. In a lair a fall costs nothing: your things stay
-with you, run back. If everyone is down for six seconds the boss goes home
+through armour, so step out. In a lair a fall costs nothing: your things
+stay with you. If everyone is down for six seconds the boss goes home
 and heals. After five minutes (seven for the Loam Heart) it rages and hits
 three times as hard. Beating one gives everyone there its trophy the first
 time (a crown, mantle, greaves or treads that turn blows aside, Rimefang, and
@@ -217,8 +239,8 @@ A suit covers your armour, which goes on protecting you; an animal shape hides b
 
 ## Suits
 
-Twelve suits, each another way to get around. Press E and click one in the
-row at the top; click it again to take it off. Falls never hurt in a suit, and
+Twelve suits, each another way to get around. Each boss opens two of them. Press E
+and click one in the row at the top; click it again to take it off. Falls never hurt in a suit, and
 tools, blocks, class weapons and armour work as before. Point at a suit to read it.
 
 Every suit is worked with the same two keys, from the ground or in the air:

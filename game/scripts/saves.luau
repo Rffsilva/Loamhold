@@ -157,6 +157,8 @@ local function keys(fn)
         "started", "bag1", "bag2", "food", "day", "hour", "at", "home", "satchel", "satchel_at", "xp", "suit", "wolf", "oath", "founded", "town", "town_kit",
         "town_keys", "wore_suit", "trial_won", "ran_town", "opened_bag", "ate", "planted", "loot1", "loot2", "loot3", "loot4",
         "won_harrow", "won_bramble", "won_crag", "won_dune", "won_rime", "won_heart",
+        "tr_free", "tr_suits", "tr_seen", "tr_fighter", "tr_crafter", "tr_builder", "tr_explorer",
+        "tl_plains", "tl_forest", "tl_mountains", "tl_desert", "tl_tundra", "tl_heart",
         "city_harrowgate", "city_rootholm", "city_cinderforge", "city_sunspire", "city_frostport",
     } do
         fn(k)

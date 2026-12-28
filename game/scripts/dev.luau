@@ -19,6 +19,7 @@ local suits = require("suits")
 local town = require("town")
 local raid = require("raid")
 local bosses = require("bosses")
+local trees = require("trees")
 local city = require("city")
 local zombies = require("zombies")
 
@@ -318,7 +319,7 @@ local function wake(p, d)
         bosses.summon(p, d.id, true)
         local f = bosses.fights[d.id]
         if f and f.boss then
-            game.set_prop(f.boss, "hp", d.hp * share / 100)
+            game.set_prop(f.boss, "hp", f.full * share / 100)
         end
     end)
 end
@@ -537,13 +538,15 @@ local LISTS = {
                 host.st(p).food, host.st(p).air = 100, 100
                 note(p, "Not hungry.")
             end },
-            { name = "+1 level", run = function()
-                host.xp(p, 100)
-                note(p, "Level " .. (data(p, "xp") or 0) // 100 .. ".")
+            { name = "+1 tree point", run = function()
+                for _, tree in trees.LIST do
+                    trees.give(p, tree.id, 1)
+                end
+                note(p, "A point for every tree (T).")
             end },
-            { name = "+10 levels", run = function()
-                host.xp(p, 1000)
-                note(p, "Level " .. (data(p, "xp") or 0) // 100 .. ".")
+            { name = "All suits, lairs", run = function()
+                trees.open_all()
+                note(p, "Every suit is yours and every altar answers.")
             end },
         }
     end,

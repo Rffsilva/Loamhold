@@ -11,6 +11,7 @@ panel at=center w=1250 enter=grow,0.15 gap=16
   row gap=32 w=full across=start
     col gap=10 w=440 across=fill
       button close "Resume" icon=play .primary first key="Esc" text=left min_h=60
+      button t_trees "Trees" icon=tree text=left min_h=56
       button t_settings "Settings" icon=gear-six text=left min_h=56
       button t_friends "Play with friends" icon=users text=left min_h=56
       button t_dev "Developer menu" icon=wrench text=left min_h=56 if=t_dev_ok
@@ -30,6 +31,9 @@ panel at=center w=1250 enter=grow,0.15 gap=16
       row gap=14 w=full across=start
         text "E" color=accent w=165
         text "Inventory and crafting" grow=1
+      row gap=14 w=full across=start
+        text "T" color=accent w=165
+        text "Trees: your points, and what each boss asks" grow=1
       row gap=14 w=full across=start
         text "Tab" color=accent w=165
         text "Change between your two tools" grow=1

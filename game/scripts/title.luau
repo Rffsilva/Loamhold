@@ -515,6 +515,11 @@ function press.t_dev(p)
     host.dev(p)
 end
 
+function press.t_trees(p)
+    pauses[p] = nil
+    host.trees(p)
+end
+
 function press.t_play(p, t)
     local w = last_world(p)
     if w then

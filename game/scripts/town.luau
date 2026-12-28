@@ -15,6 +15,7 @@ local nodes = require("nodes")
 local combat = require("combat")
 local foes_of = require("foes")
 local walk = require("walk")
+local trees = require("trees")
 local T = {}
 
 local host = {} -- main.luau's functions, see T.setup
@@ -229,6 +230,16 @@ local function cost_text(cost, times)
     return if #out > 0 then table.concat(out, ", ") else "Free"
 end
 T.cost_text = cost_text
+
+-- What a building costs this town (the builder's tree makes them cheaper).
+local function price(t, kind)
+    local out, share = {}, 1 - 0.06 * trees.rank(t.p, "frugal")
+    for k, n in B[kind].cost do
+        out[k] = n * share
+    end
+    return out
+end
+T.price = price
 
 local function can_pay(t, cost, times)
     for k, n in cost do
@@ -601,7 +612,7 @@ end
 -- Lay a building down at a point on the ground. Returns it, or nil and why not.
 function T.build(t, kind, pos, who)
     local def = B[kind]
-    local why = lacks(t, def.cost) or (#t.builds > 170 and "The town is as big as it can be")
+    local why = lacks(t, price(t, kind)) or (#t.builds > 170 and "The town is as big as it can be")
     if why then
         return nil, why
     end
@@ -612,7 +623,7 @@ function T.build(t, kind, pos, who)
     if not at then
         return nil, no
     end
-    pay(t, def.cost)
+    pay(t, price(t, kind))
     local home = t.builds[1]
     local turn = turn_to({ x = at.x + def.size / 2, z = at.z + def.size / 2 }, if home then middle_of(home) else pos)
     local b = new_build(t, kind, at.x, at.y, at.z, turn)
@@ -675,11 +686,11 @@ function T.wall(t, a, b, who)
     elseif #list > 60 then
         return nil, "Too long: at most 60 m at once"
     end
-    local why = lacks(t, B.wall.cost, #list)
+    local why = lacks(t, price(t, "wall"), #list)
     if why then
         return nil, why
     end
-    pay(t, B.wall.cost, #list)
+    pay(t, price(t, "wall"), #list)
     local first
     local i = 1
     while i <= #list do
@@ -784,7 +795,7 @@ function T.gate(t, pos, who)
         return nil, no
     end
     local x, z, low, turn, olds = at.x, at.z, at.y, at.turn, at.olds
-    pay(t, B.gate.cost)
+    pay(t, price(t, "gate"))
     for old in olds do
         -- what is left of the old wall on both sides
         local rest = {}
@@ -828,7 +839,7 @@ end
 -- What a building would take up if it were put here: { x0, z0, x1, z1, y, tall },
 -- and why it may not stand there (nil: it may). For the outline under the mouse.
 function T.outline(t, kind, pos)
-    local why = lacks(t, B[kind].cost)
+    local why = lacks(t, price(t, kind))
     if kind == "gate" then
         local at, no = gate_spot(t, pos)
         if at then
@@ -859,7 +870,7 @@ function T.wall_outline(t, a, b)
             end
         end
     end
-    local why = if #list == 0 then "No room for a wall there" elseif #list > 60 then "Too long: at most 60 m at once" else lacks(t, B.wall.cost, #list)
+    local why = if #list == 0 then "No room for a wall there" elseif #list > 60 then "Too long: at most 60 m at once" else lacks(t, price(t, "wall"), #list)
     return out, #list, why
 end
 
@@ -869,7 +880,7 @@ function T.raze(t, b)
         return "The town center stays"
     end
     if b.prog == 0 then
-        for k, n in B[b.kind].cost do
+        for k, n in price(t, b.kind) do
             t.stock[k] += math.ceil(n * (b.len and b.kind == "wall" and b.len or 1))
         end
     end
@@ -1178,7 +1189,7 @@ end
 
 function work.gather(t, u, e, now)
     local job = u.job
-    if u.carry and (u.carry.res ~= job.res or u.carry.n >= LOAD) then
+    if u.carry and (u.carry.res ~= job.res or u.carry.n >= LOAD + 3 * trees.rank(t.p, "loads")) then
         u.full = true
     end
     if u.full then
@@ -1230,7 +1241,7 @@ end
 
 function work.farm(t, u, e, now)
     local b = u.job.b
-    if u.carry and (u.carry.res ~= "food" or u.carry.n >= LOAD) then
+    if u.carry and (u.carry.res ~= "food" or u.carry.n >= LOAD + 3 * trees.rank(t.p, "loads")) then
         u.full = true
     end
     if u.full then
@@ -1306,6 +1317,7 @@ function work.build(t, u, e, now)
             raise(b)
             if b.prog >= 1 then
                 finish(t, b)
+                host.raised(t.p, b, middle_of(b))
                 sound.at("build", middle_of(b), 0.4, "planks")
                 if b.kind ~= "wall" then
                     host.note(t.p, def.name .. " is ready")
@@ -1659,7 +1671,7 @@ end)
 -- Raiders break a building down.
 function T.hurt(b, n, pos)
     local t = b.t
-    b.hp -= n
+    b.hp -= n * (1 - 0.2 * trees.rank(t.p, "walls"))
     sound.at("dig", pos, 0.25, "rock")
     game.effect("earth_hit", { x = pos.x, y = pos.y + 1, z = pos.z })
     T.alarm(t, "Raiders are breaking your " .. string.lower(B[b.kind].name) .. "!")

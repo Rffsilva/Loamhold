@@ -117,6 +117,16 @@ for _, d in I do
 end
 I.bow.equip, I.hoe.equip = true, true
 
+-- The tree each tool belongs to (trees.luau): every tool has one.
+local TREE = { pick = "crafter", axe = "crafter", shovel = "crafter", sword = "fighter" }
+for _, d in I do
+    d.tree = if d.class then "fighter" else TREE[d.tool]
+end
+I.bow.tree, I.hoe.tree, I.maul.tree = "fighter", "builder", "explorer"
+for id, d in I do
+    assert(not d.equip or d.tree, id)
+end
+
 M.NUMBER = {}
 for i, id in M.ORDER do
     M.NUMBER[id] = i

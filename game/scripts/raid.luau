@@ -13,6 +13,7 @@ local combat = require("combat")
 local town = require("town")
 local walk = require("walk")
 local foes = require("foes")
+local trees = require("trees")
 local R = {}
 
 local FAR = 120 -- a town further away than this from its player gets no raids
@@ -188,7 +189,7 @@ function R.nightfall(day)
         local e = game.entity(p)
         if e and not t.loading and t.builds[1].done and kit.dist(e.pos, town.middle_of(t.builds[1])) < FAR then
             t.nights = (t.nights or 0) + 1
-            if t.nights > 1 then -- the first night is quiet
+            if t.nights > 1 and game.random() >= 0.12 * trees.rank(p, "quiet") then -- the first night is quiet
                 R.raid(t, math.min(14, 2 + t.nights + #t.units // 6))
             end
             t.dirty = true

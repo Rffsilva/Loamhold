@@ -3,7 +3,7 @@
 -- world: none
 
 local kit = require("kit/core")
-local saves = require("saves")
+local trees = require("trees")
 local health = require("kit/health")
 
 local C = {}
@@ -79,9 +79,9 @@ function C.forget(p)
     mine[p] = nil
 end
 
--- Skills grow with the player's level.
+-- How much harder this player hits than anyone (the fighter's tree).
 function C.power(p)
-    return 1 + 0.05 * math.min(20, (saves.data(p, "xp") or 0) // 100)
+    return trees.power(p)
 end
 
 -- No harm from falling for a while (after a leap).
@@ -99,7 +99,7 @@ local WALK, RUN, JUMP, GRAVITY = 4.4, 6.4, 1.235, 24
 local function body(p)
     local m = C.of(p)
     local base = m.base or {}
-    local speed, hidden = 1, nil
+    local speed, hidden = 1 + 0.04 * trees.rank(p, "feet"), nil
     local jump, gravity = base.jump or JUMP, base.gravity or GRAVITY
     for _, b in m.buffs do
         speed *= b.speed or 1
@@ -123,6 +123,8 @@ local function body(p)
         game.show(p)
     end
 end
+
+C.refresh = body -- after a change in the trees
 
 -- How someone moves before any buffs: { walk, run, jump, gravity, step }, or
 -- nil for the usual (see suits.luau).

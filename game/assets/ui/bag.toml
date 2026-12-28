@@ -1656,6 +1656,18 @@ max = "100"
 show_if = "note"
 
 [[elements]]
+id = "to_trees"
+kind = "button"
+anchor = "center"
+offset = [400.0, -264.0]
+size = [110.0, 40.0]
+text = "Trees"
+font = 22.0
+color = "#F0DDB8"
+background = "#4F6A30FF"
+max = "100"
+
+[[elements]]
 id = "close"
 kind = "button"
 anchor = "center"

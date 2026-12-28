@@ -119,6 +119,22 @@ things follow these rules.
   and R, its big move. No suit or tool takes Space, Shift, W A S D or E, or changes what
   they do; a suit may jump higher or run faster. Armour works under every suit.
 
+## Trees, lands and bosses: the rules
+
+`scripts/trees.luau` holds it all as data; the screen (`assets/ui/trees.glass`), saves and lands follow.
+
+- No level and no single bar. Each tree is a way to add to the world the players build together.
+  Progress only goes up, resets are free, nobody is locked to a role.
+- A new tree is one table in `trees.LIST`, plus `d.tree` for its tools in `scripts/items.luau` (every
+  tool has one) and its `tr_` key in `scripts/saves.luau`. Never change or reuse an id: saves hold them.
+- Something a player did: `trees.did(p, tree, deed, n, worth, pos, land)`. A choice works where a
+  script asks `trees.rank(p, id)`.
+- Each tree may have a `drawback` that grows with it; only the builder's is decided.
+- A land's boss waits for one task of every tree, done by anyone in the world. Beating it opens its
+  suits to everyone in the world (`trees.LANDS`).
+- Nothing assumes a group size. The arena shuts when a boss wakes, and its strength is set then
+  from who is inside (`M.SHARE` and `hard` in `scripts/bosses.luau`).
+
 ## Friends and helpers
 
 - `scripts/friends.luau` is the page "Play with friends". The game number is the host's

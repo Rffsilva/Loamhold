@@ -158,11 +158,11 @@ function M.landed(p, point, heavy)
     game.shake(p, if heavy then 0.45 else 0.18, if heavy then 0.2 else 0.1)
 end
 
--- Experience, where it was earned.
-function M.earned(p, n, pos)
+-- What a tree grew by, where it was earned.
+function M.earned(p, n, tree, pos)
     local e = pos or game.entity(p) and game.entity(p).pos
     if e then
-        game.float_text({ x = e.x, y = e.y + 1, z = e.z }, "+" .. n .. " xp", { player = p, height = 0, seconds = 1.4, rise = 0.7, size = 22, color = "#9be86a" })
+        game.float_text({ x = e.x, y = e.y + 1, z = e.z }, "+" .. n .. " " .. tree.name, { player = p, height = 0, seconds = 1.4, rise = 0.7, size = 22, color = tree.color })
     end
 end
 

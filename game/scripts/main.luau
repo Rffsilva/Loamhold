@@ -8,6 +8,7 @@
 -- Left click is always the tool: mine, strike, shoot, till.
 -- Right click is always the thing chosen on the bar: place, eat, throw; it also
 -- opens stations and doors.
+-- T: the trees (trees.luau), what each way of playing has earned
 -- E or I: inventory and crafting     Q: drop one of the thing chosen
 -- A suit moves you with F and R, and never takes Space or Shift (suits.luau).
 
@@ -37,6 +38,7 @@ local heroes = require("heroes")
 local title = require("title")
 local aiming = require("aim")
 local dev = require("dev")
+local trees = require("trees")
 local feel = require("feel")
 local on_server = require("on_server")
 local guide = require("guide")
@@ -55,7 +57,7 @@ local DAY_MINUTES = 14
 local BAG = 36 -- slots 1 to 9 are the hotbar
 local WORN = 40 -- 37 to 40: helmet, chestplate, leggings, boots
 local SLOTS = 42 -- 41 and 42: the two tools equipped
-local KEYS = { primary = "MouseLeft", key0 = { "R", "0" }, own_menu = true, controls = { dev = "F3", tool = "Tab", away = "X", suit = "F" } }
+local KEYS = { primary = "MouseLeft", key0 = { "R", "0" }, own_menu = true, controls = { dev = "F3", tool = "Tab", away = "X", suit = "F", trees = "T" } }
 -- On a controller LB changes the tool, RB the thing on the bar, RS and Back are the suit's F and R.
 if game.set_pad then -- (engine 0.17 and newer)
     game.set_pad({ scroll_up = false, controls = { tool = "LB", suit = "RS" }, key0 = "Back" })
@@ -233,8 +235,9 @@ local function refresh(p)
         local on = suits.of(p)
         for i, suit in suits.LIST do
             game.ui_set(p, "u" .. i, {
-                icon = "i_su_" .. suit.id, on = on == suit,
-                tip = suit.name .. "\n" .. suit.about .. "\n" .. suit.f .. "\n" .. suit.r .. "\n" .. (if on == suit then "Click to take it off" else "Click to wear it"),
+                icon = "i_su_" .. suit.id, on = on == suit, dim = not trees.suit_open(p, suit.id) or nil,
+                tip = suit.name .. "\n" .. suit.about .. "\n" .. suit.f .. "\n" .. suit.r .. "\n"
+                    .. (if not trees.suit_open(p, suit.id) then "Beat " .. trees.suit_from(suit.id) .. " to wear it" elseif on == suit then "Click to take it off" else "Click to wear it"),
             })
         end
         for i = 1, 4 do
@@ -490,25 +493,26 @@ game.every(0.7, function()
     end
 end)
 
--- Experience: every 100 is a level, and each level adds 5 health (up to 200).
-local function xp(p, n, pos)
-    feel.earned(p, n, pos)
-    local total = (saves.data(p, "xp") or 0) + n
-    local before = (total - n) // 100
-    saves.set_data(p, "xp", total)
-    game.ui_set(p, "xp", total % 100)
-    game.ui_set(p, "level", total // 100)
-    if total // 100 > before then
-        local max = math.min(200, 100 + 5 * (total // 100))
-        game.set_prop(p, "max_hp", max)
-        health.heal(p, 25)
-        local e = game.entity(p)
-        if e then
-            game.effect("level_up", e.pos)
-        end
-        sound.to(p, "level_up_chime", 0.35)
-        kit.message(p, "Level " .. (total // 100) .. ": more health", 3)
+-- The bar of the tree that grows, or that the tool in the hand belongs to.
+local function show_tree(p)
+    local tree, t = trees.shown(p)
+    if tree then
+        local n = trees.points(p, tree.id)
+        game.ui_set(p, "xp", math.floor(100 * t.bar / trees.price(t.earned)))
+        game.ui_set(p, "tree", tree.name .. (if n > 0 then " +" .. n else ""))
+        game.ui_set(p, "tree_c", tree.color)
     end
+end
+
+-- What the trees' choices do to the body.
+local function show_body(p)
+    local max = trees.health(p)
+    game.set_prop(p, "max_hp", max)
+    if health.get(p) > max then
+        game.set_prop(p, "hp", max)
+    end
+    combat.refresh(p)
+    show_vitals(p)
 end
 
 -- Wear down what is in slot i by one use.
@@ -516,6 +520,8 @@ local function wear(p, i)
     local s = st(p)
     local it = s.inv[i]
     if not it or not I[it.id].uses then
+        return
+    elseif I[it.id].equip and game.random() < 0.12 * trees.rank(p, "care") then
         return
     end
     it.left -= 1
@@ -590,7 +596,7 @@ local function chest_of(p, t)
         end
         saves.set_data(p, chest_key(t), bag.encode(slots, 27))
         flag(p, "looted")
-        xp(p, 40)
+        trees.did(p, "explorer", "ruins", 1, 40)
         kit.message(p, "Treasure!", 3)
     end
     return bag.decode(saves.data(p, chest_key(t)))
@@ -645,6 +651,7 @@ game.every(0.25, function()
                 end
                 k[3] = k[3] or { id = made, n = 0 }
                 k[3].n += 1
+                trees.did(k.owner, "crafter", "smelted", 1, 2)
                 sound.at("kiln_done", k.at, 0.35)
                 save_kiln(k)
             end
@@ -757,7 +764,7 @@ local function break_block(p, x, y, z, how)
             spill(bag.new("seeds", if ripe then game.random(1, 3) else 1), at)
             if ripe then
                 spill(bag.new("wheat", game.random(1, 2)), at)
-                xp(p, 4)
+                trees.did(p, "builder", "grown", 1, 4, at)
                 flag(p, "harvested")
             end
         elseif name == "grass" and game.random() < 0.2 then
@@ -766,7 +773,10 @@ local function break_block(p, x, y, z, how)
             spill(bag.new("berries", 1), at)
         end
         if b.xp then
-            xp(p, b.xp)
+            trees.did(p, "crafter", "ore", 1, b.xp, at)
+            if game.random() < 0.12 * trees.rank(p, "veins") then
+                spill(bag.new(b.drop, 1), at)
+            end
         end
     end
     if not who then
@@ -803,6 +813,7 @@ local function mining_time(p, b)
     if right then
         time /= items.SPEED[d.tier]
     end
+    time /= 1 + 0.1 * trees.rank(p, "hands")
     return if keeps then time else time * 2.2, keeps
 end
 
@@ -876,6 +887,7 @@ local function mine(p, s, dt)
     feel.broke(p, middle(x, y, z), m.name)
     sound.at("dig", hit.point, 0.6, hit.material)
     break_block(p, x, y, z, if m.keeps then nil else "lost")
+    trees.did(p, "crafter", "dug", 1, 1, middle(x, y, z), 1)
     if not m.keeps then
         local tier = B[m.name].tier
         hint(p, "It crumbled. That takes a " .. ({ "wooden", "stone", "iron", "starstone" })[tier] .. " pick or better.", 4)
@@ -952,6 +964,7 @@ local function place(p, hit, aim)
         end)
     end
     flag(p, "placed_" .. name)
+    trees.did(p, "builder", "placed", 1, 1, middle(x, y, z), 1)
     if name == "heartstone" then
         wake_warden(p, middle(x, y, z))
     end
@@ -1022,9 +1035,15 @@ local function open_table(p, owner)
     end
 end
 
-local function made(p, r)
+local function made(p, r, times)
     local id = r.out
-    xp(p, if I[id].tier then 4 * I[id].tier else 1)
+    times = times or 1
+    trees.did(p, "crafter", "made", times, times * (if I[id].tier then 4 * I[id].tier else 1))
+    for _ = 1, times do
+        if game.random() < 0.08 * trees.rank(p, "spare") then
+            give(p, id, r.n)
+        end
+    end
     flag(p, "made_" .. id)
     if I[id].tool == "pick" then
         flag(p, "made_pick")
@@ -1066,6 +1085,8 @@ local function wear_suit(p, id)
     end
 end
 
+local open_trees -- below
+
 local function click_slot(p, id, right, shift)
     if overview.click(p, id) then
         return
@@ -1080,9 +1101,19 @@ local function click_slot(p, id, right, shift)
     if kind == "close" then
         close_menu(p)
         return
+    elseif id == "to_trees" then
+        close_menu(p)
+        open_trees(p)
+        return
     elseif kind == "u" and suits.LIST[n] then
-        wear_suit(p, if suits.of(p) == suits.LIST[n] then nil else suits.LIST[n].id)
-        sound.to(p, "ui_click", 0.25)
+        local suit = suits.LIST[n]
+        if trees.suit_open(p, suit.id) then
+            wear_suit(p, if suits.of(p) == suit then nil else suit.id)
+            sound.to(p, "ui_click", 0.25)
+        else
+            game.ui_set(p, "note", "Beat " .. trees.suit_from(suit.id) .. " to wear the " .. suit.name)
+            sound.to(p, "ui_error", 0.2)
+        end
     elseif kind == "b" and items.RECIPES[n] then
         -- the recipe book: make it straight from what is carried
         local r = items.RECIPES[n]
@@ -1104,7 +1135,7 @@ local function click_slot(p, id, right, shift)
                 give(p, r.out, r.n)
                 k += 1
             until not shift or k >= 16 or not affords(p, r.cost)
-            made(p, r)
+            made(p, r, k)
             game.ui_set(p, "note", "Made " .. (r.n * k) .. " " .. lower(r.out))
         end
     elseif kind == "res" then
@@ -1194,9 +1225,20 @@ local function click_slot(p, id, right, shift)
     refresh(p)
 end
 
+-- The trees, and what every land asks (trees.luau).
+function open_trees(p)
+    trees.draw(p)
+    open_menu(p, "trees")
+    sound.to(p, "bag_open", 0.3)
+end
+
 local save
 game.on("ui_click", function(p, id, screen, button, shift)
-    if not title.mine(screen) and screen ~= "dev" then
+    if screen == "trees" and id ~= "close" then
+        local why, changed = trees.click(p, id)
+        trees.draw(p)
+        sound.to(p, if why then "ui_error" elseif changed then "level_up_chime" else "ui_click", if why then 0.12 else 0.25)
+    elseif not title.mine(screen) and screen ~= "dev" then
         click_slot(p, id, button == "right", shift)
     end
 end)
@@ -1703,8 +1745,12 @@ kit.on("enemy_hit", function(id)
     end)
 end)
 
+local WORTH = { gloomling = 10, rattler = 15, puffcap = 12, warden = 150 }
 local function foe_down(id, p)
     local e = game.entity(id)
+    if e and WORTH[e.kind] then
+        trees.fell(e.pos, WORTH[e.kind], p)
+    end
     if not e or not p then
         return
     end
@@ -1729,23 +1775,18 @@ local function foe_down(id, p)
         if game.random() < 0.35 then
             give(p, "glowshard")
         end
-        xp(p, 10, e.pos)
     elseif e.kind == "rattler" then
         give(p, "bone", game.random(1, 2))
         give(p, "arrow", game.random(1, 3))
-        xp(p, 15, e.pos)
     elseif e.kind == "puffcap" then
         give(p, "gloom", 3)
-        xp(p, 12, e.pos)
     elseif e.kind == "animal" then
         local drop = ({ cow = { raw_meat = 3, hide = 2 }, pig = { raw_meat = 2, hide = 1 }, sheep = { raw_meat = 1, wool = 2 }, chicken = { raw_meat = 1, feather = 3 }, wolf = { bone = 1 } })[e.props.species] or {}
         for item, n in drop do
             give(p, item, n)
         end
-        xp(p, 3, e.pos)
     elseif e.kind == "warden" then
         flag(p, "champion")
-        xp(p, 300)
         give(p, "starstone", 8)
         game.track("win", p)
         kit.emit("win", p)
@@ -1843,7 +1884,7 @@ local function feed(p, id)
             local young = spawn_animal(e.props.species, { x = (e.pos.x + o.pos.x) / 2, y = e.pos.y + 0.2, z = (e.pos.z + o.pos.z) / 2 })
             game.set_prop(young, "fed", true)
             hint(p, "A new " .. e.props.species .. " joins the herd.", 3)
-            xp(p, 10)
+            trees.did(p, "builder", "bred", 1, 10, e.pos)
             break
         end
     end
@@ -2029,13 +2070,13 @@ game.every(2, function()
     end
 end)
 
--- The bell: three waves of creatures, tougher with the ringer's level.
+-- The bell: three waves of creatures, tougher the more the ringer has fought.
 local trial
 
 local function next_wave(p)
     trial.wave += 1
     trial.foes, trial.ends = {}, game.time() + 90
-    local tough = 1.6 + 0.12 * ((saves.data(p, "xp") or 0) // 100) + 0.4 * trial.wave
+    local tough = 1.6 + 0.12 * trees.earned(p, "fighter") + 0.4 * trial.wave
     local kinds = ({ { "gloomling", "gloomling", "gloomling" }, { "gloomling", "gloomling", "rattler", "puffcap" }, { "gloomling", "gloomling", "gloomling", "rattler", "rattler", "puffcap" } })[trial.wave]
     for i, kind in kinds do
         local a = i / #kinds * math.pi * 2
@@ -2070,7 +2111,7 @@ game.every(0.5, function()
     elseif left == 0 and not trial.resting then
         if trial.wave == 3 then
             trial = nil
-            xp(p, 60)
+            trees.did(p, "fighter", "foes", 0, 60)
             give(p, "glowshard", 4)
             give(p, "tonic", 1)
             flag(p, "trial_won")
@@ -2337,7 +2378,7 @@ local function strike(p, hit)
         combat.throw(hit.id, game.entity(p).pos, 3, 3.2) -- knocked back a step
     end
     sound.at(if d and d.tool == "sword" then "sword_hit" else "tool_hit", hit.point, 0.4)
-    game.damage(hit.id, d and d.damage or 7, p)
+    game.damage(hit.id, (d and d.damage or 7) * combat.power(p), p)
     if d and d.tool then
         wear(p, tool_slot(p))
     end
@@ -2547,7 +2588,7 @@ local function hold_use(p, s, dt)
         if aim and free and bow and power > 0.15 and take(p, "arrow", 1) then
             local flying = game.shoot({
                 from = { x = eye.x + aim.x * 0.5, y = eye.y + aim.y * 0.5 - 0.1, z = eye.z + aim.z * 0.5 }, dir = aim, speed = 14 + 34 * power, gravity = 9, owner = p,
-                damage = math.floor(8 + 26 * power), radius = 0.15, effect = "hit", sound = "",
+                damage = math.floor((8 + 26 * power) * combat.power(p)), radius = 0.15, effect = "hit", sound = "",
             })
             if flying then
                 arrows[flying] = true
@@ -2672,7 +2713,10 @@ end
 
 game.on("control", function(p, name, down)
     local s = state[p]
-    if not down or not s or s.menu or s.restoring or title.is_open(p) or dev.is_open(p) or health.is_dead(p) then
+    if down and name == "trees" and s and s.menu == "trees" then
+        close_menu(p)
+        return
+    elseif not down or not s or s.menu or s.restoring or title.is_open(p) or dev.is_open(p) or health.is_dead(p) then
         return
     elseif name == "suit" then
         if suits.of(p) then
@@ -2688,6 +2732,8 @@ game.on("control", function(p, name, down)
             s.tool = 3 - s.tool
         end
         changed_tool(p)
+    elseif name == "trees" then
+        open_trees(p)
     elseif name == "away" then
         s.away = not s.away or nil
         changed_tool(p)
@@ -2873,6 +2919,9 @@ health.filter(function(id, amount, by)
             wear(id, i)
         end
     end
+    if by and by ~= id then
+        amount *= 1 - 0.05 * trees.rank(id, "steady")
+    end
     return amount * (1 - cut)
 end)
 
@@ -2892,7 +2941,7 @@ game.on("tick", function(dt)
                     local d = s.fallen
                     s.fallen = nil
                     if d > 3.6 and not combat.is_soft(p) and not game.in_water(p) and not health.is_dead(p) then
-                        game.damage(p, math.floor((d - 3) * 6))
+                        game.damage(p, math.max(1, math.floor((d - 3) * 6 * (1 - 0.25 * trees.rank(p, "soft")))))
                         hint(p, "Ouch. That was a long way down.", 2)
                     end
                 end
@@ -2909,7 +2958,7 @@ game.every(1, function()
             local moved = if s.walk_from then kit.dist(s.walk_from, q.pos) else 0
             s.walk_from = q.pos
             local least = if worlds.hard().calm then 20 else 0
-            s.food = math.max(math.min(s.food, least), s.food - (0.05 + (if moved > 5.5 then 0.12 elseif moved > 2 then 0.04 else 0)) * (worlds.hard().hunger or 1))
+            s.food = math.max(math.min(s.food, least), s.food - (0.05 + (if moved > 5.5 then 0.12 elseif moved > 2 then 0.04 else 0)) * (worlds.hard().hunger or 1) * (1 - 0.1 * trees.rank(p, "belly")))
             local hp, max = health.get(p), health.max(p)
             if s.food <= 0 then
                 game.damage(p, 2)
@@ -2922,7 +2971,7 @@ game.every(1, function()
             end
             local head = game.voxel({ x = q.pos.x, y = q.pos.y + 1.55, z = q.pos.z })
             if head == "water" then
-                s.air -= 7
+                s.air -= 7 / (1 + 0.5 * trees.rank(p, "lungs"))
                 if s.air <= 0 then
                     s.air = 0
                     game.damage(p, 8)
@@ -2962,7 +3011,7 @@ kit.on("death", function(id)
     if bosses.fighting(id) or city.at(e.pos.x, e.pos.z, 20) then
         game.after(3.5, function()
             if state[id] then
-                hint(id, "In a lair or a dead city your things stay with you. Hurry back!", 6)
+                hint(id, "In a lair or a dead city your things stay with you.", 6)
             end
         end)
         return
@@ -3027,7 +3076,81 @@ bosses.setup({
     beaten = function(p)
         guide.did(p, "oath_boss")
     end,
+    won = trees.won,
+    asks = function(p, id)
+        return if trees.can_wake(id) then nil else trees.asks(p, id)
+    end,
 })
+
+---------------------------------------------------------------- the trees
+
+trees.setup({
+    told = function(p, text, seconds)
+        hint(p, text, seconds)
+    end,
+    heal = health.heal,
+    show = show_tree,
+    grown = function(p, tree, n, pos)
+        if n >= 4 then -- (a block at a time shows on the bar alone)
+            feel.earned(p, n, tree, pos)
+        end
+    end,
+    point = function(p, tree)
+        local e = game.entity(p)
+        if e then
+            game.effect("level_up", e.pos)
+        end
+        sound.to(p, "level_up_chime", 0.35)
+        kit.message(p, tree.name .. ": a point to spend (T)", 3)
+    end,
+    changed = function(p)
+        show_body(p)
+        show_tree(p)
+    end,
+    hand = function(p)
+        local i = tool_slot(p)
+        return i and I[st(p).inv[i].id].tree
+    end,
+    boss = function(id)
+        return bosses.BY[id].name
+    end,
+    city = function(id)
+        for _, c in city.LIST do
+            if c.id == id then
+                return c.name
+            end
+        end
+        return id
+    end,
+    suit = function(id)
+        return suits.BY_ID[id].name
+    end,
+})
+
+-- New land, and what stands in it.
+game.every(1, function()
+    local w = worlds.current()
+    for _, q in kit.players() do
+        local s = state[q.id]
+        if w and s and not s.restoring and worlds.inside(q.id) then
+            show_tree(q.id)
+            if s.menu ~= "town" then
+                trees.see(q.id, q.pos, w.at.start)
+                for _, d in bosses.LIST do
+                    local lair = bosses.lair(d.id)
+                    if lair and kit.dist(q.pos, lair.pos) < 30 and trees.found(q.id, "lairs", d.id, 20) then
+                        kit.message(q.id, "Found: the lair of " .. d.name, 4)
+                    end
+                end
+                for _, c in city.LIST do
+                    if c.ready and math.abs(q.pos.x - c.at[1]) < 60 and math.abs(q.pos.z - c.at[2]) < 60 and trees.found_city(q.id, c.id) then
+                        kit.message(q.id, "Found: " .. c.name, 4)
+                    end
+                end
+            end
+        end
+    end
+end)
 
 ---------------------------------------------------------------- the town
 
@@ -3081,9 +3204,15 @@ town.setup({
         end
         return false
     end,
+    raised = function(p, b, at)
+        if b.kind == "wall" then
+            trees.did(p, "builder", "raised", 0, b.len, at, b.len)
+        else
+            trees.did(p, "builder", "raised", 1, 25, at, 10)
+        end
+    end,
     founded = function(p)
         flag(p, "founded")
-        xp(p, 25)
         kit.message(p, "Your town center stands", 4)
         hint(p, "Go in and press E at the map table: run your town from above", 12)
     end,
@@ -3119,7 +3248,7 @@ zombies.setup({
         sound.at("rock_break", { x = x + 0.5, y = y + 0.5, z = z + 0.5 }, 0.2)
     end,
     fell = function(p, kind, pos, n)
-        xp(p, n, pos)
+        trees.fell(pos, n, p)
         local at = { x = pos.x, y = pos.y + 0.5, z = pos.z }
         local r = game.random()
         if kind == "brute" then
@@ -3142,7 +3271,7 @@ zombies.setup({
         give(p, "breach_charge", 4)
         if not saves.data(p, key) then
             flag(p, key)
-            xp(p, 200)
+            trees.did(p, "fighter", "cities", 1, 100)
             give(p, "starstone", 5)
         end
         game.track("city_free", p)
@@ -3170,7 +3299,11 @@ overview.setup({
 
 dev.setup({
     data = saves.data, set_data = saves.set_data,
-    give = give, hint = hint, refresh = refresh, st = st, spawn_foe = spawn_foe, spawn_animal = spawn_animal, ground = ground_at, xp = xp,
+    give = give, hint = hint, refresh = refresh, st = st, spawn_foe = spawn_foe, spawn_animal = spawn_animal, ground = ground_at, 
+    trees_changed = function(p)
+        show_body(p)
+        show_tree(p)
+    end,
     rain = set_rain, close = close_menu, wear_suit = wear_suit, take_out = take_out, day_minutes = DAY_MINUTES,
     day = function()
         return day
@@ -3253,8 +3386,9 @@ function enter_world(p, hero, first)
         game.set_time_of_day(server_hour or saves.data(p, "hour") or 7, DAY_MINUTES)
         first_clock, was_night = true, false
     end
-    xp(p, 0)
-    game.set_prop(p, "max_hp", math.min(200, 100 + 5 * ((saves.data(p, "xp") or 0) // 100)))
+    local old_levels = trees.enter(p)
+    show_body(p)
+    show_tree(p)
     health.heal(p, 200)
     local start = worlds.current().at.start
     start = { x = start[1] + 0.5, y = (ground_at(start[1] + 0.5, start[2] + 0.5) or 20) + 0.1, z = start[2] + 0.5 }
@@ -3301,7 +3435,7 @@ function enter_world(p, hero, first)
         end
         call_wolf(p)
         local suit = saves.data(p, "suit")
-        if suit and suits.BY_ID[suit] then
+        if suit and suits.BY_ID[suit] and trees.suit_open(p, suit) then
             suits.wear(p, suit)
             show_hand(p)
         end
@@ -3309,10 +3443,12 @@ function enter_world(p, hero, first)
         if title.settings(p).tips then
             hint(p, "Hold left click: mine     Right click: place or use     E: inventory     1-9 or wheel: pick     Tab: change tool", 14)
         end
-        if not saves.data(p, "wore_suit") then
+        if old_levels > 0 and trees.free(p) == old_levels then
+            hint(p, "Levels are gone: your " .. old_levels .. " are points now, for any tree you like. Press T.", 14)
+        elseif not saves.data(p, "wore_suit") then
             game.after(15, function()
                 if state[p] == s and title.settings(p).tips and not s.menu and not saves.data(p, "wore_suit") then
-                    hint(p, "Press E and click one of the twelve suits at the top: fly, swing, leap, tunnel...", 10)
+                    hint(p, "Each land's boss guards two suits: fly, swing, leap, tunnel... Press T to see what wakes it.", 10)
                 end
             end)
         end
@@ -3368,6 +3504,7 @@ function save(p)
         saves.set_data(p, "bag1", string.sub(text, 1, 100))
         saves.set_data(p, "bag2", string.sub(text, 101))
     end
+    trees.save(p)
     saves.set_data(p, "food", math.floor(s.food))
     saves.set_data(p, "day", day)
     saves.set_data(p, "hour", math.floor((game.time_of_day() or 7) * 100) / 100)
@@ -3428,6 +3565,7 @@ function leave_world(p)
         end
     end
     state[p] = nil
+    trees.forget(p)
     overview.forget(p)
     town.forget(p)
     suits.forget(p)
@@ -3541,5 +3679,9 @@ title.setup({
     dev = function(p)
         close_menu(p)
         dev.toggle(p)
+    end,
+    trees = function(p)
+        close_menu(p)
+        open_trees(p)
     end,
 })

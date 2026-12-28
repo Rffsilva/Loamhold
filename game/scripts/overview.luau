@@ -486,7 +486,7 @@ local function actions(v)
     else
         for _, kind in town.BUILD do
             local def = B[kind]
-            table.insert(out, { do_ = "place", arg = kind, icon = def.icon, tip = def.name .. ": " .. town.cost_text(def.cost) .. (if kind == "wall" then " a metre" else "") .. "\n" .. def.about, dim = not town.can_pay(t, def.cost), on = v.place == kind })
+            table.insert(out, { do_ = "place", arg = kind, icon = def.icon, tip = def.name .. ": " .. town.cost_text(town.price(t, kind)) .. (if kind == "wall" then " a metre" else "") .. "\n" .. def.about, dim = not town.can_pay(t, town.price(t, kind)), on = v.place == kind })
         end
         if #v.units > 0 then
             table.insert(out, { do_ = "stop", icon = "t_stop", tip = "Stop and wait" })
@@ -1156,7 +1156,7 @@ end
 local function use(v, a, sure)
     local p, why = v.p, nil
     if a.do_ == "place" then
-        why = town.lacks(v.t, B[a.arg].cost)
+        why = town.lacks(v.t, town.price(v.t, a.arg))
         if not why then
             v.place, v.corner, v.cell, v.why = a.arg, nil, nil, nil
         end
