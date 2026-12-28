@@ -2,7 +2,7 @@ glass title "The main menu: go on, a new world, all worlds, the character, setti
 look loam
 menu
 margin 64
-preview t_go="Continue" t_where="Willow Bank, day 12" t_who="Wayfarer" t_worlds_n="3 of 6" t_have=true t_own=true t_home=false t_shut="Not available for now"
+preview t_go="Continue" t_where="Willow Bank, day 12" t_who="Wayfarer" t_worlds_n="3 of 6" t_have=true t_own=true t_home=false t_shut="Not available for now" t_version="Version 0.21.0 beta"
 
 page main
   veil fill=deep/90>deep/45@0.45>clear:right
@@ -30,3 +30,4 @@ page main
     row gap=12 w=full
       button t_settings "Settings" icon=gear-six text=left grow=1 min_h=58
       button t_quit "Quit" icon=sign-out text=left .quiet grow=1 min_h=58
+  small "{t_version}" at=bottom_left color=ink

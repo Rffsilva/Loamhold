@@ -7,6 +7,7 @@ local sound = require("sound")
 local aiming = require("aim")
 local friends = require("friends")
 local on_server = require("on_server")
+local version = require("version")
 local M = {}
 local host
 
@@ -323,6 +324,7 @@ end
 local fill = {}
 
 function fill.main(p)
+    game.ui_set(p, "t_version", version)
     local w, list = last_world(p)
     game.ui_set(p, "t_go", if not w then "Play" elseif w.joined then "Join" else "Continue")
     game.ui_set(p, "t_where", if w then w.name .. ", " .. day_text(w) else "A new world, right away")
