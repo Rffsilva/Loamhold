@@ -1827,8 +1827,9 @@ local function read_list(p, key, per, most)
 end
 
 -- Before land.restore: the buildings and felled trees are queued first, so
--- that what the player changed afterwards goes on top.
-function T.restore(p)
+-- that what the player changed afterwards goes on top. In pieces, like T.wake.
+function T.restore(p, breathe)
+    T.forget(p)
     local text = saves.data(p, "town")
     if not text then
         return false
@@ -1844,6 +1845,7 @@ function T.restore(p)
         t.felled[x .. "," .. z] = { x, z, y, h, wide }
         table.insert(t.fell_order, x .. "," .. z)
         nodes.clear_tree(x, y, z, y + h, wide)
+        breathe()
     end
     for _, q in read_list(p, "tb", 13, 8) do
         local kind = NUMBERED[read(q, 1, 1)]
@@ -1868,16 +1870,25 @@ function T.restore(p)
         else
             raise(b)
         end
+        breathe()
     end
     return true
 end
 
--- After land.restore: the people, and what they were doing.
-function T.wake(p)
+-- After land.restore: the people, and what they were doing. In pieces
+-- (steps.luau): it may start again from the top.
+function T.wake(p, breathe)
     local t = towns[p]
     if not t or not t.loading then
         return
     end
+    for _, u in t.units do
+        if game.entity(u.id) then
+            game.remove(u.id)
+        end
+    end
+    table.clear(t.units)
+    table.clear(t.extra)
     local read = bag.read
     for _, q in read_list(p, "tx", 7, 1) do
         local x = { read(q, 1, 1), read(q, 2, 3) - 100000, read(q, 5, 3) - 100000 }
@@ -1907,6 +1918,7 @@ function T.wake(p)
         elseif job then
             T.order(t, u, { type = "gather", res = job, at = { x = x, y = y, z = z } })
         end
+        breathe()
     end
     t.loading = nil
 end

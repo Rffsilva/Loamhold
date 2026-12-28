@@ -33,6 +33,7 @@ local zombies = require("zombies")
 local saves = require("saves")
 local lands = require("lands")
 local worlds = require("worlds")
+local steps = require("steps")
 local heroes = require("heroes")
 local title = require("title")
 local aiming = require("aim")
@@ -1860,10 +1861,11 @@ end
 local RUIN_SPOTS = { { 44, -58 }, { -106, 46 }, { 4, 112 }, { -126, -118 } } -- from where players start
 
 -- The flattest dry place near a spot.
-local function flat_place(x, z)
+local function flat_place(x, z, breathe)
     local best, at
     for r = 0, 4 do
         for a = 0, 7 do
+            breathe()
             local cx, cz = math.floor(x + math.cos(a * 0.785) * r * 9), math.floor(z + math.sin(a * 0.785) * r * 9)
             local low, high = math.huge, -math.huge
             for dx = 0, 9, 3 do
@@ -1925,10 +1927,14 @@ end)
 
 ---------------------------------------------------------------- the Hall of Oaths: thirteen weapons, and something to try them on
 
-local function build_hall(sx, sz, found) -- where players start
+local function find_hall(sx, sz, found, breathe) -- near where players start
+    if found.hall then
+        return
+    end
     local best, at
     for r = 22, 46, 8 do
         for a = 0, 11 do
+            breathe()
             local cx, cz = math.floor(sx + math.cos(a * 0.5236) * r), math.floor(sz + math.sin(a * 0.5236) * r)
             local low, high = math.huge, -math.huge
             for dx = -9, 9, 6 do
@@ -1943,11 +1949,19 @@ local function build_hall(sx, sz, found) -- where players start
             end
         end
     end
-    at = found.hall or at
+    found.hall = at
+end
+
+local function build_hall(at)
     if not at then
         return
     end
-    found.hall = at
+    -- (none of it twice, if this was cut short before: see steps.luau)
+    for _, kind in { "oath", "dummy", "bell" } do
+        for _, id in game.entities(kind) do
+            game.remove(id)
+        end
+    end
     local x, y, z = at[1], at[2], at[3]
     local function box(x0, y0, z0, x1, y1, z1, m)
         land.box({ x = x + x0, y = y + y0, z = z + z0 }, { x = x + x1, y = y + y1, z = z + z1 }, m)
@@ -1984,24 +1998,45 @@ local function build_hall(sx, sz, found) -- where players start
     hall = { pos = { x = x + 0.5, y = y, z = z + 0.5 } }
 end
 
--- Everything a world has that the land itself has not, at its own places.
+-- Everything a world has that the land itself has not, at its own places: a
+-- little each tick, until city.built.
+local build_turn = 0
 function build_world(at)
+    build_turn += 1
+    local mine = build_turn
     local sx, sz = at.start[1], at.start[2]
+    local pieces = {}
     for i, spot in RUIN_SPOTS do
-        local place = at.found["ruin" .. i]
-        for far = 1, 3, 0.25 do
-            local x, z = sx + spot[1] * far, sz + spot[2] * far
-            place = place or (not on_site(at, x, z) and flat_place(x, z) or nil)
-        end
-        if place then
+        table.insert(pieces, function(breathe)
+            local place = at.found["ruin" .. i]
+            for far = 1, 3, 0.25 do
+                local x, z = sx + spot[1] * far, sz + spot[2] * far
+                place = place or (not on_site(at, x, z) and flat_place(x, z, breathe) or nil)
+            end
             at.found["ruin" .. i] = place
-            build_ruin(i, place)
-        end
+        end)
+        table.insert(pieces, function()
+            if at.found["ruin" .. i] then
+                build_ruin(i, at.found["ruin" .. i])
+            end
+        end)
     end
-    build_hall(sx, sz, at.found)
-    bosses.place(at)
-    city.place(at, ground_at)
-    nodes.on = true
+    table.insert(pieces, function(breathe)
+        find_hall(sx, sz, at.found, breathe)
+    end)
+    table.insert(pieces, function()
+        build_hall(at.found.hall)
+    end)
+    table.insert(pieces, function(breathe)
+        bosses.place(at, breathe)
+    end)
+    table.insert(pieces, function()
+        nodes.on = true
+        city.place(at, ground_at)
+    end)
+    steps.run(function()
+        return build_turn == mine -- (else the world was closed meanwhile)
+    end, pieces, steps.QUICK)
 end
 
 -- Would a ruin here stand in a lair or a dead city?
@@ -3211,73 +3246,92 @@ function to_title(p)
 end
 
 -- Into the world that is open (worlds.luau), as this hero. first: nobody is
--- in it yet, so it is their day that counts.
+-- in it yet, so it is their day that counts. In pieces (steps.luau), each of
+-- which may start again from its top; the menu stays up until all is there.
 function enter_world(p, hero, first)
     land.forget_player(p)
     state[p] = nil
     local s = st(p)
     s.restoring, s.menu = true, "title"
-    local who = heroes.BY_ID[hero] or heroes.LIST[1]
-    saves.show_log(p)
-    game.set_prop(p, "own_rig", who.rig) -- not "body": the engine reads that as the physics of a thing
-    game.set_prop(p, "arm", who.arm)
-    game.rig(p, who.rig)
-    s.food = saves.data(p, "food") or 100
-    if saves.data(p, "started") == 3 then
-        local text = (saves.data(p, "bag1") or string.rep("0", 100)) .. (saves.data(p, "bag2") or "")
-        s.inv = bag.decode(text)
-        if #text <= 200 then
-            -- saved before there were tool slots: the first tool and the first class weapon of the bar
-            for i = 9, 1, -1 do
-                local d = s.inv[i] and I[s.inv[i].id]
-                if d and d.equip then
-                    local at = if d.class then SLOTS else WORN + 1
-                    s.inv[at], s.inv[i] = s.inv[i], s.inv[at]
-                    s.dirty = true
+    local start
+    local been = saves.data(p, "started") == 3
+    local function ready()
+        local who = heroes.BY_ID[hero] or heroes.LIST[1]
+        saves.show_log(p)
+        game.set_prop(p, "own_rig", who.rig) -- not "body": the engine reads that as the physics of a thing
+        game.set_prop(p, "arm", who.arm)
+        game.rig(p, who.rig)
+        s.inv, s.dirty = {}, nil
+        s.food = saves.data(p, "food") or 100
+        if been then
+            local text = (saves.data(p, "bag1") or string.rep("0", 100)) .. (saves.data(p, "bag2") or "")
+            s.inv = bag.decode(text)
+            if #text <= 200 then
+                -- saved before there were tool slots: the first tool and the first class weapon of the bar
+                for i = 9, 1, -1 do
+                    local d = s.inv[i] and I[s.inv[i].id]
+                    if d and d.equip then
+                        local at = if d.class then SLOTS else WORN + 1
+                        s.inv[at], s.inv[i] = s.inv[i], s.inv[at]
+                        s.dirty = true
+                    end
                 end
             end
-        end
-    else
-        bag.put(s.inv, 1, BAG, bag.new("berries", 3))
-        for _, g in who.gift or {} do
-            bag.put(s.inv, 1, BAG, bag.new(g[1], g[2]))
-        end
-        s.dirty = true
-        saves.set_data(p, "started", 3)
-    end
-    if first then
-        -- (the server goes on where the last one left it, whoever comes back first)
-        if not server_hour then
-            day = saves.data(p, "day") or 1
-        end
-        game.set_time_of_day(server_hour or saves.data(p, "hour") or 7, DAY_MINUTES)
-        first_clock, was_night = true, false
-    end
-    xp(p, 0)
-    game.set_prop(p, "max_hp", math.min(200, 100 + 5 * ((saves.data(p, "xp") or 0) // 100)))
-    health.heal(p, 200)
-    local start = worlds.current().at.start
-    start = { x = start[1] + 0.5, y = (ground_at(start[1] + 0.5, start[2] + 0.5) or 20) + 0.1, z = start[2] + 0.5 }
-    game.set_prop(p, "checkpoint", vec_of(saves.data(p, "home")) or start)
-    game.move(p, vec_of(saves.data(p, "at")) or start)
-    refresh(p)
-    show_vitals(p)
-    if not saves.data(p, "town_kit") then
-        if s.inv[9] then
-            bag.put(s.inv, 1, BAG, bag.new("town_center", 1))
         else
-            s.inv[9] = bag.new("town_center", 1) -- in sight, at the end of the hotbar
+            bag.put(s.inv, 1, BAG, bag.new("berries", 3))
+            for _, g in who.gift or {} do
+                bag.put(s.inv, 1, BAG, bag.new(g[1], g[2]))
+            end
+            s.dirty = true
+            saves.set_data(p, "started", 3)
         end
-        s.dirty = true
-        saves.set_data(p, "town_kit", true)
-        refresh(p)
+        if first then
+            -- (the server goes on where the last one left it, whoever comes back first)
+            if not server_hour then
+                day = saves.data(p, "day") or 1
+            end
+            game.set_time_of_day(server_hour or saves.data(p, "hour") or 7, DAY_MINUTES)
+            first_clock, was_night = true, false
+        end
+        xp(p, 0)
+        game.set_prop(p, "max_hp", math.min(200, 100 + 5 * ((saves.data(p, "xp") or 0) // 100)))
+        health.heal(p, 200)
     end
-    town.forget(p)
-    town.restore(p)
-    local function finish()
-        if state[p] ~= s then
-            return -- gone again meanwhile
+    local function stand()
+        start = worlds.current().at.start
+        start = { x = start[1] + 0.5, y = (ground_at(start[1] + 0.5, start[2] + 0.5) or 20) + 0.1, z = start[2] + 0.5 }
+        game.set_prop(p, "checkpoint", vec_of(saves.data(p, "home")) or start)
+        game.move(p, vec_of(saves.data(p, "at")) or start)
+        refresh(p)
+        show_vitals(p)
+    end
+    local function kit_in_bag()
+        if not saves.data(p, "town_kit") then
+            if s.inv[9] then
+                bag.put(s.inv, 1, BAG, bag.new("town_center", 1))
+            else
+                s.inv[9] = bag.new("town_center", 1) -- in sight, at the end of the hotbar
+            end
+            s.dirty = true
+            saves.set_data(p, "town_kit", true)
+            refresh(p)
         end
+    end
+    -- the dead cities stand first: what the player built in them goes on top
+    local function land_there(breathe)
+        while not city.built do
+            game.busy("Making the land ready", nil)
+            breathe(true)
+        end
+        game.not_busy("Making the land ready")
+    end
+    local function town_there(breathe)
+        town.restore(p, breathe)
+    end
+    local function blocks_there(breathe)
+        land.restore(p, breathe)
+    end
+    local function find_room()
         local at = vec_of(saves.data(p, "at")) or start
         if at and game.entity(p) then
             -- (the hall may have been built where an older save left them)
@@ -3289,17 +3343,25 @@ function enter_world(p, hero, first)
             end)
             game.move(p, { x = at.x, y = at.y + 0.1, z = at.z })
         end
+    end
+    local function finish()
         s.restoring, s.menu, s.last_y = nil, nil, nil
         title.close(p)
         game.ui(p, "hud")
         s.in_hand = nil
         refresh(p)
-        town.wake(p)
+    end
+    local function folk(breathe)
+        town.wake(p, breathe)
+    end
+    local function company()
         local sat = vec_of(saves.data(p, "satchel_at"))
         if sat and saves.data(p, "satchel") then
             drop_satchel(p, sat, saves.data(p, "satchel"))
         end
         call_wolf(p)
+    end
+    local function dress()
         local suit = saves.data(p, "suit")
         if suit and suits.BY_ID[suit] then
             suits.wear(p, suit)
@@ -3331,19 +3393,9 @@ function enter_world(p, hero, first)
             end)
         end
     end
-    -- the dead cities stand first: what the player built in them goes on top
-    local function begin()
-        if state[p] ~= s then
-            return
-        elseif not city.built then
-            game.busy("Making the land ready", nil)
-            game.after(0.1, begin)
-            return
-        end
-        game.not_busy("Making the land ready")
-        land.restore(p, finish)
-    end
-    begin()
+    steps.run(function()
+        return state[p] == s -- (else they are gone again)
+    end, { ready, stand, kit_in_bag, land_there, town_there, blocks_there, find_room, finish, folk, company, dress })
 end
 
 function save(p)
@@ -3443,6 +3495,7 @@ end)
 
 -- The last one is out: the world is empty until the next is opened.
 function clear_world()
+    build_turn += 1
     if on_server then -- no days go by while nobody is there
         server_hour = game.time_of_day() or 7
         game.set_time_of_day(server_hour, 0)

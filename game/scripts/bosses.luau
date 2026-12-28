@@ -1096,11 +1096,15 @@ function M.setup(h)
     combat.on_heal = M.cleanse
 end
 
--- Build the lairs of a world: at[id] = { x, z } (lands.luau).
-function M.place(at)
+-- Build the lairs of a world: at[id] = { x, z } (lands.luau). In pieces
+-- (steps.luau): what stands already when it starts again is left alone.
+function M.place(at, breathe)
     for _, d in M.LIST do
-        d.at = at[d.id]
-        build_lair(d, at.found)
+        if not lairs[d.id] then
+            d.at = at[d.id]
+            build_lair(d, at.found)
+            breathe()
+        end
     end
 end
 

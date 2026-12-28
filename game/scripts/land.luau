@@ -388,10 +388,12 @@ end
 
 ---------------------------------------------------------------- building a save again
 
-function M.restore(p, after)
+-- In pieces (steps.luau): it may start again from the top.
+function M.restore(p, breathe)
+    books[p] = nil
     local b = book(p)
     b.loading = true
-    local later, total = {}, 0
+    local later = {}
     b.free = {}
     for i = MAX_TEXTS, 1, -1 do
         local text = saves.data(p, "w" .. i)
@@ -420,7 +422,6 @@ function M.restore(p, after)
                 elseif block then
                     table.insert(later, { block.name, x, y, z, turn })
                 end
-                total += 1
             end
             for at, block in rows do
                 if at % 16 == 0 or rows[at - 1] ~= block then
@@ -433,13 +434,20 @@ function M.restore(p, after)
                 end
             end
         end
+        breathe()
     end
     for _, t in later do
         M.set(p, t[1], t[2], t[3], t[4], t[5], true)
+        breathe()
     end
     b.loading, b.dirty = false, {}
-    M.after_edits(after)
-    return total
+    local there = false
+    M.after_edits(function()
+        there = true
+    end)
+    while not there do
+        breathe(true)
+    end
 end
 
 return M
