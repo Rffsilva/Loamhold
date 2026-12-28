@@ -59,9 +59,9 @@ crosshair is, and each player's settings are their own.
 
 ### Play online
 
-Not available for now: **Play online** on the main menu is greyed out until our
-server is running. It will go into one shared world, open all the time and from
-anywhere. To play together today, use **Play with friends** below.
+**Play online** on the main menu goes into one shared world on our server, open
+all the time and from anywhere. Type the server's password, if it has one, and
+click **Play online**. The game remembers it for the next time.
 
 ### Play with friends
 
