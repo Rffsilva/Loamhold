@@ -766,16 +766,16 @@ local function actions(v)
     return out
 end
 
--- Two lines of the panel at most: broken between words.
+-- The panel's two lines, broken between words (a text on the screen has no line breaks of its own).
 local function fold(text)
     if #text <= 62 then
-        return text
+        return text, ""
     end
     local at = 62
     while at > 20 and string.sub(text, at, at) ~= " " do
         at -= 1
     end
-    return string.sub(text, 1, at - 1) .. "\n" .. string.sub(text, at + 1)
+    return string.sub(text, 1, at - 1), string.sub(text, at + 1)
 end
 
 -- What would help the town most now.
@@ -947,7 +947,9 @@ function O.show(v)
     game.ui_set(p, "t_groups", if #groups > 0 then "Groups  " .. table.concat(groups, "   ") else nil)
     local title, line = info(v)
     game.ui_set(p, "t_title", title)
-    game.ui_set(p, "t_line", fold(line))
+    local one, two = fold(line)
+    game.ui_set(p, "t_line", one)
+    game.ui_set(p, "t_line2", two)
     v.acts = actions(v)
     for i = 1, #HOTKEYS do
         local a = v.acts[i]
