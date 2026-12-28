@@ -141,17 +141,21 @@ function M.create(p, spec)
             game.after(0, go)
             return
         end
-        game.not_busy("Looking for your land")
-        busy[p] = nil
-        if not game.entity(p) then
-            return -- left meanwhile: the world stays in the list, in the first land
-        elseif not ok then
-            saves.delete_world(p, w.slot)
-            main.back(p)
-            error(err)
-        elseif not M.play(p, w.slot) then
-            main.back(p)
-        end
+        -- (going in takes a tick of its own: after a search in the same one it could be cut short,
+        -- and the player would look at the waiting screen for ever)
+        game.after(0, function()
+            game.not_busy("Looking for your land")
+            busy[p] = nil
+            if not game.entity(p) then
+                return -- left meanwhile: the world stays in the list, in the first land
+            elseif not ok then
+                saves.delete_world(p, w.slot)
+                main.back(p)
+                error(err)
+            elseif not M.play(p, w.slot) then
+                main.back(p)
+            end
+        end)
     end
     go()
     return true
