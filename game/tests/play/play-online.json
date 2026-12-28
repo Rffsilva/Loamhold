@@ -1,5 +1,5 @@
 {
-  "description": "Play online from the main menu, with a password",
+  "description": "Play online is shown as not available, and clicking it goes nowhere",
   "world": "main",
   "bots": [
     "ana"
@@ -13,27 +13,7 @@
       "inputs": [
         {
           "bot": "ana",
-          "click": "t_online"
-        }
-      ]
-    },
-    {
-      "ticks": 4,
-      "inputs": [
-        {
-          "bot": "ana",
-          "type_in": {
-            "o_pw": "our house"
-          }
-        }
-      ]
-    },
-    {
-      "ticks": 4,
-      "inputs": [
-        {
-          "bot": "ana",
-          "click": "o_join"
+          "click": "t_online_no"
         }
       ]
     },
@@ -48,7 +28,7 @@
     {
       "expect": "hud",
       "bot": "ana",
-      "contains": "Looking for the server"
+      "contains": "Not available for now"
     }
   ]
 }

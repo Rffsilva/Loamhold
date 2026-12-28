@@ -15,7 +15,7 @@ target = "made_planks"
 
 [[steps]]
 id = "bench"
-text = "Make a workbench, put it in your hand (1-9) and right click to place it"
+text = "Make a workbench, choose it (1-9) and right click to place it"
 goal = "flag"
 target = "placed_workbench"
 
@@ -51,7 +51,7 @@ target = "slept"
 
 [[steps]]
 id = "crop"
-text = "Till grass with a hoe, plant seeds, harvest wheat"
+text = "Till grass with a hoe (left click), plant seeds (right click), harvest wheat"
 goal = "flag"
 target = "harvested"
 

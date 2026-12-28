@@ -8,14 +8,33 @@ down for ore, and get home before dark.
 | Key | What it does |
 |---|---|
 | W A S D, Space, Shift | Walk, jump, run |
-| Left click (hold) | Mine, or hit |
-| Right click (hold) | Place, open, eat, draw the bow, put on armour |
+| Left click (hold) | Your tool: mine, hit, draw the bow, till |
+| Right click (hold) | The thing chosen on the bar: place, eat, throw, put on armour. Also opens things |
+| Tab | Change between your two tools |
+| X | Bare hands, and back to the tool |
+| 1 to 9, wheel | Choose a thing on the bar; the number of a tool takes it in your hand |
+| 1 to 5, with a class weapon out | Its five skills |
+| F, R | The suit you wear: its way of moving, and its one big move |
 | E | Inventory and crafting (Shift+click moves a stack quickly) |
-| 1 to 9, wheel | Pick what to hold |
 | Q | Drop one |
-| R | The special move of the suit you wear |
 | Esc | The pause menu: the keys, settings, main menu, save and quit |
 | F3 | The developer menu |
+
+## Tools: two at a time
+
+Beside the bar are two tool slots. Any pick, axe, shovel, sword, bow, hoe,
+maul or class weapon goes in them, two at most, and Tab changes which one is
+out. The one that is out is how you play right now:
+
+- **No tool, or a tool to work with**: the bar is your nine things. The tool
+  stays in your hand while you place, eat and plant, so nobody has to change
+  from the pick to the planks and back.
+- **A class weapon**: the bar is its five skills.
+
+A new tool goes to an empty tool slot by itself. Others can be carried in the
+bag or on the bar: press their number to change places with the one in your
+hand, or right click them in passing with the wheel. Worlds from before get
+their first tool and first class weapon put in the slots.
 
 ## Worlds and characters
 
@@ -40,9 +59,9 @@ crosshair is, and each player's settings are their own.
 
 ### Play online
 
-**Play online** on the main menu goes into one shared world on our server,
-open all the time and from anywhere (from the day the server is running).
-Type the password if it has one. The world is apart from your own worlds.
+Not available for now: **Play online** on the main menu is greyed out until our
+server is running. It will go into one shared world, open all the time and from
+anywhere. To play together today, use **Play with friends** below.
 
 ### Play with friends
 
@@ -194,32 +213,36 @@ draws them, `zombies.luau` is how the dead think.
 Other players see what you hold in your hand and the armour you wear:
 helmet, chestplate, leggings and boots in hide, iron or star, and the boss
 trophies (the Harrow Crown, Bramble Mantle, Crag Greaves and Dune Treads).
-A suit covers your armour; an animal shape hides both.
+A suit covers your armour, which goes on protecting you; an animal shape hides both.
 
 ## Suits
 
 Twelve suits, each another way to get around. Press E and click one in the
 row at the top; click it again to take it off. Falls never hurt in a suit, and
-tools, blocks and class weapons work as before. Point at a suit to read it.
+tools, blocks, class weapons and armour work as before. Point at a suit to read it.
 
-| Suit | Space | R |
+Every suit is worked with the same two keys, from the ground or in the air:
+**F** is its way of moving and **R** is its one big move. Space always jumps
+and Shift always runs; in some suits you jump higher or run faster.
+
+| Suit | F | R |
 |---|---|---|
-| Cinderwing | In the air: take off; W flies where you look, Shift faster, Space climbs, twice: engine off | Afterburner |
-| Threadneedle | Hold in the air: swing from a thread. Hold at a wall: climb | Slingshot |
-| Morel | Jumps as big as you are | Small (through one-block gaps), giant (through trees), your own size |
-| Anvilgale | Let go of the maul and leap on | Throw the maul and be dragged behind it; again: slam |
-| Marshleap | Hold and let go: a leap of up to 80 m. Hold at a wall: cling | In the air: belly flop |
-| Harebell | Higher jump. Hold Shift: ever faster, over water and up walls | Full speed at once |
-| Lamplighter | In the air: flicker forward, three times | Throw the lamp; again: be where it is |
-| Rimewalker | Hold in the air: slide on ice where you look | A pillar of ice |
-| Moldwarp | Underground: burst out | Dive into the ground and swim; Shift faster |
-| Kitewright | In the air: wings. Dive for speed, pull up to climb | A gust from below |
-| Jackspring | In the air: three more jumps, or a kick off a wall. Hold: bounce higher | In the air: stomp and bounce |
-| Linesman | Let go of the line and fly on | Shoot a line up to 80 m and ride it |
+| Cinderwing | Take off; W flies where you look, Shift faster. Hold F: climb. Tap F: engine off | Afterburner |
+| Threadneedle | Hold F: swing from a thread, let go to fly on. Hold it at a wall: climb | Slingshot where you look |
+| Morel | Small, giant, your own size. Small runs through one-block gaps, giant walks through trees | A leap as big as you are |
+| Anvilgale | Throw the maul and be dragged behind it. F again: let go and leap on | Slam down |
+| Marshleap | Hold F: wind up, let go to leap up to 80 m. Hold it at a wall: cling and leap again | R in the air: belly flop |
+| Harebell | Hold F and run: faster and faster, over water and straight up walls | Full speed at once |
+| Lamplighter | Flicker to where you look, three times, also in the air | Throw the lamp. R again: be where it is |
+| Rimewalker | Hold F: slide on ice where you look, up into the air too | A pillar of ice lifts you |
+| Moldwarp | Dive into the ground and swim where you look, Shift faster. It closes behind you. F again: burst out | Rush through the ground |
+| Kitewright | Open the wings, F again: fold them. Dive for speed, pull up to climb | A gust from below |
+| Jackspring | Spring up, three more times in the air, or kick off a wall. Hold F: bounce higher each time | R in the air: stomp, and bounce off it |
+| Linesman | Shoot a line up to 80 m and ride it. Hang there, shoot the next | Let go and leap on |
 
 ## Class weapons
 
-With bare hands, tools or blocks the game plays as above. The Hall of Oaths
+With bare hands or a tool to work with the game plays as above. The Hall of Oaths
 (the top-right text says where) has thirteen weapons, free to take with a
 right click. While you hold one:
 
@@ -227,7 +250,7 @@ right click. While you hold one:
 |---|---|
 | 1 to 5 | The five skills of its class |
 | Left click (hold) | Its plain strike |
-| Wheel, or 6 to 9 | Hold something else |
+| Tab, or X | Your other tool, or bare hands |
 | E | The inventory shows the skills: point at one to read it |
 
 The practice dummies cannot die; the bell calls three waves of creatures.

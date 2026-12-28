@@ -19,9 +19,19 @@ Rffsilva/Cubiq-game-studio at version 0.19.0, with its history.
 
 ## Releasing
 
+There is always one main version and one beta. New work goes out as the beta; it becomes
+the main version when the owner says so. The beta is packaged as its own game, "Loamhold Beta",
+with its own saves: a main version that opens a newer version's save can lose things from it.
+The website, the engine's website and `server/` skip pre-releases, so they stay on the main version.
+
+For the beta: step 1, then
+`tools/cubiq package game --platform mac,windows --name "Loamhold Beta" --id com.loamhold.game.beta`
+and `tools/release --beta "What is new"`. The steps for a main version:
+
 1. Raise `version` in `game/package.toml`; `tools/cubiq check game` must pass. Commit and push.
 2. `tools/cubiq package game --platform mac,windows`
 3. `tools/release "What is new"` makes the tag `loamhold-v<version>` and uploads both builds.
 4. Raise the version in the download links of `README.md` and `docs/index.html`. The
    website also moves its links to the newest release by itself.
-5. Until 1.0, older releases are deleted once the new downloads work. Keep the tags.
+5. Until 1.0, releases older than the current main version and beta are deleted once the
+   new downloads work. Keep the tags.

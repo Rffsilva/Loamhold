@@ -183,7 +183,9 @@
         {
           "bot": "ben",
           "yaw": 0,
-          "jump": true
+          "controls": {
+            "suit": true
+          }
         }
       ]
     },
@@ -195,7 +197,10 @@
         },
         {
           "bot": "ben",
-          "yaw": 0
+          "yaw": 0,
+          "controls": {
+            "suit": false
+          }
         }
       ]
     },
@@ -212,7 +217,9 @@
             1,
             0
           ],
-          "jump": true
+          "controls": {
+            "suit": true
+          }
         }
       ]
     },
@@ -228,7 +235,10 @@
           "move": [
             1,
             0
-          ]
+          ],
+          "controls": {
+            "suit": false
+          }
         }
       ]
     },
