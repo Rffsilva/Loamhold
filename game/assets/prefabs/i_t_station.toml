@@ -1,0 +1,38 @@
+format = 1
+model = "29fd65539e9a0654bdc28eb31040f24d"
+size = [
+    13,
+    16,
+    16,
+]
+solid = 1172
+description = "a station"
+source = "written in Clay (assets/clay/i_t_station.clay)"
+created = "2026-12-29T12:10:27Z"
+materials = [
+    [
+    3890,
+    620,
+],
+    [
+    3427,
+    412,
+],
+    [
+    2250,
+    92,
+],
+    [
+    3886,
+    48,
+],
+]
+
+[fine]
+model = "0c6cc3155a1e6e68a6729f320d34af96"
+size = [
+    52,
+    63,
+    64,
+]
+detail = 4

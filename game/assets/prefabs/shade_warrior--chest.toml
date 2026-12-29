@@ -1,0 +1,30 @@
+format = 1
+model = "ab2213a3b722cc9b2844afcd7fbe8ac8"
+size = [
+    7,
+    7,
+    13,
+]
+solid = 190
+description = "part of the model shade_warrior"
+source = "part of assets/clay/shade_warrior.clay"
+created = "2026-12-29T11:10:24Z"
+materials = [
+    [
+    2395,
+    111,
+],
+    [
+    3004,
+    79,
+],
+]
+
+[fine]
+model = "aec2d2c74f577a518b97063362b7419f"
+size = [
+    52,
+    52,
+    98,
+]
+detail = 8

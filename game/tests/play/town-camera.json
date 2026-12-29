@@ -98,6 +98,40 @@
       ]
     },
     {
+      "ticks": 1,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "scroll_up"
+        }
+      ]
+    },
+    {
+      "ticks": 45
+    },
+    {
+      "ticks": 1,
+      "inputs": [
+        {
+          "bot": "ana",
+          "controls": {
+            "town_home": true
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 20,
+      "inputs": [
+        {
+          "bot": "ana",
+          "controls": {
+            "town_home": false
+          }
+        }
+      ]
+    },
+    {
       "ticks": 5,
       "inputs": [
         {
@@ -523,7 +557,7 @@
       "bot": "ana",
       "at": [
         45.3,
-        45.36,
+        46.29,
         50.3
       ],
       "within": 1.5

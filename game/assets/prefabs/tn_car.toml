@@ -1,0 +1,38 @@
+format = 1
+model = "a262e852f81e0c135df5d4884fb1c69a"
+size = [
+    62,
+    39,
+    27,
+]
+solid = 9268
+description = "a carriage with benches"
+source = "written in Clay (assets/clay/tn_car.clay)"
+created = "2026-12-29T12:10:24Z"
+materials = [
+    [
+    3359,
+    5387,
+],
+    [
+    3365,
+    2592,
+],
+    [
+    3890,
+    802,
+],
+    [
+    3887,
+    487,
+],
+]
+
+[fine]
+model = "f9c23a197eb0ea034b48076416819628"
+size = [
+    246,
+    156,
+    108,
+]
+detail = 4

@@ -100,6 +100,49 @@
       ]
     },
     {
+      "ticks": 3,
+      "inputs": [
+        {
+          "bot": "ana",
+          "controls": {
+            "dev": true
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 3,
+      "inputs": [
+        {
+          "bot": "ana",
+          "controls": {
+            "dev": false
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 3,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "act_4"
+        }
+      ]
+    },
+    {
+      "ticks": 3,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "close"
+        }
+      ]
+    },
+    {
+      "ticks": 4
+    },
+    {
       "ticks": 6,
       "inputs": [
         {

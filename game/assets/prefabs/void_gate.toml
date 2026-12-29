@@ -1,0 +1,38 @@
+format = 1
+model = "e49fe324ab0112da8e9fbb2d8bce030d"
+size = [
+    29,
+    58,
+    52,
+]
+solid = 2378
+description = "a tear in the air: the dark between two glowing torn edges, with splinters of our world floating about it"
+source = "written in Clay (assets/clay/void_gate.clay)"
+created = "2026-12-29T10:50:41Z"
+materials = [
+    [
+    3865,
+    1646,
+],
+    [
+    3868,
+    691,
+],
+    [
+    2395,
+    30,
+],
+    [
+    3004,
+    11,
+],
+]
+
+[fine]
+model = "fc8069bf901afd7e0821653530ff7eee"
+size = [
+    116,
+    232,
+    207,
+]
+detail = 4

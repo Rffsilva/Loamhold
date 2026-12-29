@@ -1,0 +1,77 @@
+{
+  "description": "A boss sleeps on until its land's tasks are done, and says which are left",
+  "world": "main",
+  "bots": [
+    "ana"
+  ],
+  "steps": [
+    {
+      "ticks": 30
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "t_play"
+        }
+      ]
+    },
+    {
+      "ticks": 56
+    },
+    {
+      "ticks": 150
+    },
+    {
+      "ticks": 6,
+      "inputs": [
+        {
+          "bot": "ana",
+          "cheat": {
+            "teleport": [
+              185.5,
+              6.1,
+              -223.5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 60
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "secondary",
+          "aim_at": [
+            185.5,
+            7.0,
+            -226.5
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 30
+    }
+  ],
+  "expect": [
+    {
+      "expect": "no_errors"
+    },
+    {
+      "expect": "no_event",
+      "event": "track",
+      "trigger": "boss_wake"
+    },
+    {
+      "expect": "hud",
+      "bot": "ana",
+      "contains": "altar is silent"
+    }
+  ]
+}

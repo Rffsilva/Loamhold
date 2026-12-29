@@ -1,0 +1,34 @@
+format = 1
+model = "d818e6cafc74065898826fb5352b1b9b"
+size = [
+    4,
+    8,
+    7,
+]
+solid = 158
+description = "a pack with two jars of jam"
+source = "written in Clay (assets/clay/ld_jam.clay)"
+created = "2026-12-28T20:53:07Z"
+materials = [
+    [
+    2140,
+    126,
+],
+    [
+    3837,
+    20,
+],
+    [
+    3367,
+    12,
+],
+]
+
+[fine]
+model = "e377188b3b69221d736e2c09dca9220e"
+size = [
+    16,
+    31,
+    26,
+]
+detail = 4

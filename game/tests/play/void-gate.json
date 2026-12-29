@@ -1,0 +1,106 @@
+{
+  "description": "The air tears, a void gate opens, and a thief takes something out of the bag",
+  "world": "main",
+  "bots": [
+    "ana"
+  ],
+  "steps": [
+    {
+      "ticks": 30
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "t_play"
+        }
+      ]
+    },
+    {
+      "ticks": 56
+    },
+    {
+      "ticks": 2,
+      "inputs": [
+        {
+          "bot": "ana",
+          "controls": {
+            "dev": true
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 2,
+      "inputs": [
+        {
+          "bot": "ana",
+          "controls": {
+            "dev": false
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "tab_creatures"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "fo_8"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "close"
+        }
+      ]
+    },
+    {
+      "ticks": 300
+    }
+  ],
+  "expect": [
+    {
+      "expect": "no_errors"
+    },
+    {
+      "expect": "heard",
+      "sound": "void_tear",
+      "bot": "ana"
+    },
+    {
+      "expect": "heard",
+      "sound": "void_open",
+      "bot": "ana"
+    },
+    {
+      "expect": "heard",
+      "sound": "void_snatch",
+      "bot": "ana"
+    },
+    {
+      "expect": "heard",
+      "sound": "pain",
+      "bot": "ana"
+    },
+    {
+      "expect": "hud",
+      "bot": "ana",
+      "contains": "Void gate"
+    }
+  ]
+}

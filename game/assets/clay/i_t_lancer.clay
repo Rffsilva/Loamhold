@@ -1,0 +1,11 @@
+model i_t_lancer "a lance and a shield"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color red #b03a34
+color steel #b9c1c9
+color wood #a87a48
+box at=0,0.42,0 size=0.05,1.0,0.06 turn=35,0,0 color=wood
+box at=0,0.86,-0.3 size=0.07,0.26,0.1 turn=35,0,0 color=steel
+box at=0.08,0.45,-0.05 size=0.06,0.44,0.44 color=red
+box at=0.08,0.18,-0.05 size=0.06,0.14,0.26 color=red
+box at=0.12,0.42,-0.05 size=0.03,0.48,0.08 color=steel
+box at=0.12,0.48,-0.05 size=0.03,0.08,0.4 color=steel

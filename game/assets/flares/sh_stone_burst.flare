@@ -1,0 +1,8 @@
+flare sh_stone_burst "the stone bursts forward"
+color main #8b97a4
+color dust #b09a80
+at 0 shard count=26 dir=ahead spread=38 speed=8..15 rise=-9 size=0.12..0.34 life=0.4..0.7 lands core=#d8dee4 color=#8b97a4 edge=#4c5866
+at 0 star size=1.2>2:out width=0.3 life=0.1 color=#fff4e0
+at 0 smoke count=7 dir=ahead spread=40 speed=3..6 drag=4 size=0.4>1:out life=0.4..0.7 color=dust core=#d8c8b0 edge=#7a6650 eaten=0>0.2>1
+at 0 ring face=dir size=0.6>3.4:out width=0.3>0.04 life=0.3 color=#e8c890
+at 0 shake amount=0.02>0 life=0.25

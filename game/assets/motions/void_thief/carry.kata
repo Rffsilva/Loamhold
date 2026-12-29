@@ -1,0 +1,3 @@
+body human height=1.15
+base run
+at 0: spine bend=6; chest bend=0; neck bend=-8; arms swing=160 spread=10; elbows bend=25

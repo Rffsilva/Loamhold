@@ -1,0 +1,6 @@
+model p_bubble "a big bubble of water"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color water #4aa8ff glow=0.3
+color shine #ffffff
+ball at=0,0.25,0 size=0.5 color=water
+ball at=0.15,0.4,0.12 size=0.13 color=shine

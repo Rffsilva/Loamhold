@@ -1,0 +1,24 @@
+format = 1
+model = "13d137df7afb2000cfa282bc84fc8888"
+size = [
+    3,
+    3,
+    2,
+]
+solid = 5
+description = "part of the model shade_smith"
+source = "part of assets/clay/shade_smith.clay"
+created = "2026-12-29T10:43:34Z"
+materials = [[
+    3866,
+    5,
+]]
+
+[fine]
+model = "0771cec5d2a718021b5066572decd940"
+size = [
+    36,
+    45,
+    28,
+]
+detail = 16

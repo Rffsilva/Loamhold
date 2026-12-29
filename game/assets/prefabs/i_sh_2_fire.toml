@@ -1,0 +1,29 @@
+format = 1
+model = "7eaf648a31ec0178c94bade8a3834d7d"
+size = [
+    16,
+    16,
+    1,
+]
+solid = 193
+description = ""
+source = "imported from i_sh_2_fire.vox"
+created = "2026-12-29T13:03:34Z"
+materials = [
+    [
+    447,
+    66,
+],
+    [
+    3905,
+    49,
+],
+    [
+    3892,
+    43,
+],
+    [
+    3907,
+    35,
+],
+]

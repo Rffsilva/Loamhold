@@ -1,0 +1,70 @@
+glass title_sim "The fighting simulator: pick the class to try, then into the ring."
+look loam
+menu
+preview c_name="Shaman: Skybreaker" c_about="A totem mace: storm, stone, fire and water listen to it."
+preview c_skill_1="Forked Lightning" c_tip_1="Lightning that jumps between up to four foes" c_skill_2="Molten Burst" c_tip_2="Lava: 34 damage, and it goes on burning" c_skill_3="Spring Totem" c_tip_3="A totem that heals everyone near it for 12 seconds" c_skill_4="Earthshaker" c_tip_4="The ground heaves: foes around you are thrown and stunned" c_skill_5="Spirit Wolf" c_tip_5="Run as a wolf: 60% faster for 8 seconds"
+preview class_1="Warrior" class_on_1=false class_2="Paladin" class_on_2=false class_3="Hunter" class_on_3=false class_4="Rogue" class_on_4=false class_5="Priest" class_on_5=false class_6="Shaman" class_on_6=true class_7="Mage" class_on_7=false class_8="Warlock" class_on_8=false class_9="Monk" class_on_9=false class_10="Druid" class_on_10=false class_11="Demon Hunter" class_on_11=false class_12="Death Knight" class_on_12=false class_13="Evoker" class_on_13=false class_14="" class_on_14=false class_15="" class_on_15=false class_16="" class_on_16=false class_17="" class_on_17=false class_18="" class_on_18=false class_19="" class_on_19=false class_20="" class_on_20=false class_21="" class_on_21=false class_22="" class_on_22=false class_23="" class_on_23=false class_24="" class_on_24=false
+
+page main
+  veil fill=deep/70
+  panel at=center w=1240 enter=grow,0.15 gap=16
+    col gap=2 w=full across=fill
+      heading "Fighting simulator"
+      small "A ring with dummies, and bells that call enemies, a boss or allies. Nothing here is saved." color=ink
+    row gap=28 w=full across=start
+      grid cols=2 gap=10 w=520
+        button s_class_1 "{class_1}" if=class_1 on=class_on_1 min_h=52
+        button s_class_2 "{class_2}" if=class_2 on=class_on_2 min_h=52
+        button s_class_3 "{class_3}" if=class_3 on=class_on_3 min_h=52
+        button s_class_4 "{class_4}" if=class_4 on=class_on_4 min_h=52
+        button s_class_5 "{class_5}" if=class_5 on=class_on_5 min_h=52
+        button s_class_6 "{class_6}" if=class_6 on=class_on_6 min_h=52
+        button s_class_7 "{class_7}" if=class_7 on=class_on_7 min_h=52
+        button s_class_8 "{class_8}" if=class_8 on=class_on_8 min_h=52
+        button s_class_9 "{class_9}" if=class_9 on=class_on_9 min_h=52
+        button s_class_10 "{class_10}" if=class_10 on=class_on_10 min_h=52
+        button s_class_11 "{class_11}" if=class_11 on=class_on_11 min_h=52
+        button s_class_12 "{class_12}" if=class_12 on=class_on_12 min_h=52
+        button s_class_13 "{class_13}" if=class_13 on=class_on_13 min_h=52
+        button s_class_14 "{class_14}" if=class_14 on=class_on_14 min_h=52
+        button s_class_15 "{class_15}" if=class_15 on=class_on_15 min_h=52
+        button s_class_16 "{class_16}" if=class_16 on=class_on_16 min_h=52
+        button s_class_17 "{class_17}" if=class_17 on=class_on_17 min_h=52
+        button s_class_18 "{class_18}" if=class_18 on=class_on_18 min_h=52
+        button s_class_19 "{class_19}" if=class_19 on=class_on_19 min_h=52
+        button s_class_20 "{class_20}" if=class_20 on=class_on_20 min_h=52
+        button s_class_21 "{class_21}" if=class_21 on=class_on_21 min_h=52
+        button s_class_22 "{class_22}" if=class_22 on=class_on_22 min_h=52
+        button s_class_23 "{class_23}" if=class_23 on=class_on_23 min_h=52
+        button s_class_24 "{class_24}" if=class_24 on=class_on_24 min_h=52
+      col gap=10 grow=1 across=fill
+        text "{c_name}" size=30
+        text "{c_about}" color=ink
+        row gap=14 across=start w=full if=c_skill_1
+          text "1" color=accent w=22
+          col gap=0 grow=1 across=fill
+            text "{c_skill_1}"
+            small "{c_tip_1}" color=ink
+        row gap=14 across=start w=full if=c_skill_2
+          text "2" color=accent w=22
+          col gap=0 grow=1 across=fill
+            text "{c_skill_2}"
+            small "{c_tip_2}" color=ink
+        row gap=14 across=start w=full if=c_skill_3
+          text "3" color=accent w=22
+          col gap=0 grow=1 across=fill
+            text "{c_skill_3}"
+            small "{c_tip_3}" color=ink
+        row gap=14 across=start w=full if=c_skill_4
+          text "4" color=accent w=22
+          col gap=0 grow=1 across=fill
+            text "{c_skill_4}"
+            small "{c_tip_4}" color=ink
+        row gap=14 across=start w=full if=c_skill_5
+          text "5" color=accent w=22
+          col gap=0 grow=1 across=fill
+            text "{c_skill_5}"
+            small "{c_tip_5}" color=ink
+    row gap=14 w=full
+      button t_back "Back" icon=arrow-left .quiet key="Esc" w=260 min_h=64
+      button s_go "Enter the ring" icon=sword .primary first grow=1 min_h=64

@@ -1,0 +1,7 @@
+body human height=1.9
+pose s: spine bend=6; chest bend=4; neck bend=-4; arms swing=12 spread=16; elbows bend=30; foot_r at=0.14,0,0.18; foot_l at=-0.12,0,-0.18
+at 0 s
+at 1.1 s: spine bend=10; chest bend=6; arms swing=16 spread=19
+at 2.2 s
+length 2.2
+loop

@@ -1,0 +1,8 @@
+model i_t_up "a green arrow up: the next level"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color a #6fd04a
+color b #3f8a2a
+box at=0,0.2,0 size=0.22,0.4,0.26 color=b
+box at=0,0.44,0 size=0.22,0.12,0.8 color=a
+box at=0,0.56,0 size=0.22,0.12,0.56 color=a
+box at=0,0.68,0 size=0.22,0.12,0.3 color=a

@@ -1,0 +1,30 @@
+format = 1
+model = "a408315003f99ecad0d802ef978fc905"
+size = [
+    4,
+    14,
+    4,
+]
+solid = 56
+description = "a starstone mace: its head floats over the shaft, held by gold"
+source = "written in Clay (assets/clay/wp_star_mace.clay)"
+created = "2026-12-29T13:03:44Z"
+materials = [
+    [
+    3924,
+    28,
+],
+    [
+    3925,
+    28,
+],
+]
+
+[fine]
+model = "1cd976866bb7e84356b7221bfe2b6aa4"
+size = [
+    16,
+    55,
+    16,
+]
+detail = 4

@@ -1,0 +1,30 @@
+format = 1
+model = "0bc3b5f7836ac28a3b515c7eaa5ac065"
+size = [
+    3,
+    8,
+    2,
+]
+solid = 6
+description = "a leather sling with a stone in it"
+source = "written in Clay (assets/clay/tl_sling.clay)"
+created = "2026-12-29T10:51:35Z"
+materials = [
+    [
+    3332,
+    4,
+],
+    [
+    3477,
+    2,
+],
+]
+
+[fine]
+model = "2e1745f85e84b45d7f8598ad49252879"
+size = [
+    9,
+    32,
+    8,
+]
+detail = 4

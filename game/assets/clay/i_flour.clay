@@ -1,0 +1,9 @@
+model i_flour "a sack of flour"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color sack #e4d6b4
+color tie #8a6238
+color flour #ffffff
+box at=0,0.28,0 size=0.42,0.56,0.56 color=sack
+box at=0,0.6,0 size=0.26,0.1,0.34 color=tie
+box at=0,0.7,0 size=0.34,0.12,0.44 color=sack
+box at=0.22,0.3,0 size=0.02,0.2,0.26 color=flour

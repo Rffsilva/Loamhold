@@ -1,0 +1,5 @@
+flare sh_totem "a soft light round the foot of a totem, motes rising"
+loop 1.5
+color main #ffffff
+at 0-1.5 ring pos=0,0.07,0 face=ground size=1.5 width=0.06 fade=0.8
+at 0-1.5 spark rate=7 pos=0,0.3,0 area=0.5 within=rim dir=up speed=0.8..1.3 orbit=90 size=0.06>0.02 stretch=2 life=0.8..1.2

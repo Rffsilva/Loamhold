@@ -1,0 +1,9 @@
+flare sh_avatar_fire "a firestorm turns round the body, 5 m out"
+loop 1.2
+color main #ff7a1e
+color core #ffe27a
+color edge #c02a08
+at 0-1.2 flame rate=34 on=body pos=0,0.05,0 area=3.6..4.8 within=rim dir=up speed=0.6 orbit=130 size=0.45..0.9>0.15 stretch=1.8>2.8 rough=0.7 life=0.45..0.75 eaten=0>0.1>1 flow=2
+at 0-1.2 flame rate=16 on=body pos=0,0.05,0 area=1.3..1.7 within=rim dir=up orbit=200 size=0.25..0.4>0.1 stretch=1.6>2.4 rough=0.7 life=0.35..0.5 eaten=0>0.1>1 flow=2
+at 0-1.2 spark rate=40 on=body pos=0,0.2,0 area=4.6 within=floor dir=up speed=2..4.5 orbit=90 drag=0.5 size=0.08>0.02 life=0.6..1.1 color=core>main>edge
+at 0-1.2 ring on=body pos=0,0.06,0 face=ground size=10 width=0.1 color=main fade=0.6

@@ -1,0 +1,10 @@
+model i_t_camp "an axe in a stump"
+style painted round=0
+color bark #6f4a2a
+color cut #d9b07a
+color shaft #a9753f
+color steel #a8b2bd rough=0.5 metal=0.3
+cyl 0,0,0 0,0.36,0 r=0.32 color=bark
+cyl 0,0.34,0 0,0.38,0 r=0.27 color=cut
+cyl 0,0.45,-0.05 0,0.9,0.42 r=0.045 color=shaft
+box at=0,0.46,-0.06 size=0.1,0.34,0.26 turn=0,-45,0 color=steel

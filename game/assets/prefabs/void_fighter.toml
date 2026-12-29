@@ -1,0 +1,34 @@
+format = 1
+model = "39d4cb168ec701eca5ff44675548066e"
+size = [
+    10,
+    33,
+    14,
+]
+solid = 597
+description = "a tall fighter of the void: a horned blank mask, heavy shoulders and a blade of bone on each arm"
+source = "written in Clay (assets/clay/void_fighter.clay)"
+created = "2026-12-29T10:50:40Z"
+materials = [
+    [
+    3866,
+    469,
+],
+    [
+    3004,
+    72,
+],
+    [
+    2395,
+    56,
+],
+]
+
+[fine]
+model = "465811e49efa090525a0d9766777c023"
+size = [
+    74,
+    258,
+    112,
+]
+detail = 8

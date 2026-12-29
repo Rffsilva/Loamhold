@@ -25,6 +25,11 @@ function M.current()
     return cur
 end
 
+-- A name for the world being played that no other world has while the game runs.
+function M.key()
+    return cur and cur.key
+end
+
 function M.inside(p)
     return inside[p] == true
 end
@@ -66,8 +71,10 @@ local function go_in(p, hero, first)
     main.enter(p, hero, first)
 end
 
+local opening = false -- the simulator, for a tick
+
 function M.play(p, slot)
-    if inside[p] or busy[p] then
+    if inside[p] or busy[p] or opening then
         return false
     elseif cur and next(inside) then
         go_in(p, M.hero(p), false)
@@ -86,12 +93,45 @@ function M.play(p, slot)
         at.found = {}
         known[w.uid] = at
     end
-    cur = { uid = w.uid, slot = slot, name = w.name, land = w.land, seed = w.seed, hard = lands.HARD[w.hard] or lands.HARD.normal, at = at, owner = p }
+    cur = { uid = w.uid, slot = slot, name = w.name, land = w.land, seed = w.seed, hard = lands.HARD[w.hard] or lands.HARD.normal, at = at, owner = p, key = if on_server then w.uid else game.entity(p).name .. "/" .. w.uid }
     game.set_data(p, "me_last", slot)
     game.set_data(p, "me_hero", w.hero)
     saves.use(w.uid)
     main.build(at)
-    go_in(p, w.hero, true)
+    go_in(p, w.hero, true) -- (all of it a little each tick: steps.luau)
+    return true
+end
+
+-- The fighting simulator (arena.luau): a place of its own, never saved and not in the list.
+-- One world is open at a time, so not while others play in one.
+function M.can_practise()
+    return not on_server and not opening and (cur == nil or cur.arena == true or not next(inside))
+end
+
+function M.practise(p, at)
+    if inside[p] or busy[p] or not M.can_practise() then
+        return false
+    elseif cur and next(inside) then
+        go_in(p, M.hero(p), false)
+        return true
+    end
+    cur = {
+        uid = "arena", slot = 0, name = "Fighting simulator", land = "overland", seed = "", arena = true, at = at, owner = p, key = "arena",
+        hard = { id = "normal", harm = 1, hunger = 0, calm = true },
+    }
+    saves.practise()
+    busy[p], opening = true, true
+    main.build(at)
+    game.after(0, function()
+        busy[p], opening = nil, false
+        if game.entity(p) then
+            go_in(p, M.hero(p), true)
+        else
+            cur = nil
+            saves.use(nil)
+            main.clear()
+        end
+    end)
     return true
 end
 
@@ -136,17 +176,21 @@ function M.create(p, spec)
             game.after(0, go)
             return
         end
-        game.not_busy("Looking for your land")
-        busy[p] = nil
-        if not game.entity(p) then
-            return -- left meanwhile: the world stays in the list, in the first land
-        elseif not ok then
-            saves.delete_world(p, w.slot)
-            main.back(p)
-            error(err)
-        elseif not M.play(p, w.slot) then
-            main.back(p)
-        end
+        -- (going in takes a tick of its own: after a search in the same one it could be cut short,
+        -- and the player would look at the waiting screen for ever)
+        game.after(0, function()
+            game.not_busy("Looking for your land")
+            busy[p] = nil
+            if not game.entity(p) then
+                return -- left meanwhile: the world stays in the list, in the first land
+            elseif not ok then
+                saves.delete_world(p, w.slot)
+                main.back(p)
+                error(err)
+            elseif not M.play(p, w.slot) then
+                main.back(p)
+            end
+        end)
     end
     go()
     return true

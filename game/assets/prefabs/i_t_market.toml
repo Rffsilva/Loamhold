@@ -1,0 +1,38 @@
+format = 1
+model = "ae98e3636814cc101d92442b7c033778"
+size = [
+    9,
+    16,
+    15,
+]
+solid = 772
+description = "a market stall under a striped cloth"
+source = "written in Clay (assets/clay/i_t_market.clay)"
+created = "2026-12-29T10:25:04Z"
+materials = [
+    [
+    3355,
+    484,
+],
+    [
+    3856,
+    165,
+],
+    [
+    3367,
+    102,
+],
+    [
+    3857,
+    21,
+],
+]
+
+[fine]
+model = "06998eb5fb32b98cf69affc912d6f014"
+size = [
+    35,
+    61,
+    58,
+]
+detail = 4

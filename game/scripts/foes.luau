@@ -54,13 +54,15 @@ end
 
 M.DRAW, M.SHOT = 0.92, 1.35 -- the "shoot" clip of a skeleton: when the arrow leaves, how long it is
 
--- Draw, let everyone see and hear it, and let go at where the prey is then.
+-- Draw, let everyone see and hear it, and let go at where the prey is then: an
+-- entity, or a place (a wall). how: speed, gravity, damage, bow, arrow, sound.
 function M.draw(id, prey, how)
     local e = game.entity(id)
+    local bow = how.bow or "bonebow"
     sound.at("bow_draw", e.pos, 0.35)
     game.after(0.3, function()
         if game.entity(id) and not stunned(id) then
-            M.arm(id, "bonebow_drawn") -- an arrow on the string, its point alight
+            M.arm(id, bow .. "_drawn") -- an arrow on the string, its point alight
         end
     end)
     game.after(0.45, function()
@@ -70,12 +72,12 @@ function M.draw(id, prey, how)
     end)
     game.after(M.DRAW, function()
         if game.entity(id) then
-            M.arm(id, "bonebow")
+            M.arm(id, bow)
         end
     end)
     M.blow(id, "shoot", M.SHOT, M.DRAW, function(now)
-        local o = game.entity(prey)
-        if not o or health.is_dead(prey) then
+        local o = if type(prey) == "table" then { pos = prey } else game.entity(prey)
+        if not o or (type(prey) ~= "table" and health.is_dead(prey)) then
             return
         end
         local from = { x = now.pos.x, y = now.pos.y + 1.4, z = now.pos.z }
@@ -83,10 +85,13 @@ function M.draw(id, prey, how)
         local d = math.sqrt(dx * dx + dz * dz)
         local t = d / how.speed
         game.move(id, now.pos, math.deg(math.atan2(dz, dx)))
-        game.shoot({
+        local shot = game.shoot({
             from = from, dir = { x = dx, y = o.pos.y + 1 - from.y + 0.5 * how.gravity * t * t, z = dz }, speed = how.speed, gravity = how.gravity,
-            owner = id, damage = how.damage, model = "p_arrow", effect = "hit", sound = "", life = 4,
+            owner = id, damage = how.damage, model = how.arrow or "p_arrow", effect = "hit", sound = "", life = 4,
         })
+        if shot and combat.foe(id) then
+            combat.hostile[shot] = true
+        end
         sound.at(how.sound or "rattler_shot", from, 0.35)
     end)
 end
@@ -185,7 +190,7 @@ end)
 
 ---------------------------------------------------------------- struck, and beaten
 
-local FALLS = { rattler = true, gloomling = true, warden = true }
+local FALLS = { rattler = true, gloomling = true, warden = true, void_thief = true, void_fighter = true, void_shooter = true, void_breaker = true, void_fallen = true }
 local lying = 0
 
 kit.on("damage", function(id, _, by, left)
@@ -206,6 +211,8 @@ kit.on("death", function(id)
     lying += 1
     if e.kind == "rattler" then
         M.arm(body, "bonebow")
+    elseif e.kind == "void_shooter" then
+        M.arm(body, "void_bow")
     end
     pcall(game.play, body, "die")
     game.after(2.4, function()

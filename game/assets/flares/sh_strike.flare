@@ -1,0 +1,11 @@
+flare sh_strike "lightning comes down on the one who called it and runs out over the ground"
+color main #58b4ff
+color core #ffffff
+color edge #2a5ce0
+at 0 bolt pos=0.5,11,0.5 dir=down long=11 size=0.9>0.4 points=5 jag=0.12 width=0.2 life=0.3 fade=1
+at 0.04 bolt pos=-0.4,11,-0.6 dir=down long=11 size=0.5 points=4 jag=0.16 width=0.12 life=0.24 fade=1
+at 0.03 bolt count=9 pos=0,0.2,0 dir=out face=ground long=5.6 size=0.4>0.2 points=3 jag=0.14 width=0.1 life=0.34 reach=0>1@0.2>1
+at 0.03 ring pos=0,0.08,0 face=ground size=0.8>12:out width=0.6>0.05 life=0.42 eaten=0>0.1>1
+at 0.03 spark count=30 dir=out speed=7..14 rise=-6 size=0.08>0.02 life=0.25..0.5 color=core>main
+at 0 light size=14 amount=4>0 life=0.45
+at 0 shake amount=0.03>0 life=0.35

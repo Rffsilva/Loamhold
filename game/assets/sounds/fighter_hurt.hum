@@ -1,0 +1,12 @@
+meant a short hollow grunt behind a mask
+gain 7
+reverb 0.15
+voice a
+  osc saw
+  noise 0.5 color=pink
+  filter bp cut=700 res=0.4
+  filter hp cut=120
+  pitch slide=-6 vib=6/0.3
+  amp 0.005 0.15 0.2 0.1
+  drive 0.25
+at 0 a A2 0.25

@@ -18,9 +18,13 @@ local spells = require("spells")
 local suits = require("suits")
 local town = require("town")
 local raid = require("raid")
+local events = require("events")
+local next_event = 0
 local bosses = require("bosses")
+local trees = require("trees")
 local city = require("city")
 local zombies = require("zombies")
+local void = require("void")
 
 local M = {}
 
@@ -212,14 +216,14 @@ end
 ---------------------------------------------------------------- creatures
 
 -- n places on the ground in front of a player.
-local function in_front(p, n)
+local function in_front(p, n, away)
     local e = game.entity(p)
     local aim = game.aim(p) or { x = 1, y = 0, z = 0 }
     local f = combat.flat(aim)
     local list = {}
     for i = 1, n do
         local side = (i - (n + 1) / 2) * 1.8
-        local far = 5.5 + 3 * game.random() -- not all in one another
+        local far = (away or 5.5) + 3 * game.random() -- not all in one another
         local x, z = e.pos.x + f.x * far - f.z * side, e.pos.z + f.z * far + f.x * side
         local y = host.ground(x, z)
         if not y or math.abs(y - e.pos.y) > 6 then
@@ -266,6 +270,10 @@ local function remove_foes(p)
                 n += 1
             end
         end
+    end
+    for _, g in table.clone(void.gates) do
+        void.shut(g, "gone")
+        n += 1
     end
     -- the dead of a city are counted by it, so they fall instead
     for id in table.clone(zombies.all) do
@@ -318,7 +326,7 @@ local function wake(p, d)
         bosses.summon(p, d.id, true)
         local f = bosses.fights[d.id]
         if f and f.boss then
-            game.set_prop(f.boss, "hp", d.hp * share / 100)
+            game.set_prop(f.boss, "hp", f.full * share / 100)
         end
     end)
 end
@@ -393,8 +401,16 @@ local KITS = {
 for _, id in BLOCKS do
     table.insert(KITS[4][2], { id, 64 })
 end
-for _, c in classes.LIST do
-    table.insert(KITS[6][2], { c.weapon, 1 })
+-- Every class weapon: the first of each class, then the better ones (play tests click by number).
+local ARMS = {}
+for step = 1, 6 do
+    for _, c in classes.LIST do
+        local id = classes.tiers(c.id)[step]
+        if id then
+            table.insert(ARMS, { c = c, id = id })
+            table.insert(KITS[6][2], { id, 1 })
+        end
+    end
 end
 local TROPHY = {}
 for _, d in bosses.LIST do
@@ -537,13 +553,19 @@ local LISTS = {
                 host.st(p).food, host.st(p).air = 100, 100
                 note(p, "Not hungry.")
             end },
-            { name = "+1 level", run = function()
-                host.xp(p, 100)
-                note(p, "Level " .. (data(p, "xp") or 0) // 100 .. ".")
+            { name = "+1 tree point", run = function()
+                for _, tree in trees.LIST do
+                    trees.give(p, tree.id, 1)
+                end
+                note(p, "A point for every tree (T).")
             end },
-            { name = "+10 levels", run = function()
-                host.xp(p, 1000)
-                note(p, "Level " .. (data(p, "xp") or 0) // 100 .. ".")
+            { name = "All suits, lairs", run = function()
+                trees.open_all()
+                note(p, "Every suit is yours and every altar answers.")
+            end },
+            { name = "Fall here", run = function()
+                host.close(p)
+                health.kill(p)
             end },
         }
     end,
@@ -565,7 +587,7 @@ local LISTS = {
         for _, k in KITS do
             table.insert(list, { name = k[1], run = function(p)
                 give_all(p, k[2], k[1])
-                local t = town.towns[p]
+                local t = town.of(p)
                 if k[1] == "Town supplies" and t then
                     for res in t.stock do
                         t.stock[res] += 2000
@@ -588,7 +610,7 @@ local LISTS = {
                 go(p, h and { x = h.pos.x + 2, y = h.pos.y + 0.1, z = h.pos.z + 3 }, "The Hall of Oaths", true)
             end },
             { name = "Your town", run = function(p)
-                local t = town.towns[p]
+                local t = town.of(p)
                 if t and t.builds[1] then
                     go(p, town.door_of(t.builds[1], 3), "Your town")
                 else
@@ -678,12 +700,33 @@ local LISTS = {
                 note(p, "Morning of the next day.")
             end },
             { name = "Raid the town", run = function(p)
-                local t = town.towns[p]
+                local t = town.of(p)
                 if not t or not t.builds[1] then
                     note(p, "You have no town yet: place a Town center first.")
                     return
                 end
                 note(p, raid.raid(t, 8) .. " raiders are on their way to the town.")
+            end },
+            { name = "Next age of the town", run = function(p)
+                local t = town.of(p)
+                if not t or not t.builds[1] then
+                    note(p, "You have no town yet: place a Town center first.")
+                    return
+                end
+                for _, res in town.KINDS do
+                    t.stock[res] = math.max(t.stock[res], if town.TREATS[res] or table.find(town.BROUGHT, res) then 0 else 450)
+                end
+                town.age_up(t)
+                note(p, "Your town is a " .. town.AGES[t.age].name .. " now.")
+            end },
+            { name = "An event in the town", run = function(p)
+                local t, kinds = town.of(p), { "cold", "merchant", "sickness" }
+                if not t or not t.builds[1] then
+                    note(p, "You have no town yet: place a Town center first.")
+                    return
+                end
+                next_event = next_event % #kinds + 1
+                note(p, if events.begin(t, kinds[next_event]) then "Decide it at the town center." else "No " .. kinds[next_event] .. " now: press again for another one.")
             end },
         }
     end,
@@ -710,19 +753,31 @@ local LISTS = {
                 note(p, of(p).many .. " x " .. big(kind) .. " in front of you.")
             end })
         end
-        for _, kind in { "gloomling", "rattler" } do
-            table.insert(list, { name = if kind == "rattler" then "Raider, bow" else "Raider", run = function(p)
-                local t = town.towns[p]
+        for _, kind in { "void_thief", "void_fighter", "void_shooter", "void_breaker" } do
+            table.insert(list, { name = "Raider, " .. string.sub(kind, 6), run = function(p)
+                local t = town.of(p)
                 for _, at in in_front(p, of(p).many) do
-                    if t and t.builds[1] and raid.one then
+                    if t and t.builds[1] then
                         raid.one(t, kind, at)
-                    else
-                        host.spawn_foe(kind, at, false, 1, { raid = true })
                     end
                 end
-                note(p, if t then "Raiders, on their way to your town." else "Raiders. You have no town, so they come for you.")
+                note(p, if t then "Raiders, on their way to your town." else "You have no town for them to raid.")
             end })
         end
+        table.insert(list, { name = "Void gate", run = function(p)
+            local e = game.entity(p)
+            local at = in_front(p, 1, 9)[1]
+            if at then
+                void.wild(at, host.day(), e.pos, 3)
+            end
+            note(p, if at then "The air tears. The gate opens in 3 seconds." else "No room for a gate here.")
+        end })
+        table.insert(list, { name = "Old rift", run = function(p)
+            local e = game.entity(p)
+            local at = in_front(p, 1, 7)[1]
+            void.rift(at, math.deg(math.atan2(e.pos.z - at.z, e.pos.x - at.x)))
+            note(p, "An old rift, as they stand in deep caves.")
+        end })
         return list
     end,
     zo = function()
@@ -741,7 +796,7 @@ local LISTS = {
     end,
     an = function()
         local list = {}
-        for _, kind in { "sheep", "pig", "cow", "chicken", "wolf" } do
+        for _, kind in { "sheep", "pig", "cow", "chicken", "wolf", "horse" } do
             table.insert(list, { name = big(kind), run = function(p)
                 for _, at in in_front(p, of(p).many) do
                     host.spawn_animal(kind, at)
@@ -798,15 +853,16 @@ local LISTS = {
     end,
     cl = function(p)
         local list = {}
-        for _, c in classes.LIST do
-            table.insert(list, { icon = "i_" .. c.weapon, on = bag.count(host.st(p).inv, 1, 42, c.weapon) > 0, tip = c.label .. "\n" .. c.name .. ". " .. c.about, run = function()
+        for _, arm in ARMS do
+            local c, id = arm.c, arm.id
+            table.insert(list, { icon = "i_" .. id, on = bag.count(host.st(p).inv, 1, 42, id) > 0, tip = I[id].label .. "\n" .. c.name .. ". " .. c.about, run = function()
                 local s = host.st(p)
-                if bag.count(s.inv, 1, 42, c.weapon) == 0 and not give(p, c.weapon, 1) then
+                if bag.count(s.inv, 1, 42, id) == 0 and not give(p, id, 1) then
                     note(p, "The bag is full.")
                     return
                 end
-                host.take_out(p, c.weapon)
-                note(p, c.label .. " is in your hand.")
+                host.take_out(p, id)
+                note(p, I[id].label .. " is in your hand.")
             end })
         end
         return list

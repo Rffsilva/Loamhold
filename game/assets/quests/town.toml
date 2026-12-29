@@ -33,7 +33,7 @@ target = "town_people"
 
 [[steps]]
 id = "farm"
-text = "Build a farm and send a villager to work on it"
+text = "Build a farm: villagers go and work there by themselves"
 goal = "flag"
 target = "town_farm"
 
@@ -45,7 +45,7 @@ target = "town_guard"
 
 [[steps]]
 id = "soldiers"
-text = "Train three soldiers there"
+text = "Have three soldiers: they come by themselves for food, stone and coal, or wood"
 goal = "flag"
 target = "town_soldiers"
 

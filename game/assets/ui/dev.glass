@@ -75,6 +75,7 @@ panel at=center w=1370 h=880 gap=14
       button act_3 "{dev_act_3}" if=dev_act_3 w=200
       button act_4 "{dev_act_4}" if=dev_act_4 w=200
     row gap=12
+      button act_5 "{dev_act_5}" if=dev_act_5 w=200
       button bag_1 "{dev_bag_1}" .danger if=dev_bag_1 w=260
   col gap=12 grow=1 if=dev_page=items
     row gap=8
@@ -216,6 +217,8 @@ panel at=center w=1370 h=880 gap=14
       button we_2 "{dev_we_2}" if=dev_we_2 w=220
       button we_3 "{dev_we_3}" if=dev_we_3 w=220
       button we_4 "{dev_we_4}" if=dev_we_4 w=220
+      button we_5 "{dev_we_5}" if=dev_we_5 w=220
+      button we_6 "{dev_we_6}" if=dev_we_6 w=220
     label "Ruins: green is beaten, click to change"
     grid cols=6 gap=10
       button mr_1 "{dev_mr_1}" if=dev_mr_1 on=dev_mr_1_on
@@ -261,6 +264,11 @@ panel at=center w=1370 h=880 gap=14
       button fo_3 "{dev_fo_3}" if=dev_fo_3 grow=1
       button fo_4 "{dev_fo_4}" if=dev_fo_4 grow=1
       button fo_5 "{dev_fo_5}" if=dev_fo_5 grow=1
+    row gap=10
+      button fo_6 "{dev_fo_6}" if=dev_fo_6 grow=1
+      button fo_7 "{dev_fo_7}" if=dev_fo_7 grow=1
+      button fo_8 "{dev_fo_8}" if=dev_fo_8 grow=1
+      button fo_9 "{dev_fo_9}" if=dev_fo_9 grow=1
     row gap=10
       button zo_1 "{dev_zo_1}" if=dev_zo_1 grow=1
       button zo_2 "{dev_zo_2}" if=dev_zo_2 grow=1

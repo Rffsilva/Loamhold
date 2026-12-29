@@ -72,14 +72,15 @@ end)
 
 -- What a town has come to.
 game.every(1, function()
-    for p, t in town.towns do
-        if not t.loading and game.entity(p) then
+    for _, p in game.players() do
+        local t = host.playing(p) and town.of(p)
+        if t and not t.loading and game.entity(p) then
             local people, soldiers, farmers, done = 0, 0, 0, {}
             for _, u in t.units do
                 people += 1
                 if u.def.soldier then
                     soldiers += 1
-                elseif u.job.type == "farm" then
+                elseif u.job.type == "staff" and u.job.b.kind == "farm" then
                     farmers += 1
                 end
             end

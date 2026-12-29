@@ -119,6 +119,80 @@ things follow these rules.
   and R, its big move. No suit or tool takes Space, Shift, W A S D or E, or changes what
   they do; a suit may jump higher or run faster. Armour works under every suit.
 
+## Trees, lands and bosses: the rules
+
+`scripts/trees.luau` holds it all as data; the screen (`assets/ui/trees.glass`), saves and lands follow.
+
+- No level and no single bar. Each tree is a way to add to the world the players build together.
+  Progress only goes up, resets are free, nobody is locked to a role.
+- A new tree is one table in `trees.LIST`, plus `d.tree` for its tools in `scripts/items.luau` (every
+  tool has one) and its `tr_` key in `scripts/saves.luau`. Never change or reuse an id: saves hold them.
+- Something a player did: `trees.did(p, tree, deed, n, worth, pos, land)`. A choice works where a
+  script asks `trees.rank(p, id)`.
+- Each tree may have a `drawback` that grows with it; only the builder's is decided.
+- A land's boss waits for one task of every tree, done by anyone in the world. Beating it opens its
+  suits to everyone in the world (`trees.LANDS`).
+- Nothing assumes a group size. The arena shuts when a boss wakes, and its strength is set then
+  from who is inside (`M.SHARE` and `hard` in `scripts/bosses.luau`).
+
+## Towns: the rules
+
+- Players plan, villagers do the work: a new way to make a good is one building in `B` of
+  `scripts/town.luau` with `staff`, `makes`, `every`, `act` and `who`. Staffing (`T.manage`), the
+  panel, the stores and the time away (`T.while_away`) follow. New kinds go at the end of
+  `NUMBERED`; new goods at the end of `KINDS`, with their name in
+  `T.good` when it differs, and a trade in `T.TRADES`.
+- One of each workplace in a town (`one` in `B`, `T.standing`): more goods come from levels, neighbours and helping by hand.
+  Houses, warehouses, walls, gates and towers are unlimited (Ricardo isn't sure about warehouses).
+- Goods chains: `uses` in `B` is what one piece takes, `T.starved` and `T.craft` do it, `KEEP` stays for the people. Each age opens the next step.
+- What the town gives players goes over the market (`T.trade`) only; warehouses and the hall just take things in. Keep `T.WORTH` at or below
+  what the same thing costs at the market, or players can trade in circles.
+- `scripts/tasks.luau`: the job a player does by hand at a workplace. A new workplace needs a line in `ROUND`, `NOISE` and `BACK` and a `START`
+  function; the screen (`task.glass`) only draws flat pieces. `town-task` in the play tests shows how to click them.
+- Ages (`AGES`) open buildings (`age` in `B`) and levels (`LEVELS`). `T.next_age` says what is missing and is what the
+  screen shows; keep its rows to 8. Order `T.BUILD` by age. The panel has 20 slots (`SLOTS`), the first 14 with a key (`HOTKEYS`).
+- A building with `grows` has levels: read posts, beds, rooms and room for goods with `T.amount(b, what)`, never from
+  `B` directly. `grown` draws what a level adds; it comes after the plan's own boxes. `b.grow` is an upgrade being built.
+- Placing (`fits`, `room_for`): the ground may lie 1 block above or below the floor (`slack`). Only water, steep ground,
+  other buildings, ruins, gold and what players built are in the way; everything else is cleared. Looking at the land costs 0.2 ms a cell:
+  use `level_at`.
+- Pace: a post gives about 14 goods a minute with the walk. A scripted average player reached the Village age after about
+  10 minutes. It should stay slow and tactical: never a big town in 15 minutes.
+- What the player must see from above: `tag_of` (over buildings), `raid.news` (one line), `draw_raid` (arrow). All marks go through
+  `draw`, since the engine throws an error above 256 marks for everybody together.
+- Room in the stores is the limit on what a town makes: goods come in through `T.room`.
+- Everything is shared by everyone in the world. `towns` is by `t.name` (the founder's name, with a number from the second
+  town on), `t.p` is nil while they are away: use `T.of(p)` (the nearest), `T.own(p)` (a list), `T.rank(id)` and `T.tell(t, text)`, never `t.p` alone.
+- A barracks or range has a `line` (`T.LINES`, from the weakest kind) and `army` in `B`: beds, and `b.army` is how many the players want. `T.recruit` keeps
+  the town at that with the best kind it can pay for (`T.best`), and swaps weaker ones; `T.heads(t, line)` counts a line. New kinds go at the end of `ROLES`. Looks: `rig`, `tool`, `wear` in `U`; soldiers and villagers are counted apart (`T.heads(t, kind)`).
+- Riders (`line = "horse"`) are the rig `horse` with a seated model (`rider` in `U`) on its spine; `pace` makes them faster. Horses are the good `horses`:
+  horses.luau leads a fed one after the player, and a stable takes it in; raiders never steal them.
+- Events (events.luau) are cards with one decision: a new kind is one function in `KINDS` and its name in `ORDER`. `t.event` and `t.slow` are not saved.
+  The developer menu's "An event in the town" begins the next kind.
+- `T.faster(t, b)` is everything that speeds one workplace up (houses, rich ground, masters): add new effects there, both the walking town and `T.produce` use it.
+  Rich ground comes from the place alone (`T.rich_spots`), nothing is saved. `b.way == 2`: masters at level 3 (saved as level 4; 5 is on the way there).
+- Wonders (`wonder(...)` in town.luau) have `wonder = land` instead of `land`; their gifts are buffs kept by wonders.luau (`GIFTS`), saved as seconds left.
+- Trains (trains.luau): a line belongs to the town that laid it (`t.lines`, saved as `tk1` to `tk4`), what a town sends is `t.send` (`tg`). Where a train is
+  comes from sums alone; rails and wagons are only put there near players. Raids leave rails alone. A thing with a body is placed by its middle (`up` in `TRAIN`).
+- What a raid is mostly made of is chosen at dusk (`LEANS` in raid.luau) and told with what helps against it.
+- Houses: `T.wants` is what one lacks before its next level, `T.mood` how good or bad its neighbours are (it multiplies what `T.nearby` gives a
+  workplace), `T.neighbour` which line the view from above draws. Every new kind of building should ask whether houses like it.
+- Roads (roads.luau) are not buildings: the top 0.125 m of the ground turns to paving, and the old top is kept to put back. A building
+  on a road lifts it. Townsfolk find and walk ways by them (`quick` in walk.luau), raiders don't.
+- A town comes back in steps (`t.steps`, T.build_on): a big one takes longer than one tick may. Put new restoring work in a step.
+- Walls, gates and towers have `tiers` in `B` instead of a cost: `b.level` is 1 wood, 2 half stone, 3 stone, `T.tier(t)` what the age builds,
+  `T.up_all` raises them all. `T.BROUGHT` goods (iron, starstone, horses) only come from players.
+- Raids: `T.might` is how strong each raider is by age; `T.raiders` says how many come (nights, people, buildings, goods, friends near). With someone near,
+  raid.luau plays it: a tame gate of void.luau stands outside the town, thieves steal with `T.steal` and go home through it; who falls rises for them (`T.fallen`, `void.fall`). Otherwise `T.raid_unseen` works it out, also in
+  `T.while_away`. Keep the floors (`SAFE`, 3 villagers, no building falls): a town must be able to come back.
+- Each land has a treat (`TREATS`, `LANDS`) and one building with `land` in `B`. A treat does its work while
+  the town has 1 or more: read it with `treat(t, res, what, or_else)`.
+- With nobody within `AWAKE` metres a town is asleep: nobody thinks or walks, `doze` runs `T.produce` each minute.
+- Towns come back one a tick (`T.enter_next`), and before `land.restore`.
+- The project is near the engine's limit of 3840 materials. New models: `style painted round=0 shade=0 light=0
+  edges=0 grain=0 patina=0 warm=0` takes 1 to 6 instead of 30. Check `grep -c '^\[\[material' materials.toml`.
+- The town does not shape the land; that is the crafter's.
+
 ## Friends and helpers
 
 - `scripts/friends.luau` is the page "Play with friends". The game number is the host's
@@ -127,6 +201,81 @@ things follow these rules.
 - Summoned helpers (`scripts/companion.luau`) fight every kind in `combat.FOES`: add a new
   kind of foe there and nowhere else. They walk with `walk.luau`; the engine's walkers do not
   find a way over a step of a whole block.
+
+## The void: the rules
+
+- Nothing hostile appears by itself. What comes at night walks out of a gate (`scripts/void.luau`), and what lives
+  in caves comes out of an old rift. Dead cities, bosses, ruin guards and the trial bell are as they were.
+- A rift: found by who goes 8 m or more below ground (`host.cave_spot`, out of sight if it can), then it stays in
+  `void.rifts` until broken. It lets out a void thief, gloomling, rattler or puffcap every 9 to 14 s, two at a
+  time and one more for each friend, while someone is within 30 m. Broken, it takes them along, gives back what it
+  took, and its cave (40 m round, 20 m up and down) is safe for good: the save key `rifts`.
+- A gate: 20 s of warning (`void_rip`, a sound heard 110 m off, the line at the top says which way), then the gate
+  with thieves and fighters. It shuts when all are beaten, when it is broken (what went through is thrown back), when
+  it has taken its `quota` (the next within 150 m is bigger, up to 3 times), or at dawn. Peaceful worlds have none.
+- One gate in the first night, two in later ones, 17 to 28 m from whoever is outside; never near a lantern, in a dead
+  city or on a building. There is no bed while one is within 45 m.
+- Thieves take what lies about, animals, ripe wheat, or up to 8 of what a player has most of; never a tool or armour.
+  What they hold falls when they do. A new thing to steal is one more `offer` in `choose` and a case in `grab`.
+- `void.open{ tame = true }` is a gate for someone else's creatures: it stays until `void.shut`; `void.body` makes a
+  creature without a will of its own (the shooter and the breaker have none here: raid.luau leads them), and
+  `void.shoot(id, who or place, damage)` lets a shooter draw and let go.
+  `void.fall(e, gate, wait, o, risen)` lays down someone of a town who fell: with the gate still open after `wait`
+  seconds they get up as `void_fallen` in the body they had (`shade_villager`, `shade_archer`, `shade_warrior`).
+- Whoever walks by `stride.luau` or `walk.luau` is a table whose keys `k`, `way`, `to`, `at`, `near`, `speed`, `most`,
+  `short`, `again` and `asked` belong to walk.luau.
+- The colours are shared with the after-images; the whole of it uses no material of its own. Kinds in
+  `combat.FIXED` (nest, gate) are never thrown or pulled.
+
+## The story: pages
+
+- `scripts/tales.luau` holds ten pages of an old diary; `assets/ui/pages.glass` shows them (Esc, then Pages). Each
+  ruin's chest and each freed dead city gives the next one, whichever comes first, so the story is told in order. The
+  tenth lies under the Loam Heart. Save keys: `pages` (how many) and `page_last`.
+- What it tells: the void is where the dead of this land go. They think they still live, and nothing grows there, so
+  they come for ours. The Loam Heart is Ivo, the first who died here. Keep new texts true to that.
+
+## Dying: the after-image
+
+- Who falls in the wild with things on them leaves an after-image (`scripts/shade.luau`): their own body in the
+  colours of the void, with their armour, best weapon and all their things. It is weaker than they were, stays
+  within 24 m of where it rose, and beaten it gives everything back. Falling again before that adds the new
+  things to the new one: nothing is ever lost.
+- A satchel takes its place in water, in a peaceful world, and when someone else beats it far from its owner.
+  In a lair or a dead city things stay with the player.
+- What it wears and holds is read from the things in the save (`satchel`, `satchel_at`): save nothing else for it.
+- Players wake at the nearest finished town, or at their bed when it is in it; with no town, at home (`wake_up`).
+- Each hero has a rig `shade_<hero>` (`assets/clay/shade_*.clay`): the hero's own shapes in seven shared colours
+  (`v0` to `v3`, `bone`, `rift`, `stare`), the look of everything from the void. A new hero needs one too. Their
+  clips are the same: write one for `shade_wayfarer` and copy it to the others.
+
+## The new classes (the shaman first)
+
+The owner designs them one at a time and the old class weapons stay until their class is
+replaced. Build nothing for a class before its design is settled.
+
+- `classes.luau`: `new = true` and `tiers` (item, label, strength, points of the crafter's tree). `scripts/shaman.luau`
+  has all of the shaman: `SKILLS[skill][element]`, the clicks, the page (`assets/ui/shaman.glass`), the glow.
+- No luck in fights. Critical blows go through `combat.crit(p)`: one roll for each action, whatever it hits. At 10% the
+  chance is 1 in 10, then 1 in 9, and so on, until one comes. What goes on by itself (rain, totems, burns) never rolls.
+- Strength is for clicks only and Intelligence never makes a swing stronger, only magic added to it. Spirit shortens
+  skills. They are in `trees.luau` (`stats`); `combat.of(p).stats` overrides them for a test.
+- What is called stays where it was called. Totems have the kind `totem`: shots and aim pass through them.
+- Foes' shots: put the id in `combat.hostile`, or the totem of air can't pull it in. Foes that choose whom to hit ask
+  `combat.taunted(id)` first (it returns a player's id).
+- Through a player's own eyes the held mace is no part of the body: `M.EYES` in `shaman.luau` says where its head is.
+- The fifth skills of both carried weapons share one cooldown.
+
+## The fighting simulator
+
+- `scripts/arena.luau`: a ring opened from the main menu (`title_sim.glass`) to try classes in. To the rest of the game it
+  is a world with `arena = true`; ask `arena.on()`. Nothing done there is saved (`saves.practise`), dug or won for good.
+- Every class of `classes.LIST` is on the menu and on a stand by itself, those with `new = true` first. For an ally to
+  play it, add a line to `PLAYS`: skills that need no player to steer them.
+- Allies have the kind `ally` and are in `combat.allies()`; `combat.friends` returns them and the hurt dummies too, so a
+  heal for friends must go over `combat.friends`, never `kit.players`.
+- The bosses are the real ones (`bosses.spar`), without trophies. `kit.players()` is a list all scripts share: clone it
+  before adding to it.
 
 ## Worlds, heroes and the menus
 

@@ -1,0 +1,9 @@
+model i_t_sawmill "a round saw in a log"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color bark #6a4526
+color wood #c99a5c
+color steel #c8d0d8
+cyl 0,0.2,-0.45 0,0.2,0.45 r=0.2 color=bark
+cyl 0,0.2,0.44 0,0.2,0.47 r=0.16 color=wood
+cyl -0.03,0.46,0 0.03,0.46,0 r=0.36 color=steel
+cyl -0.05,0.46,0 0.05,0.46,0 r=0.08 color=bark

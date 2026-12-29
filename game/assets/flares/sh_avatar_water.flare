@@ -1,0 +1,9 @@
+flare sh_avatar_water "a vortex of water goes round the body and with it"
+loop 1.2
+color main #3f9cff
+color core #eaf7ff
+color edge #1c58c0
+at 0-1.2 pool on=body pos=0,0.07,0 size=9 cells=5 rough=0.4 twist=3 flow=1.2 fade=0.55
+at 0-1.2 spray rate=26 on=body pos=0,0.15,0 area=2.2..3 within=rim dir=up speed=0.5..1.2 orbit=190 size=0.4..0.7 life=0.5..0.8 core=#ffffff color=#7cc4ff edge=#2a6ad0
+at 0-1.2 spark rate=46 on=body pos=0,0.2,0 area=1.6..3.4 within=rim dir=up speed=1.2..2.2 orbit=240 drag=0 size=0.09>0.03 stretch=5 life=0.6..1 color=core>main
+at 0-1.2 ring on=body pos=0,0.08,0 face=ground size=14 width=0.07 color=main fade=0.5

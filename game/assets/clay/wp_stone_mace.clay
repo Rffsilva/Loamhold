@@ -1,0 +1,12 @@
+model wp_stone_mace "a stone mace: a rough block bound to a shaft"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color wood #8a5230
+color wrap #643a22
+color head #8b97a4
+color dark #5c6876
+cyl 0,-0.16,0 0,0.42,0 r=0.026 color=wood
+cyl 0,-0.07,0 0,0.07,0 r=0.033 color=wrap
+box at=0,0.55,0 size=0.26,0.28,0.24 round=0.02 color=head
+box at=0.03,0.60,0.03 size=0.24,0.1,0.2 color=dark
+box at=0,0.55,0 size=0.05,0.30,0.26 color=wrap
+box at=0,0.68,0 size=0.14,0.05,0.14 color=dark

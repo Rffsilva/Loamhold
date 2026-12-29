@@ -1,0 +1,365 @@
+description = "a tear in the air: the dark between two glowing torn edges, with splinters of our world floating about it"
+
+[[parts]]
+name = "root"
+model = "void_gate--root"
+pivot = [0.0, 0.046875, 0.0]
+offset = [0.203125, 0.828125, -0.0234375]
+
+[[parts]]
+name = "dark"
+model = "void_gate--dark"
+parent = "root"
+pivot = [0.0, 1.600000023841858, 0.0]
+offset = [0.0, 0.07968747615814209, -0.03125]
+
+[[parts]]
+name = "edge_l"
+model = "void_gate--edge_l"
+parent = "root"
+pivot = [0.0, 1.600000023841858, 0.0]
+offset = [0.0, 0.06406247615814209, -0.59375]
+
+[[parts]]
+name = "edge_r"
+model = "void_gate--edge_r"
+parent = "root"
+pivot = [0.0, 1.600000023841858, 0.0]
+offset = [0.0, 0.06406247615814209, 0.6015625]
+
+[[parts]]
+name = "shards"
+model = "void_gate--shards"
+parent = "root"
+pivot = [0.0, 1.600000023841858, 0.0]
+offset = [0.03125, 0.5406249761581421, 0.0234375]
+
+[clips.close]
+length = 0.9
+looping = false
+
+[[clips.close.tracks.dark]]
+t = 0.0
+rot = [0.0, 0.0, 0.0]
+ease = "smooth"
+
+[[clips.close.tracks.dark]]
+t = 0.25
+rot = [0.0, -10.0, 0.0]
+ease = "smooth"
+
+[[clips.close.tracks.dark]]
+t = 0.7
+rot = [0.0, 90.0, 0.0]
+ease = "smooth"
+
+[[clips.close.tracks.dark]]
+t = 0.9
+rot = [0.0, 90.0, 0.0]
+ease = "smooth"
+
+[[clips.close.tracks.edge_l]]
+t = 0.0
+rot = [0.0, 0.0, 0.0]
+ease = "smooth"
+
+[[clips.close.tracks.edge_l]]
+t = 0.2
+rot = [0.0, 0.0, 0.0]
+pos = [0.0, 0.0, -0.12]
+ease = "smooth"
+
+[[clips.close.tracks.edge_l]]
+t = 0.7
+rot = [0.0, 0.0, 0.0]
+pos = [0.0, 0.0, 0.7]
+ease = "smooth"
+
+[[clips.close.tracks.edge_l]]
+t = 0.9
+rot = [0.0, 0.0, 0.0]
+pos = [0.0, -0.4, 0.72]
+ease = "smooth"
+
+[[clips.close.tracks.edge_r]]
+t = 0.0
+rot = [0.0, 0.0, 0.0]
+ease = "smooth"
+
+[[clips.close.tracks.edge_r]]
+t = 0.2
+rot = [0.0, 0.0, 0.0]
+pos = [0.0, 0.0, 0.12]
+ease = "smooth"
+
+[[clips.close.tracks.edge_r]]
+t = 0.7
+rot = [0.0, 0.0, 0.0]
+pos = [0.0, 0.0, -0.72]
+ease = "smooth"
+
+[[clips.close.tracks.edge_r]]
+t = 0.9
+rot = [0.0, 0.0, 0.0]
+pos = [0.0, -0.4, -0.72]
+ease = "smooth"
+
+[[clips.close.tracks.shards]]
+t = 0.0
+rot = [0.0, 0.0, 0.0]
+ease = "smooth"
+
+[[clips.close.tracks.shards]]
+t = 0.2
+rot = [0.0, -10.0, 0.0]
+pos = [0.0, 0.3, 0.0]
+ease = "smooth"
+
+[[clips.close.tracks.shards]]
+t = 0.9
+rot = [0.0, 150.0, 0.0]
+pos = [0.0, -1.3, 0.0]
+ease = "smooth"
+
+[clips.idle]
+length = 4.0
+looping = true
+
+[[clips.idle.tracks.edge_l]]
+t = 0.0
+rot = [0.0, 0.0, 0.0]
+ease = "smooth"
+
+[[clips.idle.tracks.edge_l]]
+t = 1.0
+rot = [2.0, 0.0, 0.0]
+pos = [0.0, 0.02, -0.05]
+ease = "smooth"
+
+[[clips.idle.tracks.edge_l]]
+t = 2.0
+rot = [-1.0, 0.0, 0.0]
+pos = [0.0, 0.0, 0.02]
+ease = "smooth"
+
+[[clips.idle.tracks.edge_l]]
+t = 3.0
+rot = [1.0, 0.0, 0.0]
+pos = [0.0, -0.01, -0.03]
+ease = "smooth"
+
+[[clips.idle.tracks.edge_l]]
+t = 4.0
+rot = [0.0, 0.0, 0.0]
+ease = "smooth"
+
+[[clips.idle.tracks.edge_r]]
+t = 0.0
+rot = [0.0, 0.0, 0.0]
+ease = "smooth"
+
+[[clips.idle.tracks.edge_r]]
+t = 1.0
+rot = [-2.0, 0.0, 0.0]
+pos = [0.0, 0.0, 0.04]
+ease = "smooth"
+
+[[clips.idle.tracks.edge_r]]
+t = 2.0
+rot = [1.0, 0.0, 0.0]
+pos = [0.0, 0.02, -0.02]
+ease = "smooth"
+
+[[clips.idle.tracks.edge_r]]
+t = 3.0
+rot = [-1.0, 0.0, 0.0]
+pos = [0.0, 0.0, 0.05]
+ease = "smooth"
+
+[[clips.idle.tracks.edge_r]]
+t = 4.0
+rot = [0.0, 0.0, 0.0]
+ease = "smooth"
+
+[[clips.idle.tracks.shards]]
+t = 0.0
+rot = [0.0, 0.0, 0.0]
+ease = "smooth"
+
+[[clips.idle.tracks.shards]]
+t = 1.0
+rot = [3.0, 8.0, 0.0]
+pos = [0.0, 0.12, 0.0]
+ease = "smooth"
+
+[[clips.idle.tracks.shards]]
+t = 2.0
+rot = [0.0, 14.0, 0.0]
+pos = [0.0, 0.02, 0.0]
+ease = "smooth"
+
+[[clips.idle.tracks.shards]]
+t = 3.0
+rot = [-3.0, 6.0, 0.0]
+pos = [0.0, -0.1, 0.0]
+ease = "smooth"
+
+[[clips.idle.tracks.shards]]
+t = 4.0
+rot = [0.0, 0.0, 0.0]
+ease = "smooth"
+
+[clips.open]
+length = 1.2
+looping = false
+
+[[clips.open.tracks.dark]]
+t = 0.0
+rot = [0.0, 90.0, 0.0]
+ease = "smooth"
+
+[[clips.open.tracks.dark]]
+t = 0.35
+rot = [0.0, 90.0, 0.0]
+ease = "smooth"
+
+[[clips.open.tracks.dark]]
+t = 0.8
+rot = [0.0, 8.0, 0.0]
+ease = "smooth"
+
+[[clips.open.tracks.dark]]
+t = 1.2
+rot = [0.0, 0.0, 0.0]
+ease = "smooth"
+
+[[clips.open.tracks.edge_l]]
+t = 0.0
+rot = [0.0, 0.0, 0.0]
+pos = [0.0, 0.0, 0.7]
+ease = "smooth"
+
+[[clips.open.tracks.edge_l]]
+t = 0.35
+rot = [0.0, 0.0, 0.0]
+pos = [0.0, 0.0, 0.7]
+ease = "smooth"
+
+[[clips.open.tracks.edge_l]]
+t = 0.8
+rot = [0.0, 0.0, 0.0]
+pos = [0.0, 0.0, -0.15]
+ease = "smooth"
+
+[[clips.open.tracks.edge_l]]
+t = 1.2
+rot = [0.0, 0.0, 0.0]
+ease = "smooth"
+
+[[clips.open.tracks.edge_r]]
+t = 0.0
+rot = [0.0, 0.0, 0.0]
+pos = [0.0, 0.0, -0.72]
+ease = "smooth"
+
+[[clips.open.tracks.edge_r]]
+t = 0.35
+rot = [0.0, 0.0, 0.0]
+pos = [0.0, 0.0, -0.72]
+ease = "smooth"
+
+[[clips.open.tracks.edge_r]]
+t = 0.8
+rot = [0.0, 0.0, 0.0]
+pos = [0.0, 0.0, 0.15]
+ease = "smooth"
+
+[[clips.open.tracks.edge_r]]
+t = 1.2
+rot = [0.0, 0.0, 0.0]
+ease = "smooth"
+
+[[clips.open.tracks.shards]]
+t = 0.0
+rot = [0.0, -160.0, 0.0]
+pos = [0.0, -1.2, 0.0]
+ease = "smooth"
+
+[[clips.open.tracks.shards]]
+t = 0.8
+rot = [0.0, 20.0, 0.0]
+pos = [0.0, 0.2, 0.0]
+ease = "smooth"
+
+[[clips.open.tracks.shards]]
+t = 1.2
+rot = [0.0, 0.0, 0.0]
+ease = "smooth"
+
+[clips.shake]
+length = 0.4
+looping = false
+
+[[clips.shake.tracks.dark]]
+t = 0.0
+rot = [0.0, 0.0, 0.0]
+ease = "smooth"
+
+[[clips.shake.tracks.dark]]
+t = 0.08
+rot = [3.0, 0.0, 0.0]
+ease = "smooth"
+
+[[clips.shake.tracks.dark]]
+t = 0.2
+rot = [-2.0, 0.0, 0.0]
+ease = "smooth"
+
+[[clips.shake.tracks.dark]]
+t = 0.4
+rot = [0.0, 0.0, 0.0]
+ease = "smooth"
+
+[[clips.shake.tracks.edge_l]]
+t = 0.0
+rot = [0.0, 0.0, 0.0]
+ease = "smooth"
+
+[[clips.shake.tracks.edge_l]]
+t = 0.06
+rot = [5.0, 0.0, 0.0]
+pos = [0.0, 0.0, -0.14]
+ease = "smooth"
+
+[[clips.shake.tracks.edge_l]]
+t = 0.16
+rot = [-3.0, 0.0, 0.0]
+pos = [0.0, 0.0, 0.08]
+ease = "smooth"
+
+[[clips.shake.tracks.edge_l]]
+t = 0.4
+rot = [0.0, 0.0, 0.0]
+ease = "smooth"
+
+[[clips.shake.tracks.edge_r]]
+t = 0.0
+rot = [0.0, 0.0, 0.0]
+ease = "smooth"
+
+[[clips.shake.tracks.edge_r]]
+t = 0.06
+rot = [-5.0, 0.0, 0.0]
+pos = [0.0, 0.0, 0.14]
+ease = "smooth"
+
+[[clips.shake.tracks.edge_r]]
+t = 0.16
+rot = [3.0, 0.0, 0.0]
+pos = [0.0, 0.0, -0.08]
+ease = "smooth"
+
+[[clips.shake.tracks.edge_r]]
+t = 0.4
+rot = [0.0, 0.0, 0.0]
+ease = "smooth"

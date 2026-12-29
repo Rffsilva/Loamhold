@@ -1,0 +1,30 @@
+format = 1
+model = "848b6e49945a7ed314ef004d124ed8df"
+size = [
+    8,
+    15,
+    8,
+]
+solid = 351
+description = "part of the model void_breaker"
+source = "part of assets/clay/void_breaker.clay"
+created = "2026-12-29T11:03:19Z"
+materials = [
+    [
+    3866,
+    199,
+],
+    [
+    3004,
+    152,
+],
+]
+
+[fine]
+model = "327189febe76493a6aaf9187b535a027"
+size = [
+    62,
+    113,
+    60,
+]
+detail = 8

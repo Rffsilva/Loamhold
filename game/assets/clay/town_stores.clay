@@ -1,0 +1,22 @@
+model town_stores "the goods of a warehouse: a crate, two sacks and a barrel"
+style painted round=0
+color wood #8a6238 to=#a87c4a along=up
+color dark #5a3d22
+color sack #cdb58a
+color tie #7a5a3a
+color iron #6a7078
+color red #b2382c
+box at=-0.2,0.3,-0.3 size=0.7,0.6,0.6 color=wood
+box at=0.16,0.3,-0.3 size=0.04,0.64,0.08 color=dark
+box at=0.16,0.56,-0.3 size=0.04,0.08,0.64 color=dark
+box at=0.16,0.04,-0.3 size=0.04,0.08,0.64 color=dark
+cyl -0.15,0,0.4 -0.15,0.75,0.4 r=0.25 color=wood
+ring at=-0.15,0.18,0.4 r=0.25 thick=0.04 color=iron
+ring at=-0.15,0.58,0.4 r=0.25 thick=0.04 color=iron
+ball at=0.32,0.2,0.2 size=0.4,0.42,0.42 color=sack
+ball at=0.32,0.42,0.2 size=0.12,0.12,0.12 color=tie
+ball at=-0.2,0.78,-0.32 size=0.46,0.4,0.46 color=sack
+ball at=-0.2,1,-0.32 size=0.12,0.12,0.12 color=tie
+ball at=-0.05,0.8,0.36 size=0.14 color=red
+ball at=-0.2,0.8,0.48 size=0.14 color=red
+ball at=-0.24,0.8,0.32 size=0.14 color=red

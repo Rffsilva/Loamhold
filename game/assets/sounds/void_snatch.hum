@@ -1,0 +1,17 @@
+meant a quick greedy grab, cloth and a small gasp
+gain 6
+reverb 0.1
+voice b
+  noise 1 color=pink lp=3800 hp=500
+  amp 0.02 0.1 0.05 0.08
+  level -4
+voice a
+  osc saw
+  noise 0.5 color=pink
+  filter bp cut=1500 res=0.4
+  filter hp cut=500
+  pitch slide=9 vib=0/0
+  amp 0.01 0.08 0.3 0.06
+  drive 0.25
+at 0 b x 0.18
+at 0.08 a A3 0.14

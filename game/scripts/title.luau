@@ -7,12 +7,13 @@ local sound = require("sound")
 local aiming = require("aim")
 local friends = require("friends")
 local on_server = require("on_server")
+local version = require("version")
 local M = {}
 local host
 
 local SCREEN = {
     main = "title", new = "title_new", worlds = "title_worlds", delete = "title_delete",
-    hero = "title_hero", settings = "title_settings", friends = "title_friends", online = "title_online", wait = "title_wait", pause = "pause",
+    hero = "title_hero", settings = "title_settings", friends = "title_friends", online = "title_online", sim = "title_sim", wait = "title_wait", pause = "pause",
 }
 local HOUR = 15.6 -- behind the menu it is always this late in the day: warm light from the west
 local MAX_WORLDS = 6
@@ -323,12 +324,14 @@ end
 local fill = {}
 
 function fill.main(p)
+    game.ui_set(p, "t_version", version)
     local w, list = last_world(p)
     game.ui_set(p, "t_go", if not w then "Play" elseif w.joined then "Join" else "Continue")
     game.ui_set(p, "t_where", if w then w.name .. ", " .. day_text(w) else "A new world, right away")
     game.ui_set(p, "t_have", #list > 0 and not on_server)
     game.ui_set(p, "t_own", friends.is_host(p))
     game.ui_set(p, "t_home", not friends.is_host(p))
+    game.ui_set(p, "t_sim_ok", friends.is_host(p) and host.can_practise())
     game.ui_set(p, "t_shut", if friends.ONLINE_OPEN then nil else "Not available for now")
     game.ui_set(p, "t_who", (hero_by_id(host.hero(p))).name)
 end
@@ -380,6 +383,30 @@ end
 
 function fill.settings(p)
     show_settings(p)
+end
+
+-- The class last played in the fighting simulator, or the first.
+local function sim_class(p)
+    local id = game.data(p, "me_sim")
+    for i, c in host.classes() do
+        if c.id == id then
+            return c, i
+        end
+    end
+    return host.classes()[1], 1
+end
+
+function fill.sim(p)
+    local c = sim_class(p)
+    show_choices(p, "class", host.classes(), c.id, 24)
+    game.ui_set(p, "c_name", c.name .. ": " .. c.label)
+    game.ui_set(p, "c_about", c.about .. ".")
+    for k = 1, 5 do
+        local s = c.skills[k]
+        game.ui_set(p, "c_skill_" .. k, s and s.name)
+        game.ui_set(p, "c_tip_" .. k, s and s.tip)
+        game.ui_set(p, "c_icon_" .. k, s and s.icon)
+    end
 end
 
 function fill.friends(p)
@@ -486,6 +513,24 @@ function press.t_online(p)
     end
 end
 
+function press.t_sim(p)
+    turn(p, "sim")
+end
+
+function press.s_class(p, _, n)
+    local c = host.classes()[n]
+    if c then
+        game.set_data(p, "me_sim", c.id)
+        fill.sim(p)
+    end
+end
+
+function press.s_go(p, t)
+    go(p, t, "Fighting simulator", function()
+        return host.practise(p)
+    end)
+end
+
 function press.t_back(p)
     back(p)
 end
@@ -513,6 +558,16 @@ end
 function press.t_dev(p)
     pauses[p] = nil
     host.dev(p)
+end
+
+function press.t_trees(p)
+    pauses[p] = nil
+    host.trees(p)
+end
+
+function press.t_pages(p)
+    pauses[p] = nil
+    host.pages(p)
 end
 
 function press.t_play(p, t)
@@ -707,6 +762,7 @@ function M.pause(p)
     end
     pauses[p] = { p = p, page = "pause", turned = game.time() }
     game.ui_set(p, "t_dev_ok", host.dev ~= nil and (not host.dev_ok or host.dev_ok(p)))
+    game.ui_set(p, "t_out", if host.practising() then "Leave the ring" else "Save and go to main menu")
     game.ui(p, SCREEN.pause)
 end
 

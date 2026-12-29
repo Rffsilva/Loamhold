@@ -46,6 +46,14 @@ local function find_prey(self, owner, o)
     return if self.summoned then dummy else nil
 end
 
+local function halt(self)
+    walk.halt(self.walker)
+    if self.after then
+        game.stop(self.id)
+        self.after = nil
+    end
+end
+
 -- No short way there on foot (a ditch, a wall, water): it climbs out of the ground beside its prey.
 local function stuck(self, e, prey, far)
     if not self.summoned then
@@ -72,14 +80,6 @@ local function stuck(self, e, prey, far)
         end
     end
     return false
-end
-
-local function halt(self)
-    walk.halt(self.walker)
-    if self.after then
-        game.stop(self.id)
-        self.after = nil
-    end
 end
 
 -- Over open land by walk.luau, which climbs whole blocks (the engine's own

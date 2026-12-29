@@ -1,0 +1,10 @@
+model i_smoked_fish "a smoked fish, golden brown"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color fish #c98a45 to=#8a5526 along=up
+color fin #8a5526
+color eye #20242c
+ball at=0,0.32,-0.06 size=0.2,0.4,0.76 color=fish
+box at=0,0.32,0.36 size=0.07,0.38,0.18 color=fin
+box at=0,0.52,-0.06 size=0.06,0.12,0.28 color=fin
+box at=0,0.12,0.02 size=0.06,0.1,0.18 color=fin
+ball at=0.08,0.38,-0.28 size=0.08 color=eye

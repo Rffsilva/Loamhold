@@ -12,6 +12,7 @@ local sound = require("sound")
 local kit = require("kit/core")
 local saves = require("saves")
 local health = require("kit/health")
+local steps = require("steps")
 
 local M = {}
 local S, H = 96, 48
@@ -283,29 +284,18 @@ function M.place(at, ground)
         c.at, c.ready = at[c.id], false
         c.ox, c.oz = c.at[1] - S / 2, c.at[2] - S / 2
     end
-    local job = coroutine.create(function()
-        for _, c in M.LIST do
-            build(c, ground, function()
-                if game.time_left() < 38 then
-                    coroutine.yield()
-                end
-            end, at.found)
-            coroutine.yield()
-        end
+    local pieces = {}
+    for _, c in M.LIST do
+        table.insert(pieces, function(breathe)
+            build(c, ground, breathe, at.found)
+        end)
+    end
+    table.insert(pieces, function()
         M.built = true
     end)
-    local function go()
-        if turn ~= mine then
-            return -- the world was closed meanwhile
-        end
-        local ok, err = coroutine.resume(job)
-        if not ok then
-            error(err)
-        elseif coroutine.status(job) ~= "dead" then
-            game.after(0, go)
-        end
-    end
-    game.after(0.1, go)
+    steps.run(function()
+        return turn == mine -- (else the world was closed meanwhile)
+    end, pieces, steps.QUICK)
 end
 
 -- The world is closed.

@@ -1,0 +1,13 @@
+meant a tall hollow thing growls behind a mask
+gain 7
+reverb 0.2
+voice a
+  osc saw
+  noise 0.5 color=pink
+  filter bp cut=520 res=0.4
+  filter hp cut=90
+  pitch slide=-4 vib=7/0.6
+  amp 0.06 0.3 0.6 0.25
+  drive 0.25
+at 0 a A1 0.7
+at 0.02 a E2 0.6

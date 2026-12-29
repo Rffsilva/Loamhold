@@ -1,0 +1,42 @@
+format = 1
+model = "aff27d76f3ad2c26a2fa71765f77e9c0"
+size = [
+    5,
+    15,
+    5,
+]
+solid = 60
+description = "the glowshard mace, lit by fire"
+source = "written in Clay (assets/clay/wp_glow_mace_fire.clay)"
+created = "2026-12-29T13:03:39Z"
+materials = [
+    [
+    3848,
+    30,
+],
+    [
+    4064,
+    16,
+],
+    [
+    3915,
+    8,
+],
+    [
+    3919,
+    5,
+],
+    [
+    3914,
+    1,
+],
+]
+
+[fine]
+model = "ded7d09865bc7f129004dfdac091d4b0"
+size = [
+    19,
+    57,
+    19,
+]
+detail = 4

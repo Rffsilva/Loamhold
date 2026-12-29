@@ -1,0 +1,38 @@
+format = 1
+model = "982a9eb4c7023b76be3a7784f8056283"
+size = [
+    8,
+    26,
+    11,
+]
+solid = 930
+description = "a totem of earth: a drum"
+source = "written in Clay (assets/clay/totem_earth.clay)"
+created = "2026-12-29T13:03:52Z"
+materials = [
+    [
+    3915,
+    476,
+],
+    [
+    3914,
+    392,
+],
+    [
+    3926,
+    40,
+],
+    [
+    3921,
+    22,
+],
+]
+
+[fine]
+model = "4569cca9dc94ebe2e2f39e0ff0e73ace"
+size = [
+    32,
+    102,
+    44,
+]
+detail = 4

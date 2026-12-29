@@ -1,0 +1,13 @@
+meant a hollow voice, almost a person's, before a blow
+gain 7
+reverb 0.2
+voice a
+  osc saw
+  noise 0.45 color=pink
+  filter bp cut=760 res=0.4
+  filter hp cut=300
+  pitch slide=5 vib=5/0.5
+  amp 0.08 0.3 0.5 0.25
+  tremolo 9 0.4
+  drive 0.25
+at 0 a E2 0.6

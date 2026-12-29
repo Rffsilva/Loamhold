@@ -3,16 +3,45 @@
 # Looks for it in $CUBIQ, this folder's own workshop, the installed copy, then PATH.
 # After "package", the zips of the game's other versions leave its dist folder: they are big,
 # and published ones stay on GitHub Releases.
+# While it packs, scripts/version.luau says which version it is, for the main menu.
 # The Windows zip also loses the hidden "._" files a Mac adds beside every file.
 run() {
   [ "$2" = package ] || exec "$@"
+  for a; do case $a in -h|--help) exec "$@";; esac; done
+  for a; do [ -f "$a/package.toml" ] && [ -f "$a/scripts/version.luau" ] && stamp "$a" "$@"; done
   "$@" || exit $?
-  for a; do case $a in --out|--out=*|--name|--name=*|--version|--version=*|--no-zip) exit 0;; esac; done
-  for a; do [ -f "$a/package.toml" ] && old_zips "$a"; done
+  unstamp
+  for a; do case $a in --out|--out=*|--version|--version=*|--no-zip) exit 0;; esac; done
+  as= last=
+  for a; do
+    case $a in --name=*) as=${a#--name=};; esac
+    [ "$last" = --name ] && as=$a
+    last=$a
+  done
+  for a; do [ -f "$a/package.toml" ] && old_zips "$a" "$as"; done
   exit 0
 }
+# The version and the name come from the command, else from package.toml. The file is put back afterwards.
+stamp() {
+  stamped=$1/scripts/version.luau; shift
+  v=$(sed -n 's/^version = "\(.*\)"/\1/p' "${stamped%/scripts/*}/package.toml" | head -1)
+  title= before=
+  for a; do
+    case $a in --version=*) v=${a#--version=};; --name=*) title=${a#--name=};; esac
+    [ "$before" = --version ] && v=$a
+    [ "$before" = --name ] && title=$a
+    before=$a
+  done
+  case $title in *[Bb]eta*) v="$v beta";; esac
+  source=$(cat "$stamped")
+  trap unstamp EXIT
+  trap 'exit 130' INT TERM HUP
+  printf -- '-- world: none\nreturn "Version %s"\n' "$v" > "$stamped"
+}
+unstamp() { [ -z "$stamped" ] || printf '%s\n' "$source" > "$stamped"; stamped=; }
+stamped=
 old_zips() {
-  name=$(sed -n 's/^name = "\(.*\)"/\1/p' "$1/package.toml" | head -1)
+  name=${2:-$(sed -n 's/^name = "\(.*\)"/\1/p' "$1/package.toml" | head -1)}
   version=$(sed -n 's/^version = "\(.*\)"/\1/p' "$1/package.toml" | head -1)
   [ -n "$name" ] && [ -n "$version" ] || return 0
   z="$1/dist/$name-$version-windows.zip"

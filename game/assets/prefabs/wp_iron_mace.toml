@@ -1,0 +1,38 @@
+format = 1
+model = "51d635a46b06def4c3b14c1bbc6f723b"
+size = [
+    5,
+    14,
+    5,
+]
+solid = 57
+description = "an iron mace with four flanges"
+source = "written in Clay (assets/clay/wp_iron_mace.clay)"
+created = "2026-12-29T13:03:38Z"
+materials = [
+    [
+    3848,
+    32,
+],
+    [
+    4064,
+    16,
+],
+    [
+    3915,
+    8,
+],
+    [
+    3914,
+    1,
+],
+]
+
+[fine]
+model = "9587ddb76510c159769a3c9bbe7cdc51"
+size = [
+    19,
+    56,
+    19,
+]
+detail = 4

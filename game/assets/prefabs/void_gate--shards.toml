@@ -1,0 +1,30 @@
+format = 1
+model = "55df6ebadb4441ff014810b4ee18d270"
+size = [
+    10,
+    46,
+    52,
+]
+solid = 32
+description = "part of the model void_gate"
+source = "part of assets/clay/void_gate.clay"
+created = "2026-12-29T10:50:41Z"
+materials = [
+    [
+    2395,
+    22,
+],
+    [
+    3004,
+    10,
+],
+]
+
+[fine]
+model = "7533ed425bfb2e7b1c37c17e460e3a76"
+size = [
+    40,
+    184,
+    207,
+]
+detail = 4

@@ -1,0 +1,24 @@
+format = 1
+model = "815600ac345e7c378140757ac36f5dba"
+size = [
+    2,
+    30,
+    11,
+]
+solid = 20
+description = "the air about to tear: one thin glowing crack"
+source = "written in Clay (assets/clay/void_rip.clay)"
+created = "2026-12-29T10:50:42Z"
+materials = [[
+    3868,
+    20,
+]]
+
+[fine]
+model = "db269e5c093dda900a8f6e11fb195780"
+size = [
+    6,
+    119,
+    44,
+]
+detail = 4

@@ -1,0 +1,8 @@
+model ld_coffee "an open pack of coffee beans"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color pack #5f4630
+color a #6b3d20
+color b #8a5430
+box at=0,0,0 size=0.24,0.3,0.4 round=0.03 color=pack
+ball at=0,0.17,0.08 size=0.24,0.18,0.24 color=a
+ball at=0.01,0.17,-0.1 size=0.22,0.16,0.22 color=b

@@ -568,7 +568,7 @@
     {
       "expect": "hud",
       "bot": "ana",
-      "contains": "Your town"
+      "contains": "Plains town"
     },
     {
       "expect": "above",

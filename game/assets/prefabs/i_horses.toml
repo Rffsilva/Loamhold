@@ -1,0 +1,30 @@
+format = 1
+model = "c3d7fb2c5829cfcc099b4f6d8cb36e11"
+size = [
+    8,
+    18,
+    17,
+]
+solid = 367
+description = "a horse, for a list"
+source = "written in Clay (assets/clay/i_horses.clay)"
+created = "2026-12-29T11:14:52Z"
+materials = [
+    [
+    3879,
+    311,
+],
+    [
+    3276,
+    56,
+],
+]
+
+[fine]
+model = "36afcadd27842d0cff18812c05811f77"
+size = [
+    30,
+    70,
+    66,
+]
+detail = 4

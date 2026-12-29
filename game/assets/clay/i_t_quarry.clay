@@ -1,0 +1,8 @@
+model i_t_quarry "cut stone blocks"
+style painted round=0
+color a #a8afb4
+color b #858d93
+color c #c4cacd
+box at=0,0.17,-0.24 size=0.44,0.32,0.44 round=0.02 color=b
+box at=0,0.17,0.24 size=0.44,0.32,0.44 round=0.02 color=a
+box at=0,0.5,0 size=0.44,0.32,0.46 round=0.02 color=c

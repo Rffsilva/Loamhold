@@ -1,0 +1,8 @@
+model p_rock "a rock torn from the ground"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color stone #8b97a4
+color dark #5c6876
+color wood #8a5230
+stone at=0,0.25,0 size=0.5,0.46,0.5 seed=3 blocky=0.5 color=stone
+box at=0.1,0.12,0.05 size=0.2,0.1,0.25 color=wood
+box at=-0.1,0.36,0.05 size=0.16,0.1,0.2 color=dark
