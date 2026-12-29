@@ -1,0 +1,10 @@
+body human height=1.75
+pose s: spine bend=4; neck bend=-2; arms swing=8 spread=6; elbows bend=14; foot_r at=0.1,0,0.1; foot_l at=-0.08,0,-0.1
+at 0 s
+at 0.9 s: neck twist=24; spine bend=6
+at 1.4 s: neck twist=24
+at 2.0 s: neck twist=-22; spine bend=3
+at 2.6 s: neck twist=-22
+at 3.2 s
+length 3.2
+loop

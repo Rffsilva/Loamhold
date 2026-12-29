@@ -1535,12 +1535,12 @@ end)
 -- What creatures say now and then, and how loud.
 local VOICES = {
     gloomling = { "gloom_voice", 0.28 }, rattler = { "rattler_voice", 0.28 }, puffcap = { "puff_voice", 0.28 }, warden = { "warden_voice", 0.4 }, zombie = { "zombie_groan", 0.25 },
-    void_thief = { "thief_voice", 0.3 }, void_fighter = { "void_growl", 0.3 },
+    void_thief = { "thief_voice", 0.3 }, void_fighter = { "void_growl", 0.3 }, void_shooter = { "shade_voice", 0.25 }, void_breaker = { "breaker_voice", 0.4 },
     cow = { "cow", 0.28 }, pig = { "pig", 0.26 }, sheep = { "sheep_baa", 0.25 }, chicken = { "chicken_cluck", 0.25 }, wolf = { "wolf_growl", 0.18 },
 }
 -- And when they are struck.
 local CRIES = {
-    gloomling = "gloom_hurt", rattler = "rattler_hurt", puffcap = "puff_voice", warden = "warden_voice", void_thief = "thief_hurt", void_fighter = "fighter_hurt",
+    gloomling = "gloom_hurt", rattler = "rattler_hurt", puffcap = "puff_voice", warden = "warden_voice", void_thief = "thief_hurt", void_fighter = "fighter_hurt", void_shooter = "thief_hurt", void_breaker = "breaker_hurt",
     cow = "cow_hurt", pig = "pig_hurt", sheep = "sheep_hurt", chicken = "chicken_hurt", wolf = "wolf_hurt",
 }
 local cried = {} -- creature or player -> when it may cry out again
@@ -1584,7 +1584,7 @@ game.every(3.5, function()
     for _, q in kit.players() do
         if game.random() < 0.55 then
             local near = {}
-            for kind in { gloomling = 1, rattler = 1, puffcap = 1, warden = 1, zombie = 1, animal = 1, void_thief = 1, void_fighter = 1 } do
+            for kind in { gloomling = 1, rattler = 1, puffcap = 1, warden = 1, zombie = 1, animal = 1, void_thief = 1, void_fighter = 1, void_shooter = 1, void_breaker = 1 } do
                 for _, id in game.near(q.pos, 22, kind) do
                     if game.time() >= (spoke[id] or 0) then
                         table.insert(near, id)
@@ -1896,7 +1896,7 @@ kit.on("enemy_hit", function(id)
     end)
 end)
 
-local WORTH = { gloomling = 10, rattler = 15, puffcap = 12, warden = 150, void_thief = 10, void_fighter = 18, void_gate = 40 }
+local WORTH = { gloomling = 10, rattler = 15, puffcap = 12, warden = 150, void_thief = 10, void_fighter = 18, void_shooter = 18, void_breaker = 45, void_gate = 40 }
 local function foe_down(id, p)
     p = if p and kit.is_player(p) then p else nil -- (a soldier of a town, a helper)
     local e = game.entity(id)
@@ -1909,7 +1909,7 @@ local function foe_down(id, p)
     local function give(_, item, n)
         spill(bag.new(item, n), { x = e.pos.x, y = e.pos.y + 0.5, z = e.pos.z })
     end
-    local dies = ({ rattler = "rattler_die", gloomling = "gloom_die", void_thief = "thief_die", void_fighter = "fighter_die", void_gate = "void_crack" })[e.kind]
+    local dies = ({ rattler = "rattler_die", gloomling = "gloom_die", void_thief = "thief_die", void_fighter = "fighter_die", void_shooter = "thief_die", void_breaker = "breaker_die", void_gate = "void_crack" })[e.kind]
     if dies then
         sound.at(dies, e.pos, 0.35)
     else
@@ -1937,6 +1937,12 @@ local function foe_down(id, p)
     elseif e.kind == "void_fighter" then
         give(p, "bone", game.random(1, 2))
         give(p, "gloom", 1)
+    elseif e.kind == "void_shooter" then
+        give(p, "arrow", game.random(2, 4))
+        give(p, "gloom", 1)
+    elseif e.kind == "void_breaker" then
+        give(p, "bone", 3)
+        give(p, "glowshard", 1)
     elseif e.kind == "void_gate" then
         give(p, "glowshard", 2)
     elseif e.kind == "animal" then

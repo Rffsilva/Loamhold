@@ -1,0 +1,3 @@
+body human height=2.2
+base walk
+at 0: spine bend=16; neck bend=-12; arms spread=14; elbows bend=22

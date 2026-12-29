@@ -1,0 +1,42 @@
+format = 1
+model = "fe04ef85118503aeec076de0cc7b95df"
+size = [
+    18,
+    40,
+    29,
+]
+solid = 4823
+description = "a huge breaker of the void: no neck, fists like boulders, its back broken open and glowing"
+source = "written in Clay (assets/clay/void_breaker.clay)"
+created = "2026-12-29T11:03:19Z"
+materials = [
+    [
+    3866,
+    3379,
+],
+    [
+    3004,
+    852,
+],
+    [
+    2395,
+    476,
+],
+    [
+    3868,
+    115,
+],
+    [
+    3867,
+    1,
+],
+]
+
+[fine]
+model = "d76316149eed00dbe23f33e44f8dd1bf"
+size = [
+    143,
+    316,
+    228,
+]
+detail = 8

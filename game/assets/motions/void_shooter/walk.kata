@@ -1,0 +1,3 @@
+body human height=1.75
+base walk
+at 0: spine bend=8; neck bend=-6

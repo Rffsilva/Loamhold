@@ -1,0 +1,24 @@
+format = 1
+model = "ce52d74b9c5e70680d6f72627d15f113"
+size = [
+    12,
+    20,
+    1,
+]
+solid = 10
+description = "a bow of bone with a string of light"
+source = "written in Clay (assets/clay/tl_void_bow_drawn.clay)"
+created = "2026-12-29T11:04:09Z"
+materials = [[
+    3867,
+    10,
+]]
+
+[fine]
+model = "4e3b8f4d09e236b626373ff69f60616b"
+size = [
+    48,
+    80,
+    4,
+]
+detail = 4

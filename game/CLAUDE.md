@@ -199,7 +199,8 @@ things follow these rules.
 - Thieves take what lies about, animals, ripe wheat, or up to 8 of what a player has most of; never a tool or armour.
   What they hold falls when they do. A new thing to steal is one more `offer` in `choose` and a case in `grab`.
 - `void.open{ tame = true }` is a gate for someone else's creatures: it stays until `void.shut`; `void.body` makes a
-  creature without a will of its own.
+  creature without a will of its own (the shooter and the breaker have none here: raid.luau leads them), and
+  `void.shoot(id, who or place, damage)` lets a shooter draw and let go.
 - Whoever walks by `stride.luau` or `walk.luau` is a table whose keys `k`, `way`, `to`, `at`, `near`, `speed`, `most`,
   `short`, `again` and `asked` belong to walk.luau.
 - The colours are shared with the after-images; the whole of it uses no material of its own. Kinds in

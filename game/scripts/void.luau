@@ -29,6 +29,9 @@ local MOST = 3 -- how many times bigger
 M.KINDS = {
     void_thief = { name = "Void thief", rig = "void_thief", hp = 22, damage = 3, speed = 4.3, laden = 3.3, reach = 1.5, long = 0.85, lands = 0.46, every = 1.6 },
     void_fighter = { name = "Void fighter", rig = "void_fighter", hp = 48, damage = 8, speed = 3.5, reach = 2.1, long = 1.25, lands = 0.68, every = 2 },
+    -- these two come only to towns, led by raid.luau
+    void_shooter = { name = "Void shooter", rig = "void_shooter", hp = 34, damage = 9, speed = 3.4, reach = 15, long = foes.SHOT, lands = foes.DRAW, every = 3 },
+    void_breaker = { name = "Void breaker", rig = "void_breaker", hp = 170, damage = 22, speed = 2.1, reach = 2.7, long = 1.9, lands = 1.08, every = 2.8 },
 }
 for kind in M.KINDS do
     combat.FOES[kind] = true
@@ -112,8 +115,16 @@ function M.body(kind, pos, yaw, o)
     local id = game.spawn({ kind = kind, name = k.name, pos = pos, yaw = yaw, rig = k.rig, props = props })
     if id then
         game.set_movement({ walk = k.speed, run = k.speed, jump = 1.235 }, id)
+        if kind == "void_shooter" then
+            foes.arm(id, "void_bow")
+        end
     end
     return id
+end
+
+-- A shooter draws and lets go at someone, or at a place (a wall, a tower).
+function M.shoot(id, prey, damage)
+    foes.draw(id, prey, { speed = 22, gravity = 4, damage = damage or M.KINDS.void_shooter.damage, bow = "void_bow", arrow = "p_void" })
 end
 
 local function let_go(w)
@@ -630,6 +641,11 @@ kit.on("death", function(id, by)
     if g then
         host.fell(id, by)
         M.shut(g, "broken", by)
+        return
+    end
+    local e = game.entity(id)
+    if e and M.KINDS[e.kind] then -- one that someone else leads
+        host.fell(id, by)
     end
 end)
 

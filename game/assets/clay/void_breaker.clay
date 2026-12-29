@@ -1,0 +1,49 @@
+model void_breaker "a huge breaker of the void: no neck, fists like boulders, its back broken open and glowing"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color v0 #0e0b16
+color v1 #1b1529
+color v2 #2c2340
+color v3 #443660
+color bone #8d7fa8
+color rift #b45cff glow=1.2
+color stare #f0c8ff glow=1.6
+part hips at=0,0.86,0
+  box at=0,0.06,0 size=0.5,0.34,0.72 round=0.13 color=v1
+  box at=0,0.18,0 size=0.54,0.12,0.78 round=0.04 color=v3
+part belly on hips at=0,0.24,0
+  ball at=0.03,0.16,0 size=0.68,0.6,0.86 color=v1
+  tube 0.36,0.3,0.1 0.38,0.16,-0.02 0.35,0,0.08 r=0.026 color=rift
+part torso on belly at=0,0.36,0
+  ball at=-0.02,0.24,0 size=0.86,0.78,1.24 color=v1
+  hull 0.34,0.42,-0.38 0.34,0.42,0.38 0.46,0.25,0 0.38,0,-0.2 0.38,0,0.2 0.2,0.3,0 color=v2
+  tube 0.44,0.4,0.2 0.475,0.27,0.05 0.45,0.15,0.13 0.42,-0.02,0 r=0.03 color=rift
+  tube 0.465,0.26,0.04 0.42,0.2,-0.2 0.36,0.3,-0.38 r=0.024 color=rift
+  hull -0.3,0.5,-0.4 -0.2,0.66,-0.3 -0.45,0.85,-0.45 -0.4,0.4,-0.2 color=v3
+  hull -0.3,0.55,0.05 -0.15,0.68,0.12 -0.5,1.02,0.08 -0.45,0.45,0.25 color=v3
+  hull -0.2,0.3,0.36 -0.15,0.55,0.32 -0.42,0.8,0.55 -0.36,0.3,0.25 color=v3
+  tube -0.42,0.42,-0.1 -0.47,0.25,0.05 -0.44,0.05,-0.05 r=0.035 color=rift
+  tube -0.45,0.3,0.05 -0.4,0.25,0.3 -0.3,0.35,0.45 r=0.026 color=rift
+part head on torso at=0.3,0.46,0
+  box at=0.08,0.06,0 size=0.34,0.32,0.34 round=0.09 color=v1
+  hull 0.22,0.17,-0.15 0.22,0.17,0.15 0.29,0.08,0 0.24,-0.12,-0.1 0.24,-0.12,0.1 0.15,0,0 color=bone
+  box at=0.265,0.1,0.075 size=0.04,0.035,0.06 round=0 pair color=stare
+  tube 0.05,0.15,0.14 0.1,0.25,0.28 0.3,0.27,0.34 r=0.06,0.045,0.01 color=v3
+  tube 0.05,0.15,-0.14 0.1,0.25,-0.28 0.3,0.27,-0.34 r=0.06,0.045,0.01 color=v3
+part arm on torso at=0,0.34,0.66 pair
+  tube 0,0.04,-0.05 0,-0.44,0 r=0.19,0.15 color=v1
+  ball at=0,0.08,0.02 size=0.48,0.42,0.42 color=v2
+  tube 0.17,-0.12,0.01 0.165,-0.25,0.05 0.145,-0.4,0 r=0.024 color=rift
+part elbow on arm at=0,-0.44,0
+  tube 0,0.02,0 0,-0.34,0 r=0.15,0.19 color=v1
+  cyl at=0,-0.2,0 r=0.21 height=0.16 color=v3
+part hand on elbow at=0,-0.38,0
+  box at=0.02,-0.14,0 size=0.42,0.4,0.38 round=0.1 color=v2
+  hull 0.2,-0.06,-0.14 0.2,-0.06,0.14 0.27,-0.18,0 0.2,-0.3,-0.14 0.2,-0.3,0.14 0.1,-0.18,0 color=bone
+part leg on hips at=0,0,0.22 pair
+  tube 0,0.02,0 0,-0.4,0 r=0.2,0.155 color=v1
+  tube 0.185,-0.12,0.02 0.175,-0.24,-0.03 0.15,-0.37,0.02 r=0.022 color=rift
+part knee on leg at=0,-0.4,0
+  tube 0,0.02,0 0,-0.32,0 r=0.155,0.14 color=v1
+  cyl at=0,-0.2,0 r=0.185 height=0.14 color=v3
+part foot on knee at=0,-0.335,0
+  box at=0.07,-0.055,0 size=0.46,0.14,0.32 round=0.04 color=v2

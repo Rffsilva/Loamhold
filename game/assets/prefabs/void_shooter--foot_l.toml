@@ -1,0 +1,24 @@
+format = 1
+model = "ede9683362cbb0508355de1cdac0d8f0"
+size = [
+    5,
+    2,
+    2,
+]
+solid = 5
+description = "part of the model void_shooter"
+source = "part of assets/clay/void_shooter.clay"
+created = "2026-12-29T11:03:11Z"
+materials = [[
+    3004,
+    5,
+]]
+
+[fine]
+model = "9265d08971f416eb7e5a6a8bce8af606"
+size = [
+    33,
+    14,
+    15,
+]
+detail = 8

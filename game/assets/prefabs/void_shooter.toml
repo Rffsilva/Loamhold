@@ -1,0 +1,30 @@
+format = 1
+model = "4de4cb3d79e9f47a965ac27743a97160"
+size = [
+    7,
+    29,
+    9,
+]
+solid = 289
+description = "a thin shooter of the void: one great eye, and an arm that has grown into a bow of bone"
+source = "written in Clay (assets/clay/void_shooter.clay)"
+created = "2026-12-29T11:03:11Z"
+materials = [
+    [
+    3004,
+    146,
+],
+    [
+    3866,
+    143,
+],
+]
+
+[fine]
+model = "2500b2431c2d81df25460ca194c787be"
+size = [
+    49,
+    227,
+    70,
+]
+detail = 8
