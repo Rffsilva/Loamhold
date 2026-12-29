@@ -603,8 +603,13 @@ local function sack_look(p, on)
     pcall(if on then game.attach else game.detach, p, "torso", if on then "ld_coffee" else nil, if on then { offset = { x = -0.3, y = 0.1, z = 0 } } else nil)
 end
 
-function M.drop(p)
-    if sacks[p] then
+function M.drop(p, back)
+    local s = sacks[p]
+    if s then
+        if back and not s.empty then -- (what it holds goes back to the town)
+            s.t.stock[s.res] += s.n
+            s.t.dirty = true
+        end
         sacks[p] = nil
         sack_look(p, false)
         game.ui_set(p, "sack", nil)
@@ -615,6 +620,7 @@ end
 function M.ask(p, t, b)
     local r = ROUND[b.kind]
     local res, n = r[2][1], r[2][2]
+    M.drop(p, true)
     sacks[p] = { t = t, b = b, kind = b.kind, res = res, n = n, empty = true }
     local from = town.standing(t, r[3])
     local text = "Fetch " .. n .. " " .. town.good(res) .. " for the " .. string.lower(B[b.kind].name) .. ": press E at a warehouse" .. (if from then " or at the " .. string.lower(B[r[3]].name) else "")
@@ -625,7 +631,11 @@ end
 -- At a warehouse or a workplace, with an empty sack: is it filled here? True when it was.
 function M.fetch(p, t, b)
     local s = sacks[p]
-    if not s or not s.empty or s.t ~= t or (b.kind ~= "store" and ROUND[s.kind][3] ~= b.kind) then
+    if s and not s.empty and b.kind == "store" and s.t == t then
+        host.note(p, "You put the " .. town.good(s.res) .. " back", 3)
+        M.drop(p, true)
+        return true
+    elseif not s or not s.empty or s.t ~= t or (b.kind ~= "store" and ROUND[s.kind][3] ~= b.kind) then
         return false
     elseif s.b.gone then
         M.drop(p)
@@ -662,7 +672,10 @@ function M.use(p, b)
     end
     local needs = ROUND[b.kind][2]
     local s = sacks[p]
-    if needs and not (s and not s.empty and s.kind == b.kind) then
+    if s and s.empty and s.b == b then -- (asked again: never mind)
+        M.drop(p)
+        return
+    elseif needs and not (s and not s.empty and s.kind == b.kind) then
         M.ask(p, t, b)
         return
     end

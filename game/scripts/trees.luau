@@ -46,7 +46,7 @@ M.LIST = {
         id = "builder", name = "Builder", color = "#7FB3E8", icon = "house",
         about = "Build, farm, keep animals and raise a town.",
         drawback = "The bigger your town and the fuller its warehouses, the more raiders come.",
-        deeds = { { "placed", "Blocks placed", { 50, 250, 1000, 3000 } }, { "raised", "Town buildings raised", { 3, 10, 25, 60 } }, { "grown", "Crops brought in", { 10, 50, 200, 500 } }, { "bred", "Animals bred", { 3, 10, 30 } } },
+        deeds = { { "placed", "Blocks placed", { 50, 250, 1000, 3000 } }, { "raised", "Town buildings raised", { 3, 10, 25, 60 } }, { "grown", "Crops brought in", { 10, 50, 200, 500 } }, { "helped", "Rounds of work done by hand", { 5, 25, 100, 300 } }, { "bred", "Animals bred", { 3, 10, 30 } } },
         pairs = {
             { { "frugal", "Good foundations", "Town buildings cost 6% less", 5 }, { "quiet", "Quiet nights", "12% chance that a night raid stays away", 5 } },
             { { "loads", "Strong backs", "Villagers carry 3 more each time", 3 }, { "walls", "Thick walls", "Raiders do 20% less to your buildings", 3 } },

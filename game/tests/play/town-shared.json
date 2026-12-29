@@ -1,5 +1,5 @@
 {
-  "description": "A friend runs the founder's town from the map table and takes goods out",
+  "description": "A friend runs the founder's town from the map table and hires a villager there",
   "world": "main",
   "bots": [
     "ana",
@@ -200,9 +200,12 @@
       "inputs": [
         {
           "bot": "ben",
-          "click": "ta4"
+          "click": "ta1"
         }
       ]
+    },
+    {
+      "ticks": 600
     }
   ],
   "expect": [
@@ -212,7 +215,7 @@
     {
       "expect": "event",
       "event": "track",
-      "trigger": "town_took"
+      "trigger": "hired_villager"
     }
   ]
 }

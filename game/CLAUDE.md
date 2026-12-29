@@ -140,9 +140,17 @@ things follow these rules.
 - Players plan, villagers do the work: a new way to make a good is one building in `B` of
   `scripts/town.luau` with `staff`, `makes`, `every`, `act` and `who`. Staffing (`T.manage`), the
   panel, the stores and the time away (`T.while_away`) follow. New kinds go at the end of
-  `NUMBERED`; new goods at the end of `KINDS`, and in `T.OUT`, `TAKES` in main.luau and `town.toml`.
+  `NUMBERED`; new goods at the end of `KINDS`, with their name in
+  `T.good` when it differs, and a trade in `T.TRADES`.
+- One of each workplace in a town (`one` in `B`, `T.standing`): more goods come from levels, neighbours and helping by hand.
+  Houses, warehouses, walls, gates and towers are unlimited (Ricardo isn't sure about warehouses).
+- Goods chains: `uses` in `B` is what one piece takes, `T.starved` and `T.craft` do it, `KEEP` stays for the people. Each age opens the next step.
+- What the town gives players goes over the market (`T.trade`) only; warehouses and the hall just take things in. Keep `T.WORTH` at or below
+  what the same thing costs at the market, or players can trade in circles.
+- `scripts/tasks.luau`: the job a player does by hand at a workplace. A new workplace needs a line in `ROUND`, `NOISE` and `BACK` and a `START`
+  function; the screen (`task.glass`) only draws flat pieces. `town-task` in the play tests shows how to click them.
 - Ages (`AGES`) open buildings (`age` in `B`) and levels (`LEVELS`). `T.next_age` says what is missing and is what the
-  screen shows; keep its rows to 8. Order `T.BUILD` by age. The panel has 14 slots (`HOTKEYS`).
+  screen shows; keep its rows to 8. Order `T.BUILD` by age. The panel has 20 slots (`SLOTS`), the first 14 with a key (`HOTKEYS`).
 - A building with `grows` has levels: read posts, beds, rooms and room for goods with `T.amount(b, what)`, never from
   `B` directly. `grown` draws what a level adds; it comes after the plan's own boxes. `b.grow` is an upgrade being built.
 - Placing (`fits`, `room_for`): the ground may lie 1 block above or below the floor (`slack`). Only water, steep ground,
