@@ -1,0 +1,34 @@
+format = 1
+model = "12e6e60cb14c9b8b46f017eb52ff4682"
+size = [
+    11,
+    31,
+    12,
+]
+solid = 803
+description = "what a fallen town_villager leaves behind: the same body, gone over to the void"
+source = "written in Clay (assets/clay/shade_villager.clay)"
+created = "2026-12-29T11:10:19Z"
+materials = [
+    [
+    2395,
+    449,
+],
+    [
+    3866,
+    225,
+],
+    [
+    3004,
+    129,
+],
+]
+
+[fine]
+model = "c326ff3f332cc7ddce7128b7a65ac7bb"
+size = [
+    84,
+    241,
+    92,
+]
+detail = 8

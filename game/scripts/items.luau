@@ -13,10 +13,13 @@ M.ORDER = {
     "wood_shovel", "stone_shovel", "iron_shovel", "star_shovel", "wood_sword", "stone_sword", "iron_sword", "star_sword",
     "hide_helmet", "hide_plate", "hide_legs", "hide_boots", "iron_helmet", "iron_plate", "iron_legs", "iron_boots",
     "star_helmet", "star_plate", "star_legs", "star_boots",
-    "oathcleaver", "dawnhammer", "farwind", "quiet_twins", "vesper", "skybreaker", "everprism", "hollow_lantern", "stillwater", "elderbough", "duskfangs", "gravetide", "emberheart",
+    "oathcleaver", "dawnhammer", "farwind", "quiet_twins", "vesper", "wood_mace", "everprism", "hollow_lantern", "stillwater", "elderbough", "duskfangs", "gravetide", "emberheart",
     "town_center", "gold",
     "harrow_crown", "bramble_mantle", "crag_greaves", "dune_treads", "rimefang", "loamsong",
     "maul", "breach_charge",
+    "jam", "coffee", "tea", "dates", "smoked_fish",
+    "porridge", "flatbread", "pie",
+    "stone_mace", "iron_mace", "glow_mace", "star_mace", "heart_mace", "loam_core",
 }
 
 local I = {}
@@ -65,10 +68,18 @@ item("berries", "Berries", "Hold right click to eat", { food = 12 })
 item("raw_meat", "Raw meat", "Better cooked in a kiln", { food = 10 })
 item("cooked_meat", "Cooked meat", "Hold right click to eat", { food = 45 })
 item("bread", "Bread", "Hold right click to eat", { food = 35 })
+item("porridge", "Porridge", "From a town's market. Hold right click to eat", { food = 25 })
+item("flatbread", "Flat bread", "From a village's market. Hold right click to eat", { food = 40 })
+item("pie", "Harvest pie", "From a city's market: a whole meal. Hold right click to eat", { food = 90, heals = 30, max = 16 })
 item("tonic", "Glow tonic", "Hold right click to drink: heals you", { heals = 80, food = 0, max = 16 })
 item("bow", "Bow", "Hold left click to draw, let go to shoot", { max = 1, uses = 240, damage = 5 })
-item("town_center", "Town center", "Right click on open ground to found your town.\nInside, press E at the map table to run it from above", { max = 1 })
-item("gold", "Gold nugget", "Your town pays its soldiers with it")
+item("town_center", "Town center", "Right click on open ground to found a town, one in each kind of land.\nInside, press E at the map table to run it from above", { max = 1 })
+item("gold", "Gold nugget", "Towns pay for their special buildings with it")
+item("jam", "Jam", "From the plains. In a town's warehouse: villagers carry more.\nHold right click to eat", { food = 15 })
+item("coffee", "Coffee", "From the forest. In a town's warehouse: villagers work faster.\nHold right click to drink", { food = 5 })
+item("tea", "Tea", "From the mountains. In a town's warehouse: villagers build faster.\nHold right click to drink", { food = 5 })
+item("dates", "Dates", "From the desert. In a town's warehouse: soldiers hit harder.\nHold right click to eat", { food = 15 })
+item("smoked_fish", "Smoked fish", "From the snow. In a town's warehouse: soldiers heal.\nHold right click to eat", { food = 25 })
 item("hoe", "Hoe", "Left click on grass or dirt to till it", { max = 1, uses = 130, damage = 5 })
 
 M.TIERS = { wood = 1, stone = 2, iron = 3, star = 4 }
@@ -100,14 +111,26 @@ item("bramble_mantle", "Bramble Mantle", "Mother Bramblehart's living bark.\nTur
 item("crag_greaves", "Crag Greaves", "Stone from Cragmaw's knees.\nTurns away 26% of every blow", { max = 1, uses = 4000, part = 3, cut = 0.26 })
 item("dune_treads", "Dune Treads", "The Sand Tyrant's shell, made into boots.\nTurns away 13% of every blow", { max = 1, uses = 4000, part = 4, cut = 0.13 })
 item("rimefang", "Rimefang", "A tooth of Rimewarden's ice. Hits for 52 damage", { max = 1, uses = 4000, tool = "sword", tier = 4, damage = 52 })
+-- (no longer dropped: the Loam Heart leaves its core, for the last mace)
 item("loamsong", "Loamsong", "Grown from the Loam Heart itself. Hits for 64 damage", { max = 1, uses = 6000, tool = "sword", tier = 4, damage = 64 })
+
+item("loam_core", "Core of the Loam", "The Loam Heart's own heart, still beating.\nA crafter can set it in a starstone mace", { max = 4 })
 
 -- For the dead cities: what brings a wall down.
 item("maul", "Wrecker's maul", "Breaks the walls of the dead cities, three blocks at a time.\nHits for 34 damage", { max = 1, uses = 900, tool = "pick", tier = 3, damage = 34 })
 item("breach_charge", "Breach charge", "Right click to throw it. It sticks, and takes a wall with it", { max = 16 })
 
 -- The class weapons (classes.luau): they never wear out, and bring five skills.
-for _, c in require("classes").LIST do
+-- Those of the new classes are made, and made better: one item for each step.
+local classes = require("classes")
+for id, t in classes.TIER do
+    item(id, t.label, t.class.name .. ". " .. t.class.about .. "\nClicks and skills: " .. math.round(100 * t.strength) .. "%\n1 to 5: skills   Right click: your imbued blow   V: choose your elements", {
+        max = 1, class = t.class.id, strength = t.strength, crafter = if t.crafter > 0 then t.crafter else nil })
+end
+for _, c in classes.LIST do
+    if c.new then
+        continue
+    end
     item(c.weapon, c.label, c.name .. ". " .. c.about .. "\nIn the hand, the bar at the bottom is its skills: 1 to 5", { max = 1, class = c.id })
 end
 
@@ -116,6 +139,16 @@ for _, d in I do
     d.equip = d.tool ~= nil or d.class ~= nil or nil
 end
 I.bow.equip, I.hoe.equip = true, true
+
+-- The tree each tool belongs to (trees.luau): every tool has one.
+local TREE = { pick = "crafter", axe = "crafter", shovel = "crafter", sword = "fighter" }
+for _, d in I do
+    d.tree = if d.class then "fighter" else TREE[d.tool]
+end
+I.bow.tree, I.hoe.tree, I.maul.tree = "fighter", "builder", "explorer"
+for id, d in I do
+    assert(not d.equip or d.tree, id)
+end
 
 M.NUMBER = {}
 for i, id in M.ORDER do
@@ -187,7 +220,8 @@ end
 
 -- What is made, how many, and the pattern on the grid (letters below).
 local L = { p = "planks", s = "stone", o = "log", t = "stick", c = "coal", i = "ingot", m = "starstone", h = "hide", w = "wool", g = "glowshard",
-    f = "feather", d = "gloom", a = "sand", e = "wheat", b = "berries" }
+    f = "feather", d = "gloom", a = "sand", e = "wheat", b = "berries",
+    v = "wood_mace", x = "stone_mace", y = "iron_mace", z = "glow_mace", u = "star_mace", k = "loam_core" }
 M.RECIPES = {}
 local function recipe(out, n, ...)
     local rows, cost, cells, wide = { ... }, {}, {}, 0
@@ -239,6 +273,13 @@ recipe("maul", 1, "iii", "iti", " t ")
 recipe("breach_charge", 2, "cdc", "dad", "cic")
 recipe("heartstone", 1, "dmd", "mim", "dmd")
 recipe("town_center", 1, "ppp", "pop", "sss")
+-- the same mace, made better and better
+recipe("wood_mace", 1, "ppp", "ppp", " t ")
+recipe("stone_mace", 1, "sss", "svs", "sss")
+recipe("iron_mace", 1, " i ", "ixi", " i ")
+recipe("glow_mace", 1, "ggg", "gyg", "ggg")
+recipe("star_mace", 1, " m ", "mzm", " m ")
+recipe("heart_mace", 1, " k ", "mum", " m ")
 
 -- The recipe laid out on a grid (3 wide, cells 1 to 9), or nil. Patterns may
 -- sit anywhere on it, and be mirrored.

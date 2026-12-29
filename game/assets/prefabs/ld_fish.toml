@@ -1,0 +1,34 @@
+format = 1
+model = "25147102cb485fa7a9c9aee82ee5a263"
+size = [
+    4,
+    10,
+    7,
+]
+solid = 142
+description = "a pack with two smoked fish"
+source = "written in Clay (assets/clay/ld_fish.clay)"
+created = "2026-12-28T20:53:13Z"
+materials = [
+    [
+    2140,
+    126,
+],
+    [
+    3840,
+    14,
+],
+    [
+    2436,
+    2,
+],
+]
+
+[fine]
+model = "89f633ac52439692aeb4fd7904a30d35"
+size = [
+    15,
+    39,
+    26,
+]
+detail = 4

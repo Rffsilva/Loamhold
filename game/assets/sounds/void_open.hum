@@ -1,0 +1,18 @@
+meant the air rips open and something huge breathes in
+gain 9
+reverb 0.45
+voice a
+  osc saw
+  noise 0.5 color=pink
+  filter bp cut=520 res=0.4
+  filter hp cut=60
+  pitch slide=-9 vib=3/0.4
+  amp 0.02 0.9 0.4 0.9
+  drive 0.25
+voice b
+  noise 1 color=white lp=5200 hp=300
+  amp 0.005 0.35 0.1 0.5
+  level -5
+at 0 b x 0.9
+at 0.05 a D2 1.6
+at 0.05 a D1 1.8

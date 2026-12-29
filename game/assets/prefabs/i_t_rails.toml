@@ -1,0 +1,30 @@
+format = 1
+model = "1b5704ea46f00429bf20bf876c69d4e3"
+size = [
+    2,
+    16,
+    15,
+]
+solid = 147
+description = "a piece of railway"
+source = "written in Clay (assets/clay/i_t_rails.clay)"
+created = "2026-12-29T12:10:28Z"
+materials = [
+    [
+    2250,
+    102,
+],
+    [
+    3483,
+    45,
+],
+]
+
+[fine]
+model = "1801a2b018cbffa520535b82932d591d"
+size = [
+    8,
+    61,
+    58,
+]
+detail = 4

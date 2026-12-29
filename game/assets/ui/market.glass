@@ -1,0 +1,27 @@
+glass market "The market: the town's goods for things a player can use, more with every age."
+look loam
+menu
+preview m_note="Not enough wheat: 20 wheat"
+preview m_have="Wheat 240    Wood 120    Stone 80    Flour 12"
+preview m_list=[{"slot":{"icon":"i_porridge","count":2},"name":"2 porridge","about":"Feeds 25","cost":"20 wheat","off":false,"id":1},{"slot":{"icon":"i_bread","count":4},"name":"4 bread","about":"Opens in the Town age","cost":"12 bread","off":true,"id":2}]
+
+veil fill=deep/60
+panel at=center w=1500 gap=12
+  row along=apart w=full across=middle
+    heading "Market"
+    button close "Back" icon=arrow-left .quiet key="Esc" w=290
+  small "The town's goods for things you can use. The further the town, the better they get."
+  text "{m_have}" size=22 color=accent
+  rule
+  grid cols=3 gap=10 w=full
+    button trade each=m_list off=it.off min_h=70 .quiet say="{it.name} for {it.cost}"
+      row gap=16 w=full across=middle
+        slot value=it.slot w=54 h=54
+        col gap=2 grow=1
+          text "{it.name}" size=23
+          small "{it.about}"
+        text "{it.cost}" size=21 color=accent
+  rule
+  row along=apart w=full across=middle gap=20
+    small "{m_note}" color=bad grow=1
+    button put "Put in what you carry" icon=package .primary first w=360 min_h=58

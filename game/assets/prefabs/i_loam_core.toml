@@ -1,0 +1,33 @@
+format = 1
+model = "ed27975605e3581fa24f5c48fdf7abd8"
+size = [
+    16,
+    16,
+    1,
+]
+solid = 126
+description = ""
+source = "imported from i_loam_core.vox"
+created = "2026-12-29T13:03:33Z"
+materials = [
+    [
+    3906,
+    50,
+],
+    [
+    3905,
+    34,
+],
+    [
+    3902,
+    30,
+],
+    [
+    3899,
+    8,
+],
+    [
+    447,
+    4,
+],
+]

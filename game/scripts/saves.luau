@@ -5,6 +5,7 @@
 local M = {}
 
 M.SLOTS = 6 -- worlds a player can keep
+local scratch = nil -- the fighting simulator: player's name and key -> value, gone with the game
 local uid = nil -- the number of the world being played, nil: none
 
 -- The quest log reads its goals straight from the player's data, so these
@@ -37,7 +38,7 @@ function M.has_step(p, key)
 end
 
 function M.add_step(p, key)
-    if not uid or M.has_step(p, key) then
+    if not uid or scratch or M.has_step(p, key) then
         return false
     end
     local before = game.data(p, uid .. "/steps")
@@ -46,12 +47,24 @@ function M.add_step(p, key)
     return true
 end
 
+local function mine(p)
+    local name = (game.entity(p) or { name = "" }).name
+    scratch[name] = scratch[name] or {}
+    return scratch[name]
+end
+
 function M.data(p, key)
+    if scratch then
+        return mine(p)[key]
+    end
     return if uid then game.data(p, uid .. "/" .. key) else nil
 end
 
 function M.set_data(p, key, value)
-    if not uid then
+    if scratch then
+        mine(p)[key] = value
+        return
+    elseif not uid then
         return
     end
     game.set_data(p, uid .. "/" .. key, value)
@@ -66,7 +79,7 @@ end
 
 -- The quest log's own lines, into the world's save.
 function M.keep_log(p)
-    if uid then
+    if uid and not scratch then
         for _, k in LOG do
             local v = game.data(p, k)
             if v ~= game.data(p, uid .. "/" .. k) then
@@ -78,7 +91,13 @@ end
 
 -- Play world number n from now on (nil: none).
 function M.use(n)
-    uid = n
+    uid, scratch = n, nil
+end
+
+-- The fighting simulator: nothing reaches a save. What was put here stays until the game is shut.
+local practice = {}
+function M.practise()
+    uid, scratch = "arena", practice
 end
 
 -- Put the quest log of the world being played in front of the engine.
@@ -150,14 +169,16 @@ function M.add_world(p, w)
     return nil
 end
 
--- Every key a world may have, but for chests and kilns (their number is not
+-- Every key a world may have (as many parts as town.luau's write saves), but for chests and kilns (their number is not
 -- used again, so what is left of them does no harm).
 local function keys(fn)
     for _, k in {
-        "started", "bag1", "bag2", "food", "day", "hour", "at", "home", "satchel", "satchel_at", "xp", "suit", "wolf", "oath", "founded", "town", "town_kit",
+        "started", "bag1", "bag2", "food", "day", "hour", "at", "home", "satchel", "satchel_at", "rifts", "pages", "page_last", "xp", "suit", "wolf", "oath", "founded", "town", "ts", "ta", "town_kit",
         "town_keys", "wore_suit", "trial_won", "ran_town", "opened_bag", "ate", "planted", "loot1", "loot2", "loot3", "loot4",
         "won_harrow", "won_bramble", "won_crag", "won_dune", "won_rime", "won_heart",
-        "city_harrowgate", "city_rootholm", "city_cinderforge", "city_sunspire", "city_frostport",
+        "sh_pick", "tr_start", "tr_suits", "tr_seen", "tr_fighter", "tr_crafter", "tr_builder", "tr_explorer",
+        "tl_plains", "tl_forest", "tl_mountains", "tl_desert", "tl_tundra", "tl_heart",
+        "gifts", "tg", "city_harrowgate", "city_rootholm", "city_cinderforge", "city_sunspire", "city_frostport",
     } do
         fn(k)
     end
@@ -166,10 +187,21 @@ local function keys(fn)
             fn(k)
         end
     end
-    for name, n in { w = 400, tb = 8, tu = 1, tf = 6, tx = 1 } do
+    for name, n in { w = 400, tv = 11, tb = 28, tu = 4, tf = 6, tx = 1, tr = 16, tk = 4 } do
         for i = 1, n do
             fn(name .. i)
         end
+    end
+    for slot = 2, 5 do -- the second to fifth town
+        for name, n in { tv = 11, tb = 28, tu = 4, tf = 6, tx = 1, tr = 16, tk = 4 } do
+            for i = 1, n do
+                fn("c" .. slot .. "_" .. name .. i)
+            end
+        end
+        fn("c" .. slot .. "_town")
+        fn("c" .. slot .. "_ts")
+        fn("c" .. slot .. "_ta")
+        fn("c" .. slot .. "_tg")
     end
 end
 

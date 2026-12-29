@@ -1,0 +1,9 @@
+flare sh_avatar_earth "slabs of rock hang round the body, the ground cracks under it"
+loop 1.6
+color main #e8b070
+color core #f0dcb8
+color edge #5e3e22
+at 0-1.6 crack on=ground face=ground size=4.5 width=0.12 color=#ffb050
+at 0-1.6 shard rate=9 on=body pos=0,0.9,0 area=0.8..1 within=shell speed=0.05 orbit=70 size=0.28..0.42 stretch=1.3 rise=0 life=0.9..1.3 follow eaten=0>0@0.8>1 core=#d8dee4 color=#8b97a4 edge=#4c5866
+at 0-1.6 shard rate=8 on=body pos=0,0.4,0 area=1.2..1.6 within=rim speed=0.05 orbit=-60 size=0.14..0.24 rise=0 life=0.8..1.2 follow core=#f0dcb8 color=#a8794a edge=#5e3e22
+at 0-1.6 smoke rate=5 on=body pos=0,0.15,0 area=1.6 within=rim dir=up speed=0.4 size=0.3>0.7 life=0.7..1 color=#b09a80 core=#d8c8b0 edge=#7a6650 fade=0.7>0

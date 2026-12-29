@@ -1,0 +1,24 @@
+format = 1
+model = "ed3606d6e862dfddc1741c74cdb4a51e"
+size = [
+    7,
+    2,
+    2,
+]
+solid = 4
+description = "a splinter of the void in flight"
+source = "written in Clay (assets/clay/p_void.clay)"
+created = "2026-12-29T11:03:13Z"
+materials = [[
+    3868,
+    4,
+]]
+
+[fine]
+model = "19d8c2ef9e5b3a3b7f6818cd6f29ea39"
+size = [
+    28,
+    5,
+    6,
+]
+detail = 4

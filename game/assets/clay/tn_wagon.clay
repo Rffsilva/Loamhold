@@ -1,0 +1,19 @@
+model tn_wagon "a wagon full of goods"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color iron #3a3f47
+color wood #7a4e2a
+color crate #c08a4c
+color sack #e0d2a8
+box at=0,0.45,0 size=2.6,0.18,1.5 color=wood
+box at=0,0.75,0.72 size=2.6,0.5,0.08 color=wood
+box at=0,0.75,-0.72 size=2.6,0.5,0.08 color=wood
+box at=1.28,0.75,0 size=0.08,0.5,1.5 color=wood
+box at=-1.28,0.75,0 size=0.08,0.5,1.5 color=wood
+box at=0.75,0.95,0 size=0.8,0.82,0.9 color=crate
+box at=-0.2,0.85,0.3 size=0.7,0.62,0.6 color=sack
+box at=-0.2,0.85,-0.35 size=0.7,0.7,0.55 color=sack
+box at=-0.9,0.9,0 size=0.6,0.72,0.7 color=crate
+box at=0.8,0.24,0.6 size=0.48,0.48,0.12 color=iron
+box at=0.8,0.24,-0.6 size=0.48,0.48,0.12 color=iron
+box at=-0.8,0.24,0.6 size=0.48,0.48,0.12 color=iron
+box at=-0.8,0.24,-0.6 size=0.48,0.48,0.12 color=iron

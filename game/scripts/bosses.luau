@@ -65,11 +65,11 @@ M.LIST = {
         hit = 42, every = 2.0, reach = 3.6, speed = 4.4, floor = "snow", edge = "su_ice", pillar = "su_ice", trophy = "rimefang", frost = true,
         moves = { { "spikes", 6, 10 }, { "blizzard", 18, 25 } },
         phase2 = { at = 0.3, say = "The cold bites deeper!", faster = 0.6, moves = {} },
-        about = "Frost creeps into whoever stands still alone: keep moving, or huddle with two friends. In a blizzard, huddle together: alone, it hurts a lot more.",
+        about = "Frost creeps into whoever stands still alone: keep moving, or huddle with friends. In a blizzard, huddle together: alone, it hurts a lot more.",
     },
     {
         id = "heart", name = "The Loam Heart", biome = "heart", rig = "boss_heart", scale = 3.2, hp = 32000, final = true, enrage = 420, boulders = 3, dmg = 0.75,
-        hit = 50, every = 2.0, reach = 4.0, speed = 4.2, floor = "lib_stone_dark", edge = "su_loam", pillar = "su_loam_d", trophy = "loamsong", venom = true,
+        hit = 50, every = 2.0, reach = 4.0, speed = 4.2, floor = "lib_stone_dark", edge = "su_loam", pillar = "su_loam_d", trophy = "loam_core", venom = true,
         moves = { { "furrow", 6, 15 }, { "boulder", 9, 16 }, { "quake", 26, 34 }, { "blizzard", 40, 32 } },
         phase2 = { at = 0.5, say = "The Loam Heart beats faster. Everything it ever took, it gives back!", moves = { { "crows", 3, 18 }, { "saplings", 6, 30 }, { "burrow", 12, 28 } } },
         about = "Every boss's tricks, in turn. Beat the five lairs first.",
@@ -95,12 +95,29 @@ end
 local fights = {} -- boss id -> fight
 local lairs = {} -- boss id -> { pos, altar }
 local resting = {} -- boss id -> time it may wake again
+local sure = {} -- boss id -> until when a second use of the altar leaves the others outside
+M.SHARE = 0.2 -- of a boss's health (M.LIST), for each player the arena closes around: five meet all of it
 
--- Players in the fight: alive and close to the middle.
+-- Is this place on the floor of an arena (or in the air above it)?
+local WALL = R + 0.7
+local function on_floor(center, pos)
+    return math.abs(pos.x - center.x) < WALL and math.abs(pos.z - center.z) < WALL and pos.y > center.y - 6 and pos.y < center.y + 40
+end
+
+-- The players, and in the fighting simulator the allies who fight along.
+local function everyone()
+    local list = table.clone(kit.players()) -- (the kit's own list is shared by every script)
+    for _, o in combat.allies() do
+        table.insert(list, o)
+    end
+    return list
+end
+
+-- Players in the fight: those the arena closed around who still stand.
 local function fighters(f)
     local list = {}
-    for _, q in kit.players() do
-        if not health.is_dead(q.id) and flatd(q.pos, f.center) < FIGHT_RANGE and math.abs(q.pos.y - f.center.y) < 16 then
+    for _, q in everyone() do
+        if f.party[q.id] and not f.out[q.id] and not health.is_dead(q.id) and flatd(q.pos, f.center) < FIGHT_RANGE and math.abs(q.pos.y - f.center.y) < 45 then
             table.insert(list, q.id)
         end
     end
@@ -112,7 +129,7 @@ end
 local function hurt(f, p, amount, pierce)
     if game.entity(p) and not health.is_dead(p) then
         M.piercing = pierce == true
-        game.damage(p, amount * f.mult * (f.def.dmg or 1), f.boss)
+        game.damage(p, amount * f.mult * f.hard * (f.def.dmg or 1), f.boss)
         M.piercing = false
     end
 end
@@ -279,10 +296,10 @@ function MOVES.roots(f)
         return 0
     end
     local id = add(f, "bramble_root", e.pos, { kind = "bramble_root", name = "Roots", pos = e.pos, model = "bramble_root", size = { x = 1.6, y = 1.5, z = 1.6 }, props = { hp = 220, max_hp = 220 } })
-    f.rooted[p] = { root = id, at = e.pos, till = game.time() + 20 }
-    game.movement_effect(p, "roots", { speed = 0, jump = 0 }, 20)
+    f.rooted[p] = { root = id, at = e.pos, till = game.time() + (if #fighters(f) > 1 then 20 else 5) }
+    game.movement_effect(p, "roots", { speed = 0, jump = 0 }, f.rooted[p].till - game.time())
     sound.at("sk_druid_2", e.pos, 0.3)
-    host.note(p, "Roots hold you! Your friends must break them.", 4)
+    host.note(p, if #fighters(f) > 1 then "Roots hold you! Your friends must break them." else "Roots hold you for a moment!", 4)
     for _, q in fighters(f) do
         if q ~= p then
             host.note(q, "Roots hold " .. (e.name or "a friend") .. ": break them!", 4)
@@ -571,7 +588,7 @@ end
 
 function M.raise(f, at, hp)
     local d = f.def
-    local id = game.spawn({ kind = "boss", name = d.name, pos = at, rig = d.rig, props = { hp = hp or d.hp, max_hp = d.hp, keep = true, boss = d.id } })
+    local id = game.spawn({ kind = "boss", name = d.name, pos = at, rig = d.rig, props = { hp = hp or f.full, max_hp = f.full, keep = true, boss = d.id } })
     f.boss = id
     -- the rig is drawn at the boss's size already: the body only grows to match
     local body = { height = 1.8 * d.scale, width = 0.6 * d.scale, eye_height = 1.6 * d.scale, walk = d.speed, run = d.speed, jump = 1.6 }
@@ -615,14 +632,14 @@ local function show(p, f)
     local hp = if f.boss and game.entity(f.boss) then health.get(f.boss) else f.hp_left
     f.hp_left = hp
     game.ui_set(p, "boss", f.def.name .. (if f.phase == 2 then "  (enraged)" else "") .. (if f.mult > 1 then "  RAGE" else ""))
-    game.ui_set(p, "boss_hp", math.max(1, math.ceil(100 * hp / f.def.hp)))
+    game.ui_set(p, "boss_hp", math.max(1, math.ceil(100 * hp / f.full)))
     local tip
     if (f.venom[p] or 0) > 0 then
         tip = "Venom " .. f.venom[p] .. ": a heal washes it away"
     elseif (f.frost[p] or 0) > 0 then
         tip = "Frost " .. f.frost[p] .. ": keep moving"
     elseif f.rooted[p] then
-        tip = "Rooted: your friends must break the roots"
+        tip = if f.size > 1 then "Rooted: your friends must break the roots" else "Rooted"
     end
     game.ui_set(p, "boss_tip", tip)
 end
@@ -639,15 +656,25 @@ local function finish(f, won)
             game.remove(f.boss)
         end
         for p in f.party do
-            if game.entity(p) then
+            if game.entity(p) and not M.sparring then
                 host.note(p, f.def.name .. " sinks back to sleep. Gather your friends and try again.", 6)
             end
         end
         resting[f.id] = game.time() + 10
         return
     end
+    if M.sparring then -- practice: no trophies, and nothing is won for good
+        for p in f.party do
+            if kit.is_player(p) and game.entity(p) then
+                kit.message(p, f.def.name .. " is beaten!", 5)
+                sound.to(p, "jingle_win", 0.35)
+            end
+        end
+        return
+    end
     resting[f.id] = game.time() + 60
     game.track("boss_down", nil, 1)
+    host.won(f.id, f.party)
     for p in f.party do
         if game.entity(p) then
             local first = not saves.data(p, "won_" .. f.id)
@@ -661,7 +688,7 @@ local function finish(f, won)
             host.give(p, "glowshard", 6)
             kit.message(p, f.def.name .. " is beaten!", 5)
             sound.to(p, "jingle_win", 0.35)
-            host.note(p, if first then "A trophy, gold and starstone are yours." else "Gold and starstone are yours.", 6)
+            host.note(p, if first and f.def.final then "Its core is yours: a crafter can set it in a starstone mace." elseif first then "A trophy, gold and starstone are yours." else "Gold and starstone are yours.", 6)
             local left = 0
             for _, id in NORMAL do
                 if not saves.data(p, "won_" .. id) then
@@ -681,6 +708,10 @@ end
 
 local function choose_target(f)
     local who = fighters(f)
+    local taunted = f.boss and combat.taunted(f.boss)
+    if taunted and table.find(who, taunted) then
+        return taunted
+    end
     local best, top
     for _, p in who do
         local t = f.threat[p] or 0
@@ -705,12 +736,34 @@ local function choose_target(f)
     return best
 end
 
+-- Nobody leaves the arena in a fight, and nobody comes in.
+local function keep_shut(f)
+    if fights[f.id] ~= f then
+        return
+    end
+    local c = f.center
+    for _, q in everyone() do
+        local dx, dz = q.pos.x - c.x, q.pos.z - c.z
+        local far = math.max(math.abs(dx), math.abs(dz))
+        local fights_on = f.party[q.id] and not f.out[q.id]
+        if health.is_dead(q.id) or far > FIGHT_RANGE and not fights_on then
+            continue
+        elseif fights_on and not on_floor(c, q.pos) and flatd(q.pos, c) < 200 then
+            local x, z = math.clamp(dx, 1 - R, R - 1), math.clamp(dz, 1 - R, R - 1)
+            game.move(q.id, { x = c.x + x, y = math.clamp(q.pos.y, c.y + 0.1, c.y + 38), z = c.z + z })
+            host.note(q.id, "The arena is closed until the fight ends.", 2)
+        elseif not fights_on and on_floor(c, q.pos) then
+            local k = (R + 3) / math.max(far, 0.5)
+            local x, z = if far < 0.5 then c.x + R + 3 else c.x + dx * k, c.z + dz * k
+            game.move(q.id, { x = x, y = math.max(q.pos.y, (host.ground(x, z) or c.y) + 0.2), z = z })
+            host.note(q.id, "The arena is closed until the fight ends.", 2)
+        end
+    end
+end
+
 local function step(f, now)
     local b = boss_pos(f)
     local who = fighters(f)
-    for _, p in who do
-        f.party[p] = true
-    end
     if #who == 0 then
         f.empty = f.empty or now
         if now - f.empty > 6 then
@@ -733,7 +786,7 @@ local function step(f, now)
         roar(f)
     end
     -- phase two
-    local frac = health.get(f.boss) / f.def.hp
+    local frac = health.get(f.boss) / f.full
     if f.phase == 1 and f.def.phase2 and frac <= f.def.phase2.at then
         f.phase = 2
         tell_all(f, f.def.phase2.say, 5)
@@ -801,7 +854,7 @@ local function each_second(f)
             local was = f.last[p]
             local moved = if was then flatd(was, e.pos) else 2
             f.last[p] = e.pos
-            local warm = #inside(f, e.pos, 4) >= 3 -- huddled with two others
+            local warm = #inside(f, e.pos, 4) >= math.clamp(f.size, 2, 3) -- huddled with two others, or the one there is
             if warm then
                 f.frost[p] = math.max(0, (f.frost[p] or 0) - 1)
             elseif moved < 1.2 then
@@ -866,9 +919,33 @@ function M.summon(p, id, force)
             return
         end
     end
+    local why = not force and host.asks(p, id)
+    if why then
+        host.note(p, why, 12)
+        return
+    end
+    -- the arena closes around whoever is on its floor, and they are what the boss is measured by
+    local party, size, late = {}, 0, {}
+    for _, q in kit.players() do
+        if on_floor(lair.pos, q.pos) and not health.is_dead(q.id) then
+            party[q.id] = true
+            size += 1
+        elseif flatd(q.pos, lair.pos) < FIGHT_RANGE + 12 then
+            table.insert(late, kit.name(q.id))
+        end
+    end
+    if size == 0 then
+        return
+    elseif #late > 0 and not force and game.time() > (sure[id] or -9) then
+        sure[id] = game.time() + 10
+        host.note(p, "Outside the arena: " .. table.concat(late, ", ") .. ". It closes when the fight starts. Use the altar again to start without them.", 8)
+        return
+    end
+    sure[id] = nil
     local f = {
+        size = size, full = d.hp * M.SHARE * size, hard = math.min(1, 1.2 * size / (size + 1)), out = {},
         id = id, def = d, center = lair.pos, started = game.time(), phase = 1, mult = 1, busy = game.time() + 3, next_hit = game.time() + 3,
-        threat = {}, party = {}, adds = {}, boulders = {}, venom = {}, frost = {}, last = {}, rooted = {}, moves = {},
+        threat = {}, party = party, adds = {}, boulders = {}, venom = {}, frost = {}, last = {}, rooted = {}, moves = {},
     }
     for _, m in d.moves do
         table.insert(f.moves, { m[1], m[3], next = game.time() + m[2] })
@@ -880,8 +957,7 @@ function M.summon(p, id, force)
     M.raise(f, at)
     roar(f)
     for _, q in fighters(f) do
-        f.party[q] = true
-        kit.message(q, d.name .. " wakes!", 4)
+        kit.message(q, d.name .. " wakes! The arena is closed.", 4)
         host.note(q, d.about, 9)
     end
     game.track("boss_wake", p, 1)
@@ -893,13 +969,13 @@ kit.on("damage", function(id, amount, by)
     for _, f in fights do
         if id == f.boss and by then
             local who = by
-            if not kit.is_player(who) then
+            local ally = f.party[by] and not kit.is_player(by) and game.entity(by)
+            if not kit.is_player(who) and not ally then
                 who = game.prop(by, "owner")
             end
-            if who and kit.is_player(who) then
-                local c = host.class_of(who)
+            if who and (ally or kit.is_player(who)) then
+                local c = if ally then string.lower(ally.name) else host.class_of(who)
                 f.threat[who] = (f.threat[who] or 0) + amount * (if c and DEFENDERS[c] then 4 else 1)
-                f.party[who] = true
             end
         end
     end
@@ -928,6 +1004,7 @@ kit.on("death", function(id)
         end
         if kit.is_player(id) then
             f.venom[id], f.frost[id] = nil, nil
+            f.out[id] = f.party[id] -- the arena is shut: this one waits for the end
             free(f, id)
         end
     end
@@ -937,6 +1014,7 @@ game.every(0.1, function()
     local now = game.time()
     for _, f in table.clone(fights) do
         step(f, now)
+        keep_shut(f)
         -- roots hold (a dash or a leap does not tear them)
         for p, r in f.rooted do
             local e = game.entity(p)
@@ -1093,6 +1171,22 @@ end
 
 function M.setup(h)
     host = h
+    local note = h.note
+    h.note = function(p, text, seconds)
+        if kit.is_player(p) then -- (an ally reads nothing)
+            note(p, text, seconds)
+        end
+    end
+    -- whoever is outside cannot reach into the arena, nor out of it to the boss
+    health.filter(function(id, _, by)
+        local who = by and (if kit.is_player(by) then by else game.prop(by, "owner"))
+        for _, f in fights do
+            if id == f.boss and who and kit.is_player(who) and not (f.party[who] and not f.out[who]) then
+                return 0
+            end
+        end
+        return nil
+    end)
     combat.on_heal = M.cleanse
 end
 
@@ -1105,6 +1199,14 @@ function M.place(at, breathe)
             build_lair(d, at.found)
             breathe()
         end
+    end
+end
+
+-- The fighting simulator: every boss can be woken here, for nothing but practice. nil: no more.
+function M.spar(pos)
+    M.sparring = pos ~= nil
+    for _, d in M.LIST do
+        lairs[d.id] = pos and { pos = pos }
     end
 end
 

@@ -5,7 +5,7 @@ id = "top"
 kind = "panel"
 anchor = "top"
 offset = [0.0, 12.0]
-size = [1120.0, 54.0]
+size = [1560.0, 76.0]
 font = 32.0
 color = "#FFFFFF"
 background = "#14141AD8"
@@ -15,9 +15,9 @@ max = "100"
 id = "ti_food"
 kind = "icon"
 anchor = "top"
-offset = [-480.0, 17.0]
+offset = [-740.0, 17.0]
 size = [44.0, 44.0]
-text = "i_bread"
+text = "i_wheat"
 font = 32.0
 color = "#FFFFFF"
 max = "100"
@@ -26,18 +26,18 @@ max = "100"
 id = "tt_food"
 kind = "text"
 anchor = "top"
-offset = [-404.0, 22.0]
-size = [104.0, 34.0]
+offset = [-642.0, 16.0]
+size = [146.0, 34.0]
 text = "{t_food}"
-font = 26.0
-color = "#FFFFFF"
+font = 23.0
+color = "{tc_food}"
 max = "100"
 
 [[elements]]
 id = "ti_wood"
 kind = "icon"
 anchor = "top"
-offset = [-310.0, 17.0]
+offset = [-534.0, 17.0]
 size = [44.0, 44.0]
 text = "i_log"
 font = 32.0
@@ -48,18 +48,18 @@ max = "100"
 id = "tt_wood"
 kind = "text"
 anchor = "top"
-offset = [-234.0, 22.0]
-size = [104.0, 34.0]
+offset = [-436.0, 16.0]
+size = [146.0, 34.0]
 text = "{t_wood}"
-font = 26.0
-color = "#FFFFFF"
+font = 23.0
+color = "{tc_wood}"
 max = "100"
 
 [[elements]]
 id = "ti_stone"
 kind = "icon"
 anchor = "top"
-offset = [-140.0, 17.0]
+offset = [-328.0, 17.0]
 size = [44.0, 44.0]
 text = "i_stone"
 font = 32.0
@@ -70,18 +70,18 @@ max = "100"
 id = "tt_stone"
 kind = "text"
 anchor = "top"
-offset = [-64.0, 22.0]
-size = [104.0, 34.0]
+offset = [-230.0, 16.0]
+size = [146.0, 34.0]
 text = "{t_stone}"
-font = 26.0
-color = "#FFFFFF"
+font = 23.0
+color = "{tc_stone}"
 max = "100"
 
 [[elements]]
 id = "ti_gold"
 kind = "icon"
 anchor = "top"
-offset = [30.0, 17.0]
+offset = [-122.0, 17.0]
 size = [44.0, 44.0]
 text = "i_gold"
 font = 32.0
@@ -92,18 +92,40 @@ max = "100"
 id = "tt_gold"
 kind = "text"
 anchor = "top"
-offset = [106.0, 22.0]
-size = [104.0, 34.0]
+offset = [-24.0, 16.0]
+size = [146.0, 34.0]
 text = "{t_gold}"
-font = 26.0
+font = 23.0
+color = "{tc_gold}"
+max = "100"
+
+[[elements]]
+id = "ti_coal"
+kind = "icon"
+anchor = "top"
+offset = [84.0, 17.0]
+size = [44.0, 44.0]
+text = "i_coal"
+font = 32.0
 color = "#FFFFFF"
+max = "100"
+
+[[elements]]
+id = "tt_coal"
+kind = "text"
+anchor = "top"
+offset = [182.0, 16.0]
+size = [146.0, 34.0]
+text = "{t_coal}"
+font = 23.0
+color = "{tc_coal}"
 max = "100"
 
 [[elements]]
 id = "ti_pop"
 kind = "icon"
 anchor = "top"
-offset = [206.0, 17.0]
+offset = [300.0, 17.0]
 size = [44.0, 44.0]
 text = "i_t_villager"
 font = 32.0
@@ -114,7 +136,7 @@ max = "100"
 id = "tt_pop"
 kind = "text"
 anchor = "top"
-offset = [284.0, 22.0]
+offset = [378.0, 16.0]
 size = [108.0, 34.0]
 text = "{t_pop}"
 font = 26.0
@@ -125,30 +147,404 @@ max = "100"
 id = "tt_n"
 kind = "text"
 anchor = "top"
-offset = [440.0, 22.0]
-size = [190.0, 34.0]
+offset = [700.0, 28.0]
+size = [130.0, 34.0]
 text = "{t_night}"
-font = 24.0
+font = 20.0
 color = "#FFE9A8"
 max = "100"
 
 [[elements]]
 id = "tt_idle"
-kind = "text"
+kind = "button"
 anchor = "top"
-offset = [0.0, 74.0]
-size = [400.0, 30.0]
+offset = [534.0, 20.0]
+size = [190.0, 44.0]
 text = "{t_idle}"
-font = 22.0
-color = "#FFB060"
+font = 18.0
+color = "#201408"
 max = "100"
 show_if = "t_idle"
+background = "#FFB060FF"
+
+[[elements]]
+id = "tt_treats"
+kind = "text"
+anchor = "top"
+offset = [0.0, 202.0]
+size = [1000.0, 30.0]
+text = "{t_treats}"
+font = 20.0
+align = "center"
+color = "#FFE9A8"
+max = "100"
+show_if = "t_treats"
+
+[[elements]]
+id = "tr_food"
+kind = "text"
+anchor = "top"
+offset = [-648.0, 52.0]
+size = [196.0, 26.0]
+text = "{tr_food}"
+font = 15.0
+color = "{tq_food}"
+max = "100"
+
+[[elements]]
+id = "tr_wood"
+kind = "text"
+anchor = "top"
+offset = [-442.0, 52.0]
+size = [196.0, 26.0]
+text = "{tr_wood}"
+font = 15.0
+color = "{tq_wood}"
+max = "100"
+
+[[elements]]
+id = "tr_stone"
+kind = "text"
+anchor = "top"
+offset = [-236.0, 52.0]
+size = [196.0, 26.0]
+text = "{tr_stone}"
+font = 15.0
+color = "{tq_stone}"
+max = "100"
+
+[[elements]]
+id = "tr_gold"
+kind = "text"
+anchor = "top"
+offset = [-30.0, 52.0]
+size = [196.0, 26.0]
+text = "{tr_gold}"
+font = 15.0
+color = "{tq_gold}"
+max = "100"
+
+[[elements]]
+id = "tr_coal"
+kind = "text"
+anchor = "top"
+offset = [176.0, 52.0]
+size = [196.0, 26.0]
+text = "{tr_coal}"
+font = 15.0
+color = "{tq_coal}"
+max = "100"
+
+[[elements]]
+id = "tr_pop"
+kind = "text"
+anchor = "top"
+offset = [372.0, 52.0]
+size = [150.0, 26.0]
+text = "{t_popq}"
+font = 15.0
+color = "#C8C8D0"
+max = "100"
+
+[[elements]]
+id = "trb"
+kind = "panel"
+anchor = "top"
+offset = [0.0, 150.0]
+size = [1200.0, 46.0]
+background = "#14141AE8"
+color = "#FFFFFF"
+font = 32.0
+show_if = "t_raid"
+max = "100"
+
+[[elements]]
+id = "trt"
+kind = "text"
+anchor = "top"
+offset = [-85.0, 156.0]
+size = [1010.0, 34.0]
+text = "{t_raid}"
+font = 23.0
+color = "{t_raidc}"
+show_if = "t_raid"
+max = "100"
+
+[[elements]]
+id = "t_look"
+kind = "button"
+anchor = "top"
+offset = [515.0, 154.0]
+size = [150.0, 38.0]
+text = "Look (T)"
+font = 19.0
+color = "#FFFFFF"
+background = "#A34A3CFF"
+show_if = "t_raid"
+max = "100"
+
+[[elements]]
+id = "tga"
+kind = "panel"
+anchor = "top_left"
+offset = [24.0, 100.0]
+size = [330.0, 320.0]
+background = "#14141AC8"
+color = "#FFFFFF"
+font = 32.0
+show_if = "t_g1"
+max = "100"
+
+[[elements]]
+id = "tgt"
+kind = "text"
+anchor = "top_left"
+offset = [24.0, 106.0]
+size = [330.0, 36.0]
+text = "{t_age}"
+font = 23.0
+color = "#FFE9A8"
+background = "#14141AC8"
+show_if = "t_age"
+max = "100"
+
+[[elements]]
+id = "tg1"
+kind = "text"
+anchor = "top_left"
+offset = [48.0, 146.0]
+size = [290.0, 26.0]
+text = "{t_g1}"
+font = 19.0
+align = "left"
+color = "{t_gc1}"
+show_if = "t_g1"
+max = "100"
+
+[[elements]]
+id = "tg2"
+kind = "text"
+anchor = "top_left"
+offset = [48.0, 173.0]
+size = [290.0, 26.0]
+text = "{t_g2}"
+font = 19.0
+align = "left"
+color = "{t_gc2}"
+show_if = "t_g2"
+max = "100"
+
+[[elements]]
+id = "tg3"
+kind = "text"
+anchor = "top_left"
+offset = [48.0, 200.0]
+size = [290.0, 26.0]
+text = "{t_g3}"
+font = 19.0
+align = "left"
+color = "{t_gc3}"
+show_if = "t_g3"
+max = "100"
+
+[[elements]]
+id = "tg4"
+kind = "text"
+anchor = "top_left"
+offset = [48.0, 227.0]
+size = [290.0, 26.0]
+text = "{t_g4}"
+font = 19.0
+align = "left"
+color = "{t_gc4}"
+show_if = "t_g4"
+max = "100"
+
+[[elements]]
+id = "tg5"
+kind = "text"
+anchor = "top_left"
+offset = [48.0, 254.0]
+size = [290.0, 26.0]
+text = "{t_g5}"
+font = 19.0
+align = "left"
+color = "{t_gc5}"
+show_if = "t_g5"
+max = "100"
+
+[[elements]]
+id = "tg6"
+kind = "text"
+anchor = "top_left"
+offset = [48.0, 281.0]
+size = [290.0, 26.0]
+text = "{t_g6}"
+font = 19.0
+align = "left"
+color = "{t_gc6}"
+show_if = "t_g6"
+max = "100"
+
+[[elements]]
+id = "tg7"
+kind = "text"
+anchor = "top_left"
+offset = [48.0, 308.0]
+size = [290.0, 26.0]
+text = "{t_g7}"
+font = 19.0
+align = "left"
+color = "{t_gc7}"
+show_if = "t_g7"
+max = "100"
+
+[[elements]]
+id = "tg8"
+kind = "text"
+anchor = "top_left"
+offset = [48.0, 335.0]
+size = [290.0, 26.0]
+text = "{t_g8}"
+font = 19.0
+align = "left"
+color = "{t_gc8}"
+show_if = "t_g8"
+max = "100"
+
+[[elements]]
+id = "t_ages"
+kind = "button"
+anchor = "top_left"
+offset = [44.0, 370.0]
+size = [290.0, 42.0]
+text = "Begin the next age"
+font = 20.0
+color = "#FFFFFF"
+background = "#4E7A3AFF"
+show_if = "t_agego"
+max = "100"
+
+[[elements]]
+id = "ev"
+kind = "panel"
+anchor = "top_right"
+offset = [-24.0, 180.0]
+size = [460.0, 322.0]
+background = "#14141AE8"
+color = "#FFFFFF"
+font = 32.0
+max = "100"
+show_if = "t_ev"
+
+[[elements]]
+id = "ev_t"
+kind = "text"
+anchor = "top_right"
+offset = [-34.0, 190.0]
+size = [440.0, 36.0]
+text = "{t_ev}"
+font = 23.0
+color = "#FFE9A8"
+max = "100"
+show_if = "t_ev"
+
+[[elements]]
+id = "ev_x1"
+kind = "text"
+anchor = "top_right"
+offset = [-44.0, 239.0]
+size = [420.0, 26.0]
+text = "{t_evt1}"
+font = 18.0
+align = "left"
+color = "#FFFFFF"
+max = "100"
+show_if = "t_evt1"
+
+[[elements]]
+id = "ev_x2"
+kind = "text"
+anchor = "top_right"
+offset = [-44.0, 266.0]
+size = [420.0, 26.0]
+text = "{t_evt2}"
+font = 18.0
+align = "left"
+color = "#FFFFFF"
+max = "100"
+show_if = "t_evt2"
+
+[[elements]]
+id = "ev_x3"
+kind = "text"
+anchor = "top_right"
+offset = [-44.0, 293.0]
+size = [420.0, 26.0]
+text = "{t_evt3}"
+font = 18.0
+align = "left"
+color = "#FFFFFF"
+max = "100"
+show_if = "t_evt3"
+
+[[elements]]
+id = "ev_x4"
+kind = "text"
+anchor = "top_right"
+offset = [-44.0, 320.0]
+size = [420.0, 26.0]
+text = "{t_evt4}"
+font = 18.0
+align = "left"
+color = "#FFFFFF"
+max = "100"
+show_if = "t_evt4"
+
+[[elements]]
+id = "ev_x5"
+kind = "text"
+anchor = "top_right"
+offset = [-44.0, 347.0]
+size = [420.0, 26.0]
+text = "{t_evt5}"
+font = 18.0
+align = "left"
+color = "#B8B8C4"
+max = "100"
+show_if = "t_evt5"
+
+[[elements]]
+id = "ev_yes"
+kind = "button"
+anchor = "top_right"
+offset = [-44.0, 390.0]
+size = [420.0, 44.0]
+text = "{t_evy}"
+font = 19.0
+color = "{t_evc}"
+background = "#4E7A3AFF"
+max = "100"
+show_if = "t_ev"
+
+[[elements]]
+id = "ev_no"
+kind = "button"
+anchor = "top_right"
+offset = [-44.0, 444.0]
+size = [420.0, 44.0]
+text = "{t_evn}"
+font = 19.0
+color = "#FFFFFF"
+background = "#3A3A44F0"
+max = "100"
+show_if = "t_ev"
 
 [[elements]]
 id = "hint"
 kind = "text"
 anchor = "top"
-offset = [0.0, 112.0]
+offset = [0.0, 236.0]
 size = [1500.0, 40.0]
 text = "{hint}"
 font = 27.0
@@ -172,7 +568,7 @@ show_if = "message"
 id = "tgr"
 kind = "text"
 anchor = "bottom"
-offset = [0.0, -190.0]
+offset = [0.0, -266.0]
 size = [1660.0, 30.0]
 text = "{t_groups}"
 font = 21.0
@@ -186,7 +582,7 @@ id = "bot"
 kind = "panel"
 anchor = "bottom"
 offset = [0.0, -12.0]
-size = [1700.0, 170.0]
+size = [1700.0, 246.0]
 font = 32.0
 color = "#FFFFFF"
 background = "#14141AE0"
@@ -196,8 +592,8 @@ max = "100"
 id = "ttl"
 kind = "text"
 anchor = "bottom"
-offset = [-530.0, -132.0]
-size = [590.0, 36.0]
+offset = [-530.0, -208.0]
+size = [600.0, 36.0]
 text = "{t_title}"
 font = 27.0
 align = "left"
@@ -208,273 +604,25 @@ max = "100"
 id = "tln"
 kind = "text"
 anchor = "bottom"
-offset = [-530.0, -62.0]
-size = [590.0, 64.0]
+offset = [-530.0, -160.0]
+size = [600.0, 28.0]
 text = "{t_line}"
-font = 21.0
+font = 20.0
 align = "left"
 color = "#FFFFFF"
 max = "100"
 
 [[elements]]
-id = "ta1"
-kind = "slot"
-anchor = "bottom"
-offset = [-150.0, -66.0]
-size = [78.0, 78.0]
-font = 20.0
-color = "#FFFFFF"
-background = "#3A3A44FF"
-value = "ta1"
-max = "100"
-show_if = "ta1"
-click = true
-
-[[elements]]
-id = "tk1"
+id = "tln2"
 kind = "text"
 anchor = "bottom"
-offset = [-176.0, -120.0]
-size = [24.0, 24.0]
-text = "{tk1}"
-font = 18.0
-color = "#FFE9A8"
-max = "100"
-show_if = "tk1"
-
-[[elements]]
-id = "ta2"
-kind = "slot"
-anchor = "bottom"
-offset = [-66.0, -66.0]
-size = [78.0, 78.0]
+offset = [-530.0, -132.0]
+size = [600.0, 28.0]
+text = "{t_line2}"
 font = 20.0
+align = "left"
 color = "#FFFFFF"
-background = "#3A3A44FF"
-value = "ta2"
 max = "100"
-show_if = "ta2"
-click = true
-
-[[elements]]
-id = "tk2"
-kind = "text"
-anchor = "bottom"
-offset = [-92.0, -120.0]
-size = [24.0, 24.0]
-text = "{tk2}"
-font = 18.0
-color = "#FFE9A8"
-max = "100"
-show_if = "tk2"
-
-[[elements]]
-id = "ta3"
-kind = "slot"
-anchor = "bottom"
-offset = [18.0, -66.0]
-size = [78.0, 78.0]
-font = 20.0
-color = "#FFFFFF"
-background = "#3A3A44FF"
-value = "ta3"
-max = "100"
-show_if = "ta3"
-click = true
-
-[[elements]]
-id = "tk3"
-kind = "text"
-anchor = "bottom"
-offset = [-8.0, -120.0]
-size = [24.0, 24.0]
-text = "{tk3}"
-font = 18.0
-color = "#FFE9A8"
-max = "100"
-show_if = "tk3"
-
-[[elements]]
-id = "ta4"
-kind = "slot"
-anchor = "bottom"
-offset = [102.0, -66.0]
-size = [78.0, 78.0]
-font = 20.0
-color = "#FFFFFF"
-background = "#3A3A44FF"
-value = "ta4"
-max = "100"
-show_if = "ta4"
-click = true
-
-[[elements]]
-id = "tk4"
-kind = "text"
-anchor = "bottom"
-offset = [76.0, -120.0]
-size = [24.0, 24.0]
-text = "{tk4}"
-font = 18.0
-color = "#FFE9A8"
-max = "100"
-show_if = "tk4"
-
-[[elements]]
-id = "ta5"
-kind = "slot"
-anchor = "bottom"
-offset = [186.0, -66.0]
-size = [78.0, 78.0]
-font = 20.0
-color = "#FFFFFF"
-background = "#3A3A44FF"
-value = "ta5"
-max = "100"
-show_if = "ta5"
-click = true
-
-[[elements]]
-id = "tk5"
-kind = "text"
-anchor = "bottom"
-offset = [160.0, -120.0]
-size = [24.0, 24.0]
-text = "{tk5}"
-font = 18.0
-color = "#FFE9A8"
-max = "100"
-show_if = "tk5"
-
-[[elements]]
-id = "ta6"
-kind = "slot"
-anchor = "bottom"
-offset = [270.0, -66.0]
-size = [78.0, 78.0]
-font = 20.0
-color = "#FFFFFF"
-background = "#3A3A44FF"
-value = "ta6"
-max = "100"
-show_if = "ta6"
-click = true
-
-[[elements]]
-id = "tk6"
-kind = "text"
-anchor = "bottom"
-offset = [244.0, -120.0]
-size = [24.0, 24.0]
-text = "{tk6}"
-font = 18.0
-color = "#FFE9A8"
-max = "100"
-show_if = "tk6"
-
-[[elements]]
-id = "ta7"
-kind = "slot"
-anchor = "bottom"
-offset = [354.0, -66.0]
-size = [78.0, 78.0]
-font = 20.0
-color = "#FFFFFF"
-background = "#3A3A44FF"
-value = "ta7"
-max = "100"
-show_if = "ta7"
-click = true
-
-[[elements]]
-id = "tk7"
-kind = "text"
-anchor = "bottom"
-offset = [328.0, -120.0]
-size = [24.0, 24.0]
-text = "{tk7}"
-font = 18.0
-color = "#FFE9A8"
-max = "100"
-show_if = "tk7"
-
-[[elements]]
-id = "ta8"
-kind = "slot"
-anchor = "bottom"
-offset = [438.0, -66.0]
-size = [78.0, 78.0]
-font = 20.0
-color = "#FFFFFF"
-background = "#3A3A44FF"
-value = "ta8"
-max = "100"
-show_if = "ta8"
-click = true
-
-[[elements]]
-id = "tk8"
-kind = "text"
-anchor = "bottom"
-offset = [412.0, -120.0]
-size = [24.0, 24.0]
-text = "{tk8}"
-font = 18.0
-color = "#FFE9A8"
-max = "100"
-show_if = "tk8"
-
-[[elements]]
-id = "ta9"
-kind = "slot"
-anchor = "bottom"
-offset = [522.0, -66.0]
-size = [78.0, 78.0]
-font = 20.0
-color = "#FFFFFF"
-background = "#3A3A44FF"
-value = "ta9"
-max = "100"
-show_if = "ta9"
-click = true
-
-[[elements]]
-id = "tk9"
-kind = "text"
-anchor = "bottom"
-offset = [496.0, -120.0]
-size = [24.0, 24.0]
-text = "{tk9}"
-font = 18.0
-color = "#FFE9A8"
-max = "100"
-show_if = "tk9"
-
-[[elements]]
-id = "ta10"
-kind = "slot"
-anchor = "bottom"
-offset = [606.0, -66.0]
-size = [78.0, 78.0]
-font = 20.0
-color = "#FFFFFF"
-background = "#3A3A44FF"
-value = "ta10"
-max = "100"
-show_if = "ta10"
-click = true
-
-[[elements]]
-id = "tk10"
-kind = "text"
-anchor = "bottom"
-offset = [580.0, -120.0]
-size = [24.0, 24.0]
-text = "{tk10}"
-font = 18.0
-color = "#FFE9A8"
-max = "100"
-show_if = "tk10"
 
 [[elements]]
 id = "keys"
@@ -482,7 +630,7 @@ kind = "text"
 anchor = "bottom"
 offset = [0.0, -22.0]
 size = [1660.0, 30.0]
-text = "Pull a box: choose people     Right click: send them     W A S D or the edge of the screen: move     Wheel: height     Q R: turn     . (dot): idle villager     Ctrl + 1 to 9: make a group"
+text = "Pull a box: choose people    Right click: send them    Pull with the right button, or W A S D: move    Wheel: height    Q R: turn    Dot: all idle    T: raid    Ctrl + 1 to 9: group"
 font = 18.0
 color = "#C8C8D0"
 max = "100"
@@ -491,7 +639,7 @@ max = "100"
 id = "close"
 kind = "button"
 anchor = "top_right"
-offset = [-24.0, 46.0]
+offset = [-24.0, 74.0]
 size = [190.0, 42.0]
 text = "Leave (E)"
 font = 20.0
@@ -503,7 +651,7 @@ max = "100"
 id = "t_keys"
 kind = "button"
 anchor = "top_right"
-offset = [-24.0, 96.0]
+offset = [-24.0, 122.0]
 size = [190.0, 42.0]
 text = "All keys (F1)"
 font = 20.0
@@ -671,7 +819,7 @@ kind = "text"
 anchor = "center"
 offset = [145.0, -101.0]
 size = [620.0, 32.0]
-text = "move the view. The edge of the screen or the middle button too"
+text = "move the view. Or pull it with the right button, or go to the edge"
 font = 21.0
 align = "left"
 color = "#FFFFFF"
@@ -749,7 +897,7 @@ kind = "text"
 anchor = "center"
 offset = [145.0, 1.0]
 size = [620.0, 32.0]
-text = "the next villager with nothing to do"
+text = "everybody with nothing to do. Again: one after the other"
 font = 21.0
 align = "left"
 color = "#FFFFFF"
@@ -762,7 +910,7 @@ kind = "text"
 anchor = "center"
 offset = [-315.0, 35.0]
 size = [280.0, 32.0]
-text = "F, G"
+text = "F, G, T"
 font = 21.0
 align = "left"
 color = "#8CFF6A"
@@ -775,7 +923,7 @@ kind = "text"
 anchor = "center"
 offset = [145.0, 35.0]
 size = [620.0, 32.0]
-text = "all soldiers, all villagers"
+text = "all soldiers, all villagers, where raiders are"
 font = 21.0
 align = "left"
 color = "#FFFFFF"
@@ -814,7 +962,7 @@ kind = "text"
 anchor = "center"
 offset = [-315.0, 103.0]
 size = [280.0, 32.0]
-text = "Z X C V B N M J K L"
+text = "The letters in the slots"
 font = 21.0
 align = "left"
 color = "#8CFF6A"
@@ -827,7 +975,7 @@ kind = "text"
 anchor = "center"
 offset = [145.0, 103.0]
 size = [620.0, 32.0]
-text = "the slots at the bottom, from the left"
+text = "the slots at the bottom"
 font = 21.0
 align = "left"
 color = "#FFFFFF"
@@ -899,14 +1047,706 @@ background = "#4E7A3AFF"
 max = "100"
 show_if = "t_help"
 
+[[elements]]
+id = "ta1"
+kind = "slot"
+anchor = "bottom"
+offset = [-160.0, -144.0]
+size = [66.0, 66.0]
+font = 20.0
+color = "#FFFFFF"
+background = "#3A3A44FF"
+value = "ta1"
+max = "100"
+show_if = "ta1"
+click = true
+
+[[elements]]
+id = "tk1"
+kind = "text"
+anchor = "bottom"
+offset = [-182.0, -195.0]
+size = [24.0, 24.0]
+text = "{tk1}"
+font = 18.0
+color = "#FFE9A8"
+max = "100"
+show_if = "tk1"
+
+[[elements]]
+id = "ta2"
+kind = "slot"
+anchor = "bottom"
+offset = [-88.0, -144.0]
+size = [66.0, 66.0]
+font = 20.0
+color = "#FFFFFF"
+background = "#3A3A44FF"
+value = "ta2"
+max = "100"
+show_if = "ta2"
+click = true
+
+[[elements]]
+id = "tk2"
+kind = "text"
+anchor = "bottom"
+offset = [-110.0, -195.0]
+size = [24.0, 24.0]
+text = "{tk2}"
+font = 18.0
+color = "#FFE9A8"
+max = "100"
+show_if = "tk2"
+
+[[elements]]
+id = "ta3"
+kind = "slot"
+anchor = "bottom"
+offset = [-16.0, -144.0]
+size = [66.0, 66.0]
+font = 20.0
+color = "#FFFFFF"
+background = "#3A3A44FF"
+value = "ta3"
+max = "100"
+show_if = "ta3"
+click = true
+
+[[elements]]
+id = "tk3"
+kind = "text"
+anchor = "bottom"
+offset = [-38.0, -195.0]
+size = [24.0, 24.0]
+text = "{tk3}"
+font = 18.0
+color = "#FFE9A8"
+max = "100"
+show_if = "tk3"
+
+[[elements]]
+id = "ta4"
+kind = "slot"
+anchor = "bottom"
+offset = [56.0, -144.0]
+size = [66.0, 66.0]
+font = 20.0
+color = "#FFFFFF"
+background = "#3A3A44FF"
+value = "ta4"
+max = "100"
+show_if = "ta4"
+click = true
+
+[[elements]]
+id = "tk4"
+kind = "text"
+anchor = "bottom"
+offset = [34.0, -195.0]
+size = [24.0, 24.0]
+text = "{tk4}"
+font = 18.0
+color = "#FFE9A8"
+max = "100"
+show_if = "tk4"
+
+[[elements]]
+id = "ta5"
+kind = "slot"
+anchor = "bottom"
+offset = [128.0, -144.0]
+size = [66.0, 66.0]
+font = 20.0
+color = "#FFFFFF"
+background = "#3A3A44FF"
+value = "ta5"
+max = "100"
+show_if = "ta5"
+click = true
+
+[[elements]]
+id = "tk5"
+kind = "text"
+anchor = "bottom"
+offset = [106.0, -195.0]
+size = [24.0, 24.0]
+text = "{tk5}"
+font = 18.0
+color = "#FFE9A8"
+max = "100"
+show_if = "tk5"
+
+[[elements]]
+id = "ta6"
+kind = "slot"
+anchor = "bottom"
+offset = [200.0, -144.0]
+size = [66.0, 66.0]
+font = 20.0
+color = "#FFFFFF"
+background = "#3A3A44FF"
+value = "ta6"
+max = "100"
+show_if = "ta6"
+click = true
+
+[[elements]]
+id = "tk6"
+kind = "text"
+anchor = "bottom"
+offset = [178.0, -195.0]
+size = [24.0, 24.0]
+text = "{tk6}"
+font = 18.0
+color = "#FFE9A8"
+max = "100"
+show_if = "tk6"
+
+[[elements]]
+id = "ta7"
+kind = "slot"
+anchor = "bottom"
+offset = [272.0, -144.0]
+size = [66.0, 66.0]
+font = 20.0
+color = "#FFFFFF"
+background = "#3A3A44FF"
+value = "ta7"
+max = "100"
+show_if = "ta7"
+click = true
+
+[[elements]]
+id = "tk7"
+kind = "text"
+anchor = "bottom"
+offset = [250.0, -195.0]
+size = [24.0, 24.0]
+text = "{tk7}"
+font = 18.0
+color = "#FFE9A8"
+max = "100"
+show_if = "tk7"
+
+[[elements]]
+id = "ta8"
+kind = "slot"
+anchor = "bottom"
+offset = [344.0, -144.0]
+size = [66.0, 66.0]
+font = 20.0
+color = "#FFFFFF"
+background = "#3A3A44FF"
+value = "ta8"
+max = "100"
+show_if = "ta8"
+click = true
+
+[[elements]]
+id = "tk8"
+kind = "text"
+anchor = "bottom"
+offset = [322.0, -195.0]
+size = [24.0, 24.0]
+text = "{tk8}"
+font = 18.0
+color = "#FFE9A8"
+max = "100"
+show_if = "tk8"
+
+[[elements]]
+id = "ta9"
+kind = "slot"
+anchor = "bottom"
+offset = [416.0, -144.0]
+size = [66.0, 66.0]
+font = 20.0
+color = "#FFFFFF"
+background = "#3A3A44FF"
+value = "ta9"
+max = "100"
+show_if = "ta9"
+click = true
+
+[[elements]]
+id = "tk9"
+kind = "text"
+anchor = "bottom"
+offset = [394.0, -195.0]
+size = [24.0, 24.0]
+text = "{tk9}"
+font = 18.0
+color = "#FFE9A8"
+max = "100"
+show_if = "tk9"
+
+[[elements]]
+id = "ta10"
+kind = "slot"
+anchor = "bottom"
+offset = [488.0, -144.0]
+size = [66.0, 66.0]
+font = 20.0
+color = "#FFFFFF"
+background = "#3A3A44FF"
+value = "ta10"
+max = "100"
+show_if = "ta10"
+click = true
+
+[[elements]]
+id = "tk10"
+kind = "text"
+anchor = "bottom"
+offset = [466.0, -195.0]
+size = [24.0, 24.0]
+text = "{tk10}"
+font = 18.0
+color = "#FFE9A8"
+max = "100"
+show_if = "tk10"
+
+[[elements]]
+id = "ta11"
+kind = "slot"
+anchor = "bottom"
+offset = [-160.0, -66.0]
+size = [66.0, 66.0]
+font = 20.0
+color = "#FFFFFF"
+background = "#3A3A44FF"
+value = "ta11"
+max = "100"
+show_if = "ta11"
+click = true
+
+[[elements]]
+id = "tk11"
+kind = "text"
+anchor = "bottom"
+offset = [-182.0, -117.0]
+size = [24.0, 24.0]
+text = "{tk11}"
+font = 18.0
+color = "#FFE9A8"
+max = "100"
+show_if = "tk11"
+
+[[elements]]
+id = "ta12"
+kind = "slot"
+anchor = "bottom"
+offset = [-88.0, -66.0]
+size = [66.0, 66.0]
+font = 20.0
+color = "#FFFFFF"
+background = "#3A3A44FF"
+value = "ta12"
+max = "100"
+show_if = "ta12"
+click = true
+
+[[elements]]
+id = "tk12"
+kind = "text"
+anchor = "bottom"
+offset = [-110.0, -117.0]
+size = [24.0, 24.0]
+text = "{tk12}"
+font = 18.0
+color = "#FFE9A8"
+max = "100"
+show_if = "tk12"
+
+[[elements]]
+id = "ta13"
+kind = "slot"
+anchor = "bottom"
+offset = [-16.0, -66.0]
+size = [66.0, 66.0]
+font = 20.0
+color = "#FFFFFF"
+background = "#3A3A44FF"
+value = "ta13"
+max = "100"
+show_if = "ta13"
+click = true
+
+[[elements]]
+id = "tk13"
+kind = "text"
+anchor = "bottom"
+offset = [-38.0, -117.0]
+size = [24.0, 24.0]
+text = "{tk13}"
+font = 18.0
+color = "#FFE9A8"
+max = "100"
+show_if = "tk13"
+
+[[elements]]
+id = "ta14"
+kind = "slot"
+anchor = "bottom"
+offset = [56.0, -66.0]
+size = [66.0, 66.0]
+font = 20.0
+color = "#FFFFFF"
+background = "#3A3A44FF"
+value = "ta14"
+max = "100"
+show_if = "ta14"
+click = true
+
+[[elements]]
+id = "tk14"
+kind = "text"
+anchor = "bottom"
+offset = [34.0, -117.0]
+size = [24.0, 24.0]
+text = "{tk14}"
+font = 18.0
+color = "#FFE9A8"
+max = "100"
+show_if = "tk14"
+
+[[elements]]
+id = "ta15"
+kind = "slot"
+anchor = "bottom"
+offset = [128.0, -66.0]
+size = [66.0, 66.0]
+font = 20.0
+color = "#FFFFFF"
+background = "#3A3A44FF"
+value = "ta15"
+max = "100"
+show_if = "ta15"
+click = true
+
+[[elements]]
+id = "ta16"
+kind = "slot"
+anchor = "bottom"
+offset = [200.0, -66.0]
+size = [66.0, 66.0]
+font = 20.0
+color = "#FFFFFF"
+background = "#3A3A44FF"
+value = "ta16"
+max = "100"
+show_if = "ta16"
+click = true
+
+[[elements]]
+id = "ta17"
+kind = "slot"
+anchor = "bottom"
+offset = [272.0, -66.0]
+size = [66.0, 66.0]
+font = 20.0
+color = "#FFFFFF"
+background = "#3A3A44FF"
+value = "ta17"
+max = "100"
+show_if = "ta17"
+click = true
+
+[[elements]]
+id = "ta18"
+kind = "slot"
+anchor = "bottom"
+offset = [344.0, -66.0]
+size = [66.0, 66.0]
+font = 20.0
+color = "#FFFFFF"
+background = "#3A3A44FF"
+value = "ta18"
+max = "100"
+show_if = "ta18"
+click = true
+
+[[elements]]
+id = "ta19"
+kind = "slot"
+anchor = "bottom"
+offset = [416.0, -66.0]
+size = [66.0, 66.0]
+font = 20.0
+color = "#FFFFFF"
+background = "#3A3A44FF"
+value = "ta19"
+max = "100"
+show_if = "ta19"
+click = true
+
+[[elements]]
+id = "ta20"
+kind = "slot"
+anchor = "bottom"
+offset = [488.0, -66.0]
+size = [66.0, 66.0]
+font = 20.0
+color = "#FFFFFF"
+background = "#3A3A44FF"
+value = "ta20"
+max = "100"
+show_if = "ta20"
+click = true
+
+[[elements]]
+id = "ta21"
+kind = "slot"
+anchor = "bottom"
+offset = [560.0, -66.0]
+size = [66.0, 66.0]
+font = 20.0
+color = "#FFFFFF"
+background = "#3A3A44FF"
+value = "ta21"
+max = "100"
+show_if = "ta21"
+click = true
+
+[[elements]]
+id = "ta22"
+kind = "slot"
+anchor = "bottom"
+offset = [632.0, -66.0]
+size = [66.0, 66.0]
+font = 20.0
+color = "#FFFFFF"
+background = "#3A3A44FF"
+value = "ta22"
+max = "100"
+show_if = "ta22"
+click = true
+
+[[elements]]
+id = "ta23"
+kind = "slot"
+anchor = "bottom"
+offset = [704.0, -66.0]
+size = [66.0, 66.0]
+font = 20.0
+color = "#FFFFFF"
+background = "#3A3A44FF"
+value = "ta23"
+max = "100"
+show_if = "ta23"
+click = true
+
+[[elements]]
+id = "ta24"
+kind = "slot"
+anchor = "bottom"
+offset = [776.0, -66.0]
+size = [66.0, 66.0]
+font = 20.0
+color = "#FFFFFF"
+background = "#3A3A44FF"
+value = "ta24"
+max = "100"
+show_if = "ta24"
+click = true
+
+[[elements]]
+id = "tmb"
+kind = "panel"
+anchor = "top"
+offset = [0.0, 94.0]
+size = [1240.0, 48.0]
+background = "#14141AD8"
+color = "#FFFFFF"
+font = 32.0
+show_if = "t_made"
+max = "100"
+
+[[elements]]
+id = "ti_flour"
+kind = "icon"
+anchor = "top"
+offset = [-580.0, 99.0]
+size = [38.0, 38.0]
+text = "i_flour"
+font = 32.0
+color = "#FFFFFF"
+show_if = "tm_flour"
+max = "100"
+
+[[elements]]
+id = "tm_flour"
+kind = "text"
+anchor = "top"
+offset = [-525.0, 101.0]
+size = [70.0, 34.0]
+text = "{tm_flour}"
+font = 23.0
+align = "left"
+color = "{tc_flour}"
+show_if = "tm_flour"
+max = "100"
+
+[[elements]]
+id = "tr_flour"
+kind = "text"
+anchor = "top"
+offset = [-400.0, 106.0]
+size = [176.0, 26.0]
+text = "{tr_flour}"
+font = 15.0
+align = "left"
+color = "{tq_flour}"
+show_if = "tm_flour"
+max = "100"
+
+[[elements]]
+id = "ti_planks"
+kind = "icon"
+anchor = "top"
+offset = [-270.0, 99.0]
+size = [38.0, 38.0]
+text = "i_planks"
+font = 32.0
+color = "#FFFFFF"
+show_if = "tm_planks"
+max = "100"
+
+[[elements]]
+id = "tm_planks"
+kind = "text"
+anchor = "top"
+offset = [-215.0, 101.0]
+size = [70.0, 34.0]
+text = "{tm_planks}"
+font = 23.0
+align = "left"
+color = "{tc_planks}"
+show_if = "tm_planks"
+max = "100"
+
+[[elements]]
+id = "tr_planks"
+kind = "text"
+anchor = "top"
+offset = [-90.0, 106.0]
+size = [176.0, 26.0]
+text = "{tr_planks}"
+font = 15.0
+align = "left"
+color = "{tq_planks}"
+show_if = "tm_planks"
+max = "100"
+
+[[elements]]
+id = "ti_bread"
+kind = "icon"
+anchor = "top"
+offset = [40.0, 99.0]
+size = [38.0, 38.0]
+text = "i_bread"
+font = 32.0
+color = "#FFFFFF"
+show_if = "tm_bread"
+max = "100"
+
+[[elements]]
+id = "tm_bread"
+kind = "text"
+anchor = "top"
+offset = [95.0, 101.0]
+size = [70.0, 34.0]
+text = "{tm_bread}"
+font = 23.0
+align = "left"
+color = "{tc_bread}"
+show_if = "tm_bread"
+max = "100"
+
+[[elements]]
+id = "tr_bread"
+kind = "text"
+anchor = "top"
+offset = [220.0, 106.0]
+size = [176.0, 26.0]
+text = "{tr_bread}"
+font = 15.0
+align = "left"
+color = "{tq_bread}"
+show_if = "tm_bread"
+max = "100"
+
+[[elements]]
+id = "ti_tools"
+kind = "icon"
+anchor = "top"
+offset = [350.0, 99.0]
+size = [38.0, 38.0]
+text = "i_tools"
+font = 32.0
+color = "#FFFFFF"
+show_if = "tm_tools"
+max = "100"
+
+[[elements]]
+id = "tm_tools"
+kind = "text"
+anchor = "top"
+offset = [405.0, 101.0]
+size = [70.0, 34.0]
+text = "{tm_tools}"
+font = 23.0
+align = "left"
+color = "{tc_tools}"
+show_if = "tm_tools"
+max = "100"
+
+[[elements]]
+id = "tr_tools"
+kind = "text"
+anchor = "top"
+offset = [530.0, 106.0]
+size = [176.0, 26.0]
+text = "{tr_tools}"
+font = 15.0
+align = "left"
+color = "{tq_tools}"
+show_if = "tm_tools"
+max = "100"
+
 [preview]
+t_made = true
+tm_flour = "12"
+tr_flour = "+3/min  2/3 at work"
+tq_flour = "#A8E898"
+tc_flour = "#FFFFFF"
 hint = "House is ready."
 t_food = "240"
 t_gold = "60"
 t_groups = "Groups  1: 6   2: 4"
-t_idle = "2 idle: press . (dot)"
+t_idle = "Choose 2 idle (dot)"
+t_raid = "Raid from the north: 6 left, 23 m from the hall"
+t_raidc = "#FF6A5A"
+t_age = "Next age: Village"
+t_g1 = "House 1/2"
+t_gc1 = "#E8E8EC"
+t_g2 = "Farm 1/1"
+t_gc2 = "#8CFF6A"
+t_popq = "6 more fit"
+tr_food = "+34/min  4/4 at work"
+tq_food = "#A8E898"
+tc_food = "#FFFFFF"
+t_line2 = ""
 t_line = "Right click: send them there, to work, to build or to fight"
 t_night = "Morning"
+t_ev = "A sickness goes round"
+t_evt1 = "Good food gets them well at once."
+t_evt2 = "Without it, all work at half speed"
+t_evt5 = "211 s to decide"
+t_evy = "Feed them well: 160 wheat"
+t_evn = "Let it pass"
+t_evc = "#FFFFFF"
 t_pop = "7 / 13"
 t_stone = "100"
 t_title = "2 villagers"

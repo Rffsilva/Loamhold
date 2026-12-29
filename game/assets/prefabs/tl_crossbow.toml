@@ -1,0 +1,30 @@
+format = 1
+model = "093f9094bba1087d0ab1d950472aac9d"
+size = [
+    2,
+    12,
+    12,
+]
+solid = 21
+description = "a crossbow"
+source = "written in Clay (assets/clay/tl_crossbow.clay)"
+created = "2026-12-29T10:51:37Z"
+materials = [
+    [
+    3355,
+    11,
+],
+    [
+    3848,
+    10,
+],
+]
+
+[fine]
+model = "6df45e5bd65d5487c8e2a52f239359f1"
+size = [
+    5,
+    46,
+    46,
+]
+detail = 4

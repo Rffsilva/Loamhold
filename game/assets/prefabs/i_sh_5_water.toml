@@ -1,0 +1,25 @@
+format = 1
+model = "af15543c3bf7a9a90a75b71f7fe29750"
+size = [
+    16,
+    16,
+    1,
+]
+solid = 206
+description = ""
+source = "imported from i_sh_5_water.vox"
+created = "2026-12-29T13:03:34Z"
+materials = [
+    [
+    3900,
+    85,
+],
+    [
+    447,
+    62,
+],
+    [
+    3892,
+    59,
+],
+]

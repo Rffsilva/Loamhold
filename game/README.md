@@ -10,12 +10,14 @@ down for ore, and get home before dark.
 | W A S D, Space, Shift | Walk, jump, run |
 | Left click (hold) | Your tool: mine, hit, draw the bow, till |
 | Right click (hold) | The thing chosen on the bar: place, eat, throw, put on armour. Also opens things |
-| Tab | Change between your two tools |
+| G (or Tab) | Change between your two tools |
 | X | Bare hands, and back to the tool |
 | 1 to 9, wheel | Choose a thing on the bar; the number of a tool takes it in your hand |
 | 1 to 5, with a class weapon out | Its five skills |
+| V, with a mace out | Choose an element for each skill |
 | F, R | The suit you wear: its way of moving, and its one big move |
 | E | Inventory and crafting (Shift+click moves a stack quickly) |
+| T | The trees: your points, and what each boss asks |
 | Q | Drop one |
 | Esc | The pause menu: the keys, settings, main menu, save and quit |
 | F3 | The developer menu |
@@ -23,7 +25,7 @@ down for ore, and get home before dark.
 ## Tools: two at a time
 
 Beside the bar are two tool slots. Any pick, axe, shovel, sword, bow, hoe,
-maul or class weapon goes in them, two at most, and Tab changes which one is
+maul or class weapon goes in them, two at most, and G changes which one is
 out. The one that is out is how you play right now:
 
 - **No tool, or a tool to work with**: the bar is your nine things. The tool
@@ -98,8 +100,23 @@ near, and comes to you when you are close, unless your bag is full.
 F3, or the button in the pause menu. It is for trying things quickly: switch
 on no damage, flying, free crafting or no waiting between skills; take any
 item; go to any lair, city, ruin or kind of land; set the time and weather;
-wake a boss or call creatures; put on any suit; and see the numbers. What you
+wake a boss or call creatures; put on any suit; get points for the trees; and see the numbers. What you
 switch on goes off when you leave the world. What you take stays.
+
+## The trees
+
+There is no level. Each way of playing has a tree: **fighter**, **crafter**, **builder**
+and **explorer**. What you do fills the bar of the tree it belongs to, and a full bar
+is a point for that tree's choices (T). Being near a creature when it falls counts as
+much as striking it. Every tool belongs to a tree, and the bar at the bottom shows the
+tree of the tool that is out.
+
+Choices stand side by side in pairs: you go one way or the other. Taking the points
+back is free, at any time, and nothing you earned is ever lost. You can grow all the
+trees. The choices so far are examples; more will come.
+
+In a world from before the trees everyone starts over: levels, beaten bosses and suits
+are gone, while buildings, towns and what you carry stay.
 
 ## Your own town
 
@@ -114,44 +131,220 @@ list of the keys shows; F1 or "All keys" brings it back.
 | Left click | Choose a person (twice: everyone like them in view) or a building; on open ground: nobody |
 | Pull a box with the left button | Choose everyone in it (soldiers and villagers together: the soldiers) |
 | Shift + click or box | Add people, or take them out |
-| Right click | Send them: a tree, berry bush, boulder or gold to gather, a building to work on or mend, a farm, a raider to fight, or just there, in rows |
+| Right click (without pulling) | Send them: a tree, berry bush, boulder or gold to gather, a building to work on or mend, a place to work, a raider to fight, or just there, in rows |
 | Right click, with a hall or barracks chosen | Where its new people go |
-| W A S D, arrows, the edge of the screen, the middle button | Move the view |
+| Pull with the right button (or the middle one) | Take hold of the land and move the view with it |
+| W A S D, arrows, the edge of the screen | Move the view |
 | Wheel, Q, R | Change its height, turn it left and right |
 | Ctrl (or Cmd) + 1 to 9 | Make a group; 1 to 9 chooses it, twice goes there |
-| . (dot) | The next villager with nothing to do |
+| . (dot), or the orange button | Everybody with nothing to do; again: one after the other |
 | F / G | All soldiers / all villagers |
+| T | Where raiders are, or will come from |
 | Space / H | Go to those chosen / to the town center |
-| Z X C V B N M J K L | The slots at the bottom, from the left: build, hire, stop... |
+| Z X C V B N M J K L O P I U | The first 14 slots at the bottom, from the left: build, hire, stop... |
 | Delete, wait 2 seconds, Delete | Tear the chosen building down (or click its button twice) |
 | Esc | Cancel what you are placing, then choose nobody, then back to the table |
 | E | Back to the table |
 
+What you ordered stays drawn on the ground until it is built: blue while it
+waits, amber once somebody works on it. While you place a wall or a gate, the
+walls that stand shine white.
+
 What you are about to build shows as an outline under the mouse: green where
-it may stand, red where it may not (the panel says why). Shift puts down more
-than one. Pull a wall from where it starts to where it ends. A ring round
+it may stand, red where it may not (the panel says why, and a red ring shows what is
+in the way). The ground may be one block higher or lower than the building; trees,
+bushes and boulders are cleared, and the building moves up to 4 m aside to fit. Shift puts
+down more than one. Pull a wall from where it starts to where it ends. A ring round
 someone chosen is green, yellow or red by their health.
 
 Villagers have a tool for each kind of work and carry their load on their
-back. They carry 10 at a time to the town center or the nearest storehouse.
-Food, wood, stone and gold pay for people and buildings. Build: house (room
-for 5 people), farm (food that never runs out, 2 farmers), storehouse,
-barracks (war villagers), archery range (archer villagers), stone walls, gates
-(they shut when raiders are near) and watchtowers (they shoot by themselves).
-From the second night on raiders come for the town: they go for your people
-and break walls and buildings. Soldiers fight by themselves; "Guard me" makes
-them come along when you leave the table. At the town center you can also
-store what you carry, or take supplies out. A town holds 30 people and is
-there again when you come back.
+back. They carry 10 at a time to the town center or the nearest warehouse.
+Wheat, wood, stone and gold pay for people and buildings, later also planks, bread and tools. Under each good at the top stands
+what came in during the last minute, and how many of its places for workers are taken. Over
+each building stands how many of its workers are there: green when all are, amber when some
+are missing.
+From the second night on raiders come for the town (see "Soldiers and raids"). Soldiers fight by themselves; "Guard me" makes
+them come along when you leave the table. A town holds 80 villagers and 20 soldiers.
+
+### Ages
+
+A town begins as a settlement and grows through three more ages. The list at the left says what
+the next one needs; when all of it is green, press the button under it (or the arrow at the
+town center).
+
+| Age | Needs | Opens |
+|---|---|---|
+| Settlement | | House, farm, woodcutter camp, warehouse, market |
+| Village | 2 houses, a farm, a woodcutter camp, 8 villagers; 300 wheat, 250 wood | Mill, sawmill, quarry, gold mine, barracks (militia), archery range (slingers), well, wooden walls, gates and towers; level 2 |
+| Town | A mill, a sawmill, a quarry, 16 villagers; 300 wheat, 100 flour, 120 planks, 250 stone | Bakery, coal pit, the land's own building; swordsmen, archers, a stable, a station; walls half of stone |
+| City | A bakery, a coal pit, a barracks, 26 villagers; 150 bread, 250 planks, 500 stone, 300 gold | Smithy; knights, crossbowmen, lancers; stone walls; level 3 |
+
+### Levels and neighbours
+
+- A town has one of each workplace, so more goods come from upgrades: choose a building and press the
+  green arrow. Houses, warehouses, walls, gates and towers have no limit. Level 2 also costs planks, level 3 tools. Levels 2 and 3
+  give a workplace room for 8 and 12 villagers, a house for 8 and 12 people, a warehouse for 1000 and
+  1500 of each good, a barracks or range for 8 and 12 soldiers.
+- A house within 5 m of a workplace makes it 10% faster, a house of level 2 or 3 20% or 30%; that is
+  the most. Green lines show which buildings help each other while you place one or choose it.
+- Houses have wishes. For level 2 a house wants a well within 14 m; for level 3 also the market within 20 m, 25 bread and any treat in
+  the warehouses. Choose a house to read what it still wants.
+- Neighbours matter: a quarry, coal pit, gold mine or smithy within 5 m makes dust and noise, and that house helps workplaces only half as
+  much. A market within 10 m makes it help half as much again. When you place a house, blue lines show what it likes, red ones what it doesn't.
+- Wonders: a city of 40 villagers can build the one wonder of its land. It costs 600 planks, 900 stone, 500 gold, 200 tools and 200 bread, so
+  you need more warehouses first. Everyone who comes within 40 m has its gift for 2 hours, also after a fall: the Harvest Crown (plains)
+  heals slowly, the World Tree (forest) makes you run faster, the Sky Stair (mountains) softens blows, the Sun Pyramid (desert) makes you
+  hit harder, the Frost Star (snow) makes you jump higher. Visit them all before a big fight.
+- Trains: build a station in two towns (Town age, 120 planks and 120 stone each), choose one from above and click the rails. The line finds
+  its own way over hills and water, for 1 plank and 1 stone a metre, at most 900 m; a station has room for 4 lines. On the same panel you
+  set what the town sends: each click on a good changes how much of it stays. A train takes 120 of all goods together. Its treat goes from
+  the start, down to 100. Press E at the carriage to ride along, and E again to get off. Trains stop while nobody is in the world.
+- Rich ground: yellow rings show it while you place a farm, woodcutter camp, quarry or coal pit. A workplace on it is 25% faster.
+- At level 3 a workplace becomes one of two things: a larger crew (12 villagers), or masters: 8 villagers who are 35% faster. At a camp, farm or
+  quarry the masters are 15% faster and also bring planks, flour or coal. The choice stays.
+- About every second day something happens to a town you are near, from the Village age on, and you decide once: a cold night (hand out wood or
+  coal, or all work slower the next morning), a merchant with a treat from another land, or a sickness (feed people well, or wait it out).
+  Houses near a well are seldom sick. The card is in the view from above; without an answer in 4 minutes the second choice counts.
+- Villagers walk less when a warehouse is near their work.
+
+### A town in every land
+
+Each player can found one town in each kind of land: five in all. Craft another Town center and
+place it there. Each land has one building that stands nowhere else (4 villagers work in it, more when it is upgraded). It opens in the Town age:
+
+| Land | Building | Makes | While a town has some |
+|---|---|---|---|
+| Plains | Jam kitchen | Jam | Villagers carry 4 more each time |
+| Forest | Coffee garden | Coffee | Villagers work 20% faster |
+| Mountains | Tea terraces | Tea | Villagers build and mend half as fast again |
+| Desert | Date grove | Dates | Soldiers hit 25% harder |
+| Snow | Smokehouse | Smoked fish | Soldiers heal between fights |
+
+- A town uses up one of each treat a minute for every 10 people. It works in any town: trade some
+  at one town's market and put it in another's warehouse. You can also eat it.
+- A town with nobody near goes on. What it did is worked out each minute.
+
+### Soldiers and raids
+
+- A barracks keeps 5 soldiers who fight hand to hand, an archery range 5 who shoot. They fill up by
+  themselves, and who falls is replaced from the warehouses. The last 50 wheat stay with the villagers.
+  Set a smaller army in the panel.
+
+| Age | Barracks | Archery range | Stable |
+|---|---|---|---|
+| Village | Militia: 40 wheat, 20 wood | Slinger: 30 wheat, 10 stone | |
+| Town | Swordsman: 15 bread, 2 iron | Archer: 10 bread, 15 planks | Horseman: 15 bread, 10 planks, 1 horse |
+| City | Knight: 25 bread, 4 iron, 1 starstone | Crossbowman: 20 bread, 20 planks, 3 iron | Lancer: 25 bread, 4 iron, 1 horse |
+
+- They train the best soldiers the town can pay for. When a new age opens a better kind, the weakest go back in
+  one after the other and come out as the better one.
+- Nobody in a town makes iron or starstone: dig it, and put raw iron, ingots or starstone in a warehouse.
+- Roads: choose the road, press where it starts and pull to where it ends. It is there at once, for 1 stone a metre, and your
+  people walk 75% faster on it, so a short way between the warehouse and the workplaces pays off. Pull with Shift to take one away.
+- A stable keeps 4 riders, who see raiders from far and are soon there. Each needs a horse. Wild horses graze outside: right click one
+  with wheat, and it follows you. Lead it to the stable. Two horses or more in a stable have a foal every 4 minutes, up to 12.
+- Walls, gates and watchtowers are of wood in the Village age, half of stone in the Town age and of stone in the City age.
+  What stands stays as it is: choose a piece to make it better, or press "Better walls everywhere".
+  A wall costs 2 wood, or 1 wood and 2 stone, or 4 stone a metre. You may build as many as you like.
+- Soldiers live in their barracks and take no room in the houses.
+- Raids come out of the void. At dusk the air tears somewhere outside the town: you hear it, a line says on which
+  side and how many will come, and an arrow on the land points there. At nightfall the gate opens. Press T to look at it.
+- Thieves run for the warehouses, take up to 45 of one good and carry it back through the gate. Fighters go for your people,
+  from the Village age shooters shoot at them and at towers, and from the Town age breakers tear down walls. Bring a thief down before it is through and its load comes back; the last 100 of each good are safe.
+- Villagers and foot soldiers who fall while the gate is open get up after 10 seconds and fight for the void. Break the gate in time and they rest.
+- When no thief is left the fighters go home too. Break the gate and it gives back everything that went through it.
+- The bigger the town and the fuller its warehouses, the more of them come: up to 20, and stronger in every age.
+  T says how many a raid would bring now. More friends at home bring more raiders too.
+- A town far from everyone is raided too, and you get word of it. While the world is closed
+  at most 3 raids come, and at least 3 villagers are left to start again.
+
+### The market
+
+Build a market (80 wood) and press E at its stall: it trades the town's goods for things you can use.
+Every age adds better ones, and the next age's are shown grey.
+
+| Age | Trades |
+|---|---|
+| Settlement | Porridge, logs, stone, arrows, and any treat the town has |
+| Village | Flat bread, planks, bricks, gold nuggets |
+| Town | Bread, coal, glass |
+| City | Harvest pie (feeds 90 and heals), iron ingots, glow tonic |
+
+### Lending a hand
+
+Every workplace has a post with a green cross. Press E there to do a round of the work yourself:
+cut the wheat and bind it, split logs, drive wedges into the stone, turn the mill wheel, saw, knead
+and bake, hammer iron, wash gold, pick coffee. A round brings goods at once, everyone who works there is
+half as fast again for a minute, and it counts for the builder's tree. The mill, sawmill, bakery and smithy first
+want a sack: fetch it with E at a warehouse, or where the goods are made, and carry it over.
+
+### A town that runs itself
+
+| Building | Makes | Cost |
+|---|---|---|
+| Farm | Wheat | 60 wood |
+| Woodcutter camp | Wood | 60 wood |
+| Quarry | Stone | 100 wood |
+| Gold mine | Gold, until its rocks are empty | 120 wood |
+| Mill | 1 flour of 2 wheat | 120 wood, 40 stone |
+| Sawmill | 1 plank of 2 wood | 120 wood |
+| Coal pit | Coal | 60 planks, 60 stone |
+| Bakery | 1 bread of 1 flour | 70 planks, 80 stone |
+| Smithy | 1 tools of 2 coal and 1 plank | 100 planks, 150 stone |
+
+- A gold mine stands on gold rocks: yellow rings show where some are while you place it. A whole patch
+  holds 700 gold for a mine. Gathering gold by hand is very slow.
+- Mills, sawmills and bakeries leave the last 60 wheat and 60 wood alone.
+- Each has places for 3 or 4 villagers, more when it is upgraded. Whoever has nothing to do builds what is
+  waiting, takes a free place where the town has least, or mends what is broken.
+  Those you send somewhere yourself stay with it; "Stop and wait" keeps them out of it.
+- What they make goes to the town center and the warehouses, without end, until those
+  are full. The hall holds 500 of each good and every warehouse 500 more.
+- Press E in a warehouse to put in what you carry.
+- Everyone in the world runs the towns and trades there. A friend's town goes on
+  while they are away.
+- Choose a building to set how many work there, or to have its good made half as fast
+  again for 3 minutes, for 40 wheat. That is for whoever is there to look after the town.
+- When everybody has left the world, the towns go on making goods until the warehouses are full, and
+  you are told what came in. This counts as long as the game or the server runs; the time
+  after you quit the game on your own computer does not count yet.
+
+## The void
+
+The void is a dying world with nothing left, so it comes for ours. At night the air tears: you hear it from far off, and
+the line at the top says which way. Twenty seconds later a gate stands there, and its thieves run for whatever they can
+carry: things left lying about, animals, ripe wheat, or a handful out of your bag. Fighters guard them.
+
+Beat everything that came out and the gate closes. Or strike the gate itself until it breaks: it throws back all it took.
+Leave it alone and it goes home fed, and the next one near there is bigger. No gate opens near a lantern, and a peaceful
+world has none.
+
+Deep caves have old rifts, small and always open, and what prowls down there comes out of them. Find the rift and break
+it, and that cave is safe for good.
+
+Where the void comes from is told by the pages of an old diary. One lies in the chest of each ruin, one in each dead
+city, and the last somewhere you will know when you get there. Esc, then "Pages", to read them again.
+
+## When you fall
+
+You wake at your nearest town, and where you fell your after-image gets up: yourself, gone over to the void, with your
+armour, your best weapon and all your things. It is weaker than you were and stays near that place; the line at the
+top right says where. Beat it and everything comes back to you. In a peaceful world your things wait in a satchel instead.
 
 ## Biome bosses
 
 Five lairs stand around the world, each in its own kind of land (the game
 asks the world where its plains, forest, mountains, desert and tundra are). The top-right line points to the nearest lair you
-have not beaten. Right click the altar in the middle to wake its boss. They
-are made for four players: one to hold the boss (a warrior, paladin, death
-knight, demon hunter, druid or monk weapon draws its eye), one to heal, two
-to hit hard.
+have not beaten. A boss sleeps until its land's four tasks are done, one from each
+tree: beat creatures there, dig, build, and find its dead city. Friends share them
+out; alone you do a little of each. T, then "Lands and suits", shows what is left.
+
+Then right click the altar in the middle. The arena closes around whoever stands
+in it, and the boss is as strong as they are many: 4,000 or so health for each of
+you, whether you are one, three or eight. If a friend stands outside, the altar
+tells you first. A warrior, paladin, death knight, demon hunter, druid or monk weapon
+draws the boss's eye away from the others. Whoever falls waits outside for the end.
+A beaten boss opens its two suits for everyone in the world:
 
 | Boss | Lair | What to watch for |
 |---|---|---|
@@ -163,12 +356,12 @@ to hit hard.
 | The Loam Heart | Far north | The last one: every trick above. Wakes only for someone who beat the other five |
 
 Rings on the ground warn where a blow lands; those blows go straight
-through armour, so step out. In a lair a fall costs nothing: your things stay
-with you, run back. If everyone is down for six seconds the boss goes home
+through armour, so step out. In a lair a fall costs nothing: your things
+stay with you. If everyone is down for six seconds the boss goes home
 and heals. After five minutes (seven for the Loam Heart) it rages and hits
 three times as hard. Beating one gives everyone there its trophy the first
 time (a crown, mantle, greaves or treads that turn blows aside, Rimefang, and
-Loamsong from the Loam Heart), and gold, starstone and glowshards every time.
+the core of the Loam from the Loam Heart, for the best mace), and gold, starstone and glowshards every time.
 
 In a world other than the first, the lairs and cities stand elsewhere: the
 top-right line shows the way.
@@ -217,8 +410,8 @@ A suit covers your armour, which goes on protecting you; an animal shape hides b
 
 ## Suits
 
-Twelve suits, each another way to get around. Press E and click one in the
-row at the top; click it again to take it off. Falls never hurt in a suit, and
+Twelve suits, each another way to get around. Each boss opens two of them. Press E
+and click one in the row at the top; click it again to take it off. Falls never hurt in a suit, and
 tools, blocks, class weapons and armour work as before. Point at a suit to read it.
 
 Every suit is worked with the same two keys, from the ground or in the air:
@@ -240,6 +433,17 @@ and Shift always runs; in some suits you jump higher or run faster.
 | Jackspring | Spring up, three more times in the air, or kick off a wall. Hold F: bounce higher each time | R in the air: stomp, and bounce off it |
 | Linesman | Shoot a line up to 80 m and ride it. Hang there, shoot the next | Let go and leap on |
 
+## The fighting simulator
+
+"Fighting simulator" on the main menu: pick a class and step into a ring made for trying it. Nothing there is saved or lost.
+
+- Bells (right click): **Enemies** calls two void fighters and a shooter, again and again if you like. **Boss** calls one of
+  the six bosses, another each time. **Allies** calls three who play other classes; only you can heal them. **Quiet**
+  sends everyone away and makes you as good as new.
+- Practice dummies on the right, hurt dummies to heal on the left. The top right says how much damage you do a second.
+- Behind the bells floats the weapon of every class: right click changes class. You carry two, G changes between them.
+- 60 points for the fighter's tree (T) are yours to try.
+
 ## Class weapons
 
 With bare hands or a tool to work with the game plays as above. The Hall of Oaths
@@ -250,7 +454,7 @@ right click. While you hold one:
 |---|---|
 | 1 to 5 | The five skills of its class |
 | Left click (hold) | Its plain strike |
-| Tab, or X | Your other tool, or bare hands |
+| G, or X | Your other tool, or bare hands |
 | E | The inventory shows the skills: point at one to read it |
 
 The practice dummies cannot die; the bell calls three waves of creatures.
@@ -262,7 +466,7 @@ The practice dummies cannot die; the bell calls three waves of creatures.
 | Hunter | Farwind | Deadeye Shot | Fan of Arrows | Frost Snare | Leap Away | Call of the Wild |
 | Rogue | Quiet Twins | Twin Fangs | Shadowstep | Vanish | Smoke Bomb | Storm of Knives |
 | Priest | Vesper | Whispered Pain | Renewal | Word of Warding | Night Terror | Starfire Lance |
-| Shaman | Skybreaker | Forked Lightning | Molten Burst | Spring Totem | Earthshaker | Spirit Wolf |
+| Shaman | Mace | Hurl Element | Call Element | Summon Totem | Imbue Weapon | Avatar of the Elements |
 | Mage | Everprism | Fireball | Frost Ring | Blink | Frost Barrier | Falling Star |
 | Warlock | Hollow Lantern | Creeping Blight | Ruin Bolt | Drink Life | Bind Imp | Night Gate |
 | Monk | Stillwater | Hundred Palms | Tumble | Low Sweep | Mountain Tea | Skyward Kick |
@@ -270,6 +474,29 @@ The practice dummies cannot die; the bell calls three waves of creatures.
 | Demon Hunter | Duskfangs | Glaive Toss | Ember Rush | Searing Gaze | Torn Wings | Inner Demon |
 | Death Knight | Gravetide | Grave Strike | Cold Grasp | Defiled Ground | Raise the Fallen | Bone Ward |
 | Evoker | Emberheart | Living Flame | Dragonbreath | Deep Flight | Verdant Bloom | Wing Buffet |
+
+### The shaman
+
+The first class of the new system. Each of the five skills comes in fire, water, earth and
+air: press V with the mace out (or click a skill in the inventory) and pick one for each. The
+bar shows every skill in the color of its element.
+
+| Skill | Fire | Water | Earth | Air |
+|---|---|---|---|---|
+| Hurl Element | Big damage, then it burns | A bubble that hurts foes and heals friends | A rock that stuns | Lightning that jumps on |
+| Call Element | A volcano | Rain that heals and hurts | Stones that shield friends | Lightning that throws foes back |
+| Summon Totem | Shoots | Heals who is hurt the most | Drums: strikes and skills are faster | Pulls in foes' shots |
+| Imbue Weapon | The slam explodes | The slam heals | A stone blocks a blow, then bursts | A wave of air, 12 m far |
+| Avatar | A firestorm | A healing vortex | Skin of rock, foes go for you | Very fast, with lightning |
+
+- Left click is a quick blow, right click a slam that changes with the element in the mace.
+- An avatar lasts 15 seconds: the other four skills turn to its element and are ready at once.
+- **Critical blows.** The mace glows brighter with each blow that is not critical, and the next
+  one is likelier to be. A critical blow uses the glow up. It never takes more than ten.
+- **Better maces** are made at a workbench from the one before: wood, stone, iron, glowshard,
+  starstone, heart. From glowshard on it takes points earned in the crafter's tree, yours or a friend's.
+- **Stats** are in the fighter's tree: Strength (clicks), Agility (critical blows), Intelligence
+  (skills and healing) and Spirit (skills are ready sooner).
 
 ## Sounds
 

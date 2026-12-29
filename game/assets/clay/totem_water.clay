@@ -1,0 +1,18 @@
+model totem_water "a totem of water"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color wood #8a5230
+color dark #643a22
+color bone #efe6cf
+color el #4aa8ff glow=0.7
+box at=0,0.08,0 size=0.42,0.16,0.42 color=dark
+box at=0,0.42,0 size=0.32,0.52,0.32 color=wood
+box at=0,0.70,0 size=0.38,0.06,0.38 color=dark
+box at=0,1.0,0 size=0.34,0.52,0.34 color=wood
+box at=0,1.28,0 size=0.40,0.06,0.40 color=dark
+box at=0.165,1.08,0.08 size=0.03,0.08,0.09 pair color=el
+box at=0.165,0.92,0 size=0.03,0.07,0.22 color=bone
+box at=0.155,0.52,0.07 size=0.03,0.07,0.07 pair color=el
+box at=0.18,0.38,0 size=0.06,0.16,0.08 color=dark
+box at=0,1.02,0.26 size=0.1,0.24,0.18 pair color=dark
+ball at=0,1.48,0 size=0.3 color=el
+hull 0.09,1.55,0.09 -0.09,1.55,0.09 0.09,1.55,-0.09 -0.09,1.55,-0.09 0,1.78,0 color=el

@@ -1,0 +1,14 @@
+model volcano "a small volcano with lava in its crater"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color dark #5c6876
+color stone #3f464e
+color lava #ff8a30 glow=1
+color core #ffcc40 glow=1
+cyl 0,0,0 0,0.75,0 r=0.95,0.36 sides=9 color=stone
+cyl 0,0.7,0 0,0.78,0 r=0.4 sides=9 color=dark
+cyl 0,0.72,0 0,0.8,0 r=0.28 sides=9 color=lava
+cyl 0,0.76,0 0,0.82,0 r=0.15 color=core
+hull 0.330,0.8,0.000 0.330,0.76,0.090 0.330,0.76,-0.090 1.000,0.0,0.130 1.000,0.0,-0.130 1.030,0.07,0.000 color=lava
+hull -0.149,0.8,0.294 -0.229,0.76,0.253 -0.068,0.76,0.334 -0.566,0.0,0.832 -0.334,0.0,0.949 -0.464,0.07,0.917 color=lava
+hull -0.099,0.8,-0.314 -0.014,0.76,-0.341 -0.184,0.76,-0.286 -0.176,0.0,-0.989 -0.423,0.0,-0.911 -0.309,0.07,-0.978 color=lava
+hull 0.182,0.8,0.274 0.107,0.76,0.323 0.256,0.76,0.224 0.442,0.0,0.901 0.658,0.0,0.758 0.567,0.07,0.855 color=lava

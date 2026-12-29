@@ -4,6 +4,7 @@
 local kit = require("kit/core")
 local health = require("kit/health")
 local moves = require("moves")
+local combat = require("combat")
 local M = {}
 
 local host = {} -- see M.setup
@@ -130,6 +131,7 @@ kit.on("damage", function(id, amount, by, left)
     local far = math.max(0.1, math.sqrt(dx * dx + dz * dz))
     d.at = { x = e.pos.x + dx / far * 0.4, y = e.pos.y + math.min(1.3, (e.size and e.size.y or 1.4) * 0.55), z = e.pos.z + dz / far * 0.4 }
     d.dead = left <= 0
+    d.crit = d.crit or combat.critical
     show_foe(by, e, left)
 end)
 
@@ -141,9 +143,9 @@ game.every(0.12, function()
         dealt[key] = nil
         if d.n >= 0.5 and game.entity(d.p) then
             local n = math.floor(d.n + 0.5)
-            game.float_text({ x = d.at.x + (game.random() - 0.5) * 0.5, y = d.at.y, z = d.at.z + (game.random() - 0.5) * 0.5 }, tostring(n), {
-                player = d.p, height = 0, seconds = if d.dead then 1.1 else 0.8, rise = 0.8,
-                size = if d.dead then 40 elseif n >= 25 then 34 else 27, color = if d.dead then "#ffd45a" elseif n >= 25 then "#ffb03a" else "#ffffff",
+            game.float_text({ x = d.at.x + (game.random() - 0.5) * 0.5, y = d.at.y, z = d.at.z + (game.random() - 0.5) * 0.5 }, tostring(n) .. (if d.crit then "!" else ""), {
+                player = d.p, height = 0, seconds = if d.dead or d.crit then 1.1 else 0.8, rise = 0.8,
+                size = if d.crit then 52 elseif d.dead then 40 elseif n >= 25 then 34 else 27, color = if d.crit then "#ffe45a" elseif d.dead then "#ffd45a" elseif n >= 25 then "#ffb03a" else "#ffffff",
             })
             if d.dead then
                 game.flare("lh_down", d.at, { player = d.p })
@@ -158,11 +160,11 @@ function M.landed(p, point, heavy)
     game.shake(p, if heavy then 0.45 else 0.18, if heavy then 0.2 else 0.1)
 end
 
--- Experience, where it was earned.
-function M.earned(p, n, pos)
+-- What a tree grew by, where it was earned.
+function M.earned(p, n, tree, pos)
     local e = pos or game.entity(p) and game.entity(p).pos
     if e then
-        game.float_text({ x = e.x, y = e.y + 1, z = e.z }, "+" .. n .. " xp", { player = p, height = 0, seconds = 1.4, rise = 0.7, size = 22, color = "#9be86a" })
+        game.float_text({ x = e.x, y = e.y + 1, z = e.z }, "+" .. n .. " " .. tree.name, { player = p, height = 0, seconds = 1.4, rise = 0.7, size = 22, color = tree.color })
     end
 end
 
@@ -182,7 +184,7 @@ end
 
 ---------------------------------------------------------------- things on the ground
 
-local RARE = { glowshard = "#7fe8ff", starstone = "#c99bff", gold = "#ffd23a", tonic = "#ff8fb0", ingot = "#dfe6ee", raw_iron = "#e8b48c", heartstone = "#ff6a8a" }
+local RARE = { glowshard = "#7fe8ff", starstone = "#c99bff", gold = "#ffd23a", tonic = "#ff8fb0", ingot = "#dfe6ee", raw_iron = "#e8b48c", heartstone = "#ff6a8a", loam_core = "#ffb04a" }
 
 -- A soft light under what was dropped, coloured for what is worth more.
 function M.glow(id, item)

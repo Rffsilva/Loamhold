@@ -1,0 +1,11 @@
+model work_post "a post with a board and a hanging glove: lend a hand here"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color wood #7d5530
+color board #e2b878
+color mark #4f6a30
+box at=0,0.7,0 size=0.12,1.4,0.12 color=wood
+box at=0,1.15,0 size=0.2,0.5,0.8 color=board
+box at=0.11,1.15,0 size=0.03,0.3,0.1 color=mark
+box at=0.11,1.15,0 size=0.03,0.1,0.3 color=mark
+box at=-0.11,1.15,0 size=0.03,0.3,0.1 color=mark
+box at=-0.11,1.15,0 size=0.03,0.1,0.3 color=mark

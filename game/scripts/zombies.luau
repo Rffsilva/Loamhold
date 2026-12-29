@@ -423,6 +423,7 @@ local function spit(z, e)
     })
     if id then
         spat[id] = z.k.damage
+        C.hostile[id] = true
         sound.at("zombie_spit", from, 0.25)
     end
 end
@@ -503,9 +504,12 @@ local function think(z, now, players)
         return
     end
     local near, d2 = nil, math.huge
+    local taunted = C.taunted(z.id)
     for _, p in players do
         local d = (p.pos.x - z.x) ^ 2 + (p.pos.z - z.z) ^ 2 + ((p.pos.y - z.y) * 1.5) ^ 2
-        if d < d2 and not game.hidden(p.id) then
+        if taunted and p.id ~= taunted then
+            continue
+        elseif d < d2 and not game.hidden(p.id) then
             near, d2 = p, d
         end
     end

@@ -1,0 +1,10 @@
+model ld_fish "a pack with two smoked fish"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color pack #5f4630
+color a #c98a45
+color b #8a5526
+box at=0,0,0 size=0.24,0.3,0.4 round=0.03 color=pack
+ball at=0,0.24,0.08 size=0.1,0.34,0.14 color=a
+box at=0,0.42,0.08 size=0.04,0.08,0.16 color=b
+ball at=0.02,0.22,-0.1 size=0.1,0.32,0.14 color=a
+box at=0.02,0.39,-0.1 size=0.04,0.08,0.16 color=b

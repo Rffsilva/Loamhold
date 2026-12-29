@@ -1,0 +1,38 @@
+format = 1
+model = "4a9bf5d0c7b3354207d0448780b472ad"
+size = [
+    54,
+    37,
+    24,
+]
+solid = 17010
+description = "a small steam engine"
+source = "written in Clay (assets/clay/tn_loco.clay)"
+created = "2026-12-29T12:10:23Z"
+materials = [
+    [
+    3889,
+    6698,
+],
+    [
+    3888,
+    4746,
+],
+    [
+    3887,
+    4634,
+],
+    [
+    3857,
+    932,
+],
+]
+
+[fine]
+model = "8eef4a580e891b021c43cab7fd4bd219"
+size = [
+    215,
+    147,
+    96,
+]
+detail = 4

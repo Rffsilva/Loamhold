@@ -1,0 +1,30 @@
+format = 1
+model = "784f20b960d3adcb9117f1822f840b99"
+size = [
+    12,
+    17,
+    13,
+]
+solid = 1221
+description = "a brick oven with a loaf"
+source = "written in Clay (assets/clay/i_t_bakery.clay)"
+created = "2026-12-29T10:25:01Z"
+materials = [
+    [
+    3851,
+    1139,
+],
+    [
+    3852,
+    82,
+],
+]
+
+[fine]
+model = "7f6f15a71e831e94544a78d6acee34fe"
+size = [
+    47,
+    65,
+    52,
+]
+detail = 4

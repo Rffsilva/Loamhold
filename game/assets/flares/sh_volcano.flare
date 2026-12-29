@@ -1,0 +1,11 @@
+flare sh_volcano "lava bubbles out of a small volcano and lies round it"
+loop 1.6
+color main #ff7a1e
+color core #ffe27a
+color edge #b02408
+color dust #4a3f3c
+at 0-1.6 crust pos=0,0.05,0 size=8.6 cells=30 width=0.22 rough=0.12 flow=0.25 color=#2c2422 core=#ff9a30 edge=#c8280a
+at 0-1.6 flame rate=9 pos=0,0.75,0 area=0.2 within=floor size=0.35..0.6>0.1 stretch=1.6>2.4 rough=0.7 life=0.35..0.6 eaten=0>0.1>1 flow=2
+at 0-1.6 spark rate=14 pos=0,0.9,0 dir=up spread=38 speed=4..7 rise=-10 size=0.14>0.05 life=0.7..1.1 color=core>main>edge lands
+at 0-1.6 flame rate=12 pos=0,0.05,0 area=3.8 within=floor size=0.2..0.4>0.08 stretch=1.4>2.2 rough=0.7 life=0.3..0.55 eaten=0>0.1>1
+at 0-1.6 smoke rate=2 pos=0,1.2,0 dir=up speed=1..1.6 size=0.4>1.1 life=0.9..1.4 color=dust core=#6b5a52 edge=#2a2321 fade=0.7>0

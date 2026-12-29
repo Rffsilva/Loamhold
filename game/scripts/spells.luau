@@ -1,4 +1,4 @@
--- What the sixty-five class skills do, and the bar that shows them.
+-- What the class skills do (the shaman's are in shaman.luau), and the bar that shows them.
 -- world: none
 --
 -- A spell is fn(c) with c = { p, e, pos, aim, eye, me }: it returns nothing
@@ -13,6 +13,7 @@ local moves = require("moves")
 local aiming = require("aim")
 local flair = require("flair")
 local city = require("city")
+local shaman = require("shaman")
 
 local M = {}
 local S = {}
@@ -361,79 +362,13 @@ S.priest = {
 
 ---------------------------------------------------------------- shaman
 
-S.shaman = {
-    function(c)
-        local id, e, no = aimed(c, 22)
-        if not id then
-            return no
-        end
-        play("sk_shaman_1", c.pos, 0.25)
-        local from, done = hand(c), {}
-        local amount = 30
-        for _ = 1, 4 do
-            done[id] = true
-            local pos = at(e)
-            beam("storm_trail", from, pos, 0.6)
-            C.hurt(c.p, id, amount, "storm_burst")
-            from, amount = pos, amount * 0.8
-            id = nil
-            for _, other in C.around(e.pos, 8) do
-                if not done[other] then
-                    id, e = other, game.entity(other)
-                    break
-                end
-            end
-            if not id then
-                break
-            end
-        end
-    end,
-    function(c)
-        play("sk_shaman_2", c.pos, 0.23)
-        bolt(c, { speed = 24, gravity = 4, model = "p_fire", trail = "fire_trail", fx = "fire_burst" }, function(id, pos)
-            play("fire_hit", pos, 0.22)
-            if id then
-                C.dot(c.p, id, "molten", 20, 5, "fire_hit")
-                C.hurt(c.p, id, 34)
-            end
-        end)
-    end,
-    function(c)
-        local spot = C.beyond(c.pos, c.aim, 2) or c.pos
-        local y = game.ground(spot.x, spot.z)
-        local pos = { x = spot.x, y = if y and math.abs(y - spot.y) < 2 then y else spot.y, z = spot.z }
-        local totem = game.spawn({ kind = "totem", pos = pos, model = "totem" })
-        play("sk_shaman_3", pos, 0.25)
-        C.zone({ pos = pos, radius = 6, seconds = 12, every = 1, fx = "jade_hit", tick = function()
-            for _, q in kit.players() do
-                if kit.dist(q.pos, pos) < 6.5 then
-                    health.heal(q.id, 5 * C.power(c.p))
-                end
-            end
-            flair.effect("jade_burst", { x = pos.x, y = pos.y + 1.3, z = pos.z })
-        end, on_end = function()
-            if game.entity(totem) then
-                game.effect("poof", pos)
-                game.remove(totem)
-            end
-        end })
-    end,
-    function(c)
-        play("sk_shaman_4", c.pos, 0.32)
-        ring("dust", c.pos, 2, 10)
-        ring("earth_burst", c.pos, 4.5, 16)
-        for _, id in C.around(c.pos, 6.5) do
-            C.throw(id, c.pos, 4, 7)
-            C.stun(id, 2)
-            C.hurt(c.p, id, 24, "earth_burst")
-        end
-    end,
-    function(c)
-        play("wolf_howl", c.pos, 0.12)
-        flair.effect("storm_burst", at(c.e))
-        C.buff(c.p, "wolf", 8, { label = "Spirit Wolf", speed = 1.6, jump = 1.8, rig = "wolf" })
-    end,
-}
+-- One of the new classes: its skills have a version for each element (shaman.luau).
+S.shaman = {}
+for k = 1, 5 do
+    S.shaman[k] = function(c)
+        return shaman.SKILLS[k][shaman.element(c.p, k)].cast(c)
+    end
+end
 
 ---------------------------------------------------------------- mage
 
@@ -926,6 +861,19 @@ local function book(p)
 end
 
 M.book = book -- for the developer menu: no cooldowns
+M.SKILLS = S -- for the allies of the fighting simulator (arena.luau)
+
+-- Under what a skill's cooldown is kept. The two weapons someone carries share one
+-- ultimate (the fifth skill of the new classes): changing weapon doesn't give a second.
+local function key_of(c, k)
+    return if c.new and k == 5 then "ultimate" else c.id .. k
+end
+
+shaman.setup({ ready = function(p)
+    for k = 1, 4 do
+        book(p).ready["shaman" .. k] = nil
+    end
+end })
 
 function M.class_of(p)
     return books[p] and books[p].class
@@ -952,7 +900,8 @@ local function text_of(p)
         elseif b.charges then
             s ..= " x" .. b.charges
         else
-            s ..= " " .. math.ceil(b.ends - now) .. "s"
+            local left = b.ends - now
+            s ..= " " .. (if left > 120 then math.ceil(left / 60) .. " min" else math.ceil(left) .. "s")
         end
         table.insert(out, s)
     end
@@ -990,26 +939,37 @@ function M.show(p)
     local b = book(p)
     local c = b.class
     if not c then
-        for _, key in { "k1", "k2", "k3", "k4", "k5", "cls", "pow", "pow_c", "pow_t", "foe", "foe_hp" } do
+        shaman.glow(p, false)
+        for _, key in { "k1", "k2", "k3", "k4", "k5", "k1_c", "k2_c", "k3_c", "k4_c", "k5_c", "elements", "cls", "pow", "pow_c", "pow_t", "foe", "foe_hp" } do
             game.ui_set(p, key, nil)
         end
         game.ui_set(p, "buffs", text_of(p))
         return
     end
     local now, pool = game.time(), b.pools[c.id] or 0
+    if c.new then
+        local chance = C.crit_chance(p)
+        pool = 100 * chance
+        shaman.glow(p, C.shape(p) == nil)
+    end
+    game.ui_set(p, "elements", c.new)
     for k, s in c.skills do
-        local key = c.id .. k
+        local key = key_of(c, k)
+        if c.new then
+            s = setmetatable(shaman.view(p, k), { __index = s })
+        end
+        game.ui_set(p, "k" .. k .. "_c", s.colour or "#3A3A44B0")
         local left = math.max(0, (b.ready[key] or 0) - now)
         game.ui_set(p, "k" .. k, {
             icon = s.icon, count = if left > 0.2 then math.ceil(left) else nil,
             left = if left > 0.2 then 1 - left / (b.full[key] or s.cd) else nil,
-            dim = left > 0.2 or pool < s.cost, tip = s.name .. "\n" .. s.tip,
+            dim = left > 0.2 or pool < s.cost, on = s.on, tip = s.name .. "\n" .. s.tip .. (if c.new then "\nClick or V: choose the element" else ""),
         })
     end
     game.ui_set(p, "cls", c.name)
     game.ui_set(p, "pow", math.floor(pool))
     game.ui_set(p, "pow_c", c.power.colour)
-    game.ui_set(p, "pow_t", c.power.name .. " " .. math.floor(pool))
+    game.ui_set(p, "pow_t", c.power.name .. " " .. math.floor(pool) .. (if c.new then "%" else ""))
     game.ui_set(p, "buffs", text_of(p))
     show_target(p)
 end
@@ -1018,6 +978,7 @@ end
 function M.wield(p, item)
     local b = book(p)
     local c = item and classes.BY_WEAPON[item] or nil
+    C.of(p).weapon = item
     if b.class == c then
         return
     end
@@ -1049,7 +1010,7 @@ local ACTS = {
     hunter = { "shoot", "shoot", "shoot", "use", false, "call" },
     rogue = { "twin", "twin", false, "use", "use", "spin" },
     priest = { "cast", "cast", "call", "call", "call", "cast" },
-    shaman = { "slash", "cast", "cast", "slam", "slam", false },
+    shaman = { "slash" }, -- (the rest is in shaman.luau)
     mage = { "cast", "cast", "slam", false, "call", "call" },
     warlock = { "cast", "cast", "cast", "cast", "call", "call" },
     monk = { "staff", "palms", false, "spin", "eat", "thrust" },
@@ -1068,7 +1029,7 @@ local WRECK = {
     hunter = { { 1.2, 90, 0.2, "aim" }, false, false, false, false },
     rogue = { { 1.2, 60, 0.2, "aim" }, false, false, false, { 2.4, 45, 0.3, "self" } },
     priest = { false, false, false, false, { 2.2, 130, 0.3, "aim" } },
-    shaman = { { 1.8, 90, 0.1, "aim" }, { 2.4, 120, 0.3, "aim" }, false, { 5, 110, 0.5, "self" }, false },
+    shaman = { { 2, 100, 0.2, "aim" }, { 5, 90, 0.5, "self" }, false, false, false },
     mage = { { 2.4, 120, 0, "bolt" }, false, false, false, { 4.6, 320, 1.1, "aim" } },
     warlock = { false, { 2.6, 150, 0, "bolt" }, false, false, false },
     monk = { { 1.6, 90, 0.3, "aim" }, false, { 2, 40, 0.2, "self" }, false, { 1.8, 110, 0.3, "aim" } },
@@ -1123,11 +1084,14 @@ function M.cast(p, k, aim, eye)
     if not s or not e then
         return nil
     end
-    local now, key = game.time(), c.id .. k
+    local now, key = game.time(), key_of(c, k)
     if now < b.gcd or C.of(p).dash then
         return nil
     end
     local left = (b.ready[key] or 0) - now
+    if c.new then
+        s = setmetatable(shaman.view(p, k), { __index = s })
+    end
     if left > 0 then
         return nil, s.name .. ": ready in " .. math.ceil(left) .. " s"
     end
@@ -1137,6 +1101,7 @@ function M.cast(p, k, aim, eye)
     end
     local me = C.of(p)
     me.channel = nil
+    local act = if c.new then shaman.SKILLS[k][shaman.element(p, k)].act else ACTS[c.id][k + 1]
     local why, cd = S[c.id][k]({ p = p, e = e, pos = e.pos, aim = aim, eye = eye, me = me })
     local spent = false
     if why then
@@ -1149,15 +1114,16 @@ function M.cast(p, k, aim, eye)
         cd = nil
     end
     b.pools[c.id] = math.max(0, (b.pools[c.id] or 0) - s.cost)
-    b.ready[key], b.full[key] = now + (cd or s.cd), cd or s.cd
+    cd = cd or (if c.new then shaman.cooldown(p, s.cd) else s.cd)
+    b.ready[key], b.full[key] = now + cd, cd
     b.gcd = now + 0.4
     b.fought = now
     if not spent then
         wreck(p, c.id, k, aim, eye, e.pos)
     end
     game.swing(p)
-    moves.act(p, ACTS[c.id][k + 1])
-    game.track("cast_" .. key, p)
+    moves.act(p, act)
+    game.track("cast_" .. c.id .. k, p)
     M.show(p)
     return s.name
 end
@@ -1172,7 +1138,7 @@ function M.strike(p, aim, eye)
     end
     local shape = C.shape(p)
     local k = if shape then shape.claws else c.strike
-    b.next = now + k.every
+    b.next = now + k.every / C.haste(p)
     game.swing(p)
     local how = ACTS[c.id][1]
     b.back = not b.back
@@ -1195,7 +1161,11 @@ function M.strike(p, aim, eye)
         if k.bleed then
             C.dot(p, id, "claws", k.bleed, 3, "blood_hit")
         end
-        C.hurt(p, id, k.damage, k.fx .. "_hit")
+        if c.new and not shape then
+            shaman.strike(p, id, k.damage)
+        else
+            C.hurt(p, id, k.damage, k.fx .. "_hit")
+        end
         M.gain(p, 12)
     elseif city.at(e.pos.x, e.pos.z, 4) then
         -- no one there: the wall takes it
@@ -1206,12 +1176,34 @@ function M.strike(p, aim, eye)
     end
 end
 
+-- Right click: the unique blow of the new classes. False when the weapon in the hand has none.
+function M.second(p, aim, eye)
+    local b = book(p)
+    local c, e = b.class, game.entity(p)
+    if not c or not c.new or not e then
+        return false
+    end
+    local now = game.time()
+    if now < (b.second or 0) or now < b.gcd or C.of(p).dash or C.shape(p) then
+        return true
+    end
+    local clip, every = shaman.second({ p = p, e = e, pos = e.pos, aim = aim, eye = eye, me = C.of(p) })
+    b.second = now + every / C.haste(p)
+    b.next = math.max(b.next or 0, now + 0.5)
+    b.fought = now
+    game.swing(p)
+    moves.act(p, clip)
+    M.show(p)
+    return true
+end
+
 function M.forget(p)
     local m = C.of(p)
     if m.pet and game.entity(m.pet) then
         game.remove(m.pet)
     end
     books[p] = nil
+    shaman.reset(p)
     C.forget(p)
 end
 
@@ -1220,6 +1212,7 @@ function M.reset(p)
     local m = C.of(p)
     C.stop_dash(p)
     m.channel = nil
+    shaman.reset(p)
 end
 
 local REGEN = { mana = 7, energy = 16 }
@@ -1234,6 +1227,12 @@ game.every(0.2, function()
                 m.last = { x = e.pos.x - m.was.x, y = 0, z = e.pos.z - m.was.z }
             end
             m.was = e.pos
+            local haste = C.haste(p)
+            if haste > 1 then
+                for key, t in b.ready do
+                    b.ready[key] = if t > now then t - 0.2 * (haste - 1) else nil
+                end
+            end
             for _, c in classes.LIST do
                 local pool = b.pools[c.id]
                 if pool then

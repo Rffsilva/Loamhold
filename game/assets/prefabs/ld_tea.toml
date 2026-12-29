@@ -1,0 +1,34 @@
+format = 1
+model = "100f63099ba2d51252a449e2447d5839"
+size = [
+    4,
+    8,
+    7,
+]
+solid = 162
+description = "a pack full of tea leaves"
+source = "written in Clay (assets/clay/ld_tea.clay)"
+created = "2026-12-28T20:53:10Z"
+materials = [
+    [
+    2140,
+    126,
+],
+    [
+    3809,
+    20,
+],
+    [
+    3810,
+    16,
+],
+]
+
+[fine]
+model = "44fa84c7fbbc9140eb6e91df226d2b7f"
+size = [
+    16,
+    29,
+    26,
+]
+detail = 4

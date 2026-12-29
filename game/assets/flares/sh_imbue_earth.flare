@@ -1,0 +1,5 @@
+flare sh_imbue_earth "splinters of stone turn round the head of the mace"
+loop 1
+color main #a8794a
+at 0-1 shard rate=9 area=0.24 within=shell speed=0.05 orbit=200 rise=0 size=0.08..0.13 life=0.6..0.9 follow core=#f0dcb8 color=#a8794a edge=#5e3e22
+at 0-1 spark rate=6 area=0.15 dir=down speed=0.2 rise=-3 size=0.04 life=0.4..0.6 color=#e8c890

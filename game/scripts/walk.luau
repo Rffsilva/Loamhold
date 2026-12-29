@@ -12,35 +12,59 @@ local W = {}
 local rule = function()
     return nil
 end
-function W.setup(fn)
-    rule = fn
+-- How many times faster it goes on a cell (a road), or nil.
+local quick = function()
+    return nil
+end
+function W.setup(fn, roads)
+    rule, quick = fn, roads or quick
 end
 
 ---------------------------------------------------------------- the map
 
 local OFF = 4096
-local map, fresh = {}, 0 -- heights known, thrown away every few seconds
+local map, seen_at, known = {}, {}, 0 -- heights of the land, when each was looked at, how many
+local KEEP = 5 -- seconds a height is trusted
+local MOST = 300000 -- heights kept
+-- Looking at the land is slow (about 0.2 ms a place). All of it in one tick
+-- would hold up the game, and every picture on the screen with it.
+local AGAIN, NEW = 8, 40 -- in a tick: old heights looked at again (the others wait their turn), and new ones for finding ways
+local again, new = 0, 0
 local STAND_IN = { log = true, bush = true, water = true }
 
 local function height(x, z)
+    local h = rule(x, z) -- (buildings come and go: asked every time)
+    if h ~= nil then
+        return h
+    end
     local key = (x + OFF) * 8192 + z + OFF
-    local h = map[key]
-    if h == nil then
-        h = rule(x, z)
+    h = map[key]
+    local now = game.time()
+    if h == nil or (again > 0 and now > seen_at[key] + KEEP) then
         if h == nil then
-            h = nodes.ground(x + 0.5, z + 0.5) or false
-            if h and (STAND_IN[land.name(x, h, z)] or h < 0) then
-                h = false
-            end
+            new += 1
+            known += 1
+        else
+            again -= 1
         end
-        map[key] = h
+        h = nodes.ground(x + 0.5, z + 0.5) or false
+        if h and (STAND_IN[land.name(x, h, z)] or h < 0) then
+            h = false
+        end
+        map[key], seen_at[key] = h, now
     end
     return h
 end
 W.height = height
 
-function W.changed()
-    map, fresh = {}, game.time()
+-- The land changed here (a building went up or came down).
+function W.changed(x0, z0, x1, z1)
+    for x = x0, x1 do
+        for z = z0, z1 do
+            local key = (x + OFF) * 8192 + z + OFF
+            map[key] = nil
+        end
+    end
 end
 
 local WAYS = { { 1, 0, 1 }, { -1, 0, 1 }, { 0, 1, 1 }, { 0, -1, 1 }, { 1, 1, 1.42, 1, 3 }, { 1, -1, 1.42, 1, 4 }, { -1, 1, 1.42, 2, 3 }, { -1, -1, 1.42, 2, 4 } }
@@ -98,7 +122,7 @@ local function find(from, to, near, most)
     push(first)
     local best = first
     local seen = { [(sx + OFF) * 8192 + sz + OFF] = 0 }
-    local looked = 0
+    local looked, from_here = 0, 0
     while n > 0 do
         local c = pop()
         local ckey = (c.x + OFF) * 8192 + c.z + OFF
@@ -110,8 +134,9 @@ local function find(from, to, near, most)
             end
             if c.h <= near or looked >= most then
                 break
-            elseif looked % 250 == 0 then
+            elseif new >= NEW or looked - from_here >= 250 then
                 coroutine.yield() -- the rest next tick
+                from_here = looked
             end
             local open = { false, false, false, false }
             for i, w in WAYS do
@@ -124,7 +149,7 @@ local function find(from, to, near, most)
                             open[i] = true
                         end
                         local key = (x + OFF) * 8192 + z + OFF
-                        local g = c.g + w[3] + math.abs(y - c.y) * 0.5
+                        local g = c.g + w[3] / (quick(x, z) or 1) + math.abs(y - c.y) * 0.5
                         if not seen[key] or g < seen[key] then
                             seen[key] = g
                             local h = guess(x, z)
@@ -204,9 +229,9 @@ end
 local tick = 0
 game.on("tick", function(dt)
     tick += 1
-    local now = game.time()
-    if now > fresh + 4 then
-        W.changed()
+    again, new = AGAIN, 0
+    if known > MOST then
+        map, seen_at, known = {}, {}, 0
     end
     -- one search at a time, a long one over several ticks
     if job then
@@ -258,7 +283,8 @@ game.on("tick", function(dt)
         end
         local way = w.way
         local at = w.at
-        local left = w.speed * dt
+        -- (raiders get nothing from a town's roads)
+        local left = w.speed * dt * (w.def and quick(math.floor(at.x), math.floor(at.z)) or 1)
         while left > 0 do
             local q = way[w.k]
             local dx, dz = q[1] - at.x, q[2] - at.z

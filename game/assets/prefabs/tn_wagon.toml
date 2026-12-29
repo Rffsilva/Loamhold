@@ -1,0 +1,38 @@
+format = 1
+model = "216eb644dcaa3decccf08ba38891605f"
+size = [
+    42,
+    22,
+    25,
+]
+solid = 10759
+description = "a wagon full of goods"
+source = "written in Clay (assets/clay/tn_wagon.clay)"
+created = "2026-12-29T12:10:26Z"
+materials = [
+    [
+    3888,
+    4212,
+],
+    [
+    4072,
+    3863,
+],
+    [
+    3891,
+    2310,
+],
+    [
+    3887,
+    374,
+],
+]
+
+[fine]
+model = "ea56a7ee7826d3e4894974c4f022f465"
+size = [
+    168,
+    87,
+    98,
+]
+detail = 4

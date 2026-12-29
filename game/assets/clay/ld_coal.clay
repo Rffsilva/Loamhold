@@ -1,0 +1,8 @@
+model ld_coal "an open pack of coal"
+style painted round=0
+color pack #5f4630
+color a #2b2b32 rough=0.5
+color b #4a4a58 rough=0.3
+box at=0,0,0 size=0.24,0.3,0.4 round=0.03 color=pack
+ball at=0,0.18,0.08 size=0.24,0.2,0.24 sides=6 color=a
+ball at=0.01,0.17,-0.1 size=0.22,0.2,0.22 sides=5 color=b

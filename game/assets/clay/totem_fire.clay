@@ -1,0 +1,19 @@
+model totem_fire "a totem of fire"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color wood #8a5230
+color dark #643a22
+color bone #efe6cf
+color el #ff8a30 glow=1
+box at=0,0.08,0 size=0.42,0.16,0.42 color=dark
+box at=0,0.42,0 size=0.32,0.52,0.32 color=wood
+box at=0,0.70,0 size=0.38,0.06,0.38 color=dark
+box at=0,1.0,0 size=0.34,0.52,0.34 color=wood
+box at=0,1.28,0 size=0.40,0.06,0.40 color=dark
+box at=0.165,1.08,0.08 size=0.03,0.08,0.09 pair color=el
+box at=0.165,0.92,0 size=0.03,0.07,0.22 color=bone
+box at=0.155,0.52,0.07 size=0.03,0.07,0.07 pair color=el
+box at=0.18,0.38,0 size=0.06,0.16,0.08 color=dark
+box at=0,1.02,0.26 size=0.1,0.24,0.18 pair color=dark
+hull 0.09,1.32,0.09 -0.09,1.32,0.09 0.09,1.32,-0.09 -0.09,1.32,-0.09 0,1.72,0 color=el
+hull 0.13,1.32,0.0 0.05,1.32,0.13 0.05,1.32,0.02 0.12,1.55,0.08 color=el
+hull -0.13,1.32,0.0 -0.05,1.32,-0.13 -0.05,1.32,-0.02 -0.12,1.55,-0.08 color=el

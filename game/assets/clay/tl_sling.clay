@@ -1,0 +1,8 @@
+model tl_sling "a leather sling with a stone in it"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color strap #6b4a2c
+color stone #8d959b
+box at=0,-0.2,0 size=0.03,0.44,0.03 color=strap
+box at=0.06,-0.2,0 size=0.03,0.44,0.03 color=strap
+box at=0.03,-0.45,0 size=0.14,0.06,0.12 color=strap
+box at=0.03,-0.4,0 size=0.09,0.08,0.09 color=stone

@@ -1,0 +1,30 @@
+format = 1
+model = "7faf141f316784b3b68cfc73dc42796d"
+size = [
+    12,
+    8,
+    8,
+]
+solid = 396
+description = "part of the model horse"
+source = "part of assets/clay/horse.clay"
+created = "2026-12-29T11:14:48Z"
+materials = [
+    [
+    3873,
+    330,
+],
+    [
+    3276,
+    66,
+],
+]
+
+[fine]
+model = "60bbd962ca801755209ff882a3725d89"
+size = [
+    92,
+    64,
+    64,
+]
+detail = 8

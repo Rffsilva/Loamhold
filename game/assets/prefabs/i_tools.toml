@@ -1,0 +1,30 @@
+format = 1
+model = "1e08389c5a2e4099e80707127c83a3a1"
+size = [
+    3,
+    14,
+    11,
+]
+solid = 85
+description = "a hammer and tongs"
+source = "written in Clay (assets/clay/i_tools.clay)"
+created = "2026-12-29T10:25:06Z"
+materials = [
+    [
+    3855,
+    74,
+],
+    [
+    3355,
+    11,
+],
+]
+
+[fine]
+model = "0d2b8472ac084c1ac9992209600f0768"
+size = [
+    12,
+    53,
+    43,
+]
+detail = 4

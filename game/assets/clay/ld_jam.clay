@@ -1,0 +1,10 @@
+model ld_jam "a pack with two jars of jam"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color pack #5f4630
+color jam #c22c48
+color cloth #f2ead8
+box at=0,0,0 size=0.24,0.3,0.4 round=0.03 color=pack
+cyl 0,0.1,-0.1 0,0.28,-0.1 r=0.09 color=jam
+cyl 0,0.28,-0.1 0,0.33,-0.1 r=0.1 color=cloth
+cyl 0,0.1,0.1 0,0.28,0.1 r=0.09 color=jam
+cyl 0,0.28,0.1 0,0.33,0.1 r=0.1 color=cloth

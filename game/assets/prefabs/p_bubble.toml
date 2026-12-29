@@ -1,0 +1,30 @@
+format = 1
+model = "a3c24cd76997c691a5ecef975ddc4df3"
+size = [
+    8,
+    8,
+    8,
+]
+solid = 281
+description = "a big bubble of water"
+source = "written in Clay (assets/clay/p_bubble.clay)"
+created = "2026-12-29T13:04:05Z"
+materials = [
+    [
+    3920,
+    280,
+],
+    [
+    3369,
+    1,
+],
+]
+
+[fine]
+model = "104521e9420d86b18c82318ac2495df6"
+size = [
+    32,
+    32,
+    32,
+]
+detail = 4

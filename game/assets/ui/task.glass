@@ -1,0 +1,21 @@
+glass task "Lending a hand at a workplace: a small job of flat pieces to click."
+look loam
+menu
+preview k_back="#A8CFDF" k_title="Farm" k_say="Cut the ripe wheat. Leave the green" k_bad="Not ripe yet: leave the green ones" k_step=3 k_steps=8 k_made="+16 wheat"
+preview k_art=[{"x":0,"y":215,"w":1000,"h":70,"c":"#5A3D22"}]
+preview k_bits=[{"x":-100,"y":50,"w":40,"h":240,"c":"#E8BC48","t":""},{"x":100,"y":50,"w":200,"h":240,"c":"#6FA83E","t":"Bind"}]
+
+veil fill=deep/45
+panel at=center w=1120 gap=14
+  row along=apart w=full across=middle
+    row gap=24 across=middle
+      heading "{k_title}"
+      text "{k_made}" size=26 color=good if=k_made
+    button close "Leave" icon=arrow-left .quiet first key="Esc" w=290
+  text "{k_say}" size=28
+  stack w=full h=520 fill={k_back} corner=round,6 line=2,edge/60
+    shape each=k_art at=center x={it.x} y={it.y} w={it.w} h={it.h} fill={it.c} corner=round,4
+    button bit "{it.t}" each=k_bits at=center x={it.x} y={it.y} w={it.w} h={it.h} fill={it.c} corner=round,4 line=2,black/40 pad=0 size=24 color=#201408
+  bar value=k_step max=k_steps h=14 full=accent
+  small "{k_bad}" color=bad if=k_bad
+  small "Each round brings goods and makes the villagers here half as fast again for a minute." if=!k_bad

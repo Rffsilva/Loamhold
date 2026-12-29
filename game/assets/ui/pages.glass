@@ -1,0 +1,19 @@
+glass pages "Pages of an old diary, found in ruins and dead cities."
+look loam
+menu
+preview pg_count="3 of 10 pages" pg_title="Open ground" pg_text="Wenna took flowers to the oak this morning. The earth was open.\n\nNo animal did it. It was opened from below."
+preview pg_list=[{"t":"1  The first post"},{"t":"2  The oak"},{"t":"3  Open ground","on":true},{"t":"4  ...","off":true},{"t":"5  ...","off":true},{"t":"6  ...","off":true},{"t":"7  ...","off":true},{"t":"8  ...","off":true},{"t":"9  ...","off":true},{"t":"10  ...","off":true}]
+
+veil fill=deep/55
+panel at=center w=1180 gap=16
+  row along=apart w=full across=middle
+    row gap=24 across=middle
+      heading "Pages"
+      small "{pg_count}" color=ink
+    button close "Back" icon=arrow-left .quiet first key="Esc" w=290
+  row gap=28 w=full across=start
+    col gap=8 w=380 across=fill
+      button page "{it.t}" each=pg_list on=it.on off=it.off text=left min_h=48
+    card grow=1 h=738 pad=36 gap=18 fill=#E9D9B4 line=3,#A98A58
+      heading "{pg_title}" color=#3A2616
+      text "{pg_text}" size=28 color=#3A2616 w=full

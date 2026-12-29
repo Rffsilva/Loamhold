@@ -1,0 +1,30 @@
+format = 1
+model = "73a5feb40311ebac1af591daab69041a"
+size = [
+    3,
+    5,
+    3,
+]
+solid = 12
+description = "part of the model shade_tinker"
+source = "part of assets/clay/shade_tinker.clay"
+created = "2026-12-29T10:43:45Z"
+materials = [
+    [
+    3867,
+    7,
+],
+    [
+    2395,
+    5,
+],
+]
+
+[fine]
+model = "bd6689b25b0b92ca566839d4b48971de"
+size = [
+    20,
+    38,
+    20,
+]
+detail = 8

@@ -1,0 +1,38 @@
+model horse "a chestnut horse with a dark mane"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color coat #8a4f2c
+color mane #2e2019
+color sock #e6dccb
+color pupil #17100d
+part hips at=-0.47,1.08,0
+  tube -0.16,0,0 0.05,0.03,0 0.45,0,0 r=0.17x0.2,0.25x0.25,0.24x0.24 color=coat
+part spine on hips at=0.34,0,0
+  tube -0.05,0,0 0.2,-0.02,0 0.48,0,0 r=0.24x0.24,0.245x0.25,0.25x0.24 color=coat
+part chest on spine at=0.36,0,0
+  tube -0.05,0,0 0.12,0.03,0 0.28,0.05,0 r=0.25x0.24,0.25x0.23,0.15x0.16 color=coat
+part neck on chest at=0.16,0.12,0
+  tube -0.04,-0.06,0 0.14,0.2,0 0.3,0.5,0 r=0.22x0.16,0.145x0.105,0.1x0.08 color=coat
+  tube -0.17,0.06,0 0.02,0.27,0 0.23,0.57,0 r=0.06x0.035,0.075x0.04,0.06x0.035 color=mane
+part head on neck at=0.29,0.52,0
+  tube -0.02,0.03,0 0.16,-0.03,0 0.4,-0.19,0 r=0.11x0.095,0.105x0.085,0.07x0.065 color=coat
+  tube 0.12,0.055,0 0.36,-0.1,0 r=0.03x0.03,0.02x0.025 color=sock
+  ball at=0.42,-0.2,0 size=0.12,0.12,0.13 color=mane
+  ball at=0.14,0.02,0.085 size=0.045,0.055,0.03 pair color=pupil
+  tube -0.02,0.1,0.05 -0.01,0.22,0.065 r=0.035,0.012 pair color=coat
+  tube -0.05,0.14,0 0.1,0.1,0 r=0.045,0.02 color=mane
+part tail on hips at=-0.2,0.12,0
+  tube 0.02,0,0 -0.1,-0.06,0 -0.14,-0.35,0 -0.1,-0.7,0 r=0.045,0.06,0.075,0.03 color=mane
+part arm on chest at=0.1,-0.05,0.14 pair
+  tube 0,0.08,0 -0.02,-0.12,0 -0.05,-0.38,0 r=0.12x0.09,0.095x0.075,0.06 color=coat
+part elbow on arm at=-0.05,-0.38,0
+  tube 0,0.01,0 0.03,-0.2,0 0.05,-0.4,0 r=0.06,0.043,0.045 color=coat
+part hand on elbow at=0.05,-0.4,0
+  tube 0,0.04,0 0,-0.1,0 0.02,-0.17,0 r=0.045,0.04,0.055 color=sock
+  tube 0.02,-0.16,0 0.035,-0.24,0 r=0.058,0.075 color=mane
+part leg on hips at=0,-0.03,0.14 pair
+  tube 0.02,0.1,0 0.05,-0.14,0 0.06,-0.4,0 r=0.17x0.1,0.13x0.085,0.065 color=coat
+part knee on leg at=0.06,-0.4,0
+  tube 0,0.01,0 -0.07,-0.16,0 -0.06,-0.4,0 r=0.066,0.05,0.045 color=coat
+part foot on knee at=-0.06,-0.4,0
+  tube 0,0.04,0 0,-0.1,0 0.02,-0.17,0 r=0.045,0.04,0.055 color=sock
+  tube 0.02,-0.16,0 0.035,-0.24,0 r=0.058,0.075 color=mane

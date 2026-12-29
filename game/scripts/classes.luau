@@ -12,6 +12,8 @@ local ENERGY = { name = "Energy", kind = "energy", colour = "#F0D040" }
 local FOCUS = { name = "Focus", kind = "energy", colour = "#E08A3C" }
 local CHI = { name = "Breath", kind = "energy", colour = "#3FD8A0" }
 local MANA = { name = "Mana", kind = "mana", colour = "#3D7DF0" }
+-- (no power to spend: the bar is the glow, how likely the next blow is a critical one)
+local GLOW = { name = "Crit", kind = "glow", colour = "#FFD45A" }
 local ESSENCE = { name = "Essence", kind = "mana", colour = "#35C8B0" }
 
 -- strike: what left click does. melee: damage, every (seconds), reach, fx;
@@ -74,14 +76,22 @@ M.LIST = {
         },
     },
     {
-        id = "shaman", name = "Shaman", weapon = "skybreaker", label = "Skybreaker", about = "A totem mace: storm, stone, fire and water listen to it",
-        power = MANA, colour = "#3F8CFF", strike = { damage = 16, every = 0.5, reach = 3.6, fx = "storm" },
+        -- The first of the new classes: its skills have four versions each, one
+        -- for each element, and live in shaman.luau.
+        id = "shaman", name = "Shaman", new = true, weapon = "wood_mace", label = "Wooden mace", about = "Stand your ground: call the elements to where you fight",
+        -- One weapon that is made better, six times: { item, name, how hard clicks and skills
+        -- hit, what its maker needs to have earned in the crafter's tree }.
+        tiers = {
+            { "wood_mace", "Wooden mace", 1, 0 }, { "stone_mace", "Stone mace", 1.2, 0 }, { "iron_mace", "Iron mace", 1.4, 0 },
+            { "glow_mace", "Glowshard mace", 1.7, 3 }, { "star_mace", "Starstone mace", 2, 6 }, { "heart_mace", "Heart mace", 2.4, 9 },
+        },
+        power = GLOW, colour = "#3F8CFF", strike = { damage = 12, every = 0.5, reach = 3.6, fx = "steel" },
         skills = {
-            { "Forked Lightning", 18, 5, "Lightning that jumps between up to four foes" },
-            { "Molten Burst", 18, 7, "Lava: 34 damage, and it goes on burning" },
-            { "Spring Totem", 25, 18, "A totem that heals everyone near it for 12 seconds" },
-            { "Earthshaker", 25, 14, "The ground heaves: foes around you are thrown and stunned" },
-            { "Spirit Wolf", 10, 14, "Run as a wolf: 60% faster for 8 seconds" },
+            { "Hurl Element", 0, 6, "Throw an element at what you look at" },
+            { "Call Element", 0, 14, "An element fills the ground around you" },
+            { "Summon Totem", 0, 22, "A totem that stands for 15 seconds" },
+            { "Imbue Weapon", 0, 30, "An element in your mace changes your right click" },
+            { "Avatar of the Elements", 0, 120, "Become an element: all your skills turn to it" },
         },
     },
     {
@@ -164,12 +174,26 @@ M.LIST = {
 }
 
 M.BY_WEAPON, M.BY_ID = {}, {}
+M.TIER = {} -- weapon of a new class -> { n, label, strength, crafter, class }
 for i, c in M.LIST do
     c.number = i
     M.BY_WEAPON[c.weapon], M.BY_ID[c.id] = c, c
-    for k, s in c.skills do
-        c.skills[k] = { name = s[1], cost = s[2], cd = s[3], tip = s[4], icon = "i_k_" .. c.id .. "_" .. k }
+    for n, t in c.tiers or {} do
+        M.BY_WEAPON[t[1]] = c
+        M.TIER[t[1]] = { n = n, label = t[2], strength = t[3], crafter = t[4], class = c }
     end
+    for k, s in c.skills do
+        c.skills[k] = { name = s[1], cost = s[2], cd = s[3], tip = s[4], icon = if c.new then "i_sh_" .. k .. "_" .. ({ "fire", "water", "earth", "air", "fire" })[k] else "i_k_" .. c.id .. "_" .. k }
+    end
+end
+
+-- The weapons of a class, from the weakest to the strongest.
+function M.tiers(id)
+    local list = {}
+    for _, t in M.BY_ID[id].tiers or { { M.BY_ID[id].weapon } } do
+        table.insert(list, t[1])
+    end
+    return list
 end
 
 return M

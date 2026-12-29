@@ -11,8 +11,14 @@ run() {
   for a; do [ -f "$a/package.toml" ] && [ -f "$a/scripts/version.luau" ] && stamp "$a" "$@"; done
   "$@" || exit $?
   unstamp
-  for a; do case $a in --out|--out=*|--name|--name=*|--version|--version=*|--no-zip) exit 0;; esac; done
-  for a; do [ -f "$a/package.toml" ] && old_zips "$a"; done
+  for a; do case $a in --out|--out=*|--version|--version=*|--no-zip) exit 0;; esac; done
+  as= last=
+  for a; do
+    case $a in --name=*) as=${a#--name=};; esac
+    [ "$last" = --name ] && as=$a
+    last=$a
+  done
+  for a; do [ -f "$a/package.toml" ] && old_zips "$a" "$as"; done
   exit 0
 }
 # The version and the name come from the command, else from package.toml. The file is put back afterwards.
@@ -35,7 +41,7 @@ stamp() {
 unstamp() { [ -z "$stamped" ] || printf '%s\n' "$source" > "$stamped"; stamped=; }
 stamped=
 old_zips() {
-  name=$(sed -n 's/^name = "\(.*\)"/\1/p' "$1/package.toml" | head -1)
+  name=${2:-$(sed -n 's/^name = "\(.*\)"/\1/p' "$1/package.toml" | head -1)}
   version=$(sed -n 's/^version = "\(.*\)"/\1/p' "$1/package.toml" | head -1)
   [ -n "$name" ] && [ -n "$version" ] || return 0
   z="$1/dist/$name-$version-windows.zip"

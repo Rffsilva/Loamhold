@@ -1,0 +1,25 @@
+format = 1
+model = "3bf51d4e263e9481b6ae56a6d5aa1c35"
+size = [
+    16,
+    16,
+    1,
+]
+solid = 137
+description = ""
+source = "imported from i_sh_3_air.vox"
+created = "2026-12-29T13:03:34Z"
+materials = [
+    [
+    3892,
+    61,
+],
+    [
+    447,
+    54,
+],
+    [
+    3895,
+    22,
+],
+]

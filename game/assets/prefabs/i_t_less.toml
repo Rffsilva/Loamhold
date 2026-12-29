@@ -1,0 +1,24 @@
+format = 1
+model = "19979173701a6bbc8279f35d32184b2a"
+size = [
+    3,
+    3,
+    11,
+]
+solid = 99
+description = "a minus: fewer workers"
+source = "written in Clay (assets/clay/i_t_less.clay)"
+created = "2026-12-28T22:53:52Z"
+materials = [[
+    3795,
+    99,
+]]
+
+[fine]
+model = "628512d52671d05d145a50c33bbe3655"
+size = [
+    12,
+    11,
+    44,
+]
+detail = 4

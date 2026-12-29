@@ -1,0 +1,8 @@
+model ld_dates "an open pack of dates"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color pack #5f4630
+color a #8a4a1e
+color b #b0652a
+box at=0,0,0 size=0.24,0.3,0.4 round=0.03 color=pack
+ball at=0,0.17,0.09 size=0.22,0.18,0.2 color=a
+ball at=0.02,0.18,-0.08 size=0.2,0.18,0.2 color=b

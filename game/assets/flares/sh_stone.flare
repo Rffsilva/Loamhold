@@ -1,0 +1,6 @@
+flare sh_stone "a stone comes up out of the ground"
+color main #8b97a4
+color dust #b09a80
+at 0 crack size=1.1 life=0.9 color=#5e3e22 eaten=0>0>1
+at 0 shard count=9 dir=up spread=60 speed=2..4.5 rise=-9 size=0.06..0.14 life=0.4..0.6 lands core=#d8dee4 color=#8b97a4 edge=#4c5866
+at 0 smoke count=5 pos=0,0.15,0 area=0.5 dir=up speed=0.5..1 size=0.25>0.5:out life=0.4..0.6 color=dust core=#d8c8b0 edge=#7a6650 eaten=0>0.2>1

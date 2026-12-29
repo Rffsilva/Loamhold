@@ -1,0 +1,30 @@
+format = 1
+model = "7c37ac8bb4df541c2c18dceeae9913cd"
+size = [
+    15,
+    6,
+    15,
+]
+solid = 719
+description = "a harvest pie with a lattice top"
+source = "written in Clay (assets/clay/i_pie.clay)"
+created = "2026-12-29T10:25:11Z"
+materials = [
+    [
+    3840,
+    503,
+],
+    [
+    3861,
+    216,
+],
+]
+
+[fine]
+model = "8b8cbdb5d2e03221e6e9ab3af91f8db6"
+size = [
+    58,
+    23,
+    58,
+]
+detail = 4

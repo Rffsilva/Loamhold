@@ -1,0 +1,8 @@
+model ld_tea "a pack full of tea leaves"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color pack #5f4630
+color a #6fae4a
+color b #a8d678
+box at=0,0,0 size=0.24,0.3,0.4 round=0.03 color=pack
+ball at=0,0.18,0.08 size=0.26,0.22,0.26 color=a
+ball at=0.01,0.2,-0.1 size=0.22,0.2,0.22 color=b

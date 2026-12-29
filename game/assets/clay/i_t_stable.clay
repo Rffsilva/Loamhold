@@ -1,0 +1,14 @@
+model i_t_stable "a stable"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color coat #a05c32
+color mane #2e2019
+color wood #8a5a30
+color roof #b9882f
+box at=-0.1,0.3,0 size=0.3,0.6,0.95 color=wood
+box at=0.06,0.27,0 size=0.04,0.5,0.6 color=mane
+box at=0.1,0.12,0 size=0.05,0.24,0.62 color=roof
+box at=-0.1,0.66,0 size=0.46,0.12,1.1 color=roof
+box at=-0.1,0.78,0 size=0.34,0.14,1.0 color=roof
+box at=-0.1,0.9,0 size=0.18,0.12,0.9 color=roof
+tube 0.12,0.3,-0.12 0.12,0.45,0 0.12,0.36,0.17 r=0.08,0.09,0.06 color=coat
+box at=0.14,0.56,-0.03 size=0.05,0.1,0.05 color=coat
