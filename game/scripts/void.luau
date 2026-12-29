@@ -33,6 +33,8 @@ M.KINDS = {
     -- these two come only to towns, led by raid.luau
     void_shooter = { name = "Void shooter", rig = "void_shooter", hp = 34, damage = 9, speed = 3.4, reach = 15, long = foes.SHOT, lands = foes.DRAW, every = 3 },
     void_breaker = { name = "Void breaker", rig = "void_breaker", hp = 170, damage = 22, speed = 2.1, reach = 2.7, long = 1.9, lands = 1.08, every = 2.8 },
+    -- one of a town who fell with a gate open (M.fall); its body is that of who it was
+    void_fallen = { name = "Risen villager", rig = "shade_villager", hp = 40, damage = 7, speed = 2.7, reach = 2, long = 1.2, lands = 0.68, every = 2.1 },
 }
 for kind in M.KINDS do
     combat.FOES[kind] = true
@@ -112,14 +114,14 @@ local function come_out(g, kind)
     flair.effect("shadow_burst", up(pos, 0.8))
 end
 
--- A creature of the void, without a will of its own. o: hp, props.
+-- A creature of the void, without a will of its own. o: hp, props, rig.
 function M.body(kind, pos, yaw, o)
     local k = M.KINDS[kind]
     local props = { max_hp = o.hp or k.hp, hp = o.hp or k.hp }
     for key, v in o.props or {} do
         props[key] = v
     end
-    local id = game.spawn({ kind = kind, name = k.name, pos = pos, yaw = yaw, rig = k.rig, props = props })
+    local id = game.spawn({ kind = kind, name = k.name, pos = pos, yaw = yaw, rig = o.rig or k.rig, props = props })
     if id then
         game.set_movement({ walk = k.speed, run = k.speed, jump = 1.235 }, id)
         if kind == "void_shooter" then
@@ -127,6 +129,54 @@ function M.body(kind, pos, yaw, o)
         end
     end
     return id
+end
+
+local RISE = 1.9 -- the clip "rise"
+
+-- Someone of a town (e: their entity as they fell) lies where they fell. If gate g still
+-- stands after `wait` seconds, they get up as the void's; risen(id) runs once they
+-- are on their feet. Else they are let be. o: hp, props.
+function M.fall(e, g, wait, o, risen)
+    local pos, yaw = e.pos, e.yaw
+    local body = game.spawn({ kind = "corpse", pos = pos, yaw = yaw, rig = e.rig })
+    if not body then
+        return
+    end
+    pcall(game.play, body, "die")
+    for k = 2, wait - 1 do -- the void is seen to gather over them
+        game.after(k, function()
+            if g.state == "open" and game.entity(body) then
+                game.effect("shadow_trail", up(pos, 0.3))
+                if k >= wait - 3 then
+                    game.effect("shadow_burst", up(pos, 0.3))
+                end
+            end
+        end)
+    end
+    game.after(wait, function()
+        if not game.entity(body) then
+            return
+        end
+        game.remove(body)
+        if g.state ~= "open" then
+            game.effect("poof", pos)
+            return
+        end
+        local rig = "shade_" .. (string.match(e.rig, "^town_(%a+)$") or "villager")
+        local id = M.body("void_fallen", pos, yaw, { hp = o.hp, props = o.props, rig = rig })
+        if not id then
+            return
+        end
+        pcall(game.play, id, "rise")
+        flair.effect("shadow_burst", up(pos, 0.5))
+        sound.at("shade_rise", pos, 0.5)
+        game.after(RISE, function()
+            if game.entity(id) then
+                pcall(game.play, id, nil)
+                risen(id)
+            end
+        end)
+    end)
 end
 
 -- A shooter draws and lets go at someone, or at a place (a wall, a tower).

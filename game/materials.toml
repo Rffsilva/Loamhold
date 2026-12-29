@@ -43872,3 +43872,16 @@ variation = 0.06
 [material.surface]
 relief = 1.0
 round = 1.0
+
+[[material]]
+id = 3871
+name = "shade_archer_0"
+description = "a colour of the model shade_archer"
+color = "#50466e"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0

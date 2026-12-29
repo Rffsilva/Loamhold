@@ -1,0 +1,24 @@
+format = 1
+model = "fd3071f0840991b897da0b8fbcb9327a"
+size = [
+    5,
+    3,
+    4,
+]
+solid = 24
+description = "part of the model shade_archer"
+source = "part of assets/clay/shade_archer.clay"
+created = "2026-12-29T11:10:22Z"
+materials = [[
+    3866,
+    24,
+]]
+
+[fine]
+model = "dc2b23552f114c5004e63fab6826a40a"
+size = [
+    36,
+    17,
+    25,
+]
+detail = 8

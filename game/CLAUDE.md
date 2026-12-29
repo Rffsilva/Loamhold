@@ -205,6 +205,8 @@ things follow these rules.
 - `void.open{ tame = true }` is a gate for someone else's creatures: it stays until `void.shut`; `void.body` makes a
   creature without a will of its own (the shooter and the breaker have none here: raid.luau leads them), and
   `void.shoot(id, who or place, damage)` lets a shooter draw and let go.
+  `void.fall(e, gate, wait, o, risen)` lays down someone of a town who fell: with the gate still open after `wait`
+  seconds they get up as `void_fallen` in the body they had (`shade_villager`, `shade_archer`, `shade_warrior`).
 - Whoever walks by `stride.luau` or `walk.luau` is a table whose keys `k`, `way`, `to`, `at`, `near`, `speed`, `most`,
   `short`, `again` and `asked` belong to walk.luau.
 - The colours are shared with the after-images; the whole of it uses no material of its own. Kinds in
