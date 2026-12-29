@@ -548,6 +548,10 @@ local LISTS = {
                 trees.open_all()
                 note(p, "Every suit is yours and every altar answers.")
             end },
+            { name = "Fall here", run = function()
+                host.close(p)
+                health.kill(p)
+            end },
         }
     end,
     bag = function(p)

@@ -1,0 +1,70 @@
+model shade_scholar "what a fallen scholar leaves behind: the same body, gone over to the void"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color v0 #0e0b16
+color v1 #1b1529
+color v2 #2c2340
+color v3 #443660
+color bone #8d7fa8
+color rift #b45cff glow=1.2
+color stare #f0c8ff glow=1.6
+part hips at=0,0.82,0
+  box at=0,0.07,0 size=0.23,0.2,0.36 round=0.05 color=v1
+  box at=0,-0.03,0 size=0.29,0.24,0.42 top=0.8 round=0.03 color=v1
+  box at=0.128,-0.03,0 size=0.045,0.25,0.07 round=0 color=v3
+  box at=0,0.125,0 size=0.25,0.05,0.385 round=0.02 color=v0
+  box at=0.02,0.0,0.225 size=0.17,0.2,0.06 round=0.01 color=v1
+  box at=0.02,0.0,0.228 size=0.15,0.17,0.07 round=0 color=v3
+  box at=0.02,0.0,0.258 size=0.17,0.2,0.016 round=0 color=v1
+  box at=0.02,0.0,0.266 size=0.05,0.06,0.012 round=0 color=v3
+part belly on hips at=0,0.16,0
+  box at=0,0.09,0 size=0.22,0.24,0.35 round=0.06 color=v1
+  box at=0.108,0.09,0 size=0.025,0.24,0.07 round=0 color=v3
+part torso on belly at=0,0.17,0
+  box at=0,0.12,0 size=0.24,0.3,0.4 round=0.08 color=v1
+  box at=0.12,0.08,0 size=0.025,0.22,0.07 round=0 color=v3
+  box at=0,0.225,0 size=0.27,0.09,0.42 round=0.045 color=v3
+  hull 0.1,0.24,0.14 0.1,0.24,0.02 0.14,0.1,0.075 0.15,0.12,0.06 0.13,0.23,0.09 pair color=v3
+  cyl at=0.01,0.265,0 r=0.062 height=0.06 color=v0
+  tube 0.16,0.24,0.05 0.165,0.17,0.0 0.165,0.12,0.05 0.165,0.05,0.0 r=0.014 color=rift
+  tube -0.16,0.25,-0.06 -0.165,0.16,0.02 -0.165,0.08,-0.04 r=0.014 color=rift
+  tube 0.165,0.12,0.05 0.16,0.1,0.13 r=0.011 color=rift
+part head on torso at=0,0.258,0
+  box at=0,0.13,0 size=0.21,0.24,0.2 round=0.05 color=bone
+  box at=0.03,0.12,0 size=0.205,0.215,0.2 round=0.035 color=bone
+  ball at=0.0,0.12,0.10500000000000001 size=0.05,0.06,0.03 pair color=bone
+  box at=0.138,0.11,0 size=0.03,0.045,0.034 round=0.008 color=bone
+  box at=0.128,0.138,0.05 size=0.03,0.034,0.05 round=0 pair color=v0
+  box at=0.131,0.138,0.043000000000000003 size=0.032,0.036,0.028 round=0 pair color=stare
+  box at=0.128,0.176,0.05 size=0.034,0.017,0.05 round=0 pair color=v0
+  box at=0.127,0.062,0 size=0.028,0.016,0.065 round=0 color=v0
+  box at=-0.045,0.155,0 size=0.2,0.24,0.235 round=0.075 color=v3
+  box at=0.03,0.25,0 size=0.2,0.055,0.225 round=0.025 color=v3
+  box at=0.103,0.235,0.06 size=0.05,0.04,0.09 round=0.015 pair color=v3
+  box at=0.03,0.18,0.11 size=0.07,0.11,0.024 round=0.01 pair color=v3
+  ball at=-0.17,0.09,0 size=0.13,0.14,0.15 color=v3
+  tube -0.18,0.15,-0.1 -0.17,0.06,0.1 r=0.01 color=v3
+  ring r=0.04 thick=0.014 at=0.147,0.138,0.05 turn=90,0,0 pair color=v3
+  box at=0.147,0.145,0 size=0.016,0.016,0.036 round=0 color=v3
+  box at=0.07,0.145,0.107 size=0.15,0.016,0.016 round=0 pair color=v3
+  tube 0.14,0.06,0.09 0.145,0.1,0.075 0.14,0.115,0.06 r=0.009 color=rift
+part arm on torso at=0,0.22,0.28 pair
+  tube 0,0.02,-0.03 0,-0.24,0 r=0.08,0.075 color=v1
+  ball at=0,0.02,-0.03 size=0.17,0.12,0.16 color=v1
+  tube 0.088,-0.02,0 0.09,-0.09,0.02 0.08,-0.16,-0.01 r=0.012 color=rift
+part elbow on arm at=0,-0.25,0
+  tube 0,0.01,0 0,-0.17,0 r=0.075,0.1 flat color=v1
+  cyl at=0,-0.165,0 r=0.106 height=0.035 color=v3
+  cyl at=0,-0.185,0 r=0.06 height=0.03 color=v3
+part hand on elbow at=0,-0.202,0
+  ball at=0.005,-0.055,0 size=0.11,0.14,0.09 color=bone
+  tube 0.03,-0.02,-0.02 0.055,-0.07,-0.03 r=0.02 color=bone
+part leg on hips at=0,0,0.1 pair
+  tube 0,0.02,0 0,-0.4,0 r=0.1,0.11 color=v1
+  tube 0.105,-0.08,0.01 0.1,-0.16,-0.02 0.095,-0.25,0.02 r=0.012 color=rift
+part knee on leg at=0,-0.394,0
+  tube 0,0.02,0 0,-0.22,0 r=0.108,0.104 flat color=v1
+  cyl at=0,-0.215,0 r=0.11 height=0.035 color=v3
+  tube 0,-0.2,0 0,-0.33,0 r=0.066,0.066 color=v1
+part foot on knee at=0,-0.326,0
+  ball at=0.045,-0.03,0 size=0.29,0.15,0.17 color=v1
+  box at=0.04,-0.083,0 size=0.28,0.026,0.165 round=0 color=v0

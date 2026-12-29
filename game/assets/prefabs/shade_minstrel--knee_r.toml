@@ -1,0 +1,34 @@
+format = 1
+model = "b199d9cac7b5708a5ef1c00d5d620577"
+size = [
+    4,
+    8,
+    4,
+]
+solid = 33
+description = "part of the model shade_minstrel"
+source = "part of assets/clay/shade_minstrel.clay"
+created = "2026-12-29T10:43:47Z"
+materials = [
+    [
+    3004,
+    22,
+],
+    [
+    3865,
+    8,
+],
+    [
+    3866,
+    3,
+],
+]
+
+[fine]
+model = "ceb370b1467260a46923abdb876b47ea"
+size = [
+    26,
+    61,
+    25,
+]
+detail = 8

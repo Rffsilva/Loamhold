@@ -1,0 +1,17 @@
+meant a body drawn up out of the ground by something cold, a breath running backwards
+gain 7
+reverb 0.35
+voice a
+  osc saw
+  noise 0.5 color=pink
+  filter bp cut=620 res=0.35
+  filter hp cut=260
+  pitch slide=14 vib=3/0.4
+  amp 0.9 0.3 0.4 0.5
+  drive 0.2
+voice b
+  noise 1 color=pink lp=2400 hp=500
+  amp 1.0 0.15 0.2 0.35
+  level -6
+at 0 a D2 1.6
+at 0.1 b x 1.5

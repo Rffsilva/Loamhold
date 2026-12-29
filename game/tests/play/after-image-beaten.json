@@ -1,0 +1,211 @@
+{
+  "description": "An after-image that is beaten gives everything back",
+  "world": "main",
+  "bots": [
+    "ana"
+  ],
+  "steps": [
+    {
+      "ticks": 30
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "t_play"
+        }
+      ]
+    },
+    {
+      "ticks": 56
+    },
+    {
+      "ticks": 2,
+      "inputs": [
+        {
+          "bot": "ana",
+          "controls": {
+            "dev": true
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 2,
+      "inputs": [
+        {
+          "bot": "ana",
+          "controls": {
+            "dev": false
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "tab_player"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "act_5"
+        }
+      ]
+    },
+    {
+      "ticks": 240
+    },
+    {
+      "ticks": 12,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "primary",
+          "aim_at": [
+            42.9,
+            5.0,
+            18.5
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 12,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "primary",
+          "aim_at": [
+            42.9,
+            5.0,
+            18.5
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 12,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "primary",
+          "aim_at": [
+            42.9,
+            5.0,
+            18.5
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 12,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "primary",
+          "aim_at": [
+            42.9,
+            5.0,
+            18.5
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 12,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "primary",
+          "aim_at": [
+            42.9,
+            5.0,
+            18.5
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 12,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "primary",
+          "aim_at": [
+            42.9,
+            5.0,
+            18.5
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 12,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "primary",
+          "aim_at": [
+            42.9,
+            5.0,
+            18.5
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 12,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "primary",
+          "aim_at": [
+            42.9,
+            5.0,
+            18.5
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 12,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "primary",
+          "aim_at": [
+            42.9,
+            5.0,
+            18.5
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 10
+    }
+  ],
+  "expect": [
+    {
+      "expect": "no_errors"
+    },
+    {
+      "expect": "heard",
+      "sound": "shade_die",
+      "bot": "ana"
+    },
+    {
+      "expect": "hud",
+      "bot": "ana",
+      "contains": "things back"
+    }
+  ]
+}

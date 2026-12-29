@@ -1,0 +1,30 @@
+format = 1
+model = "a3a9e3cbf7735581a6a6ea076bfd8b91"
+size = [
+    7,
+    6,
+    11,
+]
+solid = 148
+description = "part of the model shade_wayfarer"
+source = "part of assets/clay/shade_wayfarer.clay"
+created = "2026-12-29T10:43:33Z"
+materials = [
+    [
+    3004,
+    140,
+],
+    [
+    3866,
+    8,
+],
+]
+
+[fine]
+model = "a577ef259fd70bc1c1a65f99effddc2a"
+size = [
+    51,
+    43,
+    88,
+]
+detail = 8

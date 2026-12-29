@@ -44,6 +44,7 @@ local feel = require("feel")
 local on_server = require("on_server")
 local guide = require("guide")
 local foes = require("foes")
+local shade = require("shade")
 local I, B = items.I, items.B
 
 game.set_digging(false) -- the engine's fine-voxel digging is replaced by blocks
@@ -1450,6 +1451,11 @@ game.every(1, function()
         local home = home_of(q.id)
         local where = home and heading(q.pos, home)
         local text = if where then "Home " .. where else "At home"
+        local s = state[q.id]
+        local left_there = s and s.satchel_pos and heading(q.pos, s.satchel_pos)
+        if left_there then
+            text = (if s.shade then "Your after-image " else "Your satchel ") .. left_there .. "   " .. text
+        end
         local oaths = hall and not saves.data(q.id, "oath") and heading(q.pos, hall.pos)
         if oaths then
             text ..= "   Hall of Oaths " .. oaths
@@ -3150,16 +3156,87 @@ game.every(1, function()
     end
 end)
 
----------------------------------------------------------------- dying: your things wait in a satchel
+---------------------------------------------------------------- dying: an after-image keeps your things
 
-local function drop_satchel(p, pos, text)
+local function forget_things(p)
     local s = st(p)
     if s.satchel and game.entity(s.satchel) then
         game.remove(s.satchel)
     end
+    if s.shade then
+        shade.drop(s.shade)
+    end
+    s.satchel, s.shade, s.satchel_pos, s.satchel_text = nil, nil, nil, nil
+end
+
+local function drop_satchel(p, pos, text)
+    forget_things(p)
+    local s = st(p)
     s.satchel = game.spawn({ kind = "satchel", name = "Your satchel", pos = pos, model = "satchel", size = { x = 0.7, y = 0.7, z = 0.7 } })
     s.satchel_pos, s.satchel_text = pos, text
 end
+
+-- What someone leaves where they fell: themselves, gone over to the void, with
+-- all their things. A satchel where none can stand (water, lava), and in a
+-- peaceful world. True if it is an after-image.
+local function leave_behind(p, pos, text, again)
+    forget_things(p)
+    local at = not worlds.hard().calm and shade.fits(pos)
+    local id = at and shade.raise(p, at, bag.decode(text), again)
+    if not id then
+        drop_satchel(p, pos, text)
+        return false
+    end
+    local s = st(p)
+    s.shade, s.satchel_pos, s.satchel_text = id, at, text
+    return true
+end
+
+local function things_back(p)
+    local s = st(p)
+    local text = s.satchel_text
+    forget_things(p)
+    for _, stack in bag.decode(text) do
+        local part = I[stack.id].part
+        if part and not s.inv[BAG + part] then
+            s.inv[BAG + part] = stack
+        else
+            give(p, stack.id, stack.n, stack.left)
+        end
+    end
+    s.dirty = true
+    saves.set_data(p, "satchel", nil)
+    saves.set_data(p, "satchel_at", nil)
+    refresh(p)
+    sound.to(p, "equip", 0.4)
+    hint(p, "You have your things back.", 3)
+end
+
+local function keep_place(p, pos)
+    saves.set_data(p, "satchel_at", string.format("%.2f,%.2f,%.2f", pos.x, pos.y, pos.z))
+end
+
+shade.setup({
+    playing = function(p)
+        local s = state[p]
+        return s ~= nil and not s.restoring and s.menu ~= "title" and not title.is_open(p)
+    end,
+    -- beaten: its things go to their owner, or wait in a satchel until they come
+    fell = function(p, pos)
+        local s, e = state[p], game.entity(p)
+        if not s or not e then
+            return
+        end
+        s.shade = nil
+        if not health.is_dead(p) and kit.dist(e.pos, pos) < 12 then
+            things_back(p)
+            return
+        end
+        keep_place(p, pos)
+        drop_satchel(p, pos, s.satchel_text)
+        hint(p, "Your after-image is beaten. Your things lie there in a satchel.", 7)
+    end,
+})
 
 kit.on("death", function(id)
     if not kit.is_player(id) then
@@ -3182,7 +3259,7 @@ kit.on("death", function(id)
         end)
         return
     end
-    -- an older satchel's things are added, so nothing is lost
+    -- the things of one that still stands are added, so nothing is lost
     local all = bag.decode(saves.data(id, "satchel"))
     for i = 1, SLOTS do
         if s.inv[i] then
@@ -3192,38 +3269,71 @@ kit.on("death", function(id)
     s.inv, s.dirty = {}, true
     local text = bag.encode(all, 60)
     saves.set_data(id, "satchel", text)
-    saves.set_data(id, "satchel_at", string.format("%.2f,%.2f,%.2f", e.pos.x, e.pos.y, e.pos.z))
-    drop_satchel(id, e.pos, text)
+    keep_place(id, e.pos)
+    local risen = leave_behind(id, e.pos, text, false)
     refresh(id)
+    if risen then -- they see themselves get up
+        game.hide(id)
+        for k = 0, 7 do
+            local a = math.rad(e.yaw + 180 + 45 * k)
+            local from = combat.beyond(e.pos, { x = math.cos(a), y = 0, z = math.sin(a) }, 4.5)
+            if from and kit.dist(from, e.pos) > 2.5 then
+                game.set_camera({ view = "first", ease = 0, at = { x = from.x, y = from.y + 1.7, z = from.z }, look_at = { x = e.pos.x, y = e.pos.y + 0.9, z = e.pos.z } }, id)
+                break
+            end
+        end
+    end
     game.after(3.5, function()
         if state[id] then
-            hint(id, "Your things are in a satchel where you fell.", 7)
+            hint(id, if risen then "Your after-image rose where you fell, and it has your things. Beat it to get them back." else "Your things are in a satchel where you fell.", 9)
         end
     end)
+end)
+
+-- Back to life at the nearest town. With none, or with a bed in it, at home.
+local function wake_up(p)
+    local t = state[p] and town.of(p)
+    local hall_of = t and t.builds[1]
+    if not hall_of or not hall_of.done then
+        return
+    end
+    local home, middle = home_of(p), town.middle_of(hall_of)
+    if home and kit.dist(home, middle) < 45 then
+        return
+    end
+    local at = town.door_of(hall_of, 3)
+    at = { x = at.x, y = (ground_at(at.x, at.z) or at.y) + 0.1, z = at.z }
+    if combat.room(at) then
+        game.move(p, at)
+    end
+end
+kit.on("respawn", function(p)
+    local s = state[p]
+    if not s then
+        return
+    end
+    game.show(p)
+    title.view(p)
+    wake_up(p)
+    -- fallen on their own doorstep: not in the arms of what got up there
+    local e, other = game.entity(p), s.shade and game.entity(s.shade)
+    if other and kit.dist(e.pos, other.pos) < 6 then
+        for k = 0, 7 do
+            local spot = combat.beyond(other.pos, { x = math.cos(k * math.pi / 4), y = 0, z = math.sin(k * math.pi / 4) }, 8)
+            if spot and kit.dist(spot, other.pos) > 6 then
+                game.move(p, spot, math.deg(math.atan2(other.pos.z - spot.z, other.pos.x - spot.x)))
+                break
+            end
+        end
+    end
+    s.last_y = nil
 end)
 
 game.every(0.5, function()
     for p, s in state do
         local e = s.satchel and game.entity(p)
         if e and not health.is_dead(p) and kit.dist(e.pos, s.satchel_pos) < 1.8 then
-            if game.entity(s.satchel) then
-                game.remove(s.satchel)
-            end
-            s.satchel = nil
-            for _, stack in bag.decode(s.satchel_text) do
-                local part = I[stack.id].part
-                if part and not s.inv[BAG + part] then
-                    s.inv[BAG + part] = stack
-                else
-                    give(p, stack.id, stack.n, stack.left)
-                end
-            end
-            s.dirty = true
-            saves.set_data(p, "satchel", nil)
-            saves.set_data(p, "satchel_at", nil)
-            refresh(p)
-            sound.to(p, "equip", 0.4)
-            hint(p, "You have your things back.", 3)
+            things_back(p)
         end
     end
 end)
@@ -3615,7 +3725,7 @@ function enter_world(p, hero, first)
         town.wake(p)
         local sat = vec_of(saves.data(p, "satchel_at"))
         if sat and saves.data(p, "satchel") then
-            drop_satchel(p, sat, saves.data(p, "satchel"))
+            leave_behind(p, sat, saves.data(p, "satchel"), true)
         end
         call_wolf(p)
         local suit = saves.data(p, "suit")
@@ -3739,6 +3849,9 @@ function leave_world(p)
     if s then
         if s.lamp then
             game.unmark(s.lamp)
+        end
+        if s.shade then
+            shade.drop(s.shade)
         end
         for _, id in { s.satchel or 0, s.wolf or 0 } do
             if id ~= 0 and game.entity(id) then

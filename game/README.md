@@ -272,6 +272,12 @@ want a sack: fetch it with E at a warehouse, or where the goods are made, and ca
   you are told what came in. This counts as long as the game or the server runs; the time
   after you quit the game on your own computer does not count yet.
 
+## When you fall
+
+You wake at your nearest town, and where you fell your after-image gets up: yourself, gone over to the void, with your
+armour, your best weapon and all your things. It is weaker than you were and stays near that place; the line at the
+top right says where. Beat it and everything comes back to you. In a peaceful world your things wait in a satchel instead.
+
 ## Biome bosses
 
 Five lairs stand around the world, each in its own kind of land (the game
