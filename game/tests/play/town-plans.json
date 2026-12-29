@@ -512,7 +512,7 @@
     {
       "expect": "hud",
       "bot": "ana",
-      "contains": "390 / 500"
+      "contains": "410 / 500"
     }
   ]
 }
