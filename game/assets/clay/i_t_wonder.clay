@@ -1,0 +1,10 @@
+model i_t_wonder "a wonder"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color stone #cfc6ae
+color gold #f0c040
+color light #fff0a0
+box at=0,0.1,0 size=0.9,0.2,1.0 color=stone
+box at=0,0.3,0 size=0.7,0.2,0.78 color=stone
+box at=0,0.5,0 size=0.5,0.2,0.56 color=stone
+box at=0,0.68,0 size=0.32,0.16,0.36 color=gold
+box at=0,0.86,0 size=0.2,0.2,0.2 color=light

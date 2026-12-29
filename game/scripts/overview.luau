@@ -777,6 +777,7 @@ local function actions(v)
     else
         local kinds = table.clone(town.BUILD)
         table.insert(kinds, town.special(t))
+        table.insert(kinds, town.wonder(t))
         for _, kind in kinds do
             local def = B[kind]
             local one = town.standing(t, kind)

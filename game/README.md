@@ -190,6 +190,10 @@ town center).
   the warehouses. Choose a house to read what it still wants.
 - Neighbours matter: a quarry, coal pit, gold mine or smithy within 5 m makes dust and noise, and that house helps workplaces only half as
   much. A market within 10 m makes it help half as much again. When you place a house, blue lines show what it likes, red ones what it doesn't.
+- Wonders: a city of 40 villagers can build the one wonder of its land. It costs 600 planks, 900 stone, 500 gold, 200 tools and 200 bread, so
+  you need more warehouses first. Everyone who comes within 40 m has its gift for 2 hours, also after a fall: the Harvest Crown (plains)
+  heals slowly, the World Tree (forest) makes you run faster, the Sky Stair (mountains) softens blows, the Sun Pyramid (desert) makes you
+  hit harder, the Frost Star (snow) makes you jump higher. Visit them all before a big fight.
 - Rich ground: yellow rings show it while you place a farm, woodcutter camp, quarry or coal pit. A workplace on it is 25% faster.
 - At level 3 a workplace becomes one of two things: a larger crew (12 villagers), or masters: 8 villagers who are 35% faster. At a camp, farm or
   quarry the masters are 15% faster and also bring planks, flour or coal. The choice stays.

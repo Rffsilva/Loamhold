@@ -952,7 +952,8 @@ local function text_of(p)
         elseif b.charges then
             s ..= " x" .. b.charges
         else
-            s ..= " " .. math.ceil(b.ends - now) .. "s"
+            local left = b.ends - now
+            s ..= " " .. (if left > 120 then math.ceil(left / 60) .. " min" else math.ceil(left) .. "s")
         end
         table.insert(out, s)
     end

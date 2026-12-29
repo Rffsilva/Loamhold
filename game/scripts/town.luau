@@ -152,6 +152,17 @@ function T.special(t)
     return l and l.makes
 end
 
+-- The wonder only this land has.
+function T.wonder(t)
+    local land = T.land(t)
+    for kind, def in T.B do
+        if land and def.wonder == land then
+            return kind
+        end
+    end
+    return nil
+end
+
 -- What a treat does for the town right now; `or_else` without it.
 local function treat(t, res, what, or_else)
     return if t.stock[res] >= 1 then TREATS[res][what] else or_else
@@ -223,6 +234,27 @@ local function roof(box, s, h, mat, trim, steps)
     for i = 0, steps - 1 do
         box(i - 1, h + i, i - 1, s + 1 - i, h + i + 1, s + 1 - i, if i == 0 then trim else mat)
     end
+end
+
+-- A flight of low steps to stand on: { from the edge, what of }, half a metre each and 1 m for the first.
+local function steps(box, list)
+    for i, q in list do
+        box(q[1], (i - 1) * 0.5 + (if i > 1 then 0.5 else 0), q[1], 11 - q[1], i * 0.5 + 0.5, 11 - q[1], q[2])
+    end
+end
+-- A wonder stands in its own land only, once in a town, and only a big city can build it.
+local function wonder(name, home, about, draw)
+    return {
+        one = true, wonder = home, name = name, about = about .. ". Nobody else builds one: only the " .. home .. " have it", icon = "t_wonder", age = 4, people = 40, size = 11, tall = 26, hp = 2500, work = 900,
+        cost = { planks = 600, stone = 900, gold = 500, tools = 200, bread = 200 },
+        plan = function()
+            local l = { { 0, -1, 0, 11, 0, 11, "lib_stone_dark" } }
+            draw(function(...)
+                table.insert(l, { ... })
+            end)
+            return l
+        end,
+    }
 end
 
 -- size: of the square it stands on; tall: how much air it needs; work:
@@ -791,6 +823,103 @@ local B = {
             return l
         end,
     },
+    -- the wonders: one for each land, for a great city (what they give is in wonders.luau)
+    crown = wonder("Harvest Crown", "plains", "Whoever comes by heals slowly for 2 hours", function(box)
+        steps(box, { { 0, "lib_stone" }, { 1.5, "crop_green" }, { 3, "lib_stone" } })
+        for _, c in { { 1.75, 1.75 }, { 8.25, 1.75 }, { 1.75, 8.25 }, { 8.25, 8.25 } } do
+            box(c[1], 1, c[2], c[1] + 1, 9, c[2] + 1, "lib_wood_dark")
+            box(c[1] - 0.5, 9, c[2] - 0.5, c[1] + 1.5, 11, c[2] + 1.5, "straw")
+            box(c[1], 11, c[2], c[1] + 1, 12, c[2] + 1, "lib_gold")
+        end
+        box(3.5, 1, 3.5, 7.5, 8, 7.5, "straw")
+        box(3, 5, 3, 8, 5.5, 8, "lib_cloth_red")
+        box(2.5, 8, 2.5, 8.5, 9, 8.5, "lib_wood_dark")
+        box(3, 9, 3, 8, 11, 8, "straw")
+        box(2.5, 11, 2.5, 8.5, 12, 8.5, "lib_gold")
+        box(3.5, 12, 3.5, 7.5, 12.5, 7.5, "straw")
+        for k = 0, 2 do
+            local a = 2.5 + k * 2.5
+            for _, q in { { a, 2.5 }, { a, 7.5 }, { 2.5, a }, { 7.5, a } } do
+                box(q[1], 12, q[2], q[1] + 1, if k == 1 then 15 else 14, q[2] + 1, "lib_gold")
+            end
+        end
+        box(5, 12.5, 5, 6, 16, 6, "lib_wood_dark")
+        box(4.5, 16, 4.5, 6.5, 18, 6.5, "lantern_light")
+    end),
+    worldtree = wonder("World Tree", "forest", "Whoever comes by runs faster for 2 hours", function(box)
+        steps(box, { { 0, "lib_stone" }, { 1.5, "lib_leaf_dark" } })
+        for _, q in { { 2, 5, 9, 6 }, { 5, 2, 6, 9 }, { 3, 3, 8, 8 } } do
+            box(q[1], 1, q[2], q[3], 4, q[4], "lib_bark")
+        end
+        box(4, 4, 4, 7, 17, 7, "lib_bark")
+        for _, q in { { 0.5, 9, 4.5, 4, 1 }, { 7, 11, 5, 3.5, 1 }, { 4.5, 10, 0.5, 1, 3.5 }, { 5.5, 12, 7, 1, 3.5 } } do
+            box(q[1], q[2], q[3], q[1] + q[4], q[2] + 1, q[3] + q[5], "lib_bark")
+        end
+        box(-1, 10, 3, 3, 13, 7, "lib_leaf")
+        box(8, 12, 3.5, 12, 15, 7.5, "lib_leaf_light")
+        box(3, 11, -1, 7, 14, 3, "lib_leaf_dark")
+        box(4, 13, 8, 8, 16, 12, "lib_leaf")
+        box(1.5, 15, 1.5, 9.5, 18, 9.5, "lib_leaf")
+        box(2.5, 18, 2.5, 8.5, 20, 8.5, "lib_leaf_light")
+        box(4, 20, 4, 7, 21.5, 7, "lib_leaf")
+        for _, q in { { 0, 9, 4 }, { 10, 11, 5 }, { 4.5, 10, 0 }, { 6, 12, 10 }, { 2, 14, 2 }, { 8, 14, 8 }, { 8, 14, 2 }, { 2, 14, 8 } } do
+            box(q[1], q[2], q[3], q[1] + 0.75, q[2] + 1, q[3] + 0.75, "lantern_light")
+        end
+    end),
+    skystair = wonder("Sky Stair", "mountains", "Whoever comes by takes less harm for 2 hours", function(box)
+        steps(box, { { 0, "lib_stone_dark" }, { 1, "lib_stone" } })
+        box(2.5, 1, 2.5, 8.5, 18, 8.5, "lib_stone")
+        for y = 5, 17, 4 do
+            box(2.25, y, 2.25, 8.75, y + 0.5, 8.75, "lib_stone_dark")
+        end
+        for k = 0, 27 do -- a stair around the tower, half a metre at a time
+            local side, at = k // 7, k % 7 * 1.0
+            local x, z = 0, 0
+            if side == 0 then
+                x, z = 1.5 + at, 1.5
+            elseif side == 1 then
+                x, z = 8.5, 1.5 + at
+            elseif side == 2 then
+                x, z = 8.5 - at, 8.5
+            else
+                x, z = 1.5, 8.5 - at
+            end
+            box(x, 1.5 + k * 0.5, z, x + 1, 2 + k * 0.5, z + 1, "lib_stone_dark")
+        end
+        box(1.5, 18, 1.5, 9.5, 19, 9.5, "lib_stone_dark")
+        for _, c in { { 1.5, 1.5 }, { 8.5, 1.5 }, { 1.5, 8.5 }, { 8.5, 8.5 } } do
+            box(c[1], 19, c[2], c[1] + 1, 21, c[2] + 1, "lib_stone")
+        end
+        box(4.5, 19, 4.5, 6.5, 23, 6.5, "lib_crystal")
+        box(5, 23, 5, 6, 24.5, 6, "lib_crystal")
+    end),
+    sunstep = wonder("Sun Pyramid", "desert", "Whoever comes by hits harder for 2 hours", function(box)
+        for k = 0, 4 do
+            box(k, k * 2, k, 11 - k, k * 2 + 1.75, 11 - k, "lib_bone")
+            box(k + 0.25, k * 2 + 1.75, k + 0.25, 10.75 - k, k * 2 + 2, 10.75 - k, "lib_gold")
+            box(4.5, k * 2, 11 - k, 6.5, k * 2 + 1, 11.5 - k, "lib_stone")
+        end
+        box(4.5, 10, 4.5, 6.5, 12, 6.5, "lib_bone")
+        box(4, 12, 4, 7, 12.5, 7, "lib_gold")
+        box(4.5, 12.5, 4.5, 6.5, 14.5, 6.5, "lantern_light")
+        for _, c in { { 0, 0 }, { 10, 0 }, { 0, 10 }, { 10, 10 } } do
+            box(c[1] + 0.25, 1.75, c[2] + 0.25, c[1] + 0.75, 7, c[2] + 0.75, "lib_bone")
+            box(c[1], 7, c[2], c[1] + 1, 8, c[2] + 1, "lib_gold")
+        end
+    end),
+    froststar = wonder("Frost Star", "tundra", "Whoever comes by jumps higher for 2 hours", function(box)
+        steps(box, { { 0, "lib_stone" }, { 1.5, "lib_white" } })
+        for _, c in { { 0.5, 5 }, { 9.5, 5 }, { 5, 0.5 }, { 5, 9.5 } } do
+            box(c[1], 1, c[2], c[1] + 1, 8, c[2] + 1, "lib_white")
+            box(c[1] + 0.25, 8, c[2] + 0.25, c[1] + 0.75, 10, c[2] + 0.75, "lib_crystal")
+        end
+        box(3.5, 1, 3.5, 7.5, 10, 7.5, "lib_white")
+        box(4, 10, 4, 7, 15, 7, "lib_crystal")
+        box(1.5, 16, 5, 9.5, 17, 6, "lib_crystal")
+        box(5, 16, 1.5, 6, 17, 9.5, "lib_crystal")
+        box(5, 12.5, 5, 6, 21, 6, "lib_crystal")
+        box(4.25, 15.25, 4.25, 6.75, 17.75, 6.75, "lantern_light")
+    end),
     -- walls and gates stand along a line, not on a square
     wall = { name = "Wall", about = "Click where it starts, then where it ends", icon = "t_wall", work = 1, age = 2, line = true, tiers = {
         { name = "Wooden wall", cost = { wood = 2 }, hp = 60 }, { name = "Reinforced wall", cost = { wood = 1, stone = 2 }, hp = 110 }, { name = "Stone wall", cost = { stone = 4 }, hp = 200 },
@@ -801,7 +930,7 @@ local B = {
 }
 T.B = B
 T.BUILD = { "house", "farm", "camp", "store", "market", "mill", "sawmill", "quarry", "goldmine", "range", "barracks", "wall", "gate", "tower", "bakery", "coalpit", "stable", "smithy", "road", "well" } -- by age
-local NUMBERED = { "center", "house", "store", "farm", "barracks", "range", "tower", "wall", "gate", "camp", "quarry", "coalpit", "kitchen", "coffee", "tea", "dates", "smokehouse", "goldmine", "mill", "sawmill", "bakery", "smithy", "market", "stable", "well" } -- only add at the end
+local NUMBERED = { "center", "house", "store", "farm", "barracks", "range", "tower", "wall", "gate", "camp", "quarry", "coalpit", "kitchen", "coffee", "tea", "dates", "smokehouse", "goldmine", "mill", "sawmill", "bakery", "smithy", "market", "stable", "well", "crown", "worldtree", "skystair", "sunstep", "froststar" } -- only add at the end
 local NUMBER = {}
 for i, k in NUMBERED do
     NUMBER[k] = i
@@ -951,7 +1080,10 @@ T.lacks, T.pay = lacks, pay
 -- What must be done first for a building of this kind (nil: nothing).
 function T.locked(t, kind)
     local age = B[kind].age or 1
-    return if t.age < age then "Opens in the " .. AGES[age].name .. " age" else nil
+    local people = B[kind].people
+    return if t.age < age then "Opens in the " .. AGES[age].name .. " age"
+        elseif people and T.heads(t, "villager") < people then "Needs a city of " .. people .. " villagers: you have " .. T.heads(t, "villager")
+        else nil
 end
 
 -- The one building of a kind that a town has room for: standing or being built already.
@@ -1776,13 +1908,13 @@ T.send_builders = send_builders
 -- Lay a building down at a point on the ground. Returns it, or nil and why not.
 function T.build(t, kind, pos, who, by)
     local def = B[kind]
-    local why = T.locked(t, kind) or (T.standing(t, kind) and "A town has one " .. string.lower(def.name) .. ": upgrade it, or lend a hand there") or lacks(t, price(t, kind)) or (#t.builds > 170 and "The town is as big as it can be")
+    local why = T.locked(t, kind) or (T.standing(t, kind) and "A town has one " .. string.lower(def.name) .. ": upgrade it, or lend a hand there") or lacks(t, price(t, kind)) or (#t.builds >= MOST_BUILDS and "The town is as big as it can be")
     if why then
         return nil, why
     end
     if kind == "gate" then
         return T.gate(t, pos, who, by)
-    elseif def.land and kind ~= T.special(t) then
+    elseif (def.land and kind ~= T.special(t)) or (def.wonder and kind ~= T.wonder(t)) then
         return nil, "This does not grow here"
     end
     local at, no, bad = room_for(kind, pos.x, pos.z)

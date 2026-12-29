@@ -82,7 +82,11 @@ end
 
 -- How much harder this player hits than anyone (the fighter's tree).
 function C.power(p)
-    return trees.power(p)
+    local k = trees.power(p)
+    for _, b in C.of(p).buffs do
+        k *= b.might or 1
+    end
+    return k
 end
 
 -- No harm from falling for a while (after a leap).
@@ -104,7 +108,7 @@ local function body(p)
     local jump, gravity = base.jump or JUMP, base.gravity or GRAVITY
     for _, b in m.buffs do
         speed *= b.speed or 1
-        jump = b.jump or jump
+        jump = (b.jump or jump) * (b.lift or 1)
         gravity = b.gravity or gravity
         hidden = hidden or b.hidden
     end
@@ -170,7 +174,7 @@ function C.undrive(p)
 end
 
 -- b: label, and any of cut (share of damage taken away), immune, hidden,
--- dmg (times), leech (share of damage healed), speed (times), jump, gravity,
+-- dmg (times, skills only), might (times, everything), leech (share of damage healed), speed (times), jump, lift (times the jump), gravity,
 -- regen (health a second), shield (damage it takes), charges (blows it
 -- softens), thorns (slows who strikes), arm, rig, claws, on_end.
 function C.buff(p, key, seconds, b)
