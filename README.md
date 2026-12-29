@@ -7,7 +7,7 @@ craft, build and farm; run a town of villagers from above; wear twelve suits
 that fly, swing, burrow and leap; fight with thirteen class weapons; wake six
 bosses; and break five dead cities down to the ground. Alone or together.
 
-**[The website](https://rffsilva.github.io/Loamhold/)** ·
+**[The website](https://cubiqengine.com/loamhold/)** ·
 [How to play](game/README.md) ·
 [All versions](https://github.com/Rffsilva/Loamhold/releases)
 
