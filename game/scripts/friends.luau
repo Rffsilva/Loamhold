@@ -104,9 +104,21 @@ end
 -- This game closes the moment another one has let the player in, and nothing here hears of it.
 -- So the way there is noted, struck out by whatever they click next (they are still here: it
 -- did not work), and counts as joined when their own game opens again.
+-- Scripts don't hear why a join failed (Cubiq-Engine issue 268). Still here after a while: say
+-- what it can be, in words that are also true when it is only slow.
+local SLOW = 10
+local tries = 0
 local function go(p, to, key)
     game.set_data(p, "me_join_try", to .. "||" .. key)
     game.join(p, to, key)
+    tries += 1
+    local mine = tries
+    game.after(SLOW, function()
+        if mine == tries and game.entity(p) and game.data(p, "me_join_try") then
+            game.ui_set(p, "f_note", "Not in yet. Check the password, and that you have "
+                .. (if to == ONLINE then "the newest version." else "the same version as your friend."))
+        end
+    end)
 end
 
 function M.stayed(p)
