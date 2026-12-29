@@ -220,6 +220,8 @@ place it there. Each land has one building that stands nowhere else (4 villagers
 - They train the best soldiers the town can pay for. When a new age opens a better kind, the weakest go back in
   one after the other and come out as the better one.
 - Nobody in a town makes iron or starstone: dig it, and put raw iron, ingots or starstone in a warehouse.
+- Roads: choose the road, press where it starts and pull to where it ends. It is there at once, for 1 stone a metre, and your
+  people walk 75% faster on it, so a short way between the warehouse and the workplaces pays off. Pull with Shift to take one away.
 - A stable keeps 4 riders, who see raiders from far and are soon there. Each needs a horse. Wild horses graze outside: right click one
   with wheat, and it follows you. Lead it to the stable. Two horses or more in a stable have a foal every 4 minutes, up to 12.
 - Walls, gates and watchtowers are of wood in the Village age, half of stone in the Town age and of stone in the City age.

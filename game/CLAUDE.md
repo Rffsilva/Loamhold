@@ -167,6 +167,9 @@ things follow these rules.
   the town at that with the best kind it can pay for (`T.best`), and swaps weaker ones; `T.heads(t, line)` counts a line. New kinds go at the end of `ROLES`. Looks: `rig`, `tool`, `wear` in `U`; soldiers and villagers are counted apart (`T.heads(t, kind)`).
 - Riders (`line = "horse"`) are the rig `horse` with a seated model (`rider` in `U`) on its spine; `pace` makes them faster. Horses are the good `horses`:
   horses.luau leads a fed one after the player, and a stable takes it in; raiders never steal them.
+- Roads (roads.luau) are not buildings: the top 0.125 m of the ground turns to paving, and the old top is kept to put back. A building
+  on a road lifts it. Townsfolk find and walk ways by them (`quick` in walk.luau), raiders don't.
+- A town comes back in steps (`t.steps`, T.build_on): a big one takes longer than one tick may. Put new restoring work in a step.
 - Walls, gates and towers have `tiers` in `B` instead of a cost: `b.level` is 1 wood, 2 half stone, 3 stone, `T.tier(t)` what the age builds,
   `T.up_all` raises them all. `T.BROUGHT` goods (iron, starstone, horses) only come from players.
 - Raids: `T.might` is how strong each raider is by age; `T.raiders` says how many come (nights, people, buildings, goods, friends near). With someone near,

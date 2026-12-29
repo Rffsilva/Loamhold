@@ -44015,3 +44015,16 @@ variation = 0.06
 [material.surface]
 relief = 1.0
 round = 1.0
+
+[[material]]
+id = 3882
+name = "i_t_road_0"
+description = "a colour of the model i_t_road"
+color = "#69aa32"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0

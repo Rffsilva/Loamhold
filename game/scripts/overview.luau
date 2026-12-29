@@ -61,7 +61,7 @@ local PAN = { -- control -> name, keys, how far forward and right
     inventory = { "right", { "D", "Right" }, 0, 1 },
 }
 local HOTKEYS = { "Z", "X", "C", "V", "B", "N", "M", "J", "K", "L", "O", "P", "I", "U" } -- of the slots in the panel
-local SLOTS = 20 -- the last ones have no key
+local SLOTS = 22 -- the last ones have no key
 local OTHER = {
     { "cancel", { "Escape" } }, { "turn_left", { "Q" } }, { "turn_right", { "R" } }, { "look", { "Space" } }, { "home", { "H" } }, { "idle", { "Period", "Tab" } },
     { "soldiers", { "F" } }, { "workers", { "G" } }, { "raze", { "Delete", "Backspace" } }, { "help", { "F1" } },
@@ -765,7 +765,7 @@ local function actions(v)
                 table.insert(out, { do_ = "goto", arg = one, icon = def.icon, dim = true, tip = def.name .. ": you have it\nA town has one of each workplace. Click to go there: upgrade it, or set how many work there" })
                 continue
             end
-            table.insert(out, { do_ = "place", arg = kind, icon = def.icon, tip = town.called(t, kind) .. ": " .. town.cost_text(town.price(t, kind)) .. (if kind == "wall" then " a metre" else "") .. "\n" .. def.about .. (if def.land then "\nWith " .. string.lower(town.TREATS[def.makes].name) .. ", " .. town.TREATS[def.makes].does else "") .. (if town.locked(t, kind) then "\n" .. town.locked(t, kind) else ""), dim = town.locked(t, kind) ~= nil or not town.can_pay(t, town.price(t, kind)), on = v.place == kind })
+            table.insert(out, { do_ = "place", arg = kind, icon = def.icon, tip = town.called(t, kind) .. ": " .. town.cost_text(town.price(t, kind)) .. (if kind == "wall" or kind == "road" then " a metre" else "") .. "\n" .. def.about .. (if def.land then "\nWith " .. string.lower(town.TREATS[def.makes].name) .. ", " .. town.TREATS[def.makes].does else "") .. (if town.locked(t, kind) then "\n" .. town.locked(t, kind) else ""), dim = town.locked(t, kind) ~= nil or not town.can_pay(t, town.price(t, kind)), on = v.place == kind })
         end
         if #v.units > 0 then
             local free = waiting(v)
@@ -854,8 +854,8 @@ end
 
 local function info(v)
     local t = v.t
-    if v.place == "wall" then
-        return "Stone wall", v.why or (if v.corner then v.long .. " m, " .. v.long * 3 .. " stone. Click where it ends. Right click: done" else "Press where it starts and pull to where it ends")
+    if v.place == "wall" or v.place == "road" then
+        return town.called(t, v.place), v.why or (if v.corner and v.lifts then "Let go to take this road away" elseif v.corner then v.long .. " m: " .. town.cost_text(town.price(t, v.place), v.long) .. ". Click where it ends. Right click: done" else "Press where it starts and pull to where it ends" .. (if v.place == "road" then ". With Shift: takes a road away" else ""))
     elseif v.place then
         return B[v.place].name, v.why or v.good or "Click where it goes. Shift: more than one. Right click: cancel"
     end
@@ -1268,22 +1268,24 @@ local function preview(v)
     if not pos then
         return
     end
-    local cell = v.place .. math.floor(pos.x * 2) .. "," .. math.floor(pos.z * 2)
+    local cell = v.place .. (if at.shift then "off" else "") .. math.floor(pos.x * 2) .. "," .. math.floor(pos.z * 2)
     if cell == v.cell and now < v.drawn + 0.5 then
         return
     end
     v.cell, v.drawn = cell, now
     wipe(v.ghost)
     local why, good
-    if v.place == "wall" then
+    if v.place == "wall" or v.place == "road" then
         local runs
-        runs, v.long, why = town.wall_outline(v.t, v.corner or pos, pos)
+        runs, v.long, why = (if v.place == "road" then town.road_outline else town.wall_outline)(v.t, v.corner or pos, pos)
         if v.corner and kit.dist(v.corner, pos) < 1.5 then
             why = nil -- where the last piece ended
         end
+        v.lifts = v.place == "road" and at.shift
+        why = if v.lifts then nil else why
         for i, q in runs do
             if i <= 9 then
-                frame(v, q, if why then RED else GREEN)
+                frame(v, q, if why or v.lifts then RED else GREEN)
             end
         end
     else
@@ -1350,12 +1352,17 @@ local function put(v, at)
         return
     end
     local who = chosen(v, false)
-    if kind == "wall" then
+    if kind == "wall" or kind == "road" then
         if not v.corner then
             v.corner, v.cell = pos, nil
             return
         end
-        local b, why = town.wall(t, v.corner, pos, who, v.p)
+        local b, why
+        if kind == "road" then
+            b, why = town.road(t, v.corner, pos, at.shift)
+        else
+            b, why = town.wall(t, v.corner, pos, who, v.p)
+        end
         if not b then
             no(v.p, why)
             return
@@ -1692,7 +1699,7 @@ game.on("pointer", function(p, at)
             return -- the panel's
         elseif at.button == "left" then
             v.press = { x = at.x, y = at.y }
-            if v.place == "wall" and not v.corner then
+            if (v.place == "wall" or v.place == "road") and not v.corner then
                 put(v, at)
                 v.pulling = v.corner
             end

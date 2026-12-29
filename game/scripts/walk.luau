@@ -12,8 +12,12 @@ local W = {}
 local rule = function()
     return nil
 end
-function W.setup(fn)
-    rule = fn
+-- How many times faster it goes on a cell (a road), or nil.
+local quick = function()
+    return nil
+end
+function W.setup(fn, roads)
+    rule, quick = fn, roads or quick
 end
 
 ---------------------------------------------------------------- the map
@@ -145,7 +149,7 @@ local function find(from, to, near, most)
                             open[i] = true
                         end
                         local key = (x + OFF) * 8192 + z + OFF
-                        local g = c.g + w[3] + math.abs(y - c.y) * 0.5
+                        local g = c.g + w[3] / (quick(x, z) or 1) + math.abs(y - c.y) * 0.5
                         if not seen[key] or g < seen[key] then
                             seen[key] = g
                             local h = guess(x, z)
@@ -279,7 +283,8 @@ game.on("tick", function(dt)
         end
         local way = w.way
         local at = w.at
-        local left = w.speed * dt
+        -- (raiders get nothing from a town's roads)
+        local left = w.speed * dt * (w.def and quick(math.floor(at.x), math.floor(at.z)) or 1)
         while left > 0 do
             local q = way[w.k]
             local dx, dz = q[1] - at.x, q[2] - at.z

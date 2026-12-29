@@ -18,6 +18,7 @@ local kit = require("kit/core")
 local saves = require("saves")
 local health = require("kit/health")
 local land = require("land")
+local roads = require("roads")
 local bag = require("bag")
 local nodes = require("nodes")
 local combat = require("combat")
@@ -402,6 +403,8 @@ local B = {
             return l
         end,
     },
+    -- no building at all (T.road, roads.luau): it is here for the panel
+    road = { name = "Road", about = "Pull it like a wall. Your people walk 75% faster on it: lay it from the workplaces to the warehouse. Pull with Shift to take it away", icon = "t_road", size = 2, tall = 1, hp = 1, work = 0, cost = { stone = 1 } },
     stable = {
         name = "Stable", about = "Keeps 4 riders, quick to be where a raid comes in. Each needs a horse: find a wild one, give it wheat and lead it here. Two horses here have foals", icon = "t_stable", age = 3, grows = "army", size = 9, tall = 7, hp = 400, work = 50, cost = { planks = 120, stone = 60 }, line = "horse", army = 4,
         plan = function()
@@ -757,7 +760,7 @@ local B = {
     } },
 }
 T.B = B
-T.BUILD = { "house", "farm", "camp", "store", "market", "mill", "sawmill", "quarry", "goldmine", "range", "barracks", "wall", "gate", "tower", "bakery", "coalpit", "stable", "smithy" } -- by age
+T.BUILD = { "house", "farm", "camp", "store", "market", "mill", "sawmill", "quarry", "goldmine", "range", "barracks", "wall", "gate", "tower", "bakery", "coalpit", "stable", "smithy", "road" } -- by age
 local NUMBERED = { "center", "house", "store", "farm", "barracks", "range", "tower", "wall", "gate", "camp", "quarry", "coalpit", "kitchen", "coffee", "tea", "dates", "smokehouse", "goldmine", "mill", "sawmill", "bakery", "smithy", "market", "stable" } -- only add at the end
 local NUMBER = {}
 for i, k in NUMBERED do
@@ -1430,6 +1433,9 @@ local function new_build(t, kind, x, y, z, turn, len)
     end
     table.insert(t.builds, b)
     claim(b, true)
+    for _, c in cells_of(b) do
+        roads.lift(c[1], c[2], true)
+    end
     t.dirty = true
     return b
 end
@@ -1748,6 +1754,107 @@ function T.wall(t, a, b, who, by)
     return first
 end
 
+-- The cells of a road from a to b, two wide: { x, z, y, there already }.
+local function road_cells(a, b)
+    local list, seen = {}, {}
+    local function add(x, z)
+        local k = x .. "," .. z
+        if not seen[k] and clear_for_line(x, z) then
+            seen[k] = true
+            local old = roads.at(x, z)
+            local y = old and old.y or nodes.ground(x + 0.5, z + 0.5)
+            if y and y >= 0 then
+                table.insert(list, { x, z, y, old ~= nil })
+            end
+        end
+    end
+    if math.floor(b.x) < math.floor(a.x) or (math.floor(b.x) == math.floor(a.x) and b.z < a.z) then
+        a, b = b, a -- the same way back, so that what was laid is what gets lifted
+    end
+    local path = runs(a, b)
+    for i, c in path do
+        local p, n = path[i - 1], path[i + 1]
+        local across = (p and p[1] ~= c[1]) or (n and n[1] ~= c[1]) or not (p or n)
+        local down = (p and p[2] ~= c[2]) or (n and n[2] ~= c[2])
+        add(c[1], c[2])
+        if across then
+            add(c[1], c[2] + 1)
+        end
+        if down then
+            add(c[1] + 1, c[2])
+        end
+        if across and down then
+            add(c[1] + 1, c[2] + 1)
+        end
+    end
+    return list, path
+end
+
+local LONGEST = 60
+
+-- What a road from a to b takes: boxes to draw (as T.wall_outline), its metres, and why not.
+-- (list, path: from road_cells, when they are known.)
+function T.road_outline(t, a, b, list, path)
+    if not list then
+        list, path = road_cells(a, b)
+    end
+    local out, fresh, last = {}, 0, nil
+    for _, c in list do
+        fresh += if c[4] then 0 else 1
+    end
+    local ax, az, bx, bz = math.floor(a.x), math.floor(a.z), math.floor(b.x), math.floor(b.z)
+    local far = math.abs(bx - ax) + math.abs(bz - az) + 1
+    local flat = {}
+    for _, c in list do
+        flat[c[1] .. "," .. c[2]] = c
+    end
+    for _, c in path do -- pieces two wide along the middle, broken where the land steps
+        local q = flat[c[1] .. "," .. c[2]]
+        if q then
+            if last and q[3] == last[5] and (c[1] == last[7] or c[2] == last[8]) then
+                last[1], last[2] = math.min(last[1], c[1]), math.min(last[2], c[2])
+                last[3], last[4] = math.max(last[3], c[1] + 2), math.max(last[4], c[2] + 2)
+            else
+                last = { c[1], c[2], c[1] + 2, c[2] + 2, q[3], 0.2, c[1], c[2] }
+                table.insert(out, last)
+            end
+        end
+    end
+    local metres = math.ceil(fresh / 2)
+    return out, metres, if #list == 0 then "No room for a road there" elseif far > LONGEST then "Too long: at most " .. LONGEST .. " m at once" elseif (t.roads or 0) + fresh > roads.MOST then "The town has all the roads it can hold" else lacks(t, price(t, "road"), metres)
+end
+
+-- A road from one place to another, there at once; `off`: taken away. Returns true, or nil and why not.
+function T.road(t, a, b, off)
+    local list, path = road_cells(a, b)
+    if off then
+        local n = 0
+        for _, c in list do
+            local old = roads.at(c[1], c[2])
+            n += if old and old.t == t and roads.lift(c[1], c[2]) then 1 else 0
+        end
+        return if n > 0 then true else nil, "There is no road here"
+    end
+    local _, metres, why = T.road_outline(t, a, b, list, path)
+    if why then
+        return nil, why
+    end
+    pay(t, price(t, "road"), metres)
+    for _, c in list do
+        if not c[4] then
+            -- (slow, and a trunk is found from the next cell too)
+            local tree = c[1] % 2 == 0 and c[2] % 2 == 0 and nodes.tree(c[1] + 0.5, c[3], c[2] + 0.5)
+            if tree and math.abs(tree.x - c[1] - 0.5) < 1.5 and math.abs(tree.z - c[2] - 0.5) < 1.5 then
+                nodes.forget_tree(tree)
+                nodes.clear_tree(math.floor(tree.x), tree.y, math.floor(tree.z), tree.top, tree.wide)
+            end
+            roads.lay(t, c[1], c[2], c[3])
+        end
+    end
+    t.dirty = true
+    return true
+end
+
 -- Where a gate for this point goes: { x, z, y, turn, olds }, or nil and why not.
 local function gate_spot(t, pos)
     local over = T.building_at(pos.x, pos.z)
@@ -1970,6 +2077,8 @@ walk.setup(function(x, z)
         return nil
     end
     return false
+end, function(x, z)
+    return if roads.at(x, z) then roads.FASTER else nil
 end)
 
 ---------------------------------------------------------------- people
@@ -2998,7 +3107,7 @@ function T.produce(t, seconds, got)
         local def = B[b.kind]
         local store = b.done and def.staff and nearest_store(t, middle_of(b))
         if store then
-            local trip = 2 * kit.dist(door_of(store), middle_of(b)) / 4.2 + 2
+            local trip = 2 * kit.dist(door_of(store), middle_of(b)) / 4.2 * (1 - (1 - 1 / roads.FASTER) * roads.share(door_of(store), middle_of(b))) + 2
             table.insert(crew, { b = b, res = def.makes, rate = load / (load * def.every / treat(t, "coffee", "work", 1) / (1 + T.nearby(t, b.x, b.z, def.size)) + trip) })
         end
     end
@@ -3569,6 +3678,7 @@ local function write(t, set)
         table.insert(list, num(NUMBER[b.kind], 1) .. num(b.x + 100000, 3) .. num(b.z + 100000, 3) .. num(b.y + 64, 2) .. num(b.turn, 1) .. num(b.len or 0, 1) .. num(math.ceil(60 * math.max(0, b.hp) / b.max), 1) .. num(math.floor(60 * b.prog), 1))
     end
     save_list(set, "tb", list, 23, 28)
+    roads.write(t, set)
     list = {}
     for _, u in t.units do
         local e = game.entity(u.id)
@@ -3625,7 +3735,8 @@ end
 
 -- Before land.restore: the buildings and felled trees are queued first, so
 -- that what the player changed afterwards goes on top.
--- p: whose coming brings it; they wake it too.
+-- p: whose coming brings it; they wake it too. A big town takes longer than one tick may: the first
+-- buildings come at once, the rest in `t.steps` (T.build_on).
 local function restore(founder, slot, p, get, away)
     local text = get("town")
     if not text or towns[name_of(founder, slot)] then
@@ -3644,13 +3755,18 @@ local function restore(founder, slot, p, get, away)
     end
     t.nights = n[5] or 0
     local more = read_list(get, "tv", 5, 11)
-    for _, q in read_list(get, "tf", 10, 6) do
-        local x, z, y, h, wide = read(q, 1, 3) - 100000, read(q, 4, 3) - 100000, read(q, 7, 2) - 64, read(q, 9, 1), read(q, 10, 1)
-        t.felled[x .. "," .. z] = { x, z, y, h, wide }
-        table.insert(t.fell_order, x .. "," .. z)
-        nodes.clear_tree(x, y, z, y + h, wide)
+    t.steps = {}
+    -- fn(item, i) for a list, so many in one step
+    local function by(many, list, fn)
+        for from = 1, #list, many do
+            table.insert(t.steps, function()
+                for i = from, math.min(#list, from + many - 1) do
+                    fn(list[i], i)
+                end
+            end)
+        end
     end
-    for i, q in read_list(get, "tb", 13, 28) do
+    local function building(q, i)
         local kind = NUMBERED[read(q, 1, 1)]
         local len = read(q, 11, 1)
         local b = new_build(t, kind, read(q, 2, 3) - 100000, read(q, 8, 2) - 64, read(q, 5, 3) - 100000, read(q, 10, 1), if len > 0 then len else nil)
@@ -3685,14 +3801,36 @@ local function restore(founder, slot, p, get, away)
             raise(b)
         end
     end
-    local age, aging = string.match(get("ta") or "", "^(%d+),(%d+)$")
-    t.age = tonumber(age) or 1
-    t.aging = if tonumber(aging or 0) > 0 then tonumber(aging) else nil
-    if not age then -- a town from before the ages: as far as what it has
-        for _, b in t.builds do
-            t.age = math.max(t.age, B[b.kind].age or 1)
+    by(8, read_list(get, "tb", 13, 28), building)
+    by(12, read_list(get, "tf", 10, 6), function(q)
+        local x, z, y, h, wide = read(q, 1, 3) - 100000, read(q, 4, 3) - 100000, read(q, 7, 2) - 64, read(q, 9, 1), read(q, 10, 1)
+        t.felled[x .. "," .. z] = { x, z, y, h, wide }
+        table.insert(t.fell_order, x .. "," .. z)
+        nodes.clear_tree(x, y, z, y + h, wide)
+    end)
+    by(4, roads.pieces(get), function(q)
+        roads.read(t, q)
+    end)
+    table.insert(t.steps, function()
+        local age, aging = string.match(get("ta") or "", "^(%d+),(%d+)$")
+        t.age = tonumber(age) or 1
+        t.aging = if tonumber(aging or 0) > 0 then tonumber(aging) else nil
+        if not age then -- a town from before the ages: as far as what it has
+            for _, b in t.builds do
+                t.age = math.max(t.age, B[b.kind].age or 1)
+            end
         end
+    end)
+    table.remove(t.steps, 1)()
+    return t
+end
+
+-- The next steps of a town that comes back, as many as fit in this tick. False: it is all there.
+function T.build_on(t)
+    while t.steps[1] and game.time_left() > 25 do
+        table.remove(t.steps, 1)()
     end
+    return #t.steps > 0
 end
 
 -- Someone comes into the world. first: nobody is in it yet, so its towns come back too.
@@ -3706,7 +3844,7 @@ function T.enter(p, first)
         for name, k in closed do
             table.insert(list, function()
                 closed[name] = nil
-                restore(k.founder, k.slot, p, function(key)
+                return restore(k.founder, k.slot, p, function(key)
                     return k.data[key]
                 end, game.time() - k.at)
             end)
@@ -3723,10 +3861,11 @@ function T.enter(p, first)
         if saves.data(p, key_of(slot, "town")) then
             table.insert(list, function()
                 if not closed[name_of(name, slot)] then
-                    restore(name, slot, p, function(key)
+                    return restore(name, slot, p, function(key)
                         return saves.data(p, key_of(slot, key))
                     end, 0)
                 end
+                return nil
             end)
         end
     end
@@ -3735,13 +3874,19 @@ end
 -- The next town of those lined up. True: there are more, for the next tick.
 function T.enter_next(p)
     local list = coming[p]
-    local fn = list and table.remove(list, 1)
-    if not fn then
+    if not list then
+        return false
+    end
+    if list.now then
+        list.now = if T.build_on(list.now) then list.now else nil
+    elseif list[1] then
+        list.now = table.remove(list, 1)()
+    end
+    if not list.now and not list[1] then
         coming[p] = nil
         return false
     end
-    fn()
-    return #list > 0
+    return true
 end
 
 -- After land.restore: the people, and what they were doing.
@@ -3799,6 +3944,7 @@ function T.wake(p)
 end
 
 local function drop(t)
+    roads.clear(t)
     for _, u in t.units do
         if game.entity(u.id) then
             game.remove(u.id)
@@ -3833,11 +3979,20 @@ function T.leave(p)
             end
             if t.loading == p then
                 t.loading = heir
-                land.after_edits(function()
-                    if t.loading == heir then
-                        wake(t)
+                local function go_on()
+                    if t.loading ~= heir or towns[t.name] ~= t then
+                        return
+                    elseif T.build_on(t) then
+                        game.after(0.05, go_on)
+                    else
+                        land.after_edits(function()
+                            if t.loading == heir then
+                                wake(t)
+                            end
+                        end)
                     end
-                end)
+                end
+                go_on()
             end
         else
             if not t.loading then

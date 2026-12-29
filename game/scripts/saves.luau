@@ -168,13 +168,13 @@ local function keys(fn)
             fn(k)
         end
     end
-    for name, n in { w = 400, tv = 11, tb = 28, tu = 4, tf = 6, tx = 1 } do
+    for name, n in { w = 400, tv = 11, tb = 28, tu = 4, tf = 6, tx = 1, tr = 16 } do
         for i = 1, n do
             fn(name .. i)
         end
     end
     for slot = 2, 5 do -- the second to fifth town
-        for name, n in { tv = 11, tb = 28, tu = 4, tf = 6, tx = 1 } do
+        for name, n in { tv = 11, tb = 28, tu = 4, tf = 6, tx = 1, tr = 16 } do
             for i = 1, n do
                 fn("c" .. slot .. "_" .. name .. i)
             end

@@ -86,10 +86,23 @@ local function hint(p, text, seconds)
     local s = st(p)
     s.hint_turn = (s.hint_turn or 0) + 1
     local turn = s.hint_turn
+    s.hint_till = game.time() + (seconds or 3)
     game.ui_set(p, "hint", text)
     game.after(seconds or 3, function()
         if state[p] and state[p].hint_turn == turn then
             game.ui_set(p, "hint", nil)
+        end
+    end)
+end
+
+-- A tip for beginners, `seconds` from now: it never takes the place of a message that is still read.
+local function tip_later(p, seconds, fn)
+    game.after(seconds, function()
+        local left = state[p] and (state[p].hint_till or 0) - game.time() or 0
+        if left > 0 then
+            tip_later(p, left + 1, fn)
+        else
+            fn()
         end
     end)
 end
@@ -3968,21 +3981,21 @@ function enter_world(p, hero, first)
         if starts_over then
             hint(p, "Levels are gone and everyone starts over: grow your trees and win the suits from the bosses. Press T.", 14)
         elseif not saves.data(p, "wore_suit") then
-            game.after(15, function()
+            tip_later(p, 15, function()
                 if state[p] == s and title.settings(p).tips and not s.menu and not saves.data(p, "wore_suit") then
                     hint(p, "Each land's boss guards two suits: fly, swing, leap, tunnel... Press T to see what wakes it.", 10)
                 end
             end)
         end
         if not saves.data(p, "founded") then
-            game.after(27, function()
+            tip_later(p, 27, function()
                 if state[p] == s and title.settings(p).tips and not town.own(p)[1] then
                     hint(p, "You carry a Town center (9): right click open ground with it to found your own town.", 10)
                 end
             end)
         end
         if not saves.data(p, "oath") then
-            game.after(40, function()
+            tip_later(p, 40, function()
                 if state[p] == s and title.settings(p).tips and not s.menu and not saves.data(p, "oath") then
                     hint(p, "The Hall of Oaths is close (see the top right): thirteen weapons, one for each class.", 10)
                 end
