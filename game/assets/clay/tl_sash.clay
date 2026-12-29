@@ -1,0 +1,5 @@
+model tl_sash "a red band round the chest: this one fights"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color cloth #c73a3a
+box at=0,0.02,0 size=0.31,0.09,0.49 color=cloth
+box at=0.15,-0.08,0.12 size=0.03,0.2,0.09 color=cloth

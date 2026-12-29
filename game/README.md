@@ -163,7 +163,7 @@ what came in during the last minute, and how many of its places for workers are 
 each building stands how many of its workers are there: green when all are, amber when some
 are missing.
 From the second night on raiders come for the town (see "Soldiers and raids"). Soldiers fight by themselves; "Guard me" makes
-them come along when you leave the table. A town holds 40 villagers and 20 soldiers.
+them come along when you leave the table. A town holds 80 villagers and 20 soldiers.
 
 ### Ages
 
@@ -174,16 +174,16 @@ town center).
 | Age | Needs | Opens |
 |---|---|---|
 | Settlement | | House, farm, woodcutter camp, warehouse, market |
-| Village | 2 houses, a farm, a woodcutter camp, 8 villagers; 300 wheat, 250 wood | Mill, sawmill, quarry, gold mine, archery range, walls, gates; level 2 |
-| Town | A mill, a sawmill, a quarry, 16 villagers; 300 wheat, 100 flour, 120 planks, 250 stone | Bakery, coal pit, barracks, watchtower, the land's own building |
-| City | A bakery, a coal pit, a barracks, 26 villagers; 150 bread, 250 planks, 500 stone, 300 gold | Smithy; level 3 |
+| Village | 2 houses, a farm, a woodcutter camp, 8 villagers; 300 wheat, 250 wood | Mill, sawmill, quarry, gold mine, barracks (militia), archery range (slingers), wooden walls, gates and towers; level 2 |
+| Town | A mill, a sawmill, a quarry, 16 villagers; 300 wheat, 100 flour, 120 planks, 250 stone | Bakery, coal pit, the land's own building; swordsmen, archers; walls half of stone |
+| City | A bakery, a coal pit, a barracks, 26 villagers; 150 bread, 250 planks, 500 stone, 300 gold | Smithy; knights, crossbowmen; stone walls; level 3 |
 
 ### Levels and neighbours
 
 - A town has one of each workplace, so more goods come from upgrades: choose a building and press the
   green arrow. Houses, warehouses, walls, gates and towers have no limit. Level 2 also costs planks, level 3 tools. Levels 2 and 3
   give a workplace room for 8 and 12 villagers, a house for 8 and 12 people, a warehouse for 1000 and
-  1500 of each good, a barracks or range for 8 and 12 soldiers, and make watchtowers shoot further and harder.
+  1500 of each good, a barracks or range for 8 and 12 soldiers.
 - A house within 5 m of a workplace makes it 10% faster, a house of level 2 or 3 20% or 30%; that is
   the most. Green lines show which buildings help each other while you place one or choose it.
 - Villagers walk less when a warehouse is near their work.
@@ -207,14 +207,28 @@ place it there. Each land has one building that stands nowhere else (4 villagers
 
 ### Soldiers and raids
 
-- A barracks keeps 5 war villagers (15 bread, 10 stone and 10 coal each), an archery range 5
-  archers (40 wheat, 30 wood). They fill up by themselves, and who falls is replaced from the
-  warehouses. The last 50 wheat stay with the villagers. Set a smaller army in the panel.
+- A barracks keeps 5 soldiers who fight hand to hand, an archery range 5 who shoot. They fill up by
+  themselves, and who falls is replaced from the warehouses. The last 50 wheat stay with the villagers.
+  Set a smaller army in the panel.
+
+| Age | Barracks | Archery range |
+|---|---|---|
+| Village | Militia: 40 wheat, 20 wood | Slinger: 30 wheat, 10 stone |
+| Town | Swordsman: 15 bread, 2 iron | Archer: 10 bread, 15 planks |
+| City | Knight: 25 bread, 4 iron, 1 starstone | Crossbowman: 20 bread, 20 planks, 3 iron |
+
+- They train the best soldiers the town can pay for. When a new age opens a better kind, the weakest go back in
+  one after the other and come out as the better one.
+- Nobody in a town makes iron or starstone: dig it, and put raw iron, ingots or starstone in a warehouse.
+- Walls, gates and watchtowers are of wood in the Village age, half of stone in the Town age and of stone in the City age.
+  What stands stays as it is: choose a piece to make it better, or press "Better walls everywhere".
+  A wall costs 2 wood, or 1 wood and 2 stone, or 4 stone a metre. You may build as many as you like.
 - Soldiers live in their barracks and take no room in the houses.
 - At dusk you hear whether raiders gather, how many and on which side, and an arrow on the land
   shows where they will come in. During the raid a line at the top says how many are left and what they are
   doing; press T to look at them.
-- The bigger the town and the fuller its warehouses, the more raiders come: up to 20. T
+- The bigger the town and the fuller its warehouses, the more raiders come: up to 20. In every age
+  they are stronger too. T
   says how many a raid would bring now. More friends at home bring more raiders too.
 - Raiders go for the warehouses. Each carries off up to 45 of one good and runs; bring them down
   before they are gone and the goods come back. The last 100 of each good are safe.

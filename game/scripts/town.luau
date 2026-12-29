@@ -66,8 +66,9 @@ local MOST_TOWNS = 5 -- of one founder: one for each land
 local AWAKE = 180 -- with nobody this near, a town is asleep
 local TINT = { food = "#ff9a8a", wood = "#e0b070", stone = "#d0d6dc", gold = "#ffd95e", coal = "#8f95a8", jam = "#e8607a", coffee = "#b98a62", tea = "#9fce7a", dates = "#d98a4a", fish = "#9fc4d8", flour = "#f4ead0", planks = "#d9a860", bread = "#e0944a", tools = "#a8bccc" }
 T.TINT = TINT
-local MOST = 40 -- villagers in one town
+local MOST = 80 -- villagers in one town: a limit of the computer, not of the rules
 local MOST_SOLDIERS = 20
+local MOST_BUILDS = 600 -- pieces of wall and buildings: what a save holds (write), not a rule of the game
 local SPARE = 50 -- food a town keeps for its villagers when soldiers are replaced
 local SAFE = 100 -- of each good, hidden too well for raiders to find
 local NIGHT = 840 -- seconds from one night to the next (DAY_MINUTES in main.luau)
@@ -75,9 +76,9 @@ local NIGHT = 840 -- seconds from one night to the next (DAY_MINUTES in main.lua
 -- buildings open. `needs`: finished buildings; `any`: one of these is enough; `people`: villagers.
 local AGES = {
     { name = "Settlement" },
-    { name = "Village", cost = { food = 300, wood = 250 }, needs = { house = 2, farm = 1, camp = 1 }, people = 8, seconds = 45, opens = "mill, sawmill, quarry, gold mine, archery range, barracks, walls, and level 2" },
-    { name = "Town", cost = { food = 300, flour = 100, planks = 120, stone = 250 }, needs = { mill = 1, sawmill = 1, quarry = 1 }, people = 16, seconds = 60, opens = "swordsmen, archers, bakery, coal pit, watchtower and what only this land has" },
-    { name = "City", cost = { bread = 150, planks = 250, stone = 500, gold = 300 }, needs = { bakery = 1, coalpit = 1, barracks = 1 }, people = 26, seconds = 90, opens = "knights, crossbowmen, smithy, and level 3 of every building" },
+    { name = "Village", cost = { food = 300, wood = 250 }, needs = { house = 2, farm = 1, camp = 1 }, people = 8, seconds = 45, opens = "mill, sawmill, quarry, gold mine, archery range, barracks, walls, watchtower, and level 2" },
+    { name = "Town", cost = { food = 300, flour = 100, planks = 120, stone = 250 }, needs = { mill = 1, sawmill = 1, quarry = 1 }, people = 16, seconds = 60, opens = "swordsmen, archers, bakery, coal pit, walls half of stone and what only this land has" },
+    { name = "City", cost = { bread = 150, planks = 250, stone = 500, gold = 300 }, needs = { bakery = 1, coalpit = 1, barracks = 1 }, people = 26, seconds = 90, opens = "knights, crossbowmen, smithy, stone walls, and level 3 of every building" },
 }
 T.AGES = AGES
 -- What a building's levels multiply; what the next one costs (times its price, and more); its age.
@@ -424,15 +425,18 @@ local B = {
         end,
     },
     tower = {
-        name = "Watchtower", about = "Shoots at raiders by itself", icon = "t_tower", age = 3, grows = "hp", size = 3, tall = 11, hp = 500, work = 40, cost = { planks = 30, stone = 120 },
-        plan = function()
+        name = "Watchtower", about = "Shoots at raiders by itself, further and harder when it is better built", icon = "t_tower", age = 2, size = 3, tall = 11, work = 40, tiers = {
+            { name = "Wooden tower", cost = { wood = 90 }, hp = 300 }, { name = "Reinforced tower", cost = { planks = 30, stone = 60 }, hp = 550 }, { name = "Stone tower", cost = { planks = 30, stone = 160 }, hp = 1000 },
+        },
+        plan = function(level)
             local l = { { 0, -1, 0, 3, 0, 3, "lib_stone_dark" } }
             for y = 0, 6 do
-                table.insert(l, { 0, y, 0, 3, y + 1, 3, if y % 3 == 2 then "lib_stone_dark" else "lib_stone" })
+                local wood = level == 1 or (level == 2 and y > 2)
+                table.insert(l, { 0, y, 0, 3, y + 1, 3, if wood then (if y % 3 == 2 then "lib_bark" else "planks") elseif y % 3 == 2 then "lib_stone_dark" else "lib_stone" })
             end
             table.insert(l, { -0.5, 7, -0.5, 3.5, 7.5, 3.5, "lib_wood_dark" })
             for _, c in { { -0.5, -0.5 }, { 2.5, -0.5 }, { -0.5, 2.5 }, { 2.5, 2.5 } } do
-                table.insert(l, { c[1], 7.5, c[2], c[1] + 1, 8.5, c[2] + 1, "lib_stone" })
+                table.insert(l, { c[1], 7.5, c[2], c[1] + 1, 8.5, c[2] + 1, if level < 3 then "lib_bark" else "lib_stone" })
             end
             table.insert(l, { 1.25, 7.5, 1.25, 1.75, 8.5, 1.75, "lantern_light" })
             return l
@@ -708,11 +712,15 @@ local B = {
         end,
     },
     -- walls and gates stand along a line, not on a square
-    wall = { name = "Stone wall", about = "3 stone a metre. Click where it starts, then where it ends", icon = "t_wall", hp = 60, work = 1, cost = { stone = 3 }, age = 2, line = true },
-    gate = { name = "Gate", about = "Opens for your people, shuts when raiders are near", icon = "t_gate", hp = 400, work = 20, cost = { stone = 30, wood = 10 }, age = 2, line = true },
+    wall = { name = "Wall", about = "Click where it starts, then where it ends", icon = "t_wall", work = 1, age = 2, line = true, tiers = {
+        { name = "Wooden wall", cost = { wood = 2 }, hp = 60 }, { name = "Reinforced wall", cost = { wood = 1, stone = 2 }, hp = 110 }, { name = "Stone wall", cost = { stone = 4 }, hp = 200 },
+    } },
+    gate = { name = "Gate", about = "Opens for your people, shuts when raiders are near", icon = "t_gate", work = 20, age = 2, line = true, tiers = {
+        { name = "Wooden gate", cost = { wood = 40 }, hp = 300 }, { name = "Reinforced gate", cost = { wood = 20, stone = 30 }, hp = 500 }, { name = "Stone gate", cost = { stone = 70 }, hp = 900 },
+    } },
 }
 T.B = B
-T.BUILD = { "house", "farm", "camp", "store", "market", "mill", "sawmill", "quarry", "goldmine", "range", "barracks", "wall", "gate", "bakery", "coalpit", "tower", "smithy" } -- by age
+T.BUILD = { "house", "farm", "camp", "store", "market", "mill", "sawmill", "quarry", "goldmine", "range", "barracks", "wall", "gate", "tower", "bakery", "coalpit", "smithy" } -- by age
 local NUMBERED = { "center", "house", "store", "farm", "barracks", "range", "tower", "wall", "gate", "camp", "quarry", "coalpit", "kitchen", "coffee", "tea", "dates", "smokehouse", "goldmine", "mill", "sawmill", "bakery", "smithy", "market" } -- only add at the end
 local NUMBER = {}
 for i, k in NUMBERED do
@@ -724,10 +732,10 @@ local U = {
     villager = { name = "Villager", plural = "villagers", icon = "t_villager", cost = { food = 50 }, hp = 35, time = 18, damage = 4, range = 1.9, every = 1.2 },
     -- Soldiers. line: who they are the better or lesser kind of; age: the one that opens them; power: what
     -- one counts for in a raid nobody sees; rig, tool, wear: what they look like (pieces from gear_fit.luau).
-    militia = { line = "foot", age = 2, power = 1, name = "Militia", plural = "militia", icon = "iron_axe", cost = { food = 40, wood = 20 }, hp = 60, time = 14, damage = 8, range = 2.1, every = 1, sight = 13, rig = "villager", tool = "tl_axe", wear = { "a_hide_helmet", "a_hide_chest" } },
+    militia = { line = "foot", age = 2, power = 1, name = "Militia", plural = "militia", icon = "iron_axe", cost = { food = 40, wood = 20 }, hp = 60, time = 14, damage = 8, range = 2.1, every = 1, sight = 13, rig = "villager", tool = "tl_axe", band = true, shield = "tl_buckler" },
     warrior = { line = "foot", age = 3, power = 1.7, name = "Swordsman", plural = "swordsmen", icon = "t_warrior", cost = { bread = 15, iron = 2 }, hp = 100, time = 20, damage = 13, range = 2.1, every = 0.9, sight = 13, tool = "tl_sword" },
-    knight = { line = "foot", age = 4, power = 3, name = "Knight", plural = "knights", icon = "iron_helmet", cost = { bread = 25, iron = 4, starstone = 1 }, hp = 190, time = 28, damage = 22, range = 2.2, every = 0.9, sight = 14, rig = "warrior", tool = "tl_sword", wear = { "a_iron_helmet", "a_iron_chest", "a_iron_arm" }, shield = true },
-    slinger = { line = "far", age = 2, power = 0.8, name = "Slinger", plural = "slingers", icon = "t_sling", cost = { food = 30, stone = 10 }, hp = 35, time = 12, damage = 6, range = 11, every = 1.5, sight = 14, rig = "villager", tool = "tl_sling", shot = "p_stone", wear = { "a_hide_helmet" } },
+    knight = { line = "foot", age = 4, power = 3, name = "Knight", plural = "knights", icon = "iron_helmet", cost = { bread = 25, iron = 4, starstone = 1 }, hp = 190, time = 28, damage = 22, range = 2.2, every = 0.9, sight = 14, rig = "warrior", tool = "tl_sword", wear = { "a_iron_helmet", "a_iron_chest", "a_iron_arm" }, shield = "tl_shield" },
+    slinger = { line = "far", age = 2, power = 0.8, name = "Slinger", plural = "slingers", icon = "t_sling", cost = { food = 30, stone = 10 }, hp = 35, time = 12, damage = 6, range = 11, every = 1.5, sight = 14, rig = "villager", tool = "tl_sling", shot = "p_stone", band = true },
     archer = { line = "far", age = 3, power = 1.3, name = "Archer", plural = "archers", icon = "t_archer", cost = { bread = 10, planks = 15 }, hp = 50, time = 16, damage = 10, range = 14, every = 1.4, sight = 16, tool = "tl_bow" },
     crossbow = { line = "far", age = 4, power = 2.1, name = "Crossbowman", plural = "crossbowmen", icon = "t_crossbow", cost = { bread = 20, planks = 20, iron = 3 }, hp = 75, time = 22, damage = 26, range = 17, every = 2.4, sight = 19, rig = "archer", tool = "tl_crossbow", wear = { "a_iron_helmet" } },
 }
@@ -740,6 +748,10 @@ T.LINES = { foot = { "militia", "warrior", "knight" }, far = { "slinger", "arche
 
 -- What a building has of something (posts, beds, rooms, room for goods) at its level.
 local function amount(b, what)
+    local tiers = B[b.kind].tiers
+    if tiers and what == "hp" then
+        return tiers[b.level or 1].hp * (if b.kind == "wall" then b.len else 1)
+    end
     local n = B[b.kind][what]
     return n and math.floor(n * (GROWS[what] and GROWS[what][b.level or 1] or 1) + 0.001)
 end
@@ -803,14 +815,24 @@ end
 T.cost_text = cost_text
 
 -- What a building costs this town (the builder's tree makes them cheaper).
-local function price(_t, kind)
+-- (level: of a wall, gate or tower, which are better built in each age; nil: as built now)
+local function price(t, kind, level)
     local out, share = {}, 1 - 0.06 * T.rank("frugal")
-    for k, n in B[kind].cost do
+    for k, n in B[kind].cost or B[kind].tiers[level or T.tier(t)].cost do
         out[k] = n * share
     end
     return out
 end
 T.price = price
+-- Walls, gates and towers: 1 wood, 2 half stone, 3 stone. What the town's age can build.
+function T.tier(t)
+    return math.clamp(t.age - 1, 1, 3)
+end
+-- What to call a building.
+function T.called(t, kind, level)
+    local def = B[kind]
+    return if def.tiers then def.tiers[level or T.tier(t)].name else def.name
+end
 
 local function can_pay(t, cost, times)
     for k, n in cost do
@@ -953,6 +975,9 @@ T.age_up = age_up
 
 -- The next level of a building: what it costs (nil: there is none), what it brings, why not now.
 function T.up_cost(t, b)
+    if B[b.kind].tiers then
+        return if b.level < 3 then price(t, b.kind, math.max(b.level + 1, T.tier(t))) else nil
+    end
     local l = B[b.kind].grows and LEVELS[b.level + 1]
     if not l then
         return nil
@@ -969,6 +994,9 @@ function T.up_cost(t, b)
     return out
 end
 function T.up_brings(b)
+    if B[b.kind].tiers then
+        return "Stands much longer" .. (if b.kind == "tower" then ", shoots further and harder" else "")
+    end
     local what = B[b.kind].grows
     local to = { kind = b.kind, level = b.level + 1 }
     local n = amount(to, if what == "hp" then "hp" else what)
@@ -979,6 +1007,9 @@ function T.up_brings(b)
         else "shoots further and harder"
 end
 function T.up_short(t, b)
+    if B[b.kind].tiers then
+        return if T.tier(t) <= b.level then T.called(t, b.kind, b.level + 1) .. ": in the " .. AGES[b.level + 2].name .. " age" else lacks(t, T.up_cost(t, b), if b.kind == "wall" then b.len else 1)
+    end
     local l = LEVELS[b.level + 1]
     if t.age < l.age then
         return "Level " .. b.level + 1 .. " opens in the " .. AGES[l.age].name .. " age"
@@ -993,10 +1024,25 @@ function T.upgrade(t, b)
     if why then
         return why
     end
-    pay(t, T.up_cost(t, b))
-    b.grow = 0
+    pay(t, T.up_cost(t, b), if b.kind == "wall" then b.len else 1)
+    b.grow, b.to = 0, if B[b.kind].tiers then T.tier(t) else nil
     T.send_builders(t, b)
     return nil
+end
+
+-- Every wall, gate and tower that this age builds better, as far as the goods go. Returns how many
+-- were begun, how many there are, and what stopped it.
+function T.up_all(t)
+    local n, all, why = 0, 0, nil
+    for _, b in t.builds do
+        if B[b.kind].tiers and b.done and not b.grow and b.level < T.tier(t) then
+            all += 1
+            local no = T.upgrade(t, b)
+            n += if no then 0 else 1
+            why = why or no
+        end
+    end
+    return n, all, why
 end
 
 -- Houses close to a workplace make it faster: 0 to NEARBY.most. A place is { x, z, size }.
@@ -1146,9 +1192,12 @@ local function wall_boxes(b)
     for k, c in cells_of(b) do
         local x, z = c[1], c[2]
         local y = b.ys[k]
-        table.insert(l, { x, y - 2, z, x + 1, y + 3, z + 1, if (x + z) % 4 == 0 then "lib_stone_dark" else "lib_stone" })
+        table.insert(l, { x, y - 2, z, x + 1, y + 3, z + 1, if b.level == 1 then (if (x + z) % 2 == 0 then "lib_bark" else "planks") elseif (x + z) % 4 == 0 then "lib_stone_dark" else "lib_stone" })
+        if b.level == 2 then
+            table.insert(l, { x, y + 1, z, x + 1, y + 3, z + 1, if (x + z) % 2 == 0 then "lib_bark" else "planks" })
+        end
         if (x + z) % 2 == 0 then
-            table.insert(l, { x, y + 3, z, x + 1, y + 3.5, z + 1, "lib_stone" })
+            table.insert(l, { x, y + 3, z, x + 1, y + 3.5, z + 1, if b.level < 3 then "lib_bark" else "lib_stone" })
         end
     end
     return l
@@ -1164,12 +1213,15 @@ local function gate_boxes(b)
             table.insert(l, { b.x + d0, y + y0, b.z + k0, b.x + d1, y + y1, b.z + k1, mat })
         end
     end
+    local foot, post, beam = if b.level > 1 then "lib_stone_dark" else "lib_bark", if b.level > 2 then "lib_stone_dark" else "lib_bark", if b.level > 2 then "lib_stone" else "planks"
     put(0, -2, 5, 0, "lib_stone_dark")
-    put(0, 0, 1, 4, "lib_stone_dark")
-    put(4, 0, 5, 4, "lib_stone_dark")
-    put(0, 4, 5, 5, "lib_stone")
+    put(0, 0, 1, 4, post)
+    put(4, 0, 5, 4, post)
+    put(0, 0, 1, 2, foot)
+    put(4, 0, 5, 2, foot)
+    put(0, 4, 5, 5, beam)
     for k = 0, 4, 2 do
-        put(k, 5, k + 1, 5.5, "lib_stone")
+        put(k, 5, k + 1, 5.5, beam)
     end
     put(0, 5, 1, 6, "su_blue")
     put(4, 5, 5, 6, "su_blue")
@@ -1186,7 +1238,7 @@ local function boxes_of(b)
         b.boxes = gate_boxes(b)
     else
         local def, l = B[b.kind], {}
-        local plan = def.plan()
+        local plan = def.plan(b.level)
         grown(b.kind, b.level, plan)
         for _, q in plan do
             local x0, z0, x1, z1 = turned(q, def.size, b.turn)
@@ -1284,12 +1336,12 @@ end
 local function level_up(t, b)
     local full = b.want and b.want >= amount(b, "staff")
     local army = b.army and b.army >= amount(b, "army")
-    b.level, b.grow = b.level + 1, nil
-    b.max = amount(b, "hp") * (b.len and b.kind == "wall" and b.len or 1)
+    b.level, b.grow, b.to = b.to or b.level + 1, nil, nil
+    b.max = amount(b, "hp")
     b.hp = b.max
     b.want = if full then amount(b, "staff") else b.want
     b.army = if army then amount(b, "army") else b.army
-    b.boxes, b.up = nil, #B[b.kind].plan()
+    b.boxes, b.up = nil, if B[b.kind].tiers then 0 else #B[b.kind].plan()
     raise(b)
     t.dirty = true
 end
@@ -1328,8 +1380,8 @@ end
 ---------------------------------------------------------------- putting buildings down
 
 local function new_build(t, kind, x, y, z, turn, len)
-    local b = { kind = kind, x = x, y = y, z = z, turn = turn, len = len, level = 1, prog = 0, up = 0, queue = {}, left = 0, t = t, want = B[kind].staff, army = B[kind].army }
-    b.max = B[kind].hp * (if kind == "wall" then len else 1)
+    local b = { kind = kind, x = x, y = y, z = z, turn = turn, len = len, level = if B[kind].tiers then T.tier(t) else 1, prog = 0, up = 0, queue = {}, left = 0, t = t, want = B[kind].staff, army = B[kind].army }
+    b.max = amount(b, "hp")
     b.hp = b.max
     if kind == "wall" then
         b.ys = {}
@@ -1617,7 +1669,7 @@ function T.wall(t, a, b, who, by)
             table.insert(list, { c[1], c[2], y })
         end
     end
-    if #t.builds + #list // 4 > 170 then
+    if #t.builds + #list // 4 > MOST_BUILDS then
         return nil, "The town has all the walls it can hold"
     elseif #list == 0 then
         return nil, "No room for a wall there"
@@ -1749,11 +1801,14 @@ function T.gate(t, pos, who, by)
                 end
             end
         end
-        local done, ys = old.done, old.ys
+        local done, ys, hurt = old.done, old.ys, old.hp / old.max
         wreck(t, old)
         for _, r in rest do
             local piece = new_build(t, "wall", r.x, r.y, r.z, old.turn, r.n)
             piece.ys = table.move(ys, r.k, r.k + r.n - 1, 1, {})
+            piece.level = old.level
+            piece.max = amount(piece, "hp")
+            piece.hp = piece.max * hurt
             if done then
                 finish(t, piece)
             end
@@ -1836,13 +1891,13 @@ function T.raze(t, b)
         return "The town center stays"
     end
     if b.prog == 0 then
-        for k, n in price(t, b.kind) do
+        for k, n in price(t, b.kind, b.level) do
             t.stock[k] += math.ceil(n * (b.len and b.kind == "wall" and b.len or 1))
         end
     end
     if b.grow == 0 then
         for k, n in T.up_cost(t, b) do
-            t.stock[k] += n
+            t.stock[k] += math.ceil(n * (if b.kind == "wall" then b.len else 1))
         end
     end
     for _, kind in b.queue do
@@ -1886,7 +1941,7 @@ local HOLD = { tl_axe = { 0.079, -0.038 }, tl_sling = { 0.05, -0.02 }, tl_crossb
 local function dress(id, def)
     local h = HOLD[def.tool]
     if h then
-        game.attach(id, "hand_r", def.tool, { offset = { x = h[1], y = h[2], z = 0 }, turn = { 180, -75, -180 } })
+        game.attach(id, "hand_r", def.tool, { offset = { x = h[1], y = h[2], z = 0 }, turn = if def.tool == "tl_sling" then nil else { 180, -75, -180 } })
     else
         foes_of.arm(id, string.sub(def.tool, 4))
     end
@@ -1894,7 +1949,10 @@ local function dress(id, def)
         gear.wear(id, name, PART)
     end
     if def.shield then
-        game.attach(id, "hand_l", "tl_shield", { offset = { x = 0.06, y = 0, z = 0.08 } })
+        game.attach(id, "elbow_l", def.shield, { offset = { x = 0.02, y = -0.12, z = -0.09 }, turn = { 0, 180, 0 } })
+    end
+    if def.band then
+        game.attach(id, "chest", "tl_sash", { offset = { x = 0, y = 0.1, z = 0 } })
     end
 end
 
@@ -1953,6 +2011,9 @@ local function doing(u)
 end
 
 local LOADS = { flour = "coffee", planks = "wood", bread = "food", tools = "stone", iron = "stone", starstone = "stone" } -- (looks like)
+function T.load_model(res)
+    return "ld_" .. (LOADS[res] or res)
+end
 -- The tool in the hand and the load on the back: put on only when they change.
 local function carry_gear(u)
     if u.def.soldier or not game.entity(u.id) then
@@ -1973,7 +2034,7 @@ local function carry_gear(u)
     if u.load ~= load then
         u.load = load
         if load then
-            game.attach(u.id, "chest", "ld_" .. (LOADS[load] or load), { offset = { x = -0.27, y = 0.14, z = 0 } })
+            game.attach(u.id, "chest", T.load_model(load), { offset = { x = -0.27, y = 0.14, z = 0 } })
         else
             game.detach(u.id, "chest")
         end
@@ -2389,7 +2450,7 @@ function work.build(t, u, e, now)
                 host.raised(if b.by and game.entity(b.by) then b.by else hand(t), b, middle_of(b))
                 sound.at("build", middle_of(b), 0.4, "planks")
                 if b.kind ~= "wall" then
-                    T.tell(t, def.name .. " is ready")
+                    T.tell(t, T.called(t, b.kind, b.level) .. " is ready")
                     game.track("built_" .. b.kind, hand(t))
                 end
             end
@@ -2398,7 +2459,9 @@ function work.build(t, u, e, now)
             if b.grow >= 1 then
                 level_up(t, b)
                 sound.at("build", middle_of(b), 0.4, "planks")
-                T.tell(t, def.name .. " is at level " .. b.level)
+                if b.kind ~= "wall" then
+                    T.tell(t, if def.tiers then T.called(t, b.kind, b.level) .. " is ready" else def.name .. " is at level " .. b.level)
+                end
             end
         else
             b.hp = math.min(b.max, b.hp + dt * b.max / math.max(all, 10))
@@ -2719,6 +2782,12 @@ function T.raiders(t)
     return math.min(20, math.floor(n * (1 + 0.25 * math.max(0, friends - 1))))
 end
 
+-- How strong each of them is, against the usual 1: whoever envies a city is no longer a poor neighbour.
+local MIGHT = { 1, 1.1, 1.9, 3.1 }
+function T.might(t)
+    return MIGHT[t.age] or 1
+end
+
 -- Up to n of the good the town has most of, gone from a warehouse. Returns which, and how much.
 -- (res: more of the same)
 function T.steal(t, n, res)
@@ -2761,14 +2830,14 @@ function T.raid_unseen(t, n)
     end
     for _, b in t.builds do
         if b.done then
-            power += if b.kind == "tower" then 2 else 0
-            wall += if b.kind == "wall" then b.len else 0
+            power += if b.kind == "tower" then 1 + b.level else 0
+            wall += if b.kind == "wall" then b.len * (0.5 + 0.5 * b.level) else 0
         end
     end
     power *= 1 + math.min(0.4, wall / 200)
-    local through = math.ceil(n - power)
+    local through = math.ceil(n - power / T.might(t))
     out.held = through <= 0
-    out.soldiers = math.min(#army, math.floor(#army * math.min(0.8, 0.4 * n / math.max(power, 1)) + game.random()))
+    out.soldiers = math.min(#army, math.floor(#army * math.min(0.8, 0.4 * n * T.might(t) / math.max(power, 1)) + game.random()))
     for i = 1, out.soldiers do
         dismiss(t, army[#army + 1 - i])
     end
@@ -3283,7 +3352,11 @@ end
 
 local function new_town(founder, slot, p)
     local name = name_of(founder, slot)
-    local t = { p = p, name = name, founder = founder, slot = slot, stock = { food = 200, wood = 200, stone = 100, gold = 60, coal = 40, jam = 0, coffee = 0, tea = 0, dates = 0, fish = 0, flour = 0, planks = 0, bread = 0, tools = 0 }, age = 1, log = {}, got = {}, builds = {}, units = {}, by_id = {}, felled = {}, fell_order = {}, extra = {}, dirty = true }
+    local stock = { food = 200, wood = 200, stone = 100, gold = 60, coal = 40 }
+    for _, k in KINDS do
+        stock[k] = stock[k] or 0
+    end
+    local t = { p = p, name = name, founder = founder, slot = slot, stock = stock, age = 1, log = {}, got = {}, builds = {}, units = {}, by_id = {}, felled = {}, fell_order = {}, extra = {}, dirty = true }
     towns[name] = t
     return t
 end
@@ -3439,12 +3512,12 @@ local function write(t, set)
     for _, b in t.builds do
         table.insert(list, num(b.want or b.army or 0, 1) .. num(b.level, 1) .. num(b.ore or 0, 2) .. num(if b.grow then 1 + math.floor(60 * b.grow) else 0, 1))
     end
-    save_list(set, "tv", list, 60, 4)
+    save_list(set, "tv", list, 60, 11)
     list = {}
     for _, b in t.builds do
         table.insert(list, num(NUMBER[b.kind], 1) .. num(b.x + 100000, 3) .. num(b.z + 100000, 3) .. num(b.y + 64, 2) .. num(b.turn, 1) .. num(b.len or 0, 1) .. num(math.ceil(60 * math.max(0, b.hp) / b.max), 1) .. num(math.floor(60 * b.prog), 1))
     end
-    save_list(set, "tb", list, 23, 8)
+    save_list(set, "tb", list, 23, 28)
     list = {}
     for _, u in t.units do
         local e = game.entity(u.id)
@@ -3454,7 +3527,7 @@ local function write(t, set)
             table.insert(list, num(table.find(ROLES, u.kind), 1) .. num(math.floor(e.pos.x) + 100000, 3) .. num(math.floor(e.pos.z) + 100000, 3) .. num(job or 0, 1))
         end
     end
-    save_list(set, "tu", list, 30, 2)
+    save_list(set, "tu", list, 30, 4)
     list = {}
     for k = math.max(1, #t.fell_order - 179), #t.fell_order do
         local f = t.felled[t.fell_order[k]]
@@ -3519,14 +3592,14 @@ local function restore(founder, slot, p, get, away)
         t.stock[KINDS[i]] = n[i + 1] or 0
     end
     t.nights = n[5] or 0
-    local more = read_list(get, "tv", 5, 4)
+    local more = read_list(get, "tv", 5, 11)
     for _, q in read_list(get, "tf", 10, 6) do
         local x, z, y, h, wide = read(q, 1, 3) - 100000, read(q, 4, 3) - 100000, read(q, 7, 2) - 64, read(q, 9, 1), read(q, 10, 1)
         t.felled[x .. "," .. z] = { x, z, y, h, wide }
         table.insert(t.fell_order, x .. "," .. z)
         nodes.clear_tree(x, y, z, y + h, wide)
     end
-    for i, q in read_list(get, "tb", 13, 8) do
+    for i, q in read_list(get, "tb", 13, 28) do
         local kind = NUMBERED[read(q, 1, 1)]
         local len = read(q, 11, 1)
         local b = new_build(t, kind, read(q, 2, 3) - 100000, read(q, 8, 2) - 64, read(q, 5, 3) - 100000, read(q, 10, 1), if len > 0 then len else nil)
@@ -3535,7 +3608,8 @@ local function restore(founder, slot, p, get, away)
         local v = more[i]
         if v then
             b.level = math.max(1, read(v, 2, 1))
-            b.max = amount(b, "hp") * (if kind == "wall" then len else 1)
+            b.to = if B[kind].tiers and b.level < 3 then b.level + 1 else nil
+            b.max = amount(b, "hp")
             b.hp = math.max(1, b.max * read(q, 12, 1) / 60)
             b.want = b.want and math.min(amount(b, "staff"), read(v, 1, 1))
             b.army = b.army and math.min(amount(b, "army"), read(v, 1, 1))
@@ -3627,7 +3701,7 @@ local function wake(t)
         table.insert(t.extra, x)
         nodes.put(KINDS[x[1]], x[2], x[3])
     end
-    for _, q in read_list(get, "tu", 8, 2) do
+    for _, q in read_list(get, "tu", 8, 4) do
         local x, z, job = read(q, 2, 3) - 99999.5, read(q, 5, 3) - 99999.5, JOBS[read(q, 8, 1)]
         local y = nodes.ground(x, z)
         if not y or not combat.room({ x = x, y = y, z = z }) then
