@@ -44028,3 +44028,29 @@ variation = 0.06
 [material.surface]
 relief = 1.0
 round = 1.0
+
+[[material]]
+id = 3883
+name = "i_t_well_0"
+description = "a colour of the model i_t_well"
+color = "#2d96eb"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3884
+name = "i_t_well_1"
+description = "a colour of the model i_t_well"
+color = "#dc372d"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0

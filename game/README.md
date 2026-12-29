@@ -174,7 +174,7 @@ town center).
 | Age | Needs | Opens |
 |---|---|---|
 | Settlement | | House, farm, woodcutter camp, warehouse, market |
-| Village | 2 houses, a farm, a woodcutter camp, 8 villagers; 300 wheat, 250 wood | Mill, sawmill, quarry, gold mine, barracks (militia), archery range (slingers), wooden walls, gates and towers; level 2 |
+| Village | 2 houses, a farm, a woodcutter camp, 8 villagers; 300 wheat, 250 wood | Mill, sawmill, quarry, gold mine, barracks (militia), archery range (slingers), well, wooden walls, gates and towers; level 2 |
 | Town | A mill, a sawmill, a quarry, 16 villagers; 300 wheat, 100 flour, 120 planks, 250 stone | Bakery, coal pit, the land's own building; swordsmen, archers, a stable; walls half of stone |
 | City | A bakery, a coal pit, a barracks, 26 villagers; 150 bread, 250 planks, 500 stone, 300 gold | Smithy; knights, crossbowmen, lancers; stone walls; level 3 |
 
@@ -186,6 +186,10 @@ town center).
   1500 of each good, a barracks or range for 8 and 12 soldiers.
 - A house within 5 m of a workplace makes it 10% faster, a house of level 2 or 3 20% or 30%; that is
   the most. Green lines show which buildings help each other while you place one or choose it.
+- Houses have wishes. For level 2 a house wants a well within 14 m; for level 3 also the market within 20 m, 25 bread and any treat in
+  the warehouses. Choose a house to read what it still wants.
+- Neighbours matter: a quarry, coal pit, gold mine or smithy within 5 m makes dust and noise, and that house helps workplaces only half as
+  much. A market within 10 m makes it help half as much again. When you place a house, blue lines show what it likes, red ones what it doesn't.
 - Villagers walk less when a warehouse is near their work.
 
 ### A town in every land

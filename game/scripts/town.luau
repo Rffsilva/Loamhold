@@ -89,6 +89,11 @@ local LEVELS = { [2] = { times = 1.5, stone = 40, planks = 30, age = 2 }, [3] = 
 -- Workers who live close by lose no time: each house this near a workplace makes it faster.
 local NEARBY = { gap = 5, each = 0.1, most = 0.3 }
 T.NEARBY = NEARBY
+-- What a house wants before it grows, and who it likes to live next to (metres between the walls). A house by a market
+-- helps the workplaces near it more, one in the dust and noise of the others less.
+local WELL, STALLS = 14, 20
+local SOOT = { quarry = true, coalpit = true, goldmine = true, smithy = true }
+local MOOD = { bad = 5, good = 10, less = 0.5, more = 1.5 }
 local ORE = 140 -- gold for a mine in each block of gold rock (a whole patch has 5)
 local PUSH = { food = 40, seconds = 180, faster = 1.5 } -- what "Work harder" costs, how long it lasts, what it does
 T.PUSH = PUSH
@@ -751,6 +756,27 @@ local B = {
             return l
         end,
     },
+    well = {
+        name = "Well", about = "Houses within 14 m can grow to level 2 and 3", icon = "t_well", age = 2, size = 3, tall = 4, hp = 150, work = 14, cost = { wood = 20, stone = 40 },
+        plan = function()
+            local l = { { 0, -1, 0, 3, 0, 3, "lib_stone_dark" } }
+            local function box(...)
+                table.insert(l, { ... })
+            end
+            box(0.5, 0, 0.5, 2.5, 0.875, 2.5, "lib_stone")
+            box(0.875, 0.25, 0.875, 2.125, 0.875, 2.125, "lib_water_blue")
+            for _, x in { 0.5, 2.25 } do
+                box(x, 0.875, 1.375, x + 0.25, 2.75, 1.625, "lib_bark")
+            end
+            box(0.75, 2.25, 1.375, 2.25, 2.375, 1.625, "lib_wood_dark")
+            box(1.375, 1.5, 1.375, 1.625, 2.25, 1.625, "straw")
+            box(1.25, 1.125, 1.25, 1.75, 1.5, 1.75, "planks")
+            box(0.25, 2.75, 0.375, 2.75, 3, 2.625, "lib_cloth_red")
+            box(0.25, 3, 0.75, 2.75, 3.25, 2.25, "lib_cloth_red")
+            box(0.25, 3.25, 1.125, 2.75, 3.5, 1.875, "lib_cloth_red")
+            return l
+        end,
+    },
     -- walls and gates stand along a line, not on a square
     wall = { name = "Wall", about = "Click where it starts, then where it ends", icon = "t_wall", work = 1, age = 2, line = true, tiers = {
         { name = "Wooden wall", cost = { wood = 2 }, hp = 60 }, { name = "Reinforced wall", cost = { wood = 1, stone = 2 }, hp = 110 }, { name = "Stone wall", cost = { stone = 4 }, hp = 200 },
@@ -760,8 +786,8 @@ local B = {
     } },
 }
 T.B = B
-T.BUILD = { "house", "farm", "camp", "store", "market", "mill", "sawmill", "quarry", "goldmine", "range", "barracks", "wall", "gate", "tower", "bakery", "coalpit", "stable", "smithy", "road" } -- by age
-local NUMBERED = { "center", "house", "store", "farm", "barracks", "range", "tower", "wall", "gate", "camp", "quarry", "coalpit", "kitchen", "coffee", "tea", "dates", "smokehouse", "goldmine", "mill", "sawmill", "bakery", "smithy", "market", "stable" } -- only add at the end
+T.BUILD = { "house", "farm", "camp", "store", "market", "mill", "sawmill", "quarry", "goldmine", "range", "barracks", "wall", "gate", "tower", "bakery", "coalpit", "stable", "smithy", "road", "well" } -- by age
+local NUMBERED = { "center", "house", "store", "farm", "barracks", "range", "tower", "wall", "gate", "camp", "quarry", "coalpit", "kitchen", "coffee", "tea", "dates", "smokehouse", "goldmine", "mill", "sawmill", "bakery", "smithy", "market", "stable", "well" } -- only add at the end
 local NUMBER = {}
 for i, k in NUMBERED do
     NUMBER[k] = i
@@ -1033,7 +1059,60 @@ function T.up_cost(t, b)
             out[k] = (out[k] or 0) + l[k]
         end
     end
+    if b.kind == "house" and b.level == 2 then
+        out.bread = 25
+    end
     return out
+end
+-- Metres between the walls of two buildings.
+local function gap(b, o)
+    local bs, os = B[b.kind].size, B[o.kind].size
+    return math.max(math.abs(o.x + os / 2 - b.x - bs / 2), math.abs(o.z + os / 2 - b.z - bs / 2)) - (bs + os) / 2
+end
+local function has_near(t, b, kind, reach)
+    for _, o in t.builds do
+        if o.kind == kind and o.done and gap(b, o) <= reach then
+            return true
+        end
+    end
+    return false
+end
+-- What a house (a building, or { kind, x, z, level }) still wants before its next level; nil: nothing.
+function T.wants(t, b)
+    if b.kind ~= "house" then
+        return nil
+    elseif not has_near(t, b, "well", WELL) then
+        return "Wants a well within " .. WELL .. " m"
+    elseif (b.level or 1) < 2 then
+        return nil
+    elseif not has_near(t, b, "market", STALLS) then
+        return "Wants the market within " .. STALLS .. " m"
+    end
+    for k in TREATS do
+        if t.stock[k] >= 1 then
+            return nil
+        end
+    end
+    return "Wants a treat in the warehouses, like jam or coffee: made in this land's own building"
+end
+-- How a house likes its place: what it makes a workplace faster is times this, and why (nil: nothing special).
+function T.mood(t, b)
+    local bad, good
+    for _, o in t.builds do
+        if o.done and SOOT[o.kind] and gap(b, o) <= MOOD.bad then
+            bad = o.kind
+        elseif o.done and o.kind == "market" and gap(b, o) <= MOOD.good then
+            good = o.kind
+        end
+    end
+    return (if bad then MOOD.less else 1) * (if good then MOOD.more else 1), bad, good
+end
+-- What a building means to a house near it, for the lines from above: "good", "bad" or nil.
+function T.neighbour(b, o)
+    local d = gap(b, o)
+    return if SOOT[o.kind] then (if d <= MOOD.bad then "bad" else nil)
+        elseif (o.kind == "well" and d <= WELL) or (o.kind == "market" and d <= MOOD.good) then "good"
+        else nil
 end
 function T.up_brings(b)
     if B[b.kind].tiers then
@@ -1055,6 +1134,10 @@ function T.up_short(t, b)
     local l = LEVELS[b.level + 1]
     if t.age < l.age then
         return "Level " .. b.level + 1 .. " opens in the " .. AGES[l.age].name .. " age"
+    end
+    local want = T.wants(t, b)
+    if want then
+        return want
     end
     return lacks(t, T.up_cost(t, b))
 end
@@ -1093,7 +1176,7 @@ function T.nearby(t, x, z, size)
     for _, o in t.builds do
         if o.kind == "house" and o.done then
             local gap = math.max(math.abs(o.x + 2.5 - x - size / 2), math.abs(o.z + 2.5 - z - size / 2)) - 2.5 - size / 2
-            n += if gap <= NEARBY.gap then NEARBY.each * o.level else 0
+            n += if gap <= NEARBY.gap then NEARBY.each * o.level * T.mood(t, o) else 0
         end
     end
     return math.min(NEARBY.most, n)

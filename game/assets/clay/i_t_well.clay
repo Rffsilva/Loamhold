@@ -1,0 +1,13 @@
+model i_t_well "a well"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color stone #aab2b8
+color water #3f8fd0
+color wood #8a5a30
+color roof #c0443c
+box at=0,0.17,0 size=0.5,0.34,0.7 color=stone
+box at=0,0.36,0 size=0.3,0.04,0.48 color=water
+box at=0,0.55,-0.3 size=0.08,0.5,0.08 color=wood
+box at=0,0.55,0.3 size=0.08,0.5,0.08 color=wood
+box at=0,0.55,0 size=0.14,0.14,0.16 color=wood
+box at=0,0.82,0 size=0.6,0.1,0.9 color=roof
+box at=0,0.92,0 size=0.34,0.1,0.9 color=roof

@@ -446,6 +446,20 @@ end
 -- it helps), for a building of a kind at a corner. Returns how much faster, 0 to 1, or how many.
 function O.links(v, list, kind, x, z)
     local def, n = B[kind], 0
+    if def.size and not def.tiers then -- what a house likes near it, and what not
+        local here = { kind = kind, x = x, z = z }
+        for _, o in v.t.builds do
+            local says = o.done and (o.x ~= x or o.z ~= z) and (if kind == "house" then B[o.kind].size and town.neighbour(here, o) elseif o.kind == "house" then town.neighbour(o, here) else nil)
+            if says then
+                local m = town.middle_of(o)
+                draw(list, game.beam, { x = m.x, y = m.y + 1.6, z = m.z }, { x = x + def.size / 2, y = m.y + 1.6, z = z + def.size / 2 }, { color = if says == "bad" then "#FF6A5AC0" else "#6AC8FFC0", size = 5, seconds = 0, player = v.p })
+                n += if kind == "well" then 1 else 0
+            end
+        end
+        if kind == "well" then
+            return n
+        end
+    end
     if not def.size or (kind ~= "house" and not def.staff) then
         return 0
     end
@@ -888,6 +902,11 @@ local function info(v)
             if b.ore then
                 line = b.ore .. " gold left in the rocks. " .. line
             end
+        elseif b.kind == "house" then
+            local _, bad, good = town.mood(t, b)
+            local want = b.level < 3 and town.wants(t, b)
+            line = "Home for " .. town.amount(b, "homes") .. " people. " .. (if want then want .. " to grow. " elseif b.level < 3 then "Has what it needs to grow. " else "")
+                .. (if bad then "Dust from the " .. string.lower(B[bad].name) .. ": helps workplaces less" elseif good then "Likes the market close by: helps workplaces more" else "")
         else
             line = def.about
         end
@@ -1299,7 +1318,14 @@ local function preview(v)
         end
         if v.place ~= "gate" then
             good = O.links(v, v.ghost, v.place, q[1], q[2])
-            good = if good == 0 then (if B[v.place].staff then "A house close by would make it faster" elseif v.place == "house" then "Close to workplaces it makes them faster" else nil)
+            local mood, bad_one = 1, nil
+            if v.place == "house" then
+                mood, bad_one = town.mood(v.t, { kind = "house", x = q[1], z = q[2] })
+            end
+            good = if v.place == "well" then (if good == 0 then "No house within 14 m of here" else "Water for " .. good .. (if good == 1 then " house" else " houses"))
+                elseif bad_one then "Dust and noise from the " .. string.lower(B[bad_one].name) .. ": a house here helps only half as much"
+                elseif mood > 1 then "Close to the market: a house here helps workplaces half as much again"
+                elseif good == 0 then (if B[v.place].staff then "A house close by would make it faster" elseif v.place == "house" then "Close to workplaces it makes them faster" else nil)
                 elseif v.place == "house" then "Makes " .. good .. (if good == 1 then " workplace" else " workplaces") .. " faster by " .. town.NEARBY.each * 100 .. "%"
                 else "Houses close by: " .. math.floor(good * 100 + 0.5) .. "% faster"
             if rocks and #rocks > 0 and not B[v.place].on then
