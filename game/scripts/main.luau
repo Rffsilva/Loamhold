@@ -1898,6 +1898,7 @@ end)
 
 local WORTH = { gloomling = 10, rattler = 15, puffcap = 12, warden = 150, void_thief = 10, void_fighter = 18, void_gate = 40 }
 local function foe_down(id, p)
+    p = if p and kit.is_player(p) then p else nil -- (a soldier of a town, a helper)
     local e = game.entity(id)
     if e and WORTH[e.kind] then
         trees.fell(e.pos, WORTH[e.kind], p)
@@ -3715,7 +3716,7 @@ zombies.setup({
 })
 land.on_cell = city.changed_cell
 raid.setup({
-    spawn_foe = spawn_foe,
+    fell = foe_down,
     note = function(p, text, seconds)
         hint(p, (string.gsub(text .. ".", "!%.$", "!")), seconds or 5)
     end,
