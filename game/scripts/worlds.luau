@@ -146,6 +146,39 @@ function M.play(p, slot)
     return true
 end
 
+-- The fighting simulator (arena.luau): a place of its own, never saved and not in the list.
+-- One world is open at a time, so not while others play in one.
+function M.can_practise()
+    return not on_server and not opening and (cur == nil or cur.arena == true or not next(inside))
+end
+
+function M.practise(p, at)
+    if inside[p] or busy[p] or not M.can_practise() then
+        return false
+    elseif cur and next(inside) then
+        go_in(p, M.hero(p), false)
+        return true
+    end
+    cur = {
+        uid = "arena", slot = 0, name = "Fighting simulator", land = "overland", seed = "", arena = true, at = at, owner = p, key = "arena",
+        hard = { id = "normal", harm = 1, hunger = 0, calm = true },
+    }
+    saves.practise()
+    busy[p], opening = true, true
+    main.build(at)
+    game.after(0, function()
+        busy[p], opening = nil, false
+        if game.entity(p) then
+            go_in(p, M.hero(p), true)
+        else
+            cur = nil
+            saves.use(nil)
+            main.clear()
+        end
+    end)
+    return true
+end
+
 function M.open(p, w, slot, at)
     if not game.entity(p) then
         return

@@ -926,6 +926,7 @@ local function book(p)
 end
 
 M.book = book -- for the developer menu: no cooldowns
+M.SKILLS = S -- for the allies of the fighting simulator (arena.luau)
 
 function M.class_of(p)
     return books[p] and books[p].class

@@ -249,6 +249,17 @@ things follow these rules.
   (`v0` to `v3`, `bone`, `rift`, `stare`), the look of everything from the void. A new hero needs one too. Their
   clips are the same: write one for `shade_wayfarer` and copy it to the others.
 
+## The fighting simulator
+
+- `scripts/arena.luau`: a ring opened from the main menu (`title_sim.glass`) to try classes in. To the rest of the game it
+  is a world with `arena = true`; ask `arena.on()`. Nothing done there is saved (`saves.practise`), dug or won for good.
+- Every class of `classes.LIST` is on the menu and on a stand by itself, those with `new = true` first. For an ally to
+  play it, add a line to `PLAYS`: skills that need no player to steer them.
+- Allies have the kind `ally` and are in `combat.allies()`; `combat.friends` returns them and the hurt dummies too, so a
+  heal for friends must go over `combat.friends`, never `kit.players`.
+- The bosses are the real ones (`bosses.spar`), without trophies. `kit.players()` is a list all scripts share: clone it
+  before adding to it.
+
 ## Worlds, heroes and the menus
 
 - The engine has one map. A "world" is a far-off part of it that `scripts/lands.luau`
