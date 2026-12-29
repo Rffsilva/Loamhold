@@ -33,6 +33,7 @@ local wonders = require("wonders")
 local trains = require("trains")
 local horses = require("horses")
 local bosses = require("bosses")
+local arena = require("arena")
 local gear = require("gear")
 local moves = require("moves")
 local city = require("city")
@@ -759,6 +760,9 @@ end
 
 -- Break the block in a cell: gone from the world, its item on the ground.
 local function break_block(p, x, y, z, how)
+    if arena.on() then
+        return -- the ring stays as it is
+    end
     local name, t = land.name(x, y, z)
     local b = B[name]
     if not b or not b.hard or town.owns(x, y, z) then
@@ -860,7 +864,7 @@ end
 local maul_wall -- below
 local TILLED = { grass = true, dirt = true, tilled = true }
 local function mine(p, s, dt)
-    if s.menu or s.restoring or health.is_dead(p) or spells.class_of(p) or (held(p) and held(p).id == "bow") or not game.held(p, "primary") then
+    if s.menu or s.restoring or arena.on() or health.is_dead(p) or spells.class_of(p) or (held(p) and held(p).id == "bow") or not game.held(p, "primary") then
         stop_mining(p)
         s.beat = 0.07
         return
@@ -967,7 +971,7 @@ local wake_warden -- below
 local function place(p, hit, aim)
     local it = chosen(p)
     local name = it and it.id
-    if not name or not B[name] then
+    if not name or not B[name] or arena.on() then
         return false
     end
     local _, _, _, x, y, z = cells_of(hit)
@@ -1509,6 +1513,14 @@ end
 game.every(1, function()
     if not worlds.current() then
         return
+    elseif arena.on() then
+        game.ui_set(nil, "clock", "Fighting simulator")
+        for _, q in kit.players() do
+            if worlds.inside(q.id) then
+                game.ui_set(q.id, "where", arena.line(q.id))
+            end
+        end
+        return
     end
     local part, night = clock()
     if was_night and not night then
@@ -1608,7 +1620,7 @@ game.every(5, function()
                 end
             end
         end
-    elseif game.random(60) == 1 then -- about every five minutes
+    elseif not arena.on() and game.random(60) == 1 then -- about every five minutes
         set_rain(75)
     end
 end)
@@ -2044,7 +2056,7 @@ end
 
 game.every(6, function()
     for _, q in kit.players() do
-        if worlds.inside(q.id) and not under_ground(q.pos) and not city.at(q.pos.x, q.pos.z, 30) and #game.near(q.pos, 60, "animal") < 8 and #game.entities("animal") < 24 then
+        if worlds.inside(q.id) and not arena.on() and not under_ground(q.pos) and not city.at(q.pos.x, q.pos.z, 30) and #game.near(q.pos, 60, "animal") < 8 and #game.entities("animal") < 24 then
             local at = spot_near(q.pos, false, 18, 45)
             if at then
                 spawn_animal(HERD[game.random(#HERD)], at)
@@ -2453,6 +2465,10 @@ end
 
 -- Everything a world has that the land itself has not, at its own places.
 function build_world(at)
+    if arena.on() then
+        arena.build()
+        return
+    end
     find_places(at, function() end)
     for i in RUIN_SPOTS do
         local place = at.found["ruin" .. i]
@@ -2555,6 +2571,8 @@ function use_hall(p, id)
     local e = game.entity(id)
     if not e then
         return false
+    elseif arena.use(p, id) then
+        return true
     end
     if e.kind == "war_table" then
         open_table(p, e.pos)
@@ -3544,7 +3562,7 @@ kit.on("death", function(id)
     show_vitals(id)
     local s, e = st(id), game.entity(id)
     s.food = 70
-    if not e or not next(s.inv) then
+    if not e or not next(s.inv) or arena.on() then -- (practice costs nothing)
         return
     end
     if bosses.fighting(id) or city.at(e.pos.x, e.pos.z, 20) then
@@ -3717,7 +3735,7 @@ game.every(1, function()
         local s = state[q.id]
         if w and s and not s.restoring and worlds.inside(q.id) then
             show_tree(q.id)
-            if s.menu ~= "town" then
+            if s.menu ~= "town" and not arena.on() then
                 trees.see(q.id, q.pos, w.at.start)
                 for _, d in bosses.LIST do
                     local lair = bosses.lair(d.id)
@@ -3752,7 +3770,7 @@ feel.setup({
 guide.setup({
     playing = function(p)
         local s = state[p]
-        return s ~= nil and not s.restoring and s.menu ~= "title" and not title.is_open(p)
+        return s ~= nil and not arena.on() and not s.restoring and s.menu ~= "title" and not title.is_open(p)
     end,
     has_class = function(p)
         return spells.class_of(p) ~= nil
@@ -3962,9 +3980,74 @@ function to_title(p)
     title.open(p)
 end
 
+-- Into the fighting simulator: a class weapon in the hand and nothing else to think of.
+local PRACTICE = 60 -- points for the fighter's tree, to try its choices with
+arena.setup({
+    hint = hint,
+    feed = function(p)
+        st(p).food = 100
+    end,
+    -- into the empty tool slot, or in the place of the one that is out
+    arm = function(p, id)
+        local s = st(p)
+        for n = 1, 2 do
+            if s.inv[WORN + n] and s.inv[WORN + n].id == id then
+                take_out(p, id)
+                return
+            end
+        end
+        local n = if s.inv[WORN + s.tool] and not s.inv[WORN + 3 - s.tool] then 3 - s.tool else s.tool
+        s.inv[WORN + n] = bag.new(id, 1)
+        s.tool, s.away = n, nil
+        changed_tool(p)
+    end,
+})
+local function enter_arena(p, hero)
+    land.forget_player(p)
+    state[p] = nil
+    local s = st(p)
+    s.restoring, s.menu = true, "title"
+    local who = heroes.BY_ID[hero] or heroes.LIST[1]
+    game.set_prop(p, "own_rig", who.rig)
+    game.set_prop(p, "arm", who.arm)
+    game.rig(p, who.rig)
+    game.set_time_of_day(10.5, 0)
+    set_rain(0)
+    trees.enter(p)
+    if trees.earned(p, "fighter") < PRACTICE then
+        trees.give(p, "fighter", PRACTICE - trees.earned(p, "fighter"))
+    end
+    show_body(p)
+    show_tree(p)
+    health.heal(p, 1000)
+    game.set_prop(p, "checkpoint", arena.start())
+    game.move(p, arena.start(), -90)
+    land.after_edits(function()
+        if state[p] ~= s or not game.entity(p) then
+            return -- gone again meanwhile
+        end
+        s.restoring, s.menu, s.last_y = nil, nil, nil
+        game.move(p, combat.beside(p, arena.start(), ground_at, function(q)
+            return st(q).menu ~= "title"
+        end), -90)
+        title.close(p)
+        game.ui(p, "hud")
+        game.ui_set(p, "goal", nil)
+        local class = classes.BY_ID[game.data(p, "me_sim") or ""] or arena.classes()[1]
+        s.inv[WORN + 1] = bag.new(class.weapon, 1)
+        refresh(p)
+        show_vitals(p)
+        arena.enter(p)
+    end)
+end
+
 -- Into the world that is open (worlds.luau), as this hero. first: nobody is
 -- in it yet, so it is their day that counts.
 function enter_world(p, hero, first)
+    if arena.on() then
+        enter_arena(p, hero)
+        return
+    end
     land.forget_player(p)
     state[p] = nil
     local s = st(p)
@@ -4208,6 +4291,7 @@ end)
 
 -- The last one is out: the world is empty until the next is opened.
 function clear_world()
+    arena.clear()
     if on_server then -- no days go by while nobody is there
         server_hour = game.time_of_day() or 7
         game.set_time_of_day(server_hour, 0)
@@ -4285,6 +4369,10 @@ worlds.setup({
 })
 title.setup({
     worlds = worlds.list, lands = lands.LIST, hards = lands.HARDS, heroes = heroes.LIST,
+    classes = arena.classes, practising = arena.on, can_practise = worlds.can_practise,
+    practise = function(p)
+        return worlds.practise(p, arena.AT)
+    end,
     play = worlds.play, create = worlds.create, delete = worlds.delete, hero = worlds.hero, set_hero = worlds.set_hero,
     changed = function(_p, key)
         if key == "me_nature" then

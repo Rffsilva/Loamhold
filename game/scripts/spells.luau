@@ -861,6 +861,7 @@ local function book(p)
 end
 
 M.book = book -- for the developer menu: no cooldowns
+M.SKILLS = S -- for the allies of the fighting simulator (arena.luau)
 
 -- Under what a skill's cooldown is kept. The two weapons someone carries share one
 -- ultimate (the fifth skill of the new classes): changing weapon doesn't give a second.

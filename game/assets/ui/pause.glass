@@ -1,7 +1,7 @@
 glass pause "The pause screen: go on, the keys, settings, leave."
 look loam
 menu
-preview m_note="Nothing can hurt you while this is open. The day goes on." t_dev_ok=true
+preview m_note="Nothing can hurt you while this is open. The day goes on." t_dev_ok=true t_out="Save and go to main menu"
 
 veil fill=deep/55
 panel at=center w=1250 enter=grow,0.15 gap=16
@@ -17,7 +17,7 @@ panel at=center w=1250 enter=grow,0.15 gap=16
       button t_friends "Play with friends" icon=users text=left min_h=56
       button t_dev "Developer menu" icon=wrench text=left min_h=56 if=t_dev_ok
       space h=8
-      button t_leave "Save and go to main menu" icon=house text=left min_h=56
+      button t_leave "{t_out}" icon=house text=left min_h=56
       button m_quit "Save and quit" icon=sign-out .danger text=left min_h=56
     col gap=12 grow=1 across=fill
       row gap=14 w=full across=start

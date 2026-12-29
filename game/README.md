@@ -432,6 +432,17 @@ and Shift always runs; in some suits you jump higher or run faster.
 | Jackspring | Spring up, three more times in the air, or kick off a wall. Hold F: bounce higher each time | R in the air: stomp, and bounce off it |
 | Linesman | Shoot a line up to 80 m and ride it. Hang there, shoot the next | Let go and leap on |
 
+## The fighting simulator
+
+"Fighting simulator" on the main menu: pick a class and step into a ring made for trying it. Nothing there is saved or lost.
+
+- Bells (right click): **Enemies** calls two void fighters and a shooter, again and again if you like. **Boss** calls one of
+  the six bosses, another each time. **Allies** calls three who play other classes; only you can heal them. **Quiet**
+  sends everyone away and makes you as good as new.
+- Practice dummies on the right, hurt dummies to heal on the left. The top right says how much damage you do a second.
+- Behind the bells floats the weapon of every class: right click changes class. You carry two, G changes between them.
+- 60 points for the fighter's tree (T) are yours to try.
+
 ## Class weapons
 
 With bare hands or a tool to work with the game plays as above. The Hall of Oaths

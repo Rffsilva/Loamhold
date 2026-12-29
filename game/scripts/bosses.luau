@@ -104,10 +104,19 @@ local function on_floor(center, pos)
     return math.abs(pos.x - center.x) < WALL and math.abs(pos.z - center.z) < WALL and pos.y > center.y - 6 and pos.y < center.y + 40
 end
 
+-- The players, and in the fighting simulator the allies who fight along.
+local function everyone()
+    local list = table.clone(kit.players()) -- (the kit's own list is shared by every script)
+    for _, o in combat.allies() do
+        table.insert(list, o)
+    end
+    return list
+end
+
 -- Players in the fight: those the arena closed around who still stand.
 local function fighters(f)
     local list = {}
-    for _, q in kit.players() do
+    for _, q in everyone() do
         if f.party[q.id] and not f.out[q.id] and not health.is_dead(q.id) and flatd(q.pos, f.center) < FIGHT_RANGE and math.abs(q.pos.y - f.center.y) < 45 then
             table.insert(list, q.id)
         end
@@ -647,11 +656,20 @@ local function finish(f, won)
             game.remove(f.boss)
         end
         for p in f.party do
-            if game.entity(p) then
+            if game.entity(p) and not M.sparring then
                 host.note(p, f.def.name .. " sinks back to sleep. Gather your friends and try again.", 6)
             end
         end
         resting[f.id] = game.time() + 10
+        return
+    end
+    if M.sparring then -- practice: no trophies, and nothing is won for good
+        for p in f.party do
+            if kit.is_player(p) and game.entity(p) then
+                kit.message(p, f.def.name .. " is beaten!", 5)
+                sound.to(p, "jingle_win", 0.35)
+            end
+        end
         return
     end
     resting[f.id] = game.time() + 60
@@ -724,7 +742,7 @@ local function keep_shut(f)
         return
     end
     local c = f.center
-    for _, q in kit.players() do
+    for _, q in everyone() do
         local dx, dz = q.pos.x - c.x, q.pos.z - c.z
         local far = math.max(math.abs(dx), math.abs(dz))
         local fights_on = f.party[q.id] and not f.out[q.id]
@@ -951,11 +969,12 @@ kit.on("damage", function(id, amount, by)
     for _, f in fights do
         if id == f.boss and by then
             local who = by
-            if not kit.is_player(who) then
+            local ally = f.party[by] and not kit.is_player(by) and game.entity(by)
+            if not kit.is_player(who) and not ally then
                 who = game.prop(by, "owner")
             end
-            if who and kit.is_player(who) then
-                local c = host.class_of(who)
+            if who and (ally or kit.is_player(who)) then
+                local c = if ally then string.lower(ally.name) else host.class_of(who)
                 f.threat[who] = (f.threat[who] or 0) + amount * (if c and DEFENDERS[c] then 4 else 1)
             end
         end
@@ -1152,6 +1171,12 @@ end
 
 function M.setup(h)
     host = h
+    local note = h.note
+    h.note = function(p, text, seconds)
+        if kit.is_player(p) then -- (an ally reads nothing)
+            note(p, text, seconds)
+        end
+    end
     -- whoever is outside cannot reach into the arena, nor out of it to the boss
     health.filter(function(id, _, by)
         local who = by and (if kit.is_player(by) then by else game.prop(by, "owner"))
@@ -1170,6 +1195,14 @@ function M.place(at)
     for _, d in M.LIST do
         d.at = at[d.id]
         build_lair(d, at.found)
+    end
+end
+
+-- The fighting simulator: every boss can be woken here, for nothing but practice. nil: no more.
+function M.spar(pos)
+    M.sparring = pos ~= nil
+    for _, d in M.LIST do
+        lairs[d.id] = pos and { pos = pos }
     end
 end
 

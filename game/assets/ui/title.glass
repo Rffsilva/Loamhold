@@ -2,7 +2,7 @@ glass title "The main menu: go on, a new world, all worlds, the character, setti
 look loam
 menu
 margin 64
-preview t_go="Continue" t_where="Willow Bank, day 12" t_who="Wayfarer" t_worlds_n="3 of 6" t_have=true t_own=true t_home=false t_shut="Not available for now" t_version="Version 0.21.0 beta"
+preview t_go="Continue" t_where="Willow Bank, day 12" t_who="Wayfarer" t_worlds_n="3 of 6" t_have=true t_own=true t_sim_ok=true t_home=false t_shut="Not available for now" t_version="Version 0.21.0 beta"
 
 page main
   veil fill=deep/90>deep/45@0.45>clear:right
@@ -19,6 +19,7 @@ page main
     button t_new "New world" icon=plus text=left w=full min_h=58 if=t_own
     button t_worlds "Worlds" icon=globe-hemisphere-west text=left w=full min_h=58 if=t_have
     button t_hero "Character: {t_who}" icon=user text=left w=full min_h=58
+    button t_sim "Fighting simulator" icon=sword text=left w=full min_h=58 if=t_sim_ok
     button t_online "Play online" icon=globe-simple text=left w=full min_h=58 if=t_own&!t_shut
     button t_online_no w=full min_h=58 opacity=0.6 off=true if=t_own&t_shut
       row gap=12 across=middle w=full

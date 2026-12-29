@@ -358,7 +358,13 @@ function C.heal(p, amount, fx)
     end
 end
 
--- The player and friends close by (or close to `pos`).
+-- In the fighting simulator (arena.luau): the allies who fight along, and the dummies there to be healed.
+C.allies = function()
+    return {}
+end
+C.hurt_dummies = C.allies
+
+-- The player and friends close by (or close to `pos`); allies too, so a heal for friends reaches them.
 function C.friends(p, radius, pos)
     local e, list = game.entity(p), {}
     pos = pos or (e and e.pos)
@@ -368,6 +374,13 @@ function C.friends(p, radius, pos)
     for _, q in kit.players() do
         if not health.is_dead(q.id) and kit.dist(q.pos, pos) <= radius then
             table.insert(list, q.id)
+        end
+    end
+    for _, others in { C.allies(), C.hurt_dummies() } do
+        for _, o in others do
+            if kit.dist(o.pos, pos) <= radius then
+                table.insert(list, o.id)
+            end
         end
     end
     return list
@@ -404,6 +417,9 @@ function C.target(p, aim, eye, range)
     local pass = { p }
     for _, id in game.entities("companion") do
         table.insert(pass, id)
+    end
+    for _, o in C.allies() do
+        table.insert(pass, o.id)
     end
     local hit = game.hit_scan(eye, aim, range, pass)
     if hit and hit.id then
@@ -701,7 +717,7 @@ game.on("projectile_hit", function(hit)
     end
     shots[hit.id] = nil
     local e = hit.target and game.entity(hit.target)
-    if e and (e.is_player or e.kind == "companion" or e.kind == "oath") and s.hops < 3 then
+    if e and (e.is_player or e.kind == "companion" or e.kind == "ally" or e.kind == "oath") and s.hops < 3 then
         -- friends do not stop it
         local d = unit(s.spec.dir.x, s.spec.dir.y, s.spec.dir.z)
         local again = table.clone(s.spec)
