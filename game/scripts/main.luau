@@ -47,6 +47,7 @@ local guide = require("guide")
 local foes = require("foes")
 local shade = require("shade")
 local void = require("void")
+local tales = require("tales")
 local I, B = items.I, items.B
 
 game.set_digging(false) -- the engine's fine-voxel digging is replaced by blocks
@@ -603,6 +604,7 @@ local function chest_of(p, t)
         flag(p, "looted")
         trees.did(p, "explorer", "ruins", 1, 40)
         kit.message(p, "Treasure!", 3)
+        tales.find(p, true)
     end
     return bag.decode(saves.data(p, chest_key(t)))
 end
@@ -1002,6 +1004,7 @@ local function close_menu(p)
     end
     if s.menu == "chest" then
         sound.at("chest_shut", game.entity(p).pos, 0.3)
+        tales.shut(p)
     elseif s.menu == "bag" or s.menu == "bench" then
         sound.to(p, "bag_open", 0.2)
     end
@@ -1353,6 +1356,16 @@ local function click_slot(p, id, right, shift)
 end
 
 -- The trees, and what every land asks (trees.luau).
+tales.setup({
+    open = function(p)
+        open_menu(p, "pages")
+    end,
+    free = function(p)
+        return state[p] ~= nil and worlds.inside(p) and state[p].menu == nil and not health.is_dead(p)
+    end,
+    hint = hint,
+})
+
 function open_trees(p)
     trees.draw(p)
     open_menu(p, "trees")
@@ -1371,6 +1384,8 @@ game.on("ui_click", function(p, id, screen, button, shift)
         click_market(p, id)
     elseif screen == "task" and id ~= "close" then
         tasks.click(p, id)
+    elseif screen == "pages" and id ~= "close" then
+        tales.click(p, id)
     elseif not title.mine(screen) and screen ~= "dev" then
         click_slot(p, id, button == "right", shift)
     end
@@ -3542,7 +3557,18 @@ bosses.setup({
     beaten = function(p)
         guide.did(p, "oath_boss")
     end,
-    won = trees.won,
+    won = function(id, party)
+        trees.won(id, party)
+        if id == "heart" then
+            for p in party do
+                game.after(9, function()
+                    if state[p] and worlds.inside(p) then
+                        tales.find_last(p)
+                    end
+                end)
+            end
+        end
+    end,
     asks = function(p, id)
         return if trees.can_wake(id) then nil else trees.asks(p, id)
     end,
@@ -3758,6 +3784,11 @@ zombies.setup({
             flag(p, key)
             trees.did(p, "fighter", "cities", 1, 100)
             give(p, "starstone", 5)
+            game.after(7.5, function()
+                if state[p] and worlds.inside(p) then
+                    tales.find(p)
+                end
+            end)
         end
         game.track("city_free", p)
     end,
@@ -4177,6 +4208,10 @@ title.setup({
     dev = function(p)
         close_menu(p)
         dev.toggle(p)
+    end,
+    pages = function(p)
+        close_menu(p)
+        tales.open(p)
     end,
     trees = function(p)
         close_menu(p)

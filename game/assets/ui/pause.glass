@@ -12,6 +12,7 @@ panel at=center w=1250 enter=grow,0.15 gap=16
     col gap=10 w=440 across=fill
       button close "Resume" icon=play .primary first key="Esc" text=left min_h=60
       button t_trees "Trees" icon=tree text=left min_h=56
+      button t_pages "Pages" icon=book-open text=left min_h=56
       button t_settings "Settings" icon=gear-six text=left min_h=56
       button t_friends "Play with friends" icon=users text=left min_h=56
       button t_dev "Developer menu" icon=wrench text=left min_h=56 if=t_dev_ok

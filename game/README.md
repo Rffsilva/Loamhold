@@ -298,6 +298,9 @@ world has none.
 Deep caves have old rifts, small and always open, and what prowls down there comes out of them. Find the rift and break
 it, and that cave is safe for good.
 
+Where the void comes from is told by the pages of an old diary. One lies in the chest of each ruin, one in each dead
+city, and the last somewhere you will know when you get there. Esc, then "Pages", to read them again.
+
 ## When you fall
 
 You wake at your nearest town, and where you fell your after-image gets up: yourself, gone over to the void, with your

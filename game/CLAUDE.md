@@ -212,6 +212,14 @@ things follow these rules.
 - The colours are shared with the after-images; the whole of it uses no material of its own. Kinds in
   `combat.FIXED` (nest, gate) are never thrown or pulled.
 
+## The story: pages
+
+- `scripts/tales.luau` holds ten pages of an old diary; `assets/ui/pages.glass` shows them (Esc, then Pages). Each
+  ruin's chest and each freed dead city gives the next one, whichever comes first, so the story is told in order. The
+  tenth lies under the Loam Heart. Save keys: `pages` (how many) and `page_last`.
+- What it tells: the void is where the dead of this land go. They think they still live, and nothing grows there, so
+  they come for ours. The Loam Heart is Ivo, the first who died here. Keep new texts true to that.
+
 ## Dying: the after-image
 
 - Who falls in the wild with things on them leaves an after-image (`scripts/shade.luau`): their own body in the

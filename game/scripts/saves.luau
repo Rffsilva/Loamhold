@@ -154,7 +154,7 @@ end
 -- used again, so what is left of them does no harm).
 local function keys(fn)
     for _, k in {
-        "started", "bag1", "bag2", "food", "day", "hour", "at", "home", "satchel", "satchel_at", "rifts", "xp", "suit", "wolf", "oath", "founded", "town", "ts", "ta", "town_kit",
+        "started", "bag1", "bag2", "food", "day", "hour", "at", "home", "satchel", "satchel_at", "rifts", "pages", "page_last", "xp", "suit", "wolf", "oath", "founded", "town", "ts", "ta", "town_kit",
         "town_keys", "wore_suit", "trial_won", "ran_town", "opened_bag", "ate", "planted", "loot1", "loot2", "loot3", "loot4",
         "won_harrow", "won_bramble", "won_crag", "won_dune", "won_rime", "won_heart",
         "tr_start", "tr_suits", "tr_seen", "tr_fighter", "tr_crafter", "tr_builder", "tr_explorer",
