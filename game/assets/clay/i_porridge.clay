@@ -1,0 +1,10 @@
+model i_porridge "a wooden bowl of porridge"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color bowl #7d5530
+color oats #e8d8a8
+color berry #c0364a
+cyl 0,0,0 0,0.12,0 r=0.24 color=bowl
+cyl 0,0.1,0 0,0.34,0 r=0.4 color=bowl
+cyl 0,0.33,0 0,0.38,0 r=0.33 color=oats
+box at=0.08,0.41,0.06 size=0.1,0.08,0.1 color=berry
+box at=-0.08,0.41,-0.1 size=0.1,0.08,0.1 color=berry

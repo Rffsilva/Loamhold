@@ -43534,3 +43534,263 @@ variation = 0.06
 [material.surface]
 relief = 1.0
 round = 1.0
+
+[[material]]
+id = 3845
+name = "i_t_mill_0"
+description = "a colour of the model i_t_mill"
+color = "#96411e"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3846
+name = "i_t_mill_1"
+description = "a colour of the model i_t_mill"
+color = "#f5e6c3"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3847
+name = "i_t_mill_2"
+description = "a colour of the model i_t_mill"
+color = "#ffffe6"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3848
+name = "i_t_sawmill_0"
+description = "a colour of the model i_t_sawmill"
+color = "#cddce6"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3849
+name = "i_t_sawmill_1"
+description = "a colour of the model i_t_sawmill"
+color = "#dc9b4b"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3850
+name = "i_t_bakery_0"
+description = "a colour of the model i_t_bakery"
+color = "#230f0a"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3851
+name = "i_t_bakery_1"
+description = "a colour of the model i_t_bakery"
+color = "#b9502d"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3852
+name = "i_t_bakery_2"
+description = "a colour of the model i_t_bakery"
+color = "#f09b32"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3853
+name = "i_t_bakery_3"
+description = "a colour of the model i_t_bakery"
+color = "#ff9b1e"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3854
+name = "i_t_smithy_0"
+description = "a colour of the model i_t_smithy"
+color = "#555f6e"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3855
+name = "i_t_smithy_1"
+description = "a colour of the model i_t_smithy"
+color = "#aab4c3"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3856
+name = "i_t_market_0"
+description = "a colour of the model i_t_market"
+color = "#dc3c28"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3857
+name = "i_t_market_1"
+description = "a colour of the model i_t_market"
+color = "#f5b423"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3858
+name = "i_flour_0"
+description = "a colour of the model i_flour"
+color = "#f0e1b4"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3859
+name = "i_porridge_0"
+description = "a colour of the model i_porridge"
+color = "#dc2841"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3860
+name = "i_flatbread_0"
+description = "a colour of the model i_flatbread"
+color = "#ebaa4b"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3861
+name = "i_pie_0"
+description = "a colour of the model i_pie"
+color = "#647d91"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3862
+name = "i_pie_1"
+description = "a colour of the model i_pie"
+color = "#b41932"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3863
+name = "work_post_0"
+description = "a colour of the model work_post"
+color = "#4b6e1e"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3864
+name = "work_post_1"
+description = "a colour of the model work_post"
+color = "#f5be69"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0

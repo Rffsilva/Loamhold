@@ -18,6 +18,7 @@ M.ORDER = {
     "harrow_crown", "bramble_mantle", "crag_greaves", "dune_treads", "rimefang", "loamsong",
     "maul", "breach_charge",
     "jam", "coffee", "tea", "dates", "smoked_fish",
+    "porridge", "flatbread", "pie",
 }
 
 local I = {}
@@ -66,6 +67,9 @@ item("berries", "Berries", "Hold right click to eat", { food = 12 })
 item("raw_meat", "Raw meat", "Better cooked in a kiln", { food = 10 })
 item("cooked_meat", "Cooked meat", "Hold right click to eat", { food = 45 })
 item("bread", "Bread", "Hold right click to eat", { food = 35 })
+item("porridge", "Porridge", "From a town's market. Hold right click to eat", { food = 25 })
+item("flatbread", "Flat bread", "From a village's market. Hold right click to eat", { food = 40 })
+item("pie", "Harvest pie", "From a city's market: a whole meal. Hold right click to eat", { food = 90, heals = 30, max = 16 })
 item("tonic", "Glow tonic", "Hold right click to drink: heals you", { heals = 80, food = 0, max = 16 })
 item("bow", "Bow", "Hold left click to draw, let go to shoot", { max = 1, uses = 240, damage = 5 })
 item("town_center", "Town center", "Right click on open ground to found a town, one in each kind of land.\nInside, press E at the map table to run it from above", { max = 1 })

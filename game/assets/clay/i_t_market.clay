@@ -1,0 +1,16 @@
+model i_t_market "a market stall under a striped cloth"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color wood #7d5530
+color red #c0463a
+color white #f0e8d8
+color fruit #e0b040
+box at=0,0.18,0 size=0.36,0.36,0.8 color=wood
+box at=-0.16,0.55,0.4 size=0.06,0.8,0.06 color=wood
+box at=-0.16,0.55,-0.4 size=0.06,0.8,0.06 color=wood
+box at=0.04,0.86,0.36 size=0.56,0.1,0.18 color=red
+box at=0.04,0.86,0.18 size=0.56,0.1,0.18 color=white
+box at=0.04,0.86,0 size=0.56,0.1,0.18 color=red
+box at=0.04,0.86,-0.18 size=0.56,0.1,0.18 color=white
+box at=0.04,0.86,-0.36 size=0.56,0.1,0.18 color=red
+box at=0.05,0.42,0.2 size=0.2,0.12,0.24 color=fruit
+box at=0.05,0.42,-0.18 size=0.2,0.12,0.24 color=red

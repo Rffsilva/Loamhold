@@ -1,0 +1,30 @@
+format = 1
+model = "dacef69b9d87b526cb99b9128ddc58e3"
+size = [
+    14,
+    6,
+    14,
+]
+solid = 689
+description = "a stack of flat breads"
+source = "written in Clay (assets/clay/i_flatbread.clay)"
+created = "2026-12-29T10:25:10Z"
+materials = [
+    [
+    3860,
+    686,
+],
+    [
+    2438,
+    3,
+],
+]
+
+[fine]
+model = "bf361f68455b6a977249f0439c2fa3d2"
+size = [
+    56,
+    22,
+    55,
+]
+detail = 4

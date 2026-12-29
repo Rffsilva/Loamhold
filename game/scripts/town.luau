@@ -35,10 +35,16 @@ local towns = {} -- name -> town
 T.towns = towns
 local used = {} -- "x,z" -> the building standing there
 
-local KINDS = { "food", "wood", "stone", "gold", "coal", "jam", "coffee", "tea", "dates", "fish" }
+local KINDS = { "food", "wood", "stone", "gold", "coal", "jam", "coffee", "tea", "dates", "fish", "flour", "planks", "bread", "tools" } -- only add at the end
 T.KINDS = KINDS
-local BASICS = 5 -- the first of them everybody needs; the others are treats
-T.BASICS = BASICS
+T.RAW = { "food", "wood", "stone", "gold", "coal" } -- comes from the land
+T.MADE = { "flour", "planks", "bread", "tools" } -- made of other goods
+-- What players read: the farm's good is wheat, "food" is only its name in here.
+local NAMES = { food = "wheat", fish = "smoked fish" }
+local function good(res)
+    return NAMES[res] or res
+end
+T.good = good
 
 -- Each kind of land grows one treat. A town that has some of it in its warehouses, from its
 -- own land or brought from another, uses a little every minute and is better at one thing.
@@ -56,7 +62,7 @@ local LANDS = {
 }
 local MOST_TOWNS = 5 -- of one founder: one for each land
 local AWAKE = 180 -- with nobody this near, a town is asleep
-local TINT = { food = "#ff9a8a", wood = "#e0b070", stone = "#d0d6dc", gold = "#ffd95e", coal = "#8f95a8", jam = "#e8607a", coffee = "#b98a62", tea = "#9fce7a", dates = "#d98a4a", fish = "#9fc4d8" }
+local TINT = { food = "#ff9a8a", wood = "#e0b070", stone = "#d0d6dc", gold = "#ffd95e", coal = "#8f95a8", jam = "#e8607a", coffee = "#b98a62", tea = "#9fce7a", dates = "#d98a4a", fish = "#9fc4d8", flour = "#f4ead0", planks = "#d9a860", bread = "#e0944a", tools = "#a8bccc" }
 T.TINT = TINT
 local MOST = 40 -- villagers in one town
 local MOST_SOLDIERS = 20
@@ -67,14 +73,14 @@ local NIGHT = 840 -- seconds from one night to the next (DAY_MINUTES in main.lua
 -- buildings open. `needs`: finished buildings; `any`: one of these is enough; `people`: villagers.
 local AGES = {
     { name = "Settlement" },
-    { name = "Village", cost = { food = 300, wood = 250 }, needs = { house = 2, farm = 1, camp = 1 }, people = 8, seconds = 45, opens = "quarry, gold mine, walls, gates, archers, and level 2 of every building" },
-    { name = "Town", cost = { food = 600, wood = 450, stone = 250 }, needs = { quarry = 1, goldmine = 1, store = 1 }, people = 16, seconds = 60, opens = "barracks, watchtowers, coal, and what only this land can make" },
-    { name = "City", cost = { food = 1200, stone = 800, gold = 500 }, needs = { barracks = 1, coalpit = 1, tower = 2 }, people = 26, seconds = 90, opens = "level 3 of every building" },
+    { name = "Village", cost = { food = 300, wood = 250 }, needs = { house = 2, farm = 1, camp = 1 }, people = 8, seconds = 45, opens = "mill, sawmill, quarry, gold mine, archery range, walls, and level 2" },
+    { name = "Town", cost = { food = 300, flour = 100, planks = 120, stone = 250 }, needs = { mill = 1, sawmill = 1, quarry = 1 }, people = 16, seconds = 60, opens = "bakery, coal pit, barracks, watchtower and what only this land has" },
+    { name = "City", cost = { bread = 150, planks = 250, stone = 500, gold = 300 }, needs = { bakery = 1, coalpit = 1, barracks = 1 }, people = 26, seconds = 90, opens = "smithy, and level 3 of every building" },
 }
 T.AGES = AGES
 -- What a building's levels multiply; what the next one costs (times its price, and more); its age.
 local GROWS = { staff = { 1, 2, 3 }, army = { 1, 1.6, 2.4 }, homes = { 1, 1.6, 2.4 }, holds = { 1, 2, 3 }, hp = { 1, 1.5, 2 } }
-local LEVELS = { [2] = { times = 1.5, stone = 40, age = 2 }, [3] = { times = 3, stone = 150, gold = 60, age = 4 } }
+local LEVELS = { [2] = { times = 1.5, stone = 40, planks = 30, age = 2 }, [3] = { times = 3, stone = 150, tools = 25, age = 4 } }
 -- Workers who live close by lose no time: each house this near a workplace makes it faster.
 local NEARBY = { gap = 5, each = 0.1, most = 0.3 }
 T.NEARBY = NEARBY
@@ -233,7 +239,7 @@ local B = {
         end,
     },
     store = {
-        name = "Warehouse", about = "Room for 500 more of everything. Near the work, villagers walk less; press E inside to take goods out", icon = "t_store", age = 1, grows = "holds", size = 5, tall = 5, hp = 250, work = 22, cost = { wood = 100 }, store = true, holds = 500,
+        name = "Warehouse", about = "Room for 500 more of everything. Near the work, villagers walk less; press E inside to put in what you carry", icon = "t_store", age = 1, grows = "holds", size = 5, tall = 5, hp = 250, work = 22, cost = { wood = 100 }, store = true, holds = 500,
         plan = function()
             local l = { { 0, -1, 0, 5, 0, 5, "lib_stone" } }
             for _, c in { { 0, 0 }, { 4, 0 }, { 0, 4 }, { 4, 4 } } do
@@ -248,7 +254,7 @@ local B = {
         end,
     },
     farm = {
-        name = "Farm", about = "Makes food. Villagers come to work here by themselves", icon = "t_farm", age = 1, grows = "staff", size = 7, tall = 3, hp = 120, work = 18, cost = { wood = 60 }, flat = true, staff = 4, makes = "food", every = 2.5, act = "hoe", who = "farmers",
+        one = true, name = "Farm", about = "Grows wheat. Villagers come to work here by themselves", icon = "t_farm", age = 1, grows = "staff", size = 7, tall = 3, hp = 120, work = 18, cost = { wood = 60 }, flat = true, staff = 4, makes = "food", every = 2.5, act = "hoe", who = "farmers",
         plan = function()
             local l = { { 0, -1, 0, 7, 0, 7, "tilled" } }
             for x = 1, 5, 2 do
@@ -263,7 +269,7 @@ local B = {
         end,
     },
     camp = {
-        name = "Woodcutter camp", about = "Makes wood. Villagers come to work here by themselves", icon = "t_camp", age = 1, grows = "staff", size = 7, tall = 5, hp = 180, work = 22, cost = { wood = 60 }, staff = 4, makes = "wood", every = 2.7, act = "chop", who = "woodcutters",
+        one = true, name = "Woodcutter camp", about = "Makes wood. Villagers come to work here by themselves", icon = "t_camp", age = 1, grows = "staff", size = 7, tall = 5, hp = 180, work = 22, cost = { wood = 60 }, staff = 4, makes = "wood", every = 2.7, act = "chop", who = "woodcutters",
         plan = function()
             local l = { { 0, -1, 0, 7, 0, 7, "dirt" } }
             local function box(...)
@@ -295,7 +301,7 @@ local B = {
         end,
     },
     quarry = {
-        name = "Quarry", about = "Makes stone. Villagers come to work here by themselves", icon = "t_quarry", age = 2, grows = "staff", size = 7, tall = 6, hp = 260, work = 30, cost = { wood = 100 }, staff = 4, makes = "stone", every = 3.4, act = "mine", who = "stonecutters",
+        one = true, name = "Quarry", about = "Makes stone. Villagers come to work here by themselves", icon = "t_quarry", age = 2, grows = "staff", size = 7, tall = 6, hp = 260, work = 30, cost = { wood = 100 }, staff = 4, makes = "stone", every = 3.4, act = "mine", who = "stonecutters",
         plan = function()
             local l = { { 0, -1, 0, 7, 0, 7, "lib_stone_dark" } }
             local function box(...)
@@ -319,7 +325,7 @@ local B = {
         end,
     },
     goldmine = {
-        name = "Gold mine", about = "Stands on gold rocks and digs until they are empty. Villagers come to work here by themselves", icon = "t_goldmine", age = 2, grows = "staff", size = 7, tall = 7, hp = 260, work = 30, cost = { wood = 120 }, staff = 4, makes = "gold", every = 4.2, act = "mine", who = "gold miners", on = "gold",
+        one = true, name = "Gold mine", about = "Stands on gold rocks and digs until they are empty. Villagers come to work here by themselves", icon = "t_goldmine", age = 2, grows = "staff", size = 7, tall = 7, hp = 260, work = 30, cost = { wood = 120 }, staff = 4, makes = "gold", every = 4.2, act = "mine", who = "gold miners", on = "gold",
         plan = function()
             local l = { { 0, -1, 0, 7, 0, 7, "lib_stone_dark" } }
             local function box(...)
@@ -350,7 +356,7 @@ local B = {
         end,
     },
     coalpit = {
-        name = "Coal pit", about = "Makes coal, for war villagers. Villagers come to work here by themselves", icon = "t_coalpit", age = 3, grows = "staff", size = 7, tall = 6, hp = 260, work = 34, cost = { wood = 100, stone = 60 }, staff = 4, makes = "coal", every = 4.2, act = "mine", who = "coal miners",
+        one = true, name = "Coal pit", about = "Makes coal, for war villagers. Villagers come to work here by themselves", icon = "t_coalpit", age = 3, grows = "staff", size = 7, tall = 6, hp = 260, work = 34, cost = { planks = 60, stone = 60 }, staff = 4, makes = "coal", every = 4.2, act = "mine", who = "coal miners",
         plan = function()
             local l = { { 0, -1, 0, 7, 0, 7, "lib_stone_dark" } }
             local function box(...)
@@ -376,7 +382,7 @@ local B = {
         end,
     },
     barracks = {
-        name = "Barracks", about = "Keeps 5 war villagers. Who falls is replaced from the warehouses", icon = "t_barracks", age = 3, grows = "army", size = 9, tall = 8, hp = 500, work = 45, cost = { wood = 160, stone = 80 }, trains = { "warrior" }, army = 5,
+        name = "Barracks", about = "Keeps 5 war villagers. Who falls is replaced from the warehouses", icon = "t_barracks", age = 3, grows = "army", size = 9, tall = 8, hp = 500, work = 45, cost = { planks = 80, stone = 100 }, trains = { "warrior" }, army = 5,
         plan = function()
             local l, box = shell(9, 4, "lib_stone", "lib_stone_dark", "lib_stone_dark", 3)
             box(-0.5, 4, -0.5, 9.5, 4.5, 9.5, "lib_wood_dark")
@@ -416,7 +422,7 @@ local B = {
         end,
     },
     tower = {
-        name = "Watchtower", about = "Shoots at raiders by itself", icon = "t_tower", age = 3, grows = "hp", size = 3, tall = 11, hp = 500, work = 40, cost = { wood = 40, stone = 120 },
+        name = "Watchtower", about = "Shoots at raiders by itself", icon = "t_tower", age = 3, grows = "hp", size = 3, tall = 11, hp = 500, work = 40, cost = { planks = 30, stone = 120 },
         plan = function()
             local l = { { 0, -1, 0, 3, 0, 3, "lib_stone_dark" } }
             for y = 0, 6 do
@@ -432,7 +438,7 @@ local B = {
     },
     -- one for each kind of land: what grows nowhere else
     kitchen = {
-        name = "Jam kitchen", land = "plains", about = "Makes jam, only in the plains", icon = "jam", age = 3, grows = "staff", size = 7, tall = 6, hp = 220, work = 30, cost = { wood = 100, gold = 40 }, staff = 4, makes = "jam", every = 14, act = "gather", who = "jam makers",
+        one = true, name = "Jam kitchen", land = "plains", about = "Makes jam, only in the plains", icon = "jam", age = 3, grows = "staff", size = 7, tall = 6, hp = 220, work = 30, cost = { planks = 60, gold = 40 }, staff = 4, makes = "jam", every = 14, act = "gather", who = "jam makers",
         plan = function()
             local l = { { 0, -1, 0, 7, 0, 7, "lib_stone" } }
             local function box(...)
@@ -466,7 +472,7 @@ local B = {
         end,
     },
     coffee = {
-        name = "Coffee garden", land = "forest", about = "Grows coffee, only in the forest", icon = "coffee", age = 3, grows = "staff", size = 7, tall = 5, hp = 160, work = 30, cost = { wood = 100, gold = 40 }, staff = 4, makes = "coffee", every = 14, act = "gather", who = "coffee growers",
+        one = true, name = "Coffee garden", land = "forest", about = "Grows coffee, only in the forest", icon = "coffee", age = 3, grows = "staff", size = 7, tall = 5, hp = 160, work = 30, cost = { planks = 60, gold = 40 }, staff = 4, makes = "coffee", every = 14, act = "gather", who = "coffee growers",
         plan = function()
             local l = { { 0, -1, 0, 7, 0, 7, "tilled" } }
             local function box(...)
@@ -491,7 +497,7 @@ local B = {
         end,
     },
     tea = {
-        name = "Tea terraces", land = "mountains", about = "Grow tea, only in the mountains", icon = "tea", age = 3, grows = "staff", size = 7, tall = 6, hp = 240, work = 30, cost = { wood = 60, stone = 40, gold = 40 }, staff = 4, makes = "tea", every = 14, act = "gather", who = "tea pickers",
+        one = true, name = "Tea terraces", land = "mountains", about = "Grow tea, only in the mountains", icon = "tea", age = 3, grows = "staff", size = 7, tall = 6, hp = 240, work = 30, cost = { planks = 40, stone = 40, gold = 40 }, staff = 4, makes = "tea", every = 14, act = "gather", who = "tea pickers",
         plan = function()
             local l = { { 0, -1, 0, 7, 0, 7, "lib_stone_dark" } }
             local function box(...)
@@ -511,7 +517,7 @@ local B = {
         end,
     },
     dates = {
-        name = "Date grove", land = "desert", about = "Grows dates, only in the desert", icon = "dates", age = 3, grows = "staff", size = 7, tall = 7, hp = 160, work = 30, cost = { wood = 80, stone = 20, gold = 40 }, staff = 4, makes = "dates", every = 14, act = "gather", who = "date pickers",
+        one = true, name = "Date grove", land = "desert", about = "Grows dates, only in the desert", icon = "dates", age = 3, grows = "staff", size = 7, tall = 7, hp = 160, work = 30, cost = { planks = 50, stone = 20, gold = 40 }, staff = 4, makes = "dates", every = 14, act = "gather", who = "date pickers",
         plan = function()
             local l = { { 0, -1, 0, 7, 0, 7, "sand" } }
             local function box(...)
@@ -533,7 +539,7 @@ local B = {
         end,
     },
     smokehouse = {
-        name = "Smokehouse", land = "tundra", about = "Smokes fish, only in the snow", icon = "fish", age = 3, grows = "staff", size = 7, tall = 7, hp = 220, work = 30, cost = { wood = 100, gold = 40 }, staff = 4, makes = "fish", every = 14, act = "chop", who = "fish smokers",
+        one = true, name = "Smokehouse", land = "tundra", about = "Smokes fish, only in the snow", icon = "fish", age = 3, grows = "staff", size = 7, tall = 7, hp = 220, work = 30, cost = { planks = 60, gold = 40 }, staff = 4, makes = "fish", every = 14, act = "chop", who = "fish smokers",
         plan = function()
             local l = { { 0, -1, 0, 7, 0, 7, "lib_stone_dark" } }
             local function box(...)
@@ -556,13 +562,156 @@ local B = {
             return l
         end,
     },
+    -- what makes one good out of others: `uses` for each, never below KEEP of it
+    mill = {
+        one = true, name = "Mill", about = "Grinds 2 wheat into 1 flour. Villagers come to work here by themselves", icon = "t_mill", age = 2, grows = "staff", size = 7, tall = 12, hp = 220, work = 30, cost = { wood = 120, stone = 40 }, staff = 3, makes = "flour", uses = { food = 2 }, every = 8, act = "gather", who = "millers",
+        plan = function()
+            local l = { { 0, -1, 0, 7, 0, 7, "lib_stone" } }
+            local function box(...)
+                table.insert(l, { ... })
+            end
+            box(1, 0, 0.5, 6, 1, 5, "lib_stone_dark")
+            box(1.25, 1, 0.75, 5.75, 5, 4.75, "lib_white")
+            box(1.5, 5, 1, 5.5, 6, 4.5, "planks")
+            box(0.75, 6, 0.25, 6.25, 6.5, 5.25, "lib_wood_dark")
+            box(1.5, 6.5, 1, 5.5, 7.5, 4.5, "lib_cloth_red")
+            box(2.5, 7.5, 1.75, 4.5, 8.25, 3.75, "lib_cloth_red")
+            box(3, 0, 4.75, 4, 2.25, 5.0625, "lib_black")
+            box(2.75, 0, 4.75, 3, 2.5, 5.125, "lib_bark")
+            box(4, 0, 4.75, 4.25, 2.5, 5.125, "lib_bark")
+            -- the sails
+            box(3.25, 4.75, 4.5, 3.75, 5.25, 5.75, "lib_bark")
+            box(3.375, 1.5, 5.5, 3.625, 8.5, 5.75, "lib_wood_dark")
+            box(0, 4.875, 5.5, 7, 5.125, 5.75, "lib_wood_dark")
+            box(3.625, 5.75, 5.5, 4.75, 8.25, 5.625, "lib_white")
+            box(2.25, 1.75, 5.5, 3.375, 4.25, 5.625, "lib_white")
+            box(0.25, 5.125, 5.5, 2.75, 6.25, 5.625, "lib_white")
+            box(4.25, 3.75, 5.5, 6.75, 4.875, 5.625, "lib_white")
+            -- sacks
+            box(0.25, 0, 5.25, 1.25, 1, 6.25, "straw")
+            box(5.5, 0, 5.75, 6.5, 0.875, 6.75, "lib_white")
+            return l
+        end,
+    },
+    sawmill = {
+        one = true, name = "Sawmill", about = "Saws 2 wood into 1 plank. Villagers come to work here by themselves", icon = "t_sawmill", age = 2, grows = "staff", size = 7, tall = 6, hp = 220, work = 28, cost = { wood = 120 }, staff = 3, makes = "planks", uses = { wood = 2 }, every = 7, act = "chop", who = "sawyers",
+        plan = function()
+            local l = { { 0, -1, 0, 7, 0, 7, "dirt" } }
+            local function box(...)
+                table.insert(l, { ... })
+            end
+            for _, c in { { 0, 0 }, { 6.5, 0 }, { 0, 4 }, { 6.5, 4 } } do
+                box(c[1], 0, c[2], c[1] + 0.5, 3.25, c[2] + 0.5, "lib_bark")
+            end
+            box(-0.25, 3.25, -0.25, 7.25, 3.5, 4.75, "lib_wood_dark")
+            box(0.25, 3.5, 0.25, 6.75, 4, 4.25, "su_hood")
+            box(1, 4, 1, 6, 4.5, 3.5, "su_hood")
+            -- the bench, a log on it, the blade
+            box(0.75, 0, 1.75, 6.25, 0.875, 3, "lib_wood_dark")
+            box(0.5, 0.875, 2, 3.75, 1.625, 2.75, "lib_bark")
+            box(3.75, 0.875, 2, 6.25, 1.25, 2.75, "planks")
+            box(3.25, 0.875, 2.3125, 4.25, 2.125, 2.4375, "lib_stone")
+            box(3.5, 2.125, 2.3125, 4, 2.375, 2.4375, "lib_stone")
+            -- planks to take away, logs to come
+            box(4.25, 0, 5, 6.75, 0.375, 6.5, "planks")
+            box(4.5, 0.375, 5.25, 6.5, 0.75, 6.25, "planks")
+            box(0.5, 0, 5, 3, 0.75, 5.75, "lib_bark")
+            box(0.5, 0, 5.875, 3, 0.75, 6.625, "lib_bark")
+            box(0.625, 0.75, 5.375, 2.875, 1.5, 6.125, "lib_bark")
+            return l
+        end,
+    },
+    bakery = {
+        one = true, name = "Bakery", about = "Bakes 1 flour into 1 bread. Villagers come to work here by themselves", icon = "t_bakery", age = 3, grows = "staff", size = 7, tall = 7, hp = 260, work = 34, cost = { planks = 70, stone = 80 }, staff = 3, makes = "bread", uses = { flour = 1 }, every = 8, act = "gather", who = "bakers",
+        plan = function()
+            local l = { { 0, -1, 0, 7, 0, 7, "lib_stone" } }
+            local function box(...)
+                table.insert(l, { ... })
+            end
+            box(0, 0, 0, 7, 3, 0.5, "lib_white")
+            box(0, 0, 0.5, 0.5, 3, 3.75, "lib_white")
+            box(6.5, 0, 0.5, 7, 3, 3.75, "lib_white")
+            box(0, 0, 3.75, 0.5, 3, 4.25, "lib_bark")
+            box(6.5, 0, 3.75, 7, 3, 4.25, "lib_bark")
+            -- the oven, its fire and its chimney
+            box(0.75, 0, 0.5, 3.75, 2.25, 2.5, "brick")
+            box(1.5, 0.75, 2.5, 3, 1.75, 2.5625, "lib_black")
+            box(1.625, 0.75, 2.5625, 2.875, 0.9375, 2.625, "lantern_light")
+            box(-0.25, 3, -0.25, 7.25, 3.25, 4.5, "lib_wood_dark")
+            box(0.25, 3.25, 0.25, 6.75, 3.75, 4, "lib_cloth_red")
+            box(1.5, 3.25, 0.75, 2.75, 5.5, 2, "brick")
+            -- a table with loaves, and more on the counter
+            box(4.25, 0, 0.75, 6.25, 1, 2, "lib_wood_dark")
+            box(4.5, 1, 1, 5.25, 1.375, 1.625, "straw")
+            box(5.375, 1, 1, 6, 1.375, 1.625, "straw")
+            box(1, 0, 5, 6, 0.875, 6, "planks")
+            for x = 1.25, 5, 1.25 do
+                box(x, 0.875, 5.125, x + 0.875, 1.25, 5.75, "straw")
+            end
+            return l
+        end,
+    },
+    smithy = {
+        one = true, name = "Smithy", about = "Makes 1 tools of 2 coal and 1 plank: for level 3, and iron at the market. Villagers come to work here by themselves", icon = "t_smithy", age = 4, grows = "staff", size = 7, tall = 7, hp = 320, work = 40, cost = { planks = 100, stone = 150 }, staff = 3, makes = "tools", uses = { coal = 2, planks = 1 }, every = 11, act = "hammer", who = "smiths",
+        plan = function()
+            local l = { { 0, -1, 0, 7, 0, 7, "lib_stone_dark" } }
+            local function box(...)
+                table.insert(l, { ... })
+            end
+            box(0, 0, 0, 7, 3, 0.5, "lib_stone")
+            box(0, 0, 0.5, 0.5, 3, 3.75, "lib_stone")
+            box(6.5, 0, 3.75, 7, 3, 4.25, "lib_bark")
+            box(0, 0, 3.75, 0.5, 3, 4.25, "lib_bark")
+            box(-0.25, 3, -0.25, 7.25, 3.25, 4.5, "lib_wood_dark")
+            box(0.25, 3.25, 0.25, 6.75, 3.75, 4, "lib_stone_dark")
+            -- the forge
+            box(0.75, 0, 0.5, 3.25, 1, 2.25, "brick")
+            box(1, 1, 0.75, 3, 1.125, 2, "lantern_light")
+            box(1, 2.25, 0.5, 3, 5.5, 1.75, "brick")
+            -- the anvil on its block, a trough
+            box(4.25, 0, 2, 5.25, 0.625, 3, "lib_bark")
+            box(4, 0.625, 2.25, 5.75, 1.125, 2.75, "lib_black")
+            box(4.75, 0, 0.625, 6.25, 0.75, 1.5, "lib_wood_dark")
+            box(4.875, 0.75, 0.75, 6.125, 0.8125, 1.375, "su_blue")
+            box(0.5, 0, 5, 2, 0.625, 6.5, "lib_black")
+            box(4.75, 0, 5.25, 6.5, 0.75, 6.25, "planks")
+            return l
+        end,
+    },
+    market = {
+        one = true, name = "Market", about = "Trades the town's goods for things you can use. Better things with every age. Press E at the stall", icon = "t_market", age = 1, size = 7, tall = 5, hp = 180, work = 20, cost = { wood = 80 },
+        plan = function()
+            local l = { { 0, -1, 0, 7, 0, 7, "lib_stone" } }
+            local function box(...)
+                table.insert(l, { ... })
+            end
+            for i, z in { 0, 4 } do
+                local x1 = if i == 1 then 7 else 2.5
+                for _, x in { 0.25, x1 - 0.5 } do
+                    box(x, 0, z + 0.25, x + 0.25, 3, z + 0.5, "lib_bark")
+                    box(x, 0, z + 2, x + 0.25, 2.5, z + 2.25, "lib_bark")
+                end
+                box(0.5, 0, z + 1.25, x1 - 0.5, 1, z + 2, "planks")
+                for x = 0, x1 - 0.5, 0.5 do
+                    local c = if x % 1 == 0 then "lib_cloth_red" else "lib_white"
+                    box(x, 3, z, x + 0.5, 3.25, z + 1.25, c)
+                    box(x, 2.75, z + 1.25, x + 0.5, 3, z + 2.5, c)
+                end
+            end
+            box(0.75, 1, 1.375, 1.75, 1.375, 1.875, "lib_red")
+            box(2, 1, 1.375, 3, 1.375, 1.875, "straw")
+            box(3.25, 1, 1.375, 4.25, 1.375, 1.875, "crop_green")
+            box(4.5, 1, 1.375, 5.5, 1.5, 1.875, "lib_wood_dark")
+            return l
+        end,
+    },
     -- walls and gates stand along a line, not on a square
     wall = { name = "Stone wall", about = "3 stone a metre. Click where it starts, then where it ends", icon = "t_wall", hp = 60, work = 1, cost = { stone = 3 }, age = 2, line = true },
     gate = { name = "Gate", about = "Opens for your people, shuts when raiders are near", icon = "t_gate", hp = 400, work = 20, cost = { stone = 30, wood = 10 }, age = 2, line = true },
 }
 T.B = B
-T.BUILD = { "house", "farm", "camp", "store", "quarry", "goldmine", "range", "wall", "gate", "barracks", "tower", "coalpit" } -- by age
-local NUMBERED = { "center", "house", "store", "farm", "barracks", "range", "tower", "wall", "gate", "camp", "quarry", "coalpit", "kitchen", "coffee", "tea", "dates", "smokehouse", "goldmine" } -- only add at the end
+T.BUILD = { "house", "farm", "camp", "store", "market", "mill", "sawmill", "quarry", "goldmine", "range", "wall", "gate", "bakery", "coalpit", "barracks", "tower", "smithy" } -- by age
+local NUMBERED = { "center", "house", "store", "farm", "barracks", "range", "tower", "wall", "gate", "camp", "quarry", "coalpit", "kitchen", "coffee", "tea", "dates", "smokehouse", "goldmine", "mill", "sawmill", "bakery", "smithy", "market" } -- only add at the end
 local NUMBER = {}
 for i, k in NUMBERED do
     NUMBER[k] = i
@@ -571,7 +720,7 @@ end
 -- People. every: seconds between blows.
 local U = {
     villager = { name = "Villager", plural = "villagers", icon = "t_villager", cost = { food = 50 }, hp = 35, time = 18, damage = 4, range = 1.9, every = 1.2 },
-    warrior = { name = "War villager", plural = "war villagers", icon = "t_warrior", cost = { food = 60, stone = 10, coal = 10 }, hp = 90, time = 20, damage = 12, range = 2.1, every = 0.9, soldier = true, sight = 13 },
+    warrior = { name = "War villager", plural = "war villagers", icon = "t_warrior", cost = { bread = 15, stone = 10, coal = 10 }, hp = 90, time = 20, damage = 12, range = 2.1, every = 0.9, soldier = true, sight = 13 },
     archer = { name = "Archer villager", plural = "archer villagers", icon = "t_archer", cost = { food = 40, wood = 30 }, hp = 45, time = 16, damage = 9, range = 14, every = 1.4, soldier = true, sight = 16 },
 }
 T.U = U
@@ -634,7 +783,7 @@ local function cost_text(cost, times)
     local out = {}
     for _, k in KINDS do
         if cost[k] then
-            table.insert(out, math.ceil(cost[k] * (times or 1)) .. " " .. k)
+            table.insert(out, math.ceil(cost[k] * (times or 1)) .. " " .. good(k))
         end
     end
     return if #out > 0 then table.concat(out, ", ") else "Free"
@@ -675,7 +824,7 @@ end
 local function lacks(t, cost, times)
     for _, k in KINDS do
         if cost[k] and t.stock[k] < math.ceil(cost[k] * (times or 1)) then
-            return "Not enough " .. k .. ": " .. cost_text(cost, times)
+            return "Not enough " .. good(k) .. ": " .. cost_text(cost, times)
         end
     end
     return nil
@@ -686,6 +835,42 @@ T.lacks = lacks
 function T.locked(t, kind)
     local age = B[kind].age or 1
     return if t.age < age then "Opens in the " .. AGES[age].name .. " age" else nil
+end
+
+-- The one building of a kind that a town has room for: standing or being built already.
+function T.standing(t, kind)
+    for _, b in t.builds do
+        if B[kind].one and b.kind == kind then
+            return b
+        end
+    end
+    return nil
+end
+
+-- What a building works with is short: which good (nil: enough). Wheat and wood are needed for
+-- people and houses as well, so the last KEEP of them are left.
+local SPUR = { faster = 1.5, seconds = 60 } -- after a player lent a hand there
+T.SPUR = SPUR
+local KEEP = { food = 60, wood = 60 }
+function T.starved(t, kind)
+    for k, n in B[kind].uses or {} do
+        if t.stock[k] < n + (KEEP[k] or 0) then
+            return k
+        end
+    end
+    return nil
+end
+
+-- Makes n of a building's good out of what it takes, as far as there is enough. Returns how many.
+function T.craft(t, kind, n)
+    for k, each in B[kind].uses or {} do
+        n = math.min(n, (t.stock[k] - (KEEP[k] or 0)) / each)
+    end
+    n = math.max(0, n)
+    for k, each in B[kind].uses or {} do
+        t.stock[k] -= n * each
+    end
+    return n
 end
 
 -- What the next age asks for: { age, name, opens, rows = { { text, ok } }, ready }, or nil at the last.
@@ -715,7 +900,7 @@ function T.next_age(t)
     row("Villagers " .. math.min(people, a.people) .. "/" .. a.people, people >= a.people)
     for _, k in KINDS do
         if a.cost[k] then
-            row(string.upper(string.sub(k, 1, 1)) .. string.sub(k, 2) .. " " .. math.floor(math.min(t.stock[k], a.cost[k])) .. "/" .. a.cost[k], t.stock[k] >= a.cost[k])
+            row(string.upper(string.sub(good(k), 1, 1)) .. string.sub(good(k), 2) .. " " .. math.floor(math.min(t.stock[k], a.cost[k])) .. "/" .. a.cost[k], t.stock[k] >= a.cost[k])
         end
     end
     return out
@@ -764,7 +949,7 @@ function T.up_cost(t, b)
     for k, n in price(t, b.kind) do
         out[k] = math.ceil(n * l.times)
     end
-    for _, k in { "stone", "gold" } do
+    for _, k in { "stone", "planks", "tools" } do
         if l[k] then
             out[k] = (out[k] or 0) + l[k]
         end
@@ -1040,6 +1225,17 @@ local function furnish(t, b)
             game.remove(b.table_id)
         end
         b.table_id = game.spawn({ kind = "stores", name = "Warehouse", pos = middle_of(b), yaw = -90 * b.turn, model = "town_stores", size = { x = 1.2, y = 1.2, z = 1.2 } })
+    elseif B[b.kind].staff or b.kind == "market" then
+        -- where a player lends a hand (tasks.luau), or trades
+        if b.table_id and game.entity(b.table_id) then
+            game.remove(b.table_id)
+        end
+        local f, m, s = FRONT[b.turn], middle_of(b), B[b.kind].size / 2 - 0.4
+        local side = { f[2], -f[1] }
+        b.table_id = game.spawn({
+            kind = if b.kind == "market" then "market" else "work_post", name = if b.kind == "market" then "Market" else "Lend a hand: " .. string.lower(B[b.kind].name),
+            pos = { x = m.x + f[1] * s + side[1] * (s - 0.2), y = b.y, z = m.z + f[2] * s + side[2] * (s - 0.2) }, yaw = -90 * b.turn - 90, model = "work_post", size = { x = 0.8, y = 1.5, z = 0.8 },
+        })
     end
 end
 
@@ -1334,7 +1530,7 @@ T.send_builders = send_builders
 -- Lay a building down at a point on the ground. Returns it, or nil and why not.
 function T.build(t, kind, pos, who, by)
     local def = B[kind]
-    local why = T.locked(t, kind) or lacks(t, price(t, kind)) or (#t.builds > 170 and "The town is as big as it can be")
+    local why = T.locked(t, kind) or (T.standing(t, kind) and "A town has one " .. string.lower(def.name) .. ": upgrade it, or lend a hand there") or lacks(t, price(t, kind)) or (#t.builds > 170 and "The town is as big as it can be")
     if why then
         return nil, why
     end
@@ -1726,6 +1922,7 @@ local function doing(u)
     return if job.type == "gather" then DOES[job.res] elseif job.type == "staff" then B[job.b.kind].act elseif job.type == "build" then "hammer" else nil
 end
 
+local LOADS = { flour = "coffee", planks = "wood", bread = "food", tools = "stone" } -- (looks like)
 -- The tool in the hand and the load on the back: put on only when they change.
 local function carry_gear(u)
     if u.def.soldier or not game.entity(u.id) then
@@ -1746,7 +1943,7 @@ local function carry_gear(u)
     if u.load ~= load then
         u.load = load
         if load then
-            game.attach(u.id, "chest", "ld_" .. load, { offset = { x = -0.27, y = 0.14, z = 0 } })
+            game.attach(u.id, "chest", "ld_" .. (LOADS[load] or load), { offset = { x = -0.27, y = 0.14, z = 0 } })
         else
             game.detach(u.id, "chest")
         end
@@ -2064,7 +2261,18 @@ function work.staff(t, u, e, now)
         end
     end
     if go(u, e, u.job.at, 0.9) then
-        local every = def.every / pace(t, def.makes) / (1 + T.nearby(t, b.x, b.z, def.size))
+        local short = not u.carry and T.starved(t, b.kind)
+        if short then -- (they stand by for a while, then look for other work)
+            clip(u, nil)
+            u.starved = u.starved or now + 6
+            if now > u.starved then
+                u.starved = nil
+                T.order(t, u, { type = "idle" })
+            end
+            return
+        end
+        u.starved = nil
+        local every = def.every / pace(t, def.makes) / (if (b.spur or 0) > now then SPUR.faster else 1) / (1 + T.nearby(t, b.x, b.z, def.size))
         if u.clip ~= doing(u) then
             face(u, e, middle_of(b))
             clip(u, doing(u))
@@ -2080,6 +2288,10 @@ function work.staff(t, u, e, now)
                     b.ore = 0
                     T.tell(t, "A gold mine is empty. Tear it down, and build one on other gold rocks", 8)
                 end
+            end
+            if def.uses and T.craft(t, b.kind, 1) < 1 then
+                u.full = u.carry ~= nil or nil -- (away with what there is)
+                return
             end
             u.carry = u.carry or { res = def.makes, n = 0 }
             u.carry.n += 1
@@ -2245,7 +2457,7 @@ function T.manage(t, now)
             sent = true -- everybody is busy: somebody leaves their work for it
             T.send_builders(t, b)
         end
-        if b.done and def.staff and b.ore ~= 0 and T.room(t, def.makes) > T.cap(t) * 0.05 then
+        if b.done and def.staff and b.ore ~= 0 and T.room(t, def.makes) > T.cap(t) * 0.05 and not T.starved(t, b.kind) then
             for _ = (counts[b] or 0) + 1, b.want do
                 table.insert(posts, b)
             end
@@ -2297,8 +2509,7 @@ end
 
 -- A little of every treat goes each minute, more with more people.
 local function use_treats(t, seconds)
-    for i = BASICS + 1, #KINDS do
-        local res = KINDS[i]
+    for res in TREATS do
         t.stock[res] = math.max(0, t.stock[res] - math.ceil(#t.units / 10) * seconds / 60)
     end
 end
@@ -2367,7 +2578,7 @@ function T.push(t, res)
     if T.pushed(t, res) then
         return "They work as hard as they can already"
     elseif t.stock.food < PUSH.food then
-        return "Not enough food: " .. PUSH.food .. " food"
+        return "Not enough wheat: " .. PUSH.food .. " wheat"
     end
     t.stock.food -= PUSH.food
     t.push = { res = res, till = game.time() + PUSH.seconds }
@@ -2379,10 +2590,10 @@ end
 -- What stands between the town and its next soldier of a kind; nil: nothing.
 function T.short(t, kind)
     local cost = table.clone(U[kind].cost)
-    cost.food += SPARE
+    cost.food = (cost.food or 0) + SPARE
     for _, k in KINDS do
         if cost[k] and t.stock[k] < cost[k] then
-            return cost[k] .. " " .. k
+            return cost[k] .. " " .. good(k)
         end
     end
     return nil
@@ -2607,6 +2818,7 @@ function T.produce(t, seconds, got)
         for _, c in crew do
             local n = math.min(c.b.want, left)
             local made = math.min(n * c.rate * math.min(step, seconds), T.room(t, c.res), c.b.ore or math.huge)
+            made = if B[c.b.kind].uses and made > 0 then T.craft(t, c.b.kind, made) else made
             if made > 0 then
                 c.b.ore = c.b.ore and math.max(0, math.floor(c.b.ore - made))
                 left -= n
@@ -2991,7 +3203,7 @@ end
 
 local function new_town(founder, slot, p)
     local name = name_of(founder, slot)
-    local t = { p = p, name = name, founder = founder, slot = slot, stock = { food = 200, wood = 200, stone = 100, gold = 60, coal = 40, jam = 0, coffee = 0, tea = 0, dates = 0, fish = 0 }, age = 1, log = {}, got = {}, builds = {}, units = {}, by_id = {}, felled = {}, fell_order = {}, extra = {}, dirty = true }
+    local t = { p = p, name = name, founder = founder, slot = slot, stock = { food = 200, wood = 200, stone = 100, gold = 60, coal = 40, jam = 0, coffee = 0, tea = 0, dates = 0, fish = 0, flour = 0, planks = 0, bread = 0, tools = 0 }, age = 1, log = {}, got = {}, builds = {}, units = {}, by_id = {}, felled = {}, fell_order = {}, extra = {}, dirty = true }
     towns[name] = t
     return t
 end
@@ -3045,12 +3257,19 @@ end
 ---------------------------------------------------------------- what the player carries, and the stores
 
 T.WORTH = {
-    log = { "wood", 5 }, planks = { "wood", 1 }, stone = { "stone", 5 }, gold = { "gold", 10 }, berries = { "food", 4 }, wheat = { "food", 4 }, bread = { "food", 12 },
+    log = { "wood", 5 }, planks = { "wood", 1 }, stone = { "stone", 5 }, gold = { "gold", 10 }, berries = { "food", 4 }, wheat = { "food", 4 }, bread = { "bread", 3 }, porridge = { "food", 8 }, flatbread = { "flour", 4 }, pie = { "bread", 5 },
     raw_meat = { "food", 8 }, cooked_meat = { "food", 12 }, coal = { "coal", 5 },
     jam = { "jam", 1 }, coffee = { "coffee", 1 }, tea = { "tea", 1 }, dates = { "dates", 1 }, smoked_fish = { "fish", 1 },
 }
-T.OUT = { wood = { "log", 8, 40 }, stone = { "stone", 8, 40 }, gold = { "gold", 4, 40 }, food = { "bread", 3, 45 }, coal = { "coal", 8, 40 },
-    jam = { "jam", 20, 20 }, coffee = { "coffee", 20, 20 }, tea = { "tea", 20, 20 }, dates = { "dates", 20, 20 }, fish = { "smoked_fish", 20, 20 } }
+-- What the market gives a player for the town's goods: { age it opens in, item, how many, price }.
+-- The further the town, the more each thing is worth.
+T.TRADES = {
+    { 1, "porridge", 2, { food = 20 } }, { 1, "log", 8, { wood = 40 } }, { 1, "stone", 8, { stone = 40 } }, { 1, "arrow", 12, { wood = 20, stone = 5 } },
+    { 2, "flatbread", 2, { flour = 10 } }, { 2, "planks", 24, { planks = 12 } }, { 2, "brick", 12, { stone = 30, wood = 10 } }, { 2, "gold", 4, { gold = 40 } },
+    { 3, "bread", 4, { bread = 12 } }, { 3, "coal", 8, { coal = 40 } }, { 3, "glass", 12, { stone = 20, coal = 10 } },
+    { 4, "pie", 2, { bread = 12, flour = 8 } }, { 4, "ingot", 4, { tools = 8, coal = 10 } }, { 4, "tonic", 2, { bread = 10, gold = 30 } },
+    { 1, "jam", 20, { jam = 20 } }, { 1, "coffee", 20, { coffee = 20 } }, { 1, "tea", 20, { tea = 20 } }, { 1, "dates", 20, { dates = 20 } }, { 1, "smoked_fish", 20, { fish = 20 } },
+}
 
 -- Everything of use a player carries goes into the stores, as far as it fits.
 function T.deposit(t, p)
@@ -3068,16 +3287,37 @@ function T.deposit(t, p)
     return if next(got) then "Stored " .. cost_text(got) elseif over then "The warehouses are full" else "You carry nothing the town can use"
 end
 
-function T.withdraw(t, res, p)
-    local o = T.OUT[res]
-    if t.stock[res] < o[3] then
-        return "Not enough " .. res
+T.FIRST_TREAT = #T.TRADES - 4
+-- Why a trade can't be made now (nil: it can).
+function T.no_trade(t, i)
+    local o = T.TRADES[i]
+    return if t.age < o[1] then "Opens in the " .. AGES[o[1]].name .. " age" else lacks(t, o[4])
+end
+function T.trade(t, i, p)
+    local why = T.no_trade(t, i)
+    if why then
+        return why
     end
-    t.stock[res] -= o[3]
-    t.dirty = true
-    host.give(p, o[1], o[2])
+    local o = T.TRADES[i]
+    pay(t, o[4])
+    host.give(p, o[2], o[3])
     game.track("town_took", p)
     return nil
+end
+
+-- A player did a round of work in a building by hand (tasks.luau): n goods come in at once, and
+-- whoever works there is spurred on for a while. Returns how many came in.
+function T.lend(t, b, n)
+    local def = B[b.kind]
+    n = math.floor(math.min(n, T.room(t, def.makes), b.ore or math.huge))
+    if b.ore then
+        b.ore -= n
+    end
+    t.stock[def.makes] += n
+    table.insert(t.log, { game.time(), def.makes, n })
+    b.spur = game.time() + SPUR.seconds
+    t.dirty = true
+    return n
 end
 
 ---------------------------------------------------------------- saving
@@ -3195,7 +3435,7 @@ local function restore(founder, slot, p, get, away)
         table.insert(n, tonumber(d))
     end
     t.stock = { food = n[1] or 0, wood = n[2] or 0, stone = n[3] or 0, gold = n[4] or 0, coal = n[6] or 0 }
-    for i = BASICS + 1, #KINDS do
+    for i = 6, #KINDS do
         t.stock[KINDS[i]] = n[i + 1] or 0
     end
     t.nights = n[5] or 0

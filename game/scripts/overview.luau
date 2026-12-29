@@ -61,6 +61,7 @@ local PAN = { -- control -> name, keys, how far forward and right
     inventory = { "right", { "D", "Right" }, 0, 1 },
 }
 local HOTKEYS = { "Z", "X", "C", "V", "B", "N", "M", "J", "K", "L", "O", "P", "I", "U" } -- of the slots in the panel
+local SLOTS = 20 -- the last ones have no key
 local OTHER = {
     { "cancel", { "Escape" } }, { "turn_left", { "Q" } }, { "turn_right", { "R" } }, { "look", { "Space" } }, { "home", { "H" } }, { "idle", { "Period", "Tab" } },
     { "soldiers", { "F" } }, { "workers", { "G" } }, { "raze", { "Delete", "Backspace" } }, { "help", { "F1" } },
@@ -567,6 +568,8 @@ local function tag_of(t, b, now, crew)
             return name .. "  closed", "#B0B4BC"
         elseif town.room(t, def.makes) < 1 then
             return name .. "  stores full", AMBER
+        elseif town.starved(t, b.kind) then
+            return name .. "  needs " .. town.good(town.starved(t, b.kind)), AMBER
         end
         return name .. "  " .. n .. "/" .. b.want .. (if n < b.want then " workers" else ""), if n < b.want then AMBER else GREEN
     elseif def.army then
@@ -681,12 +684,12 @@ local function pick_all(v, fn)
     return out
 end
 
-local WORKING = { food = "farming", wood = "cutting wood", stone = "cutting stone", coal = "digging coal", jam = "making jam", coffee = "picking coffee", tea = "picking tea", dates = "picking dates", fish = "smoking fish" }
+local WORKING = { food = "farming", wood = "cutting wood", stone = "cutting stone", coal = "digging coal", jam = "making jam", coffee = "picking coffee", tea = "picking tea", dates = "picking dates", fish = "smoking fish", gold = "digging for gold", flour = "grinding flour", planks = "sawing planks", bread = "baking bread", tools = "forging tools" }
 local DOING = { idle = "waiting", move = "walking", build = "building", attack = "fighting", follow = "guarding you" }
 
 local function doing(u)
     local job = u.job
-    return if job.type == "gather" then "gathering " .. job.res elseif job.type == "staff" then WORKING[B[job.b.kind].makes] elseif u.hold then "waiting where you told them" else DOING[job.type]
+    return if job.type == "gather" then "gathering " .. town.good(job.res) elseif job.type == "staff" then WORKING[B[job.b.kind].makes] elseif u.hold then "waiting where you told them" else DOING[job.type]
 end
 
 ---------------------------------------------------------------- the panel
@@ -733,17 +736,10 @@ local function actions(v)
         end
         if def.staff then
             local res = def.makes
-            table.insert(out, { do_ = "push", arg = res, icon = "t_push", tip = "Work harder on " .. res .. ": " .. town.PUSH.food .. " food\nHalf as much again for " .. town.PUSH.seconds // 60 .. " minutes, from everyone who makes it. One good at a time", dim = t.stock.food < town.PUSH.food, on = town.pushed(t, res) })
+            table.insert(out, { do_ = "push", arg = res, icon = "t_push", tip = "Work harder on " .. town.good(res) .. ": " .. town.PUSH.food .. " wheat\nHalf as much again for " .. town.PUSH.seconds // 60 .. " minutes, from everyone who makes it. One good at a time", dim = t.stock.food < town.PUSH.food, on = town.pushed(t, res) })
         end
         if def.store and b.done then
             table.insert(out, { do_ = "deposit", icon = "t_gift", tip = "Give the town what you carry\nLogs, stone, gold, wheat, berries, meat, and treats from other towns" })
-            for i, res in town.KINDS do
-                local o = town.OUT[res]
-                if i > town.BASICS and t.stock[res] < 1 then
-                    continue
-                end
-                table.insert(out, { do_ = "withdraw", arg = res, icon = o[1], count = o[2], tip = "Take " .. o[2] .. " " .. host.label(o[1]) .. " for yourself\n" .. o[3] .. " " .. res, dim = t.stock[res] < o[3] })
-            end
         end
         if b.kind ~= "center" then
             table.insert(out, { do_ = "raze", icon = "t_raze", tip = if b.prog == 0 then "Call it off (Delete)\nYou get the cost back" else "Tear it down (Delete)\nClick twice, or press Delete twice with a pause" })
@@ -756,6 +752,11 @@ local function actions(v)
         table.insert(kinds, town.special(t))
         for _, kind in kinds do
             local def = B[kind]
+            local one = town.standing(t, kind)
+            if one then -- (its slot stays where it is, and leads there)
+                table.insert(out, { do_ = "goto", arg = one, icon = def.icon, dim = true, tip = def.name .. ": you have it\nA town has one of each workplace. Click to go there: upgrade it, or set how many work there" })
+                continue
+            end
             table.insert(out, { do_ = "place", arg = kind, icon = def.icon, tip = def.name .. ": " .. town.cost_text(town.price(t, kind)) .. (if kind == "wall" then " a metre" else "") .. "\n" .. def.about .. (if def.land then "\nWith " .. string.lower(town.TREATS[def.makes].name) .. ", " .. town.TREATS[def.makes].does else "") .. (if town.locked(t, kind) then "\n" .. town.locked(t, kind) else ""), dim = town.locked(t, kind) ~= nil or not town.can_pay(t, town.price(t, kind)), on = v.place == kind })
         end
         if #v.units > 0 then
@@ -805,26 +806,36 @@ local function next_step(t)
     end
     for _, res in town.KINDS do
         if town.room(t, res) < 1 then
-            return "The warehouses are full of " .. res .. ": use it, or build another one"
+            return "The warehouses are full of " .. town.good(res) .. ": use it, or build another one"
         end
     end
     if #t.units < 6 and t.stock.food >= 50 then
         return "Click the town center to hire more villagers"
     elseif not have.farm then
-        return "Berries run out: build a farm. Villagers go and work there by themselves"
+        return "Build a farm for wheat. Villagers go and work there by themselves, and you can lend a hand"
     elseif not have.camp then
         return "A woodcutter camp brings in wood by itself"
+    elseif not have.market and t.stock.wood >= 80 then
+        return "At a market you get food and materials for yourself out of the town's goods"
+    elseif t.age >= 2 and not have.sawmill then
+        return "A sawmill makes planks of wood: for upgrades and the next age"
+    elseif t.age >= 2 and not have.mill then
+        return "A mill grinds wheat into flour: the next age needs it"
     elseif t.age >= 2 and not have.quarry then
         return "A quarry brings in stone by itself: you need it for walls, upgrades and the next age"
     elseif t.age >= 2 and not have.goldmine then
         return "Gold comes from gold mines. They stand on gold rocks: choose the mine to see where some are"
+    elseif t.age >= 3 and not have.bakery then
+        return "A bakery makes bread of flour: war villagers and the City age need it"
+    elseif t.age >= 4 and not have.smithy then
+        return "A smithy makes tools: for level 3, and iron at the market"
     elseif t.age >= 2 and not have.barracks and not have.range then
         return "Raiders come at night: build an archery range"
     elseif t.age >= 3 and town.special(t) and not have[town.special(t)] then
         local def = B[town.special(t)]
         return "Only this land has a " .. string.lower(def.name) .. ". With " .. string.lower(town.TREATS[def.makes].name) .. ", " .. town.TREATS[def.makes].does
     elseif t.age >= 2 and soldiers == 0 then
-        return "No soldiers yet: they need food, and wood for bows, or stone and coal"
+        return "No soldiers yet: archers need wheat and wood, war villagers bread, stone and coal"
     elseif t.age >= 2 and not have.wall then
         return "Walls keep raiders out. Put gates in them for your people"
     elseif a then
@@ -856,7 +867,7 @@ local function info(v)
         elseif def.trains then
             line = "Right click the ground: where new people go"
         elseif def.staff then
-            line = #town.staff(t, b) .. " of " .. b.want .. " " .. def.who .. ". " .. (if town.room(t, def.makes) < 1 then "They rest: the warehouses are full" elseif town.pushed(t, def.makes) then "Working hard: " .. math.ceil(t.push.till - game.time()) .. " s" elseif b.want == 0 then "Closed" elseif #town.staff(t, b) < b.want then "Hire more: they come by themselves" else "All at work")
+            line = #town.staff(t, b) .. " of " .. b.want .. " " .. def.who .. ". " .. (if town.room(t, def.makes) < 1 then "They rest: the warehouses are full" elseif town.starved(t, b.kind) then "They wait for more " .. town.good(town.starved(t, b.kind)) elseif town.pushed(t, def.makes) then "Working hard: " .. math.ceil(t.push.till - game.time()) .. " s" elseif b.want == 0 then "Closed" elseif #town.staff(t, b) < b.want then "Hire more: they come by themselves" else "All at work")
             local near = town.nearby(t, b.x, b.z, def.size)
             line ..= if near > 0 then ". Houses close by: " .. math.floor(near * 100 + 0.5) .. "% faster" else ". A house close by would make it faster"
             if b.ore then
@@ -868,7 +879,7 @@ local function info(v)
         return def.name .. (if def.grows then ", level " .. b.level else "") .. "   " .. math.ceil(b.hp) .. " / " .. b.max, line
     elseif #v.units == 1 then
         local u = v.units[1]
-        return u.def.name .. "   " .. math.ceil(health.get(u.id)) .. " / " .. u.def.hp, "Is " .. doing(u) .. (if u.carry and u.carry.n > 0 then ", carries " .. u.carry.n .. " " .. u.carry.res else "")
+        return u.def.name .. "   " .. math.ceil(health.get(u.id)) .. " / " .. u.def.hp, "Is " .. doing(u) .. (if u.carry and u.carry.n > 0 then ", carries " .. u.carry.n .. " " .. town.good(u.carry.res) else "")
     elseif #v.units > 1 then
         local n = {}
         for _, u in v.units do
@@ -901,17 +912,25 @@ function O.show(v)
             crew[res] = (crew[res] or 0) + 1
         end
     end
-    for i, k in town.KINDS do
-        if i <= town.BASICS then
-            game.ui_set(p, "t_" .. k, math.floor(t.stock[k]) .. " / " .. town.cap(t))
-            game.ui_set(p, "tc_" .. k, if town.room(t, k) < 1 then AMBER else "#FFFFFF")
-            local n, of = crew[k] or 0, posts[k] or 0
-            game.ui_set(p, "tr_" .. k, "+" .. (income[k] or 0) .. "/min  " .. n .. (if of > 0 then "/" .. math.max(of, n) else "") .. " at work")
-            game.ui_set(p, "tq_" .. k, if n < of then AMBER elseif n > 0 then "#A8E898" else "#9A9AA4")
-        elseif t.stock[k] >= 1 then
-            table.insert(treats, town.TREATS[k].name .. " " .. math.floor(t.stock[k]))
-        end
+    local made = t.age >= 2
+    for _, k in town.KINDS do
+        made = made or (table.find(town.MADE, k) ~= nil and t.stock[k] >= 1)
     end
+    for _, k in town.KINDS do
+        if town.TREATS[k] then
+            if t.stock[k] >= 1 then
+                table.insert(treats, town.TREATS[k].name .. " " .. math.floor(t.stock[k]))
+            end
+            continue
+        end
+        local late = table.find(town.MADE, k)
+        game.ui_set(p, if late then "tm_" .. k else "t_" .. k, if not late then math.floor(t.stock[k]) .. " / " .. town.cap(t) elseif made then tostring(math.floor(t.stock[k])) else nil)
+        game.ui_set(p, "tc_" .. k, if town.room(t, k) < 1 then AMBER else "#FFFFFF")
+        local n, of = crew[k] or 0, posts[k] or 0
+        game.ui_set(p, "tr_" .. k, "+" .. (income[k] or 0) .. "/min  " .. n .. (if of > 0 then "/" .. math.max(of, n) else "") .. " at work")
+        game.ui_set(p, "tq_" .. k, if n < of then AMBER elseif n > 0 then "#A8E898" else "#9A9AA4")
+    end
+    game.ui_set(p, "t_made", made or nil)
     game.ui_set(p, "t_treats", if #treats > 0 then table.concat(treats, "    ") else nil)
     local idle, soldiers = 0, 0
     for _, u in t.units do
@@ -951,7 +970,7 @@ function O.show(v)
     game.ui_set(p, "t_line", one)
     game.ui_set(p, "t_line2", two)
     v.acts = actions(v)
-    for i = 1, #HOTKEYS do
+    for i = 1, SLOTS do
         local a = v.acts[i]
         game.ui_set(p, "ta" .. i, if a then { icon = "i_" .. a.icon, tip = a.tip, dim = a.dim or nil, on = a.on or nil, count = a.count } else nil)
         game.ui_set(p, "tk" .. i, if a then HOTKEYS[i] else nil)
@@ -1580,8 +1599,10 @@ local function use(v, a, sure)
         why = town.train(v.t, v.build, a.arg)
     elseif a.do_ == "deposit" then
         say(p, town.deposit(v.t, p))
-    elseif a.do_ == "withdraw" then
-        why = town.withdraw(v.t, a.arg, p)
+    elseif a.do_ == "goto" then
+        local m = town.middle_of(a.arg)
+        jump(v, m, 0.3)
+        choose(v, {}, a.arg)
     elseif a.do_ == "raze" then
         raze(v, sure)
     elseif a.do_ == "guard" then

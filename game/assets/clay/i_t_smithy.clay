@@ -1,0 +1,10 @@
+model i_t_smithy "an anvil and a hammer"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color iron #5a626c
+color block #6a4526
+color head #a8b0b8
+box at=0,0.12,0 size=0.36,0.24,0.4 color=block
+box at=0,0.32,0 size=0.2,0.16,0.26 color=iron
+box at=0,0.46,0 size=0.3,0.14,0.8 color=iron
+box at=0,0.62,0.1 size=0.14,0.16,0.26 color=head
+box at=0,0.66,-0.16 size=0.07,0.07,0.36 color=block

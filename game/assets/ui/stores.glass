@@ -1,17 +1,17 @@
-glass stores "A warehouse: what the town has, how much fits, and buttons to take it out."
+glass stores "A warehouse: what the town has, how much fits, and a button to put things in."
 look loam
 menu
 preview st_line="5 of 6 places at work are filled. 1 villager has nothing to do." st_note="Stored 40 wood"
-preview st_goods=[{"name":"Food","icon":{"icon":"i_bread"},"have":320,"cap":1000,"text":"320 / 1000","color":"#ff9a8a","full":false,"off":false,"take":"Take 3 bread for 45"},{"name":"Wood","icon":{"icon":"i_log"},"have":1000,"cap":1000,"text":"1000 / 1000","color":"#e0b070","full":true,"off":false,"take":"Take 8 logs for 40"},{"name":"Coal","icon":{"icon":"i_coal"},"have":12,"cap":1000,"text":"12 / 1000","color":"#8f95a8","full":false,"off":true,"take":"Take 8 coal for 40"}]
+preview st_goods=[{"name":"Wheat","icon":{"icon":"i_wheat"},"have":320,"cap":1000,"text":"320 / 1000","color":"#ff9a8a","full":false,"off":false},{"name":"Wood","icon":{"icon":"i_log"},"have":1000,"cap":1000,"text":"1000 / 1000","color":"#e0b070","full":true,"off":false},{"name":"Coal","icon":{"icon":"i_coal"},"have":12,"cap":1000,"text":"12 / 1000","color":"#8f95a8","full":false,"off":true}]
 
 veil fill=deep/60
 panel at=center w=1080 gap=16
   row along=apart w=full across=middle
     heading "Warehouse"
     button close "Back" icon=arrow-left .quiet key="Esc" w=240
-  small "What the town makes comes here, also while you are away, until it is full. Everybody may take from it."
+  small "What the town makes comes here, also while you are away, until it is full. At a market it becomes things you can use."
   rule
-  col gap=10 w=full across=fill
+  grid cols=2 gap=18 w=full
     row each=st_goods gap=20 w=full across=middle
       slot value=it.icon w=52 h=52
       col gap=8 grow=1 across=fill
@@ -21,7 +21,6 @@ panel at=center w=1080 gap=16
             small "Full" color=accent if=it.full
             text "{it.text}" size=24
         bar value=it.have max=it.cap h=12 full={it.color}
-      button take "{it.take}" off=it.off w=330 min_h=52
   rule
   row along=apart w=full across=middle gap=20
     col gap=4 grow=1 across=fill
