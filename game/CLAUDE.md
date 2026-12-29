@@ -167,6 +167,8 @@ things follow these rules.
   the town at that with the best kind it can pay for (`T.best`), and swaps weaker ones; `T.heads(t, line)` counts a line. New kinds go at the end of `ROLES`. Looks: `rig`, `tool`, `wear` in `U`; soldiers and villagers are counted apart (`T.heads(t, kind)`).
 - Riders (`line = "horse"`) are the rig `horse` with a seated model (`rider` in `U`) on its spine; `pace` makes them faster. Horses are the good `horses`:
   horses.luau leads a fed one after the player, and a stable takes it in; raiders never steal them.
+- Events (events.luau) are cards with one decision: a new kind is one function in `KINDS` and its name in `ORDER`. `t.event` and `t.slow` are not saved.
+  The developer menu's "An event in the town" begins the next kind.
 - Houses: `T.wants` is what one lacks before its next level, `T.mood` how good or bad its neighbours are (it multiplies what `T.nearby` gives a
   workplace), `T.neighbour` which line the view from above draws. Every new kind of building should ask whether houses like it.
 - Roads (roads.luau) are not buildings: the top 0.125 m of the ground turns to paving, and the old top is kept to put back. A building

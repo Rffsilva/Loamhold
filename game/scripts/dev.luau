@@ -18,6 +18,8 @@ local spells = require("spells")
 local suits = require("suits")
 local town = require("town")
 local raid = require("raid")
+local events = require("events")
+local next_event = 0
 local bosses = require("bosses")
 local trees = require("trees")
 local city = require("city")
@@ -708,6 +710,15 @@ local LISTS = {
                 end
                 town.age_up(t)
                 note(p, "Your town is a " .. town.AGES[t.age].name .. " now.")
+            end },
+            { name = "An event in the town", run = function(p)
+                local t, kinds = town.of(p), { "cold", "merchant", "sickness" }
+                if not t or not t.builds[1] then
+                    note(p, "You have no town yet: place a Town center first.")
+                    return
+                end
+                next_event = next_event % #kinds + 1
+                note(p, if events.begin(t, kinds[next_event]) then "Decide it at the town center." else "No " .. kinds[next_event] .. " now: press again for another one.")
             end },
         }
     end,

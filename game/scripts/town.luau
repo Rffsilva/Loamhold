@@ -154,6 +154,12 @@ local function hand(t)
     return t.p or host.inside()[1]
 end
 
+-- The treat this land grows by itself (nil: none).
+function T.own_treat(t)
+    local l = LANDS[T.land(t) or ""]
+    return l and T.B[l.makes].makes
+end
+
 -- A choice in the builder's tree helps every town: the best anyone here has.
 function T.rank(id)
     local n = 0
@@ -931,7 +937,7 @@ local function lacks(t, cost, times)
     end
     return nil
 end
-T.lacks = lacks
+T.lacks, T.pay = lacks, pay
 
 -- What must be done first for a building of this kind (nil: nothing).
 function T.locked(t, kind)
@@ -2465,9 +2471,15 @@ end
 function T.pushed(t, res)
     return t.push ~= nil and t.push.res == res and game.time() < t.push.till
 end
--- How fast they work on a good now.
+-- How fast they work on a good now. (t.slow: after a cold night or in a sickness, events.luau)
+function T.slowed(t)
+    if t.slow and game.time() >= t.slow.till then
+        t.slow = nil
+    end
+    return if t.slow then t.slow.by else 1
+end
 local function pace(t, res)
-    return (if T.pushed(t, res) then PUSH.faster else 1) * treat(t, "coffee", "work", 1)
+    return T.slowed(t) * (if T.pushed(t, res) then PUSH.faster else 1) * treat(t, "coffee", "work", 1)
 end
 -- Working on `res`: is it time to carry? Another good still in the hands goes to the stores
 -- first, or is dropped when those are full of it.

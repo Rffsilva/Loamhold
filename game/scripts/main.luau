@@ -27,6 +27,7 @@ local town = require("town")
 local tasks = require("tasks")
 local overview = require("overview")
 local raid = require("raid")
+local events = require("events")
 local horses = require("horses")
 local bosses = require("bosses")
 local gear = require("gear")
@@ -1464,10 +1465,13 @@ game.every(1, function()
         day += 1
         fade_night_things()
         void.dawn()
+        events.dawn()
         kit.message(nil, "Dawn of day " .. day .. ".", 4)
     elseif night and not was_night and not first_clock then
         kit.message(nil, if worlds.hard().calm then "Night falls." else "Night falls. The void may open a gate, but never near a lantern.", 5)
         raid.nightfall()
+    elseif part == "Midday" and was_part ~= "Midday" and not first_clock then
+        events.midday()
     elseif part == "Dusk" and was_part ~= "Dusk" and not first_clock then
         raid.dusk((20 - game.time_of_day()) * DAY_MINUTES * 60 / 24)
     end

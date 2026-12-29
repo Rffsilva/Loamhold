@@ -426,6 +426,121 @@ show_if = "t_agego"
 max = "100"
 
 [[elements]]
+id = "ev"
+kind = "panel"
+anchor = "top_right"
+offset = [-24.0, 180.0]
+size = [460.0, 322.0]
+background = "#14141AE8"
+color = "#FFFFFF"
+font = 32.0
+max = "100"
+show_if = "t_ev"
+
+[[elements]]
+id = "ev_t"
+kind = "text"
+anchor = "top_right"
+offset = [-34.0, 190.0]
+size = [440.0, 36.0]
+text = "{t_ev}"
+font = 23.0
+color = "#FFE9A8"
+max = "100"
+show_if = "t_ev"
+
+[[elements]]
+id = "ev_x1"
+kind = "text"
+anchor = "top_right"
+offset = [-44.0, 239.0]
+size = [420.0, 26.0]
+text = "{t_evt1}"
+font = 18.0
+align = "left"
+color = "#FFFFFF"
+max = "100"
+show_if = "t_evt1"
+
+[[elements]]
+id = "ev_x2"
+kind = "text"
+anchor = "top_right"
+offset = [-44.0, 266.0]
+size = [420.0, 26.0]
+text = "{t_evt2}"
+font = 18.0
+align = "left"
+color = "#FFFFFF"
+max = "100"
+show_if = "t_evt2"
+
+[[elements]]
+id = "ev_x3"
+kind = "text"
+anchor = "top_right"
+offset = [-44.0, 293.0]
+size = [420.0, 26.0]
+text = "{t_evt3}"
+font = 18.0
+align = "left"
+color = "#FFFFFF"
+max = "100"
+show_if = "t_evt3"
+
+[[elements]]
+id = "ev_x4"
+kind = "text"
+anchor = "top_right"
+offset = [-44.0, 320.0]
+size = [420.0, 26.0]
+text = "{t_evt4}"
+font = 18.0
+align = "left"
+color = "#FFFFFF"
+max = "100"
+show_if = "t_evt4"
+
+[[elements]]
+id = "ev_x5"
+kind = "text"
+anchor = "top_right"
+offset = [-44.0, 347.0]
+size = [420.0, 26.0]
+text = "{t_evt5}"
+font = 18.0
+align = "left"
+color = "#B8B8C4"
+max = "100"
+show_if = "t_evt5"
+
+[[elements]]
+id = "ev_yes"
+kind = "button"
+anchor = "top_right"
+offset = [-44.0, 390.0]
+size = [420.0, 44.0]
+text = "{t_evy}"
+font = 19.0
+color = "{t_evc}"
+background = "#4E7A3AFF"
+max = "100"
+show_if = "t_ev"
+
+[[elements]]
+id = "ev_no"
+kind = "button"
+anchor = "top_right"
+offset = [-44.0, 444.0]
+size = [420.0, 44.0]
+text = "{t_evn}"
+font = 19.0
+color = "#FFFFFF"
+background = "#3A3A44F0"
+max = "100"
+show_if = "t_ev"
+
+[[elements]]
 id = "hint"
 kind = "text"
 anchor = "top"
@@ -1597,6 +1712,13 @@ tc_food = "#FFFFFF"
 t_line2 = ""
 t_line = "Right click: send them there, to work, to build or to fight"
 t_night = "Morning"
+t_ev = "A sickness goes round"
+t_evt1 = "Good food gets them well at once."
+t_evt2 = "Without it, all work at half speed"
+t_evt5 = "211 s to decide"
+t_evy = "Feed them well: 160 wheat"
+t_evn = "Let it pass"
+t_evc = "#FFFFFF"
 t_pop = "7 / 13"
 t_stone = "100"
 t_title = "2 villagers"

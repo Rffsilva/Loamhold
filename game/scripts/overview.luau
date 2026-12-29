@@ -30,6 +30,7 @@ local health = require("kit/health")
 local combat = require("combat")
 local nodes = require("nodes")
 local town = require("town")
+local events = require("events")
 local walk = require("walk")
 local raid = require("raid")
 local O = {}
@@ -896,7 +897,7 @@ local function info(v)
         elseif def.trains then
             line = "Right click the ground: where new people go"
         elseif def.staff then
-            line = #town.staff(t, b) .. " of " .. b.want .. " " .. def.who .. ". " .. (if town.room(t, def.makes) < 1 then "They rest: the warehouses are full" elseif town.starved(t, b.kind) then "They wait for more " .. town.good(town.starved(t, b.kind)) elseif town.pushed(t, def.makes) then "Working hard: " .. math.ceil(t.push.till - game.time()) .. " s" elseif b.want == 0 then "Closed" elseif #town.staff(t, b) < b.want then "Hire more: they come by themselves" else "All at work")
+            line = #town.staff(t, b) .. " of " .. b.want .. " " .. def.who .. ". " .. (if town.room(t, def.makes) < 1 then "They rest: the warehouses are full" elseif town.starved(t, b.kind) then "They wait for more " .. town.good(town.starved(t, b.kind)) elseif t.slow and game.time() < t.slow.till then t.slow.why .. ", slow for another " .. math.ceil(t.slow.till - game.time()) .. " s" elseif town.pushed(t, def.makes) then "Working hard: " .. math.ceil(t.push.till - game.time()) .. " s" elseif b.want == 0 then "Closed" elseif #town.staff(t, b) < b.want then "Hire more: they come by themselves" else "All at work")
             local near = town.nearby(t, b.x, b.z, def.size)
             line ..= if near > 0 then ". Houses close by: " .. math.floor(near * 100 + 0.5) .. "% faster" else ". A house close by would make it faster"
             if b.ore then
@@ -987,6 +988,24 @@ function O.show(v)
     end
     game.ui_set(p, "t_agego", a ~= nil and a.ready and not t.aging or nil)
     game.ui_set(p, "t_night", host.clock())
+    local card = t.event
+    game.ui_set(p, "t_ev", if card then card.title else nil)
+    local rows = {}
+    for word in string.gmatch(if card then card.text .. "." else "", "%S+") do
+        local n = #rows
+        if n > 0 and #rows[n] + #word < 40 then
+            rows[n] ..= " " .. word
+        else
+            rows[n + 1] = word
+        end
+    end
+    for i = 1, 4 do
+        game.ui_set(p, "t_evt" .. i, rows[i])
+    end
+    game.ui_set(p, "t_evt5", if card then math.max(0, math.ceil(card.till - game.time())) .. " s to decide" else nil)
+    game.ui_set(p, "t_evy", if card then card.yes else nil)
+    game.ui_set(p, "t_evn", if card then card.no else nil)
+    game.ui_set(p, "t_evc", if card and town.lacks(t, card.cost) then "#9A9AA4" else "#FFFFFF")
     local groups = {}
     for i = 1, 9 do
         local n = 0
@@ -1700,6 +1719,12 @@ function O.click(p, id)
         O.idle(v)
     elseif id == "t_look" then
         O.look_raid(v)
+    elseif id == "ev_yes" or id == "ev_no" then
+        local why = events.answer(v.t, id == "ev_yes")
+        if why then
+            no(p, why)
+        end
+        O.show(v)
     elseif id == "t_ages" then
         use(v, { do_ = "age" }, true)
     else

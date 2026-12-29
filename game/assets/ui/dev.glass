@@ -218,6 +218,7 @@ panel at=center w=1370 h=880 gap=14
       button we_3 "{dev_we_3}" if=dev_we_3 w=220
       button we_4 "{dev_we_4}" if=dev_we_4 w=220
       button we_5 "{dev_we_5}" if=dev_we_5 w=220
+      button we_6 "{dev_we_6}" if=dev_we_6 w=220
     label "Ruins: green is beaten, click to change"
     grid cols=6 gap=10
       button mr_1 "{dev_mr_1}" if=dev_mr_1 on=dev_mr_1_on
