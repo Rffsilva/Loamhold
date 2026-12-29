@@ -699,7 +699,7 @@ local LISTS = {
                     return
                 end
                 for _, res in town.KINDS do
-                    t.stock[res] = math.max(t.stock[res], if town.TREATS[res] then 0 else 450)
+                    t.stock[res] = math.max(t.stock[res], if town.TREATS[res] or table.find(town.BROUGHT, res) then 0 else 450)
                 end
                 town.age_up(t)
                 note(p, "Your town is a " .. town.AGES[t.age].name .. " now.")

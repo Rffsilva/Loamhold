@@ -43859,3 +43859,16 @@ variation = 0.06
 [material.surface]
 relief = 1.0
 round = 1.0
+
+[[material]]
+id = 3870
+name = "tl_shield_0"
+description = "a colour of the model tl_shield"
+color = "#e62d2d"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0

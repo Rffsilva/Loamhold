@@ -1,0 +1,30 @@
+format = 1
+model = "c1f3677ce63896e3bd712ef1f929ea49"
+size = [
+    8,
+    12,
+    2,
+]
+solid = 74
+description = "a knight's shield"
+source = "written in Clay (assets/clay/tl_shield.clay)"
+created = "2026-12-29T10:51:34Z"
+materials = [
+    [
+    3870,
+    58,
+],
+    [
+    3848,
+    16,
+],
+]
+
+[fine]
+model = "9361eeb54ee25d88981a868ffd062f2a"
+size = [
+    32,
+    46,
+    5,
+]
+detail = 4

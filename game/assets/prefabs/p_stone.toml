@@ -1,0 +1,24 @@
+format = 1
+model = "bf32a51c0be5271346be2f8bb1edec4f"
+size = [
+    2,
+    3,
+    2,
+]
+solid = 8
+description = "a slung stone"
+source = "written in Clay (assets/clay/p_stone.clay)"
+created = "2026-12-29T10:51:36Z"
+materials = [[
+    3477,
+    8,
+]]
+
+[fine]
+model = "5b2c4aadf923c81d3c882d6bf2e931e6"
+size = [
+    8,
+    9,
+    8,
+]
+detail = 4

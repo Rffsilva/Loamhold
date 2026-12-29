@@ -1,0 +1,30 @@
+format = 1
+model = "270ad18965e221b916643ce60a596d86"
+size = [
+    5,
+    13,
+    8,
+]
+solid = 95
+description = "a sling, for a button"
+source = "written in Clay (assets/clay/i_t_sling.clay)"
+created = "2026-12-29T10:51:38Z"
+materials = [
+    [
+    3516,
+    56,
+],
+    [
+    3759,
+    39,
+],
+]
+
+[fine]
+model = "96da3aa67a34d5900c38e508fec3aee8"
+size = [
+    20,
+    50,
+    30,
+]
+detail = 4

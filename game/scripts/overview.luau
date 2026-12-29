@@ -573,7 +573,7 @@ local function tag_of(t, b, now, crew)
         end
         return name .. "  " .. n .. "/" .. b.want .. (if n < b.want then " workers" else ""), if n < b.want then AMBER else GREEN
     elseif def.army then
-        local have, want = town.heads(t, def.trains[1]), ({ town.army(t, def.trains[1]) })[2]
+        local have, want = town.heads(t, def.line), ({ town.army(t, def.line) })[2]
         return name .. "  " .. have .. "/" .. want, if have < want then AMBER else GREEN
     elseif b.kind == "center" and t.aging then
         return town.AGES[t.age + 1].name .. " age in " .. math.ceil(t.aging) .. " s", "#FFE9A8"
@@ -710,9 +710,13 @@ local function actions(v)
     local b = v.build
     if b then
         local def = B[b.kind]
-        for _, kind in def.trains or {} do
+        for _, kind in def.trains or town.LINES[def.line] or {} do
             local u = U[kind]
-            table.insert(out, { do_ = "train", arg = kind, icon = u.icon, tip = "Hire a " .. string.lower(u.name) .. "\n" .. town.cost_text(u.cost), dim = not b.done or not town.can_pay(t, u.cost) })
+            if (u.age or 1) > t.age + 1 then
+                continue
+            end
+            local shut = (u.age or 1) > t.age
+            table.insert(out, { do_ = "train", arg = kind, icon = u.icon, tip = "Hire a " .. string.lower(u.name) .. "\n" .. town.cost_text(u.cost) .. (if shut then "\nOpens in the " .. town.AGES[u.age].name .. " age" elseif u.cost.iron then "\nPlayers bring the iron" .. (if u.cost.starstone then " and the starstone" else "") .. ": put it in a warehouse" else ""), dim = shut or not b.done or not town.can_pay(t, u.cost) })
         end
         if b.kind == "center" then
             local a = town.next_age(t)
@@ -739,7 +743,7 @@ local function actions(v)
             table.insert(out, { do_ = "push", arg = res, icon = "t_push", tip = "Work harder on " .. town.good(res) .. ": " .. town.PUSH.food .. " wheat\nHalf as much again for " .. town.PUSH.seconds // 60 .. " minutes, from everyone who makes it. One good at a time", dim = t.stock.food < town.PUSH.food, on = town.pushed(t, res) })
         end
         if def.store and b.done then
-            table.insert(out, { do_ = "deposit", icon = "t_gift", tip = "Give the town what you carry\nLogs, stone, gold, wheat, berries, meat, and treats from other towns" })
+            table.insert(out, { do_ = "deposit", icon = "t_gift", tip = "Give the town what you carry\nLogs, stone, gold, wheat, meat, iron and starstone, treats from other towns" })
         end
         if b.kind ~= "center" then
             table.insert(out, { do_ = "raze", icon = "t_raze", tip = if b.prog == 0 then "Call it off (Delete)\nYou get the cost back" else "Tear it down (Delete)\nClick twice, or press Delete twice with a pause" })
@@ -835,7 +839,7 @@ local function next_step(t)
         local def = B[town.special(t)]
         return "Only this land has a " .. string.lower(def.name) .. ". With " .. string.lower(town.TREATS[def.makes].name) .. ", " .. town.TREATS[def.makes].does
     elseif t.age >= 2 and soldiers == 0 then
-        return "No soldiers yet: archers need wheat and wood, war villagers bread, stone and coal"
+        return "No soldiers yet: militia need wheat and wood, slingers wheat and stone"
     elseif t.age >= 2 and not have.wall then
         return "Walls keep raiders out. Put gates in them for your people"
     elseif a then
@@ -860,10 +864,17 @@ local function info(v)
         elseif b.queue[1] then
             line = "Training: " .. string.lower(U[b.queue[1]].name) .. ", " .. math.ceil(b.left) .. " s" .. (if #b.queue > 1 then " (" .. #b.queue - 1 .. " more waiting)" else "")
         elseif def.army then
-            local kind = def.trains[1]
-            local _, want = town.army(t, kind)
-            local have, short = town.heads(t, kind), town.short(t, kind)
-            line = have .. " of " .. want .. " " .. U[kind].plural .. ". " .. (if have >= want then "Who falls is replaced" elseif short then "The next one waits for " .. short else "The next one comes soon")
+            local _, want = town.army(t, def.line)
+            local have = town.heads(t, def.line)
+            local best, known = town.best(t, def.line)
+            line = have .. " of " .. want .. " soldiers. "
+            if have < want then
+                line ..= if best then "The next one comes soon" else "The next one waits for " .. town.short(t, town.LINES[def.line][1])
+            elseif best ~= known then
+                line ..= "To make " .. U[known].plural .. " of them: " .. town.short(t, known)
+            else
+                line ..= "Who falls is replaced"
+            end
         elseif def.trains then
             line = "Right click the ground: where new people go"
         elseif def.staff then
@@ -886,7 +897,7 @@ local function info(v)
             n[u.kind] = (n[u.kind] or 0) + 1
         end
         local parts = {}
-        for _, kind in { "villager", "warrior", "archer" } do
+        for _, kind in { "villager", "militia", "warrior", "knight", "slinger", "archer", "crossbow" } do
             if n[kind] then
                 table.insert(parts, n[kind] .. " " .. (if n[kind] == 1 then string.lower(U[kind].name) else U[kind].plural))
             end
@@ -917,9 +928,9 @@ function O.show(v)
         made = made or (table.find(town.MADE, k) ~= nil and t.stock[k] >= 1)
     end
     for _, k in town.KINDS do
-        if town.TREATS[k] then
+        if town.TREATS[k] or table.find(town.BROUGHT, k) then
             if t.stock[k] >= 1 then
-                table.insert(treats, town.TREATS[k].name .. " " .. math.floor(t.stock[k]))
+                table.insert(treats, (if town.TREATS[k] then town.TREATS[k].name else string.upper(string.sub(k, 1, 1)) .. string.sub(k, 2)) .. " " .. math.floor(t.stock[k]))
             end
             continue
         end
@@ -1452,9 +1463,9 @@ local function march(v, who, pos)
     dx, dz = dx / d, dz / d
     -- those who fight hand to hand in front, then villagers, archers last; the
     -- nearest first within that
-    local RANK = { warrior = 1, villager = 2, archer = 3 }
+    local RANK = { foot = 1, far = 3 }
     table.sort(places, function(a, b)
-        local ra, rb = RANK[a.u.kind], RANK[b.u.kind]
+        local ra, rb = RANK[a.u.def.line] or 2, RANK[b.u.def.line] or 2
         if ra ~= rb then
             return ra < rb
         end
@@ -1488,7 +1499,7 @@ local function right_click(v, ptr)
         return
     end
     local b = v.build
-    if b and B[b.kind].trains then
+    if b and (B[b.kind].trains or B[b.kind].line) then
         if at.build == b then
             b.rally = nil
         else
