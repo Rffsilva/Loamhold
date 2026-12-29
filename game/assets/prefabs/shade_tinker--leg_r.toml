@@ -8,14 +8,14 @@ size = [
 solid = 67
 description = "part of the model shade_tinker"
 source = "part of assets/clay/shade_tinker.clay"
-created = "2026-12-29T10:31:05Z"
+created = "2026-12-29T10:43:45Z"
 materials = [[
     3004,
     67,
 ]]
 
 [fine]
-model = "f394e8f7565c14d154097145dc31d4d3"
+model = "889b7bcf2fbec44389611607b4fa95c6"
 size = [
     28,
     79,

@@ -1,5 +1,5 @@
 format = 1
-model = "19d6be5c1d6313bd35dae1b9e44a6e29"
+model = "6231f30edb514c0bede25ec4f391d001"
 size = [
     6,
     28,
@@ -8,7 +8,7 @@ size = [
 solid = 559
 description = "what a fallen tinker leaves behind: the same body, gone over to the void"
 source = "written in Clay (assets/clay/shade_tinker.clay)"
-created = "2026-12-29T10:31:05Z"
+created = "2026-12-29T10:43:45Z"
 materials = [
     [
     3004,
@@ -19,21 +19,21 @@ materials = [
     108,
 ],
     [
-    3845,
+    3865,
     99,
 ],
     [
-    3846,
+    3866,
     24,
 ],
     [
-    3847,
+    3867,
     6,
 ],
 ]
 
 [fine]
-model = "4453ad10dbfa17d319c4e0e9ca09cfe5"
+model = "8aa577d03fe742bd755b7dec0fe9f9ae"
 size = [
     47,
     218,

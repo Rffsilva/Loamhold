@@ -8,7 +8,7 @@ size = [
 solid = 167
 description = "part of the model shade_gardener"
 source = "part of assets/clay/shade_gardener.clay"
-created = "2026-12-29T10:31:03Z"
+created = "2026-12-29T10:43:43Z"
 materials = [
     [
     2395,
@@ -21,7 +21,7 @@ materials = [
 ]
 
 [fine]
-model = "584186956ae5c077326380351e0b24fb"
+model = "28bcba071d9574184c2896b2cc671fa4"
 size = [
     48,
     47,

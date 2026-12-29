@@ -1,5 +1,5 @@
 format = 1
-model = "92077706e9802e7f281a3dbded6014f7"
+model = "e007218b68d598e84c4a46c51e2371b2"
 size = [
     7,
     5,
@@ -8,10 +8,10 @@ size = [
 solid = 62
 description = "part of the model shade_sailor"
 source = "part of assets/clay/shade_sailor.clay"
-created = "2026-12-29T10:31:18Z"
+created = "2026-12-29T10:43:41Z"
 materials = [
     [
-    3847,
+    3867,
     36,
 ],
     [
@@ -21,7 +21,7 @@ materials = [
 ]
 
 [fine]
-model = "29cdc2517efaf03c76c214ec09f1f090"
+model = "d91b452fd9bbff84b694ff7b2c9a683f"
 size = [
     100,
     80,

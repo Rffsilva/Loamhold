@@ -747,6 +747,19 @@ background = "#E02020C0"
 max = "100"
 show_if = "hurt_r"
 
+[[elements]]
+id = "sackt"
+kind = "text"
+anchor = "top"
+offset = [0.0, 196.0]
+size = [900.0, 34.0]
+text = "{sack}"
+font = 22.0
+color = "#FFE9A8"
+background = "#14141AC8"
+show_if = "sack"
+max = "100"
+
 [preview]
 air = 70
 fed = 70

@@ -1,5 +1,5 @@
 format = 1
-model = "23717106bdbf04f21dd1f2e8ea06fca7"
+model = "37c6ccf86622070e0b3ac2caba09b5ee"
 size = [
     7,
     28,
@@ -8,10 +8,10 @@ size = [
 solid = 576
 description = "what a fallen wayfarer leaves behind: the same body, gone over to the void"
 source = "written in Clay (assets/clay/shade_wayfarer.clay)"
-created = "2026-12-29T10:30:56Z"
+created = "2026-12-29T10:43:33Z"
 materials = [
     [
-    3846,
+    3866,
     312,
 ],
     [
@@ -23,17 +23,17 @@ materials = [
     8,
 ],
     [
-    3847,
+    3867,
     5,
 ],
     [
-    3845,
+    3865,
     4,
 ],
 ]
 
 [fine]
-model = "c4b2ac8d677f5566770c966033133beb"
+model = "881e14dfe749ec7d390ffbb20008e550"
 size = [
     55,
     217,

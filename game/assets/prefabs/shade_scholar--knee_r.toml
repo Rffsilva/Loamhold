@@ -1,5 +1,5 @@
 format = 1
-model = "273791723c6f5a158a69876f979b3d6f"
+model = "7bbdeb7cff6fc3c9667eeaeb02539c46"
 size = [
     4,
     9,
@@ -8,10 +8,10 @@ size = [
 solid = 47
 description = "part of the model shade_scholar"
 source = "part of assets/clay/shade_scholar.clay"
-created = "2026-12-29T10:31:01Z"
+created = "2026-12-29T10:43:39Z"
 materials = [
     [
-    3846,
+    3866,
     44,
 ],
     [
@@ -21,7 +21,7 @@ materials = [
 ]
 
 [fine]
-model = "34225ae3e20e586529f14fdf75a9565f"
+model = "f5d9049a6d18ae4e9cb8c2e83d693f49"
 size = [
     28,
     65,

@@ -1,5 +1,5 @@
 format = 1
-model = "cb86eb9e945bd59a3b798803249e2761"
+model = "06b211889c63c9981421dfce40adee03"
 size = [
     4,
     7,
@@ -8,20 +8,20 @@ size = [
 solid = 22
 description = "part of the model shade_gardener"
 source = "part of assets/clay/shade_gardener.clay"
-created = "2026-12-29T10:31:03Z"
+created = "2026-12-29T10:43:43Z"
 materials = [
     [
     2395,
     16,
 ],
     [
-    3847,
+    3867,
     6,
 ],
 ]
 
 [fine]
-model = "bcc7e406a2cf38624d0af2689593ca29"
+model = "36833af83c65058637b5f6abf4425c20"
 size = [
     25,
     51,

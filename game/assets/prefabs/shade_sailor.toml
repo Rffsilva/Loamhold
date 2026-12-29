@@ -1,5 +1,5 @@
 format = 1
-model = "0c88511e7a5963b79125f1772467dfa3"
+model = "6118fd56d51ae9d1bd4a22d7e7e90b5b"
 size = [
     7,
     27,
@@ -8,18 +8,18 @@ size = [
 solid = 582
 description = "what a fallen sailor leaves behind: the same body, gone over to the void"
 source = "written in Clay (assets/clay/shade_sailor.clay)"
-created = "2026-12-29T10:31:18Z"
+created = "2026-12-29T10:43:41Z"
 materials = [
     [
     2395,
     248,
 ],
     [
-    3846,
+    3866,
     168,
 ],
     [
-    3847,
+    3867,
     123,
 ],
     [
@@ -29,7 +29,7 @@ materials = [
 ]
 
 [fine]
-model = "c712074282534268d6640e47a8c18fce"
+model = "4684ef9fd33ce6426ac4811db93e65f2"
 size = [
     53,
     215,

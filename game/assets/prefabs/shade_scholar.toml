@@ -1,5 +1,5 @@
 format = 1
-model = "89b74456bc49afb04a4c89e87c60de73"
+model = "2b18f5c06bd25051393f6a10134dbb31"
 size = [
     7,
     28,
@@ -8,10 +8,10 @@ size = [
 solid = 623
 description = "what a fallen scholar leaves behind: the same body, gone over to the void"
 source = "written in Clay (assets/clay/shade_scholar.clay)"
-created = "2026-12-29T10:31:01Z"
+created = "2026-12-29T10:43:39Z"
 materials = [
     [
-    3846,
+    3866,
     483,
 ],
     [
@@ -19,17 +19,17 @@ materials = [
     102,
 ],
     [
-    3845,
+    3865,
     24,
 ],
     [
-    3847,
+    3867,
     14,
 ],
 ]
 
 [fine]
-model = "b63db39aa00d9b1ab8363a005b4e5659"
+model = "04420852a97be450f06ba7b7c4d5f660"
 size = [
     54,
     217,

@@ -1,5 +1,5 @@
 format = 1
-model = "1fa6eeda16525ae6c1bead12f056bca4"
+model = "9f7200f3cf420e425d3e498c2d1d3b01"
 size = [
     4,
     8,
@@ -8,24 +8,24 @@ size = [
 solid = 42
 description = "part of the model shade_smith"
 source = "part of assets/clay/shade_smith.clay"
-created = "2026-12-29T10:30:58Z"
+created = "2026-12-29T10:43:34Z"
 materials = [
     [
-    3846,
+    3866,
     26,
 ],
     [
-    3847,
+    3867,
     15,
 ],
     [
-    3845,
+    3865,
     1,
 ],
 ]
 
 [fine]
-model = "8ca5b1a3005bcd4d7fc681e574762cfd"
+model = "9132c8c9f01717dea46f4315f299c985"
 size = [
     26,
     59,

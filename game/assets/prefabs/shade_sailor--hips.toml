@@ -8,14 +8,14 @@ size = [
 solid = 92
 description = "part of the model shade_sailor"
 source = "part of assets/clay/shade_sailor.clay"
-created = "2026-12-29T10:31:18Z"
+created = "2026-12-29T10:43:41Z"
 materials = [[
     2395,
     92,
 ]]
 
 [fine]
-model = "4bb256787d003acf99348f1e3e7494d2"
+model = "d378ec351abf24ec4eda5452746be6fa"
 size = [
     34,
     41,

@@ -1,0 +1,16 @@
+model i_t_mill "a windmill"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color wall #e8dcc0
+color roof #8a4a30
+color sail #f6f0e0
+color wood #6a4526
+box at=0,0.3,0 size=0.44,0.6,0.44 color=wall
+box at=0,0.65,0 size=0.52,0.1,0.52 color=roof
+box at=0,0.75,0 size=0.32,0.1,0.32 color=roof
+box at=0.23,0.12,0 size=0.04,0.24,0.14 color=wood
+box at=0.28,0.56,0 size=0.05,0.9,0.05 color=wood
+box at=0.28,0.56,0 size=0.05,0.05,0.9 color=wood
+box at=0.3,0.8,0.09 size=0.03,0.34,0.14 color=sail
+box at=0.3,0.32,-0.09 size=0.03,0.34,0.14 color=sail
+box at=0.3,0.47,0.27 size=0.03,0.14,0.34 color=sail
+box at=0.3,0.65,-0.27 size=0.03,0.14,0.34 color=sail

@@ -1,5 +1,5 @@
 format = 1
-model = "d25dc466d1be2a57662b88a82689d64c"
+model = "5bf20f94170e12b76072b6a28d3d2fb2"
 size = [
     3,
     5,
@@ -8,14 +8,14 @@ size = [
 solid = 16
 description = "part of the model shade_wayfarer"
 source = "part of assets/clay/shade_wayfarer.clay"
-created = "2026-12-29T10:30:56Z"
+created = "2026-12-29T10:43:33Z"
 materials = [
     [
     3004,
     11,
 ],
     [
-    3846,
+    3866,
     4,
 ],
     [
@@ -25,7 +25,7 @@ materials = [
 ]
 
 [fine]
-model = "8a0d306754e0fbdcd9dcbced9f42800e"
+model = "d16b407f0b6ac4a37dbeaac9a40e5b2d"
 size = [
     18,
     40,

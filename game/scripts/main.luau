@@ -24,6 +24,7 @@ local spells = require("spells")
 local suits = require("suits")
 local nodes = require("nodes")
 local town = require("town")
+local tasks = require("tasks")
 local overview = require("overview")
 local raid = require("raid")
 local bosses = require("bosses")
@@ -994,6 +995,9 @@ local function close_menu(p)
         s.grid[i] = nil
     end
     s.cur = nil
+    if s.menu == "task" then
+        tasks.closed(p)
+    end
     if s.menu == "chest" then
         sound.at("chest_shut", game.entity(p).pos, 0.3)
     elseif s.menu == "bag" or s.menu == "bench" then
@@ -1034,9 +1038,14 @@ local function open_table(p, pos)
     end
 end
 
-local TAKES = { food = "3 bread", wood = "8 logs", stone = "8 stone", gold = "4 gold nuggets", coal = "8 coal", jam = "20 jam", coffee = "20 coffee", tea = "20 tea", dates = "20 dates", fish = "20 smoked fish" } -- (as in town.OUT)
-
--- At the goods in a warehouse: everyone takes from it and puts in.
+-- At the goods in a warehouse: what the town has, and players put in what they carry.
+local GOOD_LOOKS = { food = "wheat", wood = "log", fish = "smoked_fish" }
+local function lend_hand(p, pos)
+    local b = town.building_at(pos.x, pos.z)
+    if b then
+        tasks.use(p, b)
+    end
+end
 local function draw_stores(p)
     local t = st(p).stores
     if not t or not town.towns[t.name] then
@@ -1044,15 +1053,12 @@ local function draw_stores(p)
         return
     end
     local cap, goods, posts, busy, wait = town.cap(t), {}, 0, 0, 0
-    local ids = {}
-    st(p).goods = ids
     for i, res in town.KINDS do
-        local o, have = town.OUT[res], math.floor(t.stock[res])
-        if i > town.BASICS and have < 1 then
-            continue -- (a treat the town does not have)
+        local have, name = math.floor(t.stock[res]), town.good(res)
+        if i > 5 and have < 1 then
+            continue -- (made, or a treat, and the town has none)
         end
-        ids[#ids + 1] = res
-        goods[#ids] = { name = string.upper(string.sub(res, 1, 1)) .. string.sub(res, 2), icon = { icon = "i_" .. o[1] }, have = have, cap = math.max(1, cap), text = have .. " / " .. cap, color = town.TINT[res], full = have >= cap, off = have < o[3], take = "Take " .. TAKES[res] .. " for " .. o[3] }
+        table.insert(goods, { name = string.upper(string.sub(name, 1, 1)) .. string.sub(name, 2), icon = { icon = "i_" .. (GOOD_LOOKS[res] or res) }, have = have, cap = math.max(1, cap), text = have .. " / " .. cap, color = town.TINT[res], full = have >= cap })
     end
     for _, b in t.builds do
         posts += if b.done then b.want or 0 else 0
@@ -1067,7 +1073,7 @@ end
 
 local function open_stores(p, pos)
     local b = town.building_at(pos.x, pos.z)
-    if not b then
+    if not b or tasks.fetch(p, b.t, b) then
         return
     end
     st(p).stores = b.t
@@ -1078,23 +1084,78 @@ local function open_stores(p, pos)
 end
 
 local function click_stores(p, id)
-    local t, res, why = st(p).stores, (st(p).goods or {})[tonumber(string.match(id, "^take%.(%d+)$") or "") or 0], nil
+    if st(p).stores and id == "put" then
+        game.ui_set(p, "st_note", town.deposit(st(p).stores, p))
+        sound.to(p, "ui_click", 0.2)
+        draw_stores(p)
+    end
+end
+
+-- At the market: the town's goods for things a player can use.
+local function draw_market(p)
+    local t = st(p).stores
+    if not t or not town.towns[t.name] then
+        close_menu(p)
+        return
+    end
+    local list, have, ids = {}, {}, {}
+    st(p).goods = ids
+    for i, o in town.TRADES do
+        local d, why = I[o[2]], town.no_trade(t, i)
+        local treat = i > town.FIRST_TREAT - 1
+        if o[1] > t.age + 1 or (treat and why) then
+            continue -- (the next age's show, as something to look forward to)
+        end
+        table.insert(ids, i)
+        table.insert(list, {
+            slot = { icon = "i_" .. o[2], count = o[3], dim = why ~= nil or nil }, name = o[3] .. " " .. lower(o[2]), cost = town.cost_text(o[4]), off = why ~= nil,
+            about = if o[1] > t.age then why elseif d.food and d.food > 0 then "Each feeds " .. d.food elseif d.heals then "Each heals " .. d.heals else "",
+        })
+    end
+    for _, res in town.KINDS do
+        if t.stock[res] >= 1 then
+            local name = town.good(res)
+            table.insert(have, string.upper(string.sub(name, 1, 1)) .. string.sub(name, 2) .. " " .. math.floor(t.stock[res]))
+        end
+    end
+    game.ui_set(p, "m_list", list)
+    game.ui_set(p, "m_have", table.concat(have, "    "))
+end
+
+local function open_market(p, pos)
+    local b = town.building_at(pos.x, pos.z)
+    if not b then
+        return
+    end
+    st(p).stores = b.t
+    game.ui_set(p, "m_note", nil)
+    draw_market(p)
+    open_menu(p, "market")
+    sound.at("coin", pos, 0.3)
+end
+
+local function click_market(p, id)
+    local t, why = st(p).stores, nil
+    local i = (st(p).goods or {})[tonumber(string.match(id, "^trade%.(%d+)$") or "") or 0]
     if not t then
         return
-    elseif res then
-        why = town.withdraw(t, res, p)
-        game.ui_set(p, "st_note", why)
+    elseif i then
+        why = town.trade(t, i, p)
+        game.ui_set(p, "m_note", why)
+        sound.to(p, if why then "ui_error" else "coin", 0.25)
     elseif id == "put" then
-        game.ui_set(p, "st_note", town.deposit(t, p))
+        game.ui_set(p, "m_note", town.deposit(t, p))
+        sound.to(p, "ui_click", 0.2)
     end
-    sound.to(p, if why then "ui_error" else "ui_click", 0.2)
-    draw_stores(p)
+    draw_market(p)
 end
 
 game.every(0.5, function()
     for _, p in game.players() do
         if state[p] and state[p].menu == "stores" then
             draw_stores(p)
+        elseif state[p] and state[p].menu == "market" then
+            draw_market(p)
         end
     end
 end)
@@ -1304,6 +1365,10 @@ game.on("ui_click", function(p, id, screen, button, shift)
         sound.to(p, if why then "ui_error" elseif changed then "level_up_chime" else "ui_click", if why then 0.12 else 0.25)
     elseif screen == "stores" and id ~= "close" then
         click_stores(p, id)
+    elseif screen == "market" and id ~= "close" then
+        click_market(p, id)
+    elseif screen == "task" and id ~= "close" then
+        tasks.click(p, id)
     elseif not title.mine(screen) and screen ~= "dev" then
         click_slot(p, id, button == "right", shift)
     end
@@ -2230,6 +2295,12 @@ function use_hall(p, id)
     elseif e.kind == "stores" then
         open_stores(p, e.pos)
         return true
+    elseif e.kind == "market" then
+        open_market(p, e.pos)
+        return true
+    elseif e.kind == "work_post" then
+        lend_hand(p, e.pos)
+        return true
     elseif e.kind == "altar" then
         bosses.summon(p, e.props.boss)
         return true
@@ -2882,6 +2953,12 @@ game.on("action", function(p, which, aim, eye)
         elseif at and at.kind == "stores" then
             open_stores(p, at.pos)
             return
+        elseif at and at.kind == "market" then
+            open_market(p, at.pos)
+            return
+        elseif at and at.kind == "work_post" then
+            lend_hand(p, at.pos)
+            return
         end
         if hit and not hit.id then
             local x, y, z = cells_of(hit)
@@ -3383,6 +3460,15 @@ guide.setup({
         local t, e = town.of(p), game.entity(p)
         return t ~= nil and t.builds[1] ~= nil and (st(p).menu == "town" or kit.dist(town.middle_of(t.builds[1]), e.pos) < 22)
     end,
+})
+tasks.setup({
+    open = function(p)
+        open_menu(p, "task")
+    end,
+    close = function(p)
+        close_menu(p)
+    end,
+    note = hint,
 })
 town.setup({
     give = give, take = take, count = count, spawn_foe = spawn_foe,

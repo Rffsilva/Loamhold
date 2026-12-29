@@ -1,0 +1,8 @@
+model i_tools "a hammer and tongs"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color iron #a8b0b8
+color wood #7d5530
+box at=0,0.4,0.15 size=0.08,0.8,0.08 color=wood
+box at=0,0.74,0.15 size=0.18,0.18,0.42 color=iron
+box at=0,0.4,-0.28 size=0.06,0.8,0.07 color=iron
+box at=0,0.78,-0.22 size=0.06,0.08,0.2 color=iron

@@ -1,0 +1,34 @@
+format = 1
+model = "31905ccdebf02c4edc872d99991addb0"
+size = [
+    13,
+    8,
+    13,
+]
+solid = 687
+description = "a wooden bowl of porridge"
+source = "written in Clay (assets/clay/i_porridge.clay)"
+created = "2026-12-29T10:25:08Z"
+materials = [
+    [
+    3355,
+    593,
+],
+    [
+    3456,
+    89,
+],
+    [
+    3859,
+    5,
+],
+]
+
+[fine]
+model = "91c9cca4014ebb171e9a3bdbba43ecf8"
+size = [
+    52,
+    29,
+    52,
+]
+detail = 4

@@ -1,5 +1,5 @@
 format = 1
-model = "129d0d90512d8d8179a3fd108856b0dd"
+model = "d45a36dee3cf7915764a66d85f907879"
 size = [
     4,
     10,
@@ -8,10 +8,10 @@ size = [
 solid = 43
 description = "part of the model shade_ranger"
 source = "part of assets/clay/shade_ranger.clay"
-created = "2026-12-29T10:31:00Z"
+created = "2026-12-29T10:43:37Z"
 materials = [
     [
-    3846,
+    3866,
     31,
 ],
     [
@@ -21,7 +21,7 @@ materials = [
 ]
 
 [fine]
-model = "dd3fd372b35e3bc7301c23437d4b1735"
+model = "126954b22923bf79d61bed026853bcb0"
 size = [
     27,
     74,

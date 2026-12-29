@@ -1,0 +1,34 @@
+format = 1
+model = "e1b852439219436727cd8a1510d9b894"
+size = [
+    7,
+    13,
+    15,
+]
+solid = 552
+description = "a round saw in a log"
+source = "written in Clay (assets/clay/i_t_sawmill.clay)"
+created = "2026-12-29T10:25:00Z"
+materials = [
+    [
+    3354,
+    469,
+],
+    [
+    3848,
+    65,
+],
+    [
+    3849,
+    18,
+],
+]
+
+[fine]
+model = "d788d3a579fe326c7868388c7819d1a4"
+size = [
+    26,
+    52,
+    59,
+]
+detail = 4

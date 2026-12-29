@@ -1,5 +1,5 @@
 format = 1
-model = "128d8b240f6e6c378a05d14476bc0938"
+model = "13735a1b678b1acad403750591d067e9"
 size = [
     5,
     3,
@@ -8,20 +8,20 @@ size = [
 solid = 16
 description = "part of the model shade_minstrel"
 source = "part of assets/clay/shade_minstrel.clay"
-created = "2026-12-29T10:31:20Z"
+created = "2026-12-29T10:43:47Z"
 materials = [
     [
     3004,
     14,
 ],
     [
-    3845,
+    3865,
     2,
 ],
 ]
 
 [fine]
-model = "f21549f7bc056cad3c221fd3254d5513"
+model = "dd7cc9b3be36667630e798fd51c40070"
 size = [
     37,
     20,
