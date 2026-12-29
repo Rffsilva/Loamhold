@@ -20,6 +20,7 @@ M.ORDER = {
     "jam", "coffee", "tea", "dates", "smoked_fish",
     "porridge", "flatbread", "pie",
     "stone_mace", "iron_mace", "glow_mace", "star_mace", "heart_mace", "loam_core",
+    "house_map",
 }
 
 local I = {}
@@ -49,6 +50,7 @@ item("bed", "Bed", "Right click it at night to sleep; it becomes your home", { m
 item("lantern", "Lantern", "Keeps creatures of the night away")
 item("slab", "Plank slab", "Half a block: no need to jump")
 item("stairs", "Plank stairs")
+item("house_map", "House map", "Put it up in a house. Right click it: everyone can draw on it what\nthey found, and see what the others did", { max = 1 })
 item("keg", "Blast keg", "Right click it to light it, then run", { max = 16 })
 item("heartstone", "Heartstone", "Wakes the Warden. Be ready", { max = 1 })
 item("stick", "Stick")
@@ -196,6 +198,7 @@ M.BLOCKS = {
     { "crop3", model = "b_crop3", hard = 0.05 }, { "crop4", model = "b_crop4", hard = 0.05 },
     { "bush", model = "b_bush", hard = 0.5 },
     { "gold_ore", fill = "gold_ore", hard = 3.4, tool = "pick", tier = 1, drop = "gold", xp = 6 },
+    { "house_map", model = "b_house_map", hard = 1.6, tool = "axe", use = true, faces = true },
 }
 M.B = {}
 for i, b in M.BLOCKS do
@@ -262,6 +265,7 @@ recipe("kiln", 1, "sss", "s s", "sss")
 recipe("chest", 1, "ppp", "p p", "ppp")
 recipe("door", 3, "pp", "pp", "pp")
 recipe("bed", 1, "www", "ppp")
+recipe("house_map", 1, "tht", "tht", "ppp")
 recipe("slab", 6, "ppp")
 recipe("stairs", 4, "p  ", "pp ", "ppp")
 recipe("bread", 1, "eee")

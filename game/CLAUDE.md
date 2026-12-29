@@ -237,17 +237,30 @@ things follow these rules.
 
 ## Dying: the after-image
 
-- Who falls in the wild with things on them leaves an after-image (`scripts/shade.luau`): their own body in the
-  colours of the void, with their armour, best weapon and all their things. It is weaker than they were, stays
-  within 24 m of where it rose, and beaten it gives everything back. Falling again before that adds the new
-  things to the new one: nothing is ever lost.
+- What is equipped (two tools, armour) never drops. Who falls in the wild with things in the bag leaves an after-image
+  (`scripts/shade.luau`): their own body in the colours of the void, holding what was in the bag. It is weak (always the
+  same life and blow), stays within 24 m of where it rose, and beaten it gives the things back.
+- One at a time (the owner's rule, as in Dark Souls): falling again before that loses the first one and all it held, also with an
+  empty bag. Lairs and dead cities drop nothing and lose nothing.
 - A satchel takes its place in water, in a peaceful world, and when someone else beats it far from its owner.
   In a lair or a dead city things stay with the player.
-- What it wears and holds is read from the things in the save (`satchel`, `satchel_at`): save nothing else for it.
+- It is saved as `satchel` (the things), `satchel_at` and `satchel_look` (what its player wore: only for its looks).
 - Players wake at the nearest finished town, or at their bed when it is in it; with no town, at home (`wake_up`).
 - Each hero has a rig `shade_<hero>` (`assets/clay/shade_*.clay`): the hero's own shapes in seven shared colours
   (`v0` to `v3`, `bone`, `rift`, `stare`), the look of everything from the void. A new hero needs one too. Their
   clips are the same: write one for `shade_wayfarer` and copy it to the others.
+
+## The map: the rules
+
+- `scripts/map.luau`, screen `assets/ui/map.glass`. Known land is squares of 8 m, one character each (kind of land and height,
+  looked at once: `game.ground` costs about 0.2 ms), 16 x 16 in one saved text: `mp1`.. for a player, `hm<slot>_1`.. for a house map.
+- A player's map is theirs alone. Only the button on a house map shares it, and nothing is copied back to anyone's own map.
+- What stands in the world shows only on squares that are known (`places` in main.luau's `map.setup`): add new kinds of places there.
+  The after-image always shows.
+- A house map belongs to who put it up and is in their save. What friends add while the owner is away waits in `kept`.
+  Taken down, it keeps what is on it for the next one.
+- The screen shows 200 things of a list, so land is drawn as boxes of one colour in 8 lists, with fewer heights when there are too many.
+- "Map table" is the table in a town center; this one is always called "house map".
 
 ## The new classes (the shaman first)
 

@@ -1,0 +1,292 @@
+{
+  "description": "What two friends found comes together on a house map, with who drew it",
+  "world": "main",
+  "bots": [
+    "ana",
+    "ben"
+  ],
+  "steps": [
+    {
+      "ticks": 30
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "t_play"
+        }
+      ]
+    },
+    {
+      "ticks": 56
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ben",
+          "click": "t_play"
+        }
+      ]
+    },
+    {
+      "ticks": 56
+    },
+    {
+      "ticks": 30
+    },
+    {
+      "ticks": 2,
+      "inputs": [
+        {
+          "bot": "ana",
+          "controls": {
+            "dev": true
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 3,
+      "inputs": [
+        {
+          "bot": "ana",
+          "controls": {
+            "dev": false
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "tab_items"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "it_22"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "close"
+        }
+      ]
+    },
+    {
+      "ticks": 6
+    },
+    {
+      "ticks": 3,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "key4"
+        }
+      ]
+    },
+    {
+      "ticks": 4
+    },
+    {
+      "ticks": 3,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "secondary",
+          "aim_at": [
+            38.5,
+            4.7,
+            18.5
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 10
+    },
+    {
+      "ticks": 3,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "secondary",
+          "aim_at": [
+            39.5,
+            4.6,
+            18.5
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 6
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "mp_add"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "close"
+        }
+      ]
+    },
+    {
+      "ticks": 6
+    },
+    {
+      "ticks": 2,
+      "inputs": [
+        {
+          "bot": "ben",
+          "controls": {
+            "map": true
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 3,
+      "inputs": [
+        {
+          "bot": "ben",
+          "controls": {
+            "map": false
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 3,
+      "inputs": [
+        {
+          "bot": "ben",
+          "type_in": {
+            "mp_name": "Quiet bay"
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ben",
+          "click": "mp_mark"
+        }
+      ]
+    },
+    {
+      "ticks": 2,
+      "inputs": [
+        {
+          "bot": "ben",
+          "controls": {
+            "map": true
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 3,
+      "inputs": [
+        {
+          "bot": "ben",
+          "controls": {
+            "map": false
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 6
+    },
+    {
+      "ticks": 3,
+      "inputs": [
+        {
+          "bot": "ben",
+          "act": "secondary",
+          "aim_at": [
+            39.5,
+            4.6,
+            18.5
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 6
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ben",
+          "click": "mp_add"
+        }
+      ]
+    },
+    {
+      "ticks": 4
+    },
+    {
+      "ticks": 3,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "secondary",
+          "aim_at": [
+            39.5,
+            4.6,
+            18.5
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 8
+    }
+  ],
+  "expect": [
+    {
+      "expect": "no_errors"
+    },
+    {
+      "expect": "hud",
+      "bot": "ana",
+      "contains": "House map"
+    },
+    {
+      "expect": "hud",
+      "bot": "ana",
+      "contains": "Drawn by ana, ben"
+    },
+    {
+      "expect": "hud",
+      "bot": "ben",
+      "contains": "1 mark."
+    }
+  ]
+}

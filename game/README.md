@@ -118,6 +118,20 @@ trees. The choices so far are examples; more will come.
 In a world from before the trees everyone starts over: levels, beaten bosses and suits
 are gone, while buildings, towns and what you carry stay.
 
+## The map
+
+**M** opens your map. It is empty at first and fills in where you go: about 45 m around you, and up to 100 m from a
+mountain or in the air, so climb to see more. Under the ground you see nothing new. Ruins, lairs, dead cities and towns
+show once you have seen the land they stand on, and your after-image always does.
+
+**Mark where I stand** puts a mark on it, with a name if you type one: a mine, a good view, a place to come back to. Click
+a mark in the list to look there. Your map and marks are kept with the world, and nobody else sees them, until you share them.
+
+**A house map** is a map on a stand (three planks, four sticks and two hides at a workbench). Put it up in a house and
+right click it. **Add what I know** draws all you have seen on it, and your marks with your name. Everyone who comes to
+it sees what everybody found, so one can go north and one south, and the map at home shows it all. It says who drew on
+it. Take it down and the next one you put up shows the same. You can have three.
+
 ## Your own town
 
 Every player carries a **Town center** (slot 9; more can be made from planks,
@@ -327,9 +341,12 @@ city, and the last somewhere you will know when you get there. Esc, then "Pages"
 
 ## When you fall
 
-You wake at your nearest town, and where you fell your after-image gets up: yourself, gone over to the void, with your
-armour, your best weapon and all your things. It is weaker than you were and stays near that place; the line at the
-top right says where. Beat it and everything comes back to you. In a peaceful world your things wait in a satchel instead.
+You wake at your nearest town with your armour on and your two tools in their slots: what is equipped is never lost.
+What was in your bag stays where you fell, and so does your after-image: yourself, gone over to the void. It is weak and
+keeps to that place; your map (M) and the line at the top right say where. Beat it and the things are yours again.
+
+There is only ever one. Fall again before you reach it and it is gone, with all it held. In a peaceful world your things
+wait in a satchel instead, by the same rule. In a lair or a dead city nothing is dropped and nothing is lost.
 
 ## Biome bosses
 

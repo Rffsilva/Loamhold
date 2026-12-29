@@ -173,7 +173,7 @@ end
 -- used again, so what is left of them does no harm).
 local function keys(fn)
     for _, k in {
-        "started", "bag1", "bag2", "food", "day", "hour", "at", "home", "satchel", "satchel_at", "rifts", "pages", "page_last", "xp", "suit", "wolf", "oath", "founded", "town", "ts", "ta", "town_kit",
+        "started", "bag1", "bag2", "food", "day", "hour", "at", "home", "satchel", "satchel_at", "satchel_look", "opened_map", "rifts", "pages", "page_last", "xp", "suit", "wolf", "oath", "founded", "town", "ts", "ta", "town_kit",
         "town_keys", "wore_suit", "trial_won", "ran_town", "opened_bag", "ate", "planted", "loot1", "loot2", "loot3", "loot4",
         "won_harrow", "won_bramble", "won_crag", "won_dune", "won_rime", "won_heart",
         "sh_pick", "tr_start", "tr_suits", "tr_seen", "tr_fighter", "tr_crafter", "tr_builder", "tr_explorer",
@@ -190,6 +190,20 @@ local function keys(fn)
     for name, n in { w = 400, tv = 11, tb = 28, tu = 4, tf = 6, tx = 1, tr = 16, tk = 4 } do
         for i = 1, n do
             fn(name .. i)
+        end
+    end
+    for name, n in { mp = 240, mk = 12 } do -- the map (map.luau)
+        for i = 1, n do
+            fn(name .. i)
+        end
+    end
+    for slot = 1, 3 do -- the house maps
+        fn("hm" .. slot)
+        for i = 1, 240 do
+            fn("hm" .. slot .. "_" .. i)
+        end
+        for i = 1, 40 do
+            fn("hq" .. slot .. "_" .. i)
         end
     end
     for slot = 2, 5 do -- the second to fifth town

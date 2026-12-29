@@ -18,7 +18,7 @@ local busy = {} -- who waits for a new land to be found
 
 function M.setup(h)
     main = h
-    game.set_limits({ saved_values = 8192 })
+    game.set_limits({ saved_values = 16384 })
 end
 
 function M.current()

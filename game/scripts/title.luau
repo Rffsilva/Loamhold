@@ -565,6 +565,11 @@ function press.t_trees(p)
     host.trees(p)
 end
 
+function press.t_map(p)
+    pauses[p] = nil
+    host.map(p)
+end
+
 function press.t_pages(p)
     pauses[p] = nil
     host.pages(p)

@@ -1,11 +1,10 @@
 -- After-images: whoever falls in the wild leaves themselves behind. The same
--- body, gone over to the void, gets up where they fell, with their armour on
--- and all their things. It is weaker than they were, keeps to that place, and
--- gives everything back when it is beaten.
+-- body, gone over to the void, gets up where they fell, with what was in their
+-- bag. (What they had equipped stays with them; it only looks as if it had it too.)
+-- It is weak, keeps to that place, and gives the things back when it is beaten.
 -- world: none
 --
--- What it wears, holds and can do is read from the things it carries, so a
--- save needs only those and the place (main.luau, "dying").
+-- A save needs the things, the place and what it looks like (main.luau, "dying").
 
 local sound = require("sound")
 local kit = require("kit/core")
@@ -27,6 +26,7 @@ local RISE = 1.9 -- the clip "rise"
 local SIGHT, LEASH = 11, 24 -- how far it notices someone, and how far it goes from where it rose
 local PACE = 2.7 -- slower than anyone walks
 local REACH, LANDS, LONG, EVERY = 2, 0.68, 1.2, 2.1 -- its one blow, seen coming (the clip "strike")
+local LIFE, HARM = 45, 8 -- a few blows, and nobody dies of one of its own
 local STUCK = 4 -- seconds without a way before it steps through the void
 
 local host = {}
@@ -48,9 +48,9 @@ function M.fits(pos)
     return at
 end
 
--- The best weapon among the things, and the armour.
+-- The best weapon among what they had on, and the armour.
 local function look(stacks)
-    local hand, best, armour, pieces = nil, 0, {}, 0
+    local hand, best, armour = nil, 0, {}
     for _, s in stacks do
         local d = I[s.id]
         local worth = if d.class then 40 elseif d.equip then d.damage or 0 else 0
@@ -59,19 +59,17 @@ local function look(stacks)
         end
         if d.part and not armour[d.part] then
             armour[d.part] = s.id
-            pieces += 1
         end
     end
-    return hand, best, armour, pieces
+    return hand, armour
 end
 
--- `stacks`: the things it holds. `again`: it was there already (a world opened again).
-function M.raise(p, pos, stacks, again)
-    local hand, best, armour, pieces = look(stacks)
-    local hp = 40 + 9 * pieces
+-- `worn`: what they had on, for its looks alone. `again`: it was there already (a world opened again).
+function M.raise(p, pos, worn, again)
+    local hand, armour = look(worn)
     local id = game.spawn({
         kind = "afterimage", name = kit.name(p) .. "'s after-image", pos = pos, yaw = game.random(0, 359), rig = "shade_" .. heroes.of(p),
-        props = { max_hp = hp, hp = hp, owner = p },
+        props = { max_hp = LIFE, hp = LIFE, owner = p },
     })
     if not id then
         return nil
@@ -79,7 +77,7 @@ function M.raise(p, pos, stacks, again)
     game.set_movement({ walk = PACE, run = PACE, jump = 1.235 }, id)
     gear.show(id, hand, armour, false, false)
     local now = game.time()
-    all[id] = { id = id, p = p, home = pos, harm = math.clamp(math.floor(best * 0.3), 6, 14), hand = hand, armour = armour, next = 0, stay = now + (if again then 0.5 else RISE + 0.4), smoke = 0, seen = now }
+    all[id] = { id = id, p = p, home = pos, harm = HARM, hand = hand, armour = armour, next = 0, stay = now + (if again then 0.5 else RISE + 0.4), smoke = 0, seen = now }
     if not again then
         pcall(game.play, id, "rise")
         flair.effect("shadow_burst", { x = pos.x, y = pos.y + 0.5, z = pos.z })

@@ -9,6 +9,7 @@
 -- Right click is always the thing chosen on the bar: place, eat, throw; it also
 -- opens stations and doors.
 -- T: the trees (trees.luau), what each way of playing has earned
+-- M: the map of what you have seen (map.luau)
 -- E or I: inventory and crafting     Q: drop one of the thing chosen
 -- A suit moves you with F and R, and never takes Space or Shift (suits.luau).
 
@@ -54,6 +55,7 @@ local foes = require("foes")
 local shade = require("shade")
 local void = require("void")
 local tales = require("tales")
+local map = require("map")
 local I, B = items.I, items.B
 
 game.set_digging(false) -- the engine's fine-voxel digging is replaced by blocks
@@ -69,7 +71,7 @@ local BAG = 36 -- slots 1 to 9 are the hotbar
 local WORN = 40 -- 37 to 40: helmet, chestplate, leggings, boots
 local SLOTS = 42 -- 41 and 42: the two tools equipped
 -- Tab changes tools, and so does G, which the screens said while Cubiq 0.18 lost every key after Tab.
-local KEYS = { primary = "MouseLeft", key0 = { "R", "0" }, own_menu = true, controls = { dev = "F3", tool = { "Tab", "G" }, away = "X", suit = "F", trees = "T", class = "V" } }
+local KEYS = { primary = "MouseLeft", key0 = { "R", "0" }, own_menu = true, controls = { dev = "F3", tool = { "Tab", "G" }, away = "X", suit = "F", trees = "T", class = "V", map = "M" } }
 -- On a controller LB changes the tool, RB the thing on the bar, RS and Back are the suit's F and R.
 if game.set_pad then -- (engine 0.17 and newer)
     game.set_pad({ scroll_up = false, controls = { tool = "LB", suit = "RS" }, key0 = "Back" })
@@ -982,6 +984,10 @@ local function place(p, hit, aim)
     if not free or in_the_way(x, y, z, x2, y2, z2) or y < -43 or y > 78 then
         return false
     end
+    if name == "house_map" and not map.room(p) then
+        hint(p, "You have " .. map.HOUSES .. " house maps standing. Take one down first.", 4)
+        return false
+    end
     if name == "heartstone" and #game.entities("warden") > 0 then
         hint(p, "The Warden is already awake.", 3)
         return false
@@ -992,6 +998,10 @@ local function place(p, hit, aim)
         turn = turn_of({ x = -hit.normal.x, z = -hit.normal.z })
     end
     land.set(p, made, x, y, z, turn)
+    if name == "house_map" then
+        map.placed(p, x, y, z)
+        hint(p, "Right click the map to draw on it what you know. Everyone who comes here can.", 7)
+    end
     use_up(p)
     moves.swing(p, "use")
     sound.at("build", middle(x, y, z), 0.45, B[name].fill or "planks")
@@ -1039,6 +1049,9 @@ local function close_menu(p)
     s.cur = nil
     if s.menu == "task" then
         tasks.closed(p)
+    end
+    if s.menu == "map" then
+        map.close(p)
     end
     if s.menu == "chest" then
         sound.at("chest_shut", game.entity(p).pos, 0.3)
@@ -1253,7 +1266,7 @@ local function wear_suit(p, id)
     end
 end
 
-local open_trees, open_elements -- below
+local open_trees, open_elements, open_map -- below
 
 local function click_slot(p, id, right, shift)
     if overview.click(p, id) then
@@ -1423,6 +1436,14 @@ function open_trees(p)
     sound.to(p, "bag_open", 0.3)
 end
 
+function open_map(p)
+    if arena.on() then
+        hint(p, "There is no map of the ring.", 2)
+    elseif map.open(p) and not saves.data(p, "opened_map") then
+        flag(p, "opened_map")
+    end
+end
+
 -- Which element each skill of the shaman is in (shaman.luau).
 function open_elements(p)
     local class = spells.class_of(p)
@@ -1455,6 +1476,8 @@ game.on("ui_click", function(p, id, screen, button, shift)
         tasks.click(p, id)
     elseif screen == "pages" and id ~= "close" then
         tales.click(p, id)
+    elseif screen == "map" and id ~= "close" then
+        map.click(p, id)
     elseif not title.mine(screen) and screen ~= "dev" then
         click_slot(p, id, button == "right", shift)
     end
@@ -2821,6 +2844,8 @@ local function use_thing(p, t)
         sound.at(if t.open then "door_creak" else "door_shut", at, 0.35)
     elseif t.name == "bed" then
         sleep(p)
+    elseif t.name == "house_map" then
+        map.open_house(p, t.x, t.y, t.z)
     elseif t.name == "keg" then
         hint(p, "Run!", 2)
         light_keg(p, t)
@@ -3207,7 +3232,7 @@ end
 
 game.on("control", function(p, name, down)
     local s = state[p]
-    if down and s and ((name == "trees" and s.menu == "trees") or (name == "class" and s.menu == "shaman")) then
+    if down and s and ((name == "trees" and s.menu == "trees") or (name == "class" and s.menu == "shaman") or (name == "map" and s.menu == "map")) then
         close_menu(p)
         return
     elseif not down or not s or s.menu or s.restoring or title.is_open(p) or dev.is_open(p) or health.is_dead(p) then
@@ -3228,6 +3253,8 @@ game.on("control", function(p, name, down)
         changed_tool(p)
     elseif name == "trees" then
         open_trees(p)
+    elseif name == "map" then
+        open_map(p)
     elseif name == "class" then
         open_elements(p)
     elseif name == "away" then
@@ -3491,7 +3518,7 @@ game.every(1, function()
     end
 end)
 
----------------------------------------------------------------- dying: an after-image keeps your things
+---------------------------------------------------------------- dying: an after-image keeps what was in the bag
 
 local function forget_things(p)
     local s = st(p)
@@ -3512,12 +3539,12 @@ local function drop_satchel(p, pos, text)
 end
 
 -- What someone leaves where they fell: themselves, gone over to the void, with
--- all their things. A satchel where none can stand (water, lava), and in a
+-- what was in their bag. A satchel where none can stand (water, lava), and in a
 -- peaceful world. True if it is an after-image.
 local function leave_behind(p, pos, text, again)
     forget_things(p)
     local at = not worlds.hard().calm and shade.fits(pos)
-    local id = at and shade.raise(p, at, bag.decode(text), again)
+    local id = at and shade.raise(p, at, bag.decode(saves.data(p, "satchel_look")), again)
     if not id then
         drop_satchel(p, pos, text)
         return false
@@ -3542,6 +3569,7 @@ local function things_back(p)
     s.dirty = true
     saves.set_data(p, "satchel", nil)
     saves.set_data(p, "satchel_at", nil)
+    saves.set_data(p, "satchel_look", nil)
     refresh(p)
     sound.to(p, "equip", 0.4)
     hint(p, "You have your things back.", 3)
@@ -3583,7 +3611,7 @@ kit.on("death", function(id)
     show_vitals(id)
     local s, e = st(id), game.entity(id)
     s.food = 70
-    if not e or not next(s.inv) or arena.on() then -- (practice costs nothing)
+    if not e or arena.on() then -- (practice costs nothing)
         return
     end
     if bosses.fighting(id) or city.at(e.pos.x, e.pos.z, 20) then
@@ -3594,16 +3622,32 @@ kit.on("death", function(id)
         end)
         return
     end
-    -- the things of one that still stands are added, so nothing is lost
-    local all = bag.decode(saves.data(id, "satchel"))
-    for i = 1, SLOTS do
-        if s.inv[i] then
-            bag.put(all, 1, 60, s.inv[i])
-        end
+    -- One after-image at a time: with a new one the old is gone, and all it held. What is
+    -- equipped (the two tools, the armour) stays on its player.
+    local lost, carried, worn = s.satchel_text ~= nil, {}, {}
+    for i = 1, BAG do
+        carried[i], s.inv[i] = s.inv[i], nil
     end
-    s.inv, s.dirty = {}, true
-    local text = bag.encode(all, 60)
+    for i = BAG + 1, SLOTS do
+        worn[i - BAG] = s.inv[i]
+    end
+    forget_things(id)
+    s.dirty = true
+    local text = bag.encode(carried, BAG)
     saves.set_data(id, "satchel", text)
+    saves.set_data(id, "satchel_look", bag.encode(worn, SLOTS - BAG))
+    if not text then
+        saves.set_data(id, "satchel_at", nil)
+        refresh(id)
+        if lost then
+            game.after(3.5, function()
+                if state[id] then
+                    hint(id, "You fell again before you reached your things. They are gone.", 9)
+                end
+            end)
+        end
+        return
+    end
     keep_place(id, e.pos)
     local risen = leave_behind(id, e.pos, text, false)
     refresh(id)
@@ -3620,7 +3664,8 @@ kit.on("death", function(id)
     end
     game.after(3.5, function()
         if state[id] then
-            hint(id, if risen then "Your after-image rose where you fell, and it has your things. Beat it to get them back." else "Your things are in a satchel where you fell.", 9)
+            local where = if risen then "Your after-image rose where you fell, with all that was in your bag. Beat it to get it back." else "What was in your bag lies in a satchel where you fell."
+            hint(id, where .. (if lost then " What you left before is gone." else " Fall again before that, and it is gone."), 10)
         end
     end)
 end)
@@ -3748,6 +3793,57 @@ trees.setup({
         return suits.BY_ID[id].name
     end,
 })
+
+-- The map (map.luau): M for one's own, right click for one that stands in a house.
+map.setup({
+    open = function(p)
+        open_menu(p, "map")
+    end,
+    hint = hint,
+    sees = function(p)
+        local s = state[p]
+        return s ~= nil and not s.restoring and s.menu ~= "town" and worlds.inside(p) and not health.is_dead(p)
+    end,
+    below = under_ground, home = home_of,
+    places = function()
+        local list = {}
+        local function add(pos, icon, color, name)
+            table.insert(list, { x = pos.x, z = pos.z, i = icon, c = color, t = name })
+        end
+        for _, r in ruins do
+            add(r.pos, "columns", "#D8CDB4", "Ruin")
+        end
+        if hall then
+            add(hall.pos, "bank", "#F2C75C", "Hall of Oaths")
+        end
+        for _, d in bosses.LIST do
+            local lair = bosses.lair(d.id)
+            if lair then
+                add(lair.pos, "crown", "#FF9A7A", d.name)
+            end
+        end
+        for _, c in city.LIST do
+            if c.ready then
+                add({ x = c.at[1], z = c.at[2] }, "skull", "#C9D8B0", c.name)
+            end
+        end
+        for _, t in town.towns do
+            if t.builds[1] then
+                add(town.middle_of(t.builds[1]), "castle-turret", "#F2C75C", town.title(t))
+            end
+        end
+        return list
+    end,
+    fallen = function(p)
+        local s = st(p)
+        return s.satchel_pos, s.shade ~= nil
+    end,
+})
+land.on_gone = function(t)
+    if t.name == "house_map" then
+        map.taken(t.x, t.y, t.z)
+    end
+end
 
 -- New land, and what stands in it.
 game.every(1, function()
@@ -4182,6 +4278,9 @@ function enter_world(p, hero, first)
     local function folk(breathe)
         town.wake(p, breathe)
     end
+    local function charts(breathe)
+        map.enter(p, breathe)
+    end
     local function company()
         local sat = vec_of(saves.data(p, "satchel_at"))
         if sat and saves.data(p, "satchel") then
@@ -4208,6 +4307,13 @@ function enter_world(p, hero, first)
                 end
             end)
         end
+        if not saves.data(p, "opened_map") then
+            tip_later(p, 54, function()
+                if state[p] == s and title.settings(p).tips and not s.menu and not saves.data(p, "opened_map") then
+                    hint(p, "M: your map. It fills in where you go, and you can mark places on it.", 8)
+                end
+            end)
+        end
         if not saves.data(p, "founded") then
             tip_later(p, 27, function()
                 if state[p] == s and title.settings(p).tips and not town.own(p)[1] then
@@ -4225,7 +4331,7 @@ function enter_world(p, hero, first)
     end
     steps.run(function()
         return state[p] == s -- (else they are gone again)
-    end, { ready, stand, kit_in_bag, land_there, towns_lined, towns_there, blocks_there, find_room, finish, folk, company, dress })
+    end, { ready, stand, kit_in_bag, land_there, towns_lined, towns_there, blocks_there, charts, find_room, finish, folk, company, dress })
 end
 
 function save(p)
@@ -4251,6 +4357,7 @@ function save(p)
         saves.set_data(p, "bag2", string.sub(text, 101))
     end
     trees.save(p)
+    map.save(p)
     saves.set_data(p, "food", math.floor(s.food))
     saves.set_data(p, "gifts", wonders.text(p))
     saves.set_data(p, "day", day)
@@ -4315,6 +4422,7 @@ function leave_world(p)
         end
     end
     state[p] = nil
+    map.leave(p)
     trees.forget(p)
     overview.forget(p)
     town.leave(p)
@@ -4351,6 +4459,7 @@ function clear_world()
             game.remove(id)
         end
     end
+    map.clear()
     table.clear(ruins)
     table.clear(kilns)
     table.clear(drops)
@@ -4441,6 +4550,10 @@ title.setup({
     pages = function(p)
         close_menu(p)
         tales.open(p)
+    end,
+    map = function(p)
+        close_menu(p)
+        open_map(p)
     end,
     trees = function(p)
         close_menu(p)
