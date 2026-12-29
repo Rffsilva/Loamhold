@@ -1,0 +1,30 @@
+format = 1
+model = "4f855f4338aab0ea38cc97d321870676"
+size = [
+    4,
+    9,
+    4,
+]
+solid = 48
+description = "part of the model void_fighter"
+source = "part of assets/clay/void_fighter.clay"
+created = "2026-12-29T10:50:40Z"
+materials = [
+    [
+    3004,
+    24,
+],
+    [
+    3866,
+    24,
+],
+]
+
+[fine]
+model = "aedf7c7f528ea4ec48edd84b34d22b55"
+size = [
+    32,
+    70,
+    30,
+]
+detail = 8

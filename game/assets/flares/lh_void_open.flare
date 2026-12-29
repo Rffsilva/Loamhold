@@ -1,0 +1,9 @@
+flare lh_void_open "a void gate tears open"
+color main #b45cff
+color core #f0c8ff
+color edge #2c2340
+at 0.3 ring pos=0,1.7,0 size=0.4>4.5:out life=0.5 width=0.5>0.05 face=dir
+at 0.3 ring size=0.5>6:out life=0.7 width=0.35>0.04 face=ground pos=0,0.08,0
+at 0.3 shard pos=0,1.6,0 count=14 speed=4..9 life=0.6..1.1 size=0.08..0.2
+at 0.3 light pos=0,1.6,0 size=16 amount=6>0 life=0.7
+at 0.3 shake amount=0.025>0 life=0.5 near=30

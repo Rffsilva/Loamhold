@@ -1,0 +1,17 @@
+meant the tear is pulled shut, a breath sucked in and a dull clap
+gain 9
+reverb 0.4
+voice a
+  osc saw
+  noise 0.5 color=pink
+  filter bp cut=600 res=0.4
+  filter hp cut=70
+  pitch slide=12 vib=2/0.3
+  amp 0.5 0.2 0.5 0.1
+  drive 0.25
+voice b
+  noise 1 color=pink lp=1500 hp=70
+  amp 0.004 0.25 0.05 0.3
+  level -2
+at 0 a D2 0.8
+at 0.82 b x 0.5

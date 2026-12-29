@@ -187,6 +187,24 @@ things follow these rules.
   kind of foe there and nowhere else. They walk with `walk.luau`; the engine's walkers do not
   find a way over a step of a whole block.
 
+## The void: the rules
+
+- Nothing hostile appears by itself above ground. What comes at night walks out of a gate (`scripts/void.luau`);
+  only below ground do creatures still come near players by themselves (main.luau), until caves get their own rifts.
+- A gate: 20 s of warning (`void_rip`, a sound heard 110 m off, the line at the top says which way), then the gate
+  with thieves and fighters. It shuts when all are beaten, when it is broken (what went through is thrown back), when
+  it has taken its `quota` (the next within 150 m is bigger, up to 3 times), or at dawn. Peaceful worlds have none.
+- One gate in the first night, two in later ones, 17 to 28 m from whoever is outside; never near a lantern, in a dead
+  city or on a building. There is no bed while one is within 45 m.
+- Thieves take what lies about, animals, ripe wheat, or up to 8 of what a player has most of; never a tool or armour.
+  What they hold falls when they do. A new thing to steal is one more `offer` in `choose` and a case in `grab`.
+- `void.open{ tame = true }` is a gate for someone else's creatures: it stays until `void.shut`; `void.body` makes a
+  creature without a will of its own.
+- Whoever walks by `stride.luau` or `walk.luau` is a table whose keys `k`, `way`, `to`, `at`, `near`, `speed`, `most`,
+  `short`, `again` and `asked` belong to walk.luau.
+- The colours are shared with the after-images; the whole of it uses no material of its own. Kinds in
+  `combat.FIXED` (nest, gate) are never thrown or pulled.
+
 ## Dying: the after-image
 
 - Who falls in the wild with things on them leaves an after-image (`scripts/shade.luau`): their own body in the

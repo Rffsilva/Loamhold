@@ -286,6 +286,16 @@ want a sack: fetch it with E at a warehouse, or where the goods are made, and ca
   you are told what came in. This counts as long as the game or the server runs; the time
   after you quit the game on your own computer does not count yet.
 
+## The void
+
+The void is a dying world with nothing left, so it comes for ours. At night the air tears: you hear it from far off, and
+the line at the top says which way. Twenty seconds later a gate stands there, and its thieves run for whatever they can
+carry: things left lying about, animals, ripe wheat, or a handful out of your bag. Fighters guard them.
+
+Beat everything that came out and the gate closes. Or strike the gate itself until it breaks: it throws back all it took.
+Leave it alone and it goes home fed, and the next one near there is bigger. No gate opens near a lantern, and a peaceful
+world has none.
+
 ## When you fall
 
 You wake at your nearest town, and where you fell your after-image gets up: yourself, gone over to the void, with your

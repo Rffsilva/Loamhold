@@ -10,6 +10,7 @@ local C = {}
 
 local FOES = { gloomling = true, rattler = true, puffcap = true, warden = true, dummy = true }
 C.FOES = FOES
+C.FIXED = { nest = true, void_gate = true } -- foes that stand in one place whatever strikes them
 
 local function at(e, up)
     return { x = e.pos.x, y = e.pos.y + (up or 1), z = e.pos.z }
@@ -466,7 +467,7 @@ end
 
 function C.fear(id, from, seconds)
     local e = foe(id)
-    if not e or e.kind == "dummy" or e.kind == "nest" then
+    if not e or e.kind == "dummy" or C.FIXED[e.kind] then
         return
     end
     if e.kind == "zombie" then
@@ -506,7 +507,7 @@ end
 -- Throw a foe: `speed` away from a place, `up` into the air.
 function C.throw(id, from, speed, up)
     local e = foe(id)
-    if e and e.kind ~= "dummy" and e.kind ~= "nest" then
+    if e and e.kind ~= "dummy" and not C.FIXED[e.kind] then
         local k = if e.kind == "warden" then 0.3 else 1
         local away = flat({ x = e.pos.x - from.x, z = e.pos.z - from.z })
         launch(id, { x = away.x * speed * k, y = up * k, z = away.z * speed * k })
@@ -516,7 +517,7 @@ end
 -- Pull a foe through the air to a place.
 function C.pull(id, to)
     local e = foe(id)
-    if not e or e.kind == "dummy" or e.kind == "warden" or e.kind == "nest" then
+    if not e or e.kind == "dummy" or e.kind == "warden" or C.FIXED[e.kind] then
         return
     end
     local d = kit.dist(e.pos, to)
