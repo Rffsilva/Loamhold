@@ -10,7 +10,7 @@ down for ore, and get home before dark.
 | W A S D, Space, Shift | Walk, jump, run |
 | Left click (hold) | Your tool: mine, hit, draw the bow, till |
 | Right click (hold) | The thing chosen on the bar: place, eat, throw, put on armour. Also opens things |
-| G (or Tab) | Change between your two tools |
+| Tab (or G) | Change between your two tools |
 | X | Bare hands, and back to the tool |
 | 1 to 9, wheel | Choose a thing on the bar; the number of a tool takes it in your hand |
 | 1 to 5, with a class weapon out | Its five skills |
@@ -25,7 +25,7 @@ down for ore, and get home before dark.
 ## Tools: two at a time
 
 Beside the bar are two tool slots. Any pick, axe, shovel, sword, bow, hoe,
-maul or class weapon goes in them, two at most, and G changes which one is
+maul or class weapon goes in them, two at most, and Tab changes which one is
 out. The one that is out is how you play right now:
 
 - **No tool, or a tool to work with**: the bar is your nine things. The tool
@@ -441,7 +441,7 @@ and Shift always runs; in some suits you jump higher or run faster.
   the six bosses, another each time. **Allies** calls three who play other classes; only you can heal them. **Quiet**
   sends everyone away and makes you as good as new.
 - Practice dummies on the right, hurt dummies to heal on the left. The top right says how much damage you do a second.
-- Behind the bells floats the weapon of every class: right click changes class. You carry two, G changes between them.
+- Behind the bells floats the weapon of every class: right click changes class. You carry two, Tab changes between them.
 - 60 points for the fighter's tree (T) are yours to try.
 
 ## Class weapons
@@ -454,7 +454,7 @@ right click. While you hold one:
 |---|---|
 | 1 to 5 | The five skills of its class |
 | Left click (hold) | Its plain strike |
-| G, or X | Your other tool, or bare hands |
+| Tab, or X | Your other tool, or bare hands |
 | E | The inventory shows the skills: point at one to read it |
 
 The practice dummies cannot die; the bell calls three waves of creatures.

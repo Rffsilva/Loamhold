@@ -68,7 +68,7 @@ local DAY_MINUTES = 14
 local BAG = 36 -- slots 1 to 9 are the hotbar
 local WORN = 40 -- 37 to 40: helmet, chestplate, leggings, boots
 local SLOTS = 42 -- 41 and 42: the two tools equipped
--- G as well as Tab: Cubiq 0.18 takes no key after Tab until Esc. The screens say G until that is fixed.
+-- Tab changes tools, and so does G, which the screens said while Cubiq 0.18 lost every key after Tab.
 local KEYS = { primary = "MouseLeft", key0 = { "R", "0" }, own_menu = true, controls = { dev = "F3", tool = { "Tab", "G" }, away = "X", suit = "F", trees = "T", class = "V" } }
 -- On a controller LB changes the tool, RB the thing on the bar, RS and Back are the suit's F and R.
 if game.set_pad then -- (engine 0.17 and newer)
@@ -2633,7 +2633,7 @@ function use_hall(p, id)
         sound.to(p, "sk_paladin_5", 0.3)
         require("flair").effect("holy_aura", game.entity(p).pos)
         kit.message(p, c.name .. ": " .. c.label, 3)
-        hint(p, "1 to 5: skills     Left click: strike" .. (if c.new then "     Right click: slam     V: choose the elements" else "") .. "     G: your other tool     X: bare hands     Point at the skills in the inventory (E) to read them", 9)
+        hint(p, "1 to 5: skills     Left click: strike" .. (if c.new then "     Right click: slam     V: choose the elements" else "") .. "     Tab: your other tool     X: bare hands     Point at the skills in the inventory (E) to read them", 9)
         return true
     end
     return false
@@ -4197,7 +4197,7 @@ function enter_world(p, hero, first)
         end
         guide.start(p)
         if title.settings(p).tips then
-            hint(p, "Hold left click: mine     Right click: place or use     E: inventory     1-9 or wheel: pick     G: change tool", 14)
+            hint(p, "Hold left click: mine     Right click: place or use     E: inventory     1-9 or wheel: pick     Tab: change tool", 14)
         end
         if starts_over then
             hint(p, "Levels are gone and everyone starts over: grow your trees and win the suits from the bosses. Press T.", 14)
