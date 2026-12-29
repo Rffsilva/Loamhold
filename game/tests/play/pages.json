@@ -21,24 +21,11 @@
       "ticks": 56
     },
     {
-      "ticks": 2,
+      "ticks": 16,
       "inputs": [
         {
           "bot": "ana",
-          "controls": {
-            "menu": true
-          }
-        }
-      ]
-    },
-    {
-      "ticks": 2,
-      "inputs": [
-        {
-          "bot": "ana",
-          "controls": {
-            "menu": false
-          }
+          "act": "menu"
         }
       ]
     },
