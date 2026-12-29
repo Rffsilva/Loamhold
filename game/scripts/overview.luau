@@ -730,7 +730,11 @@ local function actions(v)
         end
         local up = town.up_cost(t, b)
         if up and not b.grow then
-            table.insert(out, { do_ = "up", icon = "t_up", tip = "Upgrade to level " .. b.level + 1 .. ": " .. town.cost_text(up) .. "\n" .. town.up_brings(b) .. (if town.up_short(t, b) then "\n" .. town.up_short(t, b) else ""), dim = not b.done or town.up_short(t, b) ~= nil })
+            local tiers = def.tiers
+            table.insert(out, { do_ = "up", icon = "t_up", tip = (if tiers then town.called(t, b.kind, math.max(b.level + 1, town.tier(t))) else "Upgrade to level " .. b.level + 1) .. ": " .. town.cost_text(up) .. (if b.kind == "wall" then " a metre" else "") .. "\n" .. town.up_brings(b) .. (if town.up_short(t, b) then "\n" .. town.up_short(t, b) else ""), dim = not b.done or town.up_short(t, b) ~= nil })
+        end
+        if def.tiers and town.tier(t) > 1 then
+            table.insert(out, { do_ = "upall", icon = "t_wall", tip = "Better walls everywhere\nEvery wall, gate and tower as this age builds them, as far as the goods last", dim = b.level >= town.tier(t) })
         end
         if def.army or def.staff then
             local n = b.want or b.army
@@ -761,7 +765,7 @@ local function actions(v)
                 table.insert(out, { do_ = "goto", arg = one, icon = def.icon, dim = true, tip = def.name .. ": you have it\nA town has one of each workplace. Click to go there: upgrade it, or set how many work there" })
                 continue
             end
-            table.insert(out, { do_ = "place", arg = kind, icon = def.icon, tip = def.name .. ": " .. town.cost_text(town.price(t, kind)) .. (if kind == "wall" then " a metre" else "") .. "\n" .. def.about .. (if def.land then "\nWith " .. string.lower(town.TREATS[def.makes].name) .. ", " .. town.TREATS[def.makes].does else "") .. (if town.locked(t, kind) then "\n" .. town.locked(t, kind) else ""), dim = town.locked(t, kind) ~= nil or not town.can_pay(t, town.price(t, kind)), on = v.place == kind })
+            table.insert(out, { do_ = "place", arg = kind, icon = def.icon, tip = town.called(t, kind) .. ": " .. town.cost_text(town.price(t, kind)) .. (if kind == "wall" then " a metre" else "") .. "\n" .. def.about .. (if def.land then "\nWith " .. string.lower(town.TREATS[def.makes].name) .. ", " .. town.TREATS[def.makes].does else "") .. (if town.locked(t, kind) then "\n" .. town.locked(t, kind) else ""), dim = town.locked(t, kind) ~= nil or not town.can_pay(t, town.price(t, kind)), on = v.place == kind })
         end
         if #v.units > 0 then
             local free = waiting(v)
@@ -805,7 +809,7 @@ local function next_step(t)
         return idle .. " villagers have no work: build or upgrade a workplace, or press the dot and right click a tree"
     elseif posts > 0 and idle == 0 and town.heads(t, "villager") < town.homes(t) then
         return "Work for " .. posts .. (if posts == 1 then " more villager" else " more villagers") .. ": hire them at the town center"
-    elseif town.heads(t, "villager") >= town.homes(t) and town.homes(t) < 40 then
+    elseif town.heads(t, "villager") >= town.homes(t) and town.homes(t) < 80 then
         return "No room for more people: build or upgrade houses. Close to workplaces they make them faster"
     end
     for _, res in town.KINDS do
@@ -887,7 +891,7 @@ local function info(v)
         else
             line = def.about
         end
-        return def.name .. (if def.grows then ", level " .. b.level else "") .. "   " .. math.ceil(b.hp) .. " / " .. b.max, line
+        return town.called(t, b.kind, b.level) .. (if def.grows then ", level " .. b.level else "") .. "   " .. math.ceil(b.hp) .. " / " .. b.max, line
     elseif #v.units == 1 then
         local u = v.units[1]
         return u.def.name .. "   " .. math.ceil(health.get(u.id)) .. " / " .. u.def.hp, "Is " .. doing(u) .. (if u.carry and u.carry.n > 0 then ", carries " .. u.carry.n .. " " .. town.good(u.carry.res) else "")
@@ -1631,6 +1635,9 @@ local function use(v, a, sure)
         end
     elseif a.do_ == "less" or a.do_ == "more" then
         why = town.set_staff(v.t, v.build, if a.do_ == "less" then -1 else 1)
+    elseif a.do_ == "upall" then
+        local n, all, why = town.up_all(t)
+        say(v.p, if all == 0 then "They are all as good as this age builds them" elseif n == all then "Builders make all " .. n .. " of them better" else n .. " of " .. all .. " begun. " .. (why or ""))
     elseif a.do_ == "up" then
         why = town.upgrade(v.t, v.build)
     elseif a.do_ == "age" then

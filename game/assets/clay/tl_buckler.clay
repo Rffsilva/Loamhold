@@ -1,0 +1,7 @@
+model tl_buckler "a militia shield of planks"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color wood #a0703c
+color rim #c73a3a
+box at=0,0,0.03 size=0.4,0.4,0.05 color=wood
+box at=0,0,0.06 size=0.4,0.1,0.02 color=rim
+box at=0,0,0.06 size=0.1,0.4,0.02 color=rim

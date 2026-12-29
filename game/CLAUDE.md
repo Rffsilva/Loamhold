@@ -163,9 +163,11 @@ things follow these rules.
 - Room in the stores is the limit on what a town makes: goods come in through `T.room`.
 - Everything is shared by everyone in the world. `towns` is by `t.name` (the founder's name, with a number from the second
   town on), `t.p` is nil while they are away: use `T.of(p)` (the nearest), `T.own(p)` (a list), `T.rank(id)` and `T.tell(t, text)`, never `t.p` alone.
-- A barracks or range has `army` in `B`: beds, and `b.army` is how many the players want. `T.recruit` keeps
-  the town at that; soldiers and villagers are counted apart (`T.heads(t, kind)`).
-- Raids: `T.raiders` says how many come (nights, people, buildings, goods, friends near). With someone near,
+- A barracks or range has a `line` (`T.LINES`, from the weakest kind) and `army` in `B`: beds, and `b.army` is how many the players want. `T.recruit` keeps
+  the town at that with the best kind it can pay for (`T.best`), and swaps weaker ones; `T.heads(t, line)` counts a line. New kinds go at the end of `ROLES`. Looks: `rig`, `tool`, `wear` in `U`; soldiers and villagers are counted apart (`T.heads(t, kind)`).
+- Walls, gates and towers have `tiers` in `B` instead of a cost: `b.level` is 1 wood, 2 half stone, 3 stone, `T.tier(t)` what the age builds,
+  `T.up_all` raises them all. `T.BROUGHT` goods (iron, starstone) only come from players.
+- Raids: `T.might` is how strong each raider is by age; `T.raiders` says how many come (nights, people, buildings, goods, friends near). With someone near,
   raid.luau plays it: raiders steal with `T.steal`. Otherwise `T.raid_unseen` works it out, also in
   `T.while_away`. Keep the floors (`SAFE`, 3 villagers, no building falls): a town must be able to come back.
 - Each land has a treat (`TREATS`, `LANDS`) and one building with `land` in `B`. A treat does its work while

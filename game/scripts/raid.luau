@@ -54,7 +54,7 @@ kit.on("death", function(id)
         end
         if w.bag then
             town.recover(w.t, w.bag.res, w.bag.n)
-            town.tell(w.t, "Taken back: " .. w.bag.n .. " " .. w.bag.res)
+            town.tell(w.t, "Taken back: " .. w.bag.n .. " " .. town.good(w.bag.res))
         end
         over(w)
     end
@@ -93,7 +93,7 @@ local function grab(w, e)
         local res, n = town.steal(w.t, GRAB)
         if n > 0 then
             w.bag = { res = res, n = n }
-            game.attach(w.id, if e.kind == "rattler" then "torso" else "body", "ld_" .. res, { offset = { x = -0.3, y = 0.3, z = 0 } })
+            game.attach(w.id, if e.kind == "rattler" then "torso" else "body", town.load_model(res), { offset = { x = -0.3, y = 0.3, z = 0 } })
         end
     end
     town.alarm(w.t, "Raiders are in your warehouse!")
@@ -191,13 +191,13 @@ local function think(w, now)
             w.clip = nil
             if far then
                 w.stay = now + foes.SHOT
-                foes.draw(w.id, prey.id, { speed = 22, gravity = 4, damage = 6, sound = "bow_shot" })
+                foes.draw(w.id, prey.id, { speed = 22, gravity = 4, damage = 6 * w.might, sound = "bow_shot" })
             else
                 w.stay = now + 0.6
                 foes.blow(w.id, "attack", 0.6, 0.35, function(at)
                     local o = foes.still(at, prey.id, 2.1)
                     if o then
-                        game.damage(prey.id, 6, w.id)
+                        game.damage(prey.id, 6 * w.might, w.id)
                         sound.at("tool_hit", o.pos, 0.3)
                         game.effect("hit", { x = o.pos.x, y = o.pos.y + 1, z = o.pos.z })
                     end
@@ -223,7 +223,7 @@ local function think(w, now)
                     if town.B[b.kind].store and b.done and not b.gone and town.rich(t) then
                         grab(w, at)
                     else
-                        town.hurt(b, 9, at.pos)
+                        town.hurt(b, 9 * w.might, at.pos)
                     end
                 end)
             end
@@ -264,7 +264,7 @@ function R.raid(t, n, side)
     local home = t.builds[1]
     local m = town.middle_of(home)
     side = side or open_side(t)
-    local made = 0
+    local made, might = 0, town.might(t)
     local group = { t = t, took = {}, left = 0, fell = 0, n = 0 }
     for try = 1, n * 8 do
         if made >= n then
@@ -278,9 +278,9 @@ function R.raid(t, n, side)
         local y = nodes.ground(x, z)
         if y and y >= 1 and not town.building_at(x, z) and walk.height(math.floor(x), math.floor(z)) then
             local roll = game.random()
-            local id = host.spawn_foe(if roll < 0.7 then "gloomling" else "rattler", { x = x, y = y + 0.05, z = z }, false, 1, { raid = true, busy_until = ASLEEP * 2 })
+            local id = host.spawn_foe(if roll < 0.7 then "gloomling" else "rattler", { x = x, y = y + 0.05, z = z }, false, might, { raid = true, busy_until = ASLEEP * 2 })
             if id then
-                all[id] = { id = id, t = t, next = 0, group = group }
+                all[id] = { id = id, t = t, next = 0, group = group, might = might }
                 made += 1
                 group.left, group.n = made, made
             end
@@ -299,7 +299,7 @@ end
 function R.one(t, kind, pos)
     local id = host.spawn_foe(kind, pos, false, 1, { raid = true, busy_until = ASLEEP * 2 })
     if id then
-        all[id] = { id = id, t = t, next = 0 }
+        all[id] = { id = id, t = t, next = 0, might = 1 }
     end
     return id
 end
