@@ -44080,3 +44080,68 @@ variation = 0.06
 [material.surface]
 relief = 1.0
 round = 1.0
+
+[[material]]
+id = 3887
+name = "tn_loco_0"
+description = "a colour of the model tn_loco"
+color = "#323c46"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3888
+name = "tn_loco_1"
+description = "a colour of the model tn_loco"
+color = "#824619"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3889
+name = "tn_loco_2"
+description = "a colour of the model tn_loco"
+color = "#be231e"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3890
+name = "tn_car_0"
+description = "a colour of the model tn_car"
+color = "#1e64be"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3891
+name = "tn_wagon_0"
+description = "a colour of the model tn_wagon"
+color = "#f0dca5"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0

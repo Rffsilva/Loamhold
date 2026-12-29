@@ -1,0 +1,30 @@
+model tn_loco "a small steam engine"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color iron #3a3f47
+color red #a8322c
+color gold #e0b040
+color wood #7a4e2a
+box at=0,0.42,0 size=3.0,0.22,1.3 color=iron
+box at=0.5,0.92,0 size=1.8,0.84,0.9 color=red
+box at=0.5,1.3,0 size=1.8,0.2,0.6 color=red
+box at=1.42,0.92,0 size=0.1,0.7,0.76 color=iron
+box at=0.1,0.95,0 size=0.1,0.96,1.0 color=gold
+box at=1.0,0.95,0 size=0.1,0.96,1.0 color=gold
+box at=1.05,1.75,0 size=0.34,0.8,0.34 color=iron
+box at=1.05,2.2,0 size=0.5,0.18,0.5 color=gold
+box at=0.35,1.52,0 size=0.3,0.3,0.3 color=gold
+box at=-0.95,0.9,0 size=1.0,0.8,1.3 color=wood
+box at=-1.38,1.6,0.56 size=0.14,0.8,0.14 color=wood
+box at=-1.38,1.6,-0.56 size=0.14,0.8,0.14 color=wood
+box at=-0.55,1.6,0.56 size=0.14,0.8,0.14 color=wood
+box at=-0.55,1.6,-0.56 size=0.14,0.8,0.14 color=wood
+box at=-0.95,2.05,0 size=1.3,0.14,1.5 color=red
+box at=1.62,0.3,0 size=0.3,0.3,1.2 color=gold
+box at=0.95,0.27,0.6 size=0.54,0.54,0.12 color=iron
+box at=0.95,0.27,-0.6 size=0.54,0.54,0.12 color=iron
+box at=0.1,0.27,0.6 size=0.54,0.54,0.12 color=iron
+box at=0.1,0.27,-0.6 size=0.54,0.54,0.12 color=iron
+box at=-0.95,0.3,0.6 size=0.6,0.6,0.12 color=iron
+box at=-0.95,0.3,-0.6 size=0.6,0.6,0.12 color=iron
+box at=0.1,0.3,0.68 size=2.2,0.08,0.06 color=gold
+box at=0.1,0.3,-0.68 size=2.2,0.08,0.06 color=gold

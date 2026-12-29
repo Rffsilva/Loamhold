@@ -175,7 +175,7 @@ town center).
 |---|---|---|
 | Settlement | | House, farm, woodcutter camp, warehouse, market |
 | Village | 2 houses, a farm, a woodcutter camp, 8 villagers; 300 wheat, 250 wood | Mill, sawmill, quarry, gold mine, barracks (militia), archery range (slingers), well, wooden walls, gates and towers; level 2 |
-| Town | A mill, a sawmill, a quarry, 16 villagers; 300 wheat, 100 flour, 120 planks, 250 stone | Bakery, coal pit, the land's own building; swordsmen, archers, a stable; walls half of stone |
+| Town | A mill, a sawmill, a quarry, 16 villagers; 300 wheat, 100 flour, 120 planks, 250 stone | Bakery, coal pit, the land's own building; swordsmen, archers, a stable, a station; walls half of stone |
 | City | A bakery, a coal pit, a barracks, 26 villagers; 150 bread, 250 planks, 500 stone, 300 gold | Smithy; knights, crossbowmen, lancers; stone walls; level 3 |
 
 ### Levels and neighbours
@@ -194,6 +194,10 @@ town center).
   you need more warehouses first. Everyone who comes within 40 m has its gift for 2 hours, also after a fall: the Harvest Crown (plains)
   heals slowly, the World Tree (forest) makes you run faster, the Sky Stair (mountains) softens blows, the Sun Pyramid (desert) makes you
   hit harder, the Frost Star (snow) makes you jump higher. Visit them all before a big fight.
+- Trains: build a station in two towns (Town age, 120 planks and 120 stone each), choose one from above and click the rails. The line finds
+  its own way over hills and water, for 1 plank and 1 stone a metre, at most 900 m; a station has room for 4 lines. On the same panel you
+  set what the town sends: each click on a good changes how much of it stays. A train takes 120 of all goods together. Its treat goes from
+  the start, down to 100. Press E at the carriage to ride along, and E again to get off. Trains stop while nobody is in the world.
 - Rich ground: yellow rings show it while you place a farm, woodcutter camp, quarry or coal pit. A workplace on it is 25% faster.
 - At level 3 a workplace becomes one of two things: a larger crew (12 villagers), or masters: 8 villagers who are 35% faster. At a camp, farm or
   quarry the masters are 15% faster and also bring planks, flour or coal. The choice stays.

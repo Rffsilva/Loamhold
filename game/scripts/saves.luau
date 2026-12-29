@@ -159,7 +159,7 @@ local function keys(fn)
         "won_harrow", "won_bramble", "won_crag", "won_dune", "won_rime", "won_heart",
         "tr_start", "tr_suits", "tr_seen", "tr_fighter", "tr_crafter", "tr_builder", "tr_explorer",
         "tl_plains", "tl_forest", "tl_mountains", "tl_desert", "tl_tundra", "tl_heart",
-        "city_harrowgate", "city_rootholm", "city_cinderforge", "city_sunspire", "city_frostport",
+        "gifts", "tg", "city_harrowgate", "city_rootholm", "city_cinderforge", "city_sunspire", "city_frostport",
     } do
         fn(k)
     end
@@ -168,13 +168,13 @@ local function keys(fn)
             fn(k)
         end
     end
-    for name, n in { w = 400, tv = 11, tb = 28, tu = 4, tf = 6, tx = 1, tr = 16 } do
+    for name, n in { w = 400, tv = 11, tb = 28, tu = 4, tf = 6, tx = 1, tr = 16, tk = 4 } do
         for i = 1, n do
             fn(name .. i)
         end
     end
     for slot = 2, 5 do -- the second to fifth town
-        for name, n in { tv = 11, tb = 28, tu = 4, tf = 6, tx = 1, tr = 16 } do
+        for name, n in { tv = 11, tb = 28, tu = 4, tf = 6, tx = 1, tr = 16, tk = 4 } do
             for i = 1, n do
                 fn("c" .. slot .. "_" .. name .. i)
             end
@@ -182,6 +182,7 @@ local function keys(fn)
         fn("c" .. slot .. "_town")
         fn("c" .. slot .. "_ts")
         fn("c" .. slot .. "_ta")
+        fn("c" .. slot .. "_tg")
     end
 end
 

@@ -1524,6 +1524,34 @@ show_if = "ta22"
 click = true
 
 [[elements]]
+id = "ta23"
+kind = "slot"
+anchor = "bottom"
+offset = [704.0, -66.0]
+size = [66.0, 66.0]
+font = 20.0
+color = "#FFFFFF"
+background = "#3A3A44FF"
+value = "ta23"
+max = "100"
+show_if = "ta23"
+click = true
+
+[[elements]]
+id = "ta24"
+kind = "slot"
+anchor = "bottom"
+offset = [776.0, -66.0]
+size = [66.0, 66.0]
+font = 20.0
+color = "#FFFFFF"
+background = "#3A3A44FF"
+value = "ta24"
+max = "100"
+show_if = "ta24"
+click = true
+
+[[elements]]
 id = "tmb"
 kind = "panel"
 anchor = "top"

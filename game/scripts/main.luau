@@ -29,6 +29,7 @@ local overview = require("overview")
 local raid = require("raid")
 local events = require("events")
 local wonders = require("wonders")
+local trains = require("trains")
 local horses = require("horses")
 local bosses = require("bosses")
 local gear = require("gear")
@@ -3182,6 +3183,8 @@ game.on("action", function(p, which, aim, eye)
         elseif at and at.kind == "work_post" then
             lend_hand(p, at.pos)
             return
+        elseif which == "interact" and trains.ride(p, hit) then
+            return
         end
         if hit and not hit.id then
             local x, y, z = cells_of(hit)
@@ -3818,6 +3821,11 @@ horses.setup({
     end,
     did = function(p, pos)
         trees.did(p, "builder", "bred", 1, 10, pos)
+    end,
+})
+trains.setup({
+    note = function(p, text, seconds)
+        hint(p, text .. ".", seconds)
     end,
 })
 raid.setup({

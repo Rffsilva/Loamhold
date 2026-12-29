@@ -31,6 +31,7 @@ local combat = require("combat")
 local nodes = require("nodes")
 local town = require("town")
 local events = require("events")
+local trains = require("trains")
 local walk = require("walk")
 local raid = require("raid")
 local O = {}
@@ -62,7 +63,7 @@ local PAN = { -- control -> name, keys, how far forward and right
     inventory = { "right", { "D", "Right" }, 0, 1 },
 }
 local HOTKEYS = { "Z", "X", "C", "V", "B", "N", "M", "J", "K", "L", "O", "P", "I", "U" } -- of the slots in the panel
-local SLOTS = 22 -- the last ones have no key
+local SLOTS = 24 -- the last ones have no key
 local OTHER = {
     { "cancel", { "Escape" } }, { "turn_left", { "Q" } }, { "turn_right", { "R" } }, { "look", { "Space" } }, { "home", { "H" } }, { "idle", { "Period", "Tab" } },
     { "soldiers", { "F" } }, { "workers", { "G" } }, { "raze", { "Delete", "Backspace" } }, { "help", { "F1" } },
@@ -765,6 +766,20 @@ local function actions(v)
             local res = def.makes
             table.insert(out, { do_ = "push", arg = res, icon = "t_push", tip = "Work harder on " .. town.good(res) .. ": " .. town.PUSH.food .. " wheat\nHalf as much again for " .. town.PUSH.seconds // 60 .. " minutes, from everyone who makes it. One good at a time", dim = t.stock.food < town.PUSH.food, on = town.pushed(t, res) })
         end
+        if b.kind == "station" and b.done then
+            for _, o in town.towns do -- a line to each other town, then what goes on the trains
+                if o ~= t and #out < 5 and not o.loading then
+                    local far, line = trains.metres(t, o), trains.linked(t, o)
+                    table.insert(out, { do_ = "line", arg = o, icon = "t_rails", on = line ~= nil, dim = not far and not line, tip = "Line to the " .. string.lower(town.title(o)) .. "\n" .. (if line then line.long .. " m, a train goes back and forth" elseif not far then "It has no station yet" else "About " .. far .. " m of rails: " .. town.cost_text(trains.COST, far) .. "\nThe rails find their own way") })
+                end
+            end
+            for _, res in trains.goods() do
+                if #out < SLOTS - 1 then
+                    local keep = trains.sends(t)[res]
+                    table.insert(out, { do_ = "send", arg = res, icon = ({ food = "wheat", wood = "log", fish = "smoked_fish", iron = "ingot" })[res] or res, count = keep, on = keep ~= nil, tip = (if keep then "Sends " .. town.good(res) .. ", and keeps " .. keep else "Keeps all its " .. town.good(res)) .. "\nClick for another choice. A train takes " .. trains.LOAD .. " of all goods together" })
+                end
+            end
+        end
         if def.store and b.done then
             table.insert(out, { do_ = "deposit", icon = "t_gift", tip = "Give the town what you carry\nLogs, stone, gold, wheat, meat, iron and starstone, treats from other towns" })
         end
@@ -911,6 +926,8 @@ local function info(v)
             if b.ore then
                 line = b.ore .. " gold left in the rocks. " .. line
             end
+        elseif b.kind == "station" then
+            line = trains.news(t) or "No line yet. Choose the town it goes to: the other one needs a station too"
         elseif b.kind == "house" then
             local _, bad, good = town.mood(t, b)
             local want = b.level < 3 and town.wants(t, b)
@@ -1713,6 +1730,10 @@ local function use(v, a, sure)
         why = town.upgrade(v.t, v.build, a.arg)
     elseif a.do_ == "age" then
         why = town.advance(v.t)
+    elseif a.do_ == "line" then
+        why = trains.connect(p, v.t, a.arg)
+    elseif a.do_ == "send" then
+        trains.next_choice(v.t, a.arg)
     elseif a.do_ == "push" then
         why = town.push(v.t, a.arg)
     end

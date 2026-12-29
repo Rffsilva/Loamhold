@@ -152,6 +152,11 @@ function T.special(t)
     return l and l.makes
 end
 
+-- Is this close to something that is not the town's: a lair, a ruin, the hall?
+function T.avoid(x, z, r)
+    return host.avoid(x, z, r)
+end
+
 -- The wonder only this land has.
 function T.wonder(t)
     local land = T.land(t)
@@ -823,6 +828,26 @@ local B = {
             return l
         end,
     },
+    station = {
+        one = true, name = "Station", about = "Trains go from here to the stations of other towns, with the goods you let them take and with you", icon = "t_station", age = 3, size = 7, tall = 7, hp = 400, work = 60, cost = { planks = 120, stone = 120 },
+        plan = function()
+            local l = { { 0, -1, 0, 7, 0, 7, "lib_stone" } }
+            local function box(...)
+                table.insert(l, { ... })
+            end
+            for _, c in { { 0, 0 }, { 6, 0 }, { 0, 6 }, { 6, 6 } } do
+                box(c[1], 0, c[2], c[1] + 1, 0.5, c[2] + 1, "lib_stone_dark")
+                box(c[1] + 0.25, 0.5, c[2] + 0.25, c[1] + 0.75, 4, c[2] + 0.75, "lib_bark")
+                box(c[1], 2.5, c[2], c[1] + 1, 3, c[2] + 1, "lantern_light")
+            end
+            box(-0.5, 4, -0.5, 7.5, 4.25, 7.5, "lib_wood_dark")
+            box(0, 4.25, 0, 7, 4.75, 7, "su_blue")
+            box(1, 4.75, 1, 6, 5.25, 6, "su_blue")
+            box(2, 5.25, 2, 5, 5.75, 5, "su_blue")
+            box(3, 5.75, 3, 4, 6.75, 4, "lib_white")
+            return l
+        end,
+    },
     -- the wonders: one for each land, for a great city (what they give is in wonders.luau)
     crown = wonder("Harvest Crown", "plains", "Whoever comes by heals slowly for 2 hours", function(box)
         steps(box, { { 0, "lib_stone" }, { 1.5, "crop_green" }, { 3, "lib_stone" } })
@@ -929,8 +954,8 @@ local B = {
     } },
 }
 T.B = B
-T.BUILD = { "house", "farm", "camp", "store", "market", "mill", "sawmill", "quarry", "goldmine", "range", "barracks", "wall", "gate", "tower", "bakery", "coalpit", "stable", "smithy", "road", "well" } -- by age
-local NUMBERED = { "center", "house", "store", "farm", "barracks", "range", "tower", "wall", "gate", "camp", "quarry", "coalpit", "kitchen", "coffee", "tea", "dates", "smokehouse", "goldmine", "mill", "sawmill", "bakery", "smithy", "market", "stable", "well", "crown", "worldtree", "skystair", "sunstep", "froststar" } -- only add at the end
+T.BUILD = { "house", "farm", "camp", "store", "market", "mill", "sawmill", "quarry", "goldmine", "range", "barracks", "wall", "gate", "tower", "bakery", "coalpit", "stable", "smithy", "road", "well", "station" } -- by age
+local NUMBERED = { "center", "house", "store", "farm", "barracks", "range", "tower", "wall", "gate", "camp", "quarry", "coalpit", "kitchen", "coffee", "tea", "dates", "smokehouse", "goldmine", "mill", "sawmill", "bakery", "smithy", "market", "stable", "well", "crown", "worldtree", "skystair", "sunstep", "froststar", "station" } -- only add at the end
 local NUMBER = {}
 for i, k in NUMBERED do
     NUMBER[k] = i
@@ -3968,6 +3993,7 @@ local function write(t, set)
     end
     save_list(set, "tb", list, 23, 28)
     roads.write(t, set)
+    T.trains.write(t, set)
     list = {}
     for _, u in t.units do
         local e = game.entity(u.id)
@@ -4112,6 +4138,9 @@ local function restore(founder, slot, p, get, away)
             end
         end
     end)
+    table.insert(t.steps, function()
+        T.trains.read(t, get)
+    end)
     table.remove(t.steps, 1)()
     return t
 end
@@ -4236,6 +4265,7 @@ end
 
 local function drop(t)
     roads.clear(t)
+    T.trains.drop(t)
     for _, u in t.units do
         if game.entity(u.id) then
             game.remove(u.id)

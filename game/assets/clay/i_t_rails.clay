@@ -1,0 +1,10 @@
+model i_t_rails "a piece of railway"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color iron #c4ccd4
+color wood #8a5a30
+box at=0,0.12,0 size=0.06,0.1,0.9 color=wood
+box at=0,0.36,0 size=0.06,0.1,0.9 color=wood
+box at=0,0.6,0 size=0.06,0.1,0.9 color=wood
+box at=0,0.84,0 size=0.06,0.1,0.9 color=wood
+box at=0.05,0.48,0.26 size=0.08,0.96,0.09 color=iron
+box at=0.05,0.48,-0.26 size=0.08,0.96,0.09 color=iron

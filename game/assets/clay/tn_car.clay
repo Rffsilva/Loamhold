@@ -1,0 +1,22 @@
+model tn_car "a carriage with benches"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color iron #3a3f47
+color blue #2f63a8
+color wood #a5733f
+color roof #e8e2d0
+box at=0,0.45,0 size=2.8,0.18,1.5 color=wood
+box at=0,0.75,0.72 size=2.8,0.5,0.08 color=blue
+box at=0,0.75,-0.72 size=2.8,0.5,0.08 color=blue
+box at=-0.35,0.72,0 size=0.35,0.36,1.2 color=wood
+box at=-1.25,0.72,0 size=0.35,0.36,1.2 color=wood
+box at=1.32,1.4,0.68 size=0.1,1.8,0.1 color=wood
+box at=1.32,1.4,-0.68 size=0.1,1.8,0.1 color=wood
+box at=-1.35,1.4,0.68 size=0.1,1.8,0.1 color=wood
+box at=-1.35,1.4,-0.68 size=0.1,1.8,0.1 color=wood
+box at=0,2.38,0 size=3.0,0.12,1.7 color=roof
+box at=-1.62,0.42,0 size=0.6,0.1,0.14 color=iron
+box at=1.62,0.42,0 size=0.6,0.1,0.14 color=iron
+box at=0.85,0.24,0.6 size=0.48,0.48,0.12 color=iron
+box at=0.85,0.24,-0.6 size=0.48,0.48,0.12 color=iron
+box at=-0.85,0.24,0.6 size=0.48,0.48,0.12 color=iron
+box at=-0.85,0.24,-0.6 size=0.48,0.48,0.12 color=iron
