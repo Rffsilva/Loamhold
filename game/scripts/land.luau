@@ -260,6 +260,7 @@ end
 ---------------------------------------------------------------- changing blocks
 
 M.on_cell = function(_x, _y, _z, _solid, _p) end -- set by main: the dead cities keep books
+M.on_gone = function(_t) end -- a thing (not a cube) was taken away, however it went
 
 -- Take a block (or a whole thing) away without dropping anything.
 function M.remove(p, x, y, z, into)
@@ -272,6 +273,7 @@ function M.remove(p, x, y, z, into)
         end
         M.lanterns[t], M.crops[t] = nil, nil
         t.gone = true
+        M.on_gone(t)
         clear(t.x, t.y, t.z, x2, y2, z2)
         remember(p, t.x, t.y, t.z, "air")
         M.on_cell(t.x, t.y, t.z, false, p)

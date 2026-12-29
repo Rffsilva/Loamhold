@@ -1,0 +1,56 @@
+glass map "The map: the land a player has seen, or a house map everyone draws on."
+look loam
+menu
+preview mp_title="Your map" mp_size="0.42 km² seen" mp_name="" mp_list=[{"t":"Good iron","d":"212 m NE"},{"t":"Quiet bay","d":"96 m S"}]
+preview mp_land1=[{"x":-60,"y":-40,"w":360,"h":240,"c":"#8DAA56"},{"x":160,"y":20,"w":80,"h":300,"c":"#567F49"},{"x":-60,"y":120,"w":360,"h":80,"c":"#5C93AD"}]
+preview mp_marks=[{"x":-150,"y":-60,"i":"castle-turret","c":"#F2C75C","t":"Plains town"},{"x":60,"y":-90,"i":"map-pin","c":"#FFD9A0","t":"Good iron"},{"x":150,"y":60,"i":"ghost","c":"#D9A6FF","t":"Your after-image"},{"x":0,"y":0,"i":"arrow-up","c":"#FFFFFF","t":""}]
+
+veil fill=deep/55
+panel at=center w=1520 gap=14
+  row along=apart w=full across=middle
+    row gap=24 across=middle
+      heading "{mp_title}"
+      small "{mp_size}" color=ink
+      small "{mp_who}" color=accent if=mp_who
+    button close "Back" icon=arrow-left .quiet first key="Esc" w=230
+  row gap=24 w=full across=start
+    stack w=1008 h=720 fill=#2B2019 corner=round,4 line=3,#8A6A48
+      shape each=mp_land1 at=center x={it.x} y={it.y} w={it.w} h={it.h} fill={it.c}
+      shape each=mp_land2 at=center x={it.x} y={it.y} w={it.w} h={it.h} fill={it.c}
+      shape each=mp_land3 at=center x={it.x} y={it.y} w={it.w} h={it.h} fill={it.c}
+      shape each=mp_land4 at=center x={it.x} y={it.y} w={it.w} h={it.h} fill={it.c}
+      shape each=mp_land5 at=center x={it.x} y={it.y} w={it.w} h={it.h} fill={it.c}
+      shape each=mp_land6 at=center x={it.x} y={it.y} w={it.w} h={it.h} fill={it.c}
+      shape each=mp_land7 at=center x={it.x} y={it.y} w={it.w} h={it.h} fill={it.c}
+      shape each=mp_land8 at=center x={it.x} y={it.y} w={it.w} h={it.h} fill={it.c}
+      shape at=center w=1016 h=728 fill=#00000000 corner=round,4 line=4,#8A6A48
+      stack each=mp_marks at=center x={it.x} y={it.y} w=38 h=38
+        shape at=center w=38 h=38 fill=#1A110B/85 corner=round,19 line=2,{it.c}
+        icon "{it.i}" at=center color={it.c} readable=no icon_size=24
+      text "{it.t}" each=mp_marks at=center x={it.x} y={it.y} size=20 color=#FFF6E0 readable=no outline=4,#1A110B shift=0,31
+      text "N" at=top_left x=16 y=10 size=26 color=#FFF6E0 readable=no outline=4,#1A110B
+      button mp_n "" icon=caret-up .quiet at=top x=0 y=6 w=72 h=44 pad=0
+      button mp_s "" icon=caret-down .quiet at=bottom x=0 y=-6 w=72 h=44 pad=0
+      button mp_w "" icon=caret-left .quiet at=left x=6 y=0 w=44 h=72 pad=0
+      button mp_e "" icon=caret-right .quiet at=right x=-6 y=0 w=44 h=72 pad=0
+      row gap=6 at=bottom_right x=-6 y=-6
+        button mp_me "" icon=crosshair .quiet w=52 h=44 pad=0
+        button mp_out "" icon=minus .quiet w=52 h=44 pad=0
+        button mp_in "" icon=plus .quiet w=52 h=44 pad=0
+    col gap=10 grow=1 across=fill
+      button mp_add "Add what I know" icon=pencil-simple .primary min_h=60 if=mp_house
+      text "{mp_note}" size=22 color=accent if=mp_note
+      col gap=8 w=full across=fill if=!mp_house&!mp_full
+        input mp_name "{mp_name}" hint="Name of this place" letters=24 w=full
+        button mp_mark "Mark where I stand" icon=map-pin .primary min_h=52
+      label "Marks"
+      small "Mark a mine, a good view, a place to come back to." if=mp_none&!mp_house
+      small "Marks on your own map come along when you add what you know." if=mp_none&mp_house
+      col gap=4 w=full across=fill
+        row gap=4 w=full each=mp_list
+          button mp_go text=left grow=1 min_h=38 h=38 pad=12,2
+            row along=apart across=middle w=full
+              text "{it.t}" size=21
+              small "{it.d}" size=20
+          button mp_del "" icon=trash .quiet w=46 min_h=38 h=38 pad=0 icon_size=20 if=!mp_house
+      small "{mp_more}" if=mp_more

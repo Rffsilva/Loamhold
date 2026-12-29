@@ -1,0 +1,45 @@
+format = 1
+model = "eeb4887e947ada6bd27c464b3eb9e756"
+size = [
+    16,
+    16,
+    8,
+]
+solid = 494
+description = "The house map as it stands, its face to who put it up"
+source = "built from 14 shape(s)"
+created = "2026-12-29T19:35:09Z"
+materials = [
+    [
+    1991,
+    176,
+],
+    [
+    1990,
+    100,
+],
+    [
+    272,
+    81,
+],
+    [
+    260,
+    64,
+],
+    [
+    262,
+    36,
+],
+    [
+    268,
+    20,
+],
+    [
+    306,
+    13,
+],
+    [
+    293,
+    4,
+],
+]

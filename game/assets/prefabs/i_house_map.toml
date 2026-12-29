@@ -1,0 +1,45 @@
+format = 1
+model = "e45dec8b11820ee197c7c536dc35a7ab"
+size = [
+    16,
+    16,
+    8,
+]
+solid = 494
+description = "Loamhold's own house map: a map of the land on a stand"
+source = "built from 14 shape(s)"
+created = "2026-12-29T19:35:09Z"
+materials = [
+    [
+    1991,
+    176,
+],
+    [
+    1990,
+    100,
+],
+    [
+    272,
+    81,
+],
+    [
+    260,
+    64,
+],
+    [
+    262,
+    36,
+],
+    [
+    268,
+    20,
+],
+    [
+    306,
+    13,
+],
+    [
+    293,
+    4,
+],
+]
