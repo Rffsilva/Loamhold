@@ -1464,7 +1464,7 @@ game.every(1, function()
         end
         local gate, tearing = void.near(q.pos)
         if gate then
-            text = (if tearing then "The air is tearing " else "Void gate ") .. (heading(q.pos, gate.pos) or "right here") .. "   " .. text
+            text = (if tearing then "The air is tearing " elseif gate.rift then "Old rift " else "Void gate ") .. (heading(q.pos, gate.pos) or "right here") .. "   " .. text
         end
         local oaths = hall and not saves.data(q.id, "oath") and heading(q.pos, hall.pos)
         if oaths then
@@ -1835,34 +1835,6 @@ end
 
 local FOES = { "gloomling", "rattler", "puffcap" }
 
--- Below ground they still come by themselves; above it the void's gates do that (void.luau).
-game.every(7, function()
-    local total = 0
-    for _, kind in FOES do
-        total += #game.entities(kind)
-    end
-    if total >= 14 then
-        return
-    end
-    for _, q in kit.players() do
-        local deep = under_ground(q.pos)
-        local s = st(q.id)
-        if not worlds.hard().calm and not city.at(q.pos.x, q.pos.z, 12) and deep and not s.menu and not health.is_dead(q.id) and not s.restoring then
-            local close = 0
-            for _, kind in FOES do
-                close += #game.near(q.pos, 35, kind)
-            end
-            if close < 2 then
-                local at = spot_near(q.pos, true, 6, 12)
-                if at then
-                    local r = game.random()
-                    spawn_foe(if r < 0.5 then "gloomling" elseif r < 0.8 then "rattler" else "puffcap", at)
-                end
-            end
-        end
-    end
-end)
-
 -- Creatures left far behind are let go.
 game.every(11, function()
     for _, kind in { "gloomling", "rattler", "puffcap", "animal" } do
@@ -2101,6 +2073,63 @@ do
                 end
             end
             return nil
+        end,
+        deep = function(q)
+            local top = ground_at(q.pos.x, q.pos.z)
+            return top ~= nil and top - q.pos.y > 8 and not worlds.hard().calm and not city.at(q.pos.x, q.pos.z, 12)
+        end,
+        -- On a cave's floor, round a corner if there is one: from a place near them on to another.
+        cave_spot = function(pos)
+            local seen = nil
+            for _ = 1, 4 do
+                local first = spot_near(pos, true, 6, 14)
+                local at = first and (spot_near(first, true, 6, 12) or first)
+                if at and kit.dist(at, pos) > 9 and (ground_at(at.x, at.z) or 0) - at.y > 5 then
+                    local up = game.raycast({ x = at.x, y = at.y + 0.2, z = at.z }, { x = 0, y = 1, z = 0 }, 2.7)
+                    for k = 0, 3 do -- room at its sides, too
+                        up = up or game.raycast({ x = at.x, y = at.y + 1.2, z = at.z }, { x = math.cos(k * math.pi / 2), y = 0, z = math.sin(k * math.pi / 2) }, 1.1)
+                    end
+                    local from = { x = pos.x, y = pos.y + 1.4, z = pos.z }
+                    local to = { x = at.x - from.x, y = at.y + 1.2 - from.y, z = at.z - from.z }
+                    local far = math.sqrt(to.x * to.x + to.y * to.y + to.z * to.z)
+                    if not up and game.raycast(from, { x = to.x / far, y = to.y / far, z = to.z / far }, far - 0.5) then
+                        return at
+                    elseif not up and far > 13 then
+                        seen = at
+                    end
+                end
+            end
+            return seen
+        end,
+        old = function(kind, pos)
+            return spawn_foe(kind, pos)
+        end,
+        -- Broken rifts are remembered by everyone who was in the world.
+        safe = function(pos)
+            for _, q in kit.players() do
+                for x, y, z in string.gmatch(worlds.inside(q.id) and saves.data(q.id, "rifts") or "", "(%-?%d+) (%-?%d+) (%-?%d+)") do
+                    if math.abs(tonumber(x) - pos.x) < 40 and math.abs(tonumber(z) - pos.z) < 40 and math.abs(tonumber(y) - pos.y) < 20 then
+                        return true
+                    end
+                end
+            end
+            return false
+        end,
+        made_safe = function(pos)
+            local mark = string.format("%d %d %d", math.floor(pos.x), math.floor(pos.y), math.floor(pos.z))
+            for _, q in kit.players() do
+                if worlds.inside(q.id) then
+                    local list = string.split(saves.data(q.id, "rifts") or "", ";")
+                    if list[1] == "" then
+                        list = {}
+                    end
+                    table.insert(list, mark)
+                    if #list > 60 then
+                        table.remove(list, 1)
+                    end
+                    saves.set_data(q.id, "rifts", table.concat(list, ";"))
+                end
+            end
         end,
         loose = function(pos, r)
             local list = {}

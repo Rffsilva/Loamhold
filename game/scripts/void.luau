@@ -24,6 +24,7 @@ local AWAY = 120 -- metres without anyone: the gate is let go
 local WORK = 38 -- how far from its gate a creature looks for things and people
 local LAST = 20 -- seconds a gate stays when all are beaten but it holds goods
 local MOST = 3 -- how many times bigger
+local RIFT = { hp = 110, scale = 0.7, near = 30, away = 60, most = 2 } -- an old, small gate in a cave
 
 -- kind -> what it is. Damage grows a little with the days.
 M.KINDS = {
@@ -41,7 +42,9 @@ combat.FOES.void_gate = true
 -- playing(p); fell(id, by): a creature or a gate was beaten; loose(pos, r): things that lie
 -- about, { id, pos }; pick(id): takes one up, its stack; ripe(pos, r): ripe crops, { key, pos };
 -- reap(key): its stack; snatch(p): a stack out of a bag, or nil; spill(stack, pos, push);
--- animal(species, pos); label(stack); spot(pos, least, most): a place for a gate; hint(p, text, s).
+-- old(kind, pos): one of the creatures that have lived below for long, its id; safe(pos): the
+-- rift of this cave was broken; made_safe(pos); deep(q): far enough below ground for one;
+-- cave_spot(pos): a place for a rift; animal(species, pos); label(stack); spot(pos, least, most): a place for a gate; hint(p, text, s).
 local host = {}
 function M.setup(h)
     host = h
@@ -90,12 +93,16 @@ function M.open(o)
     return g
 end
 
+local function in_front(g)
+    local a = math.rad(g.yaw)
+    local side = (game.random() - 0.5) * 0.9 * g.scale
+    return { x = g.pos.x + math.cos(a) * 0.7 - math.sin(a) * side, y = g.pos.y, z = g.pos.z + math.sin(a) * 0.7 + math.cos(a) * side }
+end
+
 -- What walks out of a gate.
 local function come_out(g, kind)
     local k = M.KINDS[kind]
-    local a = math.rad(g.yaw)
-    local side = (game.random() - 0.5) * 0.9 * g.scale
-    local pos = { x = g.pos.x + math.cos(a) * 0.7 - math.sin(a) * side, y = g.pos.y, z = g.pos.z + math.sin(a) * 0.7 + math.cos(a) * side }
+    local pos = in_front(g)
     local id = M.body(kind, pos, g.yaw, { hp = k.hp + 6 * g.n })
     if not id then
         return
@@ -164,6 +171,17 @@ function M.shut(g, how, by)
     end
     local open = g.state == "open"
     g.state = "shut"
+    if g.rift then
+        g.rift.took = if how == "gone" then g.took else nil -- it is found again as it was left
+        g.rift.gate = nil
+        for id in g.kin do
+            local e = how ~= "gone" and game.entity(id)
+            if e then
+                game.effect("poof", e.pos)
+                game.remove(id)
+            end
+        end
+    end
     local at = table.find(gates, g)
     if at then
         table.remove(gates, at)
@@ -210,7 +228,12 @@ function M.shut(g, how, by)
         end
         game.flare("lh_void_open", g.pos, { scale = g.scale, dir = { x = math.cos(a), y = 0, z = math.sin(a) } })
     end
-    if g.tame then
+    if g.rift and how == "broken" then
+        table.remove(M.rifts, table.find(M.rifts, g.rift))
+        host.made_safe(g.pos)
+        tell(g, "The old rift is broken. This cave is safe now.", 6)
+        return
+    elseif g.tame then
         return
     end
     if how == "full" then
@@ -233,7 +256,55 @@ function M.shut(g, how, by)
     end
 end
 
+-- An old rift goes on letting things out for as long as someone is near.
+local function rift_think(g, now)
+    local people, close = 0, false
+    for _, q in kit.players() do
+        if host.playing(q.id) and not health.is_dead(q.id) then
+            local d = kit.dist(q.pos, g.pos)
+            people += if d < RIFT.near then 1 else 0
+            close = close or d < RIFT.away
+        end
+    end
+    if not game.entity(g.id) or not close then
+        M.shut(g, "gone")
+        return
+    end
+    if people == 0 or now < g.next then
+        return
+    end
+    local n = 0
+    for id in g.kin do
+        if game.entity(id) then
+            n += 1
+        else
+            g.kin[id] = nil
+        end
+    end
+    for _, w in all do
+        n += if w.gate == g then 1 else 0
+    end
+    g.next = now + 9 + 5 * game.random()
+    if n < RIFT.most + people - 1 then
+        local roll = game.random()
+        if roll < 0.35 then
+            come_out(g, "void_thief")
+        else
+            local id = host.old(if roll < 0.65 then "gloomling" elseif roll < 0.85 then "rattler" else "puffcap", in_front(g))
+            if id then
+                g.kin[id] = true
+            end
+        end
+        pcall(game.play, g.id, "shake", { once = true })
+        sound.at("void_snatch", g.pos, 0.3)
+    end
+end
+
 local function gate_think(g, now)
+    if g.rift then
+        rift_think(g, now)
+        return
+    end
     local near = false
     for _, q in kit.players() do
         near = near or (host.playing(q.id) and kit.dist(q.pos, g.pos) < AWAY)
@@ -306,6 +377,56 @@ local function gate_think(g, now)
         end
     end
 end
+
+---------------------------------------------------------------- rifts in the caves
+
+M.rifts = {} -- { pos, yaw, took, gate }: those found so far in this world
+
+-- An old rift stands here from now on, until it is broken.
+function M.rift(pos, yaw)
+    local rift = { pos = pos, yaw = yaw }
+    table.insert(M.rifts, rift)
+    M.wake(rift)
+    return rift
+end
+
+-- Someone is near one: it is there to be seen.
+function M.wake(rift)
+    local g = {
+        pos = rift.pos, yaw = rift.yaw, scale = RIFT.scale, state = "open", out = {}, quota = 1e9, n = 0, took = rift.took or {},
+        next = game.time() + 5, hum = 0, rift = rift, kin = {},
+    }
+    g.id = game.spawn({
+        kind = "void_gate", name = "Old rift", pos = g.pos, yaw = g.yaw, rig = "void_gate", scale = g.scale,
+        size = { x = 1.1, y = 2.2, z = 1.1 }, props = { max_hp = RIFT.hp, hp = RIFT.hp },
+    })
+    pcall(game.play, g.id, "idle")
+    game.light(g.id, 9, { color = "#b45cff", strength = 2.5, flicker = 0.35, height = 1.2 })
+    rift.gate = g
+    table.insert(gates, g)
+end
+
+game.every(2, function()
+    for _, q in kit.players() do
+        if not host.playing(q.id) or health.is_dead(q.id) then
+            continue
+        end
+        local known = false
+        for _, rift in M.rifts do
+            local d = kit.dist(rift.pos, q.pos)
+            known = known or d < 45
+            if d < 40 and not rift.gate then
+                M.wake(rift)
+            end
+        end
+        if not known and host.deep(q) and not host.safe(q.pos) then
+            local at = host.cave_spot(q.pos)
+            if at then
+                M.rift(at, math.deg(math.atan2(q.pos.z - at.z, q.pos.x - at.x)))
+            end
+        end
+    end
+end)
 
 ---------------------------------------------------------------- thieves
 
@@ -418,7 +539,7 @@ local function through(w)
         end
         w.load = nil
         sound.at("void_snatch", g.pos, 0.6)
-        if #g.took < g.quota then -- and back for more
+        if #g.took < g.quota and not g.rift then -- and back for more
             table.insert(g.out, w.kind)
             g.next = math.max(g.next, game.time() + 3)
         end
@@ -433,7 +554,8 @@ local function homeward(w, e, speed, clip, now)
     if how == "stuck" then
         w.shut_in = w.shut_in or now
     end
-    if how == "there" or kit.dist(e.pos, w.gate.pos) < 1.4 or (w.shut_in and now > w.shut_in + 2) then
+    w.back = w.back or now
+    if how == "there" or kit.dist(e.pos, w.gate.pos) < 1.4 or (w.shut_in and now > w.shut_in + 2) or now > w.back + 25 then
         through(w)
     end
 end
@@ -673,7 +795,7 @@ function M.night(day, left)
         if host.outside(q) then
             local taken = false
             for _, g in gates do
-                taken = taken or kit.dist(g.pos, q.pos) < 90
+                taken = taken or (not g.rift and kit.dist(g.pos, q.pos) < 90)
             end
             local at = not taken and host.spot(q.pos, 17, 28)
             if at then
@@ -719,7 +841,7 @@ end
 
 function M.dawn()
     for _, g in table.clone(gates) do
-        if not g.tame then
+        if not g.tame and not g.rift then
             M.shut(g, "dawn")
         end
     end
@@ -731,6 +853,7 @@ function M.clear()
         M.shut(g, "gone")
     end
     table.clear(grown)
+    table.clear(M.rifts)
     plan = nil
 end
 
@@ -739,7 +862,7 @@ function M.near(pos)
     local best, found = 90, nil
     for _, g in gates do
         local d = kit.dist(g.pos, pos)
-        if d < best then
+        if d < best and (not g.rift or d < 40) then
             best, found = d, g
         end
     end
