@@ -14,6 +14,7 @@ down for ore, and get home before dark.
 | X | Bare hands, and back to the tool |
 | 1 to 9, wheel | Choose a thing on the bar; the number of a tool takes it in your hand |
 | 1 to 5, with a class weapon out | Its five skills |
+| V, with a mace out | Choose an element for each skill |
 | F, R | The suit you wear: its way of moving, and its one big move |
 | E | Inventory and crafting (Shift+click moves a stack quickly) |
 | T | The trees: your points, and what each boss asks |
@@ -360,7 +361,7 @@ stay with you. If everyone is down for six seconds the boss goes home
 and heals. After five minutes (seven for the Loam Heart) it rages and hits
 three times as hard. Beating one gives everyone there its trophy the first
 time (a crown, mantle, greaves or treads that turn blows aside, Rimefang, and
-Loamsong from the Loam Heart), and gold, starstone and glowshards every time.
+the core of the Loam from the Loam Heart, for the best mace), and gold, starstone and glowshards every time.
 
 In a world other than the first, the lairs and cities stand elsewhere: the
 top-right line shows the way.
@@ -465,7 +466,7 @@ The practice dummies cannot die; the bell calls three waves of creatures.
 | Hunter | Farwind | Deadeye Shot | Fan of Arrows | Frost Snare | Leap Away | Call of the Wild |
 | Rogue | Quiet Twins | Twin Fangs | Shadowstep | Vanish | Smoke Bomb | Storm of Knives |
 | Priest | Vesper | Whispered Pain | Renewal | Word of Warding | Night Terror | Starfire Lance |
-| Shaman | Skybreaker | Forked Lightning | Molten Burst | Spring Totem | Earthshaker | Spirit Wolf |
+| Shaman | Mace | Hurl Element | Call Element | Summon Totem | Imbue Weapon | Avatar of the Elements |
 | Mage | Everprism | Fireball | Frost Ring | Blink | Frost Barrier | Falling Star |
 | Warlock | Hollow Lantern | Creeping Blight | Ruin Bolt | Drink Life | Bind Imp | Night Gate |
 | Monk | Stillwater | Hundred Palms | Tumble | Low Sweep | Mountain Tea | Skyward Kick |
@@ -473,6 +474,29 @@ The practice dummies cannot die; the bell calls three waves of creatures.
 | Demon Hunter | Duskfangs | Glaive Toss | Ember Rush | Searing Gaze | Torn Wings | Inner Demon |
 | Death Knight | Gravetide | Grave Strike | Cold Grasp | Defiled Ground | Raise the Fallen | Bone Ward |
 | Evoker | Emberheart | Living Flame | Dragonbreath | Deep Flight | Verdant Bloom | Wing Buffet |
+
+### The shaman
+
+The first class of the new system. Each of the five skills comes in fire, water, earth and
+air: press V with the mace out (or click a skill in the inventory) and pick one for each. The
+bar shows every skill in the color of its element.
+
+| Skill | Fire | Water | Earth | Air |
+|---|---|---|---|---|
+| Hurl Element | Big damage, then it burns | A bubble that hurts foes and heals friends | A rock that stuns | Lightning that jumps on |
+| Call Element | A volcano | Rain that heals and hurts | Stones that shield friends | Lightning that throws foes back |
+| Summon Totem | Shoots | Heals who is hurt the most | Drums: strikes and skills are faster | Pulls in foes' shots |
+| Imbue Weapon | The slam explodes | The slam heals | A stone blocks a blow, then bursts | A wave of air, 12 m far |
+| Avatar | A firestorm | A healing vortex | Skin of rock, foes go for you | Very fast, with lightning |
+
+- Left click is a quick blow, right click a slam that changes with the element in the mace.
+- An avatar lasts 15 seconds: the other four skills turn to its element and are ready at once.
+- **Critical blows.** The mace glows brighter with each blow that is not critical, and the next
+  one is likelier to be. A critical blow uses the glow up. It never takes more than ten.
+- **Better maces** are made at a workbench from the one before: wood, stone, iron, glowshard,
+  starstone, heart. From glowshard on it takes points earned in the crafter's tree, yours or a friend's.
+- **Stats** are in the fighter's tree: Strength (clicks), Agility (critical blows), Intelligence
+  (skills and healing) and Spirit (skills are ready sooner).
 
 ## Sounds
 

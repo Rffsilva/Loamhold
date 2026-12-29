@@ -401,9 +401,15 @@ local KITS = {
 for _, id in BLOCKS do
     table.insert(KITS[4][2], { id, 64 })
 end
-for _, c in classes.LIST do
-    for _, id in classes.tiers(c.id) do
-        table.insert(KITS[6][2], { id, 1 })
+-- Every class weapon: the first of each class, then the better ones (play tests click by number).
+local ARMS = {}
+for step = 1, 6 do
+    for _, c in classes.LIST do
+        local id = classes.tiers(c.id)[step]
+        if id then
+            table.insert(ARMS, { c = c, id = id })
+            table.insert(KITS[6][2], { id, 1 })
+        end
     end
 end
 local TROPHY = {}
@@ -847,18 +853,17 @@ local LISTS = {
     end,
     cl = function(p)
         local list = {}
-        for _, c in classes.LIST do
-            for _, id in classes.tiers(c.id) do
-                table.insert(list, { icon = "i_" .. id, on = bag.count(host.st(p).inv, 1, 42, id) > 0, tip = I[id].label .. "\n" .. c.name .. ". " .. c.about, run = function()
-                    local s = host.st(p)
-                    if bag.count(s.inv, 1, 42, id) == 0 and not give(p, id, 1) then
-                        note(p, "The bag is full.")
-                        return
-                    end
-                    host.take_out(p, id)
-                    note(p, I[id].label .. " is in your hand.")
-                end })
-            end
+        for _, arm in ARMS do
+            local c, id = arm.c, arm.id
+            table.insert(list, { icon = "i_" .. id, on = bag.count(host.st(p).inv, 1, 42, id) > 0, tip = I[id].label .. "\n" .. c.name .. ". " .. c.about, run = function()
+                local s = host.st(p)
+                if bag.count(s.inv, 1, 42, id) == 0 and not give(p, id, 1) then
+                    note(p, "The bag is full.")
+                    return
+                end
+                host.take_out(p, id)
+                note(p, I[id].label .. " is in your hand.")
+            end })
         end
         return list
     end,

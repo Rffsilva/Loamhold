@@ -249,6 +249,23 @@ things follow these rules.
   (`v0` to `v3`, `bone`, `rift`, `stare`), the look of everything from the void. A new hero needs one too. Their
   clips are the same: write one for `shade_wayfarer` and copy it to the others.
 
+## The new classes (the shaman first)
+
+The owner designs them one at a time and the old class weapons stay until their class is
+replaced. Build nothing for a class before its design is settled.
+
+- `classes.luau`: `new = true` and `tiers` (item, label, strength, points of the crafter's tree). `scripts/shaman.luau`
+  has all of the shaman: `SKILLS[skill][element]`, the clicks, the page (`assets/ui/shaman.glass`), the glow.
+- No luck in fights. Critical blows go through `combat.crit(p)`: one roll for each action, whatever it hits. At 10% the
+  chance is 1 in 10, then 1 in 9, and so on, until one comes. What goes on by itself (rain, totems, burns) never rolls.
+- Strength is for clicks only and Intelligence never makes a swing stronger, only magic added to it. Spirit shortens
+  skills. They are in `trees.luau` (`stats`); `combat.of(p).stats` overrides them for a test.
+- What is called stays where it was called. Totems have the kind `totem`: shots and aim pass through them.
+- Foes' shots: put the id in `combat.hostile`, or the totem of air can't pull it in. Foes that choose whom to hit ask
+  `combat.taunted(id)` first (it returns a player's id).
+- Through a player's own eyes the held mace is no part of the body: `M.EYES` in `shaman.luau` says where its head is.
+- The fifth skills of both carried weapons share one cooldown.
+
 ## The fighting simulator
 
 - `scripts/arena.luau`: a ring opened from the main menu (`title_sim.glass`) to try classes in. To the rest of the game it
