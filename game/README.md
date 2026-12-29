@@ -227,7 +227,7 @@ place it there. Each land has one building that stands nowhere else (4 villagers
 - Raids come out of the void. At dusk the air tears somewhere outside the town: you hear it, a line says on which
   side and how many will come, and an arrow on the land points there. At nightfall the gate opens. Press T to look at it.
 - Thieves run for the warehouses, take up to 45 of one good and carry it back through the gate. Fighters go for your people,
-  walls and buildings. Bring a thief down before it is through and its load comes back; the last 100 of each good are safe.
+  from the Village age shooters shoot at them and at towers, and from the Town age breakers tear down walls. Bring a thief down before it is through and its load comes back; the last 100 of each good are safe.
 - When no thief is left the fighters go home too. Break the gate and it gives back everything that went through it.
 - The bigger the town and the fuller its warehouses, the more of them come: up to 20, and stronger in every age.
   T says how many a raid would bring now. More friends at home bring more raiders too.

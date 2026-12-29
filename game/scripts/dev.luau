@@ -734,8 +734,8 @@ local LISTS = {
                 note(p, of(p).many .. " x " .. big(kind) .. " in front of you.")
             end })
         end
-        for _, kind in { "void_thief", "void_fighter" } do
-            table.insert(list, { name = if kind == "void_thief" then "Raider, thief" else "Raider, fighter", run = function(p)
+        for _, kind in { "void_thief", "void_fighter", "void_shooter", "void_breaker" } do
+            table.insert(list, { name = "Raider, " .. string.sub(kind, 6), run = function(p)
                 local t = town.of(p)
                 for _, at in in_front(p, of(p).many) do
                     if t and t.builds[1] then

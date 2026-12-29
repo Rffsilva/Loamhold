@@ -2,8 +2,8 @@
 -- world: none
 --
 -- The gate and the bodies are void.luau's (tame: they do nothing by themselves). Here they are led:
--- thieves go for the warehouses and carry goods back through the gate, fighters go for whoever is in
--- the way. When no thief is left, or it takes too long, the others go home too and the gate closes.
+-- thieves go for the warehouses and carry goods back through the gate, fighters and shooters go for
+-- whoever is in the way, breakers for walls and towers. When no thief is left, or it takes too long, the others go home too and the gate closes.
 -- Break the gate and it gives back what went through it.
 
 local sound = require("sound")
@@ -54,7 +54,7 @@ local function forget(w)
 end
 
 -- They fall: what they carried goes back.
-kit.on("death", function(id, by)
+kit.on("death", function(id)
     local w = all[id]
     if w then
         forget(w)
@@ -62,9 +62,6 @@ kit.on("death", function(id, by)
         if w.bag then
             town.recover(w.group.t, w.bag.res, w.bag.n)
             town.tell(w.group.t, "Taken back: " .. w.bag.n .. " " .. town.good(w.bag.res))
-        end
-        if host.fell then
-            host.fell(id, by)
         end
     end
 end)
@@ -177,6 +174,33 @@ local function homeward(w, e, now, pace)
     end
 end
 
+-- What a breaker is for: the nearest wall, gate or tower, looked for now and then.
+local function wall_near(w, e, now)
+    if now >= (w.look or 0) or (w.wall and w.wall.gone) then
+        w.look, w.wall = now + 4, nil
+        local best = 45
+        for _, b in w.group.t.builds do
+            if b.done and town.B[b.kind].tiers then
+                local d = kit.dist(town.middle_of(b), e.pos)
+                if d < best then
+                    best, w.wall = d, b
+                end
+            end
+        end
+    end
+    return w.wall
+end
+
+-- A tower a shooter can reach.
+local function tower_near(w, e)
+    for _, b in w.group.t.builds do
+        if b.kind == "tower" and b.done and kit.dist(town.middle_of(b), e.pos) < w.how.reach then
+            return b
+        end
+    end
+    return nil
+end
+
 -- The nearest of the people within `far`.
 local function prey_of(w, e, far)
     local best, prey = far, nil
@@ -218,12 +242,33 @@ local function think(w, now)
         homeward(w, e, now, pace)
         return
     end
-    local steals = w.kind == "void_thief"
-    local store = store_near(t, e.pos)
-    -- thieves only fight who stands before them
-    local prey, d = prey_of(w, e, if steals then w.how.reach else 13)
-    if prey and d < w.how.reach then
-        if now >= w.next then
+    local steals, shoots, breaks = w.kind == "void_thief", w.kind == "void_shooter", w.kind == "void_breaker"
+    local store = breaks and wall_near(w, e, now) or store_near(t, e.pos)
+    -- thieves and breakers only fight who stands before them
+    local prey, d = prey_of(w, e, if steals or breaks then w.how.reach elseif shoots then 18 else 13)
+    if shoots and now >= w.next then
+        local tower = not prey and tower_near(w, e)
+        if tower or (prey and d < w.how.reach and game.can_see(w.id, prey.id)) then
+            walk.halt(w)
+            w.next, w.stay, w.clip = now + w.how.every, now + w.how.long, nil
+            local at = if tower then town.middle_of(tower) else prey.pos
+            walk.face(w, at)
+            void.shoot(w.id, if tower then { x = at.x, y = tower.y + 5, z = at.z } else prey.id, w.how.damage * g.might)
+            if tower then
+                game.after(w.how.lands + kit.dist(at, e.pos) / 22, function()
+                    if not tower.gone then
+                        town.hurt(tower, w.how.damage * g.might, at)
+                    end
+                end)
+            end
+            return
+        end
+    end
+    if prey and d < (if shoots then w.how.reach * 0.8 else w.how.reach) then
+        if shoots then
+            walk.halt(w)
+            clip(w, nil)
+        elseif now >= w.next then
             strike(w, prey.pos, function(at)
                 local o = foes.still(at, prey.id, w.how.reach + 0.35)
                 if o then
@@ -245,9 +290,9 @@ local function think(w, now)
         w.store, w.spot = store, town.edge_of(store, e.pos, w.id % 30)
     end
     local goal = if prey then prey.pos else w.spot
-    local how = walk.go(w, e, goal, if prey then w.how.reach * 0.7 else 0.8, w.how.speed * pace, 1300)
+    local how = walk.go(w, e, goal, if prey then w.how.reach * 0.7 elseif shoots then 7 else 0.8, w.how.speed * pace, 1300)
     clip(w, if how == "walking" then (if steals then "run" else "walk") else nil)
-    if how == "stuck" or not prey then
+    if not shoots and (how == "stuck" or not prey) then
         local b = beside(e, if prey then goal else town.middle_of(store))
         if b and (how == "stuck" or b.kind ~= "wall" or not w.way) then
             walk.halt(w)
@@ -263,7 +308,7 @@ local function think(w, now)
                             w.home = true
                         end
                     elseif not b.gone then
-                        town.hurt(b, w.how.damage * g.might * (if there then 0.4 else 1.2), at.pos)
+                        town.hurt(b, w.how.damage * g.might * (if there then 0.4 elseif breaks then 1.6 else 1), at.pos)
                     end
                 end)
             else
@@ -391,8 +436,13 @@ local function tear(t, side, seconds)
     return void.open({ pos = pos, yaw = math.deg(math.atan2(m.z - pos.z, m.x - pos.x)), scale = 1.3 + 0.25 * t.age, hp = GATE_HP * might, tear = seconds, tame = true }), at
 end
 
--- How many of n fight, the others steal: more of them the further the town.
-local FIGHT = { 0.35, 0.4, 0.5, 0.55 }
+-- Who comes, by the town's age: how much of each kind.
+local WHO = {
+    { void_thief = 0.65, void_fighter = 0.35 },
+    { void_thief = 0.58, void_fighter = 0.27, void_shooter = 0.15 },
+    { void_thief = 0.5, void_fighter = 0.24, void_shooter = 0.16, void_breaker = 0.1 },
+    { void_thief = 0.45, void_fighter = 0.23, void_shooter = 0.2, void_breaker = 0.12 },
+}
 
 -- A raid comes through a gate. `side`: 0 to 7, nil: any; gate: the one that tears open already.
 function R.raid(t, n, side, gate)
@@ -404,15 +454,17 @@ function R.raid(t, n, side, gate)
     end
     local m, now = town.middle_of(t.builds[1]), game.time()
     local g = { t = t, m = m, gate = gate, far = kit.dist(gate.pos, m), took = {}, out = {}, left = n, n = n, fell = 0, might = town.might(t), next = 0, till = now + LONG }
-    local fight = 0
-    for i = 1, n do
-        local share = i * (FIGHT[t.age] or 0.5)
-        if fight + 1 <= share then
-            fight += 1
-            table.insert(g.out, "void_fighter")
-        else
-            table.insert(g.out, "void_thief")
+    local had = {}
+    for i = 1, n do -- the kind furthest behind its share comes next
+        local most, kind
+        for k, share in WHO[t.age] or WHO[4] do
+            local behind = share * i - (had[k] or 0) + (if k == "void_thief" then 0.01 else 0)
+            if not most or behind > most then
+                most, kind = behind, k
+            end
         end
+        had[kind] = (had[kind] or 0) + 1
+        table.insert(g.out, kind)
     end
     table.insert(groups, g)
     t.alarmed = now + 8

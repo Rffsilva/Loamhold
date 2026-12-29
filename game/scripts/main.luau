@@ -3722,7 +3722,6 @@ zombies.setup({
 })
 land.on_cell = city.changed_cell
 raid.setup({
-    fell = foe_down,
     note = function(p, text, seconds)
         hint(p, (string.gsub(text .. ".", "!%.$", "!")), seconds or 5)
     end,
