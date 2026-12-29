@@ -22,6 +22,7 @@ local bosses = require("bosses")
 local trees = require("trees")
 local city = require("city")
 local zombies = require("zombies")
+local void = require("void")
 
 local M = {}
 
@@ -213,14 +214,14 @@ end
 ---------------------------------------------------------------- creatures
 
 -- n places on the ground in front of a player.
-local function in_front(p, n)
+local function in_front(p, n, away)
     local e = game.entity(p)
     local aim = game.aim(p) or { x = 1, y = 0, z = 0 }
     local f = combat.flat(aim)
     local list = {}
     for i = 1, n do
         local side = (i - (n + 1) / 2) * 1.8
-        local far = 5.5 + 3 * game.random() -- not all in one another
+        local far = (away or 5.5) + 3 * game.random() -- not all in one another
         local x, z = e.pos.x + f.x * far - f.z * side, e.pos.z + f.z * far + f.x * side
         local y = host.ground(x, z)
         if not y or math.abs(y - e.pos.y) > 6 then
@@ -267,6 +268,10 @@ local function remove_foes(p)
                 n += 1
             end
         end
+    end
+    for _, g in table.clone(void.gates) do
+        void.shut(g, "gone")
+        n += 1
     end
     -- the dead of a city are counted by it, so they fall instead
     for id in table.clone(zombies.all) do
@@ -742,6 +747,14 @@ local LISTS = {
                 note(p, if t then "Raiders, on their way to your town." else "Raiders. You have no town, so they come for you.")
             end })
         end
+        table.insert(list, { name = "Void gate", run = function(p)
+            local e = game.entity(p)
+            local at = in_front(p, 1, 9)[1]
+            if at then
+                void.wild(at, host.day(), e.pos, 3)
+            end
+            note(p, if at then "The air tears. The gate opens in 3 seconds." else "No room for a gate here.")
+        end })
         return list
     end,
     zo = function()

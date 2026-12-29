@@ -1,0 +1,12 @@
+model void_rip "the air about to tear: one thin glowing crack"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color v0 #0e0b16
+color v1 #1b1529
+color v2 #2c2340
+color v3 #443660
+color bone #8d7fa8
+color rift #b45cff glow=1.2
+color stare #f0c8ff glow=1.6
+tube 0,0.7,0 0,1.1,-0.12 0,1.35,0.1 0,1.75,-0.08 0,2.1,0.12 0,2.6,0 r=0.008,0.03,0.04,0.045,0.03,0.008 color=rift
+tube 0,1.35,0.1 0,1.45,0.3 0,1.65,0.36 r=0.03,0.018,0.006 color=rift
+tube 0,1.75,-0.08 0,1.9,-0.28 0,2.15,-0.3 r=0.03,0.018,0.006 color=rift

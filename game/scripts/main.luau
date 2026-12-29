@@ -45,6 +45,7 @@ local on_server = require("on_server")
 local guide = require("guide")
 local foes = require("foes")
 local shade = require("shade")
+local void = require("void")
 local I, B = items.I, items.B
 
 game.set_digging(false) -- the engine's fine-voxel digging is replaced by blocks
@@ -1433,9 +1434,10 @@ game.every(1, function()
     if was_night and not night then
         day += 1
         fade_night_things()
+        void.dawn()
         kit.message(nil, "Dawn of day " .. day .. ".", 4)
     elseif night and not was_night and not first_clock then
-        kit.message(nil, "Night falls. Creatures stay away from lanterns.", 5)
+        kit.message(nil, if worlds.hard().calm then "Night falls." else "Night falls. The void may open a gate, but never near a lantern.", 5)
         raid.nightfall()
     elseif part == "Dusk" and was_part ~= "Dusk" and not first_clock then
         raid.dusk((20 - game.time_of_day()) * DAY_MINUTES * 60 / 24)
@@ -1443,6 +1445,10 @@ game.every(1, function()
     was_part = part
     first_clock = false
     was_night = night
+    if night and not worlds.hard().calm then
+        local h = game.time_of_day()
+        void.night(day, (if h >= 20 then 29 - h else 5 - h) * DAY_MINUTES * 60 / 24)
+    end
     game.ui_set(nil, "clock", "Day " .. day .. "  " .. part .. (if raining > 0 then "  Rain" else ""))
     for _, q in kit.players() do
         if not worlds.inside(q.id) then
@@ -1455,6 +1461,10 @@ game.every(1, function()
         local left_there = s and s.satchel_pos and heading(q.pos, s.satchel_pos)
         if left_there then
             text = (if s.shade then "Your after-image " else "Your satchel ") .. left_there .. "   " .. text
+        end
+        local gate, tearing = void.near(q.pos)
+        if gate then
+            text = (if tearing then "The air is tearing " else "Void gate ") .. (heading(q.pos, gate.pos) or "right here") .. "   " .. text
         end
         local oaths = hall and not saves.data(q.id, "oath") and heading(q.pos, hall.pos)
         if oaths then
@@ -1525,11 +1535,12 @@ end)
 -- What creatures say now and then, and how loud.
 local VOICES = {
     gloomling = { "gloom_voice", 0.28 }, rattler = { "rattler_voice", 0.28 }, puffcap = { "puff_voice", 0.28 }, warden = { "warden_voice", 0.4 }, zombie = { "zombie_groan", 0.25 },
+    void_thief = { "thief_voice", 0.3 }, void_fighter = { "void_growl", 0.3 },
     cow = { "cow", 0.28 }, pig = { "pig", 0.26 }, sheep = { "sheep_baa", 0.25 }, chicken = { "chicken_cluck", 0.25 }, wolf = { "wolf_growl", 0.18 },
 }
 -- And when they are struck.
 local CRIES = {
-    gloomling = "gloom_hurt", rattler = "rattler_hurt", puffcap = "puff_voice", warden = "warden_voice",
+    gloomling = "gloom_hurt", rattler = "rattler_hurt", puffcap = "puff_voice", warden = "warden_voice", void_thief = "thief_hurt", void_fighter = "fighter_hurt",
     cow = "cow_hurt", pig = "pig_hurt", sheep = "sheep_hurt", chicken = "chicken_hurt", wolf = "wolf_hurt",
 }
 local cried = {} -- creature or player -> when it may cry out again
@@ -1573,7 +1584,7 @@ game.every(3.5, function()
     for _, q in kit.players() do
         if game.random() < 0.55 then
             local near = {}
-            for kind in { gloomling = 1, rattler = 1, puffcap = 1, warden = 1, zombie = 1, animal = 1 } do
+            for kind in { gloomling = 1, rattler = 1, puffcap = 1, warden = 1, zombie = 1, animal = 1, void_thief = 1, void_fighter = 1 } do
                 for _, id in game.near(q.pos, 22, kind) do
                     if game.time() >= (spoke[id] or 0) then
                         table.insert(near, id)
@@ -1824,8 +1835,8 @@ end
 
 local FOES = { "gloomling", "rattler", "puffcap" }
 
+-- Below ground they still come by themselves; above it the void's gates do that (void.luau).
 game.every(7, function()
-    local _, night = clock()
     local total = 0
     for _, kind in FOES do
         total += #game.entities(kind)
@@ -1836,13 +1847,13 @@ game.every(7, function()
     for _, q in kit.players() do
         local deep = under_ground(q.pos)
         local s = st(q.id)
-        if not worlds.hard().calm and not city.at(q.pos.x, q.pos.z, 12) and (night or deep) and not s.menu and not health.is_dead(q.id) and not s.restoring then
+        if not worlds.hard().calm and not city.at(q.pos.x, q.pos.z, 12) and deep and not s.menu and not health.is_dead(q.id) and not s.restoring then
             local close = 0
             for _, kind in FOES do
                 close += #game.near(q.pos, 35, kind)
             end
-            if close < (if deep then 2 else 1 + math.min(day, 4)) then
-                local at = spot_near(q.pos, deep, if deep then 6 else 13, if deep then 12 else 20)
+            if close < 2 then
+                local at = spot_near(q.pos, true, 6, 12)
                 if at then
                     local r = game.random()
                     spawn_foe(if r < 0.5 then "gloomling" elseif r < 0.8 then "rattler" else "puffcap", at)
@@ -1885,7 +1896,7 @@ kit.on("enemy_hit", function(id)
     end)
 end)
 
-local WORTH = { gloomling = 10, rattler = 15, puffcap = 12, warden = 150 }
+local WORTH = { gloomling = 10, rattler = 15, puffcap = 12, warden = 150, void_thief = 10, void_fighter = 18, void_gate = 40 }
 local function foe_down(id, p)
     local e = game.entity(id)
     if e and WORTH[e.kind] then
@@ -1897,7 +1908,7 @@ local function foe_down(id, p)
     local function give(_, item, n)
         spill(bag.new(item, n), { x = e.pos.x, y = e.pos.y + 0.5, z = e.pos.z })
     end
-    local dies = ({ rattler = "rattler_die", gloomling = "gloom_die" })[e.kind]
+    local dies = ({ rattler = "rattler_die", gloomling = "gloom_die", void_thief = "thief_die", void_fighter = "fighter_die", void_gate = "void_crack" })[e.kind]
     if dies then
         sound.at(dies, e.pos, 0.35)
     else
@@ -1920,6 +1931,13 @@ local function foe_down(id, p)
         give(p, "arrow", game.random(1, 3))
     elseif e.kind == "puffcap" then
         give(p, "gloom", 3)
+    elseif e.kind == "void_thief" then
+        give(p, "gloom", 1)
+    elseif e.kind == "void_fighter" then
+        give(p, "bone", game.random(1, 2))
+        give(p, "gloom", 1)
+    elseif e.kind == "void_gate" then
+        give(p, "glowshard", 2)
     elseif e.kind == "animal" then
         local drop = ({ cow = { raw_meat = 3, hide = 2 }, pig = { raw_meat = 2, hide = 1 }, sheep = { raw_meat = 1, wool = 2 }, chicken = { raw_meat = 1, feather = 3 }, wolf = { bone = 1 } })[e.props.species] or {}
         for item, n in drop do
@@ -2034,6 +2052,124 @@ local function feed(p, id)
         end
     end)
     return true
+end
+
+---------------------------------------------------------------- what the void takes (void.luau)
+
+do
+    local function key_of(t)
+        return "crop " .. t.x .. " " .. t.y .. " " .. t.z
+    end
+    local function ripe_at(key)
+        local x, y, z = string.match(key, "^crop (%S+) (%S+) (%S+)$")
+        x, y, z = tonumber(x), tonumber(y), tonumber(z)
+        return if land.name(x, y, z) == "crop4" then { x = x, y = y, z = z } else nil
+    end
+    -- Level ground all round it, and no building on it.
+    local function open_ground(at)
+        for dx = -3, 3, 1.5 do
+            for dz = -3, 3, 1.5 do
+                local y = ground_at(at.x + dx, at.z + dz)
+                if not y or math.abs(y - at.y) > 1.6 or game.voxel({ x = at.x + dx, y = y + 1.2, z = at.z + dz }) ~= nil then
+                    return false
+                end
+            end
+        end
+        return not city.at(at.x, at.z, 15) and not town.building_at(at.x, at.z)
+    end
+    void.setup({
+        playing = function(p)
+            local s = state[p]
+            return s ~= nil and worlds.inside(p) and not s.restoring and s.menu ~= "title" and not title.is_open(p)
+        end,
+        outside = function(q)
+            local s = state[q.id]
+            return s ~= nil and worlds.inside(q.id) and not s.restoring and not title.is_open(q.id) and not health.is_dead(q.id)
+                and not under_ground(q.pos) and not city.at(q.pos.x, q.pos.z, 12)
+        end,
+        spot = function(pos, least, most)
+            for _ = 1, 4 do
+                local at = spot_near(pos, false, least, most)
+                if at and open_ground(at) then
+                    return at
+                end
+            end
+            return nil
+        end,
+        loose = function(pos, r)
+            local list = {}
+            for id, d in drops do
+                if kit.dist(d.at, pos) < r and d.at.y <= d.floor + 0.1 then
+                    table.insert(list, { id = id, pos = d.at })
+                end
+            end
+            return list
+        end,
+        pick = function(id)
+            local d = drops[id]
+            if not d then
+                return nil
+            end
+            drops[id] = nil
+            drop_count -= 1
+            game.remove(id)
+            return d.stack
+        end,
+        ripe = function(pos, r)
+            local list = {}
+            for t in land.crops do
+                if t.name == "crop4" and math.abs(t.x - pos.x) < r and math.abs(t.z - pos.z) < r then
+                    table.insert(list, { key = key_of(t), pos = middle(t.x, t.y, t.z) })
+                end
+            end
+            return list
+        end,
+        ripe_at = ripe_at,
+        reap = function(key)
+            for t in land.crops do
+                if t.name == "crop4" and key_of(t) == key then
+                    land.set(t.owner, "crop1", t.x, t.y, t.z) -- the roots stay
+                    return bag.new("wheat", 2)
+                end
+            end
+            return nil
+        end,
+        -- A few of what they have most of; never a tool, armour or anything worn.
+        snatch = function(p)
+            local s, most = st(p), nil
+            for i = 1, BAG do
+                local it = s.inv[i]
+                if it and not it.left and I[it.id].max > 1 and not I[it.id].equip and not I[it.id].part and (not most or it.n > s.inv[most].n) then
+                    most = i
+                end
+            end
+            if not most then
+                return nil
+            end
+            local it = s.inv[most]
+            local n = math.min(8, math.ceil(it.n / 2))
+            it.n -= n
+            if it.n <= 0 then
+                s.inv[most] = nil
+            end
+            s.dirty = true
+            refresh(p)
+            return bag.new(it.id, n)
+        end,
+        label = function(stack)
+            return I[stack.id].label
+        end,
+        small = function(stack)
+            return if B[stack.id] and stack.id ~= "door" then 0.4 else 0.7
+        end,
+        cry = function(id)
+            cry(id, 0.45)
+        end,
+        spill = function(stack, pos, push)
+            spill(stack, pos, 0.6, push)
+        end,
+        animal = spawn_animal, hint = hint, fell = foe_down,
+    })
 end
 
 ---------------------------------------------------------------- ruins
@@ -2476,6 +2612,11 @@ local function sleep(p)
             return
         end
     end
+    local gate = void.near(e.pos)
+    if gate and kit.dist(gate.pos, e.pos) < 45 then
+        hint(p, "Not with a void gate so close.", 3)
+        return
+    end
     game.set_time_of_day(6.2, DAY_MINUTES)
     health.heal(p, 60)
     st(p).food = math.max(10, st(p).food - 15)
@@ -2537,7 +2678,7 @@ local function strike(p, hit)
     moves.act(p, if not (d and d.tool) then "thrust" elseif s.back then "slash" else "slash_back")
     game.effect("hit", hit.point)
     feel.landed(p, hit.point, it and it.id == "maul" or d and d.tool == "sword")
-    if e.kind ~= "zombie" and e.kind ~= "warden" and e.kind ~= "boss" and combat.FOES[e.kind] and e.kind ~= "dummy" and e.kind ~= "nest" and not (it and it.id == "maul") and not game.prop(e.id, "raid") then
+    if e.kind ~= "zombie" and e.kind ~= "warden" and e.kind ~= "boss" and combat.FOES[e.kind] and e.kind ~= "dummy" and not combat.FIXED[e.kind] and not (it and it.id == "maul") and not game.prop(e.id, "raid") then
         combat.throw(hit.id, game.entity(p).pos, 3, 3.2) -- knocked back a step
     end
     sound.at(if d and d.tool == "sword" then "sword_hit" else "tool_hit", hit.point, 0.4)
@@ -2609,7 +2750,7 @@ game.on("projectile_hit", function(hit)
         for _, id in game.hit_sphere(at, 4, nil, true) do
             local e = game.entity(id)
             if e and not e.is_player then
-                game.damage(id, if e.kind == "nest" then 130 else 60, p)
+                game.damage(id, if combat.FIXED[e.kind] then 130 else 60, p)
                 combat.throw(id, at, 11, 7)
             elseif id == p then
                 game.damage(id, 15, p)
@@ -3887,6 +4028,7 @@ function clear_world()
     end
     nodes.on = false
     zombies.clear()
+    void.clear()
     raid.clear()
     bosses.clear()
     city.clear()

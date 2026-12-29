@@ -1,0 +1,12 @@
+meant a small hollow yelp
+gain 6
+reverb 0.15
+voice a
+  osc saw
+  noise 0.5 color=pink
+  filter bp cut=1800 res=0.4
+  filter hp cut=500
+  pitch slide=-9 vib=9/0.5
+  amp 0.005 0.12 0.2 0.08
+  drive 0.25
+at 0 a E4 0.2

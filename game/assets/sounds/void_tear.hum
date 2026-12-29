@@ -1,0 +1,18 @@
+meant the air is about to tear, a low groan heard from far away
+gain 8
+reverb 0.5
+voice a
+  osc saw
+  noise 0.5 color=pink
+  filter bp cut=330 res=0.4
+  filter hp cut=55
+  pitch slide=-3 vib=0.7/0.5
+  amp 0.8 0.6 0.6 1.0
+  drive 0.25
+voice b
+  noise 1 color=pink lp=900 hp=90
+  amp 1.0 0.4 0.3 0.9
+  level -8
+at 0 a D1 2.4
+at 0.2 a A1 2.2
+at 0.1 b x 2.4

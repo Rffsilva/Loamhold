@@ -1,0 +1,24 @@
+format = 1
+model = "872ee31e9a6d0d16f6e2f2710f2599b5"
+size = [
+    4,
+    4,
+    4,
+]
+solid = 20
+description = "part of the model void_thief"
+source = "part of assets/clay/void_thief.clay"
+created = "2026-12-29T10:50:38Z"
+materials = [[
+    3866,
+    20,
+]]
+
+[fine]
+model = "4451e12683d100d3df05a027fb9fcf2c"
+size = [
+    28,
+    25,
+    32,
+]
+detail = 8
