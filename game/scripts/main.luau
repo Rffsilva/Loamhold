@@ -68,7 +68,7 @@ local BAG = 36 -- slots 1 to 9 are the hotbar
 local WORN = 40 -- 37 to 40: helmet, chestplate, leggings, boots
 local SLOTS = 42 -- 41 and 42: the two tools equipped
 -- G as well as Tab: Cubiq 0.18 takes no key after Tab until Esc. The screens say G until that is fixed.
-local KEYS = { primary = "MouseLeft", key0 = { "R", "0" }, own_menu = true, controls = { dev = "F3", tool = { "Tab", "G" }, away = "X", suit = "F", trees = "T", class = "C" } }
+local KEYS = { primary = "MouseLeft", key0 = { "R", "0" }, own_menu = true, controls = { dev = "F3", tool = { "Tab", "G" }, away = "X", suit = "F", trees = "T", class = "V" } }
 -- On a controller LB changes the tool, RB the thing on the bar, RS and Back are the suit's F and R.
 if game.set_pad then -- (engine 0.17 and newer)
     game.set_pad({ scroll_up = false, controls = { tool = "LB", suit = "RS" }, key0 = "Back" })
@@ -1430,7 +1430,7 @@ function open_elements(p)
         open_menu(p, "shaman")
         sound.to(p, "bag_open", 0.3)
     else
-        hint(p, "C is for a mace: take one in your hand to choose its elements.", 3)
+        hint(p, "V is for a mace: take one in your hand to choose its elements.", 3)
     end
 end
 
@@ -2612,7 +2612,7 @@ function use_hall(p, id)
         sound.to(p, "sk_paladin_5", 0.3)
         require("flair").effect("holy_aura", game.entity(p).pos)
         kit.message(p, c.name .. ": " .. c.label, 3)
-        hint(p, "1 to 5: skills     Left click: strike" .. (if c.new then "     Right click: slam     C: choose the elements" else "") .. "     G: your other tool     X: bare hands     Point at the skills in the inventory (E) to read them", 9)
+        hint(p, "1 to 5: skills     Left click: strike" .. (if c.new then "     Right click: slam     V: choose the elements" else "") .. "     G: your other tool     X: bare hands     Point at the skills in the inventory (E) to read them", 9)
         return true
     end
     return false

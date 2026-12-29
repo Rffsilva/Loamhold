@@ -200,8 +200,13 @@ local function call_enemies(p)
     end
 end
 
--- The nearest player or ally.
+-- Who called it out (an avatar of earth), else the nearest player or ally.
 local function prey_of(e)
+    local who = combat.taunted(e.id)
+    who = who and game.entity(who)
+    if who then
+        return who, kit.dist(who.pos, e.pos)
+    end
     local best, prey = math.huge, nil
     for _, q in here() do
         local d = kit.dist(q.pos, e.pos)

@@ -421,6 +421,9 @@ function C.target(p, aim, eye, range)
     for _, o in C.allies() do
         table.insert(pass, o.id)
     end
+    for _, id in game.entities("totem") do
+        table.insert(pass, id)
+    end
     local hit = game.hit_scan(eye, aim, range, pass)
     if hit and hit.id then
         local e = game.entity(hit.id)
@@ -717,7 +720,7 @@ game.on("projectile_hit", function(hit)
     end
     shots[hit.id] = nil
     local e = hit.target and game.entity(hit.target)
-    if e and (e.is_player or e.kind == "companion" or e.kind == "ally" or e.kind == "oath") and s.hops < 3 then
+    if e and (e.is_player or e.kind == "companion" or e.kind == "ally" or e.kind == "oath" or e.kind == "totem") and s.hops < 3 then
         -- friends do not stop it
         local d = unit(s.spec.dir.x, s.spec.dir.y, s.spec.dir.z)
         local again = table.clone(s.spec)

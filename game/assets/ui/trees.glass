@@ -10,7 +10,7 @@ preview tr_deeds=[{"name":"Blocks dug","n":120,"full":250,"text":"120 / 250"},{"
 preview tr_lands=[{"name":"The plains","boss":"The Harrow King","won":false,"state":"3 tasks left","tasks":"<good>Done:</> Beat creatures here  12 / 12\nDig blocks here  34 / 60\nBuild here (a town house is 10)  0 / 40\nFind Harrowgate","suit1":{"icon":"i_su_harebell","dim":true},"suit2":{"icon":"i_su_kitewright","dim":true}}]
 
 veil fill=deep/60
-panel at=center w=1400 h=930 gap=16
+panel at=center w=1400 h=1000 gap=16
   row along=apart w=full across=middle
     row gap=10
       tab trees "Trees" set=tr_tab:trees

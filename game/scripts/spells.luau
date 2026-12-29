@@ -963,7 +963,7 @@ function M.show(p)
         game.ui_set(p, "k" .. k, {
             icon = s.icon, count = if left > 0.2 then math.ceil(left) else nil,
             left = if left > 0.2 then 1 - left / (b.full[key] or s.cd) else nil,
-            dim = left > 0.2 or pool < s.cost, on = s.on, tip = s.name .. "\n" .. s.tip .. (if c.new then "\nClick or C: choose the element" else ""),
+            dim = left > 0.2 or pool < s.cost, on = s.on, tip = s.name .. "\n" .. s.tip .. (if c.new then "\nClick or V: choose the element" else ""),
         })
     end
     game.ui_set(p, "cls", c.name)

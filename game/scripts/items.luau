@@ -124,7 +124,7 @@ item("breach_charge", "Breach charge", "Right click to throw it. It sticks, and 
 -- Those of the new classes are made, and made better: one item for each step.
 local classes = require("classes")
 for id, t in classes.TIER do
-    item(id, t.label, t.class.name .. ". " .. t.class.about .. "\nClicks and skills: " .. math.round(100 * t.strength) .. "%\n1 to 5: skills   Right click: your imbued blow   C: choose your elements", {
+    item(id, t.label, t.class.name .. ". " .. t.class.about .. "\nClicks and skills: " .. math.round(100 * t.strength) .. "%\n1 to 5: skills   Right click: your imbued blow   V: choose your elements", {
         max = 1, class = t.class.id, strength = t.strength, crafter = if t.crafter > 0 then t.crafter else nil })
 end
 for _, c in classes.LIST do

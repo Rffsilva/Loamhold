@@ -15,6 +15,7 @@ local classes = require("classes")
 local C = require("combat")
 local flair = require("flair")
 local city = require("city")
+local aim = require("aim")
 
 local M = {}
 
@@ -399,7 +400,9 @@ S[2].air = {
 local flying = C.hostile
 
 local function totem(c, el, every, tick)
-    local pos = ahead(c, 1.8)
+    -- in front, but to the left: in the middle it would hide the foes behind it
+    local f = C.flat(c.aim)
+    local pos = floor_of(C.beyond(c.pos, { x = f.x * 0.75 + f.z * 0.66, y = 0, z = f.z * 0.75 - f.x * 0.66 }, 2.3) or c.pos)
     play("sk_shaman_4", pos, 0.2)
     flair.effect("earth_burst", pos)
     local id = game.spawn({ kind = "totem", pos = pos, model = "totem_" .. el, size = { x = 0.6, y = 1.7, z = 0.6 } })
@@ -625,15 +628,28 @@ end
 
 -- The stone in front (earth in the mace): it stops the first blow from ahead, then bursts.
 local function stone(p, harm)
-    local loop = game.flare("sh_stone", p)
+    local function spot(e)
+        local a = math.rad(e.yaw or 0)
+        return { x = e.pos.x + math.cos(a) * 1.15, y = e.pos.y, z = e.pos.z + math.sin(a) * 1.15 }
+    end
+    local me = game.entity(p)
+    local slab = game.spawn({ kind = "totem", pos = spot(me), yaw = me.yaw, model = "p_stone" })
+    game.flare("sh_stone", spot(me))
     local burst = false
+    local along = game.every(0, function() -- it goes where the shaman goes
+        local e = game.entity(p)
+        if e and slab and game.entity(slab) then
+            game.move(slab, spot(e), e.yaw)
+        end
+    end)
     local function go()
         if burst then
             return
         end
         burst = true
-        if loop then
-            game.flare_stop(loop)
+        game.cancel(along)
+        if slab and game.entity(slab) then
+            game.remove(slab)
         end
         local e = game.entity(p)
         if not e or health.is_dead(p) then
@@ -773,7 +789,7 @@ function M.draw(p)
             local v = S[k][el]
             cells[i] = { name = v.name, brief = words(p, v.brief), icon = { icon = "i_sh_" .. k .. "_" .. el, tip = v.name .. "\n" .. words(p, v.tip) }, color = M.COLOUR[el], on = m.pick[k] == el }
         end
-        rows[k] = { key = tostring(k), name = s.name, cd = "Ready again after " .. math.round(M.cooldown(p, s.cd)) .. " s", a = cells[1], b = cells[2], c = cells[3], d = cells[4] }
+        rows[k] = { key = tostring(k), name = s.name, cd = "Every " .. math.round(M.cooldown(p, s.cd)) .. " s", a = cells[1], b = cells[2], c = cells[3], d = cells[4] }
     end
     game.ui_set(p, "sh_rows", rows)
 end
@@ -793,6 +809,23 @@ function M.look(p, item)
     return if el then "glow_mace_" .. el else item
 end
 
+-- Where the player sees the head of their own mace: forward, up and right of their eyes.
+M.EYES = { x = 0.95, y = -0.17, z = 0.52 }
+local function before(p)
+    local d, eye = game.aim(p)
+    if not d then
+        return nil
+    end
+    local f = C.flat(d)
+    local rise = math.sqrt(math.max(0, 1 - d.y * d.y))
+    local o = M.EYES -- (right is -f.z, f.x; up leans back as the player looks up)
+    return {
+        x = eye.x + d.x * o.x - f.x * d.y * o.y - f.z * o.z,
+        y = eye.y + d.y * o.x + rise * o.y,
+        z = eye.z + d.z * o.x - f.z * d.y * o.y + f.x * o.z,
+    }
+end
+
 -- The glow of the mace: brighter the likelier the next blow is a critical one.
 local GLOWS = { 0.6, 1.1, 1.8, 2.8 }
 function M.glow(p, out)
@@ -800,7 +833,8 @@ function M.glow(p, out)
     local dull = (C.of(p).dull or 0) * (0.1 + 0.02 * C.stat(p, "agi"))
     local step = if not out or not game.entity(p) then 0 else 1 + math.min(3, math.floor(dull * 4.2))
     local el = M.imbued(p)
-    local look = if step == 0 then "" else step .. (el or "")
+    local own = not aim.third(p)
+    local look = if step == 0 then "" else step .. (el or "") .. (if own then "o" else "")
     if m.look == look then
         return
     end
@@ -809,14 +843,10 @@ function M.glow(p, out)
         game.unmark(m.light)
         m.light = nil
     end
-    if m.loop then
-        game.flare_stop(m.loop)
-        m.loop = nil
+    for _, id in m.loops or {} do
+        game.flare_stop(id)
     end
-    if m.magic then
-        game.flare_stop(m.magic)
-        m.magic = nil
-    end
+    m.loops = {}
     if step == 0 then
         return
     end
@@ -824,18 +854,41 @@ function M.glow(p, out)
         local color = if el then M.LIGHT[el] else "#ffd890"
         m.light = game.light(p, 2.5 + step, { color = color, strength = GLOWS[step], height = 1.2, side = 0.45, ahead = 0.6 })
     end
-    if step > 1 then
-        m.loop = game.flare("sh_glow_" .. step, p, { part = "hand_r", offset = M.HEAD })
+    -- Everyone sees it on the mace in the shaman's hand. Through their own eyes the mace is
+    -- held closer to the camera: for them it burns on something unseen that is kept there.
+    if own and not (m.spot and game.entity(m.spot)) then
+        m.spot = game.spawn({ kind = "mace_glow", pos = before(p) })
     end
-    if el then
-        m.magic = game.flare("sh_imbue_" .. el, p, { part = "hand_r", offset = M.HEAD })
+    for _, q in kit.players() do
+        local eyes = own and q.id == p
+        local how = if eyes then { player = p, scale = 1.15 } else { part = "hand_r", offset = M.HEAD, player = q.id }
+        for _, name in { if step > 1 then "sh_glow_" .. step else "", if el then "sh_imbue_" .. el else "" } do
+            local id = name ~= "" and game.flare(name, if eyes then m.spot else p, how)
+            if id then
+                table.insert(m.loops, id)
+            end
+        end
     end
 end
+
+game.on("tick", function()
+    for p, m in mine do
+        if m.spot and game.entity(m.spot) and next(m.loops or {}) then
+            local pos = before(p)
+            if pos then
+                game.move(m.spot, pos)
+            end
+        end
+    end
+end)
 M.HEAD = { x = 0.5, y = -0.13, z = 0 } -- the head of the mace, from the middle of the hand
 
 function M.reset(p)
     if mine[p] then
         M.glow(p, false)
+        if mine[p].spot and game.entity(mine[p].spot) then
+            game.remove(mine[p].spot)
+        end
         mine[p] = nil
     end
 end

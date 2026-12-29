@@ -183,7 +183,7 @@ for i, c in M.LIST do
         M.TIER[t[1]] = { n = n, label = t[2], strength = t[3], crafter = t[4], class = c }
     end
     for k, s in c.skills do
-        c.skills[k] = { name = s[1], cost = s[2], cd = s[3], tip = s[4], icon = "i_k_" .. c.id .. "_" .. k }
+        c.skills[k] = { name = s[1], cost = s[2], cd = s[3], tip = s[4], icon = if c.new then "i_sh_" .. k .. "_" .. ({ "fire", "water", "earth", "air", "fire" })[k] else "i_k_" .. c.id .. "_" .. k }
     end
 end
 
