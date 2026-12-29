@@ -224,14 +224,13 @@ place it there. Each land has one building that stands nowhere else (4 villagers
   What stands stays as it is: choose a piece to make it better, or press "Better walls everywhere".
   A wall costs 2 wood, or 1 wood and 2 stone, or 4 stone a metre. You may build as many as you like.
 - Soldiers live in their barracks and take no room in the houses.
-- At dusk you hear whether raiders gather, how many and on which side, and an arrow on the land
-  shows where they will come in. During the raid a line at the top says how many are left and what they are
-  doing; press T to look at them.
-- The bigger the town and the fuller its warehouses, the more raiders come: up to 20. In every age
-  they are stronger too. T
-  says how many a raid would bring now. More friends at home bring more raiders too.
-- Raiders go for the warehouses. Each carries off up to 45 of one good and runs; bring them down
-  before they are gone and the goods come back. The last 100 of each good are safe.
+- Raids come out of the void. At dusk the air tears somewhere outside the town: you hear it, a line says on which
+  side and how many will come, and an arrow on the land points there. At nightfall the gate opens. Press T to look at it.
+- Thieves run for the warehouses, take up to 45 of one good and carry it back through the gate. Fighters go for your people,
+  from the Village age shooters shoot at them and at towers, and from the Town age breakers tear down walls. Bring a thief down before it is through and its load comes back; the last 100 of each good are safe.
+- When no thief is left the fighters go home too. Break the gate and it gives back everything that went through it.
+- The bigger the town and the fuller its warehouses, the more of them come: up to 20, and stronger in every age.
+  T says how many a raid would bring now. More friends at home bring more raiders too.
 - A town far from everyone is raided too, and you get word of it. While the world is closed
   at most 3 raids come, and at least 3 villagers are left to start again.
 

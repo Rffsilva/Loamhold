@@ -168,7 +168,7 @@ things follow these rules.
 - Walls, gates and towers have `tiers` in `B` instead of a cost: `b.level` is 1 wood, 2 half stone, 3 stone, `T.tier(t)` what the age builds,
   `T.up_all` raises them all. `T.BROUGHT` goods (iron, starstone) only come from players.
 - Raids: `T.might` is how strong each raider is by age; `T.raiders` says how many come (nights, people, buildings, goods, friends near). With someone near,
-  raid.luau plays it: raiders steal with `T.steal`. Otherwise `T.raid_unseen` works it out, also in
+  raid.luau plays it: a tame gate of void.luau stands outside the town, thieves steal with `T.steal` and go home through it. Otherwise `T.raid_unseen` works it out, also in
   `T.while_away`. Keep the floors (`SAFE`, 3 villagers, no building falls): a town must be able to come back.
 - Each land has a treat (`TREATS`, `LANDS`) and one building with `land` in `B`. A treat does its work while
   the town has 1 or more: read it with `treat(t, res, what, or_else)`.

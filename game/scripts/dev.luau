@@ -734,17 +734,15 @@ local LISTS = {
                 note(p, of(p).many .. " x " .. big(kind) .. " in front of you.")
             end })
         end
-        for _, kind in { "gloomling", "rattler" } do
-            table.insert(list, { name = if kind == "rattler" then "Raider, bow" else "Raider", run = function(p)
+        for _, kind in { "void_thief", "void_fighter", "void_shooter", "void_breaker" } do
+            table.insert(list, { name = "Raider, " .. string.sub(kind, 6), run = function(p)
                 local t = town.of(p)
                 for _, at in in_front(p, of(p).many) do
-                    if t and t.builds[1] and raid.one then
+                    if t and t.builds[1] then
                         raid.one(t, kind, at)
-                    else
-                        host.spawn_foe(kind, at, false, 1, { raid = true })
                     end
                 end
-                note(p, if t then "Raiders, on their way to your town." else "Raiders. You have no town, so they come for you.")
+                note(p, if t then "Raiders, on their way to your town." else "You have no town for them to raid.")
             end })
         end
         table.insert(list, { name = "Void gate", run = function(p)
