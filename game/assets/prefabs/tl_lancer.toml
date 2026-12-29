@@ -1,0 +1,38 @@
+format = 1
+model = "a0048a3a3bdba5f675eabcb744ac6a07"
+size = [
+    33,
+    25,
+    12,
+]
+solid = 461
+description = "an armoured lancer, sitting on a horse"
+source = "written in Clay (assets/clay/tl_lancer.clay)"
+created = "2026-12-29T11:14:51Z"
+materials = [
+    [
+    2985,
+    176,
+],
+    [
+    3482,
+    163,
+],
+    [
+    3354,
+    102,
+],
+    [
+    3878,
+    20,
+],
+]
+
+[fine]
+model = "453532619b391bbd72241ac3f2ebbaeb"
+size = [
+    129,
+    99,
+    46,
+]
+detail = 4

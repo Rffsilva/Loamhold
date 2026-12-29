@@ -295,6 +295,9 @@ Beat everything that came out and the gate closes. Or strike the gate itself unt
 Leave it alone and it goes home fed, and the next one near there is bigger. No gate opens near a lantern, and a peaceful
 world has none.
 
+Deep caves have old rifts, small and always open, and what prowls down there comes out of them. Find the rift and break
+it, and that cave is safe for good.
+
 ## When you fall
 
 You wake at your nearest town, and where you fell your after-image gets up: yourself, gone over to the void, with your

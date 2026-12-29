@@ -1,0 +1,24 @@
+format = 1
+model = "f35fa4542e2684f1eff3515fe06cdc04"
+size = [
+    3,
+    3,
+    2,
+]
+solid = 8
+description = "part of the model shade_villager"
+source = "part of assets/clay/shade_villager.clay"
+created = "2026-12-29T11:10:20Z"
+materials = [[
+    2395,
+    8,
+]]
+
+[fine]
+model = "3d3ba0e8d999b1ed92ac9cc4b3086ea8"
+size = [
+    33,
+    36,
+    30,
+]
+detail = 16

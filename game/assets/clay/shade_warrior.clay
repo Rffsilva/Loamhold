@@ -1,0 +1,57 @@
+model shade_warrior "what a fallen town_warrior leaves behind: the same body, gone over to the void"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color v0 #0e0b16
+color v1 #1b1529
+color v2 #2c2340
+color v3 #443660
+color bone #8d7fa8
+color rift #b45cff glow=1.2
+color stare #f0c8ff glow=1.6
+part hips at=0,0.84,0
+  box at=0,0.05,0 size=0.255,0.24,0.42 round=0.03 color=v2
+  box at=0,0.135,0 size=0.27,0.06,0.435 round=0.015 color=v1
+  box at=0.14,-0.1,0 size=0.025,0.34,0.26 round=0.01 color=v2
+  box at=-0.14,-0.1,0 size=0.025,0.34,0.26 round=0.01 color=v2
+  box at=0.145,-0.25,0 size=0.03,0.03,0.265 color=v3
+part spine on hips at=0,0.16,0
+  box at=0,0.09,0 size=0.245,0.24,0.41 round=0.03 color=v3
+  box at=0.128,0.06,0 size=0.03,0.3,0.27 round=0.01 color=v2
+  box at=-0.128,0.06,0 size=0.03,0.3,0.27 round=0.01 color=v2
+part chest on spine at=0,0.17,0
+  box at=0,0.13,0 size=0.27,0.3,0.45 round=0.04 color=v3
+  box at=0.135,0.1,0 size=0.03,0.36,0.27 round=0.01 color=v2
+  box at=-0.135,0.1,0 size=0.03,0.36,0.27 round=0.01 color=v2
+  box at=0.155,0.14,0 size=0.02,0.12,0.12 round=0.005 turn=0,0,0 color=v3
+  ball at=0,0.26,0.27 size=0.26,0.14,0.22 pair color=v3
+  tube 0.175,0.2,0.09 0.185,0.13,0.03 0.18,0.07,0.08 0.175,-0.02,0.03 r=0.016 color=rift
+  tube 0.185,0.12,0.04 0.18,0.09,-0.09 r=0.012 color=rift
+  tube -0.175,0.2,-0.06 -0.19,0.1,0.03 -0.18,0.02,-0.04 r=0.016 color=rift
+part neck on chest at=0,0.25,0
+  cyl at=0,0.02,0 r=0.075 height=0.08 color=v3
+part head on neck at=0,0.02,0
+  box at=0,0.15,0 size=0.31,0.31,0.31 round=0.045 color=v3
+  paint box at=0.16,0.17,0.07 size=0.06,0.05,0.045 pair color=stare
+  box at=-0.02,0.2,0 size=0.34,0.29,0.36 round=0.04 color=v3
+  box at=0.13,0.12,0 size=0.1,0.2,0.24 round=0.02 color=bone
+  paint box at=0.18,0.17,0.07 size=0.04,0.05,0.045 pair color=stare
+  box at=0.17,0.21,0 size=0.04,0.18,0.04 round=0.01 color=v3
+  box at=0,0.25,0 size=0.36,0.04,0.38 round=0.01 color=v3
+  plate -0.2,0.3 -0.12,0.46 0.06,0.47 0.17,0.33 plane=side thick=0.05 bevel=0.01 color=v2
+  tube 0.14,0.06,0.09 0.145,0.1,0.075 0.14,0.115,0.06 r=0.009 color=rift
+part arm on chest at=0,0.22,0.285 pair
+  box at=0,-0.1,0 size=0.145,0.31,0.135 round=0.03 color=v3
+  tube 0.088,-0.02,0 0.09,-0.09,0.02 0.08,-0.16,-0.01 r=0.012 color=rift
+part elbow on arm at=0,-0.25,0
+  box at=0,-0.09,0 size=0.13,0.25,0.125 round=0.025 color=v3
+  box at=0,-0.12,0 size=0.145,0.15,0.14 round=0.02 color=v3
+part hand on elbow at=0,-0.202,0
+  box at=0.005,-0.055,0 size=0.13,0.13,0.12 round=0.03 color=v2
+part leg on hips at=0,-0.01,0.105 pair
+  box at=0,-0.19,0 size=0.19,0.43,0.185 round=0.03 color=v2
+  tube 0.105,-0.08,0.01 0.1,-0.16,-0.02 0.095,-0.25,0.02 r=0.012 color=rift
+part knee on leg at=0,-0.394,0
+  box at=0,-0.14,0 size=0.175,0.35,0.175 round=0.025 color=v2
+  box at=0,-0.24,0 size=0.195,0.17,0.19 round=0.02 color=v3
+  box at=0.05,0,0 size=0.12,0.12,0.16 round=0.03 color=v3
+part foot on knee at=0,-0.336,0
+  box at=0.04,-0.035,0 size=0.28,0.13,0.19 round=0.03 color=v3

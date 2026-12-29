@@ -27,6 +27,7 @@ local town = require("town")
 local tasks = require("tasks")
 local overview = require("overview")
 local raid = require("raid")
+local horses = require("horses")
 local bosses = require("bosses")
 local gear = require("gear")
 local moves = require("moves")
@@ -1464,7 +1465,7 @@ game.every(1, function()
         end
         local gate, tearing = void.near(q.pos)
         if gate then
-            text = (if tearing then "The air is tearing " else "Void gate ") .. (heading(q.pos, gate.pos) or "right here") .. "   " .. text
+            text = (if tearing then "The air is tearing " elseif gate.rift then "Old rift " else "Void gate ") .. (heading(q.pos, gate.pos) or "right here") .. "   " .. text
         end
         local oaths = hall and not saves.data(q.id, "oath") and heading(q.pos, hall.pos)
         if oaths then
@@ -1535,13 +1536,13 @@ end)
 -- What creatures say now and then, and how loud.
 local VOICES = {
     gloomling = { "gloom_voice", 0.28 }, rattler = { "rattler_voice", 0.28 }, puffcap = { "puff_voice", 0.28 }, warden = { "warden_voice", 0.4 }, zombie = { "zombie_groan", 0.25 },
-    void_thief = { "thief_voice", 0.3 }, void_fighter = { "void_growl", 0.3 }, void_shooter = { "shade_voice", 0.25 }, void_breaker = { "breaker_voice", 0.4 },
-    cow = { "cow", 0.28 }, pig = { "pig", 0.26 }, sheep = { "sheep_baa", 0.25 }, chicken = { "chicken_cluck", 0.25 }, wolf = { "wolf_growl", 0.18 },
+    void_thief = { "thief_voice", 0.3 }, void_fighter = { "void_growl", 0.3 }, void_shooter = { "shade_voice", 0.25 }, void_breaker = { "breaker_voice", 0.4 }, void_fallen = { "shade_voice", 0.3 },
+    cow = { "cow", 0.28 }, pig = { "pig", 0.26 }, sheep = { "sheep_baa", 0.25 }, chicken = { "chicken_cluck", 0.25 }, wolf = { "wolf_growl", 0.18 }, horse = { "horse", 0.28 },
 }
 -- And when they are struck.
 local CRIES = {
-    gloomling = "gloom_hurt", rattler = "rattler_hurt", puffcap = "puff_voice", warden = "warden_voice", void_thief = "thief_hurt", void_fighter = "fighter_hurt", void_shooter = "thief_hurt", void_breaker = "breaker_hurt",
-    cow = "cow_hurt", pig = "pig_hurt", sheep = "sheep_hurt", chicken = "chicken_hurt", wolf = "wolf_hurt",
+    gloomling = "gloom_hurt", rattler = "rattler_hurt", puffcap = "puff_voice", warden = "warden_voice", void_thief = "thief_hurt", void_fighter = "fighter_hurt", void_shooter = "thief_hurt", void_breaker = "breaker_hurt", void_fallen = "fighter_hurt",
+    cow = "cow_hurt", pig = "pig_hurt", sheep = "sheep_hurt", chicken = "chicken_hurt", wolf = "wolf_hurt", horse = "horse",
 }
 local cried = {} -- creature or player -> when it may cry out again
 
@@ -1584,7 +1585,7 @@ game.every(3.5, function()
     for _, q in kit.players() do
         if game.random() < 0.55 then
             local near = {}
-            for kind in { gloomling = 1, rattler = 1, puffcap = 1, warden = 1, zombie = 1, animal = 1, void_thief = 1, void_fighter = 1, void_shooter = 1, void_breaker = 1 } do
+            for kind in { gloomling = 1, rattler = 1, puffcap = 1, warden = 1, zombie = 1, animal = 1, void_thief = 1, void_fighter = 1, void_shooter = 1, void_breaker = 1, void_fallen = 1 } do
                 for _, id in game.near(q.pos, 22, kind) do
                     if game.time() >= (spoke[id] or 0) then
                         table.insert(near, id)
@@ -1835,34 +1836,6 @@ end
 
 local FOES = { "gloomling", "rattler", "puffcap" }
 
--- Below ground they still come by themselves; above it the void's gates do that (void.luau).
-game.every(7, function()
-    local total = 0
-    for _, kind in FOES do
-        total += #game.entities(kind)
-    end
-    if total >= 14 then
-        return
-    end
-    for _, q in kit.players() do
-        local deep = under_ground(q.pos)
-        local s = st(q.id)
-        if not worlds.hard().calm and not city.at(q.pos.x, q.pos.z, 12) and deep and not s.menu and not health.is_dead(q.id) and not s.restoring then
-            local close = 0
-            for _, kind in FOES do
-                close += #game.near(q.pos, 35, kind)
-            end
-            if close < 2 then
-                local at = spot_near(q.pos, true, 6, 12)
-                if at then
-                    local r = game.random()
-                    spawn_foe(if r < 0.5 then "gloomling" elseif r < 0.8 then "rattler" else "puffcap", at)
-                end
-            end
-        end
-    end
-end)
-
 -- Creatures left far behind are let go.
 game.every(11, function()
     for _, kind in { "gloomling", "rattler", "puffcap", "animal" } do
@@ -1896,7 +1869,7 @@ kit.on("enemy_hit", function(id)
     end)
 end)
 
-local WORTH = { gloomling = 10, rattler = 15, puffcap = 12, warden = 150, void_thief = 10, void_fighter = 18, void_shooter = 18, void_breaker = 45, void_gate = 40 }
+local WORTH = { gloomling = 10, rattler = 15, puffcap = 12, warden = 150, void_thief = 10, void_fighter = 18, void_shooter = 18, void_breaker = 45, void_fallen = 12, void_gate = 40 }
 local function foe_down(id, p)
     p = if p and kit.is_player(p) then p else nil -- (a soldier of a town, a helper)
     local e = game.entity(id)
@@ -1909,7 +1882,7 @@ local function foe_down(id, p)
     local function give(_, item, n)
         spill(bag.new(item, n), { x = e.pos.x, y = e.pos.y + 0.5, z = e.pos.z })
     end
-    local dies = ({ rattler = "rattler_die", gloomling = "gloom_die", void_thief = "thief_die", void_fighter = "fighter_die", void_shooter = "thief_die", void_breaker = "breaker_die", void_gate = "void_crack" })[e.kind]
+    local dies = ({ rattler = "rattler_die", gloomling = "gloom_die", void_thief = "thief_die", void_fighter = "fighter_die", void_shooter = "thief_die", void_breaker = "breaker_die", void_fallen = "shade_die", void_gate = "void_crack" })[e.kind]
     if dies then
         sound.at(dies, e.pos, 0.35)
     else
@@ -1937,6 +1910,8 @@ local function foe_down(id, p)
     elseif e.kind == "void_fighter" then
         give(p, "bone", game.random(1, 2))
         give(p, "gloom", 1)
+    elseif e.kind == "void_fallen" then
+        give(p, "bone", 1)
     elseif e.kind == "void_shooter" then
         give(p, "arrow", game.random(2, 4))
         give(p, "gloom", 1)
@@ -1946,7 +1921,7 @@ local function foe_down(id, p)
     elseif e.kind == "void_gate" then
         give(p, "glowshard", 2)
     elseif e.kind == "animal" then
-        local drop = ({ cow = { raw_meat = 3, hide = 2 }, pig = { raw_meat = 2, hide = 1 }, sheep = { raw_meat = 1, wool = 2 }, chicken = { raw_meat = 1, feather = 3 }, wolf = { bone = 1 } })[e.props.species] or {}
+        local drop = ({ cow = { raw_meat = 3, hide = 2 }, horse = { hide = 2 }, pig = { raw_meat = 2, hide = 1 }, sheep = { raw_meat = 1, wool = 2 }, chicken = { raw_meat = 1, feather = 3 }, wolf = { bone = 1 } })[e.props.species] or {}
         for item, n in drop do
             give(p, item, n)
         end
@@ -1963,8 +1938,8 @@ kit.on("enemy_down", foe_down)
 kit.on("npc_down", foe_down)
 
 -- Animals
-local HERD = { "sheep", "pig", "cow", "chicken", "sheep", "pig", "cow", "wolf" }
-local FODDER = { sheep = "wheat", cow = "wheat", pig = "wheat", chicken = "seeds", wolf = "bone" }
+local HERD = { "sheep", "pig", "cow", "chicken", "sheep", "pig", "cow", "wolf", "horse" }
+local FODDER = { sheep = "wheat", cow = "wheat", pig = "wheat", chicken = "seeds", wolf = "bone", horse = "wheat" }
 
 local function spawn_animal(species, at)
     local function near_by()
@@ -1981,7 +1956,7 @@ local function spawn_animal(species, at)
     return game.spawn({
         kind = "animal", pos = at, rig = species, script = "kit/npc",
         props = { hostile = false, attack = "none", patrol = { { at.x, at.y, at.z }, near_by(), near_by() }, wait = 5, run = true,
-            max_hp = if species == "chicken" then 10 elseif species == "cow" then 30 else 20, points = 0, species = species },
+            max_hp = if species == "chicken" then 10 elseif species == "cow" then 30 elseif species == "horse" then 40 else 20, points = 0, species = species },
     })
 end
 
@@ -2010,7 +1985,10 @@ local function feed(p, id)
         return false
     end
     local food = FODDER[e.props.species]
-    if game.prop(id, "fed") then
+    if game.prop(id, "led") then
+        hint(p, "It follows " .. (if game.prop(id, "led") == p then "you" else "someone else") .. ". It belongs in a town's stable.", 3)
+        return true
+    elseif game.prop(id, "fed") then
         hint(p, "It has had enough for now.", 2)
         return true
     end
@@ -2033,6 +2011,13 @@ local function feed(p, id)
         else
             hint(p, "It sniffs your hand. Try another bone.", 3)
         end
+        return true
+    end
+    if e.props.species == "horse" then
+        require("flair").effect("heal_aura", e.pos)
+        sound.at("horse", e.pos, 0.4)
+        horses.lead(p, id)
+        hint(p, "It follows you. Lead it to the stable of a town: riders need horses.", 5)
         return true
     end
     game.set_prop(id, "fed", true)
@@ -2102,6 +2087,63 @@ do
                 end
             end
             return nil
+        end,
+        deep = function(q)
+            local top = ground_at(q.pos.x, q.pos.z)
+            return top ~= nil and top - q.pos.y > 8 and not worlds.hard().calm and not city.at(q.pos.x, q.pos.z, 12)
+        end,
+        -- On a cave's floor, round a corner if there is one: from a place near them on to another.
+        cave_spot = function(pos)
+            local seen = nil
+            for _ = 1, 4 do
+                local first = spot_near(pos, true, 6, 14)
+                local at = first and (spot_near(first, true, 6, 12) or first)
+                if at and kit.dist(at, pos) > 9 and (ground_at(at.x, at.z) or 0) - at.y > 5 then
+                    local up = game.raycast({ x = at.x, y = at.y + 0.2, z = at.z }, { x = 0, y = 1, z = 0 }, 2.7)
+                    for k = 0, 3 do -- room at its sides, too
+                        up = up or game.raycast({ x = at.x, y = at.y + 1.2, z = at.z }, { x = math.cos(k * math.pi / 2), y = 0, z = math.sin(k * math.pi / 2) }, 1.1)
+                    end
+                    local from = { x = pos.x, y = pos.y + 1.4, z = pos.z }
+                    local to = { x = at.x - from.x, y = at.y + 1.2 - from.y, z = at.z - from.z }
+                    local far = math.sqrt(to.x * to.x + to.y * to.y + to.z * to.z)
+                    if not up and game.raycast(from, { x = to.x / far, y = to.y / far, z = to.z / far }, far - 0.5) then
+                        return at
+                    elseif not up and far > 13 then
+                        seen = at
+                    end
+                end
+            end
+            return seen
+        end,
+        old = function(kind, pos)
+            return spawn_foe(kind, pos)
+        end,
+        -- Broken rifts are remembered by everyone who was in the world.
+        safe = function(pos)
+            for _, q in kit.players() do
+                for x, y, z in string.gmatch(worlds.inside(q.id) and saves.data(q.id, "rifts") or "", "(%-?%d+) (%-?%d+) (%-?%d+)") do
+                    if math.abs(tonumber(x) - pos.x) < 40 and math.abs(tonumber(z) - pos.z) < 40 and math.abs(tonumber(y) - pos.y) < 20 then
+                        return true
+                    end
+                end
+            end
+            return false
+        end,
+        made_safe = function(pos)
+            local mark = string.format("%d %d %d", math.floor(pos.x), math.floor(pos.y), math.floor(pos.z))
+            for _, q in kit.players() do
+                if worlds.inside(q.id) then
+                    local list = string.split(saves.data(q.id, "rifts") or "", ";")
+                    if list[1] == "" then
+                        list = {}
+                    end
+                    table.insert(list, mark)
+                    if #list > 60 then
+                        table.remove(list, 1)
+                    end
+                    saves.set_data(q.id, "rifts", table.concat(list, ";"))
+                end
+            end
         end,
         loose = function(pos, r)
             local list = {}
@@ -3721,6 +3763,14 @@ zombies.setup({
     end,
 })
 land.on_cell = city.changed_cell
+horses.setup({
+    note = function(p, text, seconds)
+        hint(p, text .. ".", seconds)
+    end,
+    did = function(p, pos)
+        trees.did(p, "builder", "bred", 1, 10, pos)
+    end,
+})
 raid.setup({
     note = function(p, text, seconds)
         hint(p, (string.gsub(text .. ".", "!%.$", "!")), seconds or 5)

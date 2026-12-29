@@ -43872,3 +43872,146 @@ variation = 0.06
 [material.surface]
 relief = 1.0
 round = 1.0
+
+[[material]]
+id = 3871
+name = "shade_archer_0"
+description = "a colour of the model shade_archer"
+color = "#50466e"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3872
+name = "horse_0"
+description = "a colour of the model horse"
+color = "#0f0500"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3873
+name = "horse_1"
+description = "a colour of the model horse"
+color = "#964619"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3874
+name = "horse_2"
+description = "a colour of the model horse"
+color = "#f5e6d2"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3875
+name = "tl_horseman_0"
+description = "a colour of the model tl_horseman"
+color = "#326eb9"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3876
+name = "tl_horseman_1"
+description = "a colour of the model tl_horseman"
+color = "#a5783c"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3877
+name = "tl_horseman_2"
+description = "a colour of the model tl_horseman"
+color = "#b47837"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3878
+name = "tl_horseman_3"
+description = "a colour of the model tl_horseman"
+color = "#eba573"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3879
+name = "i_horses_0"
+description = "a colour of the model i_horses"
+color = "#af551e"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3880
+name = "i_t_stable_0"
+description = "a colour of the model i_t_stable"
+color = "#c88714"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3881
+name = "i_t_lancer_0"
+description = "a colour of the model i_t_lancer"
+color = "#c82d23"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0

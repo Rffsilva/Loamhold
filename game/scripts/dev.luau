@@ -753,6 +753,12 @@ local LISTS = {
             end
             note(p, if at then "The air tears. The gate opens in 3 seconds." else "No room for a gate here.")
         end })
+        table.insert(list, { name = "Old rift", run = function(p)
+            local e = game.entity(p)
+            local at = in_front(p, 1, 7)[1]
+            void.rift(at, math.deg(math.atan2(e.pos.z - at.z, e.pos.x - at.x)))
+            note(p, "An old rift, as they stand in deep caves.")
+        end })
         return list
     end,
     zo = function()
@@ -771,7 +777,7 @@ local LISTS = {
     end,
     an = function()
         local list = {}
-        for _, kind in { "sheep", "pig", "cow", "chicken", "wolf" } do
+        for _, kind in { "sheep", "pig", "cow", "chicken", "wolf", "horse" } do
             table.insert(list, { name = big(kind), run = function(p)
                 for _, at in in_front(p, of(p).many) do
                     host.spawn_animal(kind, at)

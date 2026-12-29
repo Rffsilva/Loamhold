@@ -1,0 +1,10 @@
+model i_horses "a horse, for a list"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color coat #a05c32
+color mane #2e2019
+tube 0,0,-0.3 0,0.4,-0.22 0,0.68,-0.02 r=0.13x0.24,0.11x0.18,0.1x0.13 color=coat
+tube 0,0.7,-0.05 0,0.62,0.18 0,0.45,0.4 r=0.1x0.12,0.1x0.11,0.08x0.08 color=coat
+tube 0,0.1,-0.48 0,0.5,-0.38 0,0.83,-0.12 r=0.06x0.07,0.07x0.08,0.05 color=mane
+box at=0,0.88,-0.05 size=0.07,0.18,0.07 color=coat
+box at=0.1,0.68,0.1 size=0.03,0.06,0.06 color=mane
+box at=0,0.44,0.44 size=0.17,0.13,0.08 color=mane

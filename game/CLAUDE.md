@@ -189,8 +189,12 @@ things follow these rules.
 
 ## The void: the rules
 
-- Nothing hostile appears by itself above ground. What comes at night walks out of a gate (`scripts/void.luau`);
-  only below ground do creatures still come near players by themselves (main.luau), until caves get their own rifts.
+- Nothing hostile appears by itself. What comes at night walks out of a gate (`scripts/void.luau`), and what lives
+  in caves comes out of an old rift. Dead cities, bosses, ruin guards and the trial bell are as they were.
+- A rift: found by who goes 8 m or more below ground (`host.cave_spot`, out of sight if it can), then it stays in
+  `void.rifts` until broken. It lets out a void thief, gloomling, rattler or puffcap every 9 to 14 s, two at a
+  time and one more for each friend, while someone is within 30 m. Broken, it takes them along, gives back what it
+  took, and its cave (40 m round, 20 m up and down) is safe for good: the save key `rifts`.
 - A gate: 20 s of warning (`void_rip`, a sound heard 110 m off, the line at the top says which way), then the gate
   with thieves and fighters. It shuts when all are beaten, when it is broken (what went through is thrown back), when
   it has taken its `quota` (the next within 150 m is bigger, up to 3 times), or at dawn. Peaceful worlds have none.
@@ -201,6 +205,8 @@ things follow these rules.
 - `void.open{ tame = true }` is a gate for someone else's creatures: it stays until `void.shut`; `void.body` makes a
   creature without a will of its own (the shooter and the breaker have none here: raid.luau leads them), and
   `void.shoot(id, who or place, damage)` lets a shooter draw and let go.
+  `void.fall(e, gate, wait, o, risen)` lays down someone of a town who fell: with the gate still open after `wait`
+  seconds they get up as `void_fallen` in the body they had (`shade_villager`, `shade_archer`, `shade_warrior`).
 - Whoever walks by `stride.luau` or `walk.luau` is a table whose keys `k`, `way`, `to`, `at`, `near`, `speed`, `most`,
   `short`, `again` and `asked` belong to walk.luau.
 - The colours are shared with the after-images; the whole of it uses no material of its own. Kinds in

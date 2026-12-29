@@ -36,11 +36,12 @@ local towns = {} -- name -> town
 T.towns = towns
 local used = {} -- "x,z" -> the building standing there
 
-local KINDS = { "food", "wood", "stone", "gold", "coal", "jam", "coffee", "tea", "dates", "fish", "flour", "planks", "bread", "tools", "iron", "starstone" } -- only add at the end
+local KINDS = { "food", "wood", "stone", "gold", "coal", "jam", "coffee", "tea", "dates", "fish", "flour", "planks", "bread", "tools", "iron", "starstone", "horses" } -- only add at the end
 T.KINDS = KINDS
 T.RAW = { "food", "wood", "stone", "gold", "coal" } -- comes from the land
 T.MADE = { "flour", "planks", "bread", "tools" } -- made of other goods
-T.BROUGHT = { "iron", "starstone" } -- nobody in a town makes these: players dig them and put them in a warehouse
+T.BROUGHT = { "iron", "starstone", "horses" } -- nobody in a town makes these: players dig them and put them in a warehouse, or lead them to a stable (horses.luau)
+local HERD, FOAL = 12, 240 -- two horses or more have a foal every so many seconds, up to so many
 -- What players read: the farm's good is wheat, "food" is only its name in here.
 local NAMES = { food = "wheat", fish = "smoked fish" }
 local function good(res)
@@ -67,7 +68,7 @@ local AWAKE = 180 -- with nobody this near, a town is asleep
 local TINT = { food = "#ff9a8a", wood = "#e0b070", stone = "#d0d6dc", gold = "#ffd95e", coal = "#8f95a8", jam = "#e8607a", coffee = "#b98a62", tea = "#9fce7a", dates = "#d98a4a", fish = "#9fc4d8", flour = "#f4ead0", planks = "#d9a860", bread = "#e0944a", tools = "#a8bccc" }
 T.TINT = TINT
 local MOST = 80 -- villagers in one town: a limit of the computer, not of the rules
-local MOST_SOLDIERS = 20
+local MOST_SOLDIERS = 30
 local MOST_BUILDS = 600 -- pieces of wall and buildings: what a save holds (write), not a rule of the game
 local SPARE = 50 -- food a town keeps for its villagers when soldiers are replaced
 local SAFE = 100 -- of each good, hidden too well for raiders to find
@@ -77,8 +78,8 @@ local NIGHT = 840 -- seconds from one night to the next (DAY_MINUTES in main.lua
 local AGES = {
     { name = "Settlement" },
     { name = "Village", cost = { food = 300, wood = 250 }, needs = { house = 2, farm = 1, camp = 1 }, people = 8, seconds = 45, opens = "mill, sawmill, quarry, gold mine, archery range, barracks, walls, watchtower, and level 2" },
-    { name = "Town", cost = { food = 300, flour = 100, planks = 120, stone = 250 }, needs = { mill = 1, sawmill = 1, quarry = 1 }, people = 16, seconds = 60, opens = "swordsmen, archers, bakery, coal pit, walls half of stone and what only this land has" },
-    { name = "City", cost = { bread = 150, planks = 250, stone = 500, gold = 300 }, needs = { bakery = 1, coalpit = 1, barracks = 1 }, people = 26, seconds = 90, opens = "knights, crossbowmen, smithy, stone walls, and level 3 of every building" },
+    { name = "Town", cost = { food = 300, flour = 100, planks = 120, stone = 250 }, needs = { mill = 1, sawmill = 1, quarry = 1 }, people = 16, seconds = 60, opens = "swordsmen, archers, a stable for riders, bakery, coal pit, walls half of stone and what only this land has" },
+    { name = "City", cost = { bread = 150, planks = 250, stone = 500, gold = 300 }, needs = { bakery = 1, coalpit = 1, barracks = 1 }, people = 26, seconds = 90, opens = "knights, crossbowmen, lancers, smithy, stone walls, and level 3 of every building" },
 }
 T.AGES = AGES
 -- What a building's levels multiply; what the next one costs (times its price, and more); its age.
@@ -401,6 +402,42 @@ local B = {
             return l
         end,
     },
+    stable = {
+        name = "Stable", about = "Keeps 4 riders, quick to be where a raid comes in. Each needs a horse: find a wild one, give it wheat and lead it here. Two horses here have foals", icon = "t_stable", age = 3, grows = "army", size = 9, tall = 7, hp = 400, work = 50, cost = { planks = 120, stone = 60 }, line = "horse", army = 4,
+        plan = function()
+            local l = { { 0, -1, 0, 9, 0, 9, "dirt" } }
+            local function box(...)
+                table.insert(l, { ... })
+            end
+            box(0, 0, 0, 9, 4, 1, "planks")
+            box(0, 0, 1, 1, 4, 5, "planks")
+            box(8, 0, 1, 9, 4, 5, "planks")
+            for _, x in { 0, 2.75, 5.5, 8.25 } do -- three boxes, open to the yard
+                box(x, 0, 4.25, x + 0.75, 4, 5, "lib_bark")
+            end
+            for _, x in { 2.75, 5.5 } do
+                box(x + 0.25, 0, 1, x + 0.5, 2, 4.25, "lib_wood_dark")
+            end
+            for _, x in { 0.75, 3.5, 6.25 } do
+                box(x + 0.25, 0, 1.25, x + 1.75, 0.5, 2.25, "straw")
+            end
+            box(-0.5, 4, -0.5, 9.5, 4.5, 5.75, "lib_wood_dark")
+            box(0, 4.5, 0, 9, 5.25, 5.25, "straw")
+            box(0, 5.25, 0.75, 9, 6, 4.5, "straw")
+            box(0, 6, 1.75, 9, 6.5, 3.5, "straw")
+            for _, z in { 5, 8.5 } do -- the yard's fence, open in front
+                box(0, 0, z, 0.25, 1.25, z + 0.25, "lib_bark")
+                box(8.75, 0, z, 9, 1.25, z + 0.25, "lib_bark")
+            end
+            box(0, 0.75, 5.25, 0.25, 1, 8.5, "planks")
+            box(8.75, 0.75, 5.25, 9, 1, 8.5, "planks")
+            box(0.25, 0.75, 8.5, 2.5, 1, 8.75, "planks")
+            box(6.5, 0.75, 8.5, 8.75, 1, 8.75, "planks")
+            box(6.5, 0, 6, 8, 0.75, 7, "lib_wood_dark")
+            box(6.75, 0.5, 6.25, 7.75, 0.8, 6.75, "glass")
+            return l
+        end,
+    },
     range = {
         name = "Archery range", about = "Keeps 5 soldiers who shoot: slingers, later archers and crossbowmen. Who falls is replaced from the warehouses", icon = "t_range", age = 2, grows = "army", size = 9, tall = 7, hp = 350, work = 36, cost = { wood = 160 }, line = "far", army = 5,
         plan = function()
@@ -720,8 +757,8 @@ local B = {
     } },
 }
 T.B = B
-T.BUILD = { "house", "farm", "camp", "store", "market", "mill", "sawmill", "quarry", "goldmine", "range", "barracks", "wall", "gate", "tower", "bakery", "coalpit", "smithy" } -- by age
-local NUMBERED = { "center", "house", "store", "farm", "barracks", "range", "tower", "wall", "gate", "camp", "quarry", "coalpit", "kitchen", "coffee", "tea", "dates", "smokehouse", "goldmine", "mill", "sawmill", "bakery", "smithy", "market" } -- only add at the end
+T.BUILD = { "house", "farm", "camp", "store", "market", "mill", "sawmill", "quarry", "goldmine", "range", "barracks", "wall", "gate", "tower", "bakery", "coalpit", "stable", "smithy" } -- by age
+local NUMBERED = { "center", "house", "store", "farm", "barracks", "range", "tower", "wall", "gate", "camp", "quarry", "coalpit", "kitchen", "coffee", "tea", "dates", "smokehouse", "goldmine", "mill", "sawmill", "bakery", "smithy", "market", "stable" } -- only add at the end
 local NUMBER = {}
 for i, k in NUMBERED do
     NUMBER[k] = i
@@ -738,13 +775,15 @@ local U = {
     slinger = { line = "far", age = 2, power = 0.8, name = "Slinger", plural = "slingers", icon = "t_sling", cost = { food = 30, stone = 10 }, hp = 35, time = 12, damage = 6, range = 11, every = 1.5, sight = 14, rig = "villager", tool = "tl_sling", shot = "p_stone", band = true },
     archer = { line = "far", age = 3, power = 1.3, name = "Archer", plural = "archers", icon = "t_archer", cost = { bread = 10, planks = 15 }, hp = 50, time = 16, damage = 10, range = 14, every = 1.4, sight = 16, tool = "tl_bow" },
     crossbow = { line = "far", age = 4, power = 2.1, name = "Crossbowman", plural = "crossbowmen", icon = "t_crossbow", cost = { bread = 20, planks = 20, iron = 3 }, hp = 75, time = 22, damage = 26, range = 17, every = 2.4, sight = 19, rig = "archer", tool = "tl_crossbow", wear = { "a_iron_helmet" } },
+    horseman = { line = "horse", age = 3, power = 2, name = "Horseman", plural = "horsemen", icon = "horses", cost = { bread = 15, planks = 10, horses = 1 }, hp = 120, time = 20, damage = 16, range = 2.8, every = 1.1, sight = 22, body = "horse", rider = "tl_horseman", pace = 1.45 },
+    lancer = { line = "horse", age = 4, power = 3.6, name = "Lancer", plural = "lancers", icon = "t_lancer", cost = { bread = 25, iron = 4, horses = 1 }, hp = 210, time = 28, damage = 30, range = 2.9, every = 1.2, sight = 24, body = "horse", rider = "tl_lancer", pace = 1.45 },
 }
 for _, u in U do
     u.soldier = u.line ~= nil
 end
 T.U = U
-local ROLES = { "villager", "warrior", "archer", "militia", "knight", "slinger", "crossbow" } -- only add at the end
-T.LINES = { foot = { "militia", "warrior", "knight" }, far = { "slinger", "archer", "crossbow" } } -- from the weakest
+local ROLES = { "villager", "warrior", "archer", "militia", "knight", "slinger", "crossbow", "horseman", "lancer" } -- only add at the end
+T.LINES = { foot = { "militia", "warrior", "knight" }, far = { "slinger", "archer", "crossbow" }, horse = { "horseman", "lancer" } } -- from the weakest
 
 -- What a building has of something (posts, beds, rooms, room for goods) at its level.
 local function amount(b, what)
@@ -1118,7 +1157,7 @@ function T.army(t, line)
 end
 
 function T.soldiers(t)
-    return T.heads(t, "foot") + T.heads(t, "far")
+    return T.heads(t, "foot") + T.heads(t, "far") + T.heads(t, "horse")
 end
 
 -- Every cell a building stands on.
@@ -1939,6 +1978,10 @@ end)
 local PART = { torso = "chest", belly = "spine" } -- gear is made for the players' bodies
 local HOLD = { tl_axe = { 0.079, -0.038 }, tl_sling = { 0.05, -0.02 }, tl_crossbow = { 0.05, -0.02 } }
 local function dress(id, def)
+    if def.rider then
+        game.attach(id, "spine", def.rider, { offset = { x = 0.12, y = 0.2, z = 0 } })
+        return
+    end
     local h = HOLD[def.tool]
     if h then
         game.attach(id, "hand_r", def.tool, { offset = { x = h[1], y = h[2], z = 0 }, turn = if def.tool == "tl_sling" then nil else { 180, -75, -180 } })
@@ -1958,7 +2001,7 @@ end
 
 local function add_unit(t, kind, pos, hp)
     local def = U[kind]
-    local id = game.spawn({ kind = "town", name = def.name, pos = { x = pos.x, y = pos.y + 0.05, z = pos.z }, rig = "town_" .. (def.rig or kind), script = "townsman", props = { role = kind, owner = hand(t), max_hp = def.hp, hp = hp or def.hp } })
+    local id = game.spawn({ kind = "town", name = def.name, pos = { x = pos.x, y = pos.y + 0.05, z = pos.z }, rig = def.body or "town_" .. (def.rig or kind), script = "townsman", props = { role = kind, owner = hand(t), max_hp = def.hp, hp = hp or def.hp } })
     t.count = (t.count or 0) + 1
     local u = { id = id, n = t.count, kind = kind, def = def, t = t, job = { type = "idle" }, carry = nil, wait = 0, next_hit = 0, lost = 0 }
     table.insert(t.units, u)
@@ -2058,7 +2101,7 @@ end
 
 -- Walk to within `near` metres of a place. True once there.
 local function go(u, e, pos, near, run)
-    local how = walk.go(u, e, pos, near, if run then 5.6 else 4.2)
+    local how = walk.go(u, e, pos, near, (if run then 5.6 else 4.2) * (u.def.pace or 1))
     if how == "there" then
         u.lost = 0
         return true
@@ -2682,6 +2725,7 @@ end
 
 -- Someone leaves for good.
 local function dismiss(t, u)
+    t.stock.horses += u.def.cost.horses or 0 -- (it carries the next rider)
     T.lost(u.id)
     if game.entity(u.id) then
         game.remove(u.id)
@@ -2794,7 +2838,7 @@ function T.steal(t, n, res)
     if not res then
         res = KINDS[1]
         for _, k in KINDS do
-            res = if t.stock[k] > t.stock[res] then k else res
+            res = if t.stock[k] > t.stock[res] and k ~= "horses" then k else res
         end
     end
     n = math.max(0, math.min(n, math.floor(t.stock[res]) - SAFE))
@@ -2806,7 +2850,7 @@ end
 -- Is there anything raiders would find?
 function T.rich(t)
     for _, k in KINDS do
-        if t.stock[k] >= SAFE + 1 then
+        if t.stock[k] >= SAFE + 1 and k ~= "horses" then
             return true
         end
     end
@@ -2940,6 +2984,13 @@ function T.produce(t, seconds, got)
         t.aging -= seconds
         if t.aging <= 0 then
             age_up(t)
+        end
+    end
+    for _, b in t.builds do
+        local n = t.stock.horses
+        if b.kind == "stable" and b.done and n >= 2 and n < HERD then
+            t.stock.horses = math.min(HERD, n + seconds / FOAL)
+            break
         end
     end
     local load, crew = load_of(t), {}
@@ -3253,7 +3304,7 @@ kit.on("death", function(id)
     local t, u = T.lost(id)
     if t then
         local e = game.entity(id)
-        if e then
+        if e and not (T.fallen and T.fallen(t, u, e)) then -- (raid.luau: some rise again)
             game.effect("poof", e.pos)
         end
         if t.raid and t.raid.lost then

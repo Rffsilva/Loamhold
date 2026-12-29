@@ -1,0 +1,38 @@
+format = 1
+model = "578aa88b2be7b058d36f751abd773312"
+size = [
+    9,
+    16,
+    18,
+]
+solid = 1334
+description = "a stable"
+source = "written in Clay (assets/clay/i_t_stable.clay)"
+created = "2026-12-29T11:14:54Z"
+materials = [
+    [
+    2250,
+    731,
+],
+    [
+    3880,
+    520,
+],
+    [
+    3276,
+    48,
+],
+    [
+    3879,
+    35,
+],
+]
+
+[fine]
+model = "b04cfe8e2d76d8563f29e7e5abf77bc8"
+size = [
+    34,
+    61,
+    70,
+]
+detail = 4

@@ -1,0 +1,38 @@
+format = 1
+model = "5b99c41e9faa8dec17291807193b4bf4"
+size = [
+    33,
+    23,
+    12,
+]
+solid = 438
+description = "a spearman, sitting on a horse"
+source = "written in Clay (assets/clay/tl_horseman.clay)"
+created = "2026-12-29T11:14:50Z"
+materials = [
+    [
+    3875,
+    286,
+],
+    [
+    3354,
+    103,
+],
+    [
+    3876,
+    29,
+],
+    [
+    3878,
+    20,
+],
+]
+
+[fine]
+model = "19a0718aa106c86a8a82a452c2fe3c70"
+size = [
+    129,
+    90,
+    46,
+]
+detail = 4

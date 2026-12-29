@@ -21,6 +21,7 @@ local FAR = 120 -- a town further away than this from every player has its raids
 local LEFT = 150 -- with nobody this near any more the raid is over: they got away with what they hold
 local LONG = 260 -- seconds until they go home
 local BAG, GRAB = 45, 15 -- what one thief carries off, and takes at a time
+local RISE = 10 -- seconds someone who fell lies there before they get up as one of theirs
 local CLEAR = 14 -- a gate stays this far from every building
 local GATE_HP = 260 -- times how strong they are
 
@@ -472,6 +473,28 @@ function R.raid(t, n, side, gate)
     town.tell(t, "The void comes from the " .. COMPASS[side + 1] .. ": " .. n .. " of them", 6)
     sound.at("horn", m, 0.6)
     return n
+end
+
+-- Who falls while the gate is open gets up as one of theirs, unless it closes in time. (A horse just runs.)
+town.fallen = function(t, u, e)
+    local g = t.raid and t.raid.group
+    if not g or g.gate.state ~= "open" or u.def.line == "horse" then
+        return false
+    end
+    void.fall(e, g.gate, RISE, { hp = u.def.hp * 0.7, props = { raid = true } }, function(id)
+        if not table.find(groups, g) or g.home then
+            game.remove(id)
+            return
+        end
+        all[id] = { id = id, kind = "void_fallen", how = void.KINDS.void_fallen, group = g, next = 0, stay = 0 }
+        g.left += 1
+        g.n += 1
+        if not g.told then
+            g.told = true
+            town.tell(t, "The fallen rise for the void! Break the gate to stop it", 7)
+        end
+    end)
+    return true
 end
 
 -- One raider at a place (the developer menu).

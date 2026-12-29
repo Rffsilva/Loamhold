@@ -716,7 +716,7 @@ local function actions(v)
                 continue
             end
             local shut = (u.age or 1) > t.age
-            table.insert(out, { do_ = "train", arg = kind, icon = u.icon, tip = "Hire a " .. string.lower(u.name) .. "\n" .. town.cost_text(u.cost) .. (if shut then "\nOpens in the " .. town.AGES[u.age].name .. " age" elseif u.cost.iron then "\nPlayers bring the iron" .. (if u.cost.starstone then " and the starstone" else "") .. ": put it in a warehouse" else ""), dim = shut or not b.done or not town.can_pay(t, u.cost) })
+            table.insert(out, { do_ = "train", arg = kind, icon = u.icon, tip = "Hire a " .. string.lower(u.name) .. "\n" .. town.cost_text(u.cost) .. (if shut then "\nOpens in the " .. town.AGES[u.age].name .. " age" elseif u.cost.iron then "\nPlayers bring the iron" .. (if u.cost.starstone then " and the starstone" else "") .. ": put it in a warehouse" else "") .. (if u.cost.horses and not shut then "\nGive a wild horse wheat and lead it here. Two have foals" else ""), dim = shut or not b.done or not town.can_pay(t, u.cost) })
         end
         if b.kind == "center" then
             local a = town.next_age(t)
@@ -901,7 +901,7 @@ local function info(v)
             n[u.kind] = (n[u.kind] or 0) + 1
         end
         local parts = {}
-        for _, kind in { "villager", "militia", "warrior", "knight", "slinger", "archer", "crossbow" } do
+        for _, kind in { "villager", "militia", "warrior", "knight", "slinger", "archer", "crossbow", "horseman", "lancer" } do
             if n[kind] then
                 table.insert(parts, n[kind] .. " " .. (if n[kind] == 1 then string.lower(U[kind].name) else U[kind].plural))
             end
@@ -1467,7 +1467,7 @@ local function march(v, who, pos)
     dx, dz = dx / d, dz / d
     -- those who fight hand to hand in front, then villagers, archers last; the
     -- nearest first within that
-    local RANK = { foot = 1, far = 3 }
+    local RANK = { horse = 0, foot = 1, far = 3 }
     table.sort(places, function(a, b)
         local ra, rb = RANK[a.u.def.line] or 2, RANK[b.u.def.line] or 2
         if ra ~= rb then
