@@ -43534,3 +43534,68 @@ variation = 0.06
 [material.surface]
 relief = 1.0
 round = 1.0
+
+[[material]]
+id = 3845
+name = "shade_wayfarer_0"
+description = "a colour of the model shade_wayfarer"
+color = "#05000f"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3846
+name = "shade_wayfarer_1"
+description = "a colour of the model shade_wayfarer"
+color = "#140a23"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3847
+name = "shade_wayfarer_2"
+description = "a colour of the model shade_wayfarer"
+color = "#917db4"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3848
+name = "shade_wayfarer_3"
+description = "a glowing colour of the model shade_wayfarer"
+color = "#c350ff"
+roughness = 0.75
+emission = 0.8
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3849
+name = "shade_wayfarer_4"
+description = "a glowing colour of the model shade_wayfarer"
+color = "#ffcdff"
+roughness = 0.75
+emission = 0.8
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0

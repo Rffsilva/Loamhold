@@ -1,0 +1,18 @@
+meant the hollow thing comes apart and what held it lets go
+gain 8
+reverb 0.35
+voice a
+  osc saw
+  noise 0.5 color=pink
+  filter bp cut=820 res=0.3
+  filter hp cut=280
+  pitch slide=-14 vib=4/0.5
+  amp 0.04 0.7 0.4 0.5
+  tremolo 12 0.5
+  drive 0.25
+voice b
+  noise 1 color=pink lp=3000 hp=700
+  amp 0.02 0.5 0.1 0.6
+  level -8
+at 0 a D2 1.1
+at 0.15 b x 1.1

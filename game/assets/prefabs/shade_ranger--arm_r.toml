@@ -1,0 +1,30 @@
+format = 1
+model = "ce206f9a44aa7dbb384e485013d93205"
+size = [
+    4,
+    7,
+    3,
+]
+solid = 22
+description = "part of the model shade_ranger"
+source = "part of assets/clay/shade_ranger.clay"
+created = "2026-12-29T10:31:00Z"
+materials = [
+    [
+    2395,
+    15,
+],
+    [
+    3846,
+    7,
+],
+]
+
+[fine]
+model = "aec05f92672be6a7e8b8f2b03e609095"
+size = [
+    25,
+    52,
+    23,
+]
+detail = 8

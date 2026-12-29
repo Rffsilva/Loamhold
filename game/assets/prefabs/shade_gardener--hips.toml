@@ -1,0 +1,30 @@
+format = 1
+model = "53d613b406543d99f1e6d9be5bc28788"
+size = [
+    6,
+    6,
+    8,
+]
+solid = 167
+description = "part of the model shade_gardener"
+source = "part of assets/clay/shade_gardener.clay"
+created = "2026-12-29T10:31:03Z"
+materials = [
+    [
+    2395,
+    159,
+],
+    [
+    3004,
+    8,
+],
+]
+
+[fine]
+model = "584186956ae5c077326380351e0b24fb"
+size = [
+    48,
+    47,
+    58,
+]
+detail = 8

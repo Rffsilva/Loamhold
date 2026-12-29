@@ -1,0 +1,42 @@
+format = 1
+model = "31139fa1b2d2e6318cd3d892c55955e1"
+size = [
+    8,
+    28,
+    12,
+]
+solid = 561
+description = "what a fallen minstrel leaves behind: the same body, gone over to the void"
+source = "written in Clay (assets/clay/shade_minstrel.clay)"
+created = "2026-12-29T10:31:20Z"
+materials = [
+    [
+    3846,
+    338,
+],
+    [
+    3004,
+    143,
+],
+    [
+    2395,
+    53,
+],
+    [
+    3845,
+    20,
+],
+    [
+    3847,
+    7,
+],
+]
+
+[fine]
+model = "35f85caedc3aac120538e8ac24bf3b31"
+size = [
+    60,
+    217,
+    90,
+]
+detail = 8

@@ -1,0 +1,30 @@
+format = 1
+model = "f79e675bb6c35b21fcda7ac518a712b0"
+size = [
+    6,
+    6,
+    11,
+]
+solid = 115
+description = "part of the model shade_scholar"
+source = "part of assets/clay/shade_scholar.clay"
+created = "2026-12-29T10:31:01Z"
+materials = [
+    [
+    3846,
+    96,
+],
+    [
+    2395,
+    19,
+],
+]
+
+[fine]
+model = "e81101cbc8ec2ee24cdd77787d003926"
+size = [
+    46,
+    43,
+    84,
+]
+detail = 8

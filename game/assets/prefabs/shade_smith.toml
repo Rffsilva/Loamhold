@@ -1,0 +1,38 @@
+format = 1
+model = "4b2eb413223670e137ab1c6545617bb3"
+size = [
+    6,
+    27,
+    12,
+]
+solid = 620
+description = "what a fallen smith leaves behind: the same body, gone over to the void"
+source = "written in Clay (assets/clay/shade_smith.clay)"
+created = "2026-12-29T10:30:58Z"
+materials = [
+    [
+    3846,
+    406,
+],
+    [
+    3845,
+    126,
+],
+    [
+    3847,
+    78,
+],
+    [
+    3004,
+    10,
+],
+]
+
+[fine]
+model = "26a6979130d8f07fcae67058efbdd860"
+size = [
+    47,
+    213,
+    94,
+]
+detail = 8

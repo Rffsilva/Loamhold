@@ -177,6 +177,20 @@ things follow these rules.
   kind of foe there and nowhere else. They walk with `walk.luau`; the engine's walkers do not
   find a way over a step of a whole block.
 
+## Dying: the after-image
+
+- Who falls in the wild with things on them leaves an after-image (`scripts/shade.luau`): their own body in the
+  colours of the void, with their armour, best weapon and all their things. It is weaker than they were, stays
+  within 24 m of where it rose, and beaten it gives everything back. Falling again before that adds the new
+  things to the new one: nothing is ever lost.
+- A satchel takes its place in water, in a peaceful world, and when someone else beats it far from its owner.
+  In a lair or a dead city things stay with the player.
+- What it wears and holds is read from the things in the save (`satchel`, `satchel_at`): save nothing else for it.
+- Players wake at the nearest finished town, or at their bed when it is in it; with no town, at home (`wake_up`).
+- Each hero has a rig `shade_<hero>` (`assets/clay/shade_*.clay`): the hero's own shapes in seven shared colours
+  (`v0` to `v3`, `bone`, `rift`, `stare`), the look of everything from the void. A new hero needs one too. Their
+  clips are the same: write one for `shade_wayfarer` and copy it to the others.
+
 ## Worlds, heroes and the menus
 
 - The engine has one map. A "world" is a far-off part of it that `scripts/lands.luau`

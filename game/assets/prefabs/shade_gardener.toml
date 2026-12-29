@@ -1,0 +1,34 @@
+format = 1
+model = "c3f2260a03d2de1a7477285311fcc5e5"
+size = [
+    8,
+    28,
+    11,
+]
+solid = 576
+description = "what a fallen gardener leaves behind: the same body, gone over to the void"
+source = "written in Clay (assets/clay/shade_gardener.clay)"
+created = "2026-12-29T10:31:03Z"
+materials = [
+    [
+    2395,
+    478,
+],
+    [
+    3004,
+    72,
+],
+    [
+    3847,
+    26,
+],
+]
+
+[fine]
+model = "959b28a8428f910d06ea5066e77dcf98"
+size = [
+    57,
+    217,
+    88,
+]
+detail = 8

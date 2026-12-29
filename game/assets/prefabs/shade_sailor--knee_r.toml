@@ -1,0 +1,30 @@
+format = 1
+model = "3cba3beaf098558d62f68c0f8038d80b"
+size = [
+    4,
+    8,
+    4,
+]
+solid = 27
+description = "part of the model shade_sailor"
+source = "part of assets/clay/shade_sailor.clay"
+created = "2026-12-29T10:31:18Z"
+materials = [
+    [
+    2395,
+    18,
+],
+    [
+    3847,
+    9,
+],
+]
+
+[fine]
+model = "b4bf93f08142ffde9ce38730baf6d0f5"
+size = [
+    28,
+    57,
+    27,
+]
+detail = 8

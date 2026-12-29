@@ -1,0 +1,42 @@
+format = 1
+model = "671e61e86afa74cefb792b9e61f9436d"
+size = [
+    8,
+    28,
+    12,
+]
+solid = 512
+description = "what a fallen ranger leaves behind: the same body, gone over to the void"
+source = "written in Clay (assets/clay/shade_ranger.clay)"
+created = "2026-12-29T10:31:00Z"
+materials = [
+    [
+    3004,
+    244,
+],
+    [
+    3846,
+    217,
+],
+    [
+    2395,
+    38,
+],
+    [
+    3847,
+    9,
+],
+    [
+    3845,
+    4,
+],
+]
+
+[fine]
+model = "2b39c74eb498702a3ed0b9e5544556e8"
+size = [
+    58,
+    217,
+    90,
+]
+detail = 8
