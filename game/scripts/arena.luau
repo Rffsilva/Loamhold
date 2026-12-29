@@ -105,7 +105,8 @@ local function furnish()
     for i, c in list do
         local x, z = MID.x + (i - (#list + 1) / 2) * math.min(3, 44 / #list), MID.z - 20
         local id = game.spawn({ kind = "arena_stand", name = c.label, pos = { x = x, y = Y + 2.3, z = z }, model = "wp_" .. c.weapon, hover = true, scale = 0.75, size = { x = 0.9, y = 1.6, z = 0.9 }, props = { class = c.id } })
-        game.label(id, c.name, { height = 1.7, color = c.colour })
+        -- Every other name stands higher, so that long ones beside each other don't overlap.
+        game.label(id, c.name, { height = if i % 2 == 0 then 2.1 else 1.7, color = c.colour })
     end
     for k = -1, 1 do
         game.spawn({ kind = "dummy", name = "Practice dummy", pos = { x = MID.x + 18, y = Y, z = MID.z + k * 4 }, yaw = 180, model = "dummy", size = { x = 0.9, y = 1.8, z = 0.9 }, props = { hp = 400, max_hp = 400, keep = true } })
