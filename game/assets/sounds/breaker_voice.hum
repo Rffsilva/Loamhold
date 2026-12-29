@@ -1,0 +1,13 @@
+meant a huge hollow chest breathes out, slow and deep
+gain 8
+reverb 0.3
+voice a
+  osc saw
+  noise 0.5 color=pink
+  filter bp cut=300 res=0.4
+  filter hp cut=45
+  pitch slide=-3 vib=4/0.6
+  amp 0.2 0.5 0.6 0.5
+  drive 0.25
+at 0 a D1 1.4
+at 0.05 a A1 1.2

@@ -1,0 +1,11 @@
+model tl_void_bow "a bow of bone with a string of light"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color v0 #0e0b16
+color v1 #1b1529
+color v2 #2c2340
+color v3 #443660
+color bone #8d7fa8
+color rift #b45cff glow=1.2
+color stare #f0c8ff glow=1.6
+tube 0.02,-0.62,0 0.16,-0.4,0 0.2,-0.12,0 0.17,0,0 0.2,0.12,0 0.16,0.4,0 0.02,0.62,0 r=0.01,0.026,0.034,0.028,0.034,0.026,0.01 color=bone
+tube 0.02,-0.61,0 0.02,0.61,0 r=0.009 color=rift

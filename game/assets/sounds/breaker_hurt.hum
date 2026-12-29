@@ -1,0 +1,13 @@
+meant a huge hollow grunt, stone under it
+gain 8
+reverb 0.2
+voice a
+  osc saw
+  noise 0.5 color=pink
+  filter bp cut=420 res=0.4
+  filter hp cut=60
+  pitch slide=-5 vib=5/0.4
+  amp 0.01 0.2 0.3 0.15
+  drive 0.25
+at 0 a E1 0.35
+at 0.01 a B1 0.3
