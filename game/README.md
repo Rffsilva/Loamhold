@@ -190,6 +190,9 @@ town center).
   the warehouses. Choose a house to read what it still wants.
 - Neighbours matter: a quarry, coal pit, gold mine or smithy within 5 m makes dust and noise, and that house helps workplaces only half as
   much. A market within 10 m makes it help half as much again. When you place a house, blue lines show what it likes, red ones what it doesn't.
+- Rich ground: yellow rings show it while you place a farm, woodcutter camp, quarry or coal pit. A workplace on it is 25% faster.
+- At level 3 a workplace becomes one of two things: a larger crew (12 villagers), or masters: 8 villagers who are 35% faster. At a camp, farm or
+  quarry the masters are 15% faster and also bring planks, flour or coal. The choice stays.
 - About every second day something happens to a town you are near, from the Village age on, and you decide once: a cold night (hand out wood or
   coal, or all work slower the next morning), a merchant with a treat from another land, or a sickness (feed people well, or wait it out).
   Houses near a well are seldom sick. The card is in the view from above; without an answer in 4 minutes the second choice counts.

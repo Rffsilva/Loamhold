@@ -746,7 +746,11 @@ local function actions(v)
         local up = town.up_cost(t, b)
         if up and not b.grow then
             local tiers = def.tiers
-            table.insert(out, { do_ = "up", icon = "t_up", tip = (if tiers then town.called(t, b.kind, math.max(b.level + 1, town.tier(t))) else "Upgrade to level " .. b.level + 1) .. ": " .. town.cost_text(up) .. (if b.kind == "wall" then " a metre" else "") .. "\n" .. town.up_brings(b) .. (if town.up_short(t, b) then "\n" .. town.up_short(t, b) else ""), dim = not b.done or town.up_short(t, b) ~= nil })
+            local two = def.staff and b.level == 2 -- a choice: a larger crew, or masters
+            table.insert(out, { do_ = "up", icon = "t_up", tip = (if tiers then town.called(t, b.kind, math.max(b.level + 1, town.tier(t))) else "Upgrade to level " .. b.level + 1 .. (if two then ", a larger crew" else "")) .. ": " .. town.cost_text(up) .. (if b.kind == "wall" then " a metre" else "") .. "\n" .. town.up_brings(b) .. (if town.up_short(t, b) then "\n" .. town.up_short(t, b) else ""), dim = not b.done or town.up_short(t, b) ~= nil })
+            if two then
+                table.insert(out, { do_ = "up", arg = 2, icon = "t_smithy", tip = "Or level 3 with " .. string.lower((town.MASTERS[b.kind] or { name = "masters" }).name) .. ": " .. town.cost_text(up) .. "\n" .. town.up_brings(b, 2) .. (if town.up_short(t, b) then "\n" .. town.up_short(t, b) else ""), dim = not b.done or town.up_short(t, b) ~= nil })
+            end
         end
         if def.tiers and town.tier(t) > 1 then
             table.insert(out, { do_ = "upall", icon = "t_wall", tip = "Better walls everywhere\nEvery wall, gate and tower as this age builds them, as far as the goods last", dim = b.level >= town.tier(t) })
@@ -900,6 +904,9 @@ local function info(v)
             line = #town.staff(t, b) .. " of " .. b.want .. " " .. def.who .. ". " .. (if town.room(t, def.makes) < 1 then "They rest: the warehouses are full" elseif town.starved(t, b.kind) then "They wait for more " .. town.good(town.starved(t, b.kind)) elseif t.slow and game.time() < t.slow.till then t.slow.why .. ", slow for another " .. math.ceil(t.slow.till - game.time()) .. " s" elseif town.pushed(t, def.makes) then "Working hard: " .. math.ceil(t.push.till - game.time()) .. " s" elseif b.want == 0 then "Closed" elseif #town.staff(t, b) < b.want then "Hire more: they come by themselves" else "All at work")
             local near = town.nearby(t, b.x, b.z, def.size)
             line ..= if near > 0 then ". Houses close by: " .. math.floor(near * 100 + 0.5) .. "% faster" else ". A house close by would make it faster"
+            if b.rich or b.way == 2 then
+                line ..= (if b.way == 2 then ". " .. (town.MASTERS[b.kind] or { name = "Masters" }).name .. " work here" else "") .. (if b.rich then ". " .. town.RICH.names[b.kind] .. ": " .. math.floor((town.RICH.faster - 1) * 100 + 0.5) .. "% faster" else "")
+            end
             if b.ore then
                 line = b.ore .. " gold left in the rocks. " .. line
             end
@@ -1347,6 +1354,17 @@ local function preview(v)
                 elseif good == 0 then (if B[v.place].staff then "A house close by would make it faster" elseif v.place == "house" then "Close to workplaces it makes them faster" else nil)
                 elseif v.place == "house" then "Makes " .. good .. (if good == 1 then " workplace" else " workplaces") .. " faster by " .. town.NEARBY.each * 100 .. "%"
                 else "Houses close by: " .. math.floor(good * 100 + 0.5) .. "% faster"
+            if town.RICH.names[v.place] then -- where the ground gives more
+                for _, s in town.rich_spots(v.place, pos.x, pos.z, 60) do
+                    local y = nodes.ground(s.x, s.z)
+                    if y then
+                        draw(v.ghost, game.ring, { x = s.x, y = y + 0.3, z = s.z }, town.RICH.radius, { color = "#FFD95E", size = 7, seconds = 0, player = v.p })
+                    end
+                end
+                if town.is_rich(v.place, q[1], q[2]) then
+                    good = town.RICH.names[v.place] .. ": " .. math.floor((town.RICH.faster - 1) * 100 + 0.5) .. "% faster here. " .. (good or "")
+                end
+            end
             if rocks and #rocks > 0 and not B[v.place].on then
                 good = "Clears the " .. (if rocks[1].res == "food" then "berry bushes" else "rocks") .. " here. " .. (good or "")
             end
@@ -1691,7 +1709,7 @@ local function use(v, a, sure)
         local n, all, why = town.up_all(t)
         say(v.p, if all == 0 then "They are all as good as this age builds them" elseif n == all then "Builders make all " .. n .. " of them better" else n .. " of " .. all .. " begun. " .. (why or ""))
     elseif a.do_ == "up" then
-        why = town.upgrade(v.t, v.build)
+        why = town.upgrade(v.t, v.build, a.arg)
     elseif a.do_ == "age" then
         why = town.advance(v.t)
     elseif a.do_ == "push" then

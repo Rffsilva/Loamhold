@@ -33,6 +33,24 @@ end
 local all = {} -- id -> raider
 local groups = {} -- raids under way
 
+-- What a raid is mostly made of, known at dusk: how much more of that kind comes, from which age, and what helps.
+local LEANS = {
+    { kind = "void_thief", age = 1, name = "thieves", tip = "keep people close to the warehouses" },
+    { kind = "void_fighter", age = 1, name = "fighters", tip = "stand behind walls and gates" },
+    { kind = "void_shooter", age = 2, name = "shooters", tip = "run them down, riders do it best" },
+    { kind = "void_breaker", age = 3, name = "wall breakers", tip = "watchtowers and archers stop them" },
+}
+local LEAN = 0.45
+local function lean_of(t)
+    local list = {}
+    for _, l in LEANS do
+        if t.age >= l.age then
+            table.insert(list, l)
+        end
+    end
+    return if game.random() < 0.75 then list[game.random(1, #list)] else nil -- (now and then a bit of everything)
+end
+
 local function over(g)
     local t = g.t
     local i = table.find(groups, g)
@@ -446,7 +464,7 @@ local WHO = {
 }
 
 -- A raid comes through a gate. `side`: 0 to 7, nil: any; gate: the one that tears open already.
-function R.raid(t, n, side, gate)
+function R.raid(t, n, side, gate, lean)
     if not gate or gate.state == "shut" then
         gate, side = tear(t, side, 4)
         if not gate then
@@ -459,6 +477,7 @@ function R.raid(t, n, side, gate)
     for i = 1, n do -- the kind furthest behind its share comes next
         local most, kind
         for k, share in WHO[t.age] or WHO[4] do
+            share = if lean then share * (1 - LEAN) + (if k == lean.kind then LEAN else 0) else share
             local behind = share * i - (had[k] or 0) + (if k == "void_thief" then 0.01 else 0)
             if not most or behind > most then
                 most, kind = behind, k
@@ -518,8 +537,16 @@ function R.dusk(seconds)
                     end
                 end
                 side = side or game.random(0, 7)
-                t.raid = { side = side, from = COMPASS[side + 1], n = town.raiders(t), at = game.time() + seconds, lost = 0, gate = gate }
-                town.tell(t, "The air tears in the " .. COMPASS[side + 1] .. ": " .. t.raid.n .. " creatures of the void come through at nightfall", 9)
+                t.raid = { side = side, from = COMPASS[side + 1], n = town.raiders(t), at = game.time() + seconds, lost = 0, gate = gate, lean = lean_of(t) }
+                local lean = t.raid.lean
+                town.tell(t, "The air tears in the " .. COMPASS[side + 1] .. ". At nightfall: " .. t.raid.n .. " of the void" .. (if lean then ", mostly " .. lean.name else ""), 7)
+                if lean then
+                    game.after(7.5, function()
+                        if t.raid and t.raid.at then
+                            town.tell(t, "Against " .. lean.name .. ": " .. lean.tip, 7)
+                        end
+                    end)
+                end
                 sound.at("horn", town.middle_of(t.builds[1]), 0.35)
             else
                 t.calm = true
@@ -550,7 +577,7 @@ function R.news(t)
     if not r then
         return nil
     elseif r.at then
-        return "A void gate opens in the " .. r.from .. ": " .. r.n .. " come in " .. math.max(1, math.ceil(r.at - game.time())) .. " s", "#FFC23D"
+        return "Gate in the " .. r.from .. ": " .. r.n .. (if r.lean then ", mostly " .. r.lean.name .. "," else " come") .. " in " .. math.max(1, math.ceil(r.at - game.time())) .. " s", "#FFC23D"
     end
     local g, now = r.group, game.time()
     local m, near, robbed, runs = town.middle_of(t.builds[1]), math.huge, false, 0
@@ -609,7 +636,7 @@ function R.nightfall()
             elseif plan or (not calm and t.nights > 1 and game.random() >= 0.12 * town.rank("quiet")) then -- the first night is quiet
                 local n = if plan then plan.n else town.raiders(t)
                 if near then
-                    R.raid(t, n, plan and plan.side, plan and plan.gate)
+                    R.raid(t, n, plan and plan.side, plan and plan.gate, plan and plan.lean)
                 else -- nobody is there to see it
                     if plan and plan.gate then
                         void.shut(plan.gate, "gone")

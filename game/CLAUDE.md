@@ -169,6 +169,9 @@ things follow these rules.
   horses.luau leads a fed one after the player, and a stable takes it in; raiders never steal them.
 - Events (events.luau) are cards with one decision: a new kind is one function in `KINDS` and its name in `ORDER`. `t.event` and `t.slow` are not saved.
   The developer menu's "An event in the town" begins the next kind.
+- `T.faster(t, b)` is everything that speeds one workplace up (houses, rich ground, masters): add new effects there, both the walking town and `T.produce` use it.
+  Rich ground comes from the place alone (`T.rich_spots`), nothing is saved. `b.way == 2`: masters at level 3 (saved as level 4; 5 is on the way there).
+- What a raid is mostly made of is chosen at dusk (`LEANS` in raid.luau) and told with what helps against it.
 - Houses: `T.wants` is what one lacks before its next level, `T.mood` how good or bad its neighbours are (it multiplies what `T.nearby` gives a
   workplace), `T.neighbour` which line the view from above draws. Every new kind of building should ask whether houses like it.
 - Roads (roads.luau) are not buildings: the top 0.125 m of the ground turns to paving, and the old top is kept to put back. A building

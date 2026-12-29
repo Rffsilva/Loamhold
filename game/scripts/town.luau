@@ -94,6 +94,14 @@ T.NEARBY = NEARBY
 local WELL, STALLS = 14, 20
 local SOOT = { quarry = true, coalpit = true, goldmine = true, smithy = true }
 local MOOD = { bad = 5, good = 10, less = 0.5, more = 1.5 }
+-- At level 3 a workplace becomes one of two things: a larger crew (12), or masters: still 8, but faster, and some
+-- find a second good in their work, one for every so many.
+local MASTERS = { faster = 1.35, every = 5, with_side = 1.15,
+    camp = { name = "Sawyers", side = "planks" }, farm = { name = "Threshers", side = "flour" }, quarry = { name = "Seam cutters", side = "coal" } }
+T.MASTERS = MASTERS
+-- Rich ground: here and there, always in the same places, the land gives more of one good.
+local RICH = { cell = 36, radius = 8, faster = 1.25, kinds = { "farm", "camp", "quarry", "coalpit" }, names = { farm = "Deep black soil", camp = "Old straight trees", quarry = "Good clean rock", coalpit = "A thick seam of coal" } }
+T.RICH = RICH
 local ORE = 140 -- gold for a mine in each block of gold rock (a whole patch has 5)
 local PUSH = { food = 40, seconds = 180, faster = 1.5 } -- what "Work harder" costs, how long it lasts, what it does
 T.PUSH = PUSH
@@ -827,7 +835,8 @@ local function amount(b, what)
         return tiers[b.level or 1].hp * (if b.kind == "wall" then b.len else 1)
     end
     local n = B[b.kind][what]
-    return n and math.floor(n * (GROWS[what] and GROWS[what][b.level or 1] or 1) + 0.001)
+    local level = if what == "staff" and b.way == 2 then 2 else b.level or 1
+    return n and math.floor(n * (GROWS[what] and GROWS[what][level] or 1) + 0.001)
 end
 T.amount = amount
 
@@ -1120,7 +1129,12 @@ function T.neighbour(b, o)
         elseif (o.kind == "well" and d <= WELL) or (o.kind == "market" and d <= MOOD.good) then "good"
         else nil
 end
-function T.up_brings(b)
+-- way: 2 for masters at level 3
+function T.up_brings(b, way)
+    if way == 2 then
+        local m = MASTERS[b.kind]
+        return "Stays at " .. amount(b, "staff") .. " villagers, but they work " .. math.floor(((if m then MASTERS.with_side else MASTERS.faster) - 1) * 100 + 0.5) .. "% faster" .. (if m then " and bring 1 " .. good(m.side) .. " for every " .. MASTERS.every .. " " .. good(B[b.kind].makes) else "") .. ". You cannot change it later"
+    end
     if B[b.kind].tiers then
         return "Stands much longer" .. (if b.kind == "tower" then ", shoots further and harder" else "")
     end
@@ -1147,7 +1161,7 @@ function T.up_short(t, b)
     end
     return lacks(t, T.up_cost(t, b))
 end
-function T.upgrade(t, b)
+function T.upgrade(t, b, way)
     if not b.done or b.grow or not T.up_cost(t, b) then
         return "Not now"
     end
@@ -1156,6 +1170,7 @@ function T.upgrade(t, b)
         return why
     end
     pay(t, T.up_cost(t, b), if b.kind == "wall" then b.len else 1)
+    b.way_to = if way == 2 and b.level == 2 and B[b.kind].staff then 2 else nil
     b.grow, b.to = 0, if B[b.kind].tiers then T.tier(t) else nil
     T.send_builders(t, b)
     return nil
@@ -1186,6 +1201,38 @@ function T.nearby(t, x, z, size)
         end
     end
     return math.min(NEARBY.most, n)
+end
+
+-- Rich ground for a kind of workplace around a place: a list of { x, z }.
+function T.rich_spots(kind, x, z, reach)
+    local out, c = {}, RICH.cell
+    for cx = (x - reach) // c, (x + reach) // c do
+        for cz = (z - reach) // c, (z + reach) // c do
+            local h = bit32.bxor(cx * 73856093, cz * 19349663)
+            h = bit32.bxor(h, bit32.rshift(h, 13)) % 65536
+            local k = RICH.kinds[h % (#RICH.kinds + 2) + 1] -- (two in six have none)
+            if k == kind then
+                table.insert(out, { x = cx * c + 8 + h // 6 % (c - 16), z = cz * c + 8 + h // 131 % (c - 16) })
+            end
+        end
+    end
+    return out
+end
+function T.is_rich(kind, x, z)
+    local mx, mz = x + (B[kind].size or 0) / 2, z + (B[kind].size or 0) / 2
+    for _, s in T.rich_spots(kind, mx, mz, RICH.radius) do
+        if (s.x - mx) ^ 2 + (s.z - mz) ^ 2 <= RICH.radius ^ 2 then
+            return true
+        end
+    end
+    return false
+end
+-- How much faster a workplace is than a plain one: houses near it, the ground, masters.
+function T.faster(t, b)
+    if b.rich == nil then
+        b.rich = T.is_rich(b.kind, b.x, b.z)
+    end
+    return (1 + T.nearby(t, b.x, b.z, B[b.kind].size)) * (if b.rich then RICH.faster else 1) * (if b.way ~= 2 then 1 elseif MASTERS[b.kind] then MASTERS.with_side else MASTERS.faster)
 end
 
 -- How much of each good the stores hold, and what still fits of one.
@@ -1468,6 +1515,7 @@ local function level_up(t, b)
     local full = b.want and b.want >= amount(b, "staff")
     local army = b.army and b.army >= amount(b, "army")
     b.level, b.grow, b.to = b.to or b.level + 1, nil, nil
+    b.way, b.way_to = b.way_to, nil
     b.max = amount(b, "hp")
     b.hp = b.max
     b.want = if full then amount(b, "staff") else b.want
@@ -2610,7 +2658,7 @@ function work.staff(t, u, e, now)
             return
         end
         u.starved = nil
-        local every = def.every / pace(t, def.makes) / (if (b.spur or 0) > now then SPUR.faster else 1) / (1 + T.nearby(t, b.x, b.z, def.size))
+        local every = def.every / pace(t, def.makes) / (if (b.spur or 0) > now then SPUR.faster else 1) / T.faster(t, b)
         if u.clip ~= doing(u) then
             face(u, e, middle_of(b))
             clip(u, doing(u))
@@ -2633,6 +2681,14 @@ function work.staff(t, u, e, now)
             end
             u.carry = u.carry or { res = def.makes, n = 0 }
             u.carry.n += 1
+            local side = b.way == 2 and MASTERS[b.kind] and MASTERS[b.kind].side
+            if side then
+                b.more = (b.more or 0) + 1
+                if b.more >= MASTERS.every then
+                    b.more = 0
+                    t.stock[side] += math.min(1, T.room(t, side))
+                end
+            end
         end
     end
 end
@@ -3203,7 +3259,7 @@ function T.produce(t, seconds, got)
         local store = b.done and def.staff and nearest_store(t, middle_of(b))
         if store then
             local trip = 2 * kit.dist(door_of(store), middle_of(b)) / 4.2 * (1 - (1 - 1 / roads.FASTER) * roads.share(door_of(store), middle_of(b))) + 2
-            table.insert(crew, { b = b, res = def.makes, rate = load / (load * def.every / treat(t, "coffee", "work", 1) / (1 + T.nearby(t, b.x, b.z, def.size)) + trip) })
+            table.insert(crew, { b = b, res = def.makes, rate = load / (load * def.every / treat(t, "coffee", "work", 1) / T.faster(t, b) + trip) })
         end
     end
     local step = math.max(60, seconds / 200)
@@ -3221,6 +3277,12 @@ function T.produce(t, seconds, got)
                 left -= n
                 t.stock[c.res] += made
                 got[c.res] = (got[c.res] or 0) + made
+                local side = c.b.way == 2 and MASTERS[c.b.kind] and MASTERS[c.b.kind].side
+                if side then
+                    local more = math.min(made / MASTERS.every, T.room(t, side))
+                    t.stock[side] += more
+                    got[side] = (got[side] or 0) + more
+                end
             end
         end
     end
@@ -3765,7 +3827,7 @@ local function write(t, set)
     set("ts", nil) -- (until 0.24)
     local list = {}
     for _, b in t.builds do
-        table.insert(list, num(b.want or b.army or 0, 1) .. num(b.level, 1) .. num(b.ore or 0, 2) .. num(if b.grow then 1 + math.floor(60 * b.grow) else 0, 1))
+        table.insert(list, num(b.want or b.army or 0, 1) .. num(if b.way == 2 then 4 elseif b.way_to == 2 then 5 else b.level, 1) .. num(b.ore or 0, 2) .. num(if b.grow then 1 + math.floor(60 * b.grow) else 0, 1))
     end
     save_list(set, "tv", list, 60, 11)
     list = {}
@@ -3869,7 +3931,9 @@ local function restore(founder, slot, p, get, away)
         b.prog = read(q, 13, 1) / 60
         local v = more[i]
         if v then
-            b.level = math.max(1, read(v, 2, 1))
+            local l = math.max(1, read(v, 2, 1)) -- 4: level 3 with masters; 5: on the way to that
+            b.level = if l == 4 then 3 elseif l == 5 then 2 else l
+            b.way, b.way_to = if l == 4 then 2 else nil, if l == 5 then 2 else nil
             b.to = if B[kind].tiers and b.level < 3 then b.level + 1 else nil
             b.max = amount(b, "hp")
             b.hp = math.max(1, b.max * read(q, 12, 1) / 60)
