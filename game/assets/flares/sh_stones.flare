@@ -1,0 +1,11 @@
+flare sh_stones "a ring of stones is driven out of the ground, and dust with it"
+color main #c08a50
+color core #f0dcb8
+color edge #5e3e22
+color dust #b09a80
+at 0 crack face=ground size=11 life=1.1 width=0.1 eaten=0>0>1 color=#3a2a1c
+at 0 shard count=26 area=5.2 within=rim pos=0,0.1,0 dir=up speed=0.2 size=0.42..0.7 stretch=3 life=0.85 turn=0 eaten=0>0@0.6>1 core=#d8dee4 color=#8b97a4 edge=#5c6876
+at 0 shard count=14 area=2.6 within=rim pos=0,0.1,0 dir=up speed=0.2 size=0.3..0.5 stretch=3 life=0.7 turn=0 eaten=0>0@0.6>1 core=#d8dee4 color=#8b97a4 edge=#5c6876
+at 0 shard count=22 dir=out spread=50 speed=5..9 rise=-14 size=0.12..0.25 life=0.6..0.9 lands core=#f0dcb8 color=#a8794a edge=#5e3e22
+at 0.02 smoke count=16 area=5 within=rim dir=up speed=0.8..1.6 drag=3 size=0.5>1.1:out life=0.5..0.8 color=dust core=#d8c8b0 edge=#7a6650 eaten=0>0.2>1
+at 0 shake amount=0.025>0 life=0.35

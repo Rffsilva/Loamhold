@@ -44145,3 +44145,396 @@ variation = 0.06
 [material.surface]
 relief = 1.0
 round = 1.0
+
+[[material]]
+id = 3892
+name = "i_glow_mace_0"
+description = "colour from assets/import/i_glow_mace.vox"
+color = "#1c1512"
+roughness = 0.85
+emission = 0.0
+variation = 0.2
+
+[[material]]
+id = 3893
+name = "i_glow_mace_1"
+description = "colour from assets/import/i_glow_mace.vox"
+color = "#643a22"
+roughness = 0.85
+emission = 0.0
+variation = 0.2
+
+[[material]]
+id = 3894
+name = "i_glow_mace_2"
+description = "colour from assets/import/i_glow_mace.vox"
+color = "#7fe0ff"
+roughness = 0.85
+emission = 0.0
+variation = 0.2
+
+[[material]]
+id = 3895
+name = "i_glow_mace_3"
+description = "colour from assets/import/i_glow_mace.vox"
+color = "#8a5230"
+roughness = 0.85
+emission = 0.0
+variation = 0.2
+
+[[material]]
+id = 3896
+name = "i_glow_mace_4"
+description = "colour from assets/import/i_glow_mace.vox"
+color = "#8b97a4"
+roughness = 0.85
+emission = 0.0
+variation = 0.2
+
+[[material]]
+id = 3897
+name = "i_glow_mace_5"
+description = "colour from assets/import/i_glow_mace.vox"
+color = "#c8d0d8"
+roughness = 0.85
+emission = 0.0
+variation = 0.2
+
+[[material]]
+id = 3898
+name = "i_heart_mace_0"
+description = "colour from assets/import/i_heart_mace.vox"
+color = "#5c6876"
+roughness = 0.85
+emission = 0.0
+variation = 0.2
+
+[[material]]
+id = 3899
+name = "i_heart_mace_1"
+description = "colour from assets/import/i_heart_mace.vox"
+color = "#782818"
+roughness = 0.85
+emission = 0.0
+variation = 0.2
+
+[[material]]
+id = 3900
+name = "i_heart_mace_2"
+description = "colour from assets/import/i_heart_mace.vox"
+color = "#aadeff"
+roughness = 0.85
+emission = 0.0
+variation = 0.2
+
+[[material]]
+id = 3901
+name = "i_heart_mace_3"
+description = "colour from assets/import/i_heart_mace.vox"
+color = "#d6fff6"
+roughness = 0.85
+emission = 0.0
+variation = 0.2
+
+[[material]]
+id = 3902
+name = "i_heart_mace_4"
+description = "colour from assets/import/i_heart_mace.vox"
+color = "#d9481f"
+roughness = 0.85
+emission = 0.0
+variation = 0.2
+
+[[material]]
+id = 3903
+name = "i_heart_mace_5"
+description = "colour from assets/import/i_heart_mace.vox"
+color = "#e8c48c"
+roughness = 0.85
+emission = 0.0
+variation = 0.2
+
+[[material]]
+id = 3904
+name = "i_heart_mace_6"
+description = "colour from assets/import/i_heart_mace.vox"
+color = "#ffcc40"
+roughness = 0.85
+emission = 0.0
+variation = 0.2
+
+[[material]]
+id = 3905
+name = "i_heart_mace_7"
+description = "colour from assets/import/i_heart_mace.vox"
+color = "#ffd23a"
+roughness = 0.85
+emission = 0.0
+variation = 0.2
+
+[[material]]
+id = 3906
+name = "i_loam_core_0"
+description = "colour from assets/import/i_loam_core.vox"
+color = "#ff8a30"
+roughness = 0.85
+emission = 0.0
+variation = 0.2
+
+[[material]]
+id = 3907
+name = "i_sh_1_earth_0"
+description = "colour from assets/import/i_sh_1_earth.vox"
+color = "#96969e"
+roughness = 0.85
+emission = 0.0
+variation = 0.2
+
+[[material]]
+id = 3908
+name = "i_star_mace_0"
+description = "colour from assets/import/i_star_mace.vox"
+color = "#7646c8"
+roughness = 0.85
+emission = 0.0
+variation = 0.2
+
+[[material]]
+id = 3909
+name = "i_star_mace_1"
+description = "colour from assets/import/i_star_mace.vox"
+color = "#b278ff"
+roughness = 0.85
+emission = 0.0
+variation = 0.2
+
+[[material]]
+id = 3910
+name = "i_star_mace_2"
+description = "colour from assets/import/i_star_mace.vox"
+color = "#dcbeff"
+roughness = 0.85
+emission = 0.0
+variation = 0.2
+
+[[material]]
+id = 3911
+name = "i_stone_mace_0"
+description = "colour from assets/import/i_stone_mace.vox"
+color = "#bec8d0"
+roughness = 0.85
+emission = 0.0
+variation = 0.2
+
+[[material]]
+id = 3912
+name = "i_wood_mace_0"
+description = "colour from assets/import/i_wood_mace.vox"
+color = "#b07846"
+roughness = 0.85
+emission = 0.0
+variation = 0.2
+
+[[material]]
+id = 3913
+name = "i_wood_mace_1"
+description = "colour from assets/import/i_wood_mace.vox"
+color = "#d6a064"
+roughness = 0.85
+emission = 0.0
+variation = 0.2
+
+[[material]]
+id = 3914
+name = "wp_wood_mace_0"
+description = "a colour of the model wp_wood_mace"
+color = "#693214"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3915
+name = "wp_wood_mace_1"
+description = "a colour of the model wp_wood_mace"
+color = "#964b1e"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3916
+name = "wp_wood_mace_2"
+description = "a colour of the model wp_wood_mace"
+color = "#be7832"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3917
+name = "wp_stone_mace_0"
+description = "a colour of the model wp_stone_mace"
+color = "#5a6978"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3918
+name = "wp_glow_mace_0"
+description = "a glowing colour of the model wp_glow_mace"
+color = "#73f0ff"
+roughness = 0.75
+emission = 0.8
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3919
+name = "wp_glow_mace_fire_0"
+description = "a glowing colour of the model wp_glow_mace_fire"
+color = "#ff870f"
+roughness = 0.75
+emission = 0.8
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3920
+name = "wp_glow_mace_water_0"
+description = "a glowing colour of the model wp_glow_mace_water"
+color = "#37afff"
+roughness = 0.75
+emission = 0.8
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3921
+name = "wp_glow_mace_earth_0"
+description = "a glowing colour of the model wp_glow_mace_earth"
+color = "#ffb45f"
+roughness = 0.75
+emission = 0.8
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3922
+name = "wp_glow_mace_air_0"
+description = "a glowing colour of the model wp_glow_mace_air"
+color = "#b4ffff"
+roughness = 0.75
+emission = 0.8
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3923
+name = "wp_star_mace_0"
+description = "a colour of the model wp_star_mace"
+color = "#7d3ce6"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3924
+name = "wp_star_mace_1"
+description = "a colour of the model wp_star_mace"
+color = "#ffd71e"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3925
+name = "wp_star_mace_2"
+description = "a glowing colour of the model wp_star_mace"
+color = "#be73ff"
+roughness = 0.75
+emission = 0.8
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3926
+name = "totem_fire_0"
+description = "a colour of the model totem_fire"
+color = "#fff0d2"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3927
+name = "volcano_0"
+description = "a colour of the model volcano"
+color = "#37414b"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3928
+name = "volcano_1"
+description = "a glowing colour of the model volcano"
+color = "#ffd71e"
+roughness = 0.75
+emission = 0.8
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0

@@ -1,0 +1,8 @@
+flare sh_spring "water springs up out of the ground and heals"
+color main #3f9cff
+color core #ffffff
+color edge #1c58c0
+at 0 spray count=20 pos=0,0.1,0 dir=up spread=26 speed=5..9 rise=-14 size=0.3..0.55 life=0.5..0.8 core=#ffffff color=#7cc4ff edge=#2a6ad0
+at 0 pool pos=0,0.06,0 size=0.8>8:out cells=4 rough=0.5 life=0.8 fade=0.8>0
+at 0.1 spark count=20 area=3.4 within=floor pos=0,0.2,0 dir=up speed=1.4..2.6 drag=0 size=0.08>0.03 stretch=5 life=0.5..0.8 color=#eafff4>#6fe0b0
+at 0 light size=6 amount=1.8>0 life=0.5

@@ -1,0 +1,9 @@
+flare sh_slam "a mace comes down: cracks, a ring, stones and dust"
+color main #d8c8b0
+color core #ffffff
+color dust #a8967c
+at 0 star pos=0,0.3,0 size=1.4>2.2:out width=0.28 life=0.1
+at 0 crack face=ground pos=0,0.05,0 size=4 width=0.12 life=0.9 eaten=0>0@0.5>1 color=#33261a
+at 0 ring face=ground pos=0,0.08,0 size=0.8>6.6:out width=0.5>0.05 life=0.36 eaten=0>0.1>1
+at 0 shard count=12 dir=up spread=60 speed=3..6 rise=-13 size=0.08..0.2 life=0.5..0.7 lands core=#d8c8b0 color=#8f7c64 edge=#54473a
+at 0.02 smoke count=8 area=1.4 within=rim dir=out speed=1..2.4 drag=4 size=0.3>0.8:out life=0.35..0.6 color=dust core=#d8c8b0 edge=#6e604e eaten=0>0.2>1

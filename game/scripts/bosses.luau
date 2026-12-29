@@ -69,7 +69,7 @@ M.LIST = {
     },
     {
         id = "heart", name = "The Loam Heart", biome = "heart", rig = "boss_heart", scale = 3.2, hp = 32000, final = true, enrage = 420, boulders = 3, dmg = 0.75,
-        hit = 50, every = 2.0, reach = 4.0, speed = 4.2, floor = "lib_stone_dark", edge = "su_loam", pillar = "su_loam_d", trophy = "loamsong", venom = true,
+        hit = 50, every = 2.0, reach = 4.0, speed = 4.2, floor = "lib_stone_dark", edge = "su_loam", pillar = "su_loam_d", trophy = "loam_core", venom = true,
         moves = { { "furrow", 6, 15 }, { "boulder", 9, 16 }, { "quake", 26, 34 }, { "blizzard", 40, 32 } },
         phase2 = { at = 0.5, say = "The Loam Heart beats faster. Everything it ever took, it gives back!", moves = { { "crows", 3, 18 }, { "saplings", 6, 30 }, { "burrow", 12, 28 } } },
         about = "Every boss's tricks, in turn. Beat the five lairs first.",
@@ -670,7 +670,7 @@ local function finish(f, won)
             host.give(p, "glowshard", 6)
             kit.message(p, f.def.name .. " is beaten!", 5)
             sound.to(p, "jingle_win", 0.35)
-            host.note(p, if first then "A trophy, gold and starstone are yours." else "Gold and starstone are yours.", 6)
+            host.note(p, if first and f.def.final then "Its core is yours: a crafter can set it in a starstone mace." elseif first then "A trophy, gold and starstone are yours." else "Gold and starstone are yours.", 6)
             local left = 0
             for _, id in NORMAL do
                 if not saves.data(p, "won_" .. id) then
@@ -690,6 +690,10 @@ end
 
 local function choose_target(f)
     local who = fighters(f)
+    local taunted = f.boss and combat.taunted(f.boss)
+    if taunted and table.find(who, taunted) then
+        return taunted
+    end
     local best, top
     for _, p in who do
         local t = f.threat[p] or 0

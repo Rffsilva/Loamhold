@@ -223,6 +223,11 @@ end
 -- The nearest of the people within `far`.
 local function prey_of(w, e, far)
     local best, prey = far, nil
+    local taunted = combat.taunted(w.id)
+    if taunted then
+        prey = game.entity(taunted)
+        return prey, kit.dist(prey.pos, e.pos)
+    end
     for _, u in w.group.t.units do
         local o = game.entity(u.id)
         local d = o and kit.dist(o.pos, e.pos)

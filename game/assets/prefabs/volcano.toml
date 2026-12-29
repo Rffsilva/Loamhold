@@ -1,0 +1,38 @@
+format = 1
+model = "bed8dcff4f4583e66d41b029d06edcf2"
+size = [
+    32,
+    13,
+    31,
+]
+solid = 4269
+description = "a small volcano with lava in its crater"
+source = "written in Clay (assets/clay/volcano.clay)"
+created = "2026-12-29T13:03:54Z"
+materials = [
+    [
+    3927,
+    4069,
+],
+    [
+    3919,
+    114,
+],
+    [
+    3917,
+    72,
+],
+    [
+    3928,
+    14,
+],
+]
+
+[fine]
+model = "8996413a33974dd10931a1404443df06"
+size = [
+    126,
+    52,
+    123,
+]
+detail = 4

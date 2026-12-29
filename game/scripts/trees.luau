@@ -18,6 +18,8 @@ local host = {} -- what the trees need from main.luau
 
 -- deeds: { id, what is counted, steps }: each step reached fills BONUS of the bar.
 -- pairs: two ways side by side; a player goes one of them. { id, name, about, ranks, icon }
+-- stats: choices beside the pairs, open from the first point and free of each other. They are for
+-- the new class weapons (classes.luau, `new`); C.stat in combat.luau reads them.
 -- drawback: what gets harder the more someone puts into this way of playing, in words. What it
 -- does is in the script it belongs to; M.spent and M.earned say how far the tree has come.
 -- land: what this way of playing does for a land before its boss: { text, how many }.
@@ -29,6 +31,12 @@ M.LIST = {
         pairs = {
             { { "skin", "Thick skin", "20 more health", 5 }, { "arm", "Heavy hand", "Weapons and skills do 10% more, healing 6%", 5 } },
             { { "blood", "Second wind", "4 health for each creature that falls near you", 3 }, { "steady", "Steady", "Blows do 5% less", 3 } },
+        },
+        stats = {
+            { "str", "Strength", "Clicks hit 8% harder", 10 },
+            { "agi", "Agility", "2% more critical blows", 10 },
+            { "int", "Intelligence", "Skills and their healing are 6% stronger", 10 },
+            { "spi", "Spirit", "Skills are ready 4% sooner", 10 },
         },
         land = { "Beat creatures here", 12 },
     },
@@ -92,6 +100,12 @@ for _, tree in M.LIST do
             assert(not M.CHOICE[t.id], t.id)
             M.CHOICE[t.id] = t
         end
+    end
+    for k, c in tree.stats or {} do
+        local t = { id = c[1], name = c[2], about = c[3], most = c[4], tree = tree, row = 1 }
+        tree.stats[k] = t
+        assert(not M.CHOICE[t.id], t.id)
+        M.CHOICE[t.id] = t
     end
 end
 for _, l in M.LANDS do
@@ -556,14 +570,21 @@ function M.draw(p)
     local all = M.points(p, at.id)
     game.ui_set(p, "tr_points", (if all == 1 then "1 point" else all .. " points") .. " to spend")
     game.ui_set(p, "tr_spent", M.spent(p, at.id))
-    local picks = {}
+    local function card(c)
+        local why, rank = M.shut(p, c.id), M.rank(p, c.id)
+        return { name = c.name, about = c.about, rank = rank .. " / " .. c.most, on = rank > 0, off = why ~= nil and rank == 0, why = why or "Put a point here" }
+    end
+    local picks, stats = {}, {}
     for _, pair in at.pairs do
         for _, c in pair do
-            local why, rank = M.shut(p, c.id), M.rank(p, c.id)
-            table.insert(picks, { name = c.name, about = c.about, rank = rank .. " / " .. c.most, on = rank > 0, off = why ~= nil and rank == 0, why = why or "Put a point here" })
+            table.insert(picks, card(c))
         end
     end
+    for _, c in at.stats or {} do
+        table.insert(stats, card(c))
+    end
     game.ui_set(p, "tr_picks", picks)
+    game.ui_set(p, "tr_stats", if #stats > 0 then stats else nil)
     local deeds = {}
     for _, d in at.deeds do
         local n, next_step = m.trees[at.id].deeds[d[1]] or 0, nil
@@ -615,6 +636,11 @@ function M.click(p, id)
             else
                 return M.take(p, pair[n].id), true
             end
+        end
+    elseif kind == "stat" and n and M.BY[m.page].stats then
+        local c = M.BY[m.page].stats[n]
+        if c then
+            return M.take(p, c.id), true
         end
     elseif kind == "undo" then
         M.undo(p, m.page)

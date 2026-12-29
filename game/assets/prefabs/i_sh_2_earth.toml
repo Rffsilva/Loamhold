@@ -1,0 +1,29 @@
+format = 1
+model = "35b03f9e1e8d3c0fae19f3d1c2dae276"
+size = [
+    16,
+    16,
+    1,
+]
+solid = 213
+description = ""
+source = "imported from i_sh_2_earth.vox"
+created = "2026-12-29T13:03:34Z"
+materials = [
+    [
+    447,
+    82,
+],
+    [
+    3892,
+    59,
+],
+    [
+    3903,
+    48,
+],
+    [
+    3907,
+    24,
+],
+]

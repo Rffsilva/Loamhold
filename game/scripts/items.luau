@@ -13,12 +13,13 @@ M.ORDER = {
     "wood_shovel", "stone_shovel", "iron_shovel", "star_shovel", "wood_sword", "stone_sword", "iron_sword", "star_sword",
     "hide_helmet", "hide_plate", "hide_legs", "hide_boots", "iron_helmet", "iron_plate", "iron_legs", "iron_boots",
     "star_helmet", "star_plate", "star_legs", "star_boots",
-    "oathcleaver", "dawnhammer", "farwind", "quiet_twins", "vesper", "skybreaker", "everprism", "hollow_lantern", "stillwater", "elderbough", "duskfangs", "gravetide", "emberheart",
+    "oathcleaver", "dawnhammer", "farwind", "quiet_twins", "vesper", "wood_mace", "everprism", "hollow_lantern", "stillwater", "elderbough", "duskfangs", "gravetide", "emberheart",
     "town_center", "gold",
     "harrow_crown", "bramble_mantle", "crag_greaves", "dune_treads", "rimefang", "loamsong",
     "maul", "breach_charge",
     "jam", "coffee", "tea", "dates", "smoked_fish",
     "porridge", "flatbread", "pie",
+    "stone_mace", "iron_mace", "glow_mace", "star_mace", "heart_mace", "loam_core",
 }
 
 local I = {}
@@ -110,14 +111,26 @@ item("bramble_mantle", "Bramble Mantle", "Mother Bramblehart's living bark.\nTur
 item("crag_greaves", "Crag Greaves", "Stone from Cragmaw's knees.\nTurns away 26% of every blow", { max = 1, uses = 4000, part = 3, cut = 0.26 })
 item("dune_treads", "Dune Treads", "The Sand Tyrant's shell, made into boots.\nTurns away 13% of every blow", { max = 1, uses = 4000, part = 4, cut = 0.13 })
 item("rimefang", "Rimefang", "A tooth of Rimewarden's ice. Hits for 52 damage", { max = 1, uses = 4000, tool = "sword", tier = 4, damage = 52 })
+-- (no longer dropped: the Loam Heart leaves its core, for the last mace)
 item("loamsong", "Loamsong", "Grown from the Loam Heart itself. Hits for 64 damage", { max = 1, uses = 6000, tool = "sword", tier = 4, damage = 64 })
+
+item("loam_core", "Core of the Loam", "The Loam Heart's own heart, still beating.\nA crafter can set it in a starstone mace", { max = 4 })
 
 -- For the dead cities: what brings a wall down.
 item("maul", "Wrecker's maul", "Breaks the walls of the dead cities, three blocks at a time.\nHits for 34 damage", { max = 1, uses = 900, tool = "pick", tier = 3, damage = 34 })
 item("breach_charge", "Breach charge", "Right click to throw it. It sticks, and takes a wall with it", { max = 16 })
 
 -- The class weapons (classes.luau): they never wear out, and bring five skills.
-for _, c in require("classes").LIST do
+-- Those of the new classes are made, and made better: one item for each step.
+local classes = require("classes")
+for id, t in classes.TIER do
+    item(id, t.label, t.class.name .. ". " .. t.class.about .. "\nClicks and skills: " .. math.round(100 * t.strength) .. "%\n1 to 5: skills   Right click: your imbued blow   C: choose your elements", {
+        max = 1, class = t.class.id, strength = t.strength, crafter = if t.crafter > 0 then t.crafter else nil })
+end
+for _, c in classes.LIST do
+    if c.new then
+        continue
+    end
     item(c.weapon, c.label, c.name .. ". " .. c.about .. "\nIn the hand, the bar at the bottom is its skills: 1 to 5", { max = 1, class = c.id })
 end
 
@@ -207,7 +220,8 @@ end
 
 -- What is made, how many, and the pattern on the grid (letters below).
 local L = { p = "planks", s = "stone", o = "log", t = "stick", c = "coal", i = "ingot", m = "starstone", h = "hide", w = "wool", g = "glowshard",
-    f = "feather", d = "gloom", a = "sand", e = "wheat", b = "berries" }
+    f = "feather", d = "gloom", a = "sand", e = "wheat", b = "berries",
+    v = "wood_mace", x = "stone_mace", y = "iron_mace", z = "glow_mace", u = "star_mace", k = "loam_core" }
 M.RECIPES = {}
 local function recipe(out, n, ...)
     local rows, cost, cells, wide = { ... }, {}, {}, 0
@@ -259,6 +273,13 @@ recipe("maul", 1, "iii", "iti", " t ")
 recipe("breach_charge", 2, "cdc", "dad", "cic")
 recipe("heartstone", 1, "dmd", "mim", "dmd")
 recipe("town_center", 1, "ppp", "pop", "sss")
+-- the same mace, made better and better
+recipe("wood_mace", 1, "ppp", "ppp", " t ")
+recipe("stone_mace", 1, "sss", "svs", "sss")
+recipe("iron_mace", 1, " i ", "ixi", " i ")
+recipe("glow_mace", 1, "ggg", "gyg", "ggg")
+recipe("star_mace", 1, " m ", "mzm", " m ")
+recipe("heart_mace", 1, " k ", "mum", " m ")
 
 -- The recipe laid out on a grid (3 wide, cells 1 to 9), or nil. Patterns may
 -- sit anywhere on it, and be mirrored.

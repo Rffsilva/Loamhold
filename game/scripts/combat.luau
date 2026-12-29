@@ -5,6 +5,7 @@
 local kit = require("kit/core")
 local trees = require("trees")
 local health = require("kit/health")
+local npc = require("kit/npc")
 
 local C = {}
 
@@ -89,6 +90,49 @@ function C.power(p)
     return k
 end
 
+-- A stat of the fighter's tree: "str", "agi", "int" or "spi", in points. `stats` in C.of(p)
+-- stands in for the tree where there is one (the simulator).
+function C.stat(p, id)
+    local own = C.of(p).stats
+    return own and own[id] or trees.rank(p, id)
+end
+
+-- How much faster someone strikes and their skills come back (the earth totem's drums).
+function C.haste(p)
+    local k = 1
+    for _, b in C.of(p).buffs do
+        k *= b.haste or 1
+    end
+    return k
+end
+
+---------------------------------------------------------------- critical blows
+
+-- Not a coin thrown each time: a bag of blows with one critical in it. At 10% that is one of
+-- ten; every blow that is none makes the next one likelier (1 in 9, 1 in 8...), and a critical
+-- fills the bag again. The weapon's glow shows how likely it is. Only what a player does
+-- themselves counts, once each: a click or a cast that can be critical (shaman.luau).
+C.CRIT = 1.75 -- times the damage or the healing
+local CHANCE, BY_AGILITY = 0.1, 0.02
+
+function C.crit_chance(p)
+    local first = CHANCE + BY_AGILITY * C.stat(p, "agi")
+    local left = 1 - (C.of(p).dull or 0) * first
+    return if left <= first then 1 else first / left
+end
+
+-- 1, or C.CRIT when this one is critical.
+function C.crit(p)
+    local m = C.of(p)
+    if game.random() < C.crit_chance(p) then
+        m.dull = 0
+        m.crit_at = game.time()
+        return C.CRIT
+    end
+    m.dull = (m.dull or 0) + 1
+    return 1
+end
+
 -- No harm from falling for a while (after a leap).
 function C.soften(p, seconds)
     local m = C.of(p)
@@ -102,6 +146,9 @@ end
 local WALK, RUN, JUMP, GRAVITY = 4.4, 6.4, 1.235, 24
 
 local function body(p)
+    if not kit.is_player(p) then
+        return -- (an ally that is no player keeps its own pace)
+    end
     local m = C.of(p)
     local base = m.base or {}
     local speed, hidden = 1 + 0.04 * trees.rank(p, "feet"), nil
@@ -176,7 +223,8 @@ end
 -- b: label, and any of cut (share of damage taken away), immune, hidden,
 -- dmg (times, skills only), might (times, everything), leech (share of damage healed), speed (times), jump, lift (times the jump), gravity,
 -- regen (health a second), shield (damage it takes), charges (blows it
--- softens), thorns (slows who strikes), arm, rig, claws, on_end.
+-- softens), thorns (slows who strikes), haste (times), guard (fn(by): true
+-- when this blow is stopped), arm, rig, claws, on_end.
 function C.buff(p, key, seconds, b)
     C.unbuff(p, key)
     b.ends = game.time() + seconds
@@ -234,7 +282,7 @@ health.filter(function(id, amount, by)
         return nil -- hunger, drowning and falls are your own business
     end
     for key, b in table.clone(m.buffs) do
-        if b.immune then
+        if b.immune or (b.guard and amount > 0 and b.guard(by)) then
             amount = 0
         end
         amount *= 1 - (b.cut or 0)
@@ -267,8 +315,8 @@ health.filter(function(id, amount, by)
     return amount
 end)
 
--- Hurt a foe with a skill. Returns true if that ended it.
-function C.hurt(p, id, amount, fx)
+-- Hurt a foe with a skill (crit: it was a critical one). Returns true if that ended it.
+function C.hurt(p, id, amount, fx, crit)
     local e = game.entity(id)
     if not e or (not FOES[e.kind] and e.kind ~= "animal") or game.hidden(id) then
         return false
@@ -290,7 +338,13 @@ function C.hurt(p, id, amount, fx)
     if leech > 0 then
         health.heal(p, amount * leech)
     end
-    return game.damage(id, amount, p) == true
+    C.critical = crit -- for whoever shows the number (feel.luau)
+    local ended = game.damage(id, amount, p) == true
+    C.critical = nil
+    if crit then
+        game.flare("sh_crit", at(e))
+    end
+    return ended
 end
 
 function C.heal(p, amount, fx)
@@ -304,11 +358,15 @@ function C.heal(p, amount, fx)
     end
 end
 
--- The player and friends close by.
-function C.friends(p, radius)
+-- The player and friends close by (or close to `pos`).
+function C.friends(p, radius, pos)
     local e, list = game.entity(p), {}
+    pos = pos or (e and e.pos)
+    if not pos then
+        return list
+    end
     for _, q in kit.players() do
-        if not health.is_dead(q.id) and kit.dist(q.pos, e.pos) <= radius then
+        if not health.is_dead(q.id) and kit.dist(q.pos, pos) <= radius then
             table.insert(list, q.id)
         end
     end
@@ -500,6 +558,32 @@ function C.fear(id, from, seconds)
     end
 end
 
+-- Foes go after p for a while, whoever is nearer (the avatar of earth). Every script that
+-- chooses whom a foe goes for asks C.taunted; those of the kits turn to whoever strikes them.
+function C.taunt(id, p, seconds)
+    local e = foe(id)
+    if e and e.kind ~= "dummy" and not C.FIXED[e.kind] then
+        local s = of(id)
+        local new = C.taunted(id) ~= p
+        s.taunt, s.taunt_till = p, game.time() + seconds
+        if not new then
+            return
+        end
+        if e.kind == "rattler" then
+            npc.alert(id, p)
+        else
+            kit.emit("damage", id, 0, p, health.get(id))
+        end
+    end
+end
+
+-- The player this foe has to go after now, or nil.
+function C.taunted(id)
+    local s = ill[id]
+    local p = s and s.taunt
+    return if p and s.taunt_till > game.time() and game.entity(p) and not health.is_dead(p) then p else nil
+end
+
 -- A wound that goes on: `total` damage in `seconds`, once a second.
 function C.dot(p, id, key, total, seconds, fx, more)
     if game.entity(id) then
@@ -573,7 +657,7 @@ game.every(0.2, function()
                     s.star = now + 0.7
                     game.effect(s.fx, at(e, 1.6))
                 end
-                local sick = math.max(s.stun, s.root, s.slow)
+                local sick = math.max(s.stun, s.root, s.slow, s.taunt_till or 0)
                 if sick < now and s.fear < now and not next(s.dots) then
                     ill[id] = nil
                 end
@@ -592,6 +676,8 @@ function C.ailing(id)
 end
 
 ---------------------------------------------------------------- bolts
+
+C.hostile = {} -- shots of foes in the air (id -> true), written by whoever lets one off: a totem of air catches them
 
 local shots = {}
 
@@ -744,7 +830,7 @@ game.on("tick", function(dt)
                 z.on_end()
             end
         else
-            if now >= z.show then
+            if z.fx and now >= z.show then -- (without fx the caller draws it)
                 z.show = now + 0.5
                 cubes(z.fx, z.pos, z.radius, math.ceil(z.radius * 2.5))
                 for _ = 1, 3 do

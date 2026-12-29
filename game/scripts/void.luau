@@ -658,6 +658,11 @@ end
 
 local function find_prey(w, e, now)
     local best, prey = nil, nil
+    local taunted = combat.taunted(w.id)
+    if taunted then
+        local q = game.entity(taunted)
+        return q, kit.dist(q.pos, e.pos)
+    end
     for _, q in kit.players() do
         if still_there({ what = "player", id = q.id }) and kit.dist(q.pos, w.gate.pos) < WORK then
             local d = kit.dist(q.pos, e.pos)

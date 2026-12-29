@@ -1,0 +1,10 @@
+flare sh_crit "a critical blow: a gold star and a hoop"
+color main #ffd43a
+color core #ffffff
+color edge #ff8a14
+at 0 star behind=-0.4 size=2>3.4:out width=0.26 points=8 life=0.13
+at 0.03 gleam behind=-0.4 size=1.2>2.6:out life=0.26
+at 0.02 ring size=0.6>3.6:out width=0.32>0.04 life=0.3
+at 0.02 spark count=22 speed=6..13 rise=-5 size=0.1>0.02 life=0.3..0.6 color=core>main>edge
+at 0 light size=8 amount=3>0 life=0.35
+at 0 shake amount=0.014>0 life=0.18

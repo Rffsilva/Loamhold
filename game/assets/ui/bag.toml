@@ -717,6 +717,90 @@ show_if = "b48"
 click = true
 
 [[elements]]
+id = "b49"
+kind = "slot"
+anchor = "center"
+offset = [-476.0, 230.0]
+size = [52.0, 52.0]
+font = 16.0
+color = "#FFFFFF"
+background = "#463426FF"
+value = "b49"
+max = "100"
+show_if = "b49"
+click = true
+
+[[elements]]
+id = "b50"
+kind = "slot"
+anchor = "center"
+offset = [-420.0, 230.0]
+size = [52.0, 52.0]
+font = 16.0
+color = "#FFFFFF"
+background = "#463426FF"
+value = "b50"
+max = "100"
+show_if = "b50"
+click = true
+
+[[elements]]
+id = "b51"
+kind = "slot"
+anchor = "center"
+offset = [-364.0, 230.0]
+size = [52.0, 52.0]
+font = 16.0
+color = "#FFFFFF"
+background = "#463426FF"
+value = "b51"
+max = "100"
+show_if = "b51"
+click = true
+
+[[elements]]
+id = "b52"
+kind = "slot"
+anchor = "center"
+offset = [-308.0, 230.0]
+size = [52.0, 52.0]
+font = 16.0
+color = "#FFFFFF"
+background = "#463426FF"
+value = "b52"
+max = "100"
+show_if = "b52"
+click = true
+
+[[elements]]
+id = "b53"
+kind = "slot"
+anchor = "center"
+offset = [-252.0, 230.0]
+size = [52.0, 52.0]
+font = 16.0
+color = "#FFFFFF"
+background = "#463426FF"
+value = "b53"
+max = "100"
+show_if = "b53"
+click = true
+
+[[elements]]
+id = "b54"
+kind = "slot"
+anchor = "center"
+offset = [-196.0, 230.0]
+size = [52.0, 52.0]
+font = 16.0
+color = "#FFFFFF"
+background = "#463426FF"
+value = "b54"
+max = "100"
+show_if = "b54"
+click = true
+
+[[elements]]
 id = "title"
 kind = "text"
 anchor = "center"
@@ -1581,7 +1665,7 @@ offset = [-48.0, 352.0]
 size = [70.0, 70.0]
 font = 24.0
 color = "#FFFFFF"
-background = "#574231FF"
+background = "{k1_c}"
 value = "k1"
 max = "100"
 show_if = "cls"
@@ -1595,7 +1679,7 @@ offset = [28.0, 352.0]
 size = [70.0, 70.0]
 font = 24.0
 color = "#FFFFFF"
-background = "#574231FF"
+background = "{k2_c}"
 value = "k2"
 max = "100"
 show_if = "cls"
@@ -1609,7 +1693,7 @@ offset = [104.0, 352.0]
 size = [70.0, 70.0]
 font = 24.0
 color = "#FFFFFF"
-background = "#574231FF"
+background = "{k3_c}"
 value = "k3"
 max = "100"
 show_if = "cls"
@@ -1623,7 +1707,7 @@ offset = [180.0, 352.0]
 size = [70.0, 70.0]
 font = 24.0
 color = "#FFFFFF"
-background = "#574231FF"
+background = "{k4_c}"
 value = "k4"
 max = "100"
 show_if = "cls"
@@ -1637,7 +1721,7 @@ offset = [256.0, 352.0]
 size = [70.0, 70.0]
 font = 24.0
 color = "#FFFFFF"
-background = "#574231FF"
+background = "{k5_c}"
 value = "k5"
 max = "100"
 show_if = "cls"

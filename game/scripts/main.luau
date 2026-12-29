@@ -21,6 +21,7 @@ local land = require("land")
 local classes = require("classes")
 local combat = require("combat")
 local spells = require("spells")
+local shaman = require("shaman")
 local suits = require("suits")
 local nodes = require("nodes")
 local town = require("town")
@@ -66,7 +67,7 @@ local BAG = 36 -- slots 1 to 9 are the hotbar
 local WORN = 40 -- 37 to 40: helmet, chestplate, leggings, boots
 local SLOTS = 42 -- 41 and 42: the two tools equipped
 -- G as well as Tab: Cubiq 0.18 takes no key after Tab until Esc. The screens say G until that is fixed.
-local KEYS = { primary = "MouseLeft", key0 = { "R", "0" }, own_menu = true, controls = { dev = "F3", tool = { "Tab", "G" }, away = "X", suit = "F", trees = "T" } }
+local KEYS = { primary = "MouseLeft", key0 = { "R", "0" }, own_menu = true, controls = { dev = "F3", tool = { "Tab", "G" }, away = "X", suit = "F", trees = "T", class = "C" } }
 -- On a controller LB changes the tool, RB the thing on the bar, RS and Back are the suit's F and R.
 if game.set_pad then -- (engine 0.17 and newer)
     game.set_pad({ scroll_up = false, controls = { tool = "LB", suit = "RS" }, key0 = "Back" })
@@ -201,6 +202,12 @@ local function show_hand(p)
     local arm = paws or combat.of(p).arm or game.prop(p, "arm") or "arm_wayfarer"
     local it2 = chosen(p)
     local pick = if it2 then it2.id else ""
+    local look = shaman.look(p, id)
+    if s.hand_look ~= look and s.in_hand == id then -- the same weapon in another light
+        local model, how = gear.in_hand(if paws then nil else look)
+        game.hold(p, model, arm, how)
+    end
+    s.hand_look = look
     if s.in_hand ~= id or s.arm ~= arm or s.picked ~= pick then
         local new = if s.picked ~= pick and pick ~= "" then pick else id -- the name to show
         s.in_hand, s.arm, s.picked = id, arm, pick
@@ -212,7 +219,7 @@ local function show_hand(p)
         if glow then
             s.lamp = game.light(p, glow[1], { color = glow[2], strength = glow[3], flicker = glow[4], height = 1.2, side = 0.4, ahead = 0.4 })
         end
-        local model, how = gear.in_hand(if it and not paws then id else nil)
+        local model, how = gear.in_hand(if it and not paws then look else nil)
         game.hold(p, model, arm, how)
         s.name_turn = (s.name_turn or 0) + 1
         local turn = s.name_turn
@@ -232,7 +239,16 @@ local function show_hand(p)
     local function id_at(i)
         return if inv[i] then inv[i].id else nil
     end
-    gear.show(p, if it then id else nil, { id_at(BAG + 1), id_at(BAG + 2), id_at(BAG + 3), id_at(BAG + 4) }, animal, suits.of(p) ~= nil)
+    gear.show(p, if it then look else nil, { id_at(BAG + 1), id_at(BAG + 2), id_at(BAG + 3), id_at(BAG + 4) }, animal, suits.of(p) ~= nil)
+end
+
+-- Why this player can't make a thing: the better weapons take a crafter.
+local function too_hard(p, id)
+    local need = I[id].crafter
+    if need and trees.earned(p, "crafter") < need and not dev.free(p) then
+        return "Takes " .. need .. " points earned in the crafter's tree (" .. trees.earned(p, "crafter") .. " so far), yours or a friend's"
+    end
+    return nil
 end
 
 local affords, equip, take_out -- below
@@ -283,10 +299,11 @@ local function refresh(p)
             end
             table.sort(names)
             local here = b.hand or s.menu == "bench" or dev.free(p)
-            local can = here and affords(p, b.cost)
+            local hard = too_hard(p, b.out)
+            local can = here and not hard and affords(p, b.cost)
             game.ui_set(p, "b" .. i, {
                 icon = "i_" .. b.out, count = b.n, dim = not can,
-                tip = I[b.out].label .. "\n" .. table.concat(names, ", ") .. (if not here then "\nMade at a workbench" elseif can then "\nClick to make" else "\nNot enough yet"),
+                tip = I[b.out].label .. "\n" .. table.concat(names, ", ") .. (if hard then "\n" .. hard elseif not here then "\nMade at a workbench" elseif can then "\nClick to make" else "\nNot enough yet"),
             })
         end
     elseif s.menu == "chest" then
@@ -1186,7 +1203,7 @@ local function made(p, r, times)
     times = times or 1
     trees.did(p, "crafter", "made", times, times * (if I[id].tier then 4 * I[id].tier else 1))
     for _ = 1, times do
-        if game.random() < 0.08 * trees.rank(p, "spare") then
+        if not I[id].class and game.random() < 0.08 * trees.rank(p, "spare") then
             give(p, id, r.n)
         end
     end
@@ -1202,7 +1219,7 @@ end
 
 local function craft_from_grid(p, s)
     local r = items.match(s.grid)
-    if not r then
+    if not r or too_hard(p, r.out) then
         return nil
     end
     for i = 1, 9 do
@@ -1231,7 +1248,7 @@ local function wear_suit(p, id)
     end
 end
 
-local open_trees -- below
+local open_trees, open_elements -- below
 
 local function click_slot(p, id, right, shift)
     if overview.click(p, id) then
@@ -1246,6 +1263,13 @@ local function click_slot(p, id, right, shift)
     n = tonumber(n)
     if kind == "close" then
         close_menu(p)
+        return
+    elseif kind == "k" then -- a skill of the bar, in the inventory
+        local class = spells.class_of(p)
+        if class and class.new then
+            close_menu(p)
+            open_elements(p)
+        end
         return
     elseif id == "to_trees" then
         close_menu(p)
@@ -1270,12 +1294,15 @@ local function click_slot(p, id, right, shift)
         elseif not affords(p, r.cost) then
             game.ui_set(p, "note", "Not enough yet for: " .. lower(r.out))
             sound.to(p, "ui_error", 0.2)
+        elseif too_hard(p, r.out) then
+            game.ui_set(p, "note", too_hard(p, r.out))
+            sound.to(p, "ui_error", 0.2)
         else
             local k = 0
             repeat
                 if not free then
                     for item, c in r.cost do
-                        bag.take(s.inv, 1, BAG, item, c)
+                        bag.take(s.inv, 1, SLOTS, item, c) -- (a mace made better may be the one in the hand)
                     end
                 end
                 give(p, r.out, r.n)
@@ -1295,7 +1322,10 @@ local function click_slot(p, id, right, shift)
             end
         else
             local r = items.match(s.grid)
-            if r and (not s.cur or (s.cur.id == r.out and s.cur.n + r.n <= I[r.out].max)) then
+            if r and too_hard(p, r.out) then
+                game.ui_set(p, "note", too_hard(p, r.out))
+                sound.to(p, "ui_error", 0.2)
+            elseif r and (not s.cur or (s.cur.id == r.out and s.cur.n + r.n <= I[r.out].max)) then
                 craft_from_grid(p, s)
                 s.cur = if s.cur then { id = r.out, n = s.cur.n + r.n, left = s.cur.left } else bag.new(r.out, r.n)
             end
@@ -1388,8 +1418,26 @@ function open_trees(p)
     sound.to(p, "bag_open", 0.3)
 end
 
+-- Which element each skill of the shaman is in (shaman.luau).
+function open_elements(p)
+    local class = spells.class_of(p)
+    if class and class.new then
+        shaman.draw(p)
+        open_menu(p, "shaman")
+        sound.to(p, "bag_open", 0.3)
+    else
+        hint(p, "C is for a mace: take one in your hand to choose its elements.", 3)
+    end
+end
+
 local save
 game.on("ui_click", function(p, id, screen, button, shift)
+    if screen == "shaman" and id ~= "close" then
+        shaman.click(p, id)
+        shaman.draw(p)
+        sound.to(p, "ui_click", 0.25)
+        return
+    end
     if screen == "trees" and id ~= "close" then
         local why, changed = trees.click(p, id)
         trees.draw(p)
@@ -2534,9 +2582,11 @@ function use_hall(p, id)
         return true
     elseif e.kind == "oath" then
         local c = classes.BY_ID[e.props.class]
-        if count(p, c.weapon) > 0 then
-            hint(p, "You carry " .. c.label .. " already.", 2)
-            return true
+        for _, id in classes.tiers(c.id) do
+            if count(p, id) > 0 then
+                hint(p, "You carry " .. (if c.new then "a mace" else c.label) .. " already.", 2)
+                return true
+            end
         end
         give(p, c.weapon, 1)
         take_out(p, c.weapon) -- into the hand at once
@@ -2544,7 +2594,7 @@ function use_hall(p, id)
         sound.to(p, "sk_paladin_5", 0.3)
         require("flair").effect("holy_aura", game.entity(p).pos)
         kit.message(p, c.name .. ": " .. c.label, 3)
-        hint(p, "1 to 5: skills     Left click: strike     G: your other tool     X: bare hands     Point at the skills in the inventory (E) to read them", 9)
+        hint(p, "1 to 5: skills     Left click: strike" .. (if c.new then "     Right click: slam     C: choose the elements" else "") .. "     G: your other tool     X: bare hands     Point at the skills in the inventory (E) to read them", 9)
         return true
     end
     return false
@@ -2605,7 +2655,10 @@ function wake_warden(p, at)
                 moves.foe(id, "attack")
                 sound.at("zap_shot", from, 0.3)
                 game.flare("lh_glint", id, { part = "hand_r", color = "#c070ff" })
-                game.shoot({ from = from, dir = { x = te.pos.x - from.x, y = te.pos.y + 1 - from.y, z = te.pos.z - from.z }, speed = 17, owner = id, damage = 18, radius = 0.25, effect = "magic_sparkle", model = "", life = 4 })
+                local shot = game.shoot({ from = from, dir = { x = te.pos.x - from.x, y = te.pos.y + 1 - from.y, z = te.pos.z - from.z }, speed = 17, owner = id, damage = 18, radius = 0.25, effect = "magic_sparkle", model = "", life = 4 })
+                if shot then
+                    combat.hostile[shot] = true
+                end
             end
             if #game.entities("gloomling") < 3 and game.random() < 0.3 then
                 spawn_foe("gloomling", { x = w.pos.x + 1.5, y = w.pos.y + 0.2, z = w.pos.z })
@@ -2745,7 +2798,7 @@ local function strike(p, hit)
     if not e or e.is_player or not (combat.FOES[e.kind] or e.kind == "animal") or game.time() < s.next_hit then
         return
     end
-    s.next_hit = game.time() + 0.35
+    s.next_hit = game.time() + 0.35 / combat.haste(p)
     local it = held(p)
     local d = it and I[it.id]
     if it and it.id == "maul" then
@@ -2855,7 +2908,11 @@ local function use(p, aim, eye, again)
     end
     local hit = game.hit_scan(eye, aim, REACH, past(p, eye))
     if hit and hit.id then
-        if not again and not use_hall(p, hit.id) then
+        if again or use_hall(p, hit.id) then
+            return
+        elseif spells.second(p, aim, eye) then
+            s.second = true -- (held down it goes on)
+        else
             feed(p, hit.id)
         end
         return
@@ -2870,6 +2927,10 @@ local function use(p, aim, eye, again)
             end
             return
         end
+    end
+    if spells.second(p, aim, eye) then
+        s.second = true
+        return
     end
     local it = chosen(p)
     local d = it and I[it.id]
@@ -3036,6 +3097,13 @@ game.on("tick", function(dt)
                     if aim then
                         spells.strike(p, aim, eye)
                     end
+                elseif c.new and not s.menu and not s.restoring and not health.is_dead(p) and game.held(p, "secondary") then
+                    local aim, eye = aiming.of(p)
+                    if aim and s.second then
+                        spells.second(p, aim, eye)
+                    end
+                else
+                    s.second = nil
                 end
             end
         end
@@ -3100,7 +3168,7 @@ end
 
 game.on("control", function(p, name, down)
     local s = state[p]
-    if down and name == "trees" and s and s.menu == "trees" then
+    if down and s and ((name == "trees" and s.menu == "trees") or (name == "class" and s.menu == "shaman")) then
         close_menu(p)
         return
     elseif not down or not s or s.menu or s.restoring or title.is_open(p) or dev.is_open(p) or health.is_dead(p) then
@@ -3121,6 +3189,8 @@ game.on("control", function(p, name, down)
         changed_tool(p)
     elseif name == "trees" then
         open_trees(p)
+    elseif name == "class" then
+        open_elements(p)
     elseif name == "away" then
         s.away = not s.away or nil
         changed_tool(p)
@@ -3284,7 +3354,7 @@ game.on("action", function(p, which, aim, eye)
             maul_wall(p, aim, eye)
         elseif not hit and game.time() >= s.next_hit then
             -- through the air: the body swings too, not only the arm
-            s.next_hit = game.time() + 0.35
+            s.next_hit = game.time() + 0.35 / combat.haste(p)
             s.back = not s.back
             local d = held(p) and I[held(p).id]
             moves.act(p, if not (d and d.tool) then "thrust" elseif s.back then "slash" else "slash_back")

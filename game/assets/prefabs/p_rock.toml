@@ -1,0 +1,34 @@
+format = 1
+model = "1818ff81bde8f43c255cc3b8878d9dab"
+size = [
+    8,
+    8,
+    8,
+]
+solid = 234
+description = "a rock torn from the ground"
+source = "written in Clay (assets/clay/p_rock.clay)"
+created = "2026-12-29T13:03:48Z"
+materials = [
+    [
+    4064,
+    228,
+],
+    [
+    3915,
+    4,
+],
+    [
+    3917,
+    2,
+],
+]
+
+[fine]
+model = "20dd1cd9ac00b28d66cd7938b9ccd8ce"
+size = [
+    31,
+    29,
+    32,
+]
+detail = 4

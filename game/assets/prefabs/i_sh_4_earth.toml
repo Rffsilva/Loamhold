@@ -1,0 +1,33 @@
+format = 1
+model = "906f83ce67ff89db9a1728233ae299f7"
+size = [
+    16,
+    16,
+    1,
+]
+solid = 151
+description = ""
+source = "imported from i_sh_4_earth.vox"
+created = "2026-12-29T13:03:34Z"
+materials = [
+    [
+    447,
+    54,
+],
+    [
+    3892,
+    38,
+],
+    [
+    3903,
+    27,
+],
+    [
+    3907,
+    23,
+],
+    [
+    3895,
+    9,
+],
+]

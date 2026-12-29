@@ -402,7 +402,9 @@ for _, id in BLOCKS do
     table.insert(KITS[4][2], { id, 64 })
 end
 for _, c in classes.LIST do
-    table.insert(KITS[6][2], { c.weapon, 1 })
+    for _, id in classes.tiers(c.id) do
+        table.insert(KITS[6][2], { id, 1 })
+    end
 end
 local TROPHY = {}
 for _, d in bosses.LIST do
@@ -846,15 +848,17 @@ local LISTS = {
     cl = function(p)
         local list = {}
         for _, c in classes.LIST do
-            table.insert(list, { icon = "i_" .. c.weapon, on = bag.count(host.st(p).inv, 1, 42, c.weapon) > 0, tip = c.label .. "\n" .. c.name .. ". " .. c.about, run = function()
-                local s = host.st(p)
-                if bag.count(s.inv, 1, 42, c.weapon) == 0 and not give(p, c.weapon, 1) then
-                    note(p, "The bag is full.")
-                    return
-                end
-                host.take_out(p, c.weapon)
-                note(p, c.label .. " is in your hand.")
-            end })
+            for _, id in classes.tiers(c.id) do
+                table.insert(list, { icon = "i_" .. id, on = bag.count(host.st(p).inv, 1, 42, id) > 0, tip = I[id].label .. "\n" .. c.name .. ". " .. c.about, run = function()
+                    local s = host.st(p)
+                    if bag.count(s.inv, 1, 42, id) == 0 and not give(p, id, 1) then
+                        note(p, "The bag is full.")
+                        return
+                    end
+                    host.take_out(p, id)
+                    note(p, I[id].label .. " is in your hand.")
+                end })
+            end
         end
         return list
     end,

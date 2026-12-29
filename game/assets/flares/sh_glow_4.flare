@@ -1,0 +1,7 @@
+flare sh_glow_4 "the mace glows: a critical blow is very likely"
+loop 0.8
+color main #ffd43a
+color core #ffffff
+at 0-0.8 glow size=0.5 fade=0.83 follow
+at 0-0.8 spark rate=20 area=0.14 dir=up speed=0.4..1 size=0.075>0.02 life=0.3..0.5 color=core>main
+at 0.1 gleam size=0.2>0.6>0 life=0.4 follow

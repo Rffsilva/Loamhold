@@ -1,0 +1,7 @@
+flare sh_imbue_fire "fire licks round the head of the mace"
+loop 0.8
+color main #ff7a1e
+color core #ffe27a
+color edge #c02a08
+at 0-0.8 flame rate=22 area=0.12 dir=up speed=0.3 size=0.14..0.24>0.05 stretch=1.5>2.2 rough=0.7 life=0.2..0.35 eaten=0>0.1>1 flow=2
+at 0-0.8 spark rate=8 area=0.12 dir=up speed=0.6..1.4 size=0.05>0.02 life=0.3..0.5 color=core>main

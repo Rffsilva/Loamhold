@@ -85,10 +85,13 @@ function M.draw(id, prey, how)
         local d = math.sqrt(dx * dx + dz * dz)
         local t = d / how.speed
         game.move(id, now.pos, math.deg(math.atan2(dz, dx)))
-        game.shoot({
+        local shot = game.shoot({
             from = from, dir = { x = dx, y = o.pos.y + 1 - from.y + 0.5 * how.gravity * t * t, z = dz }, speed = how.speed, gravity = how.gravity,
             owner = id, damage = how.damage, model = how.arrow or "p_arrow", effect = "hit", sound = "", life = 4,
         })
+        if shot and combat.foe(id) then
+            combat.hostile[shot] = true
+        end
         sound.at(how.sound or "rattler_shot", from, 0.35)
     end)
 end

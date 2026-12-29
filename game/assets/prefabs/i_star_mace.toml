@@ -1,0 +1,41 @@
+format = 1
+model = "ec0e88bdaba8533b070c59f2158accaf"
+size = [
+    16,
+    16,
+    1,
+]
+solid = 106
+description = ""
+source = "imported from i_star_mace.vox"
+created = "2026-12-29T13:03:34Z"
+materials = [
+    [
+    3892,
+    40,
+],
+    [
+    3909,
+    26,
+],
+    [
+    3908,
+    12,
+],
+    [
+    3904,
+    9,
+],
+    [
+    3910,
+    8,
+],
+    [
+    3893,
+    6,
+],
+    [
+    3898,
+    5,
+],
+]
