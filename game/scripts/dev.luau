@@ -18,6 +18,7 @@ local spells = require("spells")
 local suits = require("suits")
 local town = require("town")
 local raid = require("raid")
+local trains = require("trains")
 local events = require("events")
 local next_event = 0
 local bosses = require("bosses")
@@ -101,6 +102,91 @@ end
 
 local function big(word)
     return string.upper(string.sub(word, 1, 1)) .. string.sub(word, 2)
+end
+
+-- A building of a town, done at once, on the nearest place there is for it.
+local function put_up(t, kind)
+    t.age = #town.AGES
+    for _, res in town.KINDS do
+        t.stock[res] = math.max(t.stock[res], 1400)
+    end
+    local m = town.middle_of(t.builds[1])
+    for r = 12, 48, 4 do
+        for a = 0, 11 do
+            local x, z = m.x + math.cos(a * math.pi / 6) * r, m.z + math.sin(a * math.pi / 6) * r
+            local y = host.ground(x, z)
+            local b = y and town.build(t, kind, { x = x, y = y, z = z })
+            if b then
+                b.prog = 1
+                return b
+            end
+        end
+        if game.time_left() < 15 then
+            return nil
+        end
+    end
+    return nil
+end
+
+-- A second town in the nearest other land, a station in both and a line between them: a little at a time.
+-- Returns why not.
+local LANDS = { plains = true, forest = true, mountains = true, desert = true, tundra = true }
+local function new_line(p)
+    local t = town.of(p)
+    if not t or not t.builds[1] then
+        return "You have no town yet: place a Town center first."
+    elseif #town.own(p) > 1 then
+        return "You have a second town already."
+    end
+    local m, here = town.middle_of(t.builds[1]), town.land(t)
+    local function say(text)
+        if game.entity(p) then
+            host.hint(p, text, 6)
+        end
+    end
+    local function lay(o)
+        o.builds[1].prog = 1
+        game.after(4, function()
+            put_up(t, "station")
+        end)
+        game.after(5, function()
+            put_up(o, "station")
+        end)
+        game.after(10, function()
+            for _, x in { { t, o }, { o, t } } do -- (room for what the train brings)
+                x[1].stock[town.own_treat(x[2])] = 0
+            end
+            local why = trains.connect(p, t, o)
+            if why then
+                say(why)
+            end
+        end)
+    end
+    local function look(i)
+        for k = i, i + 11 do
+            local r, a = 60 + k // 24 * 20, k % 24 * math.pi / 12
+            local x, z = math.floor(m.x + math.cos(a) * r), math.floor(m.z + math.sin(a) * r)
+            local b = game.biome(x, z)
+            local y = b ~= here and LANDS[b] and host.ground(x, z)
+            if y and y >= 3 and not town.found(p, { x = x, y = y, z = z }) then
+                for _, o in town.own(p) do
+                    if o ~= t then
+                        lay(o)
+                    end
+                end
+                return
+            end
+        end
+        if i > 420 then
+            say("No fair place for a second town near this one")
+        else
+            game.after(0.05, function()
+                look(i + 12)
+            end)
+        end
+    end
+    look(0)
+    return nil
 end
 
 -- As much of a thing as asked, a stack at a time. False: the bag is full.
@@ -727,6 +813,22 @@ local LISTS = {
                 end
                 next_event = next_event % #kinds + 1
                 note(p, if events.begin(t, kinds[next_event]) then "Decide it at the town center." else "No " .. kinds[next_event] .. " now: press again for another one.")
+            end },
+            { name = "Trains to a new town", run = function(p)
+                note(p, new_line(p) or "A second town and two stations: the rails come in some seconds.")
+            end },
+            { name = "The wonder of the land", run = function(p)
+                local t = town.of(p)
+                local kind = t and t.builds[1] and town.wonder(t)
+                if not kind then
+                    note(p, "You have no town yet: place a Town center first.")
+                    return
+                end
+                local people = town.B[kind].people
+                town.B[kind].people = nil
+                local b = put_up(t, kind)
+                town.B[kind].people = people
+                note(p, if b then town.B[kind].name .. " stands." else "There is no place for it, or it stands already.")
             end },
         }
     end,

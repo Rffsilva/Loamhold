@@ -36,7 +36,7 @@ panel at=center w=1250 enter=grow,0.15 gap=16
         text "T" color=accent w=165
         text "Trees: your points, and what each boss asks" grow=1
       row gap=14 w=full across=start
-        text "G" color=accent w=165
+        text "Tab" color=accent w=165
         text "Change between your two tools" grow=1
       row gap=14 w=full across=start
         text "X" color=accent w=165
