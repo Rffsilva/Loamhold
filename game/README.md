@@ -175,8 +175,8 @@ town center).
 |---|---|---|
 | Settlement | | House, farm, woodcutter camp, warehouse, market |
 | Village | 2 houses, a farm, a woodcutter camp, 8 villagers; 300 wheat, 250 wood | Mill, sawmill, quarry, gold mine, barracks (militia), archery range (slingers), wooden walls, gates and towers; level 2 |
-| Town | A mill, a sawmill, a quarry, 16 villagers; 300 wheat, 100 flour, 120 planks, 250 stone | Bakery, coal pit, the land's own building; swordsmen, archers; walls half of stone |
-| City | A bakery, a coal pit, a barracks, 26 villagers; 150 bread, 250 planks, 500 stone, 300 gold | Smithy; knights, crossbowmen; stone walls; level 3 |
+| Town | A mill, a sawmill, a quarry, 16 villagers; 300 wheat, 100 flour, 120 planks, 250 stone | Bakery, coal pit, the land's own building; swordsmen, archers, a stable; walls half of stone |
+| City | A bakery, a coal pit, a barracks, 26 villagers; 150 bread, 250 planks, 500 stone, 300 gold | Smithy; knights, crossbowmen, lancers; stone walls; level 3 |
 
 ### Levels and neighbours
 
@@ -211,15 +211,17 @@ place it there. Each land has one building that stands nowhere else (4 villagers
   themselves, and who falls is replaced from the warehouses. The last 50 wheat stay with the villagers.
   Set a smaller army in the panel.
 
-| Age | Barracks | Archery range |
-|---|---|---|
-| Village | Militia: 40 wheat, 20 wood | Slinger: 30 wheat, 10 stone |
-| Town | Swordsman: 15 bread, 2 iron | Archer: 10 bread, 15 planks |
-| City | Knight: 25 bread, 4 iron, 1 starstone | Crossbowman: 20 bread, 20 planks, 3 iron |
+| Age | Barracks | Archery range | Stable |
+|---|---|---|---|
+| Village | Militia: 40 wheat, 20 wood | Slinger: 30 wheat, 10 stone | |
+| Town | Swordsman: 15 bread, 2 iron | Archer: 10 bread, 15 planks | Horseman: 15 bread, 10 planks, 1 horse |
+| City | Knight: 25 bread, 4 iron, 1 starstone | Crossbowman: 20 bread, 20 planks, 3 iron | Lancer: 25 bread, 4 iron, 1 horse |
 
 - They train the best soldiers the town can pay for. When a new age opens a better kind, the weakest go back in
   one after the other and come out as the better one.
 - Nobody in a town makes iron or starstone: dig it, and put raw iron, ingots or starstone in a warehouse.
+- A stable keeps 4 riders, who see raiders from far and are soon there. Each needs a horse. Wild horses graze outside: right click one
+  with wheat, and it follows you. Lead it to the stable. Two horses or more in a stable have a foal every 4 minutes, up to 12.
 - Walls, gates and watchtowers are of wood in the Village age, half of stone in the Town age and of stone in the City age.
   What stands stays as it is: choose a piece to make it better, or press "Better walls everywhere".
   A wall costs 2 wood, or 1 wood and 2 stone, or 4 stone a metre. You may build as many as you like.
@@ -228,6 +230,7 @@ place it there. Each land has one building that stands nowhere else (4 villagers
   side and how many will come, and an arrow on the land points there. At nightfall the gate opens. Press T to look at it.
 - Thieves run for the warehouses, take up to 45 of one good and carry it back through the gate. Fighters go for your people,
   from the Village age shooters shoot at them and at towers, and from the Town age breakers tear down walls. Bring a thief down before it is through and its load comes back; the last 100 of each good are safe.
+- Villagers and foot soldiers who fall while the gate is open get up after 10 seconds and fight for the void. Break the gate in time and they rest.
 - When no thief is left the fighters go home too. Break the gate and it gives back everything that went through it.
 - The bigger the town and the fuller its warehouses, the more of them come: up to 20, and stronger in every age.
   T says how many a raid would bring now. More friends at home bring more raiders too.

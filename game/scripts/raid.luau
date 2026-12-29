@@ -373,9 +373,9 @@ local function lead(g, now)
     if not g.home and #g.out == 0 then
         local thieves = 0
         for _, w in all do
-            thieves += if w.group == g and w.kind == "void_thief" and not w.home then 1 else 0
+            thieves += if w.group == g and (w.kind == "void_thief" or w.kind == "void_fallen") and not w.home then 1 else 0
         end
-        g.home = thieves == 0 or now > g.till
+        g.home = (thieves == 0 and now > (g.lies or 0)) or now > g.till or #t.units == 0 -- (nobody left: enough)
     end
     if g.left <= 0 then
         over(g)
@@ -481,8 +481,9 @@ town.fallen = function(t, u, e)
     if not g or g.gate.state ~= "open" or u.def.line == "horse" then
         return false
     end
+    g.lies = game.time() + RISE + 3 -- (the others wait for them)
     void.fall(e, g.gate, RISE, { hp = u.def.hp * 0.7, props = { raid = true } }, function(id)
-        if not table.find(groups, g) or g.home then
+        if not table.find(groups, g) then
             game.remove(id)
             return
         end
