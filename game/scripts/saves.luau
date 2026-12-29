@@ -150,7 +150,7 @@ function M.add_world(p, w)
     return nil
 end
 
--- Every key a world may have, but for chests and kilns (their number is not
+-- Every key a world may have (as many parts as town.luau's write saves), but for chests and kilns (their number is not
 -- used again, so what is left of them does no harm).
 local function keys(fn)
     for _, k in {
@@ -168,13 +168,13 @@ local function keys(fn)
             fn(k)
         end
     end
-    for name, n in { w = 400, tv = 4, tb = 8, tu = 2, tf = 6, tx = 1 } do
+    for name, n in { w = 400, tv = 11, tb = 28, tu = 4, tf = 6, tx = 1 } do
         for i = 1, n do
             fn(name .. i)
         end
     end
     for slot = 2, 5 do -- the second to fifth town
-        for name, n in { tv = 4, tb = 8, tu = 2, tf = 6, tx = 1 } do
+        for name, n in { tv = 11, tb = 28, tu = 4, tf = 6, tx = 1 } do
             for i = 1, n do
                 fn("c" .. slot .. "_" .. name .. i)
             end
