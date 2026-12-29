@@ -1,0 +1,9 @@
+model i_t_crossbow "a crossbow, for a button"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color wood #7d5530
+color steel #c8d0d8
+box at=0,0.45,0 size=0.12,0.9,0.12 color=wood
+box at=0,0.74,0 size=0.1,0.1,0.8 color=steel
+box at=0,0.65,0.37 size=0.1,0.18,0.08 color=steel
+box at=0,0.65,-0.37 size=0.1,0.18,0.08 color=steel
+box at=0,0.55,0 size=0.04,0.03,0.74 color=steel

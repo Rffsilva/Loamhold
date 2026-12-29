@@ -1040,7 +1040,7 @@ local function open_table(p, pos)
 end
 
 -- At the goods in a warehouse: what the town has, and players put in what they carry.
-local GOOD_LOOKS = { food = "wheat", wood = "log", fish = "smoked_fish" }
+local GOOD_LOOKS = { food = "wheat", wood = "log", fish = "smoked_fish", iron = "ingot" }
 local function lend_hand(p, pos)
     local b = town.building_at(pos.x, pos.z)
     if b then

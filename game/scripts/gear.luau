@@ -112,6 +112,21 @@ function M.show(p, hand, armour, bare, suited)
     goal[p] = want
 end
 
+-- One piece of armour on somebody else's body. `parts`: what their rig calls our parts, where it differs.
+function M.wear(id, model, parts)
+    local f = FIT[model]
+    if not f then
+        return
+    end
+    local part, how = parts[f[1]] or f[1], { offset = f[2] }
+    if PAIRED[f[1]] then
+        pcall(game.attach, id, part .. "_l", model, how)
+        pcall(game.attach, id, part .. "_r", model, how)
+    else
+        pcall(game.attach, id, part, model, how)
+    end
+end
+
 -- What the player sees in their own hand: the model and how it is held. The
 -- class weapons and trophies are the same solid models others see; the rest
 -- are the flat pictures of the bag.

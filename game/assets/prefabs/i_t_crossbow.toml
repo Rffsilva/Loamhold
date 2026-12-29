@@ -1,0 +1,30 @@
+format = 1
+model = "81fee330a65da6159fa9566145089de5"
+size = [
+    2,
+    15,
+    13,
+]
+solid = 109
+description = "a crossbow, for a button"
+source = "written in Clay (assets/clay/i_t_crossbow.clay)"
+created = "2026-12-29T10:51:39Z"
+materials = [
+    [
+    3848,
+    56,
+],
+    [
+    3355,
+    53,
+],
+]
+
+[fine]
+model = "397a5161dd8f7dfe9a3d5224b4269db0"
+size = [
+    7,
+    58,
+    52,
+]
+detail = 4
