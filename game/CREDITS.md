@@ -12,8 +12,14 @@ This game uses these art and sound assets:
 - **https://freesound.org/s/514268/** by jtn191. Licence: CC-BY 4.0, https://creativecommons.org/licenses/by/4.0/.
 - **https://freesound.org/s/58967/** by Sparrer. Licence: CC-BY 3.0, https://creativecommons.org/licenses/by/3.0/.
 - **Boyquotes/kenney-rpg-audio-for-godot (Kenney RPG Audio)** by Kenney. Licence: CC0 (public domain, credited with thanks).
+- **facebookincubator/Meta-open-sound (instruments)** by Meta. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/118577/** by antwash. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/119836/** by kbnevel. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/127989/** by 1pjladd2. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/150359/** by Zbylut. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/151233/** by OwlStorm. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/168810/** by maxthrower. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/178838/** by j1987. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/180733/** by jamesrodavidson. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/181133/** by batman6661. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/181177/** by jmdh. Licence: CC0 (public domain, credited with thanks).
@@ -23,36 +29,77 @@ This game uses these art and sound assets:
 - **https://freesound.org/s/186965/** by ReadeOnly. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/188182/** by Erokia. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/190092/** by tran5ient. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/193809/ (FSD50K)** by geoneo0. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/193816/ (FSD50K)** by geoneo0. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/200333/** by jsbarrett. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/204649/** by juancamiloorjuela. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/204946/** by CapsLok. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/208836/** by nicklubimov. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/209328/** by ThePriest909. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/210306/ (freesound-laion-640k)** by Soundscape_Leuphana. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/220105/** by JohnLaVine333. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/222640/** by tec studios. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/235728/** by viaaico2013. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/249811/** by spookymodem. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/253870/** by beagle007. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/266897/** by strongbot. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/268960/** by harryScary. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/270588/** by michorvath. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/270589/** by michorvath. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/319392/** by salsaaqua. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/319412/** by pushkin. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/333402/ (FSD50K)** by jayfrosting. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/343927/** by Reitanna. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/344595/** by kmyers1316. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/344955/** by darranambler. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/348767/** by frankelmedico. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/352698/** by josepharaoh99. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/353252/** by josepharaoh99. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/362249/** by DSOADigital. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/365137/** by gibarroule. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/367479/** by timsc. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/368470/** by gpugh. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/369325/** by cryanrautha. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/372533/** by Glitchedtones. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/377736/ (FSD50K)** by BlueSiren. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/382270/** by XiiiSamples. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/383777/** by deleted_user_7146007. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/384361/** by Ali_6868. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/385913/** by Pól. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/387215/** by Mrthenoronha. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/389455/** by lzmraul. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/393904/** by Rodzuz. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/398778/** by Anthousai. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/400651/** by LampEight. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/401636/** by Mystikuum. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/405211/** by felix.blume. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/410343/** by waxsocks. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/412017/** by skymary. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/413935/** by felix.blume. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/414320/** by mikeegriffith. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/414342/** by mikewest. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/415657/** by relachi. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/416961/** by Yin_Yang_Jake007. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/418061/** by jonsept. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/418181/** by Garuda1982. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/425044/** by ritacataludo. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/426315/** by MTJohnson. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/432163/** by toiletrolltube. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/435504/** by MelvinJaepel. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/437107/** by craigsmith. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/437110/** by craigsmith. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/438857/** by craigsmith. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/442485/** by BonnyOrbit. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/443065/** by AmberdeMeillon. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/447636/** by CrownieYT. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/448641/** by SaxOman7. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/451151/** by kyles. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/455059/** by audioninja001. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/45581/** by novino. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/458015/** by seth-m. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/461854/** by 15FPanskaNovakovaEliska. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/465569/** by StudioOneBeatMakers. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/473583/** by Nox_Sound. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/479588/** by craigsmith. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/479592/** by craigsmith. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/479651/** by craigsmith. Licence: CC0 (public domain, credited with thanks).
@@ -61,50 +108,113 @@ This game uses these art and sound assets:
 - **https://freesound.org/s/479761/** by craigsmith. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/484024/** by Joao_Janz. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/484025/** by Joao_Janz. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/487078/** by craigsmith. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/489356/** by andreaamark. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/490884/** by JuandreSound. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/495688/** by poodaddy69. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/496268/** by 16GPanskaToman_Kristian. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/497918/** by 16FPanskaLipovska_Katerina. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/508110/** by ahriik. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/513866/** by wormletter. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/514063/** by EricsSoundschmiede. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/519592/** by Nivatius. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/521035/** by smand. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/528582/** by Guialgarve. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/528948/** by fthgurdy. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/528953/** by fthgurdy. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/536693/** by fthgurdy. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/537890/** by belanhud. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/539175/** by bruno.auzet. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/545523/** by rsellick. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/553226/** by NachtmahrTV. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/558396/** by Gerent. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/564487/** by piwilliwillski. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/565705/** by ralph.whitehead. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/567249/** by iwanPlays. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/569681/** by Smokey9977. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/574752/** by ericnorcross81. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/574860/** by TRP. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/577063/** by Bertsz. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/578121/** by ilmarikoria. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/584414/** by AApolo. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/608368/** by Breezy2000uk. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/615841/** by crowcountingman. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/616953/** by TRP. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/625501/** by abhisheky948. Licence: CC0 (public domain, credited with thanks).
+- **https://freesound.org/s/626600/ (freesound-laion-640k)** by strangehorizon. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/630590/** by Vinni_R. Licence: CC0 (public domain, credited with thanks).
 - **https://freesound.org/s/9508/** by petenice. Licence: CC0 (public domain, credited with thanks).
 - **mge372585-png/kenney-audio-packs (official Kenney zips)** by Kenney. Licence: CC0 (public domain, credited with thanks).
+- **zuujis-cc0/opengameart-sound-effect (OpenGameArt: 150-combat-sound-effects)** by untamedpixels. Licence: CC0 (public domain, credited with thanks).
+- **zuujis-cc0/opengameart-sound-effect (OpenGameArt: chips-bag-sounds)** by JumboSizedFish. Licence: CC0 (public domain, credited with thanks).
 - **zuujis-cc0/opengameart-sound-effect-10 (OpenGameArt: 100-cc0-metal-and-wood-sfx)** by rubberduck. Licence: CC0 (public domain, credited with thanks).
+- **zuujis-cc0/opengameart-sound-effect-10 (OpenGameArt: 58-random-sound-effects)** by TokyoGeisha. Licence: CC0 (public domain, credited with thanks).
+- **zuujis-cc0/opengameart-sound-effect-10 (OpenGameArt: 75-cc0-breaking-falling-hit-sfx)** by rubberduck. Licence: CC0 (public domain, credited with thanks).
+- **zuujis-cc0/opengameart-sound-effect-10 (OpenGameArt: big-scary-troll-sounds)** by Darsycho. Licence: CC0 (public domain, credited with thanks).
+- **zuujis-cc0/opengameart-sound-effect-10 (OpenGameArt: buzzsaw-sound-effect)** by Spring Spring. Licence: CC0 (public domain, credited with thanks).
+- **zuujis-cc0/opengameart-sound-effect-10 (OpenGameArt: creepy-incoherent-chanting)** by OwlishMedia. Licence: CC0 (public domain, credited with thanks).
 - **zuujis-cc0/opengameart-sound-effect-10 (OpenGameArt: misc-sfx-pack)** by Timopy. Licence: CC0 (public domain, credited with thanks).
+- **zuujis-cc0/opengameart-sound-effect-10 (OpenGameArt: reversing-time-stuck-in-time)** by isaiah658. Licence: CC0 (public domain, credited with thanks).
+- **zuujis-cc0/opengameart-sound-effect-10 (OpenGameArt: superpowers-assets-sound-effects)** by MedicineStorm. Licence: CC0 (public domain, credited with thanks).
 - **zuujis-cc0/opengameart-sound-effect-10 (OpenGameArt: thwack-sounds)** by AntumDeluge. Licence: CC0 (public domain, credited with thanks).
 - **zuujis-cc0/opengameart-sound-effect-10 (OpenGameArt: undead-moans)** by AntumDeluge. Licence: CC0 (public domain, credited with thanks).
 - **zuujis-cc0/opengameart-sound-effect-10 (OpenGameArt: zombie-skeleton-monster-voice-effects)** by ArcadeParty. Licence: CC0 (public domain, credited with thanks).
 - **zuujis-cc0/opengameart-sound-effect-11 (OpenGameArt: 2-dice-roll-29-throws)** by RPG. Licence: CC0 (public domain, credited with thanks).
+- **zuujis-cc0/opengameart-sound-effect-11 (OpenGameArt: animal-or-beast-sounds)** by pauliuw. Licence: CC0 (public domain, credited with thanks).
+- **zuujis-cc0/opengameart-sound-effect-11 (OpenGameArt: bell-dingschimes)** by PWL. Licence: CC0 (public domain, credited with thanks).
+- **zuujis-cc0/opengameart-sound-effect-11 (OpenGameArt: chain-winch-sounds)** by bart. Licence: CC0 (public domain, credited with thanks).
+- **zuujis-cc0/opengameart-sound-effect-11 (OpenGameArt: dark-ambiences)** by Ogrebane. Licence: CC0 (public domain, credited with thanks).
+- **zuujis-cc0/opengameart-sound-effect-11 (OpenGameArt: different-steps-on-wood-stone-leaves-gravel-and-mud)** by TinyWorlds. Licence: CC0 (public domain, credited with thanks).
+- **zuujis-cc0/opengameart-sound-effect-11 (OpenGameArt: earth-element-magic-spell)** by qubodup. Licence: CC0 (public domain, credited with thanks).
+- **zuujis-cc0/opengameart-sound-effect-11 (OpenGameArt: earthquake-and-open-sesame)** by mieki256. Licence: CC0 (public domain, credited with thanks).
+- **zuujis-cc0/opengameart-sound-effect-11 (OpenGameArt: fantasy-accessory-sfx-library)** by Vehicle. Licence: CC0 (public domain, credited with thanks).
 - **zuujis-cc0/opengameart-sound-effect-11 (OpenGameArt: fantasy-sound-effects-tinysized-sfx)** by Vehicle. Licence: CC0 (public domain, credited with thanks).
 - **zuujis-cc0/opengameart-sound-effect-11 (OpenGameArt: fantasy-weapons-and-apparel-sfx-library)** by Vehicle. Licence: CC0 (public domain, credited with thanks).
+- **zuujis-cc0/opengameart-sound-effect-11 (OpenGameArt: fly-swatter-squish-sound)** by qubodup. Licence: CC0 (public domain, credited with thanks).
 - **zuujis-cc0/opengameart-sound-effect-11 (OpenGameArt: footsteps-leather-cloth-armor)** by HaelDB. Licence: CC0 (public domain, credited with thanks).
+- **zuujis-cc0/opengameart-sound-effect-11 (OpenGameArt: ghost-monster-voice-moaning-growling)** by qubodup. Licence: CC0 (public domain, credited with thanks).
+- **zuujis-cc0/opengameart-sound-effect-11 (OpenGameArt: goblins-sound-pack)** by artisticdude. Licence: CC0 (public domain, credited with thanks).
+- **zuujis-cc0/opengameart-sound-effect-11 (OpenGameArt: heartbeat-sounds)** by bart. Licence: CC0 (public domain, credited with thanks).
+- **zuujis-cc0/opengameart-sound-effect-11 (OpenGameArt: ice-breakingshattering)** by IgnasD. Licence: CC0 (public domain, credited with thanks).
 - **zuujis-cc0/opengameart-sound-effect-11 (OpenGameArt: impact)** by qubodup. Licence: CC0 (public domain, credited with thanks).
+- **zuujis-cc0/opengameart-sound-effect-11 (OpenGameArt: lego-bricks)** by zq. Licence: CC0 (public domain, credited with thanks).
+- **zuujis-cc0/opengameart-sound-effect-11 (OpenGameArt: monster-or-beast-sounds)** by pauliuw. Licence: CC0 (public domain, credited with thanks).
+- **zuujis-cc0/opengameart-sound-effect-11 (OpenGameArt: monster-sound-effects-2)** by Ogrebane. Licence: CC0 (public domain, credited with thanks).
+- **zuujis-cc0/opengameart-sound-effect-11 (OpenGameArt: monster-sound-pack-volume-1)** by Ogrebane. Licence: CC0 (public domain, credited with thanks).
+- **zuujis-cc0/opengameart-sound-effect-11 (OpenGameArt: random-sfx)** by Écrivain. Licence: CC0 (public domain, credited with thanks).
+- **zuujis-cc0/opengameart-sound-effect-11 (OpenGameArt: residue-sfx)** by FacadeGaikan. Licence: CC0 (public domain, credited with thanks).
+- **zuujis-cc0/opengameart-sound-effect-11 (OpenGameArt: their-coming-generic-horn-sound)** by StumpyStrust. Licence: CC0 (public domain, credited with thanks).
 - **zuujis-cc0/opengameart-sound-effect-12 (OpenGameArt: 40-wet-towel-clubpoundhitattack-sounds)** by qubodup. Licence: CC0 (public domain, credited with thanks).
 - **zuujis-cc0/opengameart-sound-effect-12 (OpenGameArt: 42-snow-and-gravel-footsteps)** by qubodup. Licence: CC0 (public domain, credited with thanks).
 - **zuujis-cc0/opengameart-sound-effect-12 (OpenGameArt: 6-short-water-splashes)** by qubodup. Licence: CC0 (public domain, credited with thanks).
+- **zuujis-cc0/opengameart-sound-effect-12 (OpenGameArt: flare-ignition)** by qubodup. Licence: CC0 (public domain, credited with thanks).
+- **zuujis-cc0/opengameart-sound-effect-12 (OpenGameArt: insect-or-alien-scream-short)** by qubodup. Licence: CC0 (public domain, credited with thanks).
+- **zuujis-cc0/opengameart-sound-effect-12 (OpenGameArt: rpg-sound-pack)** by artisticdude. Licence: CC0 (public domain, credited with thanks).
+- **zuujis-cc0/opengameart-sound-effect-12 (OpenGameArt: scorchers-foley-sounds)** by scorcher24. Licence: CC0 (public domain, credited with thanks).
+- **zuujis-cc0/opengameart-sound-effect-12 (OpenGameArt: small-pest-aliencreature)** by HaelDB. Licence: CC0 (public domain, credited with thanks).
+- **zuujis-cc0/opengameart-sound-effect-12 (OpenGameArt: sound-effects-from-monster-rpg-2)** by troutsneeze. Licence: CC0 (public domain, credited with thanks).
 - **zuujis-cc0/opengameart-sound-effect-12 (OpenGameArt: swish-bamboo-stick-weapon-swhoshes)** by qubodup. Licence: CC0 (public domain, credited with thanks).
 - **zuujis-cc0/opengameart-sound-effect-3 (OpenGameArt: 25-sounds-from-avalanche-minigame)** by fvcalderan. Licence: CC0 (public domain, credited with thanks).
 - **zuujis-cc0/opengameart-sound-effect-3 (OpenGameArt: crunchy-bite)** by fvcalderan. Licence: CC0 (public domain, credited with thanks).
+- **zuujis-cc0/opengameart-sound-effect-3 (OpenGameArt: lo-fi-squelching-noise)** by Some Weirdo. Licence: CC0 (public domain, credited with thanks).
+- **zuujis-cc0/opengameart-sound-effect-4 (OpenGameArt: ghost-voice-pack)** by Sorth. Licence: CC0 (public domain, credited with thanks).
+- **zuujis-cc0/opengameart-sound-effect-4 (OpenGameArt: kalimba-two-notes)** by railkill. Licence: CC0 (public domain, credited with thanks).
+- **zuujis-cc0/opengameart-sound-effect-6 (OpenGameArt: tiny-creatures-sounds)** by fvcalderan. Licence: CC0 (public domain, credited with thanks).
+- **zuujis-cc0/opengameart-sound-effect-8 (OpenGameArt: electricity-game-sound-pack)** by faxcorp. Licence: CC0 (public domain, credited with thanks).
 - **zuujis-cc0/opengameart-sound-effect-8 (OpenGameArt: fleshy-bone-breaksnap-sfx)** by Zane Little Music. Licence: CC0 (public domain, credited with thanks).
+- **zuujis-cc0/opengameart-sound-effect-9 (OpenGameArt: 10-slimewater-monsterwater)** by StarNinjas. Licence: CC0 (public domain, credited with thanks).
 - **zuujis-cc0/opengameart-sound-effect-9 (OpenGameArt: 20-sword-sound-effects-attacks-and-clashes)** by StarNinjas. Licence: CC0 (public domain, credited with thanks).
 - **zuujis-cc0/opengameart-sound-effect-9 (OpenGameArt: bear-growls)** by AntumDeluge. Licence: CC0 (public domain, credited with thanks).
+- **zuujis-cc0/opengameart-sound-effect-9 (OpenGameArt: cave-in)** by StarNinjas. Licence: CC0 (public domain, credited with thanks).
+- **zuujis-cc0/opengameart-sound-effect-9 (OpenGameArt: explosions-4)** by EZduzziteh. Licence: CC0 (public domain, credited with thanks).
+- **zuujis-cc0/opengameart-sound-effect-9 (OpenGameArt: fire-staff-sound-effects)** by LEGIT Audio. Licence: CC0 (public domain, credited with thanks).
+- **zuujis-cc0/opengameart-sound-effect-9 (OpenGameArt: gorilla-sounds)** by AntumDeluge. Licence: CC0 (public domain, credited with thanks).
+- **zuujis-cc0/opengameart-sound-effect-9 (OpenGameArt: moving-boulder)** by themightyglider. Licence: CC0 (public domain, credited with thanks).
+- **zuujis-cc0/opengameart-sound-effect-9 (OpenGameArt: rpg-sound-effect-pack)** by Delta12 Studio. Licence: CC0 (public domain, credited with thanks).
+- **zuujis-cc0/opengameart-sound-effect-9 (OpenGameArt: rumble-fx)** by cinameng. Licence: CC0 (public domain, credited with thanks).
 - **zuujis-cc0/opengameart-sound-effect-9 (OpenGameArt: sheep-baa)** by AntumDeluge. Licence: CC0 (public domain, credited with thanks).
+- **zuujis-cc0/opengameart-sound-effect-9 (OpenGameArt: tree-creaking)** by AntumDeluge. Licence: CC0 (public domain, credited with thanks).
+- **zuujis-cc0/opengameart-sound-effect-9 (OpenGameArt: unleeched-sound-effects-pack)** by orsi. Licence: CC0 (public domain, credited with thanks).
 - **zuujis-cc0/opengameart-sound-effect-9 (OpenGameArt: water-splash-and-sand-footsteps)** by Peludo. Licence: CC0 (public domain, credited with thanks).
 - **zuujis-cc0/opengameart-sound-effect-9 (OpenGameArt: zombie-noises-and-moans)** by ianzazz. Licence: CC0 (public domain, credited with thanks).
 

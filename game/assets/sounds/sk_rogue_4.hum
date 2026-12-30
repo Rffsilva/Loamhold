@@ -1,21 +1,7 @@
+// sk_rogue_4: made from real recordings, see CREDITS.md
 meant smoke bomb bursts len=0.4-1.8 noise=0.6-1
-gain 4.2
-voice v151
-  noise 1 color=pink lp=2480 hp=350
-  amp 0.004 0.171 0 0.086
-  level 1.0
-voice v152
-  osc sine fixed=64
-  osc brown lp=700 level=0.7
-  pitch from=8 time=0.05
-  amp 0.007 0.14 0 0.08
-  drive 0.25
-  level -4.0
-voice v153
-  osc pink lp=5200
-  filter bp cut=1700 res=0.1 env=-0.8 a=0.100 d=0.900
-  amp 0.100 0.900 0 0.08
-  level 4.0
-at 0.000 v151 x 0.171 1
-at 0.000 v152 x 0.140
-at 0.030 v153 x 1.000
+gain -2.4
+take t0 = explosions4@0.0+0.55: fade 0.002 0.080; onset; level -2
+take t1 = p03-road-flare-ignite-burns-348767@0.1+1.0: level -6; filter hp cut=500; fade 0.02 0.6
+at 0 t0 x
+at 0 t1 x

@@ -1,18 +1,7 @@
+// void_tear: made from real recordings, see CREDITS.md
 meant the air is about to tear, a low groan heard from far away
-gain 8
-reverb 0.5
-voice a
-  osc saw
-  noise 0.5 color=pink
-  filter bp cut=330 res=0.4
-  filter hp cut=55
-  pitch slide=-3 vib=0.7/0.5
-  amp 0.8 0.6 0.6 1.0
-  drive 0.25
-voice b
-  noise 1 color=pink lp=900 hp=90
-  amp 1.0 0.4 0.3 0.9
-  level -8
-at 0 a D1 2.4
-at 0.2 a A1 2.2
-at 0.1 b x 2.4
+gain 4.7
+take t0 = qubodup-ghostmoan02@0.3+4.3: semi -1; fade 0.8 1
+take t1 = ripping-cloth-418061-a@0.5+1.0999999999999999: semi -12; level -10; fade 0.6 0.8
+at 0 t0 x
+at 1.5 t1 x

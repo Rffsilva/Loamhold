@@ -1,12 +1,5 @@
+// fighter_hurt: made from real recordings, see CREDITS.md
 meant a short hollow grunt behind a mask
-gain 7
-reverb 0.15
-voice a
-  osc saw
-  noise 0.5 color=pink
-  filter bp cut=700 res=0.4
-  filter hp cut=120
-  pitch slide=-6 vib=6/0.3
-  amp 0.005 0.15 0.2 0.1
-  drive 0.25
-at 0 a A2 0.25
+gain -7.7
+take t0 = shade7@0.0+1.2: fade 0.002 0.080; semi -4; delay 0.09 0.3 0.25
+at 0 t0 x

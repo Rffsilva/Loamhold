@@ -1,0 +1,7 @@
+// rain_spell: the shaman's healing rain, made from real recordings, see CREDITS.md
+meant rain falling on leaves for a few seconds
+gain -4.3
+take t0 = rain-light-on-ground-and-leaves-closeup-not-so-ama-451151@3+8.6: fade 0.3 1.6
+take t1 = light-rainfall-416961@4+8.6: level -3; fade 0.3 1.6
+at 0 t0 x
+at 0 t1 x

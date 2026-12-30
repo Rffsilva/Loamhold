@@ -5515,8 +5515,9 @@ game.every(1, function()
                 sound.music(p, nil)
             end
         elseif now >= (play_next[p] or 0) and not health.is_dead(p) then
-            play_till[p] = now + 72
-            sound.music(p, if night or under_ground(game.entity(p).pos) then "music_night" else "music_day")
+            local dark = night or under_ground(game.entity(p).pos)
+            play_till[p] = now + (if dark then 84 else 70) -- each piece twice through
+            sound.music(p, if dark then "music_night" else "music_day")
         end
     end
 end)

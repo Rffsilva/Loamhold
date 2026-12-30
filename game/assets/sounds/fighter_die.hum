@@ -1,12 +1,9 @@
+// fighter_die: made from real recordings, see CREDITS.md
 meant a tall hollow thing falls apart with a last breath
-gain 7
-reverb 0.35
-voice a
-  osc saw
-  noise 0.5 color=pink
-  filter bp cut=560 res=0.4
-  filter hp cut=90
-  pitch slide=-14 vib=5/0.5
-  amp 0.03 0.7 0.4 0.5
-  drive 0.25
-at 0 a A2 1.1
+gain -2.2
+take t0 = dieing-beast@0.0+1.4: fade 0.002 0.080; semi -3
+take t1 = output-1@1.1+1.9: semi -4; level -3; fade 0.1 0.7
+take t2 = bfh1-falling-04@0.0+1.2: fade 0.002 0.080; level -9
+at 0 t0 x
+at 0.7 t1 x
+at 1.2 t2 x

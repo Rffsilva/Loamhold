@@ -1,21 +1,7 @@
+// sk_paladin_4: made from real recordings, see CREDITS.md
 meant mending light len=0.6-2.5
-gain 0.0
-voice v124
-  osc tri
-  osc sine oct=1 level=0.35
-  filter lp cut=2600 env=1 a=0.08 d=0.9
-  amp 0.08 0.540 0.5 0.540
-  reverb 0.3 0.7
-  level 0.0
-voice v125
-  osc sine fm=2:0.8 fmdecay=0.240
-  osc sine oct=1 level=0.18
-  amp 0.002 0.8 0 0.400
-  reverb 0.2 0.6
-  level -6.0
-at 0.000 v124 G4 0.90 0.7
-at 0.140 v124 B4 0.90 0.7
-at 0.280 v124 D5 0.90 0.8
-at 0.280 v125 G5 0.80 0.6
-at 0.420 v125 B5 0.80 0.6
-at 0.560 v125 D6 0.80 0.7
+gain -2.3
+take t0 = healing-spell-impact-3-s08@0.5: fade 0.03 0.7; filter hp cut=130
+take t1 = healing-spell-impact-11-s08@0.5+1.6: level -4; semi -2; fade 0.05 0.8; filter hp cut=130
+at 0 t0 x
+at 0 t1 x
