@@ -1,5 +1,5 @@
 {
-  "description": "The dead of the desert see somebody: slow, but their priest raises whoever falls",
+  "description": "The dead of the desert: whoever falls is raised again by their priest",
   "world": "main",
   "bots": [
     "ana"
@@ -99,6 +99,24 @@
       "inputs": [
         {
           "bot": "ana",
+          "click": "tab_items"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "kit_3"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
           "click": "tab_creatures"
         }
       ]
@@ -125,7 +143,439 @@
       "ticks": 6
     },
     {
-      "ticks": 120
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "key7"
+        }
+      ]
+    },
+    {
+      "ticks": 110
+    },
+    {
+      "ticks": 20,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "primary",
+          "aim_at": [
+            38.0,
+            15.2,
+            18.5
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 20,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "primary",
+          "aim_at": [
+            38.0,
+            15.2,
+            18.5
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 20,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "primary",
+          "aim_at": [
+            38.0,
+            15.2,
+            18.5
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 20,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "primary",
+          "aim_at": [
+            38.0,
+            15.2,
+            18.5
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 20,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "primary",
+          "aim_at": [
+            38.0,
+            15.2,
+            18.5
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 20,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "primary",
+          "aim_at": [
+            38.0,
+            15.2,
+            18.5
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 20,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "primary",
+          "aim_at": [
+            38.0,
+            15.2,
+            18.5
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 20,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "primary",
+          "aim_at": [
+            38.0,
+            15.2,
+            18.5
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 20,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "primary",
+          "aim_at": [
+            38.0,
+            15.2,
+            18.5
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 20,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "primary",
+          "aim_at": [
+            38.0,
+            15.2,
+            18.5
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 20,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "primary",
+          "aim_at": [
+            38.0,
+            15.2,
+            18.5
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 20,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "primary",
+          "aim_at": [
+            38.0,
+            15.2,
+            18.5
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 20,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "primary",
+          "aim_at": [
+            38.0,
+            15.2,
+            18.5
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 20,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "primary",
+          "aim_at": [
+            38.0,
+            15.2,
+            18.5
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 20,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "primary",
+          "aim_at": [
+            38.0,
+            15.2,
+            18.5
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 20,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "primary",
+          "aim_at": [
+            38.0,
+            15.2,
+            18.5
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 20,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "primary",
+          "aim_at": [
+            38.0,
+            15.2,
+            18.5
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 20,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "primary",
+          "aim_at": [
+            38.0,
+            15.2,
+            18.5
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 20,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "primary",
+          "aim_at": [
+            38.0,
+            15.2,
+            18.5
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 20,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "primary",
+          "aim_at": [
+            38.0,
+            15.2,
+            18.5
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 20,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "primary",
+          "aim_at": [
+            38.0,
+            15.2,
+            18.5
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 20,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "primary",
+          "aim_at": [
+            38.0,
+            15.2,
+            18.5
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 20,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "primary",
+          "aim_at": [
+            38.0,
+            15.2,
+            18.5
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 20,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "primary",
+          "aim_at": [
+            38.0,
+            15.2,
+            18.5
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 20,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "primary",
+          "aim_at": [
+            38.0,
+            15.2,
+            18.5
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 20,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "primary",
+          "aim_at": [
+            38.0,
+            15.2,
+            18.5
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 20,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "primary",
+          "aim_at": [
+            38.0,
+            15.2,
+            18.5
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 20,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "primary",
+          "aim_at": [
+            38.0,
+            15.2,
+            18.5
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 20,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "primary",
+          "aim_at": [
+            38.0,
+            15.2,
+            18.5
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 20,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "primary",
+          "aim_at": [
+            38.0,
+            15.2,
+            18.5
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 360
     }
   ],
   "expect": [
@@ -133,9 +583,9 @@
       "expect": "no_errors"
     },
     {
-      "expect": "hud",
-      "bot": "ana",
-      "contains": "They are slow."
+      "expect": "event",
+      "event": "track",
+      "trigger": "raised"
     }
   ]
 }

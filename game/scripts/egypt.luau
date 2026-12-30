@@ -109,6 +109,7 @@ return function(W)
         end
         u.risen, u.facing = true, b.yaw
         W.risen[u.id] = true -- (it leaves nothing behind a second time)
+        game.track("raised", nil, 1)
         game.set_prop(u.id, "hp", u.sort.hp * HALF)
         game.move(u.id, u.spot, b.yaw)
         u.stay = game.time() + 1.3

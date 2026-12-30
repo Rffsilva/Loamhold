@@ -113,7 +113,7 @@ M.LANDS = {
         brazier = "e_brazier", stair = "e_spiral", tablet = "e_stela", ferry = "e_weigher", coin = "e_scarab",
         ways = {
             { site = "e_face", name = "The buried king", hole = { 14, 15 }, wide = 5, node = { 2, 1 }, big = true, guard = { "egypt", 9, 17, 6 } },
-            { site = "e_pillar_open", name = "A slab in a pillar's shadow", hole = { 7, 4 }, wide = 0, node = { 0, 3 } },
+            { site = "e_pillar_open", name = "A slab in a pillar's shadow", hole = { 8, 5 }, wide = 0, node = { 0, 3 } },
             { site = "e_oasis_dry", name = "An oasis without water", hole = { 7, 7 }, wide = 3, node = { 4, 3 } },
             { site = "e_cart_open", name = "A door behind a broken cart", hole = { 6, 5 }, wide = 3, node = { 1, 4 } },
         },
