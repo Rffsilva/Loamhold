@@ -1,0 +1,35 @@
+model pe_hair_2l "hair and beards, colour 2"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color gold #dca83c rough=0.95
+color scarf #a85238 rough=0.95
+color hair #3a2618 rough=0.95
+part l5 at=0,1,0.00
+  box at=-0.06,0.1,0 size=0.12,0.23,0.25 round=0.045 color=hair
+  box at=0.025,0.105,0.115 size=0.12,0.2,0.036 round=0.016 pair color=hair
+part l6 at=0,1,0.45
+  box at=-0.065,0.09,0 size=0.11,0.27,0.245 round=0.045 color=hair
+  box at=-0.125,-0.1,0 size=0.075,0.3,0.23 top=1,1.05 round=0.03 color=hair
+  box at=0.02,0.09,0.114 size=0.09,0.24,0.034 round=0.014 pair color=hair
+part l7 at=0,1,0.90
+  tube -0.11,0.2,0 -0.19,0.21,0 -0.21,0.1,0 -0.19,-0.06,0 r=0.032,0.05,0.048,0.016 color=hair
+  ball at=-0.135,0.205,0 size=0.04,0.08,0.08 color=scarf
+part l8 at=0,1,1.35
+  tube -0.1,0.06,0.05 -0.07,-0.01,0.13 0.08,-0.055,0.14 0.155,-0.15,0.11 0.155,-0.25,0.1 r=0.045,0.04,0.036,0.034,0.026 color=hair
+  ball at=0.1,-0.075,0.138 size=0.075,0.06,0.078 color=hair
+  ball at=0.145,-0.13,0.118 size=0.075,0.06,0.078 color=hair
+  ball at=0.155,-0.19,0.106 size=0.075,0.06,0.078 color=hair
+  cyl at=0.155,-0.238,0.1 r=0.034 height=0.022 color=scarf
+part l10 at=0,1,1.80
+  box at=0.0,0.11,0.114 size=0.11,0.16,0.03 round=0.012 pair color=hair
+  tube 0.0,0.05,0.12 0.06,-0.04,0.13 0.14,-0.13,0.115 0.15,-0.25,0.11 r=0.038,0.036,0.033,0.022 pair color=hair
+  ball at=0.1,-0.08,0.126 size=0.074,0.055,0.074 pair color=hair
+  ball at=0.142,-0.15,0.114 size=0.072,0.055,0.072 pair color=hair
+  cyl at=0.15,-0.225,0.11 r=0.031 height=0.022 pair color=gold
+part l12 at=0,1,2.25
+  box at=-0.07,0.09,0 size=0.12,0.24,0.26 round=0.05 color=hair
+  tube 0.03,0.2,0.115 0.045,0.11,0.13 0.01,0.03,0.125 0.03,-0.05,0.14 r=0.03,0.034,0.036,0.022 pair color=hair
+  ball at=-0.095,-0.020,-0.124 size=0.13,0.14,0.095 color=hair
+  ball at=-0.075,-0.040,-0.062 size=0.13,0.14,0.095 color=hair
+  ball at=-0.095,-0.020,0.000 size=0.13,0.14,0.095 color=hair
+  ball at=-0.075,-0.040,0.062 size=0.13,0.14,0.095 color=hair
+  ball at=-0.095,-0.020,0.124 size=0.13,0.14,0.095 color=hair

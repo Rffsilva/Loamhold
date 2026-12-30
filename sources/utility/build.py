@@ -3,7 +3,7 @@
 heroes' rigs they hang on. Run it from the repository's top folder: python3 sources/utility/build.py [names]
 It goes through the engine's own tools (tools/cubiq tool ...), and may be run again after a change here.
 The same model is the picture in the bag, the thing on the ground and, smaller, the thing on the body (HANGS in scripts/gear.luau)."""
-import glob, json, re, subprocess, sys
+import json, re, subprocess, sys
 
 GAME = "game"
 only = set(sys.argv[1:])
@@ -108,5 +108,4 @@ if __name__ == "__main__":
         if not only or name in only:
             print(name, tool("model_write", dict(name=name, source=f'model {name} "{about}"\n{FLAT}{text}', overwrite=True, colours=colours))[:300])
     if not only or "rigs" in only:
-        for path in [f"{GAME}/assets/rigs/player.toml"] + sorted(glob.glob(f"{GAME}/assets/rigs/hero_*.toml")):
-            hangers(path)
+        hangers(f"{GAME}/assets/rigs/player.toml")

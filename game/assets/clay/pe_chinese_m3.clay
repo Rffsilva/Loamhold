@@ -1,0 +1,39 @@
+model pe_chinese_m3 "a man in chinese clothes, build 3"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color cream #f4eee0 rough=0.95
+color gold #dca83c rough=0.95
+color crimson #7a1c1c rough=0.95
+color turquoise #3aa098 rough=0.95
+color black #26242a rough=0.95
+part hips at=0,0.82,0
+  box at=0,0.06,0 size=0.284,0.21,0.445 round=0.06 color=crimson
+  box at=0,0.12,0 size=0.314,0.1,0.488 round=0.02 color=black
+  box at=0,0.12,0 size=0.324,0.02,0.498 round=0.01 color=gold
+  box at=0,-0.035,0 size=0.358,0.330,0.532 top=0.91 round=0.03 color=crimson
+  box at=0.174,-0.05,0.0 size=0.03,0.3,0.075 color=black
+  box at=0.178,-0.18,0 size=0.03,0.03,0.085 color=gold
+  ball at=0.180,0.12,0 size=0.03,0.06,0.06 color=turquoise
+part belly on hips at=0,0.16,0
+  box at=0,0.09,0 size=0.275,0.25,0.46 round=0.07 color=crimson
+part torso on belly at=0,0.17,0
+  box at=0,0.12,0 size=0.29,0.3,0.48 round=0.08 color=crimson
+  box at=0.115,0.235,0 size=0.05,0.06,0.11 color=cream
+  tube 0.0,0.268,-0.085 0.135,0.225,-0.075 0.149,0.13,0.0 0.140,0.0,0.085 r=0.022 color=gold
+  tube 0.0,0.268,0.085 0.135,0.225,0.075 0.145,0.15,0.018 r=0.022 color=gold
+  tube 0.0,0.272,-0.085 -0.09,0.275,0 0.0,0.272,0.085 r=0.022 color=gold
+part arm on torso at=0,0.22,0.28 pair
+  tube 0,0.02,0.000 0,-0.12,0.000 0,-0.24,0 r=0.096,0.094,0.100 color=crimson
+  ball at=0,0.012,0.000 size=0.202,0.180,0.202 color=crimson
+part elbow on arm at=0,-0.25,0
+  tube 0,0.02,0 0,-0.17,0 r=0.100,0.124 flat color=crimson
+  cyl at=0,-0.165,0 r=0.128 height=0.035 color=gold
+part hand on elbow at=0,-0.202,0
+part leg on hips at=0,0,0.1 pair
+  box at=0,-0.185,0.015 size=0.310,0.45,0.238 round=0.03 color=crimson
+part knee on leg at=0,-0.394,0
+  box at=0,-0.12,0.019 size=0.330,0.33,0.250 top=0.94 round=0.02 color=crimson
+  box at=0,-0.262,0.019 size=0.338,0.03,0.258 round=0.01 color=black
+  box at=0,-0.232,0.019 size=0.334,0.03,0.258 round=0.01 color=gold
+part foot on knee at=0,-0.326,0
+  ball at=0.045,-0.03,0 size=0.280,0.145,0.160 color=black
+  box at=0.04,-0.083,0 size=0.275,0.026,0.158 color=cream

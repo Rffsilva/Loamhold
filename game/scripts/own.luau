@@ -15,17 +15,17 @@ M.CLIPS = { slash = "own_slash", slash_back = "own_slash_back", slam = "own_slam
 
 local on = {} -- player -> { rig, pitch, fast }
 
-local heroes = require("heroes")
+local people = require("people")
 
 -- Bodies that have the clips: people, and the suits of a person's size.
 function M.fits(rig)
-    return heroes.is_person(rig) or string.sub(rig, 1, 5) == "suit_" and string.sub(rig, 1, 10) ~= "suit_morel"
+    return people.is_person(rig) or string.sub(rig, 1, 5) == "suit_" and string.sub(rig, 1, 10) ~= "suit_morel"
 end
 
 -- The lowest part of the back: all from there up plays the clips, and the legs go on walking.
 function M.back(p)
     local e = game.entity(p)
-    return if e and not heroes.is_person(e.rig) then "spine" else "belly"
+    return if e and not people.is_person(e.rig) then "spine" else "belly"
 end
 
 function M.on(p)

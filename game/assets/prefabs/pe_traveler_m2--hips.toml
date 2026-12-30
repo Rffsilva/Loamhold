@@ -1,0 +1,42 @@
+format = 1
+model = "92c17c84128e2a1e0bb77a09c5256c84"
+size = [
+    5,
+    5,
+    8,
+]
+solid = 125
+description = "part of the model pe_traveler_m2"
+source = "part of assets/clay/pe_traveler_m2.clay"
+created = "2026-12-30T16:29:34Z"
+materials = [
+    [
+    3651,
+    96,
+],
+    [
+    3640,
+    15,
+],
+    [
+    2500,
+    11,
+],
+    [
+    3255,
+    2,
+],
+    [
+    3643,
+    1,
+],
+]
+
+[fine]
+model = "15e29b9d38377f89086b22215e8da05f"
+size = [
+    38,
+    36,
+    61,
+]
+detail = 8

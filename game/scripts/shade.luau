@@ -9,7 +9,7 @@
 local sound = require("sound")
 local kit = require("kit/core")
 local health = require("kit/health")
-local heroes = require("heroes")
+local people = require("people")
 local items = require("items")
 local gear = require("gear")
 local combat = require("combat")
@@ -64,20 +64,27 @@ local function look(stacks)
     return hand, armour
 end
 
+-- Themselves, gone over to the void: their hair and clothes, and what they had on.
+local function dress(id, self, hand, armour)
+    people.body(id, self.look, self.outfit, true, armour)
+    gear.show(id, hand, armour, false, false, nil, nil, nil, people.head(self.look, armour[1], true, armour[2]))
+end
+
 -- `worn`: what they had on, for its looks alone. `again`: it was there already (a world opened again).
 function M.raise(p, pos, worn, again)
     local hand, armour = look(worn)
     local id = game.spawn({
-        kind = "afterimage", name = kit.name(p) .. "'s after-image", pos = pos, yaw = game.random(0, 359), rig = "shade_" .. heroes.of(p),
+        kind = "afterimage", name = kit.name(p) .. "'s after-image", pos = pos, yaw = game.random(0, 359), rig = "shade_wayfarer",
         props = { max_hp = LIFE, hp = LIFE, owner = p },
     })
     if not id then
         return nil
     end
     game.set_movement({ walk = PACE, run = PACE, jump = 1.235 }, id)
-    gear.show(id, hand, armour, false, false)
+    local self = { look = people.look(p), outfit = people.outfit(p) }
+    dress(id, self, hand, armour)
     local now = game.time()
-    all[id] = { id = id, p = p, home = pos, harm = HARM, hand = hand, armour = armour, next = 0, stay = now + (if again then 0.5 else RISE + 0.4), smoke = 0, seen = now }
+    all[id] = { id = id, p = p, home = pos, harm = HARM, self = self, hand = hand, armour = armour, next = 0, stay = now + (if again then 0.5 else RISE + 0.4), smoke = 0, seen = now }
     if not again then
         pcall(game.play, id, "rise")
         flair.effect("shadow_burst", { x = pos.x, y = pos.y + 0.5, z = pos.z })
@@ -238,7 +245,7 @@ kit.on("death", function(id, by)
     sound.at("shade_die", pos, 0.5)
     local body = e and game.spawn({ kind = "corpse", pos = pos, yaw = e.yaw, rig = e.rig })
     if body then
-        gear.show(body, w.hand, w.armour, false, false)
+        dress(body, w.self, w.hand, w.armour)
         pcall(game.play, body, "die")
         game.after(2, function()
             gear.forget(body)

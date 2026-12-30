@@ -1,0 +1,31 @@
+model pe_hair_6b "hair and beards, colour 6"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color gold #dca83c rough=0.95
+color hair #a07c48 rough=0.95
+part b1 at=0,1,0.00
+  box at=0.13,0.08,0 size=0.036,0.02,0.08 color=hair
+  box at=0.128,0.068,0.046 size=0.032,0.026,0.022 pair color=hair
+part b2 at=0,1,0.45
+  box at=0.128,0.081,0 size=0.034,0.016,0.085 color=hair
+  box at=0.126,0.055,0.04 size=0.03,0.05,0.016 pair color=hair
+  box at=0.112,0.022,0 size=0.055,0.046,0.09 round=0.012 color=hair
+part b3 at=0,1,0.90
+  box at=0.03,0.1,0.107 size=0.05,0.1,0.016 pair color=hair
+  box at=0.128,0.081,0 size=0.034,0.016,0.085 color=hair
+  box at=0.05,0.03,0 size=0.17,0.06,0.218 round=0.02 color=hair
+  box at=0.118,0.056,0.062 size=0.036,0.06,0.05 pair color=hair
+  box at=0.115,0.027,0 size=0.05,0.034,0.17 round=0.012 color=hair
+part b4 at=0,1,1.35
+  box at=0.03,0.1,0.107 size=0.05,0.1,0.016 pair color=hair
+  box at=0.128,0.081,0 size=0.034,0.016,0.085 color=hair
+  box at=0.055,0.03,0 size=0.19,0.09,0.232 round=0.035 color=hair
+  box at=0.12,0.056,0.066 size=0.042,0.075,0.055 round=0.01 pair color=hair
+  box at=0.125,-0.012,0 size=0.075,0.1,0.155 round=0.03 color=hair
+part b5 at=0,1,1.80
+  box at=0.03,0.1,0.107 size=0.05,0.1,0.016 pair color=hair
+  box at=0.128,0.081,0 size=0.034,0.016,0.085 color=hair
+  box at=0.055,0.03,0 size=0.19,0.09,0.232 round=0.035 color=hair
+  box at=0.12,0.056,0.066 size=0.042,0.075,0.055 round=0.01 pair color=hair
+  box at=0.125,-0.03,0 size=0.085,0.12,0.16 round=0.035 color=hair
+  tube 0.14,-0.07,0 0.18,-0.14,0 0.185,-0.235,0 r=0.05,0.042,0.022 color=hair
+  cyl at=0.182,-0.17,0 r=0.043 height=0.024 color=gold

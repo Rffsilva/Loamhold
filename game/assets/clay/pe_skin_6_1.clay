@@ -1,0 +1,23 @@
+model pe_skin_6_1 "bare forearms, hands and calves, skin 6, build 1"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color skin #7a4a2e rough=0.95
+part hips at=0,0.82,0
+part belly on hips at=0,0.16,0
+part torso on belly at=0,0.17,0
+part arm on torso at=0,0.22,0.28 pair
+part elbow on arm at=0,-0.25,0
+  tube 0,0.01,0 0,-0.09,0 0,-0.185,0 r=0.054,0.053,0.04 color=skin
+part hand on elbow at=0,-0.202,0
+  ball at=0.005,-0.055,0 size=0.106,0.14,0.084 color=skin
+  tube 0.03,-0.02,-0.02 0.055,-0.07,-0.03 r=0.02 color=skin
+part leg on hips at=0,0,0.1 pair
+part knee on leg at=0,-0.394,0
+  tube 0,0.01,0 -0.008,-0.1,0 0,-0.33,0 r=0.062,0.064,0.04 color=skin
+part foot on knee at=0,-0.326,0
+part barearm on arm at=0,0,0
+  tube 0,0.02,-0.048 0,-0.12,-0.022 0,-0.24,0 r=0.062,0.060,0.054 color=skin
+  ball at=0,0.012,-0.048 size=0.136,0.124,0.136 color=skin
+part bareleg on leg at=0,0,0
+  tube 0,0.0,0 0,-0.4,0 r=0.074,0.062 color=skin
+part barefoot on foot at=0,0,0
+  ball at=0.045,-0.035,0 size=0.26,0.12,0.145 color=skin

@@ -1,0 +1,47 @@
+model pe_arm_4 "arms in first person, skin 4"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color linen #e6dcc4 rough=0.95
+color cream #f4eee0 rough=0.95
+color leather #6a4428 rough=0.95
+color gold #dca83c rough=0.95
+color iron #8a929a rough=0.95
+color crimson #7a1c1c rough=0.95
+color green #4c7044 rough=0.95
+color wool #4a6888 rough=0.95
+color orange #d07a2c rough=0.95
+color skin #b87e54 rough=0.95
+part traveler at=0,1,0.00
+  box at=0,0.125,-0.1875 size=0.25,0.25,0.375 color=linen
+  box at=0,0.125,0.0625 size=0.25,0.25,0.125 color=cream
+  box at=0,0.125,0.15625 size=0.25,0.25,0.0625 color=skin
+  box at=0,0.125,0.28125 size=0.25,0.25,0.1875 color=skin
+part roman at=0,1,0.45
+  box at=0,0.125,-0.1875 size=0.25,0.25,0.375 color=skin
+  box at=0,0.125,0.0625 size=0.25,0.25,0.125 color=skin
+  box at=0,0.125,0.15625 size=0.25,0.25,0.0625 color=skin
+  box at=0,0.125,0.28125 size=0.25,0.25,0.1875 color=skin
+part celtic at=0,1,0.90
+  box at=0,0.125,-0.1875 size=0.25,0.25,0.375 color=green
+  box at=0,0.125,0.0625 size=0.25,0.25,0.125 color=gold
+  box at=0,0.125,0.15625 size=0.25,0.25,0.0625 color=orange
+  box at=0,0.125,0.28125 size=0.25,0.25,0.1875 color=skin
+part inca at=0,1,1.35
+  box at=0,0.125,-0.1875 size=0.25,0.25,0.375 color=skin
+  box at=0,0.125,0.0625 size=0.25,0.25,0.125 color=gold
+  box at=0,0.125,0.15625 size=0.25,0.25,0.0625 color=skin
+  box at=0,0.125,0.28125 size=0.25,0.25,0.1875 color=skin
+part egyptian at=0,1,1.80
+  box at=0,0.125,-0.1875 size=0.25,0.25,0.375 color=skin
+  box at=0,0.125,0.0625 size=0.25,0.25,0.125 color=skin
+  box at=0,0.125,0.15625 size=0.25,0.25,0.0625 color=skin
+  box at=0,0.125,0.28125 size=0.25,0.25,0.1875 color=skin
+part norse at=0,1,2.25
+  box at=0,0.125,-0.1875 size=0.25,0.25,0.375 color=wool
+  box at=0,0.125,0.0625 size=0.25,0.25,0.125 color=leather
+  box at=0,0.125,0.15625 size=0.25,0.25,0.0625 color=iron
+  box at=0,0.125,0.28125 size=0.25,0.25,0.1875 color=skin
+part chinese at=0,1,2.70
+  box at=0,0.125,-0.1875 size=0.25,0.25,0.375 color=crimson
+  box at=0,0.125,0.0625 size=0.25,0.25,0.125 color=crimson
+  box at=0,0.125,0.15625 size=0.25,0.25,0.0625 color=gold
+  box at=0,0.125,0.28125 size=0.25,0.25,0.1875 color=skin

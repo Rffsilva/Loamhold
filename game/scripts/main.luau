@@ -49,7 +49,7 @@ local lands = require("lands")
 local volcano = require("volcano")
 local worlds = require("worlds")
 local steps = require("steps")
-local heroes = require("heroes")
+local people = require("people")
 local title = require("title")
 local aiming = require("aim")
 local dev = require("dev")
@@ -86,6 +86,7 @@ local SLOTS = 41
 -- After those come the things worn for the place one goes to (utility.luau). They are saved by themselves.
 local BOOK = 60 -- recipes there is room for beside the bag; the stations show all
 crafting.slots(BAG, WORN, SLOTS)
+people.SLOT = SLOTS + utility.SLOTS + 1 -- the clothes (people.luau), saved by themselves as well
 -- Tab takes the tool out and puts it away, and so does G, which the screens said while Cubiq 0.18 lost every key after Tab.
 -- X and Z are the things worn in the utility slots.
 local KEYS = { primary = "MouseLeft", key0 = { "R", "0" }, own_menu = true, dive = { dodge.KEY, "Ctrl" }, controls = { dev = "F3", tool = { "Tab", "G" }, suit = "F", trees = "T", class = "V", map = "M", animals = "H", dodge = dodge.KEY } }
@@ -105,7 +106,7 @@ local state = {}
 local function st(p)
     local s = state[p]
     if not s then
-        s = { inv = {}, grid = {}, keys = {}, sel = 1, food = 100, air = 100, next_hit = 0 }
+        s = { inv = {}, hide = {}, grid = {}, keys = {}, sel = 1, food = 100, air = 100, next_hit = 0 }
         state[p] = s
     end
     return s
@@ -252,7 +253,7 @@ local function show_hand(p)
     explorer.wield(p, if load then nil else id)
     local shape = combat.shape(p)
     local paws = shape and shape.arm or nil
-    local arm = paws or combat.of(p).arm or game.prop(p, "arm") or "arm_wayfarer"
+    local arm = paws or combat.of(p).arm or people.arm(p)
     local it2 = chosen(p)
     local pick = if it2 then it2.id else ""
     local look = school.look(p, id)
@@ -290,13 +291,17 @@ local function show_hand(p)
     -- what everyone else sees: the item in the hand, the armour worn
     local animal = false
     for _, b in combat.of(p).buffs do
-        animal = animal or (b.rig ~= nil and not heroes.is_person(b.rig))
+        animal = animal or (b.rig ~= nil and not people.is_person(b.rig))
     end
     local inv = s.inv
-    local function id_at(i)
-        return if inv[i] then inv[i].id else nil
+    local function piece(i) -- a piece of armour that is set to be hidden protects all the same
+        return if inv[BAG + i] and not s.hide[i] then inv[BAG + i].id else nil
     end
-    gear.show(p, if it then look else nil, { id_at(BAG + 1), id_at(BAG + 2), id_at(BAG + 3), id_at(BAG + 4) }, animal, suits.of(p) ~= nil, load, utility.worn(p), utility.gliding(p))
+    local e = game.entity(p)
+    local own = if e and e.rig == "player" then people.head(people.look(p), piece(1), false, piece(2)) else nil
+    local shown = { piece(1), piece(2), piece(3), piece(4) }
+    people.cover(p, shown)
+    gear.show(p, if it then look else nil, shown, animal, suits.of(p) ~= nil, load, utility.worn(p), utility.gliding(p), own)
 end
 
 local affords, equip, take_out -- below
@@ -318,6 +323,7 @@ local function refresh(p)
         game.ui_set(p, "w" .. i, view or { tip = "Nothing worn here\nPut on something from one of the lands: a hook, a lantern, a parachute ..." })
         game.ui_set(p, "wk" .. i, view and utility.KEYS[i] or nil)
     end
+    people.show_slots(p, s)
     game.ui_set(p, "things", if tool_out(p) then nil else true)
     show_hand(p)
     game.ui_set(p, "armor", if s.menu ~= "bag" then (armour_cut(p) > 0 and math.round(armour_cut(p) * 100) or nil) else nil)
@@ -336,7 +342,7 @@ local function refresh(p)
         end
         for i = 1, 4 do
             local a = s.inv[BAG + i]
-            game.ui_set(p, "a" .. i, if a then bag.view(a) else { icon = "i_ui_" .. items.PARTS[i], tip = "Put a " .. ({ "helmet", "chestplate", "pair of leggings", "pair of boots" })[i] .. " here" })
+            game.ui_set(p, "a" .. i, if a then people.piece_view(s, i, a) else { icon = "i_ui_" .. items.PARTS[i], tip = "Put a " .. ({ "helmet", "chestplate", "pair of leggings", "pair of boots" })[i] .. " here" })
         end
         local cut = armour_cut(p)
         local does = combat.of(p).armour
@@ -456,6 +462,44 @@ local function give(p, id, n, left)
         end
     end
     refresh(p)
+end
+
+-- What one looks like (people.luau): the clothes in their slot, and which pieces of armour show.
+function people.changed(p, s)
+    local it = s.inv[people.SLOT]
+    people.wear(p, it and I[it.id].outfit)
+end
+
+function people.show_slots(p, s)
+    game.ui_set(p, "o1", bag.view(s.inv[people.SLOT]) or { tip = "Your traveler's clothes\nClothes from the lands go here: they show wherever no armor does" })
+    for i = 1, 4 do
+        game.ui_set(p, "ah" .. i, if s.inv[BAG + i] and s.hide[i] then "hidden" else nil)
+    end
+end
+
+function people.piece_view(s, i, it)
+    local view = bag.view(it)
+    view.tip ..= if s.hide[i] then "\nHidden: it still protects you. Right click shows it" else "\nRight click hides it from view"
+    return view
+end
+
+function people.hide(p, s, i)
+    s.hide[i] = not s.hide[i] or nil
+    local text = ""
+    for k = 1, 4 do
+        text ..= if s.hide[k] then "1" else "0"
+    end
+    saves.set_data(p, "hide", text)
+    sound.to(p, "equip", 0.3)
+end
+
+function people.come_in(p, s, look)
+    s.inv[people.SLOT] = bag.decode(saves.data(p, "outfit"))[1]
+    for i = 1, 4 do
+        s.hide[i] = string.sub(saves.data(p, "hide") or "", i, i) == "1" or nil
+    end
+    local it = s.inv[people.SLOT]
+    people.be(p, people.read(look), it and I[it.id].outfit)
 end
 
 -- Put a utility thing in a free slot of its own. False when there is none, or one like it is worn.
@@ -1534,6 +1578,11 @@ local function click_slot(p, id, right, shift)
                 local at = table.find(utility.worn(p), item)
                 return I[item].utility == true and (at == nil or at == n)
             end
+        elseif kind == "o" then
+            i = people.SLOT
+            accepts = function(item)
+                return I[item].outfit ~= nil
+            end
         elseif kind == "g" then
             slots = s.grid
         elseif kind == "c" and s.chest then
@@ -1546,13 +1595,15 @@ local function click_slot(p, id, right, shift)
         elseif kind ~= "s" then
             return
         end
-        if shift and slots[i] then
+        if kind == "a" and right and not s.cur and slots[i] then
+            people.hide(p, s, n)
+        elseif shift and slots[i] then
             -- send the stack to the other side
             local stack = slots[i]
             slots[i] = nil
             local rest
             local part = I[stack.id].part
-            if slots ~= s.inv or kind == "a" or kind == "t" or kind == "w" then
+            if slots ~= s.inv or kind == "a" or kind == "t" or kind == "w" or kind == "o" then
                 rest = bag.put(s.inv, 1, BAG, stack)
             elseif s.chest then
                 rest = bag.put(s.chest, 1, 27, stack)
@@ -1566,6 +1617,8 @@ local function click_slot(p, id, right, shift)
                 s.inv[TOOL] = stack
             elseif I[stack.id].utility and utility.put_on(p, stack) then
                 rest = nil
+            elseif I[stack.id].outfit and not s.inv[people.SLOT] then
+                s.inv[people.SLOT] = stack
             elseif i <= 9 then
                 rest = bag.put(s.inv, 10, BAG, stack)
             else
@@ -1583,6 +1636,7 @@ local function click_slot(p, id, right, shift)
             s.cur = bag.click(slots, i, s.cur, right, accepts)
         end
         utility.changed(p)
+        people.changed(p, s)
         if kind == "kout" then
             flag(p, "smelted")
         end
@@ -3494,6 +3548,14 @@ local function use(p, aim, eye, again)
         sound.to(p, "equip", 0.4)
         hint(p, d.label .. " on.", 2)
         refresh(p)
+    elseif d.outfit then
+        -- clothes: those worn until now come to the hand
+        s.inv[people.SLOT], s.inv[s.sel] = it, s.inv[people.SLOT]
+        s.dirty = true
+        people.changed(p, s)
+        sound.to(p, "equip", 0.4)
+        hint(p, d.label .. " on.", 2)
+        refresh(p)
     elseif d.utility then
         -- worn, in place of the first when all slots are full
         s.inv[s.sel] = nil
@@ -4151,7 +4213,7 @@ kit.on("death", function(id)
     -- equipped (the tool, the armour) stays on its player, and so does a pick, sword or the like chosen on the bar.
     local lost, carried, worn = s.satchel_text ~= nil, {}, {}
     for i = BAG + 1, SLOTS do
-        worn[i - BAG] = s.inv[i]
+        worn[i - BAG] = if s.hide[i - BAG] then nil else s.inv[i]
     end
     for i = 1, BAG do
         local it = s.inv[i]
@@ -4996,10 +5058,7 @@ local function enter_arena(p, hero)
     state[p] = nil
     local s = st(p)
     s.restoring, s.menu = true, "title"
-    local who = heroes.BY_ID[hero] or heroes.LIST[1]
-    game.set_prop(p, "own_rig", who.rig)
-    game.set_prop(p, "arm", who.arm)
-    game.rig(p, who.rig)
+    people.be(p, people.read(hero), people.USUAL)
     game.set_time_of_day(10.5, 0)
     set_rain(0)
     trees.enter(p)
@@ -5046,12 +5105,9 @@ function enter_world(p, hero, first)
     local start, starts_over
     local been = saves.data(p, "started") == 3
     local function ready()
-        local who = heroes.BY_ID[hero] or heroes.LIST[1]
         saves.show_log(p)
-        game.set_prop(p, "own_rig", who.rig) -- not "body": the engine reads that as the physics of a thing
-        game.set_prop(p, "arm", who.arm)
-        game.rig(p, who.rig)
         s.inv, s.dirty = {}, nil
+        people.come_in(p, s, hero)
         s.food = saves.data(p, "food") or 100
         if been then
             local text = (saves.data(p, "bag1") or string.rep("0", 100)) .. (saves.data(p, "bag2") or "")
@@ -5084,7 +5140,7 @@ function enter_world(p, hero, first)
             end
         else
             bag.put(s.inv, 1, BAG, bag.new("berries", 3))
-            for _, g in who.gift or {} do
+            for _, g in people.GIFT do
                 bag.put(s.inv, 1, BAG, bag.new(g[1], g[2]))
             end
             s.dirty = true
@@ -5260,6 +5316,7 @@ function save(p)
             worn[i] = all[SLOTS + i]
         end
         saves.set_data(p, "worn", bag.encode(worn, utility.SLOTS))
+        saves.set_data(p, "outfit", bag.encode({ all[people.SLOT] }, 1))
     end
     trees.save(p)
     map.save(p)
@@ -5313,6 +5370,7 @@ function leave_world(p)
     end
     gear.show(p, nil, {}, true, false)
     gear.forget(p)
+    people.forget(p)
     moves.forget(p)
     if s then
         if s.lamp then
@@ -5442,7 +5500,7 @@ worlds.setup({
     end,
 })
 title.setup({
-    worlds = worlds.list, lands = lands.LIST, hards = lands.HARDS, heroes = heroes.LIST,
+    worlds = worlds.list, lands = lands.LIST, hards = lands.HARDS, people = people,
     classes = arena.classes, roles = arena.ROLES, role = arena.role, set_role = arena.set_role, practising = arena.on, can_practise = worlds.can_practise,
     practise = function(p)
         return worlds.practise(p, arena.AT)

@@ -1,0 +1,24 @@
+format = 1
+model = "677267de8a3107c9b907947f35f67413"
+size = [
+    5,
+    5,
+    5,
+]
+solid = 51
+description = "part of the model pe_head_3m"
+source = "part of assets/clay/pe_head_3m.clay"
+created = "2026-12-30T16:31:41Z"
+materials = [[
+    3619,
+    51,
+]]
+
+[fine]
+model = "ac5f6ea35a29ee9451a27ce771e4b012"
+size = [
+    33,
+    38,
+    33,
+]
+detail = 8

@@ -1,0 +1,50 @@
+model pe_inca_m1 "a man in inca clothes, build 1"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color cream #f4eee0 rough=0.95
+color sole #1e1612 rough=0.95
+color gold #dca83c rough=0.95
+color red #a8301e rough=0.95
+color turquoise #3aa098 rough=0.95
+color black #26242a rough=0.95
+part hips at=0,0.82,0
+  box at=0,0.06,0 size=0.211,0.21,0.33 round=0.06 color=red
+  box at=0,-0.015,0 size=0.270,0.350,0.396 top=0.93 round=0.03 color=red
+  paint box at=0,-0.165,0 size=1,0.05,1 color=gold only=red
+  paint box at=0,-0.12,0 size=1,0.025,1 color=black only=red
+part belly on hips at=0,0.16,0
+  box at=0,0.09,0 size=0.204,0.25,0.33 round=0.07 color=red
+  paint box at=0,0.07,0 size=1,0.11,1 color=black only=red
+  paint box at=0,0.046000000000000006,-0.200 size=1,0.04,0.034 color=gold only=black
+  paint box at=0,0.094,-0.150 size=1,0.04,0.034 color=cream only=black
+  paint box at=0,0.046000000000000006,-0.100 size=1,0.04,0.034 color=gold only=black
+  paint box at=0,0.094,-0.050 size=1,0.04,0.034 color=cream only=black
+  paint box at=0,0.046000000000000006,0.000 size=1,0.04,0.034 color=gold only=black
+  paint box at=0,0.094,0.050 size=1,0.04,0.034 color=cream only=black
+  paint box at=0,0.046000000000000006,0.100 size=1,0.04,0.034 color=gold only=black
+  paint box at=0,0.094,0.150 size=1,0.04,0.034 color=cream only=black
+  paint box at=0,0.046000000000000006,0.200 size=1,0.04,0.034 color=gold only=black
+part torso on belly at=0,0.17,0
+  box at=0,0.12,0 size=0.215,0.3,0.38 round=0.08 color=red
+  box at=0.0,0.225,0 size=0.245,0.09,0.327 round=0.04 color=gold
+  paint box at=0,0.2,0 size=1,0.022,1 color=turquoise only=gold
+  box at=-0.136,0.03,0 size=0.05,0.44,0.360 round=0.02 color=turquoise
+  paint box at=-0.2,-0.11,0 size=0.2,0.03,1 color=gold only=turquoise
+  paint box at=-0.2,0.0,0 size=0.2,0.02,1 color=red only=turquoise
+  ball at=0.128,0.19,0 size=0.04,0.075,0.075 color=gold
+part arm on torso at=0,0.22,0.28 pair
+  ball at=0,0.016,-0.048 size=0.170,0.154,0.170 color=red
+  tube 0,0.02,-0.048 0,-0.1,-0.029 r=0.078,0.086 flat color=red
+  cyl at=0,-0.092,-0.029 r=0.090 height=0.022 color=gold
+  cyl at=0,-0.21,0 r=0.066 height=0.03 color=gold
+part elbow on arm at=0,-0.25,0
+part hand on elbow at=0,-0.202,0
+part leg on hips at=0,0,0.1 pair
+  tube 0,0.02,0 0,-0.27,0 r=0.082,0.094 flat color=red
+  cyl at=0,-0.26,0 r=0.098 height=0.03 color=gold
+  cyl at=0,-0.365,0 r=0.073 height=0.03 color=red
+part knee on leg at=0,-0.394,0
+part foot on knee at=0,-0.326,0
+  box at=0.04,-0.083,0 size=0.275,0.028,0.158 color=sole
+  tube 0.09,-0.07,-0.08 0.075,0.028,0 0.09,-0.07,0.08 r=0.016 color=gold
+  tube 0.0,-0.07,-0.078 0.0,0.035,0 0.0,-0.07,0.078 r=0.016 color=gold
+  cyl at=0,0.05,0 r=0.068 height=0.03 color=red
