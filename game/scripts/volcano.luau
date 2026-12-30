@@ -195,6 +195,104 @@ game.every(1.3, function()
     end
 end)
 
+---------------------------------------------------------------- shrines
+-- A small roof by the way with a cloth in it that is washed in fire, for whoever comes to take it.
+-- One at most in each square of WAY metres, always in the same place. Taken is taken: the land
+-- remembers the cloth's own cell, and the rest is put up again around it.
+
+local WAY = 110
+local shrined = {}
+M.shrines = {} -- { pos }
+
+local SHRINE = { -- across, up, forward (it opens to the front), what
+    { 0, 0, -1, "city_blocks" }, { 0, 0, 0, "city_blocks" }, { 0, 1, -1, "city_plaster" }, { 0, 2, -1, "city_plaster" },
+}
+for a = -2, 2 do
+    for f = -2, 1 do
+        table.insert(SHRINE, { a, 3, f, "jade_tile" })
+        if math.abs(a) < 2 then
+            table.insert(SHRINE, { a, -1, f, "city_blocks" })
+        end
+    end
+end
+for _, a in { -1, 1 } do
+    for up = 0, 2 do
+        table.insert(SHRINE, { a, up, -1, "red_lacquer" })
+    end
+    table.insert(SHRINE, { 2 * a, 2, 1, "paper_lamp" })
+    table.insert(SHRINE, { 2 * a, 4, 1, "jade_tile" })
+    table.insert(SHRINE, { 2 * a, 4, -2, "jade_tile" })
+end
+for a = -1, 1 do
+    table.insert(SHRINE, { a, 4, -1, "jade_tile" })
+end
+table.insert(SHRINE, { 0, 5, -1, "city_gold" })
+
+local function shrine(si, sk)
+    for k = 1, 14 do
+        local x = math.floor((si + 0.1 + 0.8 * hash(si, sk, 50 + k)) * WAY)
+        local z = math.floor((sk + 0.1 + 0.8 * hash(si, sk, 80 + k)) * WAY)
+        local y, fits = open(x, z), true
+        for dx = -2, 2 do
+            for dz = -2, 2 do
+                local h = y and open(x + dx, z + dz)
+                fits = fits and h ~= nil and math.abs(h - y) <= 1
+            end
+        end
+        if y and (fits or land.changed(x, y + 1, z)) then
+            local turn = math.floor(hash(si, sk, 70) * 4)
+            for _, c in SHRINE do
+                local a, f = c[1], c[3]
+                for _ = 1, turn do
+                    a, f = -f, a
+                end
+                if not land.changed(x + a, y + c[2], z + f) then
+                    land.box({ x = x + a, y = y + c[2], z = z + f }, { x = x + a + 1, y = y + c[2] + 1, z = z + f + 1 }, c[4])
+                end
+            end
+            if not land.changed(x, y + 1, z) then
+                land.set(nil, "hung_cloth", x, y + 1, z, turn, true)
+            end
+            table.insert(M.shrines, { pos = { x = x + 0.5, y = y, z = z + 0.5 }, turn = turn })
+            return
+        end
+    end
+end
+
+game.every(0.7, function()
+    if not M.on or land.waiting() > 0 then
+        return
+    end
+    for _, q in kit.players() do
+        if not host.playing(q.id) then
+            continue
+        end
+        local si, sk = math.floor(q.pos.x / WAY), math.floor(q.pos.z / WAY)
+        for di = -1, 1 do
+            for dk = -1, 1 do
+                local key = (si + di) .. "," .. (sk + dk)
+                if not shrined[key] then
+                    -- the lava first, or a shrine would stand in its way
+                    local mx, mz = (si + di) * WAY, (sk + dk) * WAY
+                    local all = true
+                    for x = mx, mx + WAY, CELL do
+                        for z = mz, mz + WAY, CELL do
+                            all = all and laid[math.floor(x / CELL) .. "," .. math.floor(z / CELL)] == true
+                        end
+                    end
+                    if all then
+                        shrined[key] = true
+                        if hash(si + di, sk + dk, 51) < 0.85 then
+                            shrine(si + di, sk + dk)
+                        end
+                        return
+                    end
+                end
+            end
+        end
+    end
+end)
+
 ---------------------------------------------------------------- guardian lions
 
 local LION = { sees = 9, warn = 1.6, rest = 4.5, wide = 2.4, harm = 24 }
@@ -332,7 +430,7 @@ local function build_pagoda(i, at)
     box(-6, -2, -6, 7, 0, 7, "city_blocks")
     box(-1, -2, 6, 2, 0, 9, "city_blocks")
     -- steps down to the land around
-    for k = 1, 8 do
+    for k = 1, 14 do
         box(-1, -k - 1, 9 + k, 2, -k, 10 + k, "city_blocks")
         box(-1, -k, 9 + k, 2, -k + 4, 10 + k, nil)
     end
@@ -404,6 +502,9 @@ local SAYS = {
     "The fan of palm leaf puts out any fire. He keeps it. Beat him, and it is yours: whoever holds it walks on lava.",
     "The lions at the gates only wake for strangers. Watch the circle on the ground, step out of it, and walk by while they get their breath back.",
     "Red stone in the black rock is cinnabar. A kiln turns it into crystal, and planks painted with it make a fine red wall.",
+    "Yellow crust on the rock? Sulfur. It stinks, and it makes a fine bang. No bang without it, in any land.",
+    "The monks grew tea on these slopes. Drink it before a fight: a clear head and quick feet. The seeds will grow at your place too.",
+    "In the shrines by the road hangs a cloth they wash in fire. Nobody comes to pray any more, so take it.",
     "There is a chest at the top of this tower. I looked. It has no peaches in it, so you can have it.",
 }
 local heard = {}

@@ -147,6 +147,9 @@ refined into one that everything uses:
 | Desert | Tar | Tarred planks | Carbon (kiln) |
 | Snow | Ice crystal | Ice bricks | Crystal (kiln) |
 | Volcano | Cinnabar | Red planks, fireworks | Crystal (kiln) |
+| Volcano | Sulfur | Every explosive: blast kegs, breach charges, fireworks | |
+| Volcano | Tea | Seeds for your own field | Rock tea (kiln) |
+| Volcano | Fire-washed cloth | Fire does not burn it | |
 
 Copper lies in the rock under every land and is the first metal. Iron and carbon make steel, for the best things.
 
@@ -532,7 +535,8 @@ The top right of the screen points to the nearest one you have not freed.
 | New thing | Made of |
 |---|---|
 | Wrecker's maul | 5 ingots, 2 sticks |
-| Breach charge (2) | 4 coal, 3 gloom, 1 sand, 1 ingot |
+| Breach charge (2) | 4 coal, 3 sulfur, 1 gloom, 1 ingot |
+| Blast keg | 4 sulfur, 4 sand, 1 coal |
 
 ## The volcano
 
@@ -546,7 +550,15 @@ it from burning you.
 - **Stone lions** guard the pagodas, the lair and the gates of Lanternfall. They open their eyes, a
   circle shows on the ground, and then they spit fire at it. Step out, or get past: they only look ahead.
   They let you by once you beat the boss, and those of Lanternfall once you freed it.
-- **Fireworks** (cinnabar, or a gift of the Monkey King): right click sends one up, and the dead of a
+- **Sulfur** is what you mine here: a yellow crust on black rock. No keg, breach charge or firework is
+  made without it, in any land.
+- **Tea** is what you farm: wild bushes with white flowers stand on the ash. Each gives leaves and a seed.
+  Plant the seed on tilled soil anywhere; once you have picked a grown bush it stays and grows again. Leaves
+  roasted in a kiln make **rock tea**: for three minutes your skills are ready 15% sooner, you are 10%
+  faster, and running makes you no hungrier.
+- **Fire-washed cloth** is what you take: it hangs in small shrines with green roofs and lamps, and two
+  more lie in the pagodas' chests. Press E on it. Each shrine has one.
+- **Fireworks** (cinnabar and sulfur, or a gift of the Monkey King): right click sends one up, and the dead of a
   city go and look where it bursts.
 - The **Palm-leaf Fan**, his trophy, blows back whatever stands before you.
 

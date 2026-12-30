@@ -1,0 +1,9 @@
+model i_sulfur "a lump of sulfur, yellow needles on dark stone"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color a #dfe02c
+color b #b3b01a
+color c #34323a
+ball at=0,0.14,0 size=0.6,0.28,0.5 sides=6 color=c
+box at=0,0.4,0 size=0.2,0.5,0.2 top=0.3 color=a
+box at=0.17,0.3,0.06 size=0.17,0.34,0.17 top=0.3 color=b
+box at=-0.18,0.3,0.05 size=0.18,0.36,0.18 top=0.3 color=a

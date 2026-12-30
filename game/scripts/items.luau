@@ -28,6 +28,7 @@ M.ORDER = {
     "bonehide_helmet", "bonehide_plate", "bonehide_legs", "bonehide_boots",
     "cinnabar", "red_planks", "palm_fan", "fireworks",
     "detector", "field_map",
+    "sulfur", "tea_leaves", "tea_seeds", "rock_tea", "fire_cloth",
     "grapple", "belt_lantern", "parachute", "silver_necklace", "sand_veil", "smoke_pot", "fire_scarf",
 }
 
@@ -59,7 +60,7 @@ item("lantern", "Lantern", "Keeps creatures of the night away")
 item("slab", "Plank slab", "Half a block: no need to jump")
 item("stairs", "Plank stairs")
 item("house_map", "House map", "Put it up in a house. Right click it: everyone can draw on it what\nthey found, and see what the others did", { max = 1 })
-item("keg", "Blast keg", "Right click it to light it, then run", { max = 16 })
+item("keg", "Blast keg", "Packed with sulfur. Right click it to light it, then run", { max = 16 })
 item("heartstone", "Heartstone", "Wakes the Warden. Be ready", { max = 1 })
 -- What each land has of its own, and what it becomes: a few things that every recipe can use.
 item("raw_copper", "Raw copper", "Smelt it in a kiln")
@@ -74,6 +75,11 @@ item("obsidian", "Obsidian", "Black glass from the mountains. Takes a stone pick
 item("tar", "Tar", "From black pools in the desert. Darkens planks, or becomes carbon in a kiln")
 item("ice_crystal", "Ice crystal", "From the snowfields. Bricks of ice, or crystal in a kiln")
 item("cinnabar", "Cinnabar", "Red stone from the volcano. Paints planks, or becomes crystal in a kiln")
+item("sulfur", "Sulfur", "Yellow crust from the volcano. Every explosive needs it:\nblast kegs, breach charges and fireworks")
+item("tea_leaves", "Rock tea leaves", "From the bushes on the volcano's slopes. Roast them in a kiln for rock tea")
+item("tea_seeds", "Tea seeds", "Plant them on tilled soil. The bush stays when you pick it")
+item("rock_tea", "Rock tea", "Three minutes of a clear head and light feet: skills ready 15% sooner,\n10% faster, and running makes you no hungrier. Hold right click to drink", { food = 5, max = 16, brew = true })
+item("fire_cloth", "Fire-washed cloth", "From the shrines of the volcano. Fire does not burn it: it only makes it clean")
 item("forge", "Forge", "Right click it to work metal: tools, metal armour, the better weapons")
 item("loom", "Loom", "Right click it to weave cloth, and to make cloth and leather armour")
 item("thatch", "Thatch", "Roofs of the plains")
@@ -303,12 +309,30 @@ M.BLOCKS = {
     { "lava", hard = 3, tool = "shovel" },
     { "cinnabar_rock", model = "b_cinnabar", hard = 2.6, tool = "pick", tier = 1, drop = "cinnabar", xp = 4 },
     { "red_planks", model = "i_red_planks", hard = 2.2, tool = "axe" },
+    { "sulfur_rock", model = "b_sulfur", hard = 2.2, tool = "pick", tier = 1, drop = "sulfur", xp = 4 },
+    { "wild_tea", model = "b_tea", hard = 0.4, drop = "tea_leaves", also = "tea_seeds", xp = 3 },
+    { "tea1", model = "b_tea1", hard = 0.05 }, { "tea2", model = "b_tea2", hard = 1.5 },
+    { "tea3", model = "b_tea3", hard = 1.5 }, { "tea4", model = "b_tea4", hard = 0.2 },
+    { "hung_cloth", model = "b_hung_cloth", hard = 0.3, use = true, drop = "fire_cloth", xp = 6 },
 }
 M.B = {}
 for i, b in M.BLOCKS do
     b.name, b.number = b[1], i
     b.drop = b.drop or (I[b.name] and b.name)
     M.B[b.name] = b
+end
+
+-- What grows on tilled soil: the seed, the blocks it is one after the other (name1 to name4), what the
+-- last one gives (least and most), and `stays`: picked, it goes back to that stage and grows again.
+M.CROPS = {
+    seeds = { name = "crop", gives = "wheat", least = 1, most = 2 },
+    tea_seeds = { name = "tea", gives = "tea_leaves", least = 2, most = 3, stays = 2 },
+}
+M.CROP = {} -- block -> { seed, stage, ripe, of }
+for seed, c in M.CROPS do
+    for stage = 1, 4 do
+        M.CROP[c.name .. stage] = { seed = seed, stage = stage, ripe = stage == 4, of = c }
+    end
 end
 
 -- The world's own ground, told by its material.
@@ -330,7 +354,7 @@ end
 -- and what its maker needs to have earned in the crafter's tree.
 local L = { p = "planks", s = "stone", o = "log", t = "stick", c = "coal", i = "ingot", m = "starstone", h = "hide", w = "wool", g = "glowshard",
     f = "feather", d = "gloom", a = "sand", e = "wheat", b = "berries",
-    v = "wood_mace", k = "copper", l = "flax", r = "amber", n = "obsidian", q = "tar", j = "ice_crystal", u = "cinnabar" }
+    v = "wood_mace", k = "copper", l = "flax", r = "amber", n = "obsidian", q = "tar", j = "ice_crystal", u = "cinnabar", y = "sulfur" }
 M.RECIPES = {}
 local function recipe(out, n, ...)
     local rows, cost, cells, wide = { ... }, {}, {}, 0
@@ -375,8 +399,8 @@ recipe("bread", 1, "eee")
 recipe("hoe", 1, "ss", " t", " t")
 recipe("bow", 1, " th", "t h", " th")
 recipe("arrow", 4, "s", "t", "f")
-recipe("keg", 1, "dad", "ada", "dad")
-recipe("breach_charge", 2, "cdc", "dad", "cic")
+recipe("keg", 1, "yay", "aca", "yay")
+recipe("breach_charge", 2, "cyc", "ydy", "cic")
 recipe("heartstone", 1, "dmd", "mim", "dmd")
 recipe("town_center", 1, "ppp", "pop", "sss")
 recipe("forge", 1, "kkk", "sss", "s s")
@@ -388,7 +412,7 @@ recipe("obsidian_brick", 4, "nn", "nn")
 recipe("tar_planks", 8, "ppp", "pqp", "ppp")
 recipe("ice_brick", 4, "jj", "jj")
 recipe("red_planks", 8, "ppp", "pup", "ppp")
-recipe("fireworks", 3, "u", "c", "t")
+recipe("fireworks", 3, "u", "y", "t")
 -- the same mace, made better and better
 recipe("wood_mace", 1, "ppp", "ppp", " t ")
 recipe("stone_mace", 1, "sss", "svs", "sss")
@@ -461,7 +485,7 @@ end
 -- A recipe is in the book once the rarest thing it takes was found. From common to rare; what is
 -- not here (a piece made better) never counts. Finding raw copper shows what the bar makes too.
 local RARE = { "planks", "stick", "log", "sand", "stone", "wheat", "berries", "coal", "wool", "feather", "flax", "cloth", "hide", "carbon",
-    "raw_copper", "copper", "raw_iron", "ingot", "bone", "amber", "tar", "ice_crystal", "obsidian", "cinnabar", "crystal", "glowshard", "gloom", "steel", "starstone", "loam_core" }
+    "raw_copper", "copper", "raw_iron", "ingot", "bone", "amber", "tar", "ice_crystal", "obsidian", "cinnabar", "crystal", "glowshard", "gloom", "sulfur", "steel", "starstone", "loam_core" }
 M.LEADS = {
     log = { "planks", "stick" }, planks = { "stick" }, flax = { "cloth" }, wool = { "cloth" }, raw_copper = { "copper" }, raw_iron = { "ingot" },
     tar = { "carbon" }, amber = { "carbon" }, ice_crystal = { "crystal" }, obsidian = { "crystal" }, cinnabar = { "crystal" }, glowshard = { "crystal" },
@@ -525,7 +549,7 @@ function M.match(grid)
     return nil
 end
 
-M.SMELT = { raw_copper = "copper", tar = "carbon", amber = "carbon", ice_crystal = "crystal", obsidian = "crystal", cinnabar = "crystal", glowshard = "crystal", raw_iron = "ingot", raw_meat = "cooked_meat", sand = "glass", stone = "brick", log = "coal" }
+M.SMELT = { raw_copper = "copper", tar = "carbon", amber = "carbon", ice_crystal = "crystal", obsidian = "crystal", cinnabar = "crystal", glowshard = "crystal", raw_iron = "ingot", raw_meat = "cooked_meat", tea_leaves = "rock_tea", sand = "glass", stone = "brick", log = "coal" }
 M.YIELD = { tar = 3, amber = 2, ice_crystal = 2, obsidian = 2, cinnabar = 2 } -- more than one from each
 M.FUEL = { coal = 40, log = 10, planks = 8, stick = 3, slab = 4, stairs = 8, workbench = 10, chest = 10 }
 M.SMELT_TIME = 5
