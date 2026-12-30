@@ -1,18 +1,220 @@
-// music_compose: calm, soft, smooth, no drums, in G
+// music_day: the old tune on real guitars, see CREDITS.md
 meant calm, soft, smooth, no drums, in G
-tempo 80
-key G major
+gain 3.5
+reverb 0.14
 loop
-reverb 0.12
-gain -6.0
-
-voice melody = bell
-voice chords = pad
-voice low = bass
-voice arp = harp
-  delay 3/16 0.25 0.2
-
-melody vol=-2: | D6! A5? B5 - . . D6 - | F#6! B5? D6 D6? . . F#6 - | G6! D6? E6 - . . G6 - | D6! A5? B5 - - - G5 - |
-chords vol=-8: | [G3 B3 D4] | [B3 D4 F#4] | [C3 E3 G3] | [G3 B3 D4] |
-arp vol=-7: | G4! B4? D5 G5? D5 B4? D5 B4? | B4! D5? F#5 B5? F#5 D5? F#5 D5? | C4! E4? G4 C5? G4 E4? G4 E4? | G4! B4? D5 G5? D5 B4? D5 B4? |
-low vol=-4: | G2! - - - - - - . | B2! - - - - - - . | C2! - - - - - - . | G2! - - - - - - . |
+length 36.0000
+take n0 = insguitarnylon-stringb-vel01finger-g4-01@0+1.98: onset; fade 0.001 0.60; level -13
+take n1 = insguitarnylon-stringb-vel01finger-b4-01@0+1.98: onset; fade 0.001 0.60; level -16.6
+take n2 = insguitarnylon-stringb-vel01finger-d5-01@0+1.67: onset; fade 0.001 0.58; level -14.8
+take n3 = insguitarnylon-stringhighe-vel01finger-g5-01@0+1.8: onset; fade 0.001 0.60; level -16.6
+take n4 = insguitarnylon-stringb-vel01finger-b4-01@0+1.98: onset; fade 0.001 0.60; level -13
+take n5 = insguitarnylon-stringb-vel01finger-d5-01@0+1.67: onset; fade 0.001 0.58; level -16.6
+take n6 = insguitarnylon-stringhighe-vel01finger-fs5-01@0+1.85: onset; fade 0.001 0.60; level -14.8
+take n7 = insguitarnylon-stringhighe-vel01finger-b5-01@0+1.67: onset; fade 0.001 0.58; level -16.6
+take n8 = insguitarnylon-stringa-vel01finger-c4-01@0+1.98: onset; fade 0.001 0.60; level -13
+take n9 = insguitarnylon-stringb-vel01finger-e4-01@0+1.98: onset; fade 0.001 0.60; level -16.6
+take n10 = insguitarnylon-stringb-vel01finger-g4-01@0+1.98: onset; fade 0.001 0.60; level -14.8
+take n11 = insguitarnylon-stringb-vel01finger-c5-01@0+1.98: onset; fade 0.001 0.60; level -16.6
+take n12 = insguitarnylon-stringa-vel01finger-g3-01@0+3.42: onset; fade 0.001 0.60; level -9
+take n13 = insguitarnylon-stringa-vel01finger-b3-01@0+3.42: onset; fade 0.001 0.60; level -9
+take n14 = insguitarnylon-stringa-vel01finger-e3-01@0+3.42: onset; fade 0.001 0.60; level -9
+take n15 = insguitarnylon-stringa-vel01finger-g3-01@0+3.6: onset; fade 0.001 0.60; level -17
+take n16 = insguitarnylon-stringa-vel01finger-b3-01@0+3.6: onset; fade 0.001 0.60; level -17
+take n17 = insguitarnylon-stringa-vel01finger-d4-01@0+3.6: onset; fade 0.001 0.60; level -17
+take n18 = insguitarnylon-stringb-vel01finger-fs4-01@0+3.6: onset; fade 0.001 0.60; level -17
+take n19 = insguitarnylon-stringa-vel01finger-c3-01@0+3.6: onset; fade 0.001 0.60; level -17
+take n20 = insguitarnylon-stringa-vel01finger-e3-01@0+3.6: onset; fade 0.001 0.60; level -17
+take n21 = insguitarsteel-stringhighe-vel02-c6-01@0+1.77: onset; fade 0.001 0.60; level -8; semi 2
+take n22 = insguitarsteel-stringhighe-vel01-a5-01@0+1.77: onset; fade 0.001 0.60; level -12.2
+take n23 = insguitarsteel-stringhighe-vel02-b5-01@0+2.15: onset; fade 0.001 0.60; level -10.1
+take n24 = insguitarsteel-stringhighe-vel02-c6-01@0+2.15: onset; fade 0.001 0.60; level -10.1; semi 2
+take n25 = insguitarsteel-stringhighe-vel02-c6-01@0+1.77: onset; fade 0.001 0.60; level -8; semi 6
+take n26 = insguitarsteel-stringhighe-vel01-b5-01@0+1.77: onset; fade 0.001 0.60; level -12.2
+take n27 = insguitarsteel-stringhighe-vel02-c6-01@0+1.77: onset; fade 0.001 0.60; level -10.1; semi 2
+take n28 = insguitarsteel-stringhighe-vel01-c6-01@0+1.77: onset; fade 0.001 0.60; level -12.2; semi 2
+take n29 = insguitarsteel-stringhighe-vel02-c6-01@0+2.15: onset; fade 0.001 0.60; level -10.1; semi 6
+take n30 = insguitarsteel-stringhighe-vel02-c6-01@0+1.77: onset; fade 0.001 0.60; level -8; semi 7
+take n31 = insguitarsteel-stringhighe-vel02-c6-01@0+2.15: onset; fade 0.001 0.60; level -10.1; semi 4
+take n32 = insguitarsteel-stringhighe-vel02-c6-01@0+2.15: onset; fade 0.001 0.60; level -10.1; semi 7
+take n33 = insguitarsteel-stringhighe-vel02-b5-01@0+2.79: onset; fade 0.001 0.60; level -10.1
+take n34 = insguitarsteel-stringb-vel02-g5-01@0+2.15: onset; fade 0.001 0.60; level -10.1
+take n35 = insguitarsteel-stringb-vel02-d5-01@0+1.77: onset; fade 0.001 0.60; level -8
+take n36 = insguitarsteel-stringb-vel01-a4-01@0+1.77: onset; fade 0.001 0.60; level -12.2
+take n37 = insguitarsteel-stringb-vel02-b4-01@0+2.15: onset; fade 0.001 0.60; level -10.1
+take n38 = insguitarsteel-stringb-vel02-d5-01@0+2.15: onset; fade 0.001 0.60; level -10.1
+take n39 = insguitarsteel-stringb-vel02-fs5-01@0+1.77: onset; fade 0.001 0.60; level -8
+take n40 = insguitarsteel-stringb-vel01-b4-01@0+1.77: onset; fade 0.001 0.60; level -12.2
+take n41 = insguitarsteel-stringb-vel02-d5-01@0+1.77: onset; fade 0.001 0.60; level -10.1
+take n42 = insguitarsteel-stringb-vel01-d5-01@0+1.77: onset; fade 0.001 0.60; level -12.2
+take n43 = insguitarsteel-stringb-vel02-fs5-01@0+2.15: onset; fade 0.001 0.60; level -10.1
+take n44 = insguitarsteel-stringb-vel02-g5-01@0+1.77: onset; fade 0.001 0.60; level -8
+take n45 = insguitarsteel-stringb-vel02-e5-01@0+2.15: onset; fade 0.001 0.60; level -10.1
+take n46 = insguitarsteel-stringb-vel02-b4-01@0+2.9: onset; fade 0.001 0.60; level -10.1
+take n47 = insguitarsteel-stringb-vel02-g4-01@0+2.15: onset; fade 0.001 0.60; level -10.1
+at 0.0000 n0 x
+at 0.0000 n12 x
+at 0.3750 n1 x
+at 0.7500 n2 x
+at 1.1250 n3 x
+at 1.5000 n2 x
+at 1.8750 n1 x
+at 2.2500 n2 x
+at 2.6250 n1 x
+at 3.0000 n13 x
+at 3.0000 n4 x
+at 3.3750 n5 x
+at 3.7500 n6 x
+at 4.1250 n7 x
+at 4.5000 n6 x
+at 4.8750 n5 x
+at 5.2500 n6 x
+at 5.6250 n5 x
+at 6.0000 n14 x
+at 6.0000 n8 x
+at 6.3750 n9 x
+at 6.7500 n10 x
+at 7.1250 n11 x
+at 7.5000 n10 x
+at 7.8750 n9 x
+at 8.2500 n10 x
+at 8.6250 n9 x
+at 9.0000 n0 x
+at 9.0000 n12 x
+at 9.3750 n1 x
+at 9.7500 n2 x
+at 10.1250 n3 x
+at 10.5000 n2 x
+at 10.8750 n1 x
+at 11.2500 n2 x
+at 11.6250 n1 x
+at 12.0000 n0 x
+at 12.0000 n12 x
+at 12.0000 n15 x
+at 12.0000 n21 x
+at 12.0187 n16 x
+at 12.0375 n17 x
+at 12.3750 n1 x
+at 12.3825 n22 x
+at 12.7500 n2 x
+at 12.7650 n23 x
+at 13.1250 n3 x
+at 13.5000 n2 x
+at 13.8750 n1 x
+at 14.2500 n2 x
+at 14.2500 n24 x
+at 14.6250 n1 x
+at 15.0000 n13 x
+at 15.0000 n16 x
+at 15.0000 n4 x
+at 15.0150 n25 x
+at 15.0187 n17 x
+at 15.0375 n18 x
+at 15.3750 n26 x
+at 15.3750 n5 x
+at 15.7500 n6 x
+at 15.7575 n27 x
+at 16.1250 n7 x
+at 16.1400 n28 x
+at 16.5000 n6 x
+at 16.8750 n5 x
+at 17.2500 n6 x
+at 17.2650 n29 x
+at 17.6250 n5 x
+at 18.0000 n14 x
+at 18.0000 n19 x
+at 18.0000 n8 x
+at 18.0075 n30 x
+at 18.0187 n20 x
+at 18.0375 n15 x
+at 18.3750 n9 x
+at 18.3900 n28 x
+at 18.7500 n10 x
+at 18.7500 n31 x
+at 19.1250 n11 x
+at 19.5000 n10 x
+at 19.8750 n9 x
+at 20.2500 n10 x
+at 20.2575 n32 x
+at 20.6250 n9 x
+at 21.0000 n0 x
+at 21.0000 n12 x
+at 21.0000 n15 x
+at 21.0000 n21 x
+at 21.0187 n16 x
+at 21.0375 n17 x
+at 21.3750 n1 x
+at 21.3825 n22 x
+at 21.7500 n2 x
+at 21.7650 n33 x
+at 22.1250 n3 x
+at 22.5000 n2 x
+at 22.8750 n1 x
+at 23.2500 n2 x
+at 23.2500 n34 x
+at 23.6250 n1 x
+at 24.0000 n0 x
+at 24.0000 n12 x
+at 24.0000 n15 x
+at 24.0000 n35 x
+at 24.0187 n16 x
+at 24.0375 n17 x
+at 24.3750 n1 x
+at 24.3825 n36 x
+at 24.7500 n2 x
+at 24.7650 n37 x
+at 25.1250 n3 x
+at 25.5000 n2 x
+at 25.8750 n1 x
+at 26.2500 n2 x
+at 26.2500 n38 x
+at 26.6250 n1 x
+at 27.0000 n13 x
+at 27.0000 n16 x
+at 27.0000 n4 x
+at 27.0150 n39 x
+at 27.0187 n17 x
+at 27.0375 n18 x
+at 27.3750 n40 x
+at 27.3750 n5 x
+at 27.7500 n6 x
+at 27.7575 n41 x
+at 28.1250 n7 x
+at 28.1400 n42 x
+at 28.5000 n6 x
+at 28.8750 n5 x
+at 29.2500 n6 x
+at 29.2650 n43 x
+at 29.6250 n5 x
+at 30.0000 n14 x
+at 30.0000 n19 x
+at 30.0000 n8 x
+at 30.0075 n44 x
+at 30.0187 n20 x
+at 30.0375 n15 x
+at 30.3750 n9 x
+at 30.3900 n42 x
+at 30.7500 n10 x
+at 30.7500 n45 x
+at 31.1250 n11 x
+at 31.5000 n10 x
+at 31.8750 n9 x
+at 32.2500 n10 x
+at 32.2575 n34 x
+at 32.6250 n9 x
+at 33.0000 n0 x
+at 33.0000 n12 x
+at 33.0000 n15 x
+at 33.0000 n35 x
+at 33.0187 n16 x
+at 33.0375 n17 x
+at 33.3750 n1 x
+at 33.3825 n36 x
+at 33.7500 n2 x
+at 33.7650 n46 x
+at 34.1250 n3 x
+at 34.5000 n2 x
+at 34.8750 n1 x
+at 35.2500 n2 x
+at 35.2500 n47 x
+at 35.6250 n1 x

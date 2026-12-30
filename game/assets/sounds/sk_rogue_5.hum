@@ -1,46 +1,17 @@
+// sk_rogue_5: made from real recordings, see CREDITS.md
 meant storm of knives len=0.35-1.2 noise=0.5-1
-gain 6.0
-voice v154
-  osc pink lp=5200
-  filter bp cut=900 res=0.35 env=1.2 a=0.068 d=0.082
-  amp 0.068 0.082 0 0.08
-  level 2.0
-voice v155
-  osc pink lp=5200
-  filter bp cut=1050 res=0.35 env=1.2 a=0.068 d=0.082
-  amp 0.068 0.082 0 0.08
-  level 2.0
-voice v156
-  osc pink lp=5200
-  filter bp cut=1200 res=0.35 env=1.2 a=0.068 d=0.082
-  amp 0.068 0.082 0 0.08
-  level 2.0
-voice v157
-  osc pink lp=5200
-  filter bp cut=900 res=0.35 env=1.2 a=0.068 d=0.082
-  amp 0.068 0.082 0 0.08
-  level 2.0
-voice v158
-  osc pink lp=5200
-  filter bp cut=1050 res=0.35 env=1.2 a=0.068 d=0.082
-  amp 0.068 0.082 0 0.08
-  level 2.0
-voice v159
-  osc pink lp=5200
-  filter bp cut=1200 res=0.35 env=1.2 a=0.068 d=0.082
-  amp 0.068 0.082 0 0.08
-  level 2.0
-voice v160
-  osc sine fm=2.76:3 fmdecay=0.080 hp=900
-  osc sine semi=7 cents=30 level=0.4 fm=1.41:2 fmdecay=0.048
-  amp 0.004 0.16 0 0.064
-  level -16.0
-at 0.000 v154 x 0.150
-at 0.055 v155 x 0.150
-at 0.110 v156 x 0.150
-at 0.165 v157 x 0.150
-at 0.220 v158 x 0.150
-at 0.275 v159 x 0.150
-at 0.110 v160 D6 0.16
-at 0.220 v160 D6 0.16
-at 0.330 v160 D6 0.16
+gain 0.3
+take t0 = swosh-05@0.0+0.22: fade 0.002 0.066; filter hp cut=500; semi 2; level -2
+take t1 = swosh-14@0.0+0.22: fade 0.002 0.066; filter hp cut=500; semi 3; level -2
+take t2 = swosh-15@0.0+0.22: fade 0.002 0.066; filter hp cut=500; semi 4; level -2
+take t3 = swosh-20@0.0+0.22: fade 0.002 0.066; filter hp cut=500; semi 2; level -2
+take t4 = swosh-22@0.0+0.22: fade 0.002 0.066; filter hp cut=500; semi 3; level -2
+take t5 = swosh-26@0.0+0.22: fade 0.002 0.066; filter hp cut=500; semi 4; level -2
+take t6 = knife-unsheathe-04@0.0+0.4: fade 0.002 0.080; level -8
+at 0 t0 x
+at 0.055 t1 x
+at 0.11 t2 x
+at 0.165 t3 x
+at 0.22 t4 x
+at 0.275 t5 x
+at 0.03 t6 x

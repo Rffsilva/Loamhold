@@ -1,13 +1,9 @@
+// breaker_hurt: made from real recordings, see CREDITS.md
 meant a huge hollow grunt, stone under it
-gain 8
-reverb 0.2
-voice a
-  osc saw
-  noise 0.5 color=pink
-  filter bp cut=420 res=0.4
-  filter hp cut=60
-  pitch slide=-5 vib=5/0.4
-  amp 0.01 0.2 0.3 0.15
-  drive 0.25
-at 0 a E1 0.35
-at 0.01 a B1 0.3
+gain -2.1
+take t0 = monster-sfx-pack-2-monster-1: semi -6; fade 0.01 0.3
+take t1 = bfh1-rock-falling-01@0.0+0.9: fade 0.002 0.080; onset; level -7; semi -3
+take t2 = gorilla-roar@0.0+1.4: fade 0.002 0.080; semi -9; level -3
+at 0 t0 x
+at 0.15 t1 x
+at 0 t2 x

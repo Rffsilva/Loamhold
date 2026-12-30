@@ -1,32 +1,9 @@
+// roar_bull: made from real recordings, see CREDITS.md
 meant the Bull Demon King: a deep bellow with fire in it len=1-3.8
-gain 9.8
-reverb 0.15
-voice v365
-  osc saw unison=2 detune=14
-  noise 1.0 color=pink
-  filter bp cut=640 res=0.2
-  filter hp cut=330
-  eq low=-10 mid=2 high=3
-  filter lp cut=1140
-  pitch slide=5 vib=5/0.25
-  amp 0.12 1.330 0.6 0.475
-  drive 0.5
-  tremolo 7 0.35
-  level 2.0
-voice v366
-  osc saw
-  noise 1.0 color=pink
-  filter bp cut=950 res=0.4
-  pitch slide=5 vib=5/0.25
-  amp 0.12 1.140 0.45 0.380
-  tremolo 7 0.35
-  level 2.0
-voice v368
-  osc brown lp=500
-  osc sine fixed=46 level=0.35
-  amp 0.1 1.440 0.25 0.3
-  tremolo 9 0.35
-  level 0.0
-at 0.000 v365 D2 1.900
-at 0.000 v366 D2 1.900
-at 0.000 v368 x 1.800
+gain 1.0
+take t0 = lion-roar-405211-1@0.0+3.0: semi -3; fade 0.03 0.8
+take t1 = bulls: fade 0.002 0.080; semi -3; level -2
+take t2 = legit-fir-fire-staff-17-audio@0.0+3.0: onset; level -6; fade 0.05 1
+at 0 t0 x
+at 0 t1 x
+at 0.2 t2 x

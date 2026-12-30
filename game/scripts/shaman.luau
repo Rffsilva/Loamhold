@@ -225,8 +225,8 @@ S[2].water = {
         local harm = magic(c.p, 5)
         C.zone({ pos = pos, radius = 6, seconds = 8, every = 1, tick = function(z)
             z.beat = (z.beat or 0) + 1
-            if z.beat % 3 == 1 then
-                play("rain_loop", pos, 0.35)
+            if z.beat == 1 then
+                play("rain_spell", pos, 0.35)
             end
             for _, foe in C.around(pos, 6) do
                 C.hurt(c.p, foe, harm, "frost_hit")

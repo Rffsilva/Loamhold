@@ -843,7 +843,7 @@ skills comes in gravity, space, time and matter, picked with V as the shaman's e
 
 ## Sounds
 
-Fights, footsteps and animals are built from real recordings; [CREDITS.md](CREDITS.md) names everyone who made them.
+Every sound is built from real recordings, the music from single notes of real guitars and a bass; [CREDITS.md](CREDITS.md) names everyone who made them.
 Every sound is written in Hum, the engine's audio language: the source sits
 next to each sound as `assets/sounds/<name>.hum`, and `sound_write` renders it
 again after a change. Every class skill (`sk_<class>_<1-5>`), boss (`roar_*`),
