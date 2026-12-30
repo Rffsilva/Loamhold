@@ -542,6 +542,21 @@ Terraces gone wild, watchtowers with a rope bridge between them, tents of red an
 - **Qompi**, the finest cloth there is, is cut from the tents and the bales beside them. It makes the parachute.
 - **Nuts** grow wild, and on tilled soil. They keep hunger away for three minutes: food for a long way.
 
+## The desert, and those who rise again
+
+White sand, a green edge of reeds, palms and sugar cane along the rivers, and old stone under the dunes. This was the land of Egypt.
+
+- **They are slow, and they do not stay down.** A priest with a jackal's face and a jar walks behind the mummies and raises whoever
+  falls. Sand drags at your feet, so you can't simply run round them. Get to him: without him all he raised are dust.
+- **The Pharaoh** calls the sand up where you stand. It stirs first: step aside.
+- **Sunspire** is the city of a king: a temple between two towers, a pyramid, four needles of stone, gardens with palms.
+- **The House of Millions of Years** lies below. The great door: a king's face as high as a house, buried to the chin in a dune, his
+  mouth open. Three small ways in are hidden here too. Four tasks, one last chest, new every week.
+- **Salt** is dug from white patches and dried-up lakes. Right click it: the next four things you eat fill you half as much again.
+- **Papyrus** is cut from the blocks of rolls in temples and tents. It makes the sand veil, and with coal a **papyrus map**: read it
+  under the open sky, and all land for half a kilometre around you is on your map.
+- **Sugar cane** grows by the water, and quickly. Right click cuts only its top, and it is back soon. Plant it within four metres of water.
+
 ## The dead, and lit walls
 
 Every kind of land has its own force of the dead, with a threat level: calm, uneasy, dangerous or deadly.
@@ -619,7 +634,7 @@ The top right of the screen points to the nearest one you have not freed.
 | Harrowgate | plains | a Roman town with a forum, temples and an arena |
 | Rootholm | forest | cabins and platforms in giant trees, joined by bridges |
 | Cinderforge | mountains | the goldsmiths' city of the sun: terraces, furnaces, a temple |
-| Sunspire | desert | a walled town of clay, domes and spires |
+| Sunspire | desert | the city of a king: a temple, a pyramid, needles of stone, gardens |
 | Frostport | tundra | a frozen downtown of glass towers |
 | Lanternfall | volcano | a walled town of pagodas and red gates, with lava down its wide streets |
 
