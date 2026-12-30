@@ -59,7 +59,7 @@ local TROOP = 20 -- at most so many stand around a town
 local AWAKE, ASLEEP = 75, 100 -- metres from a player at which a camp is there, and is gone again
 local LEASH = 34 -- how far they follow someone from their camp
 local NEAR = 120 -- a town with a player this near has its nights played out
-local WALLS = 0.3 -- how much of their blows a wall feels: there must be time to come and help
+local WALLS = 0.2 -- how much of their blows a wall feels: there must be time to come and help
 local AGE = 2 -- from this age on the dead come for a town: a new one has no walls yet
 local AWAY = 3 -- nights with the dead, at most, while the world was closed
 

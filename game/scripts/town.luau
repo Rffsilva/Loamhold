@@ -1537,7 +1537,13 @@ game.every(1, function()
     for _, t in towns do
         local out = 0
         for _, b in t.builds do
-            out += if b.len and T.overrun(b) then 1 else 0
+            if b.len and b.done then
+                local worn = T.overrun(b)
+                out += if worn then 1 else 0
+                if worn ~= (b.dark or false) then
+                    T.darken(b, worn)
+                end
+            end
         end
         if out ~= (t.lamps_out or 0) then
             t.lamps_out = out
@@ -1746,6 +1752,17 @@ end
 
 local function put_box(q, fill)
     land.box({ x = q[1], y = q[2], z = q[3] }, { x = q[4], y = q[5], z = q[6] }, fill)
+end
+
+-- The lamps of a wall or gate go out, or burn again.
+function T.darken(b, dark)
+    b.dark = dark
+    for i = 1, b.up do
+        local q = boxes_of(b)[i]
+        if q[7] == "lantern_light" then
+            put_box(q, if dark then "lib_black" else q[7])
+        end
+    end
 end
 
 -- As much of it stands as work was done.
