@@ -708,7 +708,7 @@ end
 
 local function choose_target(f)
     local who = fighters(f)
-    local taunted = f.boss and combat.taunted(f.boss)
+    local taunted = f.boss and combat.called(f.boss)
     if taunted and table.find(who, taunted) then
         return taunted
     end
@@ -975,7 +975,7 @@ kit.on("damage", function(id, amount, by)
             end
             if who and (ally or kit.is_player(who)) then
                 local c = if ally then string.lower(ally.name) else host.class_of(who)
-                f.threat[who] = (f.threat[who] or 0) + amount * (if c and DEFENDERS[c] then 4 else 1)
+                f.threat[who] = (f.threat[who] or 0) + (if ally then amount else combat.threat(who, amount)) * (if c and DEFENDERS[c] then 4 else 1)
             end
         end
     end

@@ -1,0 +1,30 @@
+format = 1
+model = "c4526504043dcab5cbebb6501e3db514"
+size = [
+    10,
+    7,
+    10,
+]
+solid = 612
+description = "a pressed block of carbon"
+source = "written in Clay (assets/clay/i_carbon.clay)"
+created = "2026-12-30T13:33:30Z"
+materials = [
+    [
+    2336,
+    576,
+],
+    [
+    3549,
+    36,
+],
+]
+
+[fine]
+model = "18f9e4297bcd7e55b0eb09d9e6ba42ca"
+size = [
+    38,
+    26,
+    38,
+]
+detail = 4

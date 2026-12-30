@@ -1,0 +1,30 @@
+format = 1
+model = "e133de948113eab3dc73349635eb3cf2"
+size = [
+    4,
+    4,
+    3,
+]
+solid = 32
+description = "bonehide knee"
+source = "written in Clay (assets/clay/a_bonehide_knee.clay)"
+created = "2026-12-30T13:37:31Z"
+materials = [
+    [
+    1229,
+    21,
+],
+    [
+    1216,
+    11,
+],
+]
+
+[fine]
+model = "da73e96b6c55ff92bc28c773591b84fa"
+size = [
+    16,
+    16,
+    12,
+]
+detail = 4

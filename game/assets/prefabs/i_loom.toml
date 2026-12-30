@@ -1,0 +1,33 @@
+format = 1
+model = "00da00fd16f39327a7cfd14ba056ddc6"
+size = [
+    16,
+    16,
+    16,
+]
+solid = 653
+description = "Loamhold's own loom"
+source = "built from 16 shape(s)"
+created = "2026-12-30T13:33:22Z"
+materials = [
+    [
+    1991,
+    288,
+],
+    [
+    1990,
+    240,
+],
+    [
+    294,
+    80,
+],
+    [
+    1997,
+    25,
+],
+    [
+    1007,
+    20,
+],
+]

@@ -12,9 +12,10 @@ local kit = require("kit/core")
 local land = require("land")
 local M = {}
 
-local EACH = { wood = 12, stone = 25, gold = 20, food = 40 }
+local EACH = { wood = 12, stone = 25, gold = 20, food = 40, flax = 1, amber = 1, obsidian = 1, tar = 1, ice = 1 }
 M.EACH = EACH
 local CELL = 28
+local PLANTS = { wild_flax = true, amber_stump = true, ice_cluster = true }
 local GROUNDS = { grass = true, dirt = true, sand = true, snow = true, stone = true }
 
 M.on = false -- true while a world is open
@@ -44,7 +45,7 @@ function M.ground(x, z)
     local cx, cz = math.floor(x), math.floor(z)
     for _ = 1, 14 do
         local name = land.name(cx, y - 1, cz)
-        if name ~= "leaves" and name ~= "log" and name ~= "air" and name ~= "bush" then
+        if name ~= "leaves" and name ~= "log" and name ~= "air" and name ~= "bush" and not PLANTS[name] then
             break
         end
         y -= 1
@@ -60,7 +61,14 @@ local SHAPES = {
     stone = { { 0, 0, 2 }, { 1, 0 }, { 0, 1 }, { 1, 1, 2 }, { -1, 0 }, { 0, -1 } },
     gold = { { 0, 0, 2 }, { 1, 0 }, { 0, 1 }, { -1, 1 } },
 }
-local BLOCK = { food = "bush", stone = "stone", gold = "gold_ore" }
+SHAPES.flax = { { 0, 0 }, { 1, 0 }, { 0, 1 }, { -1, 1 }, { 1, 2 }, { -1, -1 }, { 2, 1 } }
+SHAPES.amber = { { 0, 0 }, { 2, 1 }, { -1, 2 } }
+SHAPES.obsidian = { { 0, 0, 2 }, { 1, 0 }, { 0, 1 }, { 1, 1, 2 } }
+SHAPES.tar = { { 0, 0 }, { 1, 0 }, { 0, 1 }, { 1, 1 }, { -1, 0 }, { 0, -1 } }
+SHAPES.ice = { { 0, 0 }, { 1, 1 }, { -1, 1 }, { 1, -1 } }
+local BLOCK = { food = "bush", stone = "stone", gold = "gold_ore", flax = "wild_flax", amber = "amber_stump", obsidian = "obsidian", tar = "tar", ice = "ice_cluster" }
+-- What only one kind of land has. (What each becomes is in items.luau.)
+M.OWN = { plains = "flax", forest = "amber", mountains = "obsidian", desert = "tar", tundra = "ice" }
 
 local function lay(res, x, z)
     local base = ground(x + 0.5, z + 0.5)
@@ -159,6 +167,25 @@ local function cell(cx, cz)
     end
 end
 
+-- What the land has of its own, about every second piece of it.
+local function own(cx, cz)
+    if hash(cx, cz, 7) > 0.5 then
+        return
+    end
+    for k = 1, 3 do
+        local x = math.floor((cx + 0.15 + 0.7 * hash(cx, cz, 30 + k)) * CELL)
+        local z = math.floor((cz + 0.15 + 0.7 * hash(cx, cz, 40 + k)) * CELL)
+        local res = M.OWN[game.biome(x, z) or ""]
+        if res and fair(x, z) then
+            local node = lay(res, x, z)
+            if node then
+                node.own = true -- for players: no villager is sent there
+            end
+            return
+        end
+    end
+end
+
 -- One piece of land at a time, the nearest first.
 game.every(0.2, function()
     if not M.on or land.waiting() > 0 then
@@ -174,6 +201,10 @@ game.every(0.2, function()
                         if not laid[key] then
                             laid[key] = true
                             cell(px + dx, pz + dz)
+                            return
+                        elseif not laid[key .. "o"] then
+                            laid[key .. "o"] = true
+                            own(px + dx, pz + dz)
                             return
                         end
                     end
@@ -291,7 +322,7 @@ end
 -- The node at a place on the ground (within 1.6 m), or nil.
 function M.at(x, y, z)
     for _, node in M.list do
-        if not node.gone and math.abs(node.x - x) < 5 and math.abs(node.z - z) < 5 then
+        if not node.gone and not node.own and math.abs(node.x - x) < 5 and math.abs(node.z - z) < 5 then
             for _, c in node.cells do
                 if math.abs(c[1] + 0.5 - x) < 1.1 and math.abs(c[3] + 0.5 - z) < 1.1 and math.abs(c[2] + 0.5 - y) < 2 then
                     return node

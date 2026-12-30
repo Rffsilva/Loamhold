@@ -42165,3 +42165,480 @@ variation = 0.06
 [material.surface]
 relief = 1.0
 round = 1.0
+
+[[material]]
+id = 898
+name = "copper_ore"
+description = ""
+color = "#4f9a76"
+roughness = 0.6
+emission = 0.0
+variation = 0.4
+
+[[material]]
+id = 899
+name = "obsidian"
+description = ""
+color = "#241a35"
+roughness = 0.12
+emission = 0.0
+variation = 0.12
+
+[[material]]
+id = 906
+name = "tar"
+description = ""
+color = "#17130f"
+roughness = 0.18
+emission = 0.0
+variation = 0.1
+
+[[material]]
+id = 909
+name = "amber"
+description = ""
+color = "#e8962a"
+roughness = 0.15
+emission = 0.25
+variation = 0.12
+
+[[material]]
+id = 941
+name = "amber_light"
+description = ""
+color = "#ffb347"
+roughness = 0.3
+emission = 0.95
+variation = 0.08
+
+[[material]]
+id = 971
+name = "ice_crystal"
+description = ""
+color = "#a9e6ff"
+roughness = 0.06
+emission = 0.15
+variation = 0.08
+
+[[material]]
+id = 976
+name = "ice_brick"
+description = ""
+color = "#bfe6f5"
+roughness = 0.08
+emission = 0.0
+variation = 0.06
+
+[[material]]
+id = 981
+name = "ice_seam"
+description = ""
+color = "#8cc3dc"
+roughness = 0.2
+emission = 0.0
+variation = 0.05
+
+[[material]]
+id = 988
+name = "obsidian_seam"
+description = ""
+color = "#4a3a68"
+roughness = 0.35
+emission = 0.0
+variation = 0.08
+
+[[material]]
+id = 992
+name = "thatch"
+description = ""
+color = "#c9a24e"
+roughness = 0.95
+emission = 0.0
+variation = 0.28
+
+[[material]]
+id = 1006
+name = "tar_wood"
+description = ""
+color = "#2e2620"
+roughness = 0.55
+emission = 0.0
+variation = 0.18
+
+[[material]]
+id = 1007
+name = "flax_bloom"
+description = ""
+color = "#6f8fe0"
+roughness = 0.9
+emission = 0.0
+variation = 0.1
+
+[[material]]
+id = 1056
+name = "flax_stem"
+description = ""
+color = "#8a9a4a"
+roughness = 0.9
+emission = 0.0
+variation = 0.15
+
+[[material]]
+id = 1060
+name = "ember_bed"
+description = ""
+color = "#ff7a2a"
+roughness = 0.8
+emission = 0.9
+variation = 0.35
+
+[[material]]
+id = 1062
+name = "i_raw_copper_0"
+description = "a colour of the model i_raw_copper"
+color = "#41a573"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1068
+name = "i_raw_copper_1"
+description = "a colour of the model i_raw_copper"
+color = "#e16e23"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1069
+name = "i_copper_0"
+description = "a colour of the model i_copper"
+color = "#b95014"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1071
+name = "i_copper_1"
+description = "a colour of the model i_copper"
+color = "#fa8732"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1073
+name = "i_steel_0"
+description = "a colour of the model i_steel"
+color = "#374b69"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1161
+name = "i_steel_1"
+description = "a colour of the model i_steel"
+color = "#6987b4"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1163
+name = "i_amber_0"
+description = "a colour of the model i_amber"
+color = "#ff960a"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1186
+name = "i_amber_1"
+description = "a glowing colour of the model i_amber"
+color = "#ffd764"
+roughness = 0.75
+emission = 0.8
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1187
+name = "i_ice_crystal_0"
+description = "a colour of the model i_ice_crystal"
+color = "#5fc3fa"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1211
+name = "i_ice_crystal_1"
+description = "a colour of the model i_ice_crystal"
+color = "#a5f5ff"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1212
+name = "i_flax_0"
+description = "a colour of the model i_flax"
+color = "#6991ff"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1213
+name = "i_flax_1"
+description = "a colour of the model i_flax"
+color = "#8ca037"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1214
+name = "i_crystal_0"
+description = "a colour of the model i_crystal"
+color = "#aa87fa"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1215
+name = "i_crystal_1"
+description = "a colour of the model i_crystal"
+color = "#f5e1ff"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1216
+name = "i_cloth_0"
+description = "a colour of the model i_cloth"
+color = "#fff0d7"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1217
+name = "i_copper_pick_0"
+description = "a colour of the model i_copper_pick"
+color = "#327d5a"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1218
+name = "i_linen_helmet_0"
+description = "a colour of the model i_linen_helmet"
+color = "#5582f5"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1219
+name = "i_linen_helmet_1"
+description = "a colour of the model i_linen_helmet"
+color = "#f5ebcd"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1220
+name = "a_linen_helmet_0"
+description = "a colour of the model a_linen_helmet"
+color = "#beaf82"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1221
+name = "a_linen_helmet_1"
+description = "a colour of the model a_linen_helmet"
+color = "#beaf87"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1222
+name = "a_linen_belly_0"
+description = "a colour of the model a_linen_belly"
+color = "#dc9b0f"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1223
+name = "i_weave_helmet_0"
+description = "a colour of the model i_weave_helmet"
+color = "#2d2373"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1224
+name = "i_weave_helmet_1"
+description = "a colour of the model i_weave_helmet"
+color = "#5a4baf"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1225
+name = "i_weave_helmet_2"
+description = "a colour of the model i_weave_helmet"
+color = "#bef5ff"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1227
+name = "a_weave_helmet_0"
+description = "a colour of the model a_weave_helmet"
+color = "#322373"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1228
+name = "a_weave_helmet_1"
+description = "a colour of the model a_weave_helmet"
+color = "#322878"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1229
+name = "i_bonehide_helmet_0"
+description = "a colour of the model i_bonehide_helmet"
+color = "#73371e"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0

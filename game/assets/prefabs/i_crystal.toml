@@ -1,0 +1,30 @@
+format = 1
+model = "7ddc8ccc70e12adac3b051b3a001d7f0"
+size = [
+    8,
+    10,
+    9,
+]
+solid = 330
+description = "a cut crystal"
+source = "written in Clay (assets/clay/i_crystal.clay)"
+created = "2026-12-30T13:36:45Z"
+materials = [
+    [
+    1215,
+    168,
+],
+    [
+    1214,
+    162,
+],
+]
+
+[fine]
+model = "57fc89c217715f1debdd8388bcf3ba38"
+size = [
+    32,
+    39,
+    36,
+]
+detail = 4

@@ -1,0 +1,21 @@
+format = 1
+model = "d81d3b10fd8163e71279faa1573af850"
+size = [
+    16,
+    16,
+    16,
+]
+solid = 4096
+description = "Loamhold's own tar planks"
+source = "built from 5 shape(s)"
+created = "2026-12-30T13:33:22Z"
+materials = [
+    [
+    1006,
+    3072,
+],
+    [
+    906,
+    1024,
+],
+]

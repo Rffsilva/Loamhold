@@ -129,8 +129,20 @@ end
 C.CRIT = 1.75 -- times the damage or the healing
 local CHANCE, BY_AGILITY = 0.1, 0.02
 
+-- What armour gives (items.SETS), the pieces together: "sooner", "crit" or "threat". main.luau
+-- says what is worn.
+function C.armour(p, what)
+    local worn = C.of(p).armour
+    return worn and worn[what] or 0
+end
+
+-- How likely the first blow of the bag is.
+function C.crit_first(p)
+    return CHANCE + BY_AGILITY * C.stat(p, "agi") + C.armour(p, "crit")
+end
+
 function C.crit_chance(p)
-    local first = CHANCE + BY_AGILITY * C.stat(p, "agi")
+    local first = C.crit_first(p)
     local left = 1 - (C.of(p).dull or 0) * first
     return if left <= first then 1 else first / left
 end
@@ -610,12 +622,87 @@ function C.taunt(id, p, seconds)
     end
 end
 
--- The player this foe has to go after now, or nil.
-function C.taunted(id)
+-- The player who called this foe out, or nil.
+function C.called(id)
     local s = ill[id]
     local p = s and s.taunt
     return if p and s.taunt_till > game.time() and game.entity(p) and not health.is_dead(p) then p else nil
 end
+
+-- Threat: what a player's blows are worth to a foe when it chooses whom to go for. Metal armour
+-- makes them worth more. Bosses count it for everyone (bosses.luau). Other foes go for whoever is
+-- near, as ever, until someone in metal hurts them: then for that player, as long as nobody else's
+-- threat is higher and the blows go on.
+local HOLDS, FAR = 8, 30 -- seconds since the last blow, metres
+local drawn = {} -- foe -> { by = { player -> threat }, last = { player -> when }, to }
+
+function C.threat(p, amount)
+    return amount * (1 + C.armour(p, "threat"))
+end
+
+local function drawn_to(id)
+    local d = drawn[id]
+    if not d then
+        return nil
+    end
+    local best, top = nil, 0
+    local e, now = game.entity(id), game.time()
+    for p, n in d.by do
+        local o = game.entity(p)
+        if not e or not o or health.is_dead(p) or now - d.last[p] > HOLDS or kit.dist(o.pos, e.pos) > FAR then
+            d.by[p], d.last[p] = nil, nil
+        elseif n * (if d.to == p then 1.15 else 1) > top then
+            best, top = p, n * (if d.to == p then 1.15 else 1)
+        end
+    end
+    if not best then
+        drawn[id] = nil
+        return nil
+    end
+    d.to = best
+    return if C.armour(best, "threat") > 0 then best else nil
+end
+
+-- The player this foe has to go after now (called out, or drawn by metal armour), or nil.
+function C.taunted(id)
+    return C.called(id) or drawn_to(id)
+end
+
+-- The walkers of the kit turn to whoever strikes them: tell them who it is instead.
+local TURN = { gloomling = true, puffcap = true, warden = true, rattler = true }
+local telling = false
+kit.on("damage", function(id, amount, by)
+    if telling or amount <= 0 or not by or not kit.is_player(by) or kit.is_player(id) then
+        return
+    end
+    local d = drawn[id]
+    if not d and C.armour(by, "threat") <= 0 then
+        return -- (nobody in metal: no need to count)
+    end
+    d = d or { by = {}, last = {} }
+    drawn[id] = d
+    d.by[by], d.last[by] = (d.by[by] or 0) + C.threat(by, amount), game.time()
+    local to = C.taunted(id)
+    if to and to ~= by then
+        local e = game.entity(id)
+        if e and TURN[e.kind] then
+            game.after(0, function()
+                if game.entity(id) and game.entity(to) then
+                    telling = true
+                    if e.kind == "rattler" then
+                        npc.alert(id, to)
+                    else
+                        kit.emit("damage", id, 0, to, health.get(id))
+                    end
+                    telling = false
+                end
+            end)
+        end
+    end
+end)
+kit.on("death", function(id)
+    drawn[id] = nil
+end)
 
 -- A wound that goes on: `total` damage in `seconds`, once a second.
 function C.dot(p, id, key, total, seconds, fx, more)
