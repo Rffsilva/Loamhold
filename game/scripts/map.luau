@@ -32,7 +32,7 @@ end
 
 ---------------------------------------------------------------- squares
 
-local LANDS = { "plains", "forest", "mountains", "desert", "tundra" }
+local LANDS = { "plains", "forest", "mountains", "desert", "tundra", "volcano" }
 local STEPS = { 3, 9, 18, 30 } -- metres above the water: each land has five shades
 local SHADES = {
     { "#7F9B4B", "#8DAA56", "#9CB764", "#ABC374", "#BBCF88" },
@@ -40,11 +40,15 @@ local SHADES = {
     { "#776E62", "#877D70", "#988E80", "#ACA294", "#C5BDB0" },
     { "#CDAA66", "#D7B674", "#E0C283", "#E8CE95", "#F0DAA9" },
     { "#B9CBD1", "#C7D6DB", "#D5E1E4", "#E3ECEE", "#F2F7F8" },
+    { "#4E3A38", "#5C4240", "#6C4A44", "#7E5249", "#92604F" },
 }
+local function first_of(i) -- (26 and 27 are water, and stay so in what is saved)
+    return if i <= 5 then (i - 1) * 5 else 27 + (i - 6) * 5
+end
 local COLOR = {}
 for i, list in SHADES do
     for k, c in list do
-        COLOR[(i - 1) * 5 + k] = c
+        COLOR[first_of(i) + k] = c
     end
 end
 COLOR[26], COLOR[27] = "#5C93AD", "#3F7391" -- water, and deep water
@@ -74,7 +78,7 @@ local function look(x, z)
             while STEPS[k] and y >= STEPS[k] do
                 k += 1
             end
-            code = ((NUMBER[game.biome(wx, wz) or ""] or 1) - 1) * 5 + k
+            code = first_of(NUMBER[game.biome(wx, wz) or ""] or 1) + k
         end
         looked[key] = code
     end
@@ -349,7 +353,12 @@ local function boxes(s, v, rough)
                 code = at(s, x + 1, z) or at(s, x, z + 1) or at(s, x + 1, z + 1)
             end
             if code and rough > 1 then
-                code = if code > 25 then 26 else (code - 1) // 5 * 5 + ROUGH[rough][(code - 1) % 5 + 1]
+                if code == 26 or code == 27 then
+                    code = 26
+                else
+                    local over = if code > 27 then 27 else 0
+                    code = over + (code - over - 1) // 5 * 5 + ROUGH[rough][(code - over - 1) % 5 + 1]
+                end
             end
             grid[k * nx + i + 1] = code or 0
         end

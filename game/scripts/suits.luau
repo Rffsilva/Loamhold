@@ -1,4 +1,4 @@
--- Twelve suits, and what each does to the way you move. Worn from the
+-- Fourteen suits, and what each does to the way you move. Worn from the
 -- inventory, with armour on as ever. No fall hurts in a suit.
 -- One rule for all of them: a suit never takes a key that everyone has. Space
 -- jumps and Shift runs, in every suit (some jump higher or run faster). What
@@ -31,6 +31,8 @@ M.LIST = {
     { "kitewright", "Kitewright", "Paper, string and nerve", "F: open the wings, F again: fold them. Dive for speed, pull up to climb", "R: a gust from below" },
     { "jackspring", "Jackspring", "Out of the box and not going back", "F: spring up, three more times in the air, or kick off a wall. Hold F: bounce higher each time", "R in the air: stomp, and bounce off it" },
     { "linesman", "Linesman", "Has a rope for that", "F: shoot a line up to 80 m and ride it. Hang there, shoot the next", "R: let go and leap on" },
+    { "cloudstride", "Cloudstride", "The Monkey King's own way to travel", "F: a cloud comes and carries you where you look for eight seconds, Shift faster. F again: step off. It rests on the ground", "R: a somersault to the horizon" },
+    { "emberpaw", "Emberpaw", "A guardian lion with somewhere to be. Lava does not burn it", "F: bound ahead. Press F again as you land: further each time, up to four", "R: a roar of fire that throws back what is near" },
 }
 -- The same in three short lines, for the corner of the screen.
 local KEYS = {
@@ -46,6 +48,8 @@ local KEYS = {
     kitewright = { "F: wings on, off", "Look down: speed. Up: height", "R: gust from below" },
     jackspring = { "F: spring, 3 more in the air", "Hold F: bounce higher", "R in the air: stomp" },
     linesman = { "F: shoot a line and ride it", "Hanging: F shoots the next", "R: let go and leap on" },
+    cloudstride = { "F: ride a cloud, 8 seconds", "Look up or down to steer", "R: somersault far ahead" },
+    emberpaw = { "F: bound, on landing again", "Lava does not burn you", "R: roar of fire" },
 }
 M.BY_ID = {}
 for i, s in M.LIST do
@@ -195,6 +199,10 @@ end
 
 local function free(u)
     u.mode, u.rope, u.line, u.sent = nil, nil, nil, nil
+    if u.cloud then
+        u.cloud = nil
+        pcall(game.detach, u.p, "hips")
+    end
     if u.mark then
         game.unmark(u.mark)
         u.mark = nil
@@ -1248,6 +1256,123 @@ end
 function M.state(p)
     return worn[p]
 end
+
+-- Cloudstride: eight seconds on a cloud, and one very long somersault.
+local CLOUD = 8
+S.cloudstride = {
+    tick = function(u)
+        if u.ground and u.mode ~= "cloud" then
+            u.left = math.min(CLOUD, (u.left or CLOUD) + DT * 5)
+        end
+        u.left = u.left or CLOUD
+        if u.mode == "cloud" then
+            u.left -= DT
+            meter(u, math.max(0, u.left / CLOUD))
+            if u.press or u.left <= 0 or (u.ground and u.now - u.since > 0.8) then
+                free(u)
+                moves(u, { walk = 5, run = 9, jump = 1.8 })
+                sound("suit_off", u, 0.15)
+                return
+            end
+            moves(u, { walk = 12, run = 20, gravity = 1, jump = 1.8 })
+            local v, s = u.v, level(u.v)
+            local want = 0
+            if s > 2 then -- up and down along the look, forwards or backwards
+                local along = (v.x * u.aim.x + v.z * u.aim.z) / s / math.max(0.15, level(u.aim))
+                want = math.clamp(u.aim.y / math.max(0.3, level(u.aim)) * s * along, -16, 16)
+            end
+            if u.now - u.since < 0.35 then
+                want = math.max(want, 6)
+            end
+            go(u, { x = v.x, y = v.y + math.clamp(want - v.y, -1.4, 1.4) + DT, z = v.z }, true)
+            if u.n % 5 == 0 then
+                game.effect("holy_trail", add(u.at, flat(u.aim), -0.5))
+            end
+            return
+        end
+        moves(u, { walk = 5, run = 9, jump = 1.8 })
+        meter(u, if u.left < CLOUD then u.left / CLOUD else nil)
+        if u.press then
+            if u.left < 1 then
+                say(u, "The cloud rests: stand on the ground")
+            else
+                free(u)
+                u.mode, u.since, u.cloud = "cloud", u.now, true
+                pcall(game.attach, u.p, "hips", "su_cloud", { offset = { x = 0, y = -1.02, z = 0 } })
+                sound("whoosh", u, 0.3)
+                go(u, { x = u.v.x, y = math.max(u.v.y, 6), z = u.v.z })
+            end
+        elseif u.mode == "soar" then
+            if u.ground and u.now - u.since > 0.3 then
+                free(u)
+            else
+                soar(u, 1.2)
+            end
+        end
+    end,
+    r = function(u)
+        free(u)
+        u.mode, u.since = "soar", u.now
+        local f = flat(u.aim)
+        go(u, { x = f.x * 30, y = 13 + math.clamp(u.aim.y, 0, 0.8) * 14, z = f.z * 30 })
+        acts.act(u.p, "spin")
+        sound("whoosh", u, 0.4)
+        game.effect("holy_burst", u.at)
+        return 5
+    end,
+}
+
+-- Emberpaw: bounds that grow with good timing, and a roar.
+S.emberpaw = {
+    tick = function(u)
+        moves(u, { walk = 5.5, run = 10, jump = 1.9 })
+        if u.press then
+            u.asked = u.now
+        end
+        if u.ground and not u.since_ground then
+            u.since_ground = u.now
+        elseif not u.ground then
+            u.since_ground = nil
+        end
+        if u.ground and u.since_ground and u.now - u.since_ground > 0.45 then
+            u.row = 0
+        end
+        meter(u, if (u.row or 0) > 0 then u.row / 4 else nil)
+        if u.ground and u.asked and u.now - u.asked < 0.3 then
+            u.asked = nil
+            u.row = math.min(4, (u.row or 0) + 1)
+            u.mode, u.since = "soar", u.now
+            local f, push = flat(u.aim), 11 + 4 * u.row
+            go(u, { x = f.x * push, y = 7.5 + u.row, z = f.z * push })
+            sound("leap", u, 0.2, "stone")
+            game.effect("fire_burst", u.at)
+            for _, id in C.foes_near(u.at, 2.4) do
+                C.hurt(u.p, id, 6 * u.row)
+                C.throw(id, u.at, 6, 4)
+            end
+        elseif u.mode == "soar" then
+            if u.ground and u.now - u.since > 0.2 then
+                free(u)
+            else
+                soar(u, 1.5)
+                if u.n % 3 == 0 then
+                    game.effect("fire_trail", u.at)
+                end
+            end
+        end
+    end,
+    r = function(u)
+        game.ring(u.at, 0.5, { to_radius = 7, seconds = 0.45, size = 6, color = "#ff8a3a" })
+        C.ring("fire_hit", u.at, 4, 12)
+        sound("roar_bull", u, 0.3)
+        acts.act(u.p, "smash")
+        for _, id in C.foes_near(u.at, 7) do
+            C.hurt(u.p, id, 28)
+            C.throw(id, u.at, 12, 6)
+        end
+        return 8
+    end,
+}
 
 function M.wear(p, id)
     local u = worn[p]

@@ -1,7 +1,7 @@
 -- The biome bosses: a lair in each biome with an altar. Use the altar and the
 -- boss wakes: a raid fight for a group, with warnings on the ground to step
 -- out of, helpers, a second phase and a rage at the end. Beating one gives a
--- trophy, gold and rare stones; beating all five opens the Loam Heart.
+-- trophy, gold and rare stones; beating all six opens the Loam Heart.
 -- world: none
 
 local sound = require("sound")
@@ -12,12 +12,13 @@ local combat = require("combat")
 local moves = require("moves")
 local flair = require("flair")
 local land = require("land")
+local flames = require("flames")
 
 local M = {}
 local host = {} -- give, ground, enemy_props, class_of, note: set by main
 
 local FOES = combat.FOES
-for _, k in { "boss", "scarecrow", "treant", "sapling", "bramble_root", "scarab" } do
+for _, k in { "boss", "scarecrow", "treant", "sapling", "bramble_root", "scarab", "fire_demon" } do
     FOES[k] = true
 end
 
@@ -68,18 +69,26 @@ M.LIST = {
         about = "Frost creeps into whoever stands still alone: keep moving, or huddle with friends. In a blizzard, huddle together: alone, it hurts a lot more.",
     },
     {
+        id = "bull", name = "The Bull Demon King", biome = "volcano", rig = "boss_bull", scale = 2.8, hp = 24000,
+        hit = 46, every = 2.1, reach = 3.8, speed = 4.4, floor = "basalt", edge = "ash", pillar = "red_lacquer", trophy = "palm_fan",
+        moves = { { "charge", 6, 14 }, { "eruptions", 11, 13 }, { "inferno", 24, 34 } },
+        phase2 = { at = 0.5, say = "The Bull Demon King stamps, and fire demons climb out of the rock!", moves = { { "demons", 0, 32 } } },
+        brink = 9, -- (the lava around his floor begins here)
+        about = "He charges in a line, and whoever he meets is thrown into the lava: step aside, and mind what is behind you. When he breathes in to set the whole floor on fire, the Monkey King drops in with the palm-leaf fan: stand close to him.",
+    },
+    {
         id = "heart", name = "The Loam Heart", biome = "heart", rig = "boss_heart", scale = 3.2, hp = 32000, final = true, enrage = 420, boulders = 3, dmg = 0.75,
         hit = 50, every = 2.0, reach = 4.0, speed = 4.2, floor = "lib_stone_dark", edge = "su_loam", pillar = "su_loam_d", trophy = "loam_core", venom = true,
         moves = { { "furrow", 6, 15 }, { "boulder", 9, 16 }, { "quake", 26, 34 }, { "blizzard", 40, 32 } },
         phase2 = { at = 0.5, say = "The Loam Heart beats faster. Everything it ever took, it gives back!", moves = { { "crows", 3, 18 }, { "saplings", 6, 30 }, { "burrow", 12, 28 } } },
-        about = "Every boss's tricks, in turn. Beat the five lairs first.",
+        about = "Every boss's tricks, in turn. Beat the six lairs first.",
     },
 }
 M.BY = {}
 for _, d in M.LIST do
     M.BY[d.id] = d
 end
-local NORMAL = { "harrow", "bramble", "crag", "dune", "rime" }
+local NORMAL = { "harrow", "bramble", "crag", "dune", "rime", "bull" }
 
 ---------------------------------------------------------------- small helpers
 
@@ -584,6 +593,186 @@ function MOVES.blizzard(f)
     return 4.2
 end
 
+-- Horns down, across the floor in one line.
+function MOVES.charge(f)
+    local from = boss_pos(f)
+    local p = pick(fighters(f))
+    local e = from and p and game.entity(p)
+    if not e then
+        return 0
+    end
+    local d = combat.flat({ x = e.pos.x - from.x, z = e.pos.z - from.z })
+    -- as far as the floor goes that way
+    local far = 26
+    for s = 4, 26, 2 do
+        if math.max(math.abs(from.x + d.x * s - f.center.x), math.abs(from.z + d.z * s - f.center.z)) > (f.def.brink or R - 2) then
+            far = s - 1
+            break
+        end
+    end
+    for s = 1, far, 2.5 do
+        warn({ x = from.x + d.x * s, y = f.center.y, z = from.z + d.z * s }, 2, 2, "#FF5A24")
+    end
+    local boss = f.boss
+    game.stop(boss)
+    local yaw = math.deg(math.atan2(d.z, d.x))
+    game.move(boss, from, yaw)
+    f.next_hit = math.max(f.next_hit, game.time() + 3)
+    f.refollow = game.time() + 2.8
+    f.target = nil
+    roar(f)
+    tell_all(f, "Horns down! Out of his way.", 2)
+    game.after(2, function()
+        if fights[f.id] ~= f or f.boss ~= boss or not game.entity(boss) then
+            return
+        end
+        sound.at("quake", from, 0.35)
+        moves.foe(boss, "sprint")
+        local struck, k = {}, 0
+        local function run()
+            if fights[f.id] ~= f or f.boss ~= boss or not game.entity(boss) then
+                return
+            end
+            k += 1
+            local s = far * k / 10
+            local at = { x = from.x + d.x * s, y = f.center.y + 0.2, z = from.z + d.z * s }
+            game.move(boss, at, yaw)
+            if k % 3 == 0 then
+                flair.effect("fire_burst", at)
+                flames.put(at, 1.6, 5)
+            end
+            for _, q in inside(f, at, 2.6) do
+                if not struck[q] then
+                    struck[q] = true
+                    hurt(f, q, 55, true)
+                    game.launch(q, { x = d.x * 22, y = 7, z = d.z * 22 }) -- off the edge, if it is near
+                end
+            end
+            if k < 10 then
+                game.after(0.05, run)
+            else
+                sound.at("boss_slam", at, 0.4)
+            end
+        end
+        run()
+    end)
+    return 2.9
+end
+
+-- The rock breaks open under everyone, then once more where they went.
+function MOVES.eruptions(f)
+    local function open(say)
+        local spots = {}
+        for _, p in fighters(f) do
+            local e = game.entity(p)
+            table.insert(spots, { x = e.pos.x, y = f.center.y, z = e.pos.z })
+        end
+        table.insert(spots, spot_in(f, 8))
+        for _, at in spots do
+            warn(at, 2.6, 1.8, "#FF7A24")
+        end
+        if say then
+            tell_all(f, "The rock glows under you: move, and keep moving!", 2.5)
+        end
+        game.after(1.8, function()
+            if fights[f.id] ~= f then
+                return
+            end
+            sound.at("fire_hit", spots[1], 0.4)
+            for _, at in spots do
+                flair.effect("fire_burst", { x = at.x, y = at.y + 0.3, z = at.z })
+                flames.put(at, 1.8, 4)
+                for _, p in inside(f, at, 2.6) do
+                    hurt(f, p, 34, true)
+                    game.launch(p, { x = 0, y = 7, z = 0 })
+                end
+            end
+        end)
+    end
+    moves.foe(f.boss, "slam")
+    open(true)
+    game.after(2, function()
+        if fights[f.id] == f then
+            open(false)
+        end
+    end)
+    return 2.4
+end
+
+-- The whole floor burns. The Monkey King drops in with the fan that puts fire
+-- out: only beside him is it safe.
+function MOVES.inferno(f)
+    local b = boss_pos(f)
+    if not b then
+        return 0
+    end
+    local spot
+    for _ = 1, 12 do
+        spot = spot_in(f, 7)
+        if flatd(spot, b) > 8 then
+            break
+        end
+    end
+    local SAFE = 4.5
+    warn(spot, SAFE, 5, "#6FE0A0")
+    for k = 0, 7 do
+        local a = k * math.pi / 4
+        flair.effect("fire_burst", { x = f.center.x + math.cos(a) * (R - 2), y = f.center.y + 0.3, z = f.center.z + math.sin(a) * (R - 2) })
+    end
+    roar(f)
+    f.next_hit = math.max(f.next_hit, game.time() + 5.5)
+    tell_all(f, "He breathes in: the whole floor will burn! Stand by the Monkey King.", 5)
+    game.effect("poof", spot)
+    sound.at("whoosh", spot, 0.4)
+    local king = add(f, "helper", spot, { kind = "helper", name = "The Monkey King", pos = { x = spot.x, y = spot.y + 0.05, z = spot.z }, rig = "wukong" })
+    if king then
+        game.label(king, "The Monkey King", { color = "#FFD45A", height = 2.5 })
+        moves.foe(king, "spin")
+        game.after(3.6, function()
+            if game.entity(king) then
+                moves.foe(king, "cast")
+            end
+        end)
+    end
+    game.after(5, function()
+        if fights[f.id] == f then
+            sound.at("boom", f.center, 0.45)
+            for k = 0, 11 do
+                local a, r = k * 2.4, 3 + k * 0.95
+                local at = { x = f.center.x + math.cos(a) * r, y = f.center.y + 0.3, z = f.center.z + math.sin(a) * r }
+                if flatd(at, spot) > SAFE + 1 then
+                    game.effect("fire_burst", at)
+                end
+            end
+            for _, p in fighters(f) do
+                local e = game.entity(p)
+                if flatd(e.pos, spot) > SAFE + 0.4 then
+                    flair.effect("fire_burst", e.pos)
+                    hurt(f, p, 95, true)
+                end
+            end
+        end
+        game.after(1, function()
+            if king and game.entity(king) then
+                game.effect("poof", spot)
+                game.remove(king)
+                f.adds[king] = nil
+            end
+        end)
+    end)
+    return 5.4
+end
+
+function MOVES.demons(f)
+    for _ = 1, 3 do
+        local at = spot_in(f, 8)
+        flair.effect("fire_burst", at)
+        enemy(f, "fire_demon", at, "zombie_ember", nil, 10, 220, { run = true, reach = 1.6 })
+    end
+    sound.at("fire_cast", f.center, 0.35)
+    return 1
+end
+
 ---------------------------------------------------------------- a fight
 
 function M.raise(f, at, hp)
@@ -698,7 +887,7 @@ local function finish(f, won)
             if not f.def.final then
                 game.after(6, function()
                     if game.entity(p) then
-                        host.note(p, if left == 0 then "All five are beaten: the Loam Heart waits." else left .. " biome bosses left. Then the Loam Heart.", 6)
+                        host.note(p, if left == 0 then "All six are beaten: the Loam Heart waits." else left .. " biome bosses left. Then the Loam Heart.", 6)
                     end
                 end)
             end
@@ -892,7 +1081,7 @@ function M.cleanse(p)
     end
 end
 
--- force: for the developer menu, at once and without the five before the last.
+-- force: for the developer menu, at once and without the six before the last.
 function M.summon(p, id, force)
     local d = M.BY[id]
     local lair = lairs[id]
@@ -915,7 +1104,7 @@ function M.summon(p, id, force)
             end
         end
         if #left > 0 then
-            host.note(p, "The heart sleeps until the five lairs are beaten. Left: " .. table.concat(left, ", ") .. ".", 7)
+            host.note(p, "The heart sleeps until the six lairs are beaten. Left: " .. table.concat(left, ", ") .. ".", 7)
             return
         end
     end
@@ -1150,7 +1339,7 @@ local function build_lair(d, found)
         local a = k * math.pi / 4 + math.pi / 8
         local px, pz = math.floor(math.cos(a) * (R - 0.5) + 0.5), math.floor(math.sin(a) * (R - 0.5) + 0.5)
         box(px, 0, pz, px + 1, 5, pz + 1, d.pillar)
-        box(px, 5, pz, px + 1, 6, pz + 1, "glowshard")
+        box(px, 5, pz, px + 1, 6, pz + 1, if d.id == "bull" then "paper_lamp" else "glowshard")
     end
     if d.id == "dune" then
         for _, m in { { -9, -6 }, { 7, 9 }, { 10, -8 } } do
@@ -1160,6 +1349,30 @@ local function build_lair(d, found)
     elseif d.id == "rime" then
         box(-R + 1, -1, -R + 1, -R + 6, 0, -R + 6, "su_ice")
         box(R - 5, -1, R - 5, R, 0, R, "su_ice")
+    elseif d.id == "bull" then
+        -- a red gate behind the altar, and lanterns that hang from the pillars
+        for _, x in { -5, 4 } do
+            box(x, 0, -R - 1, x + 1, 8, -R, "red_lacquer")
+        end
+        box(-7, 8, -R - 1, 7, 9, -R, "red_lacquer")
+        box(-8, 9, -R - 2, 8, 10, -R + 1, "jade_tile")
+        box(-9, 10, -R - 2, -7, 11, -R + 1, "jade_tile")
+        box(7, 10, -R - 2, 9, 11, -R + 1, "jade_tile")
+        box(-6, 10, -R - 1, 6, 11, -R, "jade_tile")
+        for _, x in { -3, 2 } do
+            box(x, 6, -R - 1, x + 1, 8, -R, "paper_lamp")
+        end
+        -- his floor is an island: a ring of lava a step down, and four narrow ways across it
+        box(-R + 1, -1, -R + 1, R, 0, R, nil)
+        box(-R + 1, -2, -R + 1, R, -1, R, "lava")
+        box(-10, -2, -10, 11, 0, 11, d.floor)
+        box(-1, -2, -R + 1, 2, 0, R, d.floor)
+        box(-R + 1, -2, -1, R, 0, 2, d.floor)
+        box(-3, -2, -R + 1, 4, 0, -R + 6, d.floor) -- (around the altar)
+        for _, q in { { -10, -10 }, { 10, -10 }, { -10, 10 }, { 10, 10 } } do -- corners that broke off
+            box(q[1], -1, q[2], q[1] + 1, 0, q[2] + 1, nil)
+            box(q[1], -2, q[2], q[1] + 1, -1, q[2] + 1, "lava")
+        end
     end
     local pos = { x = cx + 0.5, y = y, z = cz + 0.5 }
     local altar = game.spawn({
@@ -1194,7 +1407,7 @@ end
 -- (steps.luau): what stands already when it starts again is left alone.
 function M.place(at, breathe)
     for _, d in M.LIST do
-        if not lairs[d.id] then
+        if not lairs[d.id] and at[d.id] then
             d.at = at[d.id]
             build_lair(d, at.found)
             breathe()

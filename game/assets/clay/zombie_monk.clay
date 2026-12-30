@@ -1,0 +1,47 @@
+model zombie_monk "a demon monk: a burnt body in an orange robe, embers for fists"
+style painted round=0.012 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color robe #d9822b
+color skin #5a211b rough=0.9
+color coal #231a1c rough=0.9
+color fire #ff7a1f glow=1
+color red #c22a20
+color bone #e6d8b0
+
+part hips at=0,0.84,0
+  box at=0,0.05,0 size=0.255,0.24,0.42 round=0.03 color=coal
+  box at=0,0.135,0 size=0.27,0.06,0.435 round=0.015 color=red
+  hull 0.14,0.12,-0.21 0.14,0.12,0.21 0.2,-0.4,-0.22 0.2,-0.4,0.22 -0.14,0.12,-0.21 -0.14,0.12,0.21 -0.2,-0.4,-0.22 -0.2,-0.4,0.22 color=robe
+part spine on hips at=0,0.16,0
+  box at=0,0.09,0 size=0.245,0.24,0.41 round=0.03 color=robe
+
+part chest on spine at=0,0.17,0
+  box at=0,0.13,0 size=0.27,0.3,0.45 round=0.04 color=robe
+  hull 0.145,0.28,0.2 0.145,0.28,0.05 0.145,-0.06,-0.2 0.145,-0.06,-0.08 0.12,0.28,0.2 0.12,-0.06,-0.2 color=red
+  ball at=0.15,0.24-0.035*i*i+0.035*i,-0.15+0.075*i size=0.06 copies=5 color=bone
+  box at=0.15,0.13,0.1 size=0.02,0.13,0.03 color=fire
+part neck on chest at=0,0.25,0
+  cyl at=0,0.02,0 r=0.075 height=0.08 color=robe
+part head on neck at=0,0.02,0
+  box at=0,0.15,0 size=0.29,0.31,0.29 round=0.08 color=skin
+  box at=0.15,0.17,0.07 size=0.02,0.035,0.075 pair color=fire
+  ball at=0.13,0.27,-0.04+0.08*i size=0.05 copies=2 color=fire
+  hull 0.14,0.05,0.07 0.16,0.05,0 0.14,0.05,-0.07 0.15,-0.12,0 0.1,0.0,0 color=bone
+part arm on chest at=0,0.22,0.285 pair
+  box at=0,-0.1,0 size=0.145,0.31,0.135 round=0.03 color=robe
+
+part elbow on arm at=0,-0.25,0
+  box at=0,-0.09,0 size=0.13,0.25,0.125 round=0.025 color=robe
+  box at=0,-0.13,0 size=0.145,0.16,0.14 color=red
+part hand on elbow at=0,-0.202,0
+  box at=0.005,-0.055,0 size=0.13,0.13,0.12 round=0.03 color=skin
+  ball at=0.02,-0.06,0 size=0.16,0.15,0.14 color=fire
+part leg on hips at=0,-0.01,0.105 pair
+  box at=0,-0.19,0 size=0.19,0.43,0.185 round=0.03 color=coal
+
+part knee on leg at=0,-0.394,0
+  box at=0,-0.14,0 size=0.175,0.35,0.175 round=0.025 color=coal
+  box at=0,-0.24,0 size=0.195,0.17,0.19 round=0.02 color=coal
+
+part foot on knee at=0,-0.336,0
+  box at=0.04,-0.035,0 size=0.28,0.13,0.19 round=0.03 color=coal
+

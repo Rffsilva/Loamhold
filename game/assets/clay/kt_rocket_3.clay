@@ -1,0 +1,15 @@
+model kt_rocket_3 "a green rocket"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color bark #6a4526
+color green #6fa83e
+color greend #4c7f2a
+color greenl #98cc58
+color gold #e8bc48
+color goldd #c0902c
+tube 0,0.035,0 0,0.835,0 r=0.035 color=bark
+plate -0.17,0.485 0.17,0.485 0.17,1.185 -0.17,1.185 plane=side thick=0.03 at=0,0,0.02 color=green
+plate 0.05,0.485 0.17,0.485 0.17,1.185 0.05,1.185 plane=side thick=0.03 at=0,0,0.04 color=greend
+tube -0.1,0.555,0.04 -0.1,1.115,0.04 r=0.025 color=greenl
+plate -0.24,1.185 0.24,1.185 0,1.535 plane=side thick=0.03 at=0,0,0.04 color=gold
+plate 0.04,1.185 0.24,1.185 0,1.535 plane=side thick=0.03 at=0,0,0.06 color=goldd
+plate -0.19,0.755 0.19,0.755 0.19,0.875 -0.19,0.875 plane=side thick=0.03 at=0,0,0.06 color=gold

@@ -37,7 +37,7 @@ local towns = {} -- name -> town
 T.towns = towns
 local used = {} -- "x,z" -> the building standing there
 
-local KINDS = { "food", "wood", "stone", "gold", "coal", "jam", "coffee", "tea", "dates", "fish", "flour", "planks", "bread", "tools", "iron", "starstone", "horses" } -- only add at the end
+local KINDS = { "food", "wood", "stone", "gold", "coal", "jam", "coffee", "tea", "dates", "fish", "flour", "planks", "bread", "tools", "iron", "starstone", "horses", "fireworks" } -- only add at the end
 T.KINDS = KINDS
 T.RAW = { "food", "wood", "stone", "gold", "coal" } -- comes from the land
 T.MADE = { "flour", "planks", "bread", "tools" } -- made of other goods
@@ -58,15 +58,16 @@ local TREATS = {
     tea = { name = "Tea", does = "villagers build and mend half as fast again", build = 1.5 },
     dates = { name = "Dates", does = "soldiers hit 25% harder", hit = 1.25 },
     fish = { name = "Smoked fish", does = "soldiers heal between fights", heal = 2 },
+    fireworks = { name = "Fireworks", does = "a quarter fewer raiders dare to come", scare = 0.75 },
 }
 T.TREATS = TREATS
 local LANDS = {
     plains = { name = "Plains town", makes = "kitchen" }, forest = { name = "Forest town", makes = "coffee" }, mountains = { name = "Mountain town", makes = "tea" },
-    desert = { name = "Desert town", makes = "dates" }, tundra = { name = "Snow town", makes = "smokehouse" },
+    desert = { name = "Desert town", makes = "dates" }, tundra = { name = "Snow town", makes = "smokehouse" }, volcano = { name = "Volcano town", makes = "firework_shop" },
 }
-local MOST_TOWNS = 5 -- of one founder: one for each land
+local MOST_TOWNS = 6 -- of one founder: one for each land
 local AWAKE = 180 -- with nobody this near, a town is asleep
-local TINT = { food = "#ff9a8a", wood = "#e0b070", stone = "#d0d6dc", gold = "#ffd95e", coal = "#8f95a8", jam = "#e8607a", coffee = "#b98a62", tea = "#9fce7a", dates = "#d98a4a", fish = "#9fc4d8", flour = "#f4ead0", planks = "#d9a860", bread = "#e0944a", tools = "#a8bccc" }
+local TINT = { food = "#ff9a8a", wood = "#e0b070", stone = "#d0d6dc", gold = "#ffd95e", coal = "#8f95a8", jam = "#e8607a", coffee = "#b98a62", tea = "#9fce7a", dates = "#d98a4a", fish = "#9fc4d8", fireworks = "#ff7a5a", flour = "#f4ead0", planks = "#d9a860", bread = "#e0944a", tools = "#a8bccc" }
 T.TINT = TINT
 local MOST = 80 -- villagers in one town: a limit of the computer, not of the rules
 local MOST_SOLDIERS = 30
@@ -136,7 +137,7 @@ function T.of(p)
     return at
 end
 
--- The kind of land it stands in (nil: none of the five), and what to call it.
+-- The kind of land it stands in (nil: none of the six), and what to call it.
 function T.land(t)
     local b = t.builds[1]
     t.land = t.land or (b and game.biome(b.x + 5.5, b.z + 5.5)) or nil
@@ -615,6 +616,40 @@ local B = {
         end,
     },
     -- what makes one good out of others: `uses` for each, never below KEEP of it
+    firework_shop = {
+        one = true, name = "Firework workshop", land = "volcano", about = "Makes fireworks, only by the volcano", icon = "fireworks", age = 3, grows = "staff", size = 7, tall = 7, hp = 200, work = 30, cost = { planks = 60, gold = 40 }, staff = 4, makes = "fireworks", every = 14, act = "hammer", who = "firework makers",
+        plan = function()
+            local l = { { 0, -1, 0, 7, 0, 7, "lib_stone_dark" } }
+            local function box(...)
+                table.insert(l, { ... })
+            end
+            box(0.5, 0, 0.5, 6.5, 3, 3.5, "city_plaster")
+            for _, x in { 0.25, 2.25, 4.25, 6.25 } do
+                box(x, 0, 3.375, x + 0.5, 3, 3.75, "red_lacquer")
+            end
+            box(2.75, 0, 3.5, 4.25, 2.25, 3.5625, "lib_black")
+            -- a tiled roof with its corners turned up
+            box(-0.25, 3, -0.25, 7.25, 3.375, 4.5, "jade_tile")
+            for _, x in { -0.25, 6.75 } do
+                box(x, 3.375, -0.25, x + 0.5, 3.75, 0.25, "jade_tile")
+                box(x, 3.375, 4, x + 0.5, 3.75, 4.5, "jade_tile")
+            end
+            box(0.75, 3.375, 0.5, 6.25, 3.875, 3.5, "jade_tile")
+            box(1.75, 3.875, 1.25, 5.25, 4.375, 2.75, "jade_tile")
+            for _, x in { 0.875, 5.625 } do
+                box(x, 2.25, 4, x + 0.5, 2.875, 4.5, "paper_lamp")
+            end
+            -- rockets in their rack
+            box(1, 0, 5.25, 1.25, 1.25, 5.75, "lib_bark")
+            box(5.75, 0, 5.25, 6, 1.25, 5.75, "lib_bark")
+            box(1, 0.75, 5.25, 6, 1, 5.75, "lib_wood_dark")
+            for x = 1.5, 5, 0.875 do
+                box(x, 0.25, 5.375, x + 0.375, 1.75, 5.625, "lib_cloth_red")
+                box(x + 0.0625, 1.75, 5.4375, x + 0.3125, 2, 5.5625, "lib_gold")
+            end
+            return l
+        end,
+    },
     mill = {
         one = true, name = "Mill", about = "Grinds 2 wheat into 1 flour. Villagers come to work here by themselves", icon = "t_mill", age = 2, grows = "staff", size = 7, tall = 12, hp = 220, work = 30, cost = { wood = 120, stone = 40 }, staff = 3, makes = "flour", uses = { food = 2 }, every = 8, act = "gather", who = "millers",
         plan = function()
@@ -895,6 +930,31 @@ local B = {
         box(5, 12.5, 5, 6, 21, 6, "lib_crystal")
         box(4.25, 15.25, 4.25, 6.75, 17.75, 6.75, "lantern_light")
     end),
+    jadepagoda = wonder("Jade Pagoda", "volcano", "Whoever comes by has skills ready sooner for 2 hours", function(box)
+        steps(box, { { 0, "basalt" }, { 1, "city_blocks" } })
+        for k = 0, 4 do -- five storeys, each smaller than the one below
+            local d, y = 2 + k * 0.5, 1 + k * 3.5
+            box(d, y, d, 11 - d, y + 2.75, 11 - d, "city_plaster")
+            for _, a in { d, 10.5 - d } do
+                for _, b in { d, 10.5 - d } do
+                    box(a - 0.0625, y, b - 0.0625, a + 0.5625, y + 2.75, b + 0.5625, "red_lacquer")
+                end
+            end
+            box(4.75, y, d - 0.0625, 6.25, y + 1.75, 11.0625 - d, "lib_black")
+            box(d - 0.0625, y + 0.5, 4.75, 11.0625 - d, y + 1.75, 6.25, "lib_black")
+            box(d - 1, y + 2.75, d - 1, 12 - d, y + 3.125, 12 - d, "jade_tile")
+            box(d - 0.5, y + 3.125, d - 0.5, 11.5 - d, y + 3.5, 11.5 - d, "jade_tile")
+            for _, a in { d - 1, 11.5 - d } do
+                for _, b in { d - 1, 11.5 - d } do
+                    box(a, y + 3.125, b, a + 0.5, y + 3.625, b + 0.5, "lib_gold")
+                    box(a, y + 2, b, a + 0.5, y + 2.75, b + 0.5, "paper_lamp")
+                end
+            end
+        end
+        box(4.25, 18.5, 4.25, 6.75, 19.25, 6.75, "jade_tile")
+        box(5, 19.25, 5, 6, 23, 6, "lib_gold")
+        box(4.75, 20.5, 4.75, 6.25, 21.5, 6.25, "paper_lamp")
+    end),
     -- walls and gates stand along a line, not on a square
     wall = { name = "Wall", about = "Click where it starts, then where it ends", icon = "t_wall", work = 1, age = 2, line = true, tiers = {
         { name = "Wooden wall", cost = { wood = 2 }, hp = 60 }, { name = "Reinforced wall", cost = { wood = 1, stone = 2 }, hp = 110 }, { name = "Stone wall", cost = { stone = 4 }, hp = 200 },
@@ -905,7 +965,7 @@ local B = {
 }
 T.B = B
 T.BUILD = { "house", "farm", "camp", "store", "market", "mill", "sawmill", "quarry", "goldmine", "range", "barracks", "wall", "gate", "tower", "bakery", "coalpit", "stable", "smithy", "road", "well", "station" } -- by age
-local NUMBERED = { "center", "house", "store", "farm", "barracks", "range", "tower", "wall", "gate", "camp", "quarry", "coalpit", "kitchen", "coffee", "tea", "dates", "smokehouse", "goldmine", "mill", "sawmill", "bakery", "smithy", "market", "stable", "well", "crown", "worldtree", "skystair", "sunstep", "froststar", "station" } -- only add at the end
+local NUMBERED = { "center", "house", "store", "farm", "barracks", "range", "tower", "wall", "gate", "camp", "quarry", "coalpit", "kitchen", "coffee", "tea", "dates", "smokehouse", "goldmine", "mill", "sawmill", "bakery", "smithy", "market", "stable", "well", "crown", "worldtree", "skystair", "sunstep", "froststar", "station", "firework_shop", "jadepagoda" } -- only add at the end
 local NUMBER = {}
 for i, k in NUMBERED do
     NUMBER[k] = i
@@ -2435,7 +2495,7 @@ local function doing(u)
     return if job.type == "gather" then DOES[job.res] elseif job.type == "staff" then B[job.b.kind].act elseif job.type == "build" then "hammer" else nil
 end
 
-local LOADS = { flour = "coffee", planks = "wood", bread = "food", tools = "stone", iron = "stone", starstone = "stone" } -- (looks like)
+local LOADS = { flour = "coffee", planks = "wood", bread = "food", tools = "stone", iron = "stone", starstone = "stone", fireworks = "wood" } -- (looks like)
 function T.load_model(res)
     return "ld_" .. (LOADS[res] or res)
 end
@@ -3219,7 +3279,8 @@ function T.raiders(t)
         friends += if e and kit.dist(e.pos, middle_of(t.builds[1])) < NEAR then 1 else 0
     end
     local n = 2 + math.min(4, (t.nights or 0) // 2) + #t.units // 7 + builds // 6 + goods // 900
-    return math.min(20, math.floor(n * (1 + 0.25 * math.max(0, friends - 1))))
+    n = math.min(20, math.floor(n * (1 + 0.25 * math.max(0, friends - 1))))
+    return math.max(2, math.floor(n * treat(t, "fireworks", "scare", 1)))
 end
 
 -- How strong each of them is, against the usual 1: whoever envies a city is no longer a poor neighbour.
@@ -3968,7 +4029,7 @@ end
 T.WORTH = {
     log = { "wood", 5 }, planks = { "wood", 1 }, stone = { "stone", 5 }, gold = { "gold", 10 }, berries = { "food", 4 }, wheat = { "food", 4 }, bread = { "bread", 3 }, porridge = { "food", 8 }, flatbread = { "flour", 4 }, pie = { "bread", 5 },
     raw_meat = { "food", 8 }, cooked_meat = { "food", 12 }, coal = { "coal", 5 }, raw_iron = { "iron", 1 }, ingot = { "iron", 1 }, starstone = { "starstone", 1 },
-    jam = { "jam", 1 }, coffee = { "coffee", 1 }, tea = { "tea", 1 }, dates = { "dates", 1 }, smoked_fish = { "fish", 1 },
+    jam = { "jam", 1 }, coffee = { "coffee", 1 }, tea = { "tea", 1 }, dates = { "dates", 1 }, smoked_fish = { "fish", 1 }, fireworks = { "fireworks", 1 },
 }
 -- What the market gives a player for the town's goods: { age it opens in, item, how many, price }.
 -- The further the town, the more each thing is worth.
@@ -3977,7 +4038,7 @@ T.TRADES = {
     { 2, "flatbread", 2, { flour = 10 } }, { 2, "planks", 24, { planks = 12 } }, { 2, "brick", 12, { stone = 30, wood = 10 } }, { 2, "gold", 4, { gold = 40 } },
     { 3, "bread", 4, { bread = 12 } }, { 3, "coal", 8, { coal = 40 } }, { 3, "glass", 12, { stone = 20, coal = 10 } },
     { 4, "pie", 2, { bread = 12, flour = 8 } }, { 4, "ingot", 4, { tools = 8, coal = 10 } }, { 4, "tonic", 2, { bread = 10, gold = 30 } },
-    { 1, "jam", 20, { jam = 20 } }, { 1, "coffee", 20, { coffee = 20 } }, { 1, "tea", 20, { tea = 20 } }, { 1, "dates", 20, { dates = 20 } }, { 1, "smoked_fish", 20, { fish = 20 } },
+    { 1, "jam", 20, { jam = 20 } }, { 1, "coffee", 20, { coffee = 20 } }, { 1, "tea", 20, { tea = 20 } }, { 1, "dates", 20, { dates = 20 } }, { 1, "smoked_fish", 20, { fish = 20 } }, { 1, "fireworks", 20, { fireworks = 20 } },
 }
 
 -- Everything of use a player carries goes into the stores, as far as it fits.
@@ -3996,7 +4057,7 @@ function T.deposit(t, p)
     return if next(got) then "Stored " .. cost_text(got) elseif over then "The warehouses are full" else "You carry nothing the town can use"
 end
 
-T.FIRST_TREAT = #T.TRADES - 4
+T.FIRST_TREAT = #T.TRADES - 5
 -- Why a trade can't be made now (nil: it can).
 function T.no_trade(t, i)
     local o = T.TRADES[i]

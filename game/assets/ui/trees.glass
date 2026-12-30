@@ -10,7 +10,7 @@ preview tr_deeds=[{"name":"Blocks dug","n":120,"full":250,"text":"120 / 250"},{"
 preview tr_lands=[{"name":"The plains","boss":"The Harrow King","won":false,"state":"3 tasks left","tasks":"<good>Done:</> Beat creatures here  12 / 12\nDig blocks here  34 / 60\nBuild here (a town house is 10)  0 / 40\nFind Harrowgate","suit1":{"icon":"i_su_harebell","dim":true},"suit2":{"icon":"i_su_kitewright","dim":true}}]
 
 veil fill=deep/60
-panel at=center w=1400 h=1000 gap=16
+panel at=center w=1720 h=1000 gap=16
   row along=apart w=full across=middle
     row gap=10
       tab trees "Trees" set=tr_tab:trees
@@ -60,8 +60,8 @@ panel at=center w=1400 h=1000 gap=16
       button undo "Take these points back, free" icon=arrow-counter-clockwise .quiet w=440 off=tr_spent<1
   col gap=14 grow=1 w=full across=fill if=tr_tab=lands
     small "Every task done, a land's boss can be woken. What friends do counts for all of you. The boss gives its suits to everyone in the world."
-    grid cols=3 gap=16 w=full
-      card each=tr_lands on=it.won pad=18 h=356
+    grid cols=4 gap=16 w=full
+      card each=tr_lands on=it.won pad=18 h=384
         col gap=8 w=full h=full across=fill
           text "{it.name}" size=28
           small "{it.boss}: {it.state}" color=accent

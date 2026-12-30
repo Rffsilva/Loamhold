@@ -43093,3 +43093,29 @@ variation = 0.06
 [material.surface]
 relief = 1.0
 round = 1.0
+
+[[material]]
+id = 3965
+name = "zombie_monk_0"
+description = "a colour of the model zombie_monk"
+color = "#f5820f"
+roughness = 0.7944746
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3966
+name = "zombie_monk_1"
+description = "a glowing colour of the model zombie_monk"
+color = "#5f140f"
+roughness = 0.75
+emission = 0.8
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0

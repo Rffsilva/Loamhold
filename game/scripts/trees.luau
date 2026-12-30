@@ -82,6 +82,7 @@ M.LANDS = {
     { id = "mountains", name = "The mountains", boss = "crag", city = "cinderforge", suits = { "anvilgale", "linesman" } },
     { id = "desert", name = "The desert", boss = "dune", city = "sunspire", suits = { "moldwarp", "jackspring" } },
     { id = "tundra", name = "The snowfields", boss = "rime", city = "frostport", suits = { "rimewalker", "lamplighter" } },
+    { id = "volcano", name = "The volcano", boss = "bull", city = "lanternfall", suits = { "cloudstride", "emberpaw" } },
     { id = "heart", name = "The Loam Heart", boss = "heart", suits = { "cinderwing", "threadneedle" } },
 }
 -- Every way of playing is needed to wake a boss: friends share the tasks out, and
@@ -478,7 +479,7 @@ end
 function M.can_wake(boss)
     local land = M.BY_BOSS[boss]
     if not land or not land.city then
-        return true -- the Loam Heart asks for the other five (bosses.luau)
+        return true -- the Loam Heart asks for the other six (bosses.luau)
     end
     for q in mine do
         if M.done(q, land.id) >= M.ASKS or M.beaten(q, boss) then
@@ -610,7 +611,7 @@ function M.draw(p)
             local left = M.ASKS - M.done(p, l.id)
             card.state = if card.won then "Beaten" elseif left <= 0 then "The altar answers" else left .. (if left == 1 then " task left" else " tasks left")
         else
-            card.tasks = "Beat the other five first."
+            card.tasks = "Beat the other six first."
             card.state = if card.won then "Beaten" else "Asleep"
         end
         for i, s in l.suits do

@@ -1,0 +1,30 @@
+format = 1
+model = "805c83860072a05e28da8fb7a3992987"
+size = [
+    4,
+    9,
+    4,
+]
+solid = 85
+description = "part of the model zombie_monk"
+source = "part of assets/clay/zombie_monk.clay"
+created = "2026-12-30T14:17:01Z"
+materials = [
+    [
+    3965,
+    81,
+],
+    [
+    3947,
+    4,
+],
+]
+
+[fine]
+model = "a507aa5b2451197c13ea52b2763cf182"
+size = [
+    30,
+    71,
+    29,
+]
+detail = 8

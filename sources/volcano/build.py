@@ -213,6 +213,31 @@ color bone #e6d8b0
            hand="  hull 0.05,-0.1,-0.05+0.05*i 0.02,-0.1,-0.03+0.05*i 0.03,-0.1,-0.06+0.05*i 0.06,-0.19,-0.05+0.05*i copies=3 color=bone",
            knee="  box at=0.09,-0.05,0 size=0.02,0.14,0.03 color=fire")
 
+MONK = """
+color robe #d9822b
+color skin #5a211b rough=0.9
+color coal #231a1c rough=0.9
+color fire #ff7a1f glow=1
+color red #c22a20
+color bone #e6d8b0
+""" + body("robe", "coal", "red", "robe", "skin", "coal",
+           hips="  hull 0.14,0.12,-0.21 0.14,0.12,0.21 0.2,-0.4,-0.22 0.2,-0.4,0.22 -0.14,0.12,-0.21 -0.14,0.12,0.21 -0.2,-0.4,-0.22 -0.2,-0.4,0.22 color=robe",
+           chest="""  hull 0.145,0.28,0.2 0.145,0.28,0.05 0.145,-0.06,-0.2 0.145,-0.06,-0.08 0.12,0.28,0.2 0.12,-0.06,-0.2 color=red
+  ball at=0.15,0.24-0.035*i*i+0.035*i,-0.15+0.075*i size=0.06 copies=5 color=bone
+  box at=0.15,0.13,0.1 size=0.02,0.13,0.03 color=fire""",
+           head="""  box at=0,0.15,0 size=0.29,0.31,0.29 round=0.08 color=skin
+  box at=0.15,0.17,0.07 size=0.02,0.035,0.075 pair color=fire
+  ball at=0.13,0.27,-0.04+0.08*i size=0.05 copies=2 color=fire
+  hull 0.14,0.05,0.07 0.16,0.05,0 0.14,0.05,-0.07 0.15,-0.12,0 0.1,0.0,0 color=bone""",
+           elbow="  box at=0,-0.13,0 size=0.145,0.16,0.14 color=red",
+           hand="  ball at=0.02,-0.06,0 size=0.16,0.15,0.14 color=fire")
+
+HORNED = EMBER.replace("""  hull 0.1,0.26,0.1 0.02,0.26,0.13 0.1,0.26,0.16 0.16,0.5,0.17 pair color=bone
+""", """  tube 0.03,0.24,0.14 0.04,0.3,0.32 0.12,0.42,0.42 0.3,0.56,0.42 r=0.07,0.06,0.045,0.01 pair color=bone
+  box at=0.17,0.07,0 size=0.14,0.13,0.2 round=0.03 color=coal
+  tube 0.25,0.06,0.04 0.29,0,0.03 0.28,-0.04,0 0.29,0,-0.03 0.25,0.06,-0.04 r=0.014 color=gold
+""").replace('0,0.2,0.38 0,0.46,0.4 pair color=coal', '0,0.12,0.42 0,0.52,0.44 pair color=gold')
+
 CLOUD_SUIT = """
 color main #f0b63c
 color dark #b3261e
@@ -321,6 +346,8 @@ CLAY = {
     "boss_bull": ("the Bull Demon King: a horned giant in black iron scales, his mane on fire, a trident in his hand", FLAT % 0.01 + BULL, 8),
     "wukong": ("the Monkey King: golden mail, a tiger skirt, two long feathers and his iron staff", FLAT % 0.012 + WUKONG, 6),
     "zombie_ember": ("a fire demon: a burnt body with embers in its cracks and a head of flame", FLAT % 0.012 + EMBER, 6),
+    "zombie_monk": ("a demon monk: a burnt body in an orange robe, embers for fists", FLAT % 0.012 + MONK, 6),
+    "zombie_horned": ("a lieutenant of the Bull Demon King: horns, a gold ring in the nose, gold on the shoulders", FLAT % 0.012 + HORNED, 6),
     "suit_cloudstride": ("a golden monkey king's suit with clouds at the shoulders and feet", FLAT % 0.012 + CLOUD_SUIT, 6),
     "suit_emberpaw": ("a festival lion's suit: red cloth, golden curls, ember eyes", FLAT % 0.012 + LION_SUIT, 6),
     "arm_cloudstride": ("cloudstride sleeve", FLAT % 0 + ARM % ("#f0b63c", "#6fa8d8", "#b3261e", "#a8662a"), 4),
@@ -341,6 +368,8 @@ CLAY = {
 CLIPS = {
     "boss_bull": ("boss_dune", {}, None),
     "zombie_ember": ("zombie_smith", {}, None),
+    "zombie_monk": ("zombie_smith", {}, None),
+    "zombie_horned": ("zombie_smith", {}, None),
     "suit_cloudstride": ("suit_harebell", {}, None),
     "suit_emberpaw": ("suit_harebell", {}, None),
     "wukong": ("hero_smith", {"belly": "spine", "torso": "chest"}, ["idle", "walk", "run", "sprint", "jump", "fall", "hurt", "cast", "call", "spin", "slam", "slash", "staff", "cheer", "use"]),

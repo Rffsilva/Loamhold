@@ -42,6 +42,7 @@ local city = require("city")
 local zombies = require("zombies")
 local saves = require("saves")
 local lands = require("lands")
+local volcano = require("volcano")
 local worlds = require("worlds")
 local steps = require("steps")
 local heroes = require("heroes")
@@ -631,6 +632,7 @@ end
 local LOOT = {
     { bread = 4, arrow = 12, coal = 8, bow = 1, iron_shovel = 1 }, { ingot = 5, lantern = 6, wool = 3, bone = 2, iron_sword = 1 },
     { starstone = 2, tonic = 2, gloom = 5, iron_plate = 1 }, { starstone = 3, ingot = 6, tonic = 3, star_boots = 1 },
+    { cinnabar = 8, fireworks = 6, starstone = 2, tonic = 2 }, { cinnabar = 6, fireworks = 4, crystal = 6, starstone = 3 }, -- the pagodas (volcano.luau)
 }
 
 -- What is in a chest, as slots. A ruin's chest starts with its treasure.
@@ -1751,7 +1753,7 @@ end
 
 -- The place itself, softly: drips below, birds by day, crickets by night, wind on bare ground, waves by a lake.
 -- Each is heard only by the one standing there.
-local BARE = { desert = true, mountains = true, tundra = true }
+local BARE = { desert = true, mountains = true, tundra = true, volcano = true }
 local hush = {} -- player -> when the next one may start
 
 -- A sound that goes on for one player. The engine has 32 such places in all,
@@ -2507,7 +2509,9 @@ function build_world(at)
     end
     local mine = build_turn
     local sx, sz = at.start[1], at.start[2]
-    local pieces = {}
+    local pieces = { function(breathe)
+        lands.fill(at, ground_at, breathe)
+    end }
     for i, spot in RUIN_SPOTS do
         table.insert(pieces, function(breathe)
             local place = at.found["ruin" .. i]
@@ -2536,6 +2540,9 @@ function build_world(at)
         nodes.on = true
         city.place(at, ground_at)
     end)
+    for _, piece in volcano.places(at) do
+        table.insert(pieces, piece)
+    end
     steps.run(function()
         return build_turn == mine -- (else the world was closed meanwhile)
     end, pieces, steps.QUICK)
@@ -2647,6 +2654,9 @@ function use_hall(p, id)
         return true
     elseif e.kind == "altar" then
         bosses.summon(p, e.props.boss)
+        return true
+    elseif e.kind == "wukong" then
+        volcano.talk(p)
         return true
     elseif e.kind == "bell" then
         if trial then
@@ -2888,11 +2898,23 @@ local function strike(p, hit)
             combat.throw(id, game.entity(p).pos, 7, 4)
         end
     end
+    if it and it.id == "palm_fan" then -- a gust: whatever stands before it flies off
+        s.next_hit = game.time() + 0.55
+        local from = game.entity(p).pos
+        game.effect("jade_burst", hit.point)
+        sound.at("whoosh", hit.point, 0.35)
+        for _, id in combat.cone({ x = from.x, y = from.y + 1, z = from.z }, aiming.of(p) or { x = 1, y = 0, z = 0 }, 5, 0.6) do
+            if id ~= hit.id then
+                game.damage(id, 16 * combat.power(p), p)
+            end
+            combat.throw(id, from, 11, 5)
+        end
+    end
     s.back = not s.back
     moves.act(p, if not (d and d.tool) then "thrust" elseif s.back then "slash" else "slash_back")
     game.effect("hit", hit.point)
     feel.landed(p, hit.point, it and it.id == "maul" or d and d.tool == "sword")
-    if e.kind ~= "zombie" and e.kind ~= "warden" and e.kind ~= "boss" and combat.FOES[e.kind] and e.kind ~= "dummy" and not combat.FIXED[e.kind] and not (it and it.id == "maul") and not game.prop(e.id, "raid") then
+    if e.kind ~= "zombie" and e.kind ~= "warden" and e.kind ~= "boss" and combat.FOES[e.kind] and e.kind ~= "dummy" and not combat.FIXED[e.kind] and not (it and (it.id == "maul" or it.id == "palm_fan")) and not game.prop(e.id, "raid") then
         combat.throw(hit.id, game.entity(p).pos, 3, 3.2) -- knocked back a step
     end
     sound.at(if d and d.tool == "sword" then "sword_hit" else "tool_hit", hit.point, 0.4)
@@ -2933,10 +2955,52 @@ local function throw_charge(p, aim, eye)
         sound.at("throw", eye, 0.35)
     end
 end
+
+-- A firework climbs where one looks and opens in three colours. The dead of a city go to see what it was.
+local rockets = {} -- rocket -> what opens it
+local function light_firework(p, aim, eye)
+    local from = { x = eye.x + aim.x * 0.6, y = eye.y + aim.y * 0.6, z = eye.z + aim.z * 0.6 }
+    local dir = combat.unit(aim.x, math.max(aim.y, 0.15) + 0.35, aim.z)
+    local id = game.shoot({ from = from, dir = dir, speed = 24, gravity = 0, life = 1.6, owner = p, radius = 0.1, model = "p_rocket", effect = "sparks", sound = "" })
+    if not id then
+        return
+    end
+    sound.at("fire_cast", eye, 0.3)
+    local left = game.time()
+    rockets[id] = function()
+        rockets[id] = nil
+        local far = 24 * (game.time() - left)
+        local at = { x = from.x + dir.x * far, y = from.y + dir.y * far, z = from.z + dir.z * far }
+        if game.entity(id) then
+            game.remove(id)
+        end
+        local flair = require("flair")
+        for k, name in ({ { "fire_burst", "holy_burst", "jade_burst" }, { "blood_burst", "holy_burst", "storm_burst" }, { "arcane_burst", "fire_burst", "holy_burst" } })[game.random(1, 3)] do
+            local a = k * math.pi * 2 / 3
+            flair.effect(name, { x = at.x + math.cos(a) * 1.4, y = at.y + (k - 2), z = at.z + math.sin(a) * 1.4 })
+        end
+        game.effect("stars", at)
+        game.light(at, 22, { color = "#ffd08a", strength = 10, seconds = 0.8, to_radius = 6 })
+        sound.at("boom", at, 0.3)
+        local c = city.at(at.x, at.z, 20)
+        if c and c.ready then
+            city.on_noise(c, at, 80)
+        end
+    end
+    game.after(1.3, function()
+        if rockets[id] then
+            rockets[id]()
+        end
+    end)
+end
 game.on("projectile_hit", function(hit)
     if arrows[hit.id] then
         arrows[hit.id] = nil
         sound.at("arrow_hit", hit.pos, 0.8)
+        return
+    end
+    if rockets[hit.id] then
+        rockets[hit.id]()
         return
     end
     local p = charges[hit.id]
@@ -2979,6 +3043,14 @@ local function use(p, aim, eye, again)
     if chosen(p) and chosen(p).id == "breach_charge" then
         if not again then
             throw_charge(p, aim, eye)
+            use_up(p)
+            moves.swing(p, "cast")
+        end
+        return
+    end
+    if chosen(p) and chosen(p).id == "fireworks" then
+        if not again then
+            light_firework(p, aim, eye)
             use_up(p)
             moves.swing(p, "cast")
         end
@@ -3843,6 +3915,9 @@ map.setup({
                 add(lair.pos, "crown", "#FF9A7A", d.name)
             end
         end
+        for _, t in volcano.pagodas do
+            add(t.pos, "columns", "#E0604A", "Pagoda")
+        end
         for _, c in city.LIST do
             if c.ready then
                 add({ x = c.at[1], z = c.at[2] }, "skull", "#C9D8B0", c.name)
@@ -3985,8 +4060,8 @@ function at_start(x, z)
     local w = worlds.current()
     return w ~= nil and math.abs(x - w.at.start[1]) + math.abs(z - w.at.start[2]) < 6
 end
-nodes.setup(function(x, z)
-    if bosses.near_lair(x, z, 0) or city.at(x, z, 11) then
+local function wild(x, z) -- does nothing of ours stand here?
+    if bosses.near_lair(x, z, 0) or city.at(x, z, 11) or volcano.near_pagoda(x, z, 14) then
         return false
     end
     if town.building_at(x, z) or at_start(x, z) then
@@ -4001,7 +4076,26 @@ nodes.setup(function(x, z)
         end
     end
     return true
-end)
+end
+nodes.setup(wild)
+volcano.setup({
+    ground = ground_at, taken = on_site, give = give,
+    note = function(p, text, seconds)
+        hint(p, text, seconds or 4)
+    end,
+    free = function(x, z) -- (no lava where players start)
+        local w = worlds.current()
+        return w ~= nil and math.abs(x - w.at.start[1]) + math.abs(z - w.at.start[2]) > 20 and wild(x, z)
+    end,
+    playing = function(p)
+        local s = state[p]
+        return s ~= nil and worlds.inside(p) and not s.restoring and not title.is_open(p) and s.menu ~= "town" and not arena.on()
+    end,
+    cool = function(p) -- lava does not burn them
+        local suit, it = suits.of(p), held(p)
+        return suit ~= nil and suit.id == "emberpaw" or it ~= nil and it.id == "palm_fan"
+    end,
+})
 zombies.setup({
     note = function(p, text, seconds)
         hint(p, text, seconds)
@@ -4484,6 +4578,7 @@ function clear_world()
     raid.clear()
     bosses.clear()
     city.clear()
+    volcano.clear()
     land.clear()
     for _, id in game.entities() do
         local e = game.entity(id)

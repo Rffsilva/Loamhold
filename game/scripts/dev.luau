@@ -130,7 +130,7 @@ end
 
 -- A second town in the nearest other land, a station in both and a line between them: a little at a time.
 -- Returns why not.
-local LANDS = { plains = true, forest = true, mountains = true, desert = true, tundra = true }
+local LANDS = { plains = true, forest = true, mountains = true, desert = true, tundra = true, volcano = true }
 local function new_line(p)
     local t = town.of(p)
     if not t or not t.builds[1] then

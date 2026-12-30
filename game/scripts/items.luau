@@ -26,6 +26,7 @@ M.ORDER = {
     "copper_pick", "copper_axe", "copper_shovel",
     "linen_helmet", "linen_plate", "linen_legs", "linen_boots", "weave_helmet", "weave_plate", "weave_legs", "weave_boots",
     "bonehide_helmet", "bonehide_plate", "bonehide_legs", "bonehide_boots",
+    "cinnabar", "red_planks", "palm_fan", "fireworks",
 }
 
 local I = {}
@@ -63,13 +64,14 @@ item("raw_copper", "Raw copper", "Smelt it in a kiln")
 item("copper", "Copper bar", "The first metal: tools, and a forge")
 item("steel", "Steel bar", "Iron hardened with carbon. For the best tools and armour")
 item("carbon", "Carbon", "Hardens iron into steel at a forge.\nFrom tar or amber in a kiln, or from coal at a forge")
-item("crystal", "Cut crystal", "Woven into the best cloth.\nFrom ice crystals, obsidian or glowshards in a kiln")
+item("crystal", "Cut crystal", "Woven into the best cloth.\nFrom ice crystals, obsidian, cinnabar or glowshards in a kiln")
 item("cloth", "Cloth", "Woven at a loom, from flax or wool. For cloth armour and beds")
 item("flax", "Flax", "Grows on the plains. A loom makes cloth of it")
 item("amber", "Amber", "From old stumps in the forest. Glows in a lamp, or becomes carbon in a kiln")
 item("obsidian", "Obsidian", "Black glass from the mountains. Takes a stone pick.\nKegs don't break it. Becomes crystal in a kiln")
 item("tar", "Tar", "From black pools in the desert. Darkens planks, or becomes carbon in a kiln")
 item("ice_crystal", "Ice crystal", "From the snowfields. Bricks of ice, or crystal in a kiln")
+item("cinnabar", "Cinnabar", "Red stone from the volcano. Paints planks, or becomes crystal in a kiln")
 item("forge", "Forge", "Right click it to work metal: tools, metal armour, the better weapons")
 item("loom", "Loom", "Right click it to weave cloth, and to make cloth and leather armour")
 item("thatch", "Thatch", "Roofs of the plains")
@@ -77,6 +79,7 @@ item("amber_lamp", "Amber lamp", "A block of light. Keeps creatures of the night
 item("obsidian_brick", "Obsidian brick", "Kegs don't break it")
 item("tar_planks", "Tarred planks")
 item("ice_brick", "Ice brick", "It never melts")
+item("red_planks", "Red lacquered planks")
 item("stick", "Stick")
 item("coal", "Coal", "Smelts eight things in a kiln")
 item("raw_iron", "Raw iron", "Smelt it in a kiln")
@@ -177,12 +180,14 @@ item("bramble_mantle", "Bramble Mantle", "Mother Bramblehart's living bark.\nTur
 item("crag_greaves", "Crag Greaves", "Stone from Cragmaw's knees.\nTurns away 26% of every blow", { max = 1, uses = 4000, part = 3, cut = 0.26 })
 item("dune_treads", "Dune Treads", "The Sand Tyrant's shell, made into boots.\nTurns away 13% of every blow", { max = 1, uses = 4000, part = 4, cut = 0.13 })
 item("rimefang", "Rimefang", "A tooth of Rimewarden's ice. Hits for 52 damage", { max = 1, uses = 4000, tool = "sword", tier = 4, damage = 52 })
+item("palm_fan", "Palm-leaf Fan", "It puts out any fire: in your hand, you walk on lava unharmed.\nHits for 44 damage and blows back whoever stands before you", { max = 1, uses = 4000, tool = "sword", tier = 4, damage = 44 })
 -- (no longer dropped: the Loam Heart leaves its core, for the last mace)
 item("loamsong", "Loamsong", "Grown from the Loam Heart itself. Hits for 64 damage", { max = 1, uses = 6000, tool = "sword", tier = 4, damage = 64 })
 
 item("loam_core", "Core of the Loam", "The Loam Heart's own heart, still beating.\nA crafter can set it in a starstone mace", { max = 4 })
 
 -- For the dead cities: what brings a wall down.
+item("fireworks", "Fireworks", "Right click: a rocket opens in the sky. In a dead city it draws the dead there.\nIn a town's warehouse: fewer raiders dare to come", { max = 32 })
 item("maul", "Wrecker's maul", "Breaks the walls of the dead cities, three blocks at a time.\nHits for 34 damage", { max = 1, uses = 900, tool = "pick", tier = 3, damage = 34 })
 item("breach_charge", "Breach charge", "Right click to throw it. It sticks, and takes a wall with it", { max = 16 })
 
@@ -277,6 +282,12 @@ M.BLOCKS = {
     { "obsidian_brick", model = "i_obsidian_brick", hard = 5, tool = "pick", tier = 2, proof = true },
     { "tar_planks", model = "i_tar_planks", hard = 2.4, tool = "axe" },
     { "ice_brick", model = "i_ice_brick", hard = 1.8, tool = "pick", tier = 1 },
+    -- the volcano (only add at the end)
+    { "ash", hard = 0.75, tool = "shovel", drop = "dirt" },
+    { "basalt", hard = 2.4, tool = "pick", tier = 1, drop = "stone" },
+    { "lava", hard = 3, tool = "shovel" },
+    { "cinnabar_rock", model = "b_cinnabar", hard = 2.6, tool = "pick", tier = 1, drop = "cinnabar", xp = 4 },
+    { "red_planks", model = "i_red_planks", hard = 2.2, tool = "axe" },
 }
 M.B = {}
 for i, b in M.BLOCKS do
@@ -289,7 +300,7 @@ end
 M.GROUND = {
     grass = "grass", undergrowth = "grass", dirt = "dirt", sand = "sand", snow = "snow", water = "water",
     rock = "stone", moss_rock = "stone", lib_stone = "stone", lib_stone_dark = "stone", ruin_stone = "stone",
-    bark = "log", lib_bark = "log", leaves = "leaves", leaves_dark = "leaves", lib_leaf = "leaves", lib_leaf_dark = "leaves", lib_leaf_light = "leaves",
+    bark = "log", lib_bark = "log", ash = "ash", basalt = "basalt", lava = "lava", leaf_red = "leaves", leaves = "leaves", leaves_dark = "leaves", lib_leaf = "leaves", lib_leaf_dark = "leaves", lib_leaf_light = "leaves",
     coal_ore = "coal_ore", iron_ore = "iron_ore", glowshard = "glow_ore", starstone = "star_ore", gold_ore = "gold_ore", copper_ore = "copper_ore", obsidian = "obsidian", tar = "tar", thatch = "thatch", lib_black = "bedrock", cloth_white = "wool",
 }
 
@@ -304,7 +315,7 @@ end
 -- and what its maker needs to have earned in the crafter's tree.
 local L = { p = "planks", s = "stone", o = "log", t = "stick", c = "coal", i = "ingot", m = "starstone", h = "hide", w = "wool", g = "glowshard",
     f = "feather", d = "gloom", a = "sand", e = "wheat", b = "berries",
-    v = "wood_mace", k = "copper", l = "flax", r = "amber", n = "obsidian", q = "tar", j = "ice_crystal" }
+    v = "wood_mace", k = "copper", l = "flax", r = "amber", n = "obsidian", q = "tar", j = "ice_crystal", u = "cinnabar" }
 M.RECIPES = {}
 local function recipe(out, n, ...)
     local rows, cost, cells, wide = { ... }, {}, {}, 0
@@ -359,6 +370,8 @@ recipe("amber_lamp", 2, " r ", "rcr", " r ")
 recipe("obsidian_brick", 4, "nn", "nn")
 recipe("tar_planks", 8, "ppp", "pqp", "ppp")
 recipe("ice_brick", 4, "jj", "jj")
+recipe("red_planks", 8, "ppp", "pup", "ppp")
+recipe("fireworks", 3, "u", "c", "t")
 -- the same mace, made better and better
 recipe("wood_mace", 1, "ppp", "ppp", " t ")
 recipe("stone_mace", 1, "sss", "svs", "sss")
@@ -409,10 +422,10 @@ end
 -- A recipe is in the book once the rarest thing it takes was found. From common to rare; what is
 -- not here (a piece made better) never counts. Finding raw copper shows what the bar makes too.
 local RARE = { "planks", "stick", "log", "sand", "stone", "wheat", "berries", "coal", "wool", "feather", "flax", "cloth", "hide", "carbon",
-    "raw_copper", "copper", "raw_iron", "ingot", "bone", "amber", "tar", "ice_crystal", "obsidian", "crystal", "glowshard", "gloom", "steel", "starstone", "loam_core" }
+    "raw_copper", "copper", "raw_iron", "ingot", "bone", "amber", "tar", "ice_crystal", "obsidian", "cinnabar", "crystal", "glowshard", "gloom", "steel", "starstone", "loam_core" }
 M.LEADS = {
     log = { "planks", "stick" }, planks = { "stick" }, flax = { "cloth" }, wool = { "cloth" }, raw_copper = { "copper" }, raw_iron = { "ingot" },
-    tar = { "carbon" }, amber = { "carbon" }, ice_crystal = { "crystal" }, obsidian = { "crystal" }, glowshard = { "crystal" },
+    tar = { "carbon" }, amber = { "carbon" }, ice_crystal = { "crystal" }, obsidian = { "crystal" }, cinnabar = { "crystal" }, glowshard = { "crystal" },
 }
 local TAUGHT = { forge = { "raw_copper", "raw_iron", "copper", "ingot" }, loom = { "flax", "wool", "hide", "cloth" } } -- by any of these
 for i, r in M.RECIPES do
@@ -470,8 +483,8 @@ function M.match(grid)
     return nil
 end
 
-M.SMELT = { raw_copper = "copper", tar = "carbon", amber = "carbon", ice_crystal = "crystal", obsidian = "crystal", glowshard = "crystal", raw_iron = "ingot", raw_meat = "cooked_meat", sand = "glass", stone = "brick", log = "coal" }
-M.YIELD = { tar = 3, amber = 2, ice_crystal = 2, obsidian = 2 } -- more than one from each
+M.SMELT = { raw_copper = "copper", tar = "carbon", amber = "carbon", ice_crystal = "crystal", obsidian = "crystal", cinnabar = "crystal", glowshard = "crystal", raw_iron = "ingot", raw_meat = "cooked_meat", sand = "glass", stone = "brick", log = "coal" }
+M.YIELD = { tar = 3, amber = 2, ice_crystal = 2, obsidian = 2, cinnabar = 2 } -- more than one from each
 M.FUEL = { coal = 40, log = 10, planks = 8, stick = 3, slab = 4, stairs = 8, workbench = 10, chest = 10 }
 M.SMELT_TIME = 5
 

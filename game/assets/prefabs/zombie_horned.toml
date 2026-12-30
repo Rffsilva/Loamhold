@@ -1,0 +1,42 @@
+format = 1
+model = "3e930bb1110592c18484d13614e3db20"
+size = [
+    10,
+    33,
+    15,
+]
+solid = 925
+description = "a lieutenant of the Bull Demon King: horns, a gold ring in the nose, gold on the shoulders"
+source = "written in Clay (assets/clay/zombie_horned.clay)"
+created = "2026-12-30T14:17:03Z"
+materials = [
+    [
+    3948,
+    403,
+],
+    [
+    3947,
+    399,
+],
+    [
+    3949,
+    72,
+],
+    [
+    3950,
+    42,
+],
+    [
+    3942,
+    9,
+],
+]
+
+[fine]
+model = "97853a80dbef8bd8c52212d905757d40"
+size = [
+    73,
+    261,
+    120,
+]
+detail = 8
