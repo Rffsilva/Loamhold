@@ -461,6 +461,8 @@ replaced. Build nothing for a class before its design is settled.
   model come out in coarser voxels.
 - New clothes: a function in build.py (for men and women, three builds each, and `void`), a line in `BARE` there and in people.luau, an icon,
   an item `o_<name>` with `outfit`, a recipe in the table `OF_LAND` is made from in `scripts/items.luau`, a line in the kit in dev.luau.
+- Under a breastplate, leggings or boots that show, `people.body` draws slim plain clothes (`pe_under`) instead of the outfit, or wide clothes
+  would poke through. Armour is made for that body: new pieces need not mind outfits. Beards and braids in front lie on the plate (`FORWARD`).
 - Slot `people.SLOT` is saved as `outfit`. Which pieces of armour are hidden (`s.hide`, right click in the bag) is saved as `hide`; a hidden piece
   protects all the same, everybody sees it hidden, and a helmet that shows hides the hair but not what hangs down.
 
