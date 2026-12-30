@@ -42642,3 +42642,55 @@ variation = 0.06
 [material.surface]
 relief = 1.0
 round = 1.0
+
+[[material]]
+id = 1230
+name = "i_detector_0"
+description = "a colour of the model i_detector"
+color = "#32828c"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1231
+name = "i_detector_1"
+description = "a colour of the model i_detector"
+color = "#87f555"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1233
+name = "i_field_map_0"
+description = "a colour of the model i_field_map"
+color = "#91b955"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1234
+name = "i_field_map_1"
+description = "a colour of the model i_field_map"
+color = "#d7af64"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0

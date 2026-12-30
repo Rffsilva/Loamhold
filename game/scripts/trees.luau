@@ -18,8 +18,8 @@ local host = {} -- what the trees need from main.luau
 
 -- deeds: { id, what is counted, steps }: each step reached fills BONUS of the bar.
 -- pairs: two ways side by side; a player goes one of them. { id, name, about, ranks, icon }
--- stats: choices beside the pairs, open from the first point and free of each other. They are for
--- the new class weapons (classes.luau, `new`); C.stat in combat.luau reads them.
+-- stats: choices beside the pairs, open from the first point and free of each other. The fighter's are for
+-- the new class weapons (classes.luau, `new`); C.stat in combat.luau reads them. stats_say: the line over them.
 -- drawback: what gets harder the more someone puts into this way of playing, in words. What it
 -- does is in the script it belongs to; M.spent and M.earned say how far the tree has come.
 -- land: what this way of playing does for a land before its boss: { text, how many }.
@@ -64,10 +64,22 @@ M.LIST = {
     {
         id = "explorer", name = "Explorer", color = "#8FD07A", icon = "compass",
         about = "See new land, find ruins, lairs and lost cities.",
-        deeds = { { "seen", "Pieces of land seen", { 10, 40, 120, 300 } }, { "ruins", "Ruins looted", { 1, 2, 4 } }, { "lairs", "Lairs found", { 1, 3, 6 } }, { "lost", "Dead cities found", { 1, 3, 5 } } },
+        deeds = { { "seen", "Pieces of land seen", { 10, 40, 120, 300 } }, { "ruins", "Ruins looted", { 1, 2, 4 } }, { "lairs", "Lairs found", { 1, 3, 6 } }, { "lost", "Dead cities found", { 1, 3, 5 } }, { "felt", "Finds your detector led you to", { 5, 25, 100, 300 } }, { "caches", "Buried treasures dug up", { 1, 5, 20, 50 } }, { "surveys", "Surveys of new land", { 3, 15, 50, 150 } } },
         pairs = {
             { { "feet", "Light feet", "Walk and run 4% faster", 5 }, { "belly", "Strong stomach", "Get hungry 10% slower", 5 } },
             { { "soft", "Cat's landing", "Falls hurt 25% less", 3 }, { "lungs", "Deep breath", "Stay under water half as long again", 3 } },
+            -- masteries: what the tools (explorer.luau) are best at
+            { { "prospect", "Prospector", "Your detector feels ore 15% farther, tells which one, and finds deep ore: starstone, glowshards", 5 },
+                { "hunter", "Treasure hunter", "Your detector feels chests 15% farther, and finds buried treasure no other detector does", 5 } },
+            { { "survey", "Surveyor", "The field map's survey reaches 40 m farther", 5 },
+                { "path", "Pathfinder", "The field map can read the land: it marks places you have not found, from 350 m, then 100 m more", 5 } },
+        },
+        stats_say = "For the explorer's tools: take any of them",
+        stats = {
+            { "sight", "Far sight", "You draw 10% farther on your map, with or without a tool", 5 },
+            { "ear", "Fine ear", "The detector feels everything 10% farther", 5 },
+            { "quick", "Practised", "Survey, ping and the others are ready 6% sooner", 5 },
+            { "luck", "Lucky hands", "10% chance that a chest or a buried treasure holds twice as much", 5 },
         },
         land = { "Find ", 1 }, -- (the name of its dead city is added)
     },
@@ -585,6 +597,7 @@ function M.draw(p)
     end
     game.ui_set(p, "tr_picks", picks)
     game.ui_set(p, "tr_stats", if #stats > 0 then stats else nil)
+    game.ui_set(p, "tr_stats_say", at.stats_say or "Stats for the new class weapons (maces): take any of them")
     local deeds = {}
     for _, d in at.deeds do
         local n, next_step = m.trees[at.id].deeds[d[1]] or 0, nil

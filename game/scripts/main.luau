@@ -58,6 +58,7 @@ local void = require("void")
 local tales = require("tales")
 local map = require("map")
 local crafting = require("crafting")
+local explorer = require("explorer")
 local I, B = items.I, items.B
 
 game.set_digging(false) -- the engine's fine-voxel digging is replaced by blocks
@@ -142,6 +143,11 @@ local function hand_slot(p)
     return if it and not I[it.id].equip then st(p).sel else nil
 end
 
+-- Is a tool with skills in the hand: a class weapon, or one of the explorer's?
+local function skilled(p)
+    return spells.class_of(p) ~= nil or explorer.tool_of(p) ~= nil
+end
+
 -- What is in the hand, for the left button.
 local function held(p)
     local i = hand_slot(p)
@@ -219,6 +225,7 @@ local function show_hand(p)
     local id = if it then it.id else ""
     local load = tasks.carried(p) -- goods for a workplace fill both arms
     spells.wield(p, id)
+    explorer.wield(p, if load then nil else id)
     local shape = combat.shape(p)
     local paws = shape and shape.arm or nil
     local arm = paws or combat.of(p).arm or game.prop(p, "arm") or "arm_wayfarer"
@@ -276,7 +283,7 @@ local function refresh(p)
     for i = 1, if s.menu then BAG else 9 do
         game.ui_set(p, "s" .. i, bag.view(s.inv[i], i == s.sel and not s.menu))
     end
-    game.ui_set(p, "t1", bag.view(s.inv[TOOL], tool_out(p)) or { tip = "No tool equipped\nPut a weapon with skills here, and Tab takes it out" })
+    game.ui_set(p, "t1", bag.view(s.inv[TOOL], tool_out(p)) or { tip = "No tool equipped\nPut a weapon or an explorer's tool here, and Tab takes it out" })
     game.ui_set(p, "things", if tool_out(p) then nil else true)
     show_hand(p)
     game.ui_set(p, "armor", if s.menu ~= "bag" then (armour_cut(p) > 0 and math.round(armour_cut(p) * 100) or nil) else nil)
@@ -637,16 +644,17 @@ local LOOT = {
 local function chest_of(p, t)
     if t.loot and not saves.data(p, "loot" .. t.loot) then
         flag(p, "loot" .. t.loot)
-        local slots, k = {}, t.loot
+        local slots, k, lucky = {}, t.loot, explorer.lucky(p)
         for id, n in LOOT[t.loot] do
             repeat
                 k = (k * 7 + 5) % 27
             until not slots[k + 1]
-            slots[k + 1] = bag.new(id, n)
+            slots[k + 1] = bag.new(id, if lucky then math.min(2 * n, I[id].max) else n)
         end
         saves.set_data(p, chest_key(t), bag.encode(slots, 27))
         flag(p, "looted")
         trees.did(p, "explorer", "ruins", 1, 40)
+        explorer.opened(p, middle(t.x, t.y, t.z))
         kit.message(p, "Treasure!", 3)
         tales.find(p, true)
     end
@@ -829,6 +837,9 @@ local function break_block(p, x, y, z, how)
         end
         if b.xp then
             trees.did(p, "crafter", "ore", 1, b.xp, at)
+            if who then
+                explorer.mined(p, x, y, z)
+            end
             if game.random() < 0.12 * trees.rank(p, "veins") then
                 spill(bag.new(b.drop, 1), at)
             end
@@ -875,7 +886,7 @@ end
 local maul_wall -- below
 local TILLED = { grass = true, dirt = true, tilled = true }
 local function mine(p, s, dt)
-    if s.menu or s.restoring or arena.on() or health.is_dead(p) or spells.class_of(p) or (held(p) and held(p).id == "bow") or not game.held(p, "primary") then
+    if s.menu or s.restoring or arena.on() or health.is_dead(p) or skilled(p) or (held(p) and held(p).id == "bow") or not game.held(p, "primary") then
         stop_mining(p)
         s.beat = 0.07
         return
@@ -2407,7 +2418,7 @@ local function build_ruin(i, at)
     end
     local chest = land.set(nil, "chest", x + 4, y, z + 2, 2)
     chest.loot = i
-    table.insert(ruins, { key = "loot" .. i, pos = { x = x + 5, y = y, z = z + 5 } })
+    table.insert(ruins, { key = "loot" .. i, pos = { x = x + 5, y = y, z = z + 5 }, chest = middle(x + 4, y, z + 2) })
 end
 
 
@@ -3157,7 +3168,7 @@ local function behind(p, s)
     s.look = (s.look or 0) + 1
     if s.look % 3 == 0 then
         local hit
-        if not s.menu and not s.restoring and not health.is_dead(p) and not spells.class_of(p) then
+        if not s.menu and not s.restoring and not health.is_dead(p) and not skilled(p) then
             local dir, eye = game.aim(p)
             local skip = dir and past(p, eye)
             dir = aiming.fix(p, dir, eye, skip)
@@ -3268,7 +3279,7 @@ game.on("control", function(p, name, down)
             changed_tool(p)
         else
             s.out = nil
-            hint(p, "No tool equipped: press E and put a weapon with skills beside your armour.", 3)
+            hint(p, "No tool equipped: press E and put a weapon or an explorer's tool beside your armour.", 3)
         end
     elseif name == "trees" then
         open_trees(p)
@@ -3381,7 +3392,10 @@ game.on("action", function(p, which, aim, eye)
                 guide.did(p, "oath_skills")
             end
         end
-    elseif class and (key or which == "scroll_up" or which == "scroll_down") then
+    elseif skilled(p) and (key or which == "scroll_up" or which == "scroll_down") then
+        if key and not class then
+            explorer.use(p, tonumber(key), aim, eye)
+        end
         return -- the bar is skills
     elseif key then
         local i = tonumber(key)
@@ -3406,6 +3420,8 @@ game.on("action", function(p, which, aim, eye)
         end
     elseif which == "primary" and class then
         spells.strike(p, aim, eye)
+    elseif which == "primary" and skilled(p) then
+        explorer.click(p, aim, eye)
     elseif which == "primary" and held(p) and held(p).id == "bow" then
         if count(p, "arrow") < 1 then
             hint(p, "No arrows: a stone, a stick and a feather make four.", 3)
@@ -3855,6 +3871,10 @@ map.setup({
         end
         return list
     end,
+    sight = explorer.sight,
+    day = function()
+        return day
+    end,
     fallen = function(p)
         local s = st(p)
         return s.satchel_pos, s.shade ~= nil
@@ -4046,7 +4066,52 @@ zombies.setup({
         game.track("city_free", p)
     end,
 })
-land.on_cell = city.changed_cell
+land.on_cell = function(x, y, z, solid, p)
+    if solid then
+        explorer.laid(x, y, z)
+    else
+        explorer.dug(p, x, y, z)
+    end
+    city.changed_cell(x, y, z, solid, p)
+end
+
+-- The explorer's tools.
+spells.other = explorer.show
+explorer.setup({
+    hint = hint, ground = ground_at,
+    day = function()
+        return day
+    end,
+    spill = function(id, n, pos)
+        spill(bag.new(id, n), pos, 0.8)
+    end,
+    open_map = open_map,
+    busy = function(p)
+        local s = state[p]
+        return s == nil or s.menu ~= nil or s.restoring == true or not worlds.inside(p) or arena.on() or health.is_dead(p)
+    end,
+    avoid = function(x, z)
+        if bosses.near_lair(x, z, 6) or city.at(x, z, 12) or town.building_at(x, z) then
+            return true
+        end
+        for _, o in { hall and hall.pos or false, table.unpack(ruins) } do
+            local at = o and (o.pos or o)
+            if at and math.abs(x - at.x) < 16 and math.abs(z - at.z) < 16 then
+                return true
+            end
+        end
+        return false
+    end,
+    chests = function(p)
+        local list = {}
+        for _, r in ruins do
+            if not saves.data(p, r.key) then
+                table.insert(list, { key = r.key, pos = r.chest, name = "A chest" })
+            end
+        end
+        return list
+    end,
+})
 horses.setup({
     note = function(p, text, seconds)
         hint(p, text .. ".", seconds)
@@ -4312,6 +4377,7 @@ function enter_world(p, hero, first)
     end
     local function charts(breathe)
         map.enter(p, breathe)
+        explorer.enter(p)
     end
     local function company()
         local sat = vec_of(saves.data(p, "satchel_at"))
@@ -4455,6 +4521,7 @@ function leave_world(p)
     end
     state[p] = nil
     map.leave(p)
+    explorer.forget(p)
     trees.forget(p)
     overview.forget(p)
     town.leave(p)
@@ -4492,6 +4559,7 @@ function clear_world()
         end
     end
     map.clear()
+    explorer.clear()
     table.clear(ruins)
     table.clear(kilns)
     table.clear(drops)

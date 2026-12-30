@@ -26,6 +26,7 @@ M.ORDER = {
     "copper_pick", "copper_axe", "copper_shovel",
     "linen_helmet", "linen_plate", "linen_legs", "linen_boots", "weave_helmet", "weave_plate", "weave_legs", "weave_boots",
     "bonehide_helmet", "bonehide_plate", "bonehide_legs", "bonehide_boots",
+    "detector", "field_map",
 }
 
 local I = {}
@@ -200,16 +201,20 @@ for _, c in classes.LIST do
     item(c.weapon, c.label, c.name .. ". " .. c.about .. "\nIn the hand, the bar at the bottom is its skills: 1 to 5", { max = 1, class = c.id })
 end
 
+-- The explorer's tools: their skills are in explorer.luau.
+item("detector", "Detector", "Explorer. Tingles near metals and chests, faster the closer you are\nand when you hold it toward them\n1 to 5: what it listens for   Left click: show where it is", { max = 1, explores = true })
+item("field_map", "Field map", "Explorer. In the hand, you draw half as far again on your map\n1 to 3: survey, mark, read the land   Left click: open the map", { max = 1, explores = true })
+
 -- What goes in the tool slot, and works only from there: whatever has skills of its own.
 -- Picks, axes, swords, bows and hoes work from the bar.
 for _, d in I do
-    d.equip = d.class ~= nil or nil
+    d.equip = d.class ~= nil or d.explores
 end
 
 -- The tree each tool belongs to (trees.luau): every tool has one.
 local TREE = { pick = "crafter", axe = "crafter", shovel = "crafter", sword = "fighter" }
 for _, d in I do
-    d.tree = if d.class then "fighter" else TREE[d.tool]
+    d.tree = if d.class then "fighter" elseif d.explores then "explorer" else TREE[d.tool]
 end
 I.bow.tree, I.hoe.tree, I.maul.tree = "fighter", "builder", "explorer"
 for id, d in I do
@@ -341,6 +346,8 @@ recipe("chest", 1, "ppp", "p p", "ppp")
 recipe("door", 3, "pp", "pp", "pp")
 recipe("bed", 1, "www", "ppp")
 recipe("house_map", 1, "tht", "tht", "ppp")
+recipe("field_map", 1, "tht", "hch", "tht")
+recipe("detector", 1, "kck", " t ", " t ")
 recipe("slab", 6, "ppp")
 recipe("stairs", 4, "p  ", "pp ", "ppp")
 recipe("bread", 1, "eee")
