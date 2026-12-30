@@ -290,7 +290,7 @@ end
 function MOVES.scarecrows(f)
     for k = 1, 3 do
         local at = spot_in(f, 9)
-        game.effect("poof", at)
+        flair.effect("poof", at)
         sound.at("whoosh", at, 0.3)
         enemy(f, "scarecrow", at, "dead_legionary", nil, 10, 300, { run = true, reach = 0 }) -- (foes.luau strikes)
     end
@@ -722,7 +722,7 @@ function MOVES.inferno(f)
     roar(f)
     f.next_hit = math.max(f.next_hit, game.time() + 5.5)
     tell_all(f, "He breathes in: the whole floor will burn! Stand by the Monkey King.", 5)
-    game.effect("poof", spot)
+    flair.effect("poof", spot)
     sound.at("whoosh", spot, 0.4)
     local king = add(f, "helper", spot, { kind = "helper", name = "The Monkey King", pos = { x = spot.x, y = spot.y + 0.05, z = spot.z }, rig = "wukong" })
     if king then
@@ -754,7 +754,7 @@ function MOVES.inferno(f)
         end
         game.after(1, function()
             if king and game.entity(king) then
-                game.effect("poof", spot)
+                flair.effect("poof", spot)
                 game.remove(king)
                 f.adds[king] = nil
             end
@@ -841,7 +841,7 @@ local function finish(f, won)
     end
     if not won then
         if f.boss and game.entity(f.boss) then
-            game.effect("poof", boss_pos(f))
+            flair.effect("poof", boss_pos(f))
             game.remove(f.boss)
         end
         for p in f.party do

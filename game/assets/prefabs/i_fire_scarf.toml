@@ -1,5 +1,5 @@
 format = 1
-model = "bef841616ba7680c0fd7ebb52bf3c5fd"
+model = "99bf8427931b44e4a03a18ea7830c5a3"
 size = [
     10,
     9,
@@ -11,17 +11,17 @@ source = "written in Clay (assets/clay/i_fire_scarf.clay)"
 created = "2026-12-30T15:18:28Z"
 materials = [
     [
-    3962,
+    437,
     133,
 ],
     [
-    3945,
+    3500,
     7,
 ],
 ]
 
 [fine]
-model = "ed4381e4265f14bc6ac732c32ad0653f"
+model = "9de962fc520a32291449fc4505db24cf"
 size = [
     39,
     36,

@@ -1,5 +1,5 @@
 format = 1
-model = "a14bbe04ebb99532179caf47820ba1d4"
+model = "cec2e5f1e3ca85f65bed7ad96ecd9dac"
 size = [
     13,
     14,
@@ -11,25 +11,17 @@ source = "written in Clay (assets/clay/i_feather.clay)"
 created = "2026-12-23T11:39:29Z"
 materials = [
     [
-    2261,
-    19,
-],
-    [
-    2260,
-    7,
-],
-    [
-    2262,
-    6,
+    314,
+    25,
 ],
     [
     2259,
-    4,
+    11,
 ],
 ]
 
 [fine]
-model = "187f7241740a3262c5b9f3b2f8587e11"
+model = "038c891e6438800870ca4972243b2908"
 size = [
     52,
     54,

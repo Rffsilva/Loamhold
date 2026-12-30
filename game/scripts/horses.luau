@@ -61,7 +61,7 @@ game.every(0.4, function()
             led[id] = nil
             walk.halt(w)
             game.remove(id)
-            game.effect("poof", e.pos)
+            require("flair").effect("poof", e.pos)
             sound.at("horse", e.pos, 0.4)
             host.did(w.p, e.pos)
             host.note(w.p, "The horse is home. " .. town.title(t) .. " has " .. math.floor(t.stock.horses) .. " now", 5)

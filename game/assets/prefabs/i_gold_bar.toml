@@ -1,5 +1,5 @@
 format = 1
-model = "eb45ae8c5ee24efabf105a9708688cee"
+model = "88d6164ae3c64124b030bfdb21fa0652"
 size = [
     11,
     9,
@@ -11,7 +11,7 @@ source = "written in Clay (assets/clay/i_gold_bar.clay)"
 created = "2026-12-30T15:41:09Z"
 materials = [
     [
-    483,
+    405,
     197,
 ],
     [
@@ -25,7 +25,7 @@ materials = [
 ]
 
 [fine]
-model = "7920792c1ba0dc93fba5f95f3ef57657"
+model = "e922d1e9031ada0ea753beb2b05bedca"
 size = [
     42,
     34,

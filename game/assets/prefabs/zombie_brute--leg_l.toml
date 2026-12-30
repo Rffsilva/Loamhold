@@ -1,5 +1,5 @@
 format = 1
-model = "374b71d39121bb5c82e41804a310793f"
+model = "99dfeb86cdc623899ca74df9644c27a0"
 size = [
     4,
     8,
@@ -11,11 +11,11 @@ source = "part of assets/clay/zombie_brute.clay"
 created = "2026-12-23T09:25:47Z"
 materials = [
     [
-    2074,
+    2038,
     62,
 ],
     [
-    2075,
+    2039,
     24,
 ],
     [
@@ -25,7 +25,7 @@ materials = [
 ]
 
 [fine]
-model = "432f624dd65a0cc91d0fbe4ba355e0c9"
+model = "72123f363e5e508318802594c4410dbf"
 size = [
     16,
     32,

@@ -1,5 +1,5 @@
 format = 1
-model = "124288cc3a4cf06e7846a38a35da51c6"
+model = "7f8c2b6ee392f508e443c740e9545419"
 size = [
     14,
     12,
@@ -11,29 +11,25 @@ source = "written in Clay (assets/clay/i_ui_boots.clay)"
 created = "2026-12-23T11:39:35Z"
 materials = [
     [
-    2357,
+    2337,
+    103,
+],
+    [
+    395,
     82,
 ],
     [
-    2356,
-    76,
-],
-    [
-    2354,
+    2039,
     33,
 ],
     [
-    2355,
-    27,
-],
-    [
-    2346,
+    2340,
     24,
 ],
 ]
 
 [fine]
-model = "76974c4f1a560f22fc7b57ae48f0fc1d"
+model = "ae0296196c535ae2ddc97e94ab6c60c4"
 size = [
     56,
     48,

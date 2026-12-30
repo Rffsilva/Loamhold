@@ -1,5 +1,5 @@
 format = 1
-model = "7adfebc94e1cf8018e680ae583e4bb66"
+model = "5790c785d0e278f242000412a1a0aa40"
 size = [
     7,
     7,
@@ -11,23 +11,23 @@ source = "written in Clay (assets/clay/i_hide.clay)"
 created = "2026-12-23T11:39:37Z"
 materials = [
     [
-    2279,
+    2245,
     139,
 ],
     [
-    2389,
+    2146,
     115,
 ],
     [
-    2388,
+    2148,
     54,
 ],
     [
-    2387,
+    2139,
     36,
 ],
     [
-    2390,
+    2274,
     34,
 ],
     [
@@ -37,7 +37,7 @@ materials = [
 ]
 
 [fine]
-model = "e2dc6a3c2ed18584a7337b0bdffee829"
+model = "46432f3603cb2ee93db0c4da3a5edb5e"
 size = [
     26,
     26,

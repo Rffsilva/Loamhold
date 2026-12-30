@@ -1,5 +1,5 @@
 format = 1
-model = "1440893532d490b9b7d92461846a79f1"
+model = "ccdfd00e8b4d66a9e26f2ebbbc65f34a"
 size = [
     16,
     16,
@@ -11,15 +11,15 @@ source = "written in Clay (assets/clay/i_wood_shovel.clay)"
 created = "2026-12-23T11:39:25Z"
 materials = [
     [
-    2154,
+    2142,
     37,
 ],
     [
-    2153,
+    417,
     10,
 ],
     [
-    2155,
+    2143,
     10,
 ],
     [
@@ -27,13 +27,13 @@ materials = [
     2,
 ],
     [
-    2156,
+    2144,
     1,
 ],
 ]
 
 [fine]
-model = "4134b84d8c64c4e9830e01b8b02d493e"
+model = "c7dd783112ad20f2836314a778c814b3"
 size = [
     63,
     63,

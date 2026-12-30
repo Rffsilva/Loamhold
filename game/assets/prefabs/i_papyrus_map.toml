@@ -1,5 +1,5 @@
 format = 1
-model = "0d4d49de8fa30b583ad9ab9d8afb1de8"
+model = "c21bb153b13ba783c546a840cf39add1"
 size = [
     14,
     2,
@@ -11,7 +11,7 @@ source = "written in Clay (assets/clay/i_papyrus_map.clay)"
 created = "2026-12-30T17:25:45Z"
 materials = [
     [
-    1245,
+    423,
     42,
 ],
     [
@@ -19,13 +19,13 @@ materials = [
     5,
 ],
     [
-    1244,
+    712,
     1,
 ],
 ]
 
 [fine]
-model = "8f649299ac7e26d5775b000a89c94e0c"
+model = "9c64da74b7d6835eae3751ec070a7715"
 size = [
     53,
     8,

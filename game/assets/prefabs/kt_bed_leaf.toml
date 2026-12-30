@@ -1,5 +1,5 @@
 format = 1
-model = "81e80ed2d4d8810a4fdb93d791a56a3d"
+model = "5d755e1e9c520aaac3a1ce708655a2c4"
 size = [
     144,
     71,
@@ -11,7 +11,7 @@ source = "written in Clay (assets/clay/kt_bed_leaf.clay)"
 created = "2026-12-30T09:10:38Z"
 materials = [
     [
-    3354,
+    2245,
     8980,
 ],
     [
@@ -19,7 +19,7 @@ materials = [
     812,
 ],
     [
-    3357,
+    2250,
     288,
 ],
     [
@@ -27,13 +27,13 @@ materials = [
     269,
 ],
     [
-    3596,
+    2173,
     6,
 ],
 ]
 
 [fine]
-model = "551b775285ded60c95786545ec645cc3"
+model = "d01dab4b6f88e23cd60c9c8cdc670fff"
 size = [
     576,
     282,

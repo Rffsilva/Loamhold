@@ -1,5 +1,5 @@
 format = 1
-model = "e4bee1065a1c689311090d856d81c82e"
+model = "bc0c1f8b3d6f4359ba63ffa0ee8d28b7"
 size = [
     3,
     2,
@@ -11,17 +11,17 @@ source = "part of assets/clay/zombie_farmer.clay"
 created = "2026-12-23T14:27:39Z"
 materials = [
     [
-    3056,
+    2406,
     3,
 ],
     [
-    2018,
+    335,
     1,
 ],
 ]
 
 [fine]
-model = "42a6f0e5d0344d47d6c2540f0e0495e2"
+model = "15cda3441aa67240e52a7d5008e38918"
 size = [
     10,
     6,

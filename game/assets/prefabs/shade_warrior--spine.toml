@@ -1,5 +1,5 @@
 format = 1
-model = "bfa46229990ba751f685f4186a4e8241"
+model = "607d9eb3f4f90448b40fd51adb0515a3"
 size = [
     5,
     5,
@@ -11,7 +11,7 @@ source = "part of assets/clay/shade_warrior.clay"
 created = "2026-12-29T11:10:24Z"
 materials = [
     [
-    3004,
+    2393,
     57,
 ],
     [
@@ -21,7 +21,7 @@ materials = [
 ]
 
 [fine]
-model = "bf9c0ea375b1415951a187a145911106"
+model = "f355211233b27af5d974d487bd08f1d5"
 size = [
     36,
     39,

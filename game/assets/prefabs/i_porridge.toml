@@ -1,5 +1,5 @@
 format = 1
-model = "31905ccdebf02c4edc872d99991addb0"
+model = "3acc53d59c5402a5da7a69db214d2c97"
 size = [
     13,
     8,
@@ -11,21 +11,21 @@ source = "written in Clay (assets/clay/i_porridge.clay)"
 created = "2026-12-29T10:25:08Z"
 materials = [
     [
-    3355,
+    2274,
     593,
 ],
     [
-    3456,
+    431,
     89,
 ],
     [
-    3859,
+    3837,
     5,
 ],
 ]
 
 [fine]
-model = "91c9cca4014ebb171e9a3bdbba43ecf8"
+model = "b40132ecd11cf3978f9f30c3b2de9eb2"
 size = [
     52,
     29,

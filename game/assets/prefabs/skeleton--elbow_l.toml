@@ -1,5 +1,5 @@
 format = 1
-model = "f31de71adf7ba964a3606d8db391fbc4"
+model = "02f2585420aa413b264a33166ee6a7b0"
 size = [
     1,
     4,
@@ -11,7 +11,7 @@ source = "part of assets/clay/skeleton.clay"
 created = "2026-12-23T14:27:38Z"
 materials = [
     [
-    3033,
+    3031,
     1,
 ],
     [
@@ -21,7 +21,7 @@ materials = [
 ]
 
 [fine]
-model = "28aac5dbfce6a3fa76380e160bdd06c6"
+model = "dbb4d09d1b645d0244a23e37bad11be8"
 size = [
     4,
     15,

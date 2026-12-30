@@ -1,5 +1,5 @@
 format = 1
-model = "509635e586baed777a3775818a79846b"
+model = "86c04e0e8262aef80124971ee252caf4"
 size = [
     55,
     26,
@@ -11,7 +11,7 @@ source = "written in Clay (assets/clay/kt_bellows_1.clay)"
 created = "2026-12-30T09:10:47Z"
 materials = [
     [
-    442,
+    368,
     156,
 ],
     [
@@ -19,7 +19,7 @@ materials = [
     152,
 ],
     [
-    3354,
+    2245,
     41,
 ],
     [
@@ -37,7 +37,7 @@ materials = [
 ]
 
 [fine]
-model = "4821d36d5feb1b01194b8b6f408e2b28"
+model = "15c5b4464db84e676328792870589895"
 size = [
     219,
     104,

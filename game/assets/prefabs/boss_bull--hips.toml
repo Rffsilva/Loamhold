@@ -1,5 +1,5 @@
 format = 1
-model = "c82559f9a6bc2294acf7654840718bfd"
+model = "cdb3ee87826ede9d74708207d1e0a68c"
 size = [
     20,
     24,
@@ -11,15 +11,15 @@ source = "part of assets/clay/boss_bull.clay"
 created = "2026-12-30T14:04:38Z"
 materials = [
     [
-    3940,
+    3501,
     1505,
 ],
     [
-    3938,
+    3304,
     1318,
 ],
     [
-    3540,
+    2362,
     555,
 ],
     [
@@ -33,7 +33,7 @@ materials = [
 ]
 
 [fine]
-model = "595bc990db040de29cc6959d4c991807"
+model = "a278bc457ac5a467953da9804945dca2"
 size = [
     77,
     93,

@@ -1,5 +1,5 @@
 format = 1
-model = "42c37d7f07d48ed6e52b6cb4f188419d"
+model = "abb465652d800fbcc28172fc166072b2"
 size = [
     4,
     4,
@@ -11,19 +11,15 @@ source = "written in Clay (assets/clay/a_bramble_mantle_arm.clay)"
 created = "2026-12-22T20:40:40Z"
 materials = [
     [
-    1803,
+    1456,
+    11,
+],
+    [
+    1450,
     8,
 ],
     [
-    1805,
-    8,
-],
-    [
-    1806,
-    3,
-],
-    [
-    1807,
+    1453,
     2,
 ],
     [
@@ -33,7 +29,7 @@ materials = [
 ]
 
 [fine]
-model = "e1501e644632ba0be978a73e4588fdff"
+model = "72412b925591d2b21e00aa8b23cd6f90"
 size = [
     16,
     14,

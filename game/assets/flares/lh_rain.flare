@@ -1,0 +1,10 @@
+flare lh_rain "rain falling all round somebody who stands in the open"
+look real
+loop 1
+color main #c4d0dc
+color core #eef4fa
+color edge #6c7e90
+at 0-1 spark rate=400 pos=-3..3,4.6,-3..3 dir=0.08,-1,0 spread=1 speed=9..11 drag=0 life=0.42..0.52 size=0.012..0.022 stretch=16..26 fade=0.8 add=0 color=core follow=no
+at 0-1 spark rate=400 pos=-7..7,6,-7..7 dir=0.08,-1,0 spread=1 speed=10..12 drag=0 life=0.5..0.6 size=0.025..0.04 stretch=14..22 fade=0.75 add=0 color=core follow=no seed=3
+at 0-1 spark rate=400 pos=-7..7,6,-7..7 dir=0.08,-1,0 spread=1 speed=10..12 drag=0 life=0.5..0.6 size=0.025..0.04 stretch=14..22 fade=0.6 add=0 color=main follow=no seed=7
+at 0-1 spray rate=45 pos=-6..6,0.05,-6..6 dir=up spread=60 size=0.06>0.2 life=0.18 cells=6 eaten=0.1>1 follow=no

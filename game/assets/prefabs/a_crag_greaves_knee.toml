@@ -1,5 +1,5 @@
 format = 1
-model = "65bb7eb599adc2384660da0e917af533"
+model = "2eb4eb5db843769df915719a4eac2c96"
 size = [
     5,
     4,
@@ -11,21 +11,21 @@ source = "written in Clay (assets/clay/a_crag_greaves_knee.clay)"
 created = "2026-12-22T20:40:42Z"
 materials = [
     [
+    1344,
+    10,
+],
+    [
     1818,
     10,
 ],
     [
-    1820,
-    10,
-],
-    [
-    1821,
+    1260,
     9,
 ],
 ]
 
 [fine]
-model = "3d134b57b4f1cc3d32d27d04dcc610da"
+model = "10d67bdf189e6bdb35ba5e2de2b20e39"
 size = [
     17,
     14,

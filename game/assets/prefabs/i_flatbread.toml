@@ -1,5 +1,5 @@
 format = 1
-model = "dacef69b9d87b526cb99b9128ddc58e3"
+model = "e9decced37c64a48828dce355b38ed59"
 size = [
     14,
     6,
@@ -11,17 +11,17 @@ source = "written in Clay (assets/clay/i_flatbread.clay)"
 created = "2026-12-29T10:25:10Z"
 materials = [
     [
-    3860,
+    3364,
     686,
 ],
     [
-    2438,
+    2437,
     3,
 ],
 ]
 
 [fine]
-model = "bf361f68455b6a977249f0439c2fa3d2"
+model = "5a2feb5956638c9ec4ee74b5ae5130c2"
 size = [
     56,
     22,

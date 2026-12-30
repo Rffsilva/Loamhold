@@ -1,5 +1,5 @@
 format = 1
-model = "ba66178dcd19e78c8fee711639981c5c"
+model = "8946c9c7a530c1e89ce597020e7ef9b5"
 size = [
     4,
     7,
@@ -11,21 +11,17 @@ source = "part of assets/clay/zombie_spitter.clay"
 created = "2026-12-23T09:25:48Z"
 materials = [
     [
+    2086,
+    31,
+],
+    [
     2085,
     19,
-],
-    [
-    2087,
-    18,
-],
-    [
-    2086,
-    13,
 ],
 ]
 
 [fine]
-model = "4916bd7e34b9dc3b638be38e01d41938"
+model = "565ea2f50df1777d946b88b2735e3e3a"
 size = [
     14,
     27,

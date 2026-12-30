@@ -1,5 +1,5 @@
 format = 1
-model = "f640c696ab229c371ecfe025eb586664"
+model = "e9bf1232deffacad1b95a41f74f029b4"
 size = [
     19,
     18,
@@ -11,41 +11,29 @@ source = "part of assets/clay/boss_crag.clay"
 created = "2026-12-23T14:27:56Z"
 materials = [
     [
-    3212,
+    395,
     1716,
 ],
     [
-    3210,
+    2039,
     990,
 ],
     [
-    3211,
+    2337,
     806,
 ],
     [
-    3213,
-    237,
-],
-    [
-    3214,
-    23,
-],
-    [
-    3215,
-    12,
+    2340,
+    272,
 ],
     [
     3216,
-    6,
-],
-    [
-    3218,
-    1,
+    7,
 ],
 ]
 
 [fine]
-model = "69d9d7b4d8866eddf848872dc0e7d1a6"
+model = "c7a6e918faebd12beb9929454e3963f4"
 size = [
     37,
     35,

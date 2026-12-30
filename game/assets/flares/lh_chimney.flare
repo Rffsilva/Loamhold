@@ -1,0 +1,7 @@
+flare lh_chimney "smoke from a kiln at work"
+look real
+loop 3
+color main #a7a39d
+color core #dedad3
+color edge #6d6964
+at 0-3 smoke rate=7 dir=0.15,1,0 spread=5 speed=0.6..0.9 life=2..3 size=0.14>0.8 rough=0.6 soft=0.7 eaten=0>0.1>0.5 fade=0.6>0.4>0 flow=0.5

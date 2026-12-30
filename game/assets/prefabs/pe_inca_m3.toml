@@ -1,5 +1,5 @@
 format = 1
-model = "5e195581377656628bdd3a8cedbf5b32"
+model = "d406fdc1cb4e7a054c7b9dc08c5cbcc6"
 size = [
     7,
     24,
@@ -11,15 +11,15 @@ source = "written in Clay (assets/clay/pe_inca_m3.clay)"
 created = "2026-12-30T16:30:17Z"
 materials = [
     [
-    3648,
+    318,
     474,
 ],
     [
-    3627,
+    1366,
     56,
 ],
     [
-    3650,
+    2039,
     56,
 ],
     [
@@ -27,13 +27,13 @@ materials = [
     45,
 ],
     [
-    3250,
+    274,
     16,
 ],
 ]
 
 [fine]
-model = "1dee02ebdca708a05f2920bb63f34d26"
+model = "50f3d7b23b6f94baf8e3b5e55e6c7293"
 size = [
     49,
     191,

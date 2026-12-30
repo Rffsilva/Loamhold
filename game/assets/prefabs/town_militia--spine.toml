@@ -1,5 +1,5 @@
 format = 1
-model = "da4865704e566f395af82954e76d4f56"
+model = "b0d66d78a9acd63a72d9052765194050"
 size = [
     5,
     5,
@@ -11,25 +11,25 @@ source = "part of assets/clay/town_militia.clay"
 created = "2026-12-30T08:56:07Z"
 materials = [
     [
-    349,
+    318,
     58,
 ],
     [
-    2973,
+    358,
     26,
 ],
     [
-    2496,
+    2139,
     15,
 ],
     [
-    2980,
+    311,
     13,
 ],
 ]
 
 [fine]
-model = "1cd11455fbe47c2c3213425d854ae582"
+model = "26a4df54f8ae0dab0be68e8a897c91ff"
 size = [
     34,
     33,

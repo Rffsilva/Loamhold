@@ -1,5 +1,5 @@
 format = 1
-model = "8b5763f4eef1e363c5136b6a7e53a515"
+model = "f43f18565153f705c1df1a44affd1fe0"
 size = [
     11,
     19,
@@ -11,8 +11,8 @@ source = "part of assets/clay/boss_rime.clay"
 created = "2026-12-23T14:28:06Z"
 materials = [
     [
-    3281,
-    209,
+    3278,
+    306,
 ],
     [
     3286,
@@ -25,10 +25,6 @@ materials = [
     [
     3284,
     119,
-],
-    [
-    3278,
-    97,
 ],
     [
     3287,
@@ -81,7 +77,7 @@ materials = [
 ]
 
 [fine]
-model = "2357b0575c67bdcf15e5460f4495877b"
+model = "75e326b3f6d2e0ca385474e552a84825"
 size = [
     22,
     37,

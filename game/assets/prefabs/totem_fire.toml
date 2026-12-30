@@ -1,5 +1,5 @@
 format = 1
-model = "c2427c3b0a2df6d82c43e5f5c40a089c"
+model = "075d7203715a08f4b56a9be823b6756b"
 size = [
     7,
     27,
@@ -11,21 +11,21 @@ source = "written in Clay (assets/clay/totem_fire.clay)"
 created = "2026-12-29T13:03:49Z"
 materials = [
     [
-    3915,
+    341,
     440,
 ],
     [
-    3914,
+    1229,
     245,
 ],
     [
-    3919,
+    1362,
     20,
 ],
 ]
 
 [fine]
-model = "3ee788e3a509ae376bfdd6f8c65b72c8"
+model = "ddd7a324e76b2157acd9701a62f25358"
 size = [
     26,
     108,

@@ -1,5 +1,5 @@
 format = 1
-model = "bb60e27f3bf03e600e7a80ec37dfde6c"
+model = "c1454f7901850e3398508dfb97f4d9b3"
 size = [
     8,
     6,
@@ -11,17 +11,17 @@ source = "part of assets/clay/void_thief.clay"
 created = "2026-12-29T10:50:38Z"
 materials = [
     [
-    3866,
+    2586,
     75,
 ],
     [
-    3004,
+    2393,
     2,
 ],
 ]
 
 [fine]
-model = "77e4736465bd12a752276d69e2a2f0f5"
+model = "f7976c28214cba30b8c7654d5a57531e"
 size = [
     115,
     95,

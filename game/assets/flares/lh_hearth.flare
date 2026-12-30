@@ -1,0 +1,11 @@
+flare lh_hearth "a fire that burns in a hearth or a brazier"
+look real
+loop 1.6
+color main #ff7a14
+color core #ffe9a8
+color edge #7a1602
+at 0-1.6 flame rate=11 area=0.2 within=floor size=0.45..0.7>0.3 stretch=1.7..2.4 life=0.5..0.9 eaten=0.35>0>0.2>1 rough=0.6 add=0.7 follow=no
+at 0-1.6 flame count=2 area=0.12 within=floor size=0.65 stretch=1.4 rough=0.5 add=0.5 eaten=0.05
+at 0-1.6 spark rate=8 area=0.15 dir=up spread=20 speed=0.6..1.5 rise=0.5 drag=0.6 life=0.6..1.3 size=0.012 stretch=3..6
+at 0-1.6 smoke rate=3 pos=0,0.7,0 dir=up spread=8 speed=0.6..0.8 life=1.6..2.2 size=0.12>0.55 rough=0.4 soft=0.8 fade=0.3>0.2>0 flow=0.5 color=#8a857f core=#b5b0a8 edge=#55514c
+at 0-1.6 light size=6 amount=1.4 color=main

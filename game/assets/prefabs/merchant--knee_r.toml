@@ -1,5 +1,5 @@
 format = 1
-model = "1df405e0770082f768dc6309920622d1"
+model = "996d80e4b1a07d3a0d2509ed47dd553a"
 size = [
     4,
     7,
@@ -11,7 +11,7 @@ source = "part of assets/clay/merchant.clay"
 created = "2026-12-30T15:41:07Z"
 materials = [
     [
-    4079,
+    3397,
     41,
 ],
     [
@@ -25,7 +25,7 @@ materials = [
 ]
 
 [fine]
-model = "1e03b9470b1857b6d394038766ae815c"
+model = "c22c2858ca3a17ffb48d961d4737c2b6"
 size = [
     28,
     53,

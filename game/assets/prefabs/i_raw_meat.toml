@@ -1,5 +1,5 @@
 format = 1
-model = "9f43371810c6356ab325434f1d335e72"
+model = "449c04a0157e2f6c761375fa03f781d1"
 size = [
     13,
     4,
@@ -11,16 +11,12 @@ source = "written in Clay (assets/clay/i_raw_meat.clay)"
 created = "2026-12-23T11:39:39Z"
 materials = [
     [
+    2423,
+    104,
+],
+    [
     2422,
     94,
-],
-    [
-    2423,
-    68,
-],
-    [
-    2427,
-    36,
 ],
     [
     2425,
@@ -37,7 +33,7 @@ materials = [
 ]
 
 [fine]
-model = "c6e71edc9373c6f71ced608e490e09db"
+model = "1a4c0b881cda688aa966a52aa7ec3739"
 size = [
     49,
     13,

@@ -1,5 +1,5 @@
 format = 1
-model = "8ce73acc6de604dc1cf6b0ecf39557fb"
+model = "bacedc2f0fc3efb3e17c20e51de19cc8"
 size = [
     12,
     6,
@@ -11,21 +11,21 @@ source = "written in Clay (assets/clay/i_fire_cloth.clay)"
 created = "2026-12-30T15:07:44Z"
 materials = [
     [
-    3368,
+    333,
     384,
 ],
     [
-    3977,
+    3942,
     88,
 ],
     [
-    3976,
+    318,
     16,
 ],
 ]
 
 [fine]
-model = "1a154671b233d3f4b58765086a9d4545"
+model = "ed45d4dcb0d06854ee94eba6f162b3cb"
 size = [
     46,
     22,

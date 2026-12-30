@@ -1,5 +1,5 @@
 format = 1
-model = "7739edf58588f5cf8ee287cac38783dc"
+model = "25cf5e88dbd94323d191bad8f956e7e2"
 size = [
     4,
     4,
@@ -11,7 +11,7 @@ source = "written in Clay (assets/clay/a_iron_knee.clay)"
 created = "2026-12-22T20:40:29Z"
 materials = [
     [
-    1721,
+    1702,
     19,
 ],
     [
@@ -19,7 +19,7 @@ materials = [
     6,
 ],
     [
-    1718,
+    1717,
     4,
 ],
     [
@@ -29,7 +29,7 @@ materials = [
 ]
 
 [fine]
-model = "3b31cb0e25302cc144eaf16c61b37f08"
+model = "b5114fde2bccd60ac597e514a086b2d5"
 size = [
     16,
     16,

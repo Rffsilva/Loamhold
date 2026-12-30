@@ -1,5 +1,5 @@
 format = 1
-model = "17b0e176ee1d868143af97ead88dd0d0"
+model = "b6fd80c3eb2afca39491d03ae999bdf7"
 size = [
     3,
     9,
@@ -10,12 +10,12 @@ description = "part of the model void_fighter"
 source = "part of assets/clay/void_fighter.clay"
 created = "2026-12-29T10:50:40Z"
 materials = [[
-    3866,
+    2586,
     27,
 ]]
 
 [fine]
-model = "d9d7e0b95b28da062878ddd092f4b57f"
+model = "2423fce69847c090d0c1c14e1128984b"
 size = [
     23,
     65,

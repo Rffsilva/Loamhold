@@ -1,5 +1,5 @@
 format = 1
-model = "e911dc0f516fad10f643d8022ffec089"
+model = "02c5949968a01c78e5bd0d3815d65972"
 size = [
     4,
     2,
@@ -9,15 +9,13 @@ solid = 4
 description = "part of the figure dead_bowman"
 source = "sources/lands"
 created = "2026-12-30T17:25:36Z"
-materials = [
-    [
-    1635,
+materials = [[
+    1402,
     4,
-],
-]
+]]
 
 [fine]
-model = "368033b9b3208481e75f79af2e261cca"
+model = "8b7fe1c7d8077c35f725872286211a1d"
 size = [
     16,
     8,

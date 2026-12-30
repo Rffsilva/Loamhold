@@ -1,5 +1,5 @@
 format = 1
-model = "1fbd11889166fe4bcf856b93f8b911cf"
+model = "2a23802570a275d57da00338f9765508"
 size = [
     4,
     25,
@@ -11,19 +11,19 @@ source = "written in Clay (assets/clay/wp_farwind.clay)"
 created = "2026-12-22T20:40:44Z"
 materials = [
     [
-    1858,
+    1683,
     8,
 ],
     [
-    1859,
+    1379,
     4,
 ],
     [
-    1860,
+    1644,
     2,
 ],
     [
-    1854,
+    1454,
     1,
 ],
     [
@@ -41,7 +41,7 @@ materials = [
 ]
 
 [fine]
-model = "547223753b710241e89d416f233f2010"
+model = "b2a4bdb3a69740df89553f15ce2e991e"
 size = [
     16,
     98,

@@ -1,5 +1,5 @@
 format = 1
-model = "e8af4961eab0865c6820841f5e95b7e8"
+model = "4c343184bf1e72e292a5b0adfeef20db"
 size = [
     4,
     10,
@@ -11,41 +11,29 @@ source = "part of assets/clay/treant.clay"
 created = "2026-12-23T14:27:50Z"
 materials = [
     [
-    3158,
-    26,
+    3156,
+    49,
 ],
     [
     3160,
-    23,
-],
-    [
-    3157,
-    16,
-],
-    [
-    3156,
-    7,
+    27,
 ],
     [
     3163,
     7,
 ],
     [
-    3147,
+    2139,
     6,
 ],
     [
-    3162,
-    4,
-],
-    [
-    3149,
+    2042,
     3,
 ],
 ]
 
 [fine]
-model = "d7762bbe8533d575a23d03e3fddb372f"
+model = "282170974385c4bcc713231e8491af4a"
 size = [
     8,
     20,

@@ -1,5 +1,5 @@
 format = 1
-model = "4cc78cb51479469351e30bd9e7ce5f36"
+model = "2db7fd229001a90409ea0523cde71de4"
 size = [
     16,
     16,
@@ -11,7 +11,7 @@ source = "written in Clay (assets/clay/i_iron_sword.clay)"
 created = "2026-12-23T11:39:27Z"
 materials = [
     [
-    2207,
+    2196,
     14,
 ],
     [
@@ -19,21 +19,17 @@ materials = [
     12,
 ],
     [
-    2208,
-    7,
+    2191,
+    11,
 ],
     [
-    2206,
+    2190,
     5,
-],
-    [
-    2209,
-    4,
 ],
 ]
 
 [fine]
-model = "694e3f5def47e9637b2305eb4a11a64d"
+model = "635892de2671ef42d1a5030b32a93586"
 size = [
     61,
     61,

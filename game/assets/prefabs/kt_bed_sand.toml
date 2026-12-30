@@ -1,5 +1,5 @@
 format = 1
-model = "a86044fb9606a03ceac326b371c48e69"
+model = "cc9b3b747a1cfa5ac4de909966e17f47"
 size = [
     144,
     71,
@@ -11,7 +11,7 @@ source = "written in Clay (assets/clay/kt_bed_sand.clay)"
 created = "2026-12-30T09:10:40Z"
 materials = [
     [
-    3354,
+    2245,
     8980,
 ],
     [
@@ -19,7 +19,7 @@ materials = [
     812,
 ],
     [
-    3357,
+    2250,
     288,
 ],
     [
@@ -27,7 +27,7 @@ materials = [
     269,
 ],
     [
-    3596,
+    2173,
     6,
 ],
     [
@@ -37,7 +37,7 @@ materials = [
 ]
 
 [fine]
-model = "5ec67912799fb93ac3ab1c307218051a"
+model = "849d886cb9288b8c7da423bfeb03e8b8"
 size = [
     576,
     282,

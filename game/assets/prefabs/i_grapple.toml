@@ -1,5 +1,5 @@
 format = 1
-model = "e00126686115f70c40cf3cedfff8392e"
+model = "5e3b5709728f6a7a64956ec044000264"
 size = [
     9,
     15,
@@ -11,17 +11,17 @@ source = "written in Clay (assets/clay/i_grapple.clay)"
 created = "2026-12-30T15:18:14Z"
 materials = [
     [
-    2016,
+    3787,
     58,
 ],
     [
-    2046,
+    336,
     13,
 ],
 ]
 
 [fine]
-model = "d3c8a2aef15299368eb83570098c3d9e"
+model = "76088fe05be5dcd34b853d42ef7c5b2a"
 size = [
     34,
     57,

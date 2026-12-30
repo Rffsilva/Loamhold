@@ -1,5 +1,5 @@
 format = 1
-model = "b36b7d4fd88ddac444079a8c8b5bbf2f"
+model = "95b0641737ec9ff10e4e39e43a9c51c3"
 size = [
     7,
     7,
@@ -10,12 +10,12 @@ description = "a militia shield of planks"
 source = "written in Clay (assets/clay/tl_buckler.clay)"
 created = "2026-12-29T10:55:53Z"
 materials = [[
-    3516,
+    3359,
     48,
 ]]
 
 [fine]
-model = "0ef6f4965d9b04bf4f802b9f4bcd6528"
+model = "64f83cdd679f1d143bed902702df44ba"
 size = [
     26,
     26,

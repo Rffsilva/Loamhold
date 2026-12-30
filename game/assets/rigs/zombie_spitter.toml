@@ -1902,468 +1902,705 @@ rot = [0.0, 0.1, 0.1]
 ease = "flow"
 
 [clips.idle]
-length = 5.0
+length = 5.033333333333333
 looping = true
 
 [[clips.idle.tracks.arm_l]]
 t = 0.0
-rot = [7.8, -1.0, 14.2]
+rot = [11.1, -25.0, 28.8]
 ease = "flow"
 
 [[clips.idle.tracks.arm_l]]
-t = 0.9
-rot = [7.6, -1.0, 14.9]
+t = 0.3872
+rot = [11.1, -25.2, 28.8]
 ease = "flow"
 
 [[clips.idle.tracks.arm_l]]
-t = 2.6833
-rot = [5.9, -1.0, 20.0]
+t = 0.7744
+rot = [11.1, -25.4, 28.8]
+ease = "flow"
+
+[[clips.idle.tracks.arm_l]]
+t = 1.1615
+rot = [11.1, -25.7, 28.9]
+ease = "flow"
+
+[[clips.idle.tracks.arm_l]]
+t = 1.5487
+rot = [11.1, -25.8, 28.9]
+ease = "flow"
+
+[[clips.idle.tracks.arm_l]]
+t = 1.9359
+rot = [11.1, -25.8, 28.8]
+ease = "flow"
+
+[[clips.idle.tracks.arm_l]]
+t = 2.3231
+rot = [11.3, -25.5, 28.7]
+ease = "flow"
+
+[[clips.idle.tracks.arm_l]]
+t = 2.7103
+rot = [11.5, -25.0, 28.6]
+ease = "flow"
+
+[[clips.idle.tracks.arm_l]]
+t = 3.0974
+rot = [11.7, -24.4, 28.4]
+ease = "flow"
+
+[[clips.idle.tracks.arm_l]]
+t = 3.4846
+rot = [11.9, -24.0, 28.3]
+ease = "flow"
+
+[[clips.idle.tracks.arm_l]]
+t = 3.8718
+rot = [11.7, -24.2, 28.4]
+ease = "flow"
+
+[[clips.idle.tracks.arm_l]]
+t = 4.259
+rot = [11.5, -24.6, 28.6]
+ease = "flow"
+
+[[clips.idle.tracks.arm_l]]
+t = 4.6462
+rot = [11.2, -24.9, 28.7]
 ease = "flow"
 
 [[clips.idle.tracks.arm_r]]
 t = 0.0
-rot = [-4.2, 0.2, 4.3]
+rot = [-6.1, 30.2, 31.8]
 ease = "flow"
 
 [[clips.idle.tracks.arm_r]]
-t = 0.8833
-rot = [-4.6, 0.2, 4.9]
+t = 0.3872
+rot = [-6.2, 30.1, 31.8]
 ease = "flow"
 
 [[clips.idle.tracks.arm_r]]
-t = 1.7333
-rot = [-6.7, 0.5, 8.0]
+t = 0.7744
+rot = [-6.4, 29.9, 31.8]
 ease = "flow"
 
 [[clips.idle.tracks.arm_r]]
-t = 2.8
-rot = [-8.0, 0.7, 10.0]
+t = 1.1615
+rot = [-6.5, 29.8, 31.8]
+ease = "flow"
+
+[[clips.idle.tracks.arm_r]]
+t = 1.5487
+rot = [-6.6, 29.7, 31.9]
+ease = "flow"
+
+[[clips.idle.tracks.arm_r]]
+t = 1.9359
+rot = [-6.5, 29.9, 32.0]
+ease = "flow"
+
+[[clips.idle.tracks.arm_r]]
+t = 2.3231
+rot = [-6.3, 30.4, 32.2]
+ease = "flow"
+
+[[clips.idle.tracks.arm_r]]
+t = 2.7103
+rot = [-5.9, 31.0, 32.5]
+ease = "flow"
+
+[[clips.idle.tracks.arm_r]]
+t = 3.0974
+rot = [-5.5, 31.6, 32.8]
+ease = "flow"
+
+[[clips.idle.tracks.arm_r]]
+t = 3.4846
+rot = [-5.4, 32.0, 33.0]
+ease = "flow"
+
+[[clips.idle.tracks.arm_r]]
+t = 3.8718
+rot = [-5.5, 31.7, 32.9]
+ease = "flow"
+
+[[clips.idle.tracks.arm_r]]
+t = 4.259
+rot = [-5.7, 31.1, 32.4]
+ease = "flow"
+
+[[clips.idle.tracks.arm_r]]
+t = 4.6462
+rot = [-6.0, 30.5, 32.0]
 ease = "flow"
 
 [[clips.idle.tracks.chest]]
 t = 0.0
-rot = [0.0, 0.0, -10.0]
-ease = "flow"
-
-[[clips.idle.tracks.chest]]
-t = 0.7833
-rot = [0.0, 0.0, -12.4]
-ease = "flow"
-
-[[clips.idle.tracks.chest]]
-t = 1.9
-rot = [0.0, 0.0, -10.6]
-ease = "flow"
-
-[[clips.idle.tracks.chest]]
-t = 3.0667
-rot = [0.0, -0.0, -14.8]
-ease = "flow"
-
-[[clips.idle.tracks.chest]]
-t = 4.6167
-rot = [-0.0, 0.0, -8.7]
+rot = [0.3, 0.7, -21.4]
 ease = "flow"
 
 [[clips.idle.tracks.elbow_l]]
 t = 0.0
-rot = [-0.0, 0.0, 29.4]
-ease = "flow"
-
-[[clips.idle.tracks.elbow_l]]
-t = 0.9333
-rot = [0.0, -0.0, 28.9]
-ease = "flow"
-
-[[clips.idle.tracks.elbow_l]]
-t = 1.7
-rot = [-0.0, 0.0, 25.2]
-ease = "flow"
-
-[[clips.idle.tracks.elbow_l]]
-t = 2.7667
-rot = [-0.0, 0.0, 22.0]
+rot = [0.1, 0.4, 20.2]
 ease = "flow"
 
 [[clips.idle.tracks.elbow_r]]
 t = 0.0
-rot = [0.0, -0.0, 12.8]
-ease = "flow"
-
-[[clips.idle.tracks.elbow_r]]
-t = 0.3833
-rot = [-0.0, 0.0, 12.0]
-ease = "flow"
-
-[[clips.idle.tracks.elbow_r]]
-t = 0.95
-rot = [-0.0, 0.0, 13.8]
-ease = "flow"
-
-[[clips.idle.tracks.elbow_r]]
-t = 1.7833
-rot = [0.0, -0.0, 19.8]
-ease = "flow"
-
-[[clips.idle.tracks.elbow_r]]
-t = 2.8167
-rot = [0.0, -0.0, 24.0]
+rot = [-0.4, -9.0, 12.9]
 ease = "flow"
 
 [[clips.idle.tracks.foot_l]]
 t = 0.0
-rot = [1.0, 0.5, 12.4]
+rot = [13.4, -79.5, -3.7]
 ease = "flow"
 
 [[clips.idle.tracks.foot_l]]
-t = 0.3333
-rot = [0.8, 0.5, 12.1]
+t = 0.3872
+rot = [16.0, -79.5, -6.3]
 ease = "flow"
 
 [[clips.idle.tracks.foot_l]]
-t = 1.65
-rot = [-2.5, 0.3, 8.7]
+t = 0.7744
+rot = [13.9, -79.9, -4.1]
 ease = "flow"
 
 [[clips.idle.tracks.foot_l]]
-t = 2.3
-rot = [-3.3, 0.2, 7.5]
+t = 1.1615
+rot = [14.9, -79.9, -4.9]
 ease = "flow"
 
 [[clips.idle.tracks.foot_l]]
-t = 3.2833
-rot = [-2.4, 0.3, 8.7]
+t = 1.5487
+rot = [16.3, -79.8, -6.2]
 ease = "flow"
 
 [[clips.idle.tracks.foot_l]]
-t = 4.0167
-rot = [-0.5, 0.4, 11.0]
+t = 1.9359
+rot = [16.4, -79.6, -6.3]
 ease = "flow"
 
 [[clips.idle.tracks.foot_l]]
-t = 4.5667
-rot = [0.7, 0.5, 12.1]
+t = 2.3231
+rot = [16.3, -79.4, -6.3]
+ease = "flow"
+
+[[clips.idle.tracks.foot_l]]
+t = 2.7103
+rot = [17.3, -79.5, -7.2]
+ease = "flow"
+
+[[clips.idle.tracks.foot_l]]
+t = 3.0974
+rot = [18.5, -79.8, -8.3]
+ease = "flow"
+
+[[clips.idle.tracks.foot_l]]
+t = 3.4846
+rot = [18.6, -79.8, -8.4]
+ease = "flow"
+
+[[clips.idle.tracks.foot_l]]
+t = 3.8718
+rot = [17.4, -79.8, -7.2]
+ease = "flow"
+
+[[clips.idle.tracks.foot_l]]
+t = 4.259
+rot = [15.6, -79.7, -5.6]
+ease = "flow"
+
+[[clips.idle.tracks.foot_l]]
+t = 4.6462
+rot = [14.1, -79.6, -4.3]
 ease = "flow"
 
 [[clips.idle.tracks.foot_r]]
 t = 0.0
-rot = [3.3, -0.1, 15.5]
+rot = [-3.0, 51.7, 8.3]
 ease = "flow"
 
 [[clips.idle.tracks.foot_r]]
-t = 0.6333
-rot = [2.4, -0.2, 16.6]
+t = 0.3872
+rot = [-2.7, 50.7, 8.3]
 ease = "flow"
 
 [[clips.idle.tracks.foot_r]]
-t = 1.35
-rot = [0.5, -0.4, 18.8]
+t = 0.7744
+rot = [-2.4, 51.1, 8.7]
 ease = "flow"
 
 [[clips.idle.tracks.foot_r]]
-t = 2.4
-rot = [-1.1, -0.5, 20.1]
+t = 1.1615
+rot = [-2.0, 50.8, 9.0]
 ease = "flow"
 
 [[clips.idle.tracks.foot_r]]
-t = 3.4667
-rot = [0.2, -0.4, 19.0]
+t = 1.5487
+rot = [-1.8, 51.4, 9.6]
 ease = "flow"
 
 [[clips.idle.tracks.foot_r]]
-t = 4.4
-rot = [2.6, -0.2, 16.4]
+t = 1.9359
+rot = [-2.1, 51.3, 9.5]
+ease = "flow"
+
+[[clips.idle.tracks.foot_r]]
+t = 2.3231
+rot = [-2.8, 51.5, 8.8]
+ease = "flow"
+
+[[clips.idle.tracks.foot_r]]
+t = 2.7103
+rot = [-3.1, 51.5, 8.5]
+ease = "flow"
+
+[[clips.idle.tracks.foot_r]]
+t = 3.0974
+rot = [-2.9, 51.3, 8.7]
+ease = "flow"
+
+[[clips.idle.tracks.foot_r]]
+t = 3.4846
+rot = [-3.1, 51.0, 8.2]
+ease = "flow"
+
+[[clips.idle.tracks.foot_r]]
+t = 3.8718
+rot = [-2.8, 51.3, 8.9]
+ease = "flow"
+
+[[clips.idle.tracks.foot_r]]
+t = 4.259
+rot = [-2.8, 51.5, 8.5]
+ease = "flow"
+
+[[clips.idle.tracks.foot_r]]
+t = 4.6462
+rot = [-2.6, 51.6, 8.8]
 ease = "flow"
 
 [[clips.idle.tracks.hand_l]]
 t = 0.0
-rot = [-0.0, -0.0, 21.0]
-ease = "flow"
-
-[[clips.idle.tracks.hand_l]]
-t = 0.4667
-rot = [-0.0, 0.0, 20.0]
-ease = "flow"
-
-[[clips.idle.tracks.hand_l]]
-t = 2.8167
-rot = [0.0, 0.0, 30.0]
+rot = [5.6, 9.0, 4.7]
 ease = "flow"
 
 [[clips.idle.tracks.hand_r]]
 t = 0.0
-rot = [-0.0, 0.0, 21.0]
-ease = "flow"
-
-[[clips.idle.tracks.hand_r]]
-t = 0.4667
-rot = [-0.0, -0.0, 20.0]
-ease = "flow"
-
-[[clips.idle.tracks.hand_r]]
-t = 2.8167
-rot = [0.0, -0.0, 30.0]
+rot = [-19.0, 2.3, 10.1]
 ease = "flow"
 
 [[clips.idle.tracks.head]]
 t = 0.0
-rot = [11.8, -8.4, -0.9]
+rot = [1.6, -1.4, -16.6]
 ease = "flow"
 
 [[clips.idle.tracks.head]]
-t = 0.3167
-rot = [14.1, -7.9, -1.0]
+t = 0.3872
+rot = [1.6, -1.3, -16.7]
 ease = "flow"
 
 [[clips.idle.tracks.head]]
-t = 0.8167
-rot = [13.0, -3.9, -0.4]
+t = 0.7744
+rot = [1.7, -1.2, -16.8]
 ease = "flow"
 
 [[clips.idle.tracks.head]]
-t = 1.95
-rot = [1.4, 12.2, 0.2]
+t = 1.1615
+rot = [1.7, -1.2, -16.8]
 ease = "flow"
 
 [[clips.idle.tracks.head]]
-t = 2.5333
-rot = [-8.5, 11.2, -0.8]
+t = 1.5487
+rot = [1.7, -1.1, -16.9]
 ease = "flow"
 
 [[clips.idle.tracks.head]]
-t = 2.85
-rot = [-14.8, 5.3, -0.7]
+t = 1.9359
+rot = [1.8, -1.0, -17.0]
 ease = "flow"
 
 [[clips.idle.tracks.head]]
-t = 3.15
-rot = [-18.3, 0.2, -0.0]
+t = 2.3231
+rot = [1.8, -1.0, -17.1]
 ease = "flow"
 
 [[clips.idle.tracks.head]]
-t = 4.65
-rot = [5.9, -8.7, -0.4]
+t = 2.7103
+rot = [1.8, -0.9, -17.2]
+ease = "flow"
+
+[[clips.idle.tracks.head]]
+t = 3.0974
+rot = [1.8, -0.9, -17.3]
+ease = "flow"
+
+[[clips.idle.tracks.head]]
+t = 3.4846
+rot = [1.8, -0.9, -17.4]
+ease = "flow"
+
+[[clips.idle.tracks.head]]
+t = 3.8718
+rot = [1.8, -1.0, -17.3]
+ease = "flow"
+
+[[clips.idle.tracks.head]]
+t = 4.259
+rot = [1.7, -1.2, -17.0]
+ease = "flow"
+
+[[clips.idle.tracks.head]]
+t = 4.6462
+rot = [1.6, -1.3, -16.7]
 ease = "flow"
 
 [[clips.idle.tracks.hips]]
 t = 0.0
-rot = [-3.0, 0.0, 0.0]
-pos = [0.0, -0.0204, -0.0274]
+rot = [0.7, 0.3, -50.0]
+pos = [0.0, -0.019, 0.0]
 ease = "flow"
 
 [[clips.idle.tracks.hips]]
-t = 0.3167
-rot = [-2.7, 0.0, 0.0]
-pos = [0.0, -0.0204, -0.0244]
+t = 0.3872
+rot = [0.2, 1.0, -49.8]
+pos = [0.002, -0.019, 0.0038]
 ease = "flow"
 
 [[clips.idle.tracks.hips]]
-t = 0.7167
-rot = [-1.6, 0.0, 0.0]
-pos = [0.0, -0.0203, -0.0144]
+t = 0.7744
+rot = [-0.1, 1.0, -50.2]
+pos = [0.0059, -0.019, 0.0003]
 ease = "flow"
 
 [[clips.idle.tracks.hips]]
-t = 1.9833
-rot = [2.7, -0.0, 0.0]
-pos = [0.0, -0.0198, 0.0246]
+t = 1.1615
+rot = [0.0, 1.0, -50.3]
+pos = [0.0073, -0.019, -0.0014]
 ease = "flow"
 
 [[clips.idle.tracks.hips]]
-t = 2.3
-rot = [3.0, -0.0, 0.0]
-pos = [0.0, -0.0198, 0.0274]
+t = 1.5487
+rot = [0.3, 1.0, -50.6]
+pos = [0.006, -0.019, 0.0023]
 ease = "flow"
 
 [[clips.idle.tracks.hips]]
-t = 2.6
-rot = [3.0, -0.0, 0.0]
-pos = [0.0, -0.0198, 0.0274]
+t = 1.9359
+rot = [0.9, 1.3, -50.6]
+pos = [0.0061, -0.019, 0.0045]
 ease = "flow"
 
 [[clips.idle.tracks.hips]]
-t = 3.4
-rot = [1.4, -0.0, 0.0]
-pos = [0.0, -0.02, 0.013]
+t = 2.3231
+rot = [1.0, 0.7, -50.6]
+pos = [0.0027, -0.019, 0.0009]
 ease = "flow"
 
 [[clips.idle.tracks.hips]]
-t = 3.4667
-rot = [1.2, -0.0, 0.0]
-pos = [0.0, -0.02, 0.0109]
+t = 2.7103
+rot = [0.7, 0.8, -50.6]
+pos = [0.0012, -0.0208, -0.0019]
 ease = "flow"
 
 [[clips.idle.tracks.hips]]
-t = 4.2167
-rot = [-1.5, 0.0, 0.0]
-pos = [0.0, -0.0203, -0.0141]
+t = 3.0974
+rot = [0.5, 0.8, -50.7]
+pos = [-0.0009, -0.0208, -0.0028]
 ease = "flow"
 
 [[clips.idle.tracks.hips]]
-t = 4.2333
-rot = [-1.6, 0.0, 0.0]
-pos = [0.0, -0.0203, -0.0146]
+t = 3.4846
+rot = [0.6, 0.8, -50.6]
+pos = [-0.0006, -0.0208, -0.0015]
 ease = "flow"
 
 [[clips.idle.tracks.hips]]
-t = 4.7
-rot = [-2.8, 0.0, 0.0]
-pos = [0.0, -0.0204, -0.0253]
+t = 3.8718
+rot = [0.5, 1.0, -50.6]
+pos = [-0.0004, -0.0204, -0.0004]
+ease = "flow"
+
+[[clips.idle.tracks.hips]]
+t = 4.259
+rot = [0.5, 0.6, -50.3]
+pos = [-0.0003, -0.0198, -0.0003]
+ease = "flow"
+
+[[clips.idle.tracks.hips]]
+t = 4.6462
+rot = [0.7, 0.4, -50.1]
+pos = [-0.0001, -0.0192, -0.0001]
 ease = "flow"
 
 [[clips.idle.tracks.knee_l]]
 t = 0.0
-rot = [-0.0, -0.0, -29.7]
+rot = [0.2, 0.2, -16.6]
 ease = "flow"
 
 [[clips.idle.tracks.knee_l]]
-t = 0.3167
-rot = [0.0, 0.0, -29.4]
+t = 0.3872
+rot = [0.3, 0.0, -16.6]
 ease = "flow"
 
 [[clips.idle.tracks.knee_l]]
-t = 0.9167
-rot = [-0.0, -0.0, -27.2]
+t = 0.7744
+rot = [0.4, -0.1, -16.6]
 ease = "flow"
 
 [[clips.idle.tracks.knee_l]]
-t = 2.3
-rot = [-0.0, -0.0, -20.6]
+t = 1.1615
+rot = [0.2, 0.0, -16.7]
 ease = "flow"
 
 [[clips.idle.tracks.knee_l]]
-t = 2.85
-rot = [0.0, 0.0, -21.0]
+t = 1.5487
+rot = [0.0, 0.2, -16.8]
 ease = "flow"
 
 [[clips.idle.tracks.knee_l]]
-t = 3.9667
-rot = [0.0, 0.0, -26.9]
+t = 1.9359
+rot = [-0.1, 0.4, -16.8]
 ease = "flow"
 
 [[clips.idle.tracks.knee_l]]
-t = 4.55
-rot = [0.0, 0.0, -29.2]
+t = 2.3231
+rot = [-0.1, 0.4, -16.8]
+ease = "flow"
+
+[[clips.idle.tracks.knee_l]]
+t = 2.7103
+rot = [-0.1, 0.4, -16.9]
+ease = "flow"
+
+[[clips.idle.tracks.knee_l]]
+t = 3.0974
+rot = [-0.2, 0.2, -17.2]
+ease = "flow"
+
+[[clips.idle.tracks.knee_l]]
+t = 3.4846
+rot = [-0.3, 0.3, -16.9]
+ease = "flow"
+
+[[clips.idle.tracks.knee_l]]
+t = 3.8718
+rot = [-0.2, 0.4, -17.2]
+ease = "flow"
+
+[[clips.idle.tracks.knee_l]]
+t = 4.259
+rot = [0.0, 0.3, -17.0]
+ease = "flow"
+
+[[clips.idle.tracks.knee_l]]
+t = 4.6462
+rot = [0.1, 0.2, -16.7]
 ease = "flow"
 
 [[clips.idle.tracks.knee_r]]
 t = 0.0
-rot = [0.0, 0.0, -20.6]
+rot = [0.1, -0.8, -16.6]
 ease = "flow"
 
 [[clips.idle.tracks.knee_r]]
-t = 0.45
-rot = [-0.0, -0.0, -21.8]
+t = 0.3872
+rot = [0.1, -0.3, -16.4]
 ease = "flow"
 
 [[clips.idle.tracks.knee_r]]
-t = 1.2833
-rot = [0.0, -0.0, -26.2]
+t = 0.7744
+rot = [0.2, -0.9, -16.4]
 ease = "flow"
 
 [[clips.idle.tracks.knee_r]]
-t = 2.3
-rot = [0.0, -0.0, -29.0]
+t = 1.1615
+rot = [0.1, -0.8, -16.6]
 ease = "flow"
 
 [[clips.idle.tracks.knee_r]]
-t = 3.6333
-rot = [-0.0, -0.0, -26.3]
+t = 1.5487
+rot = [0.3, -0.8, -16.9]
 ease = "flow"
 
 [[clips.idle.tracks.knee_r]]
-t = 4.55
-rot = [0.0, 0.0, -21.6]
+t = 1.9359
+rot = [0.3, -0.8, -17.1]
+ease = "flow"
+
+[[clips.idle.tracks.knee_r]]
+t = 2.3231
+rot = [0.1, -0.8, -17.2]
+ease = "flow"
+
+[[clips.idle.tracks.knee_r]]
+t = 2.7103
+rot = [0.1, -0.8, -17.3]
+ease = "flow"
+
+[[clips.idle.tracks.knee_r]]
+t = 3.0974
+rot = [0.4, -0.9, -17.4]
+ease = "flow"
+
+[[clips.idle.tracks.knee_r]]
+t = 3.4846
+rot = [0.1, -0.8, -17.2]
+ease = "flow"
+
+[[clips.idle.tracks.knee_r]]
+t = 3.8718
+rot = [0.3, -0.7, -17.2]
+ease = "flow"
+
+[[clips.idle.tracks.knee_r]]
+t = 4.259
+rot = [0.2, -0.7, -17.0]
+ease = "flow"
+
+[[clips.idle.tracks.knee_r]]
+t = 4.6462
+rot = [0.1, -0.8, -16.7]
 ease = "flow"
 
 [[clips.idle.tracks.leg_l]]
 t = 0.0
-rot = [1.7, -1.0, 17.4]
+rot = [36.2, 78.7, 88.2]
 ease = "flow"
 
 [[clips.idle.tracks.leg_l]]
-t = 0.9167
-rot = [1.2, -0.8, 16.2]
+t = 0.3872
+rot = [35.7, 78.4, 87.7]
 ease = "flow"
 
 [[clips.idle.tracks.leg_l]]
-t = 2.3167
-rot = [0.2, -0.3, 13.1]
+t = 0.7744
+rot = [35.1, 78.3, 87.1]
 ease = "flow"
 
 [[clips.idle.tracks.leg_l]]
-t = 4.6167
-rot = [1.7, -1.0, 17.2]
+t = 1.1615
+rot = [34.1, 78.6, 86.2]
+ease = "flow"
+
+[[clips.idle.tracks.leg_l]]
+t = 1.5487
+rot = [34.1, 78.7, 86.3]
+ease = "flow"
+
+[[clips.idle.tracks.leg_l]]
+t = 1.9359
+rot = [35.1, 78.7, 87.5]
+ease = "flow"
+
+[[clips.idle.tracks.leg_l]]
+t = 2.3231
+rot = [35.4, 78.7, 87.9]
+ease = "flow"
+
+[[clips.idle.tracks.leg_l]]
+t = 2.7103
+rot = [35.5, 78.8, 88.1]
+ease = "flow"
+
+[[clips.idle.tracks.leg_l]]
+t = 3.0974
+rot = [36.1, 78.6, 89.0]
+ease = "flow"
+
+[[clips.idle.tracks.leg_l]]
+t = 3.4846
+rot = [36.1, 78.5, 88.8]
+ease = "flow"
+
+[[clips.idle.tracks.leg_l]]
+t = 3.8718
+rot = [34.7, 78.5, 87.4]
+ease = "flow"
+
+[[clips.idle.tracks.leg_l]]
+t = 4.259
+rot = [34.2, 78.6, 87.0]
+ease = "flow"
+
+[[clips.idle.tracks.leg_l]]
+t = 4.6462
+rot = [35.8, 78.5, 88.0]
 ease = "flow"
 
 [[clips.idle.tracks.leg_r]]
 t = 0.0
-rot = [-0.3, 0.1, 5.1]
+rot = [-15.2, -65.3, 67.6]
 ease = "flow"
 
 [[clips.idle.tracks.leg_r]]
-t = 0.4667
-rot = [-0.4, 0.2, 5.6]
+t = 0.3872
+rot = [-15.0, -65.5, 67.2]
 ease = "flow"
 
 [[clips.idle.tracks.leg_r]]
-t = 1.2667
-rot = [-1.2, 0.5, 7.6]
+t = 0.7744
+rot = [-15.1, -65.6, 67.0]
 ease = "flow"
 
 [[clips.idle.tracks.leg_r]]
-t = 2.3167
-rot = [-1.8, 0.8, 8.8]
+t = 1.1615
+rot = [-15.8, -65.5, 67.8]
 ease = "flow"
 
 [[clips.idle.tracks.leg_r]]
-t = 3.6
-rot = [-1.2, 0.5, 7.7]
+t = 1.5487
+rot = [-16.5, -65.4, 68.9]
 ease = "flow"
 
 [[clips.idle.tracks.leg_r]]
-t = 4.5
-rot = [-0.4, 0.2, 5.6]
+t = 1.9359
+rot = [-16.5, -65.2, 69.1]
+ease = "flow"
+
+[[clips.idle.tracks.leg_r]]
+t = 2.3231
+rot = [-16.1, -65.0, 68.8]
+ease = "flow"
+
+[[clips.idle.tracks.leg_r]]
+t = 2.7103
+rot = [-16.2, -65.0, 69.1]
+ease = "flow"
+
+[[clips.idle.tracks.leg_r]]
+t = 3.0974
+rot = [-16.5, -65.1, 69.5]
+ease = "flow"
+
+[[clips.idle.tracks.leg_r]]
+t = 3.4846
+rot = [-16.6, -65.2, 69.6]
+ease = "flow"
+
+[[clips.idle.tracks.leg_r]]
+t = 3.8718
+rot = [-16.5, -65.2, 69.5]
+ease = "flow"
+
+[[clips.idle.tracks.leg_r]]
+t = 4.259
+rot = [-16.0, -65.4, 68.5]
+ease = "flow"
+
+[[clips.idle.tracks.leg_r]]
+t = 4.6462
+rot = [-15.5, -65.2, 68.1]
 ease = "flow"
 
 [[clips.idle.tracks.neck]]
 t = 0.0
-rot = [-0.0, 0.0, 5.9]
-ease = "flow"
-
-[[clips.idle.tracks.neck]]
-t = 0.8167
-rot = [-0.0, -0.0, 5.3]
-ease = "flow"
-
-[[clips.idle.tracks.neck]]
-t = 2.8333
-rot = [0.0, -0.0, 2.0]
+rot = [0.8, -0.8, -1.8]
 ease = "flow"
 
 [[clips.idle.tracks.spine]]
 t = 0.0
-rot = [4.9, 0.5, -12.0]
-ease = "flow"
-
-[[clips.idle.tracks.spine]]
-t = 0.6833
-rot = [3.6, 0.4, -12.9]
-ease = "flow"
-
-[[clips.idle.tracks.spine]]
-t = 1.5667
-rot = [-0.7, -0.1, -15.6]
-ease = "flow"
-
-[[clips.idle.tracks.spine]]
-t = 2.65
-rot = [-3.0, -0.4, -17.0]
-ease = "flow"
-
-[[clips.idle.tracks.spine]]
-t = 4.2167
-rot = [2.7, 0.3, -13.4]
+rot = [0.3, 0.5, -19.2]
 ease = "flow"
 
 [clips.run]
@@ -3718,993 +3955,1468 @@ rot = [-3.7, 0.0, -34.0]
 ease = "flow"
 
 [clips.walk]
-length = 1.1
+length = 0.7747
 looping = true
 speed = 1.18
 
 [[clips.walk.tracks.arm_l]]
 t = 0.0
-rot = [6.0, -0.4, 8.0]
+rot = [6.0, -12.4, 10.8]
 ease = "flow"
 
 [[clips.walk.tracks.arm_l]]
-t = 0.1667
-rot = [5.9, -1.3, 16.1]
+t = 0.0456
+rot = [5.6, -11.8, 11.8]
 ease = "flow"
 
 [[clips.walk.tracks.arm_l]]
-t = 0.35
-rot = [5.8, -1.4, 17.0]
+t = 0.0911
+rot = [6.1, -13.8, 13.0]
 ease = "flow"
 
 [[clips.walk.tracks.arm_l]]
-t = 0.4833
-rot = [5.9, -0.8, 11.7]
+t = 0.1367
+rot = [6.8, -16.3, 14.0]
 ease = "flow"
 
 [[clips.walk.tracks.arm_l]]
-t = 0.6
-rot = [6.0, -0.1, 5.2]
+t = 0.1823
+rot = [6.9, -16.9, 14.1]
 ease = "flow"
 
 [[clips.walk.tracks.arm_l]]
-t = 0.8167
-rot = [6.0, 0.6, -1.9]
+t = 0.2279
+rot = [7.0, -16.5, 13.8]
 ease = "flow"
 
 [[clips.walk.tracks.arm_l]]
-t = 0.9833
-rot = [6.0, 0.2, 1.8]
+t = 0.2734
+rot = [7.2, -14.6, 12.9]
+ease = "flow"
+
+[[clips.walk.tracks.arm_l]]
+t = 0.319
+rot = [7.4, -12.5, 11.9]
+ease = "flow"
+
+[[clips.walk.tracks.arm_l]]
+t = 0.3646
+rot = [7.8, -12.2, 11.7]
+ease = "flow"
+
+[[clips.walk.tracks.arm_l]]
+t = 0.4101
+rot = [8.4, -13.2, 12.2]
+ease = "flow"
+
+[[clips.walk.tracks.arm_l]]
+t = 0.4557
+rot = [8.4, -13.9, 12.3]
+ease = "flow"
+
+[[clips.walk.tracks.arm_l]]
+t = 0.5013
+rot = [7.5, -14.0, 12.1]
+ease = "flow"
+
+[[clips.walk.tracks.arm_l]]
+t = 0.5468
+rot = [6.3, -14.0, 11.8]
+ease = "flow"
+
+[[clips.walk.tracks.arm_l]]
+t = 0.5924
+rot = [5.6, -13.8, 11.4]
+ease = "flow"
+
+[[clips.walk.tracks.arm_l]]
+t = 0.638
+rot = [5.7, -13.3, 11.2]
+ease = "flow"
+
+[[clips.walk.tracks.arm_l]]
+t = 0.6836
+rot = [5.9, -12.9, 11.0]
+ease = "flow"
+
+[[clips.walk.tracks.arm_l]]
+t = 0.7291
+rot = [6.0, -12.5, 10.9]
 ease = "flow"
 
 [[clips.walk.tracks.arm_r]]
 t = 0.0
-rot = [-10.7, 5.0, 41.9]
+rot = [-10.6, 30.7, 14.2]
 ease = "flow"
 
 [[clips.walk.tracks.arm_r]]
-t = 0.3833
-rot = [-11.8, 0.6, 20.1]
+t = 0.0456
+rot = [-10.5, 31.7, 14.2]
 ease = "flow"
 
 [[clips.walk.tracks.arm_r]]
-t = 0.55
-rot = [-11.7, 1.8, 25.7]
+t = 0.0911
+rot = [-10.4, 32.7, 14.1]
 ease = "flow"
 
 [[clips.walk.tracks.arm_r]]
-t = 0.8167
-rot = [-10.5, 5.5, 44.5]
+t = 0.1367
+rot = [-10.2, 33.3, 14.0]
 ease = "flow"
 
 [[clips.walk.tracks.arm_r]]
-t = 0.9667
-rot = [-10.2, 6.0, 47.4]
+t = 0.1823
+rot = [-10.1, 32.8, 13.8]
+ease = "flow"
+
+[[clips.walk.tracks.arm_r]]
+t = 0.2279
+rot = [-10.0, 31.3, 13.3]
+ease = "flow"
+
+[[clips.walk.tracks.arm_r]]
+t = 0.2734
+rot = [-9.8, 29.5, 12.9]
+ease = "flow"
+
+[[clips.walk.tracks.arm_r]]
+t = 0.319
+rot = [-9.7, 28.2, 12.6]
+ease = "flow"
+
+[[clips.walk.tracks.arm_r]]
+t = 0.3646
+rot = [-9.4, 28.1, 12.5]
+ease = "flow"
+
+[[clips.walk.tracks.arm_r]]
+t = 0.4101
+rot = [-9.2, 29.0, 12.7]
+ease = "flow"
+
+[[clips.walk.tracks.arm_r]]
+t = 0.4557
+rot = [-8.7, 27.1, 13.0]
+ease = "flow"
+
+[[clips.walk.tracks.arm_r]]
+t = 0.5013
+rot = [-8.8, 31.8, 14.4]
+ease = "flow"
+
+[[clips.walk.tracks.arm_r]]
+t = 0.5468
+rot = [-8.9, 34.0, 15.6]
+ease = "flow"
+
+[[clips.walk.tracks.arm_r]]
+t = 0.5924
+rot = [-9.5, 31.7, 15.2]
+ease = "flow"
+
+[[clips.walk.tracks.arm_r]]
+t = 0.638
+rot = [-10.1, 31.1, 14.4]
+ease = "flow"
+
+[[clips.walk.tracks.arm_r]]
+t = 0.6836
+rot = [-10.3, 30.9, 14.3]
+ease = "flow"
+
+[[clips.walk.tracks.arm_r]]
+t = 0.7291
+rot = [-10.5, 30.8, 14.2]
 ease = "flow"
 
 [[clips.walk.tracks.chest]]
 t = 0.0
-rot = [0.7, -8.0, -10.1]
+rot = [-0.4, -1.2, -16.8]
+ease = "flow"
+
+[[clips.walk.tracks.chest]]
+t = 0.0456
+rot = [-0.5, -0.9, -17.5]
+ease = "flow"
+
+[[clips.walk.tracks.chest]]
+t = 0.0911
+rot = [-0.7, -0.7, -18.2]
+ease = "flow"
+
+[[clips.walk.tracks.chest]]
+t = 0.1367
+rot = [-0.7, -0.5, -18.7]
+ease = "flow"
+
+[[clips.walk.tracks.chest]]
+t = 0.1823
+rot = [-0.6, -0.4, -18.7]
+ease = "flow"
+
+[[clips.walk.tracks.chest]]
+t = 0.2279
+rot = [-0.2, -0.4, -18.2]
+ease = "flow"
+
+[[clips.walk.tracks.chest]]
+t = 0.2734
+rot = [0.3, -0.6, -17.5]
+ease = "flow"
+
+[[clips.walk.tracks.chest]]
+t = 0.319
+rot = [0.7, -0.7, -17.0]
+ease = "flow"
+
+[[clips.walk.tracks.chest]]
+t = 0.3646
+rot = [1.1, -0.9, -17.1]
+ease = "flow"
+
+[[clips.walk.tracks.chest]]
+t = 0.4101
+rot = [1.3, -0.9, -17.7]
+ease = "flow"
+
+[[clips.walk.tracks.chest]]
+t = 0.4557
+rot = [1.5, -1.0, -18.5]
+ease = "flow"
+
+[[clips.walk.tracks.chest]]
+t = 0.5013
+rot = [1.7, -1.1, -19.3]
+ease = "flow"
+
+[[clips.walk.tracks.chest]]
+t = 0.5468
+rot = [1.6, -1.1, -19.3]
+ease = "flow"
+
+[[clips.walk.tracks.chest]]
+t = 0.5924
+rot = [1.3, -1.1, -18.9]
+ease = "flow"
+
+[[clips.walk.tracks.chest]]
+t = 0.638
+rot = [0.8, -1.2, -18.2]
+ease = "flow"
+
+[[clips.walk.tracks.chest]]
+t = 0.6836
+rot = [0.2, -1.2, -17.6]
+ease = "flow"
+
+[[clips.walk.tracks.chest]]
+t = 0.7291
+rot = [-0.2, -1.2, -17.0]
 ease = "flow"
 
 [[clips.walk.tracks.elbow_l]]
 t = 0.0
-rot = [-0.0, 0.0, 10.0]
+rot = [0.4, 2.6, 15.5]
+ease = "flow"
+
+[[clips.walk.tracks.elbow_l]]
+t = 0.0456
+rot = [0.0, 4.0, 13.5]
+ease = "flow"
+
+[[clips.walk.tracks.elbow_l]]
+t = 0.0911
+rot = [-0.6, 6.2, 12.1]
+ease = "flow"
+
+[[clips.walk.tracks.elbow_l]]
+t = 0.1367
+rot = [-1.1, 8.8, 11.8]
+ease = "flow"
+
+[[clips.walk.tracks.elbow_l]]
+t = 0.1823
+rot = [-0.6, 8.6, 14.1]
+ease = "flow"
+
+[[clips.walk.tracks.elbow_l]]
+t = 0.2279
+rot = [0.2, 7.2, 17.2]
+ease = "flow"
+
+[[clips.walk.tracks.elbow_l]]
+t = 0.2734
+rot = [0.9, 4.8, 19.8]
+ease = "flow"
+
+[[clips.walk.tracks.elbow_l]]
+t = 0.319
+rot = [1.7, 2.1, 22.0]
+ease = "flow"
+
+[[clips.walk.tracks.elbow_l]]
+t = 0.3646
+rot = [1.9, 2.9, 22.7]
+ease = "flow"
+
+[[clips.walk.tracks.elbow_l]]
+t = 0.4101
+rot = [1.8, 6.0, 21.8]
+ease = "flow"
+
+[[clips.walk.tracks.elbow_l]]
+t = 0.4557
+rot = [0.8, 7.4, 19.9]
+ease = "flow"
+
+[[clips.walk.tracks.elbow_l]]
+t = 0.5013
+rot = [-0.2, 6.7, 16.8]
+ease = "flow"
+
+[[clips.walk.tracks.elbow_l]]
+t = 0.5468
+rot = [-0.9, 3.9, 12.8]
+ease = "flow"
+
+[[clips.walk.tracks.elbow_l]]
+t = 0.5924
+rot = [-0.8, 2.4, 12.0]
+ease = "flow"
+
+[[clips.walk.tracks.elbow_l]]
+t = 0.638
+rot = [-0.2, 1.7, 13.4]
+ease = "flow"
+
+[[clips.walk.tracks.elbow_l]]
+t = 0.6836
+rot = [0.2, 1.7, 14.6]
+ease = "flow"
+
+[[clips.walk.tracks.elbow_l]]
+t = 0.7291
+rot = [0.3, 2.3, 15.2]
 ease = "flow"
 
 [[clips.walk.tracks.elbow_r]]
 t = 0.0
-rot = [-0.0, -0.0, 64.0]
+rot = [-0.1, 4.1, 27.4]
+ease = "flow"
+
+[[clips.walk.tracks.elbow_r]]
+t = 0.0456
+rot = [-0.7, 3.5, 25.2]
+ease = "flow"
+
+[[clips.walk.tracks.elbow_r]]
+t = 0.0911
+rot = [-1.0, 2.6, 22.4]
+ease = "flow"
+
+[[clips.walk.tracks.elbow_r]]
+t = 0.1367
+rot = [-0.8, 2.0, 18.8]
+ease = "flow"
+
+[[clips.walk.tracks.elbow_r]]
+t = 0.1823
+rot = [-0.5, 3.0, 16.3]
+ease = "flow"
+
+[[clips.walk.tracks.elbow_r]]
+t = 0.2279
+rot = [-0.1, 4.5, 15.3]
+ease = "flow"
+
+[[clips.walk.tracks.elbow_r]]
+t = 0.2734
+rot = [0.2, 6.3, 14.7]
+ease = "flow"
+
+[[clips.walk.tracks.elbow_r]]
+t = 0.319
+rot = [0.3, 6.7, 14.3]
+ease = "flow"
+
+[[clips.walk.tracks.elbow_r]]
+t = 0.3646
+rot = [-0.1, 5.9, 13.7]
+ease = "flow"
+
+[[clips.walk.tracks.elbow_r]]
+t = 0.4101
+rot = [-0.8, 4.1, 12.7]
+ease = "flow"
+
+[[clips.walk.tracks.elbow_r]]
+t = 0.4557
+rot = [-0.5, 5.1, 11.5]
+ease = "flow"
+
+[[clips.walk.tracks.elbow_r]]
+t = 0.5013
+rot = [-0.4, 2.3, 10.4]
+ease = "flow"
+
+[[clips.walk.tracks.elbow_r]]
+t = 0.5468
+rot = [-2.0, 2.7, 12.4]
+ease = "flow"
+
+[[clips.walk.tracks.elbow_r]]
+t = 0.5924
+rot = [-0.1, 3.7, 17.7]
+ease = "flow"
+
+[[clips.walk.tracks.elbow_r]]
+t = 0.638
+rot = [0.4, 4.0, 21.4]
+ease = "flow"
+
+[[clips.walk.tracks.elbow_r]]
+t = 0.6836
+rot = [0.2, 4.0, 24.1]
+ease = "flow"
+
+[[clips.walk.tracks.elbow_r]]
+t = 0.7291
+rot = [-0.1, 4.1, 26.8]
 ease = "flow"
 
 [[clips.walk.tracks.foot_l]]
 t = 0.0
-rot = [-0.4, 5.1, -16.1]
+rot = [-5.9, 0.6, 9.1]
 ease = "flow"
 
 [[clips.walk.tracks.foot_l]]
-t = 0.0167
-rot = [-0.2, 5.0, -15.2]
+t = 0.0456
+rot = [-3.9, -2.0, -0.1]
 ease = "flow"
 
 [[clips.walk.tracks.foot_l]]
-t = 0.0333
-rot = [0.2, 4.8, -11.9]
+t = 0.0911
+rot = [-1.4, 0.0, 1.1]
 ease = "flow"
 
 [[clips.walk.tracks.foot_l]]
-t = 0.0667
-rot = [1.1, 4.3, -7.2]
+t = 0.1367
+rot = [0.3, 1.5, 5.9]
 ease = "flow"
 
 [[clips.walk.tracks.foot_l]]
-t = 0.1
-rot = [1.8, 3.6, -1.9]
+t = 0.1823
+rot = [0.5, 1.7, 9.3]
 ease = "flow"
 
 [[clips.walk.tracks.foot_l]]
-t = 0.1333
-rot = [2.4, 2.9, 2.3]
+t = 0.2279
+rot = [0.2, -0.2, 8.5]
 ease = "flow"
 
 [[clips.walk.tracks.foot_l]]
-t = 0.25
-rot = [3.3, 0.4, 8.9]
+t = 0.2734
+rot = [-0.6, -2.3, 7.2]
 ease = "flow"
 
 [[clips.walk.tracks.foot_l]]
-t = 0.2833
-rot = [3.3, -0.5, 10.5]
+t = 0.319
+rot = [-0.2, -1.5, 9.2]
 ease = "flow"
 
 [[clips.walk.tracks.foot_l]]
-t = 0.3167
-rot = [3.1, -1.5, 11.4]
+t = 0.3646
+rot = [0.5, 0.7, 12.8]
 ease = "flow"
 
 [[clips.walk.tracks.foot_l]]
-t = 0.3333
-rot = [3.0, -2.0, 10.0]
+t = 0.4101
+rot = [0.0, 1.4, 16.1]
 ease = "flow"
 
 [[clips.walk.tracks.foot_l]]
-t = 0.35
-rot = [2.8, -2.5, 10.7]
+t = 0.4557
+rot = [-1.3, 0.5, 16.2]
 ease = "flow"
 
 [[clips.walk.tracks.foot_l]]
-t = 0.4333
-rot = [2.2, -4.1, 8.6]
+t = 0.5013
+rot = [-2.4, -0.6, 0.7]
 ease = "flow"
 
 [[clips.walk.tracks.foot_l]]
-t = 0.45
-rot = [2.0, -4.2, 8.0]
+t = 0.5468
+rot = [0.3, 3.5, -4.0]
 ease = "flow"
 
 [[clips.walk.tracks.foot_l]]
-t = 0.4833
-rot = [1.2, -4.8, 13.9]
+t = 0.5924
+rot = [2.6, 5.4, 0.9]
 ease = "flow"
 
 [[clips.walk.tracks.foot_l]]
-t = 0.5
-rot = [0.7, -5.1, 19.9]
+t = 0.638
+rot = [2.0, 6.1, 3.3]
 ease = "flow"
 
 [[clips.walk.tracks.foot_l]]
-t = 0.5167
-rot = [0.1, -5.3, 26.6]
+t = 0.6836
+rot = [-1.8, 5.7, 4.9]
 ease = "flow"
 
 [[clips.walk.tracks.foot_l]]
-t = 0.5333
-rot = [0.2, -5.3, 38.6]
-ease = "flow"
-
-[[clips.walk.tracks.foot_l]]
-t = 0.55
-rot = [0.3, -5.2, 44.6]
-ease = "flow"
-
-[[clips.walk.tracks.foot_l]]
-t = 0.5667
-rot = [0.5, -4.9, 47.9]
-ease = "flow"
-
-[[clips.walk.tracks.foot_l]]
-t = 0.6
-rot = [1.0, -3.8, 52.6]
-ease = "flow"
-
-[[clips.walk.tracks.foot_l]]
-t = 0.6833
-rot = [2.5, -1.3, 58.2]
-ease = "flow"
-
-[[clips.walk.tracks.foot_l]]
-t = 0.7833
-rot = [2.4, -0.6, 52.3]
-ease = "flow"
-
-[[clips.walk.tracks.foot_l]]
-t = 0.85
-rot = [2.2, 0.5, 39.9]
-ease = "flow"
-
-[[clips.walk.tracks.foot_l]]
-t = 0.9333
-rot = [1.1, 3.1, 11.1]
-ease = "flow"
-
-[[clips.walk.tracks.foot_l]]
-t = 0.9667
-rot = [0.5, 3.9, 0.4]
-ease = "flow"
-
-[[clips.walk.tracks.foot_l]]
-t = 1.0
-rot = [0.1, 4.4, -7.0]
-ease = "flow"
-
-[[clips.walk.tracks.foot_l]]
-t = 1.0833
-rot = [-0.4, 5.1, -16.3]
+t = 0.7291
+rot = [-5.2, 3.6, 6.0]
 ease = "flow"
 
 [[clips.walk.tracks.foot_r]]
 t = 0.0
-rot = [-0.3, 5.2, 45.0]
+rot = [-6.8, -9.0, 11.0]
 ease = "flow"
 
 [[clips.walk.tracks.foot_r]]
-t = 0.0333
-rot = [-0.7, 4.4, 50.4]
+t = 0.0456
+rot = [-5.6, -6.7, 12.4]
 ease = "flow"
 
 [[clips.walk.tracks.foot_r]]
-t = 0.0833
-rot = [-1.8, 2.5, 56.0]
+t = 0.0911
+rot = [-1.2, -5.3, 2.4]
 ease = "flow"
 
 [[clips.walk.tracks.foot_r]]
-t = 0.1833
-rot = [-2.6, 0.8, 57.1]
+t = 0.1367
+rot = [1.3, -7.4, -3.2]
 ease = "flow"
 
 [[clips.walk.tracks.foot_r]]
-t = 0.25
-rot = [-2.3, 0.4, 50.0]
+t = 0.1823
+rot = [-1.4, -8.6, 0.2]
 ease = "flow"
 
 [[clips.walk.tracks.foot_r]]
-t = 0.3
-rot = [-2.2, -0.5, 39.9]
+t = 0.2279
+rot = [-2.8, -8.6, 3.0]
 ease = "flow"
 
 [[clips.walk.tracks.foot_r]]
-t = 0.3333
-rot = [-1.9, -1.5, 29.3]
+t = 0.2734
+rot = [-1.8, -8.1, 3.4]
 ease = "flow"
 
 [[clips.walk.tracks.foot_r]]
-t = 0.4167
-rot = [-0.5, -3.9, 0.4]
+t = 0.319
+rot = [-0.2, -6.7, 2.4]
 ease = "flow"
 
 [[clips.walk.tracks.foot_r]]
-t = 0.4667
-rot = [0.1, -4.6, -9.9]
+t = 0.3646
+rot = [0.9, -5.3, 0.2]
 ease = "flow"
 
 [[clips.walk.tracks.foot_r]]
-t = 0.55
-rot = [0.4, -5.1, -16.1]
+t = 0.4101
+rot = [-2.0, -7.4, 1.8]
 ease = "flow"
 
 [[clips.walk.tracks.foot_r]]
-t = 0.5667
-rot = [0.2, -5.0, -15.2]
+t = 0.4557
+rot = [-2.7, -4.3, -7.6]
 ease = "flow"
 
 [[clips.walk.tracks.foot_r]]
-t = 0.5833
-rot = [-0.2, -4.8, -12.0]
+t = 0.5013
+rot = [-5.8, -9.7, 1.5]
 ease = "flow"
 
 [[clips.walk.tracks.foot_r]]
-t = 0.6167
-rot = [-1.1, -4.3, -7.3]
+t = 0.5468
+rot = [-7.1, -7.4, 5.0]
 ease = "flow"
 
 [[clips.walk.tracks.foot_r]]
-t = 0.65
-rot = [-1.8, -3.6, -1.9]
+t = 0.5924
+rot = [-7.2, -9.2, 8.1]
 ease = "flow"
 
 [[clips.walk.tracks.foot_r]]
-t = 0.7
-rot = [-2.6, -2.6, 3.9]
+t = 0.638
+rot = [-6.8, -8.2, 8.2]
 ease = "flow"
 
 [[clips.walk.tracks.foot_r]]
-t = 0.8167
-rot = [-3.3, 0.1, 9.6]
+t = 0.6836
+rot = [-6.6, -7.6, 8.3]
 ease = "flow"
 
 [[clips.walk.tracks.foot_r]]
-t = 0.8667
-rot = [-3.1, 1.5, 11.4]
-ease = "flow"
-
-[[clips.walk.tracks.foot_r]]
-t = 0.8833
-rot = [-3.0, 2.0, 10.0]
-ease = "flow"
-
-[[clips.walk.tracks.foot_r]]
-t = 0.9
-rot = [-2.8, 2.5, 10.7]
-ease = "flow"
-
-[[clips.walk.tracks.foot_r]]
-t = 0.9667
-rot = [-2.3, 3.9, 9.5]
-ease = "flow"
-
-[[clips.walk.tracks.foot_r]]
-t = 1.0
-rot = [-2.0, 4.2, 8.7]
-ease = "flow"
-
-[[clips.walk.tracks.foot_r]]
-t = 1.0333
-rot = [-1.1, 4.9, 16.1]
-ease = "flow"
-
-[[clips.walk.tracks.foot_r]]
-t = 1.05
-rot = [-0.5, 5.2, 22.4]
-ease = "flow"
-
-[[clips.walk.tracks.foot_r]]
-t = 1.0667
-rot = [-0.2, 5.3, 32.0]
-ease = "flow"
-
-[[clips.walk.tracks.foot_r]]
-t = 1.0833
-rot = [-0.3, 5.4, 40.4]
+t = 0.7291
+rot = [-6.8, -8.7, 10.4]
 ease = "flow"
 
 [[clips.walk.tracks.hand_l]]
 t = 0.0
-rot = [-0.0, 0.0, -10.0]
+rot = [3.7, -6.3, 0.1]
+ease = "flow"
+
+[[clips.walk.tracks.hand_l]]
+t = 0.0456
+rot = [7.7, -4.4, -0.2]
+ease = "flow"
+
+[[clips.walk.tracks.hand_l]]
+t = 0.0911
+rot = [7.9, -2.9, -1.0]
+ease = "flow"
+
+[[clips.walk.tracks.hand_l]]
+t = 0.1367
+rot = [6.9, -1.7, -1.1]
+ease = "flow"
+
+[[clips.walk.tracks.hand_l]]
+t = 0.1823
+rot = [8.1, -0.6, 1.0]
+ease = "flow"
+
+[[clips.walk.tracks.hand_l]]
+t = 0.2279
+rot = [8.5, -0.6, 2.1]
+ease = "flow"
+
+[[clips.walk.tracks.hand_l]]
+t = 0.2734
+rot = [7.0, -2.6, 1.0]
+ease = "flow"
+
+[[clips.walk.tracks.hand_l]]
+t = 0.319
+rot = [5.8, -4.4, -0.2]
+ease = "flow"
+
+[[clips.walk.tracks.hand_l]]
+t = 0.3646
+rot = [6.6, -3.5, 0.0]
+ease = "flow"
+
+[[clips.walk.tracks.hand_l]]
+t = 0.4101
+rot = [8.9, -0.6, 1.1]
+ease = "flow"
+
+[[clips.walk.tracks.hand_l]]
+t = 0.4557
+rot = [11.2, 1.7, 2.2]
+ease = "flow"
+
+[[clips.walk.tracks.hand_l]]
+t = 0.5013
+rot = [13.9, 3.8, 3.7]
+ease = "flow"
+
+[[clips.walk.tracks.hand_l]]
+t = 0.5468
+rot = [8.7, -2.6, 0.0]
+ease = "flow"
+
+[[clips.walk.tracks.hand_l]]
+t = 0.5924
+rot = [1.7, -10.0, -2.6]
+ease = "flow"
+
+[[clips.walk.tracks.hand_l]]
+t = 0.638
+rot = [-3.0, -13.3, -2.4]
+ease = "flow"
+
+[[clips.walk.tracks.hand_l]]
+t = 0.6836
+rot = [-0.9, -10.9, -1.4]
+ease = "flow"
+
+[[clips.walk.tracks.hand_l]]
+t = 0.7291
+rot = [3.0, -6.6, 0.0]
 ease = "flow"
 
 [[clips.walk.tracks.hand_r]]
 t = 0.0
-rot = [-0.0, -0.0, 35.0]
+rot = [-19.7, 17.7, -1.2]
+ease = "flow"
+
+[[clips.walk.tracks.hand_r]]
+t = 0.0456
+rot = [-19.3, 17.2, -1.6]
+ease = "flow"
+
+[[clips.walk.tracks.hand_r]]
+t = 0.0911
+rot = [-18.9, 16.8, -2.0]
+ease = "flow"
+
+[[clips.walk.tracks.hand_r]]
+t = 0.1367
+rot = [-18.2, 17.0, -2.1]
+ease = "flow"
+
+[[clips.walk.tracks.hand_r]]
+t = 0.1823
+rot = [-17.2, 18.1, -2.0]
+ease = "flow"
+
+[[clips.walk.tracks.hand_r]]
+t = 0.2279
+rot = [-16.1, 19.4, -1.7]
+ease = "flow"
+
+[[clips.walk.tracks.hand_r]]
+t = 0.2734
+rot = [-15.3, 20.4, -1.6]
+ease = "flow"
+
+[[clips.walk.tracks.hand_r]]
+t = 0.319
+rot = [-15.3, 20.5, -1.6]
+ease = "flow"
+
+[[clips.walk.tracks.hand_r]]
+t = 0.3646
+rot = [-15.8, 20.2, -1.6]
+ease = "flow"
+
+[[clips.walk.tracks.hand_r]]
+t = 0.4101
+rot = [-16.2, 19.9, -1.9]
+ease = "flow"
+
+[[clips.walk.tracks.hand_r]]
+t = 0.4557
+rot = [-15.7, 19.9, -2.5]
+ease = "flow"
+
+[[clips.walk.tracks.hand_r]]
+t = 0.5013
+rot = [-13.5, 20.8, -3.6]
+ease = "flow"
+
+[[clips.walk.tracks.hand_r]]
+t = 0.5468
+rot = [-11.9, 21.4, -4.5]
+ease = "flow"
+
+[[clips.walk.tracks.hand_r]]
+t = 0.5924
+rot = [-16.5, 18.5, -3.3]
+ease = "flow"
+
+[[clips.walk.tracks.hand_r]]
+t = 0.638
+rot = [-20.8, 16.1, -1.7]
+ease = "flow"
+
+[[clips.walk.tracks.hand_r]]
+t = 0.6836
+rot = [-20.6, 16.8, -1.3]
+ease = "flow"
+
+[[clips.walk.tracks.hand_r]]
+t = 0.7291
+rot = [-19.8, 17.7, -1.2]
 ease = "flow"
 
 [[clips.walk.tracks.head]]
 t = 0.0
-rot = [18.1, 7.9, 1.3]
+rot = [1.1, 2.0, -16.4]
 ease = "flow"
 
 [[clips.walk.tracks.head]]
-t = 0.2833
-rot = [23.1, 7.9, 1.3]
+t = 0.0456
+rot = [1.3, 1.7, -16.3]
 ease = "flow"
 
 [[clips.walk.tracks.head]]
-t = 0.75
-rot = [13.6, 7.9, 1.3]
+t = 0.0911
+rot = [1.6, 1.4, -16.2]
 ease = "flow"
 
 [[clips.walk.tracks.head]]
-t = 0.9333
-rot = [14.0, 7.9, 1.3]
+t = 0.1367
+rot = [1.9, 1.1, -16.1]
+ease = "flow"
+
+[[clips.walk.tracks.head]]
+t = 0.1823
+rot = [2.0, 0.9, -15.9]
+ease = "flow"
+
+[[clips.walk.tracks.head]]
+t = 0.2279
+rot = [2.0, 0.8, -15.4]
+ease = "flow"
+
+[[clips.walk.tracks.head]]
+t = 0.2734
+rot = [1.6, 0.8, -14.3]
+ease = "flow"
+
+[[clips.walk.tracks.head]]
+t = 0.319
+rot = [1.2, 0.9, -13.3]
+ease = "flow"
+
+[[clips.walk.tracks.head]]
+t = 0.3646
+rot = [0.8, 1.0, -13.2]
+ease = "flow"
+
+[[clips.walk.tracks.head]]
+t = 0.4101
+rot = [0.5, 1.3, -14.1]
+ease = "flow"
+
+[[clips.walk.tracks.head]]
+t = 0.4557
+rot = [0.2, 1.5, -15.6]
+ease = "flow"
+
+[[clips.walk.tracks.head]]
+t = 0.5013
+rot = [-0.1, 1.8, -17.1]
+ease = "flow"
+
+[[clips.walk.tracks.head]]
+t = 0.5468
+rot = [-0.1, 1.8, -17.3]
+ease = "flow"
+
+[[clips.walk.tracks.head]]
+t = 0.5924
+rot = [0.1, 1.8, -17.1]
+ease = "flow"
+
+[[clips.walk.tracks.head]]
+t = 0.638
+rot = [0.4, 1.9, -16.9]
+ease = "flow"
+
+[[clips.walk.tracks.head]]
+t = 0.6836
+rot = [0.8, 1.9, -16.7]
+ease = "flow"
+
+[[clips.walk.tracks.head]]
+t = 0.7291
+rot = [1.0, 2.0, -16.5]
 ease = "flow"
 
 [[clips.walk.tracks.hips]]
 t = 0.0
-rot = [0.1, -4.9, -2.0]
-pos = [0.0, -0.0411, 0.0]
+rot = [-3.1, 2.8, -21.3]
+pos = [0.0, -0.0146, 0.0009]
 ease = "flow"
 
 [[clips.walk.tracks.hips]]
-t = 0.0333
-rot = [1.1, -4.5, -2.3]
-pos = [0.0001, -0.0426, -0.0059]
+t = 0.0456
+rot = [-4.4, 0.8, -19.5]
+pos = [0.0074, -0.0278, -0.013]
 ease = "flow"
 
 [[clips.walk.tracks.hips]]
-t = 0.1
-rot = [3.9, -3.0, -3.1]
-pos = [0.0001, -0.0375, -0.0173]
+t = 0.0911
+rot = [-4.9, 0.1, -17.8]
+pos = [0.0143, -0.0391, -0.0262]
 ease = "flow"
 
 [[clips.walk.tracks.hips]]
-t = 0.1167
-rot = [4.2, -2.6, -3.1]
-pos = [-0.0002, -0.0359, -0.0194]
+t = 0.1367
+rot = [-4.8, 0.9, -17.3]
+pos = [0.0192, -0.0389, -0.0351]
 ease = "flow"
 
 [[clips.walk.tracks.hips]]
-t = 0.2333
-rot = [2.8, -0.7, -2.3]
-pos = [-0.0051, -0.0149, -0.0276]
+t = 0.1823
+rot = [-4.7, 1.3, -18.0]
+pos = [0.0216, -0.0247, -0.0387]
 ease = "flow"
 
 [[clips.walk.tracks.hips]]
-t = 0.3167
-rot = [1.5, 1.1, -1.9]
-pos = [-0.0052, -0.011, -0.0277]
+t = 0.2279
+rot = [-4.5, 1.6, -18.7]
+pos = [0.0221, -0.0109, -0.0413]
 ease = "flow"
 
 [[clips.walk.tracks.hips]]
-t = 0.4333
-rot = [-0.0, 4.0, -2.0]
-pos = [-0.0002, -0.011, -0.0202]
+t = 0.2734
+rot = [-4.0, 1.7, -19.0]
+pos = [0.0213, -0.001, -0.0432]
 ease = "flow"
 
 [[clips.walk.tracks.hips]]
-t = 0.45
-rot = [-0.1, 4.3, -2.0]
-pos = [0.0001, -0.0105, -0.0182]
+t = 0.319
+rot = [-3.3, 1.1, -18.5]
+pos = [0.0205, 0.0024, -0.0432]
 ease = "flow"
 
 [[clips.walk.tracks.hips]]
-t = 0.4667
-rot = [-0.1, 4.5, -2.0]
-pos = [0.0002, -0.0149, -0.0158]
+t = 0.3646
+rot = [-2.2, 0.6, -18.2]
+pos = [0.0211, -0.0063, -0.0398]
 ease = "flow"
 
 [[clips.walk.tracks.hips]]
-t = 0.5333
-rot = [0.1, 5.2, -1.9]
-pos = [0.0, -0.0379, -0.0043]
+t = 0.4101
+rot = [-0.8, 1.0, -16.8]
+pos = [0.0234, -0.0193, -0.0339]
 ease = "flow"
 
 [[clips.walk.tracks.hips]]
-t = 0.5833
-rot = [-1.1, 4.7, -2.3]
-pos = [0.0001, -0.0426, 0.0043]
+t = 0.4557
+rot = [0.4, 2.9, -14.5]
+pos = [0.0296, -0.0351, -0.0236]
 ease = "flow"
 
 [[clips.walk.tracks.hips]]
-t = 0.6333
-rot = [-3.3, 3.6, -2.9]
-pos = [0.0002, -0.0391, 0.0129]
+t = 0.5013
+rot = [0.0, 1.2, -14.3]
+pos = [0.0357, -0.0474, -0.0127]
 ease = "flow"
 
 [[clips.walk.tracks.hips]]
-t = 0.6833
-rot = [-4.3, 2.6, -3.1]
-pos = [-0.0005, -0.0338, 0.0191]
+t = 0.5468
+rot = [-0.2, 0.4, -14.7]
+pos = [0.036, -0.0451, -0.0053]
 ease = "flow"
 
 [[clips.walk.tracks.hips]]
-t = 0.7167
-rot = [-4.1, 2.1, -2.9]
-pos = [-0.0019, -0.0278, 0.0219]
+t = 0.5924
+rot = [-0.3, 1.2, -16.0]
+pos = [0.032, -0.0317, -0.0006]
 ease = "flow"
 
 [[clips.walk.tracks.hips]]
-t = 0.75
-rot = [-3.6, 1.5, -2.6]
-pos = [-0.0035, -0.021, 0.0238]
+t = 0.638
+rot = [-0.5, 2.2, -17.7]
+pos = [0.0262, -0.0173, 0.002]
 ease = "flow"
 
 [[clips.walk.tracks.hips]]
-t = 0.7833
-rot = [-2.9, 1.0, -2.3]
-pos = [-0.005, -0.0149, 0.0249]
+t = 0.6836
+rot = [-1.1, 2.5, -19.2]
+pos = [0.0206, -0.0091, 0.0028]
 ease = "flow"
 
 [[clips.walk.tracks.hips]]
-t = 0.85
-rot = [-1.7, -0.4, -1.9]
-pos = [-0.0056, -0.011, 0.025]
-ease = "flow"
-
-[[clips.walk.tracks.hips]]
-t = 0.9333
-rot = [-0.5, -2.6, -2.0]
-pos = [-0.002, -0.011, 0.0213]
-ease = "flow"
-
-[[clips.walk.tracks.hips]]
-t = 0.9833
-rot = [0.0, -3.8, -2.0]
-pos = [-0.0001, -0.011, 0.0165]
-ease = "flow"
-
-[[clips.walk.tracks.hips]]
-t = 1.0
-rot = [0.1, -4.0, -2.0]
-pos = [0.0001, -0.0116, 0.0143]
-ease = "flow"
-
-[[clips.walk.tracks.hips]]
-t = 1.0667
-rot = [-0.2, -4.8, -1.9]
-pos = [0.0001, -0.0326, 0.003]
-ease = "flow"
-
-[[clips.walk.tracks.hips]]
-t = 1.0833
-rot = [-0.1, -4.9, -1.9]
-pos = [0.0, -0.0379, -0.0]
+t = 0.7291
+rot = [-2.1, 3.1, -20.5]
+pos = [0.0161, -0.011, 0.0018]
 ease = "flow"
 
 [[clips.walk.tracks.knee_l]]
 t = 0.0
-rot = [0.0, -0.0, -6.6]
+rot = [-2.0, 1.9, -6.0]
 ease = "flow"
 
 [[clips.walk.tracks.knee_l]]
-t = 0.0167
-rot = [-0.0, 0.0, -6.9]
+t = 0.0456
+rot = [-0.2, -0.4, -7.0]
 ease = "flow"
 
 [[clips.walk.tracks.knee_l]]
-t = 0.0333
-rot = [-0.0, 0.0, -10.4]
+t = 0.0911
+rot = [0.4, -2.8, -23.2]
 ease = "flow"
 
 [[clips.walk.tracks.knee_l]]
-t = 0.05
-rot = [-0.0, -0.0, -12.5]
+t = 0.1367
+rot = [3.4, -8.2, -30.4]
 ease = "flow"
 
 [[clips.walk.tracks.knee_l]]
-t = 0.1167
-rot = [0.0, 0.0, -22.1]
+t = 0.1823
+rot = [2.8, -8.5, -29.6]
 ease = "flow"
 
 [[clips.walk.tracks.knee_l]]
-t = 0.2
-rot = [0.0, 0.0, -20.6]
+t = 0.2279
+rot = [1.2, -7.0, -26.1]
 ease = "flow"
 
 [[clips.walk.tracks.knee_l]]
-t = 0.2667
-rot = [-0.0, -0.0, -14.4]
+t = 0.2734
+rot = [0.6, -6.8, -24.1]
 ease = "flow"
 
 [[clips.walk.tracks.knee_l]]
-t = 0.3
-rot = [0.0, 0.0, -11.9]
+t = 0.319
+rot = [0.7, -7.3, -23.3]
 ease = "flow"
 
 [[clips.walk.tracks.knee_l]]
-t = 0.3167
-rot = [0.0, -0.0, -9.3]
+t = 0.3646
+rot = [0.8, -7.2, -23.3]
 ease = "flow"
 
 [[clips.walk.tracks.knee_l]]
-t = 0.3333
-rot = [0.0, 0.0, -3.9]
+t = 0.4101
+rot = [0.5, -5.3, -27.2]
 ease = "flow"
 
 [[clips.walk.tracks.knee_l]]
-t = 0.35
-rot = [-0.0, -0.0, -3.6]
+t = 0.4557
+rot = [-0.8, -1.4, -39.4]
 ease = "flow"
 
 [[clips.walk.tracks.knee_l]]
-t = 0.5167
-rot = [-0.0, 0.0, -3.6]
+t = 0.5013
+rot = [-3.6, 2.2, -54.2]
 ease = "flow"
 
 [[clips.walk.tracks.knee_l]]
-t = 0.5333
-rot = [0.0, -0.0, -23.9]
+t = 0.5468
+rot = [-2.9, 1.9, -63.2]
 ease = "flow"
 
 [[clips.walk.tracks.knee_l]]
-t = 0.55
-rot = [0.0, -0.0, -34.1]
+t = 0.5924
+rot = [-2.5, 2.3, -62.9]
 ease = "flow"
 
 [[clips.walk.tracks.knee_l]]
-t = 0.5667
-rot = [-0.0, 0.0, -40.3]
+t = 0.638
+rot = [-3.7, 3.6, -54.0]
 ease = "flow"
 
 [[clips.walk.tracks.knee_l]]
-t = 0.5833
-rot = [-0.0, 0.0, -46.0]
+t = 0.6836
+rot = [-4.1, 4.7, -38.6]
 ease = "flow"
 
 [[clips.walk.tracks.knee_l]]
-t = 0.6
-rot = [0.0, 0.0, -51.7]
-ease = "flow"
-
-[[clips.walk.tracks.knee_l]]
-t = 0.6667
-rot = [0.0, 0.0, -69.4]
-ease = "flow"
-
-[[clips.walk.tracks.knee_l]]
-t = 0.7333
-rot = [-0.0, -0.0, -74.3]
-ease = "flow"
-
-[[clips.walk.tracks.knee_l]]
-t = 0.8
-rot = [-0.0, -0.0, -70.4]
-ease = "flow"
-
-[[clips.walk.tracks.knee_l]]
-t = 0.85
-rot = [-0.0, 0.0, -63.3]
-ease = "flow"
-
-[[clips.walk.tracks.knee_l]]
-t = 0.9667
-rot = [-0.0, 0.0, -31.4]
-ease = "flow"
-
-[[clips.walk.tracks.knee_l]]
-t = 1.0167
-rot = [-0.0, 0.0, -19.4]
-ease = "flow"
-
-[[clips.walk.tracks.knee_l]]
-t = 1.0667
-rot = [-0.0, -0.0, -8.9]
-ease = "flow"
-
-[[clips.walk.tracks.knee_l]]
-t = 1.0833
-rot = [-0.0, 0.0, -7.2]
+t = 0.7291
+rot = [-3.0, 3.3, -16.5]
 ease = "flow"
 
 [[clips.walk.tracks.knee_r]]
 t = 0.0
-rot = [-0.0, 0.0, -34.7]
+rot = [-2.0, 6.3, -26.5]
 ease = "flow"
 
 [[clips.walk.tracks.knee_r]]
-t = 0.0167
-rot = [0.0, 0.0, -40.1]
+t = 0.0456
+rot = [-1.7, 3.9, -34.2]
 ease = "flow"
 
 [[clips.walk.tracks.knee_r]]
-t = 0.0833
-rot = [-0.0, -0.0, -62.0]
+t = 0.0911
+rot = [-0.5, 0.8, -46.8]
 ease = "flow"
 
 [[clips.walk.tracks.knee_r]]
-t = 0.1167
-rot = [-0.0, -0.0, -69.3]
+t = 0.1367
+rot = [0.5, -0.3, -58.5]
 ease = "flow"
 
 [[clips.walk.tracks.knee_r]]
-t = 0.2333
-rot = [0.0, 0.0, -72.0]
+t = 0.1823
+rot = [0.3, -0.3, -62.0]
 ease = "flow"
 
 [[clips.walk.tracks.knee_r]]
-t = 0.3167
-rot = [0.0, -0.0, -59.7]
+t = 0.2279
+rot = [-0.6, 1.1, -54.9]
 ease = "flow"
 
 [[clips.walk.tracks.knee_r]]
-t = 0.3667
-rot = [-0.0, 0.0, -45.9]
+t = 0.2734
+rot = [0.0, 1.2, -41.5]
 ease = "flow"
 
 [[clips.walk.tracks.knee_r]]
-t = 0.4167
-rot = [-0.0, -0.0, -31.5]
+t = 0.319
+rot = [0.3, 2.0, -25.2]
 ease = "flow"
 
 [[clips.walk.tracks.knee_r]]
-t = 0.45
-rot = [0.0, 0.0, -23.5]
+t = 0.3646
+rot = [0.2, -0.1, -7.8]
 ease = "flow"
 
 [[clips.walk.tracks.knee_r]]
-t = 0.5333
-rot = [0.0, -0.0, -7.2]
+t = 0.4101
+rot = [-0.7, -1.8, -3.5]
 ease = "flow"
 
 [[clips.walk.tracks.knee_r]]
-t = 0.55
-rot = [0.0, -0.0, -6.5]
+t = 0.4557
+rot = [-2.7, -3.3, -12.5]
 ease = "flow"
 
 [[clips.walk.tracks.knee_r]]
-t = 0.5667
-rot = [-0.0, 0.0, -6.8]
+t = 0.5013
+rot = [-1.2, 5.8, -31.6]
 ease = "flow"
 
 [[clips.walk.tracks.knee_r]]
-t = 0.5833
-rot = [-0.0, -0.0, -10.4]
+t = 0.5468
+rot = [-3.8, 7.5, -34.0]
 ease = "flow"
 
 [[clips.walk.tracks.knee_r]]
-t = 0.6
-rot = [0.0, -0.0, -12.4]
+t = 0.5924
+rot = [-2.6, 6.1, -32.4]
 ease = "flow"
 
 [[clips.walk.tracks.knee_r]]
-t = 0.6667
-rot = [0.0, 0.0, -22.1]
+t = 0.638
+rot = [-1.9, 5.0, -29.0]
 ease = "flow"
 
 [[clips.walk.tracks.knee_r]]
-t = 0.8167
-rot = [0.0, -0.0, -14.4]
+t = 0.6836
+rot = [-1.6, 4.7, -26.5]
 ease = "flow"
 
 [[clips.walk.tracks.knee_r]]
-t = 0.8333
-rot = [0.0, -0.0, -13.3]
-ease = "flow"
-
-[[clips.walk.tracks.knee_r]]
-t = 0.8667
-rot = [0.0, 0.0, -9.3]
-ease = "flow"
-
-[[clips.walk.tracks.knee_r]]
-t = 0.8833
-rot = [-0.0, 0.0, -4.0]
-ease = "flow"
-
-[[clips.walk.tracks.knee_r]]
-t = 0.9
-rot = [-0.0, -0.0, -3.6]
-ease = "flow"
-
-[[clips.walk.tracks.knee_r]]
-t = 1.05
-rot = [0.0, 0.0, -3.6]
-ease = "flow"
-
-[[clips.walk.tracks.knee_r]]
-t = 1.0667
-rot = [0.0, 0.0, -13.5]
-ease = "flow"
-
-[[clips.walk.tracks.knee_r]]
-t = 1.0833
-rot = [-0.0, 0.0, -27.0]
+t = 0.7291
+rot = [-2.1, 6.3, -25.4]
 ease = "flow"
 
 [[clips.walk.tracks.leg_l]]
 t = 0.0
-rot = [0.5, -0.3, 26.6]
+rot = [2.8, 0.0, 41.2]
 ease = "flow"
 
 [[clips.walk.tracks.leg_l]]
-t = 0.0167
-rot = [0.0, -0.1, 26.0]
+t = 0.0456
+rot = [2.9, 1.2, 40.3]
 ease = "flow"
 
 [[clips.walk.tracks.leg_l]]
-t = 0.0333
-rot = [-1.0, 0.3, 26.3]
+t = 0.0911
+rot = [2.8, 2.0, 43.3]
 ease = "flow"
 
 [[clips.walk.tracks.leg_l]]
-t = 0.0667
-rot = [-3.2, 1.1, 25.6]
+t = 0.1367
+rot = [1.8, 7.7, 41.5]
 ease = "flow"
 
 [[clips.walk.tracks.leg_l]]
-t = 0.1167
-rot = [-5.8, 2.0, 24.8]
+t = 0.1823
+rot = [1.5, 7.0, 37.2]
 ease = "flow"
 
 [[clips.walk.tracks.leg_l]]
-t = 0.2167
-rot = [-6.3, 1.4, 13.8]
+t = 0.2279
+rot = [2.0, 7.2, 32.4]
 ease = "flow"
 
 [[clips.walk.tracks.leg_l]]
-t = 0.2667
-rot = [-5.5, 0.8, 6.7]
+t = 0.2734
+rot = [2.0, 8.3, 27.5]
 ease = "flow"
 
 [[clips.walk.tracks.leg_l]]
-t = 0.3167
-rot = [-4.7, 0.4, -0.3]
+t = 0.319
+rot = [1.5, 9.1, 22.7]
 ease = "flow"
 
 [[clips.walk.tracks.leg_l]]
-t = 0.3333
-rot = [-4.3, 0.2, -4.3]
+t = 0.3646
+rot = [0.5, 8.0, 17.8]
 ease = "flow"
 
 [[clips.walk.tracks.leg_l]]
-t = 0.35
-rot = [-3.9, 0.2, -6.0]
+t = 0.4101
+rot = [-0.6, 5.2, 13.7]
 ease = "flow"
 
 [[clips.walk.tracks.leg_l]]
-t = 0.4833
-rot = [-0.7, 0.1, -17.7]
+t = 0.4557
+rot = [-0.4, 2.1, 13.8]
 ease = "flow"
 
 [[clips.walk.tracks.leg_l]]
-t = 0.5
-rot = [-0.5, 0.1, -19.5]
+t = 0.5013
+rot = [1.8, 2.1, 19.5]
 ease = "flow"
 
 [[clips.walk.tracks.leg_l]]
-t = 0.5167
-rot = [-0.5, 0.1, -20.9]
+t = 0.5468
+rot = [3.8, 5.6, 25.6]
 ease = "flow"
 
 [[clips.walk.tracks.leg_l]]
-t = 0.5333
-rot = [-0.5, 0.2, -12.7]
+t = 0.5924
+rot = [3.3, 5.9, 32.3]
 ease = "flow"
 
 [[clips.walk.tracks.leg_l]]
-t = 0.5667
-rot = [-0.2, 0.0, -5.8]
+t = 0.638
+rot = [3.2, 4.6, 37.6]
 ease = "flow"
 
 [[clips.walk.tracks.leg_l]]
-t = 0.6
-rot = [0.6, -0.5, 0.3]
+t = 0.6836
+rot = [3.2, 2.4, 40.9]
 ease = "flow"
 
 [[clips.walk.tracks.leg_l]]
-t = 0.6333
-rot = [1.2, -1.2, 6.9]
-ease = "flow"
-
-[[clips.walk.tracks.leg_l]]
-t = 0.7167
-rot = [1.1, -1.5, 19.9]
-ease = "flow"
-
-[[clips.walk.tracks.leg_l]]
-t = 0.7833
-rot = [0.0, -0.7, 28.1]
-ease = "flow"
-
-[[clips.walk.tracks.leg_l]]
-t = 0.9833
-rot = [-0.2, -0.2, 34.1]
-ease = "flow"
-
-[[clips.walk.tracks.leg_l]]
-t = 1.0833
-rot = [0.7, -0.5, 27.3]
+t = 0.7291
+rot = [2.8, 2.1, 41.0]
 ease = "flow"
 
 [[clips.walk.tracks.leg_r]]
 t = 0.0
-rot = [0.4, -0.2, -8.3]
+rot = [6.9, -9.7, 20.2]
 ease = "flow"
 
 [[clips.walk.tracks.leg_r]]
-t = 0.0333
-rot = [-0.2, 0.2, -3.0]
+t = 0.0456
+rot = [7.7, -7.3, 18.0]
 ease = "flow"
 
 [[clips.walk.tracks.leg_r]]
-t = 0.0833
-rot = [-1.3, 1.2, 6.8]
+t = 0.0911
+rot = [6.3, -6.3, 20.5]
 ease = "flow"
 
 [[clips.walk.tracks.leg_r]]
-t = 0.15
-rot = [-1.4, 1.6, 17.5]
+t = 0.1367
+rot = [5.2, -5.2, 24.4]
 ease = "flow"
 
 [[clips.walk.tracks.leg_r]]
-t = 0.25
-rot = [0.2, 0.5, 29.6]
+t = 0.1823
+rot = [5.1, -6.1, 29.0]
 ease = "flow"
 
 [[clips.walk.tracks.leg_r]]
-t = 0.3833
-rot = [0.4, 0.2, 35.2]
+t = 0.2279
+rot = [4.9, -6.4, 32.5]
 ease = "flow"
 
 [[clips.walk.tracks.leg_r]]
-t = 0.4667
-rot = [-0.1, 0.3, 32.3]
+t = 0.2734
+rot = [4.6, -5.4, 34.3]
 ease = "flow"
 
 [[clips.walk.tracks.leg_r]]
-t = 0.5
-rot = [-0.6, 0.4, 29.5]
+t = 0.319
+rot = [4.3, -4.2, 35.0]
 ease = "flow"
 
 [[clips.walk.tracks.leg_r]]
-t = 0.55
-rot = [-0.5, 0.3, 26.6]
+t = 0.3646
+rot = [3.9, -2.6, 34.3]
 ease = "flow"
 
 [[clips.walk.tracks.leg_r]]
-t = 0.5667
-rot = [-0.0, 0.1, 25.9]
+t = 0.4101
+rot = [3.2, -1.9, 34.6]
 ease = "flow"
 
 [[clips.walk.tracks.leg_r]]
-t = 0.5833
-rot = [1.0, -0.3, 26.2]
+t = 0.4557
+rot = [2.7, -4.9, 36.0]
 ease = "flow"
 
 [[clips.walk.tracks.leg_r]]
-t = 0.6167
-rot = [3.2, -1.1, 25.6]
+t = 0.5013
+rot = [2.7, -8.3, 40.0]
 ease = "flow"
 
 [[clips.walk.tracks.leg_r]]
-t = 0.65
-rot = [5.2, -1.8, 25.4]
+t = 0.5468
+rot = [4.2, -12.3, 36.6]
 ease = "flow"
 
 [[clips.walk.tracks.leg_r]]
-t = 0.7167
-rot = [6.6, -2.0, 20.3]
+t = 0.5924
+rot = [4.6, -9.6, 32.9]
 ease = "flow"
 
 [[clips.walk.tracks.leg_r]]
-t = 0.8
-rot = [5.8, -1.0, 9.0]
+t = 0.638
+rot = [4.8, -8.6, 28.7]
 ease = "flow"
 
 [[clips.walk.tracks.leg_r]]
-t = 0.85
-rot = [5.0, -0.6, 2.4]
+t = 0.6836
+rot = [5.3, -9.0, 24.8]
 ease = "flow"
 
 [[clips.walk.tracks.leg_r]]
-t = 0.8667
-rot = [4.7, -0.4, -0.3]
-ease = "flow"
-
-[[clips.walk.tracks.leg_r]]
-t = 0.8833
-rot = [4.3, -0.2, -4.3]
-ease = "flow"
-
-[[clips.walk.tracks.leg_r]]
-t = 0.9
-rot = [3.9, -0.2, -6.0]
-ease = "flow"
-
-[[clips.walk.tracks.leg_r]]
-t = 1.0333
-rot = [0.7, -0.1, -17.9]
-ease = "flow"
-
-[[clips.walk.tracks.leg_r]]
-t = 1.05
-rot = [0.6, -0.1, -19.6]
-ease = "flow"
-
-[[clips.walk.tracks.leg_r]]
-t = 1.0833
-rot = [0.6, -0.2, -11.3]
+t = 0.7291
+rot = [6.6, -9.6, 21.0]
 ease = "flow"
 
 [[clips.walk.tracks.neck]]
 t = 0.0
-rot = [-0.0, -0.0, 10.0]
+rot = [1.0, 0.5, -1.0]
+ease = "flow"
+
+[[clips.walk.tracks.neck]]
+t = 0.0456
+rot = [1.9, -0.1, 0.0]
+ease = "flow"
+
+[[clips.walk.tracks.neck]]
+t = 0.0911
+rot = [2.6, -0.6, 0.8]
+ease = "flow"
+
+[[clips.walk.tracks.neck]]
+t = 0.1367
+rot = [3.1, -1.0, 1.3]
+ease = "flow"
+
+[[clips.walk.tracks.neck]]
+t = 0.1823
+rot = [3.2, -1.1, 1.5]
+ease = "flow"
+
+[[clips.walk.tracks.neck]]
+t = 0.2279
+rot = [3.1, -1.0, 1.4]
+ease = "flow"
+
+[[clips.walk.tracks.neck]]
+t = 0.2734
+rot = [2.8, -0.7, 1.0]
+ease = "flow"
+
+[[clips.walk.tracks.neck]]
+t = 0.319
+rot = [2.3, -0.4, 0.4]
+ease = "flow"
+
+[[clips.walk.tracks.neck]]
+t = 0.3646
+rot = [1.6, 0.1, -0.3]
+ease = "flow"
+
+[[clips.walk.tracks.neck]]
+t = 0.4101
+rot = [0.9, 0.6, -1.1]
+ease = "flow"
+
+[[clips.walk.tracks.neck]]
+t = 0.4557
+rot = [0.2, 1.1, -1.9]
+ease = "flow"
+
+[[clips.walk.tracks.neck]]
+t = 0.5013
+rot = [-0.6, 1.6, -2.7]
+ease = "flow"
+
+[[clips.walk.tracks.neck]]
+t = 0.5468
+rot = [-1.1, 1.9, -3.3]
+ease = "flow"
+
+[[clips.walk.tracks.neck]]
+t = 0.5924
+rot = [-1.1, 1.9, -3.4]
+ease = "flow"
+
+[[clips.walk.tracks.neck]]
+t = 0.638
+rot = [-0.5, 1.5, -2.6]
+ease = "flow"
+
+[[clips.walk.tracks.neck]]
+t = 0.6836
+rot = [0.2, 1.0, -1.9]
+ease = "flow"
+
+[[clips.walk.tracks.neck]]
+t = 0.7291
+rot = [0.8, 0.7, -1.2]
 ease = "flow"
 
 [[clips.walk.tracks.spine]]
 t = 0.0
-rot = [8.9, 1.2, -15.9]
+rot = [-0.3, -1.0, -15.5]
 ease = "flow"
 
 [[clips.walk.tracks.spine]]
-t = 0.1667
-rot = [14.6, 1.2, -15.9]
+t = 0.0456
+rot = [-0.5, -0.8, -16.1]
 ease = "flow"
 
 [[clips.walk.tracks.spine]]
-t = 0.35
-rot = [15.3, 1.2, -15.9]
+t = 0.0911
+rot = [-0.6, -0.5, -16.7]
 ease = "flow"
 
 [[clips.walk.tracks.spine]]
-t = 0.4833
-rot = [11.5, 1.2, -15.9]
+t = 0.1367
+rot = [-0.7, -0.3, -17.2]
 ease = "flow"
 
 [[clips.walk.tracks.spine]]
-t = 0.8167
-rot = [1.9, 1.2, -15.9]
+t = 0.1823
+rot = [-0.6, -0.3, -17.1]
 ease = "flow"
 
 [[clips.walk.tracks.spine]]
-t = 1.0
-rot = [5.1, 1.2, -15.9]
+t = 0.2279
+rot = [-0.2, -0.3, -16.7]
+ease = "flow"
+
+[[clips.walk.tracks.spine]]
+t = 0.2734
+rot = [0.2, -0.4, -16.1]
+ease = "flow"
+
+[[clips.walk.tracks.spine]]
+t = 0.319
+rot = [0.6, -0.6, -15.8]
+ease = "flow"
+
+[[clips.walk.tracks.spine]]
+t = 0.3646
+rot = [0.8, -0.7, -15.9]
+ease = "flow"
+
+[[clips.walk.tracks.spine]]
+t = 0.4101
+rot = [1.1, -0.8, -16.4]
+ease = "flow"
+
+[[clips.walk.tracks.spine]]
+t = 0.4557
+rot = [1.3, -0.9, -17.1]
+ease = "flow"
+
+[[clips.walk.tracks.spine]]
+t = 0.5013
+rot = [1.5, -1.0, -17.7]
+ease = "flow"
+
+[[clips.walk.tracks.spine]]
+t = 0.5468
+rot = [1.4, -1.0, -17.7]
+ease = "flow"
+
+[[clips.walk.tracks.spine]]
+t = 0.5924
+rot = [1.1, -1.0, -17.3]
+ease = "flow"
+
+[[clips.walk.tracks.spine]]
+t = 0.638
+rot = [0.7, -1.0, -16.8]
+ease = "flow"
+
+[[clips.walk.tracks.spine]]
+t = 0.6836
+rot = [0.2, -1.0, -16.2]
+ease = "flow"
+
+[[clips.walk.tracks.spine]]
+t = 0.7291
+rot = [-0.1, -1.0, -15.7]
 ease = "flow"

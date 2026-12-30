@@ -1,5 +1,5 @@
 format = 1
-model = "3193ec0b09bc1e9b4ff1f7d01474d767"
+model = "576a00ce1196bc456acae26a97f1f8b5"
 size = [
     3,
     6,
@@ -10,12 +10,12 @@ description = "part of the model void_shooter"
 source = "part of assets/clay/void_shooter.clay"
 created = "2026-12-29T11:03:11Z"
 materials = [[
-    3866,
+    2586,
     18,
 ]]
 
 [fine]
-model = "b4c14b87e4452c0192f6686dd04c127b"
+model = "6039dfc74b0e58a7e81fa6a08432b264"
 size = [
     20,
     42,

@@ -1,5 +1,5 @@
 format = 1
-model = "ccdac68c7352a97de2c663173acf00ef"
+model = "bedb366e504fc2f1a426631795d3c01d"
 size = [
     64,
     43,
@@ -11,7 +11,7 @@ source = "written in Clay (assets/clay/kt_anvil.clay)"
 created = "2026-12-30T09:10:49Z"
 materials = [
     [
-    3354,
+    2245,
     638,
 ],
     [
@@ -31,13 +31,13 @@ materials = [
     66,
 ],
     [
-    3357,
+    2250,
     55,
 ],
 ]
 
 [fine]
-model = "e2e6a64c64f3d703930c15d2765a81e8"
+model = "a9329b6a8c63cdb495391626a972bb2a"
 size = [
     254,
     169,

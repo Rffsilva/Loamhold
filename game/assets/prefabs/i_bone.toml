@@ -1,5 +1,5 @@
 format = 1
-model = "17b525412c69390ea70cc245c208617a"
+model = "6c83bae0a5ca0be28c706cd8398842f4"
 size = [
     15,
     11,
@@ -11,15 +11,15 @@ source = "written in Clay (assets/clay/i_bone.clay)"
 created = "2026-12-23T11:39:38Z"
 materials = [
     [
-    2398,
+    855,
     44,
 ],
     [
-    2400,
+    2259,
     40,
 ],
     [
-    2399,
+    2258,
     8,
 ],
     [
@@ -37,7 +37,7 @@ materials = [
 ]
 
 [fine]
-model = "d4feb070b17c14c55177c6f424ae0579"
+model = "e6962e077b9c28d8c23e35123c45429c"
 size = [
     58,
     43,

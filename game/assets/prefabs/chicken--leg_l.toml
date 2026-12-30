@@ -1,5 +1,5 @@
 format = 1
-model = "224beeedadee453a09716a588886951a"
+model = "2c2c64a3a8fee0c9beb8c353b71f76de"
 size = [
     3,
     4,
@@ -11,7 +11,7 @@ source = "part of assets/clay/chicken.clay"
 created = "2026-12-23T14:27:32Z"
 materials = [
     [
-    2930,
+    2412,
     9,
 ],
     [
@@ -23,7 +23,7 @@ materials = [
     2,
 ],
     [
-    2862,
+    2861,
     1,
 ],
     [
@@ -33,7 +33,7 @@ materials = [
 ]
 
 [fine]
-model = "eb3569e01797e778917a5bdb522265ca"
+model = "8cc61693a1bf8ea2bbccd58de975ff34"
 size = [
     11,
     15,

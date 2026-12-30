@@ -1,5 +1,5 @@
 format = 1
-model = "88c7693822aec3d5ff77818c0072b589"
+model = "403cf0448056305398f007187fc9d446"
 size = [
     4,
     8,
@@ -11,7 +11,7 @@ source = "part of assets/clay/warden.clay"
 created = "2026-12-26T16:32:46Z"
 materials = [
     [
-    4011,
+    3286,
     17,
 ],
     [
@@ -19,7 +19,7 @@ materials = [
     11,
 ],
     [
-    2577,
+    353,
     9,
 ],
     [
@@ -29,7 +29,7 @@ materials = [
 ]
 
 [fine]
-model = "b972edb2a3ff056833110a9f4c5f8cf1"
+model = "fa9292cfc8b8f3d532ce583b2ad83d25"
 size = [
     13,
     29,

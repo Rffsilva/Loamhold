@@ -9,15 +9,13 @@ solid = 8
 description = "part of the figure dead_legionary"
 source = "sources/lands"
 created = "2026-12-30T14:19:01Z"
-materials = [
-    [
+materials = [[
     1816,
     8,
-],
-]
+]]
 
 [fine]
-model = "36a1089536ea736c20780521671108f4"
+model = "9a57dc01cff2239c3fbfbbba85ca23c9"
 size = [
     52,
     12,

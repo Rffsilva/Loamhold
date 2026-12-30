@@ -1,5 +1,5 @@
 format = 1
-model = "3818cdb9ecbbcac3f993cc2a8b2e08d8"
+model = "81312a21abf9db0ed17fb7b87238704a"
 size = [
     7,
     6,
@@ -11,7 +11,7 @@ source = "written in Clay (assets/clay/a_linen_helmet.clay)"
 created = "2026-12-30T13:36:51Z"
 materials = [
     [
-    1219,
+    1216,
     35,
 ],
     [
@@ -19,13 +19,13 @@ materials = [
     19,
 ],
     [
-    3530,
+    3043,
     2,
 ],
 ]
 
 [fine]
-model = "c98d493ffc3d67a186975e3a2225156f"
+model = "e5f2d0ad088cce67ae3ae5b26bc34a33"
 size = [
     28,
     24,

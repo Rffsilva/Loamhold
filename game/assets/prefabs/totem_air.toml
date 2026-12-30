@@ -1,5 +1,5 @@
 format = 1
-model = "98963d0cafed3dccc140f6fa30e6bee6"
+model = "7b67c00c46fdd20a23bd7134ea535893"
 size = [
     7,
     28,
@@ -11,11 +11,11 @@ source = "written in Clay (assets/clay/totem_air.clay)"
 created = "2026-12-29T13:03:53Z"
 materials = [
     [
-    3915,
+    341,
     440,
 ],
     [
-    3914,
+    1229,
     245,
 ],
     [
@@ -25,7 +25,7 @@ materials = [
 ]
 
 [fine]
-model = "d5c99e3bb54c6687d9b440ff46899bfe"
+model = "4b46422d25aee726fbea683fb1185705"
 size = [
     26,
     112,

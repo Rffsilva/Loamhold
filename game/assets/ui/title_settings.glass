@@ -46,5 +46,7 @@ page credits
         small "freesound.org/s/249441, CC BY 4.0"
         text "Sparrer: cat"
         small "freesound.org/s/58967, CC BY 3.0"
+    text "Ian Mason: how people walk and stand"
+    small "The 100STYLE Dataset, www.ianxmason.com/100style, CC BY 4.0, fitted to our figures"
     small "Licences: creativecommons.org/licenses/by/3.0 and /by/4.0. More recordings are in the public domain; CREDITS.md in the game's folder names them all."
     button "Back" icon=arrow-left .primary key="Esc" go=back first w=full min_h=60

@@ -1,5 +1,5 @@
 format = 1
-model = "b54d0042dbc35a44682364e7df57e7e3"
+model = "e55dc0e7543e9d4e5b5b04f51b6fd407"
 size = [
     26,
     36,
@@ -11,7 +11,7 @@ source = "written in Clay (assets/clay/wukong.clay)"
 created = "2026-12-30T14:04:41Z"
 materials = [
     [
-    3945,
+    3500,
     492,
 ],
     [
@@ -19,11 +19,11 @@ materials = [
     241,
 ],
     [
-    3943,
+    2439,
     185,
 ],
     [
-    2075,
+    2039,
     147,
 ],
     [
@@ -33,7 +33,7 @@ materials = [
 ]
 
 [fine]
-model = "f5b0c22df430eab7e6eba11aa96096a3"
+model = "e9772b7fd3f54c7f73529538e054aa0b"
 size = [
     208,
     284,

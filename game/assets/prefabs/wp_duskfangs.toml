@@ -1,5 +1,5 @@
 format = 1
-model = "295b9411c491cb877c8d6236118dd9b2"
+model = "4f515d8c2050985ab440fb51a19d48fa"
 size = [
     4,
     18,
@@ -11,16 +11,12 @@ source = "written in Clay (assets/clay/wp_duskfangs.clay)"
 created = "2026-12-22T20:40:46Z"
 materials = [
     [
-    1942,
-    7,
-],
-    [
-    1940,
-    5,
-],
-    [
     1941,
-    3,
+    10,
+],
+    [
+    1865,
+    5,
 ],
     [
     1943,
@@ -33,7 +29,7 @@ materials = [
 ]
 
 [fine]
-model = "fe01432f2be54263a3c7344752413a08"
+model = "07c9cf5b6d7044b7844cd4ed64935f1d"
 size = [
     16,
     69,

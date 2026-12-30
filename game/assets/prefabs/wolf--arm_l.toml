@@ -1,5 +1,5 @@
 format = 1
-model = "3642342e2cc08df5171b0d1159e21440"
+model = "ae40b694a5ad9d2b3ba8a91bda4c5dd4"
 size = [
     4,
     5,
@@ -11,7 +11,7 @@ source = "part of assets/clay/wolf.clay"
 created = "2026-12-23T14:27:16Z"
 materials = [
     [
-    2753,
+    2750,
     1,
 ],
     [
@@ -25,7 +25,7 @@ materials = [
 ]
 
 [fine]
-model = "747359037ef92e5646ed9c81ad799f1f"
+model = "83253e05be1588eb1a02f9bb9973d07a"
 size = [
     14,
     20,

@@ -1,5 +1,5 @@
 format = 1
-model = "ec2adea5844d4c59f54e198918d86a37"
+model = "460f25b06b3579afc427105ff0cefae5"
 size = [
     2,
     2,
@@ -10,12 +10,12 @@ description = "part of the model imp"
 source = "part of assets/clay/imp.clay"
 created = "2026-12-23T14:27:34Z"
 materials = [[
-    2967,
+    353,
     2,
 ]]
 
 [fine]
-model = "77b13c1aafd557f4fa120df176b0fb37"
+model = "9879a843fbe9ac9f0ffa2fd1e1d54453"
 size = [
     7,
     6,

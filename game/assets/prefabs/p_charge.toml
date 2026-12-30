@@ -1,5 +1,5 @@
 format = 1
-model = "da21004ecc154d5d5ae24fc9a7dbbca7"
+model = "9206295a0830ec263756f142133c7de4"
 size = [
     7,
     3,
@@ -11,41 +11,37 @@ source = "written in Clay (assets/clay/p_charge.clay)"
 created = "2026-12-23T09:25:55Z"
 materials = [
     [
-    2117,
+    338,
+    17,
+],
+    [
+    2038,
     16,
 ],
     [
-    2120,
-    16,
-],
-    [
-    2118,
+    357,
     11,
 ],
     [
-    2119,
+    358,
     11,
 ],
     [
-    2125,
+    318,
     3,
 ],
     [
-    2122,
+    365,
     2,
 ],
     [
     2126,
     2,
 ],
-    [
-    2121,
-    1,
-],
 ]
 
 [fine]
-model = "4b31086e5a32301d209bf946ed8bfa47"
+model = "91a93ce36700c5c42985ca4578d25ef8"
 size = [
     25,
     12,

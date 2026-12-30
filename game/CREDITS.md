@@ -220,4 +220,6 @@ This game uses these art and sound assets:
 
 The recordings were cut, re-pitched, filtered and mixed. Each sound's `.hum` file says which it uses.
 
+How people and creatures walk and stand (`sources/motions/build.py` says who has which): **The 100STYLE Dataset** by Ian Mason, www.ianxmason.com/100style. Licence: CC-BY 4.0, https://creativecommons.org/licenses/by/4.0/. Fitted to our figures, and played faster or slower.
+
 Other models, sounds and effects were made with the engine and its starter library, which needs no credit.

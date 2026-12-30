@@ -1,5 +1,5 @@
 format = 1
-model = "6934221f6db25d6e51f942b9b8339bfa"
+model = "2f7c0c57dc1a8b7c6a4a47bb85d17efc"
 size = [
     9,
     15,
@@ -11,7 +11,7 @@ source = "written in Clay (assets/clay/i_olive_sapling.clay)"
 created = "2026-12-30T15:16:42Z"
 materials = [
     [
-    2267,
+    2245,
     75,
 ],
     [
@@ -25,7 +25,7 @@ materials = [
 ]
 
 [fine]
-model = "f4caf603569a0147d5fdf60eccb80178"
+model = "d5df17b40ce874f140b9e542e14f1971"
 size = [
     35,
     60,

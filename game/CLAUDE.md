@@ -94,6 +94,18 @@ works and renders in software (slower), but windows (`edit`, `play`) need
 the owner's Mac. Push the game to GitHub; the owner pulls it on the Mac
 and runs `../tools/cubiq play .`.
 
+## Movement, effects, the main display
+
+- Walking and standing come from recordings: `sources/motions/build.py` says who has which style and fits them
+  (`CUBIQ=... python3 sources/motions/build.py rig`). Never put a fitted loop in by hand: its last key lies right before its
+  first, and the body swings out in between. `python3 sources/motions/seams.py` finds such loops, `joined` in it closes them.
+- Effects go through `flair.effect`, not `game.effect`: smoke, splashes, fire and explosions are drawn lifelike (`look real`, the
+  table `REAL`), spells like a drawn film. Pieces of blocks (`dust`, `debris`) stay cubes. What burns or falls for as long as it
+  does (hearths, braziers, kilns, rain) is named each second to `flair.keep`, only near players.
+- The main display is `assets/ui/hud.glass`. Texts have a `max_w`, so the goal, the hints and the places on the right never
+  meet; look at it with long texts. The bag, bench, chest and kiln are still `.toml` screens: Glass can't yet draw the stack that
+  hangs on the mouse.
+
 ## Sound and aim: two rules
 
 - Every sound and piece of music is built from real recordings (`take` lines in the `.hum` files); make new ones that way too: install the
@@ -245,7 +257,7 @@ and none of them only good for one land. `scripts/utility.luau` has the slots, t
 `scripts/sandstorm.luau` the desert's storms.
 
 - **The number of slots is `utility.SLOTS`** (2, which is our choice: one picks what to bring). The bag keeps them behind the 41 other
-  places, so changing it also needs `w3`, `wk3` in `bag.toml` and `hud.toml`, a third key in `KEYS` (B is there) and `neck_3`, `belt_3` in the rigs.
+  places, so changing it also needs `w3`, `wk3` in `bag.toml` and `hud.glass`, a third key in `KEYS` (B is there) and `neck_3`, `belt_3` in the rigs.
 - X and Z are theirs. No suit, tool or skill takes them, and a worn thing never takes a key everyone has: the parachute opens on
   Space only while one falls, so a jump stays a jump. Hook and parachute rest while a suit is on: that has its own way to move.
 - Nothing worn is used up, rests longer than a minute, or makes blows stronger in general.
@@ -343,7 +355,8 @@ creatures carry; `vein` in `scripts/nodes.luau` where it lies.
   the town has 1 or more: read it with `treat(t, res, what, or_else)`.
 - With nobody within `AWAKE` metres a town is asleep: nobody thinks or walks, `doze` runs `T.produce` each minute.
 - Towns come back one a tick (`T.enter_next`), and before `land.restore`.
-- The project is near the engine's limit of 3840 materials. New models: `style painted round=0 shade=0 light=0
+- The engine's limit is 3840 materials; 2240 are used since `project_clean {"share": true}` (it needs `keep` for names scripts
+  put together: `carry_*`, `wp_*`). Run it again before a release that brings many models. New models: `style painted round=0 shade=0 light=0
   edges=0 grain=0 patina=0 warm=0` takes 1 to 6 instead of 30. Check `grep -c '^\[\[material' materials.toml`.
 - The town does not shape the land; that is the crafter's.
 

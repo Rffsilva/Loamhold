@@ -1,5 +1,5 @@
 format = 1
-model = "981830695de235b32eaf6c3b199ba12b"
+model = "9a92f09e9021f0ced1e32a32ea374176"
 size = [
     3,
     5,
@@ -11,25 +11,21 @@ source = "part of assets/clay/suit_cinderwing.clay"
 created = "2026-12-22T20:39:43Z"
 materials = [
     [
-    1375,
+    1373,
     8,
 ],
     [
-    1373,
-    7,
+    1375,
+    8,
 ],
     [
     1372,
     4,
 ],
-    [
-    1374,
-    1,
-],
 ]
 
 [fine]
-model = "837d68d4eccee80698eda105466f115d"
+model = "9486c77ecadf4e7b350e00e7abd3f874"
 size = [
     10,
     17,

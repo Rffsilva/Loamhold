@@ -1,5 +1,5 @@
 format = 1
-model = "b72b2dce918996016df1866e91c54f4e"
+model = "b273f4d3ba468dab3939848c06da7a67"
 size = [
     4,
     9,
@@ -10,12 +10,12 @@ description = "part of the model suit_emberpaw"
 source = "part of assets/clay/suit_emberpaw.clay"
 created = "2026-12-30T14:04:49Z"
 materials = [[
-    3955,
+    365,
     66,
 ]]
 
 [fine]
-model = "4171018e2324fa9392665754f6a1ae37"
+model = "e6ad2843521b0a77b061e602181882fb"
 size = [
     26,
     65,

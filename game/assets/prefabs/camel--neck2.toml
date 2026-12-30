@@ -1,5 +1,5 @@
 format = 1
-model = "0a3dc846f0854b5b8c3801bd3e62fa7c"
+model = "c925a2d24fbe48e0d037570f2b784b3d"
 size = [
     8,
     9,
@@ -12,7 +12,7 @@ created = "2026-12-30T14:00:27Z"
 materials = [
     [
     1318,
-    30,
+    34,
 ],
     [
     1317,
@@ -23,17 +23,13 @@ materials = [
     4,
 ],
     [
-    1319,
-    4,
-],
-    [
     1314,
     1,
 ],
 ]
 
 [fine]
-model = "51e723a4dbafdeaf6d3eb6979ec3ca2d"
+model = "ba065a0742e7d2cb59bc0c63bbfa9ee4"
 size = [
     15,
     18,

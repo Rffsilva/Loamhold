@@ -1,5 +1,5 @@
 format = 1
-model = "e63c39f37c16780f29ac155575da3afc"
+model = "b58dede39e0d6b907af352e23f65d449"
 size = [
     6,
     7,
@@ -11,7 +11,7 @@ source = "part of assets/clay/town_warrior.clay"
 created = "2026-12-22T20:39:39Z"
 materials = [
     [
-    1350,
+    1264,
     83,
 ],
     [
@@ -27,7 +27,7 @@ materials = [
     13,
 ],
     [
-    1347,
+    1261,
     4,
 ],
     [
@@ -37,7 +37,7 @@ materials = [
 ]
 
 [fine]
-model = "e7988c7017761217e19ad7814bc42629"
+model = "2b422325ed0c397c407218b867b4e95d"
 size = [
     21,
     27,

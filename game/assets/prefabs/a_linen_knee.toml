@@ -1,5 +1,5 @@
 format = 1
-model = "4c06476f34b0f47306679799f7ec7b30"
+model = "015297337a67143b36d42f16b183612a"
 size = [
     4,
     4,
@@ -11,7 +11,7 @@ source = "written in Clay (assets/clay/a_linen_knee.clay)"
 created = "2026-12-30T13:36:59Z"
 materials = [
     [
-    1219,
+    1216,
     21,
 ],
     [
@@ -21,7 +21,7 @@ materials = [
 ]
 
 [fine]
-model = "0988e6af8a7bc404e77d4c09914dc6d2"
+model = "b58b7bf7296d8d728f42c9e3a71930b3"
 size = [
     16,
     16,

@@ -18,19 +18,32 @@ local function draw(name, where, opts)
     if game.tick() ~= tick then
         tick, used = game.tick(), 0
     end
-    if used < PER_TICK then
-        used += 1
-        game.flare(name, where, opts)
+    if used >= PER_TICK then
+        return false
     end
+    used += 1
+    game.flare(name, where, opts)
+    return true
 end
+
+-- What is smoke, water and fire in the world, not a spell, is drawn lifelike in place
+-- of the cubes. Over the most a tick draws, the cubes of old stand in.
+local REAL = {
+    poof = "lh_puff", smoke = "lh_vanish", splash = "lh_splash", fire_breath = "lh_breath", floor_fire = "lh_floor_fire", incense = "lh_incense",
+    explosion = "lh_boom",
+}
 
 -- As game.effect, and a drawn burst with it when the effect is one.
 function M.effect(name, pos, dir, material)
-    game.effect(name, pos, dir, material)
-    if name == "explosion" then
-        draw("lh_boom", pos)
+    if REAL[name] and draw(REAL[name], pos, { dir = dir }) then
         return
-    elseif name == "heal_aura" or name == "holy_aura" then
+    end
+    game.effect(name, pos, dir, material)
+    if name == "sandstorm" then
+        draw("lh_sand", pos, { dir = dir })
+        return
+    end
+    if name == "heal_aura" or name == "holy_aura" then
         draw("lh_heal", pos, { color = if name == "holy_aura" then COLOR.holy else nil })
         return
     end
@@ -68,6 +81,39 @@ function M.warn(at, radius, seconds, color)
     local name = WARN[seconds]
     if name then
         game.flare(name, at, { color = color, scale = radius })
+    end
+end
+
+-- What burns or falls for as long as it does, only while somebody is near: each second
+-- the ones to show are named again ({ key, name, where, player }), and the rest go out.
+local loops = {} -- key -> flare id
+local NEAR, MOST = 45, 16
+function M.keep(want)
+    local on = {}
+    for i, w in want do
+        if i > MOST then
+            break
+        end
+        on[w.key] = true
+        if not loops[w.key] then
+            loops[w.key] = game.flare(w.name, w.where, { player = w.player })
+        end
+    end
+    for key, id in loops do
+        if not on[key] then
+            game.flare_stop(id)
+            loops[key] = nil
+        end
+    end
+end
+
+-- Adds a fire or a smoke to what M.keep is to show, if one of the players is near it.
+function M.near(want, players, key, name, x, y, z)
+    for _, q in players do
+        if math.abs(q.pos.x - x) < NEAR and math.abs(q.pos.z - z) < NEAR and math.abs(q.pos.y - y) < NEAR then
+            table.insert(want, { key = key, name = name, where = { x = x, y = y, z = z } })
+            return
+        end
     end
 end
 

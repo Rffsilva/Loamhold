@@ -1,5 +1,5 @@
 format = 1
-model = "73338ee836f2a695f8e45e19d25b85b1"
+model = "32b23619504d323363f44a0eb2a4b184"
 size = [
     10,
     6,
@@ -11,29 +11,25 @@ source = "part of assets/clay/suit_moldwarp.clay"
 created = "2026-12-22T20:39:59Z"
 materials = [
     [
-    1503,
+    1501,
     52,
 ],
     [
-    1502,
-    41,
+    1503,
+    52,
 ],
     [
     1504,
     28,
 ],
     [
-    1501,
-    11,
-],
-    [
-    1505,
+    1401,
     6,
 ],
 ]
 
 [fine]
-model = "dbeecf24cd23890f9819af3e4cab116b"
+model = "8dc473c3d70128a3a186d809138acb57"
 size = [
     37,
     21,

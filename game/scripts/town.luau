@@ -1233,7 +1233,7 @@ local function age_up(t)
     sound.at("horn", m, 0.5)
     for k = 0, 5 do
         local a = k * math.pi / 3
-        game.effect("poof", { x = m.x + math.cos(a) * 6, y = m.y + 7, z = m.z + math.sin(a) * 6 })
+        require("flair").effect("poof", { x = m.x + math.cos(a) * 6, y = m.y + 7, z = m.z + math.sin(a) * 6 })
     end
     T.tell(t, "Your town is a " .. AGES[t.age].name .. " now. New: " .. AGES[t.age].opens, 10)
     game.track("town_age_" .. t.age, hand(t))
@@ -2002,7 +2002,7 @@ local function restyle_next(t, quiet)
     redraw(t, b)
     if not quiet then
         local at = middle_of(b)
-        game.effect("poof", { x = at.x, y = b.y + math.min(b.top, 6), z = at.z })
+        require("flair").effect("poof", { x = at.x, y = b.y + math.min(b.top, 6), z = at.z })
         sound.at("build", at, 0.35)
     end
 end
@@ -2705,7 +2705,7 @@ function T.raze(t, b)
         end
     end
     sound.at("rock_break", middle_of(b), 0.2)
-    game.effect("poof", middle_of(b))
+    require("flair").effect("poof", middle_of(b))
     wreck(t, b)
     if (b.ore or 0) > 0 then -- what gold is left shows again
         local m = middle_of(b)
@@ -2879,7 +2879,7 @@ local function go(u, e, pos, near, run)
                 local x, z = pos.x + math.cos(a) * d, pos.z + math.sin(a) * d
                 local y = walk.height(math.floor(x), math.floor(z))
                 if y and math.abs(y - pos.y) < 3 then
-                    game.effect("poof", e.pos)
+                    require("flair").effect("poof", e.pos)
                     walk.place(u, { x = x, y = y + 0.02, z = z })
                     break
                 end
@@ -4306,7 +4306,7 @@ kit.on("death", function(id)
     if t then
         local e = game.entity(id)
         if e and not (T.fallen and T.fallen(t, u, e)) then -- (raid.luau: some rise again)
-            game.effect("poof", e.pos)
+            require("flair").effect("poof", e.pos)
         end
         if t.raid and t.raid.lost then
             t.raid.lost += 1
@@ -4422,7 +4422,7 @@ function T.hurt(b, n, pos)
         if b.kind == "center" then
             b.hp = 1 -- it holds, whatever happens
         else
-            game.effect("explosion", middle_of(b))
+            require("flair").effect("explosion", middle_of(b))
             sound.at("rock_break", middle_of(b), 0.35)
             T.tell(t, "Your " .. string.lower(B[b.kind].name) .. " fell")
             wreck(t, b)

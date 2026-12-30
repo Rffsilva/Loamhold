@@ -1,5 +1,5 @@
 format = 1
-model = "98949305fb73f9a4c884a52177d870a3"
+model = "012f76a6b16a971daf97437421048843"
 size = [
     14,
     12,
@@ -11,29 +11,29 @@ source = "written in Clay (assets/clay/i_star_boots.clay)"
 created = "2026-12-23T11:39:33Z"
 materials = [
     [
+    393,
+    58,
+],
+    [
     2552,
     58,
 ],
     [
-    2553,
-    58,
-],
-    [
-    2554,
+    394,
     43,
 ],
     [
-    2556,
+    2444,
     43,
 ],
     [
-    2551,
+    391,
     40,
 ],
 ]
 
 [fine]
-model = "44a587f884c342157b3e34a71cc85b89"
+model = "311f72e962c7b93c928ef2b4db438cc1"
 size = [
     56,
     48,

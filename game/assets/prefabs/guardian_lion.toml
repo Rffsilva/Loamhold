@@ -1,5 +1,5 @@
 format = 1
-model = "f89b2c08e606dfdc28701237a7fe81b5"
+model = "389963ea6380ed2d7b3774eee8447e43"
 size = [
     27,
     34,
@@ -11,21 +11,21 @@ source = "written in Clay (assets/clay/guardian_lion.clay)"
 created = "2026-12-30T14:04:53Z"
 materials = [
     [
-    3957,
+    2134,
     4043,
 ],
     [
-    3958,
+    3597,
     3056,
 ],
     [
-    2338,
+    395,
     14,
 ],
 ]
 
 [fine]
-model = "fc5efcd5e1a16e171dc46df34d59a08a"
+model = "442e60469f0e1f543adfcc20655ae8df"
 size = [
     108,
     136,

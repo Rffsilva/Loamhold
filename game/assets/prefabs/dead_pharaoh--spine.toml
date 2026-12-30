@@ -1,5 +1,5 @@
 format = 1
-model = "66dc220a184ff46ef4713e1596c253ed"
+model = "52aeca54649e9182eca6fcc9eafdff06"
 size = [
     4,
     5,
@@ -9,15 +9,13 @@ solid = 96
 description = "part of the figure dead_pharaoh"
 source = "sources/lands"
 created = "2026-12-30T17:25:37Z"
-materials = [
-    [
-    1635,
+materials = [[
+    1402,
     96,
-],
-]
+]]
 
 [fine]
-model = "a63aca0586425165a052ad6abbd23c34"
+model = "018e5c6d240bcf77e7cf1c6daa8a8884"
 size = [
     16,
     20,

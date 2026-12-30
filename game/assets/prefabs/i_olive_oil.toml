@@ -1,5 +1,5 @@
 format = 1
-model = "8f1164855e2e8f942df1b077b69b43b7"
+model = "8c05a991c7e38a4b3d5638c50b45dd71"
 size = [
     9,
     15,
@@ -11,11 +11,11 @@ source = "written in Clay (assets/clay/i_olive_oil.clay)"
 created = "2026-12-30T15:16:43Z"
 materials = [
     [
-    1287,
+    3243,
     306,
 ],
     [
-    1286,
+    315,
     50,
 ],
     [
@@ -25,7 +25,7 @@ materials = [
 ]
 
 [fine]
-model = "08a6c615a73ac7a008c50186683c5887"
+model = "3b05d03994fd6edca14e682a7dd75d53"
 size = [
     34,
     57,

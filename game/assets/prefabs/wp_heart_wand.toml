@@ -1,5 +1,5 @@
 format = 1
-model = "2d2a0254b75ff457318c87a705462aef"
+model = "b443a36e434ca82bf312dbea0855f145"
 size = [
     3,
     14,
@@ -11,17 +11,17 @@ source = "written in Clay (assets/clay/wp_heart_wand.clay)"
 created = "2026-12-30T16:14:35Z"
 materials = [
     [
-    3919,
+    1362,
     2,
 ],
     [
-    3924,
+    3504,
     2,
 ],
 ]
 
 [fine]
-model = "40c7f688957069cefdedd50ab4e1bf33"
+model = "3433bf3dcf1f2f15a6d5196657958fd1"
 size = [
     10,
     54,

@@ -1,5 +1,5 @@
 format = 1
-model = "56f1617aac22fd95f8f92a7092dcbeed"
+model = "74efd5efccd1cd4770c76337f7116b79"
 size = [
     7,
     7,
@@ -10,12 +10,12 @@ description = "iron helmet"
 source = "written in Clay (assets/clay/a_iron_helmet.clay)"
 created = "2026-12-22T20:40:23Z"
 materials = [[
-    1689,
+    1447,
     98,
 ]]
 
 [fine]
-model = "34f5631d40728d8f0fef3b43ec7cd37f"
+model = "71b3c2215e4bebc5d61f12b75397c0b4"
 size = [
     25,
     25,

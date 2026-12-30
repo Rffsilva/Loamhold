@@ -1,5 +1,5 @@
 format = 1
-model = "acca6e2576390b6ff4dcd225a93af39f"
+model = "0c1d2be94e3b9cad0af2b1d71a4d4c42"
 size = [
     10,
     12,
@@ -11,16 +11,12 @@ source = "written in Clay (assets/clay/i_gloom.clay)"
 created = "2026-12-23T11:39:38Z"
 materials = [
     [
+    2393,
+    269,
+],
+    [
     2392,
     146,
-],
-    [
-    2393,
-    141,
-],
-    [
-    2394,
-    128,
 ],
     [
     2397,
@@ -33,7 +29,7 @@ materials = [
 ]
 
 [fine]
-model = "6ca5586c89e4873fcb2a8cd531292901"
+model = "7731cf376ad58eb9aa1aa00cd620f8ae"
 size = [
     40,
     48,

@@ -1,5 +1,5 @@
 format = 1
-model = "cfced94b3d7aa0e39f12f4a39ad3ab03"
+model = "a02d4c3f8d0f3d1df2c821152ee1a5ab"
 size = [
     5,
     3,
@@ -11,17 +11,17 @@ source = "part of assets/clay/town_villager.clay"
 created = "2026-12-23T14:27:44Z"
 materials = [
     [
-    3101,
+    2042,
     28,
 ],
     [
-    3097,
+    2175,
     2,
 ],
 ]
 
 [fine]
-model = "5884b91e520a60e739062286389fa134"
+model = "2a36449208ef6df04570c49aa2f778fb"
 size = [
     19,
     10,

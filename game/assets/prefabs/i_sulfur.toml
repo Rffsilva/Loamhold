@@ -1,5 +1,5 @@
 format = 1
-model = "d8f7999c09e3d5085aeab00ac49f8ac2"
+model = "effbf4b5728d8c34b9fbf0c173b088cb"
 size = [
     9,
     11,
@@ -11,7 +11,7 @@ source = "written in Clay (assets/clay/i_sulfur.clay)"
 created = "2026-12-30T15:14:33Z"
 materials = [
     [
-    3087,
+    2337,
     96,
 ],
     [
@@ -25,7 +25,7 @@ materials = [
 ]
 
 [fine]
-model = "fb2ed2d5092d5805f0feaa659d87ff0e"
+model = "db06352dbf915afac9d622c6dd160430"
 size = [
     33,
     42,

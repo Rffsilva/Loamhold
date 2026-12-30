@@ -97,10 +97,10 @@ local function stuck(self, e, prey, far)
         local a = k * math.pi / 4
         local spot = combat.beyond(prey.pos, { x = math.cos(a), y = 0, z = math.sin(a) }, wide)
         if spot and kit.dist(spot, prey.pos) >= wide - 0.6 then
-            game.effect("poof", e.pos)
+            require("flair").effect("poof", e.pos)
             halt(self)
             game.move(self.id, spot)
-            game.effect("poof", spot)
+            require("flair").effect("poof", spot)
             return true
         end
     end
@@ -180,7 +180,7 @@ local function think(self)
         return
     end
     if self.ends and game.time() > self.ends then
-        game.effect("poof", e.pos)
+        require("flair").effect("poof", e.pos)
         game.remove(self.id)
         return
     end

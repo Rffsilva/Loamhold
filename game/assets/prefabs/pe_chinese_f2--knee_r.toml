@@ -1,5 +1,5 @@
 format = 1
-model = "1f7a65d46aa88beea123f555b568be13"
+model = "1a2783a4d9da8d3d993c35846b72cb8f"
 size = [
     5,
     7,
@@ -11,17 +11,17 @@ source = "part of assets/clay/pe_chinese_f2.clay"
 created = "2026-12-30T16:30:51Z"
 materials = [
     [
-    3642,
+    365,
     66,
 ],
     [
-    3627,
+    2039,
     1,
 ],
 ]
 
 [fine]
-model = "0e8bdf1e0dedbc9827b5585f8c3c48ac"
+model = "f4bc5e111b771c2ad60a3b884eec6246"
 size = [
     34,
     52,

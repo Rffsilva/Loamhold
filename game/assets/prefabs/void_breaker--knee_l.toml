@@ -1,5 +1,5 @@
 format = 1
-model = "94ef7ff0365dece5e0a35383897c6223"
+model = "9658117ab16915b8c7d922556283129e"
 size = [
     6,
     11,
@@ -11,7 +11,7 @@ source = "part of assets/clay/void_breaker.clay"
 created = "2026-12-29T11:03:19Z"
 materials = [
     [
-    3866,
+    2586,
     92,
 ],
     [
@@ -19,13 +19,13 @@ materials = [
     64,
 ],
     [
-    3004,
+    2393,
     16,
 ],
 ]
 
 [fine]
-model = "7a667a394abf3496094449f7cc4322ad"
+model = "4e81745321765a5e5a5aa59ac6fb797b"
 size = [
     48,
     81,

@@ -1,5 +1,5 @@
 format = 1
-model = "a20a42c33ea83a5994c38ae929ce8c90"
+model = "60c200c6a2acf0558cc77a87a6a67e3c"
 size = [
     10,
     17,
@@ -15,17 +15,17 @@ materials = [
     442,
 ],
     [
-    1254,
+    3887,
     122,
 ],
     [
-    1255,
+    433,
     105,
 ],
 ]
 
 [fine]
-model = "94f5b612deade2f7d38ec9af12a1c690"
+model = "b1605377be07ce30b726ca30378db974"
 size = [
     39,
     68,

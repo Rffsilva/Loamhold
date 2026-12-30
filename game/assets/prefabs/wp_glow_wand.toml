@@ -1,5 +1,5 @@
 format = 1
-model = "a533f0417d052ca7dacfe26adbf7ea49"
+model = "8f8888d7e7f89a9309ef7e4f3b59d667"
 size = [
     2,
     14,
@@ -11,7 +11,7 @@ source = "written in Clay (assets/clay/wp_glow_wand.clay)"
 created = "2026-12-30T16:14:34Z"
 materials = [
     [
-    3848,
+    3483,
     2,
 ],
     [
@@ -21,7 +21,7 @@ materials = [
 ]
 
 [fine]
-model = "4c01a8c1ae9354c1d6aa6078969fcece"
+model = "fc817f8dba228fdda4910c4252d6aca1"
 size = [
     6,
     54,

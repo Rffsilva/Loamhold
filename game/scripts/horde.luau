@@ -546,7 +546,7 @@ local function fallen(c, by)
         game.after(1 + 0.15 * i, function()
             local e = game.entity(id)
             if e then
-                game.effect("poof", e.pos)
+                require("flair").effect("poof", e.pos)
                 game.remove(id)
             end
         end)
@@ -779,7 +779,7 @@ local function burning(w, e, now)
     end
     if now > (w.smoke or 0) then
         w.smoke = now + 0.8
-        game.effect("poof", { x = e.pos.x, y = e.pos.y + 1, z = e.pos.z })
+        require("flair").effect("poof", { x = e.pos.x, y = e.pos.y + 1, z = e.pos.z })
     end
     w.shun = nil -- (every step out of it is through it)
     local s = w.siege

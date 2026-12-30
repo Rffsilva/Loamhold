@@ -1,5 +1,5 @@
 format = 1
-model = "ce552ba8a3290c62c7dee920a809507b"
+model = "8583c067270dfdea4d50dcf5446f4bc8"
 size = [
     10,
     15,
@@ -11,33 +11,33 @@ source = "written in Clay (assets/clay/i_star_legs.clay)"
 created = "2026-12-23T11:39:33Z"
 materials = [
     [
-    2546,
+    2540,
     107,
 ],
     [
-    2548,
+    394,
     47,
 ],
     [
-    2545,
+    392,
     43,
 ],
     [
-    2550,
+    2225,
     31,
 ],
     [
-    2547,
+    393,
     30,
 ],
     [
-    2549,
+    2537,
     8,
 ],
 ]
 
 [fine]
-model = "6c6c7020be7afcf3bc069246b7c67a47"
+model = "8b3afb86eaaefe6b2ae4b6e9ec3fb110"
 size = [
     40,
     58,

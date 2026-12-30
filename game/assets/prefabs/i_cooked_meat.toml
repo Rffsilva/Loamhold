@@ -1,5 +1,5 @@
 format = 1
-model = "df3be95921ffc20e9c9d78152f16449f"
+model = "c7ab8504cdd36a3bfc7e02267b79a0cc"
 size = [
     13,
     4,
@@ -11,29 +11,29 @@ source = "written in Clay (assets/clay/i_cooked_meat.clay)"
 created = "2026-12-23T11:39:40Z"
 materials = [
     [
-    2432,
+    2274,
     117,
 ],
     [
-    2428,
+    2188,
     62,
 ],
     [
-    2430,
+    2245,
     62,
 ],
     [
-    2433,
+    2250,
     11,
 ],
     [
-    2429,
+    2391,
     7,
 ],
 ]
 
 [fine]
-model = "52cac28199efe4980247c9c94a87ae0c"
+model = "0cb712a11a1124b63efe429d1035a58b"
 size = [
     49,
     13,

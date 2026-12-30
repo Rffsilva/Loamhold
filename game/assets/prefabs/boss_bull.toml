@@ -1,5 +1,5 @@
 format = 1
-model = "18236772bcb28bed1c3d6019bc6e98c4"
+model = "de6f1e3b7bf2a474149f96349ec8aef5"
 size = [
     62,
     86,
@@ -11,15 +11,15 @@ source = "written in Clay (assets/clay/boss_bull.clay)"
 created = "2026-12-30T14:04:38Z"
 materials = [
     [
-    3938,
+    3304,
     9842,
 ],
     [
-    3540,
+    2362,
     5293,
 ],
     [
-    3940,
+    3501,
     4313,
 ],
     [
@@ -27,11 +27,11 @@ materials = [
     3344,
 ],
     [
-    3937,
+    274,
     862,
 ],
     [
-    3941,
+    433,
     584,
 ],
     [
@@ -41,7 +41,7 @@ materials = [
 ]
 
 [fine]
-model = "6225d69a037ec89bf25f9ec9dc59507d"
+model = "011c4f31f2818e4d048213b31023c4c3"
 size = [
     246,
     343,

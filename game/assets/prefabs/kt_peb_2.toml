@@ -1,5 +1,5 @@
 format = 1
-model = "061c6367822b9ac4150dba9813d53608"
+model = "8ff993e75c4f5d417de7561fd79db74f"
 size = [
     10,
     7,
@@ -11,17 +11,17 @@ source = "written in Clay (assets/clay/kt_peb_2.clay)"
 created = "2026-12-30T09:11:32Z"
 materials = [
     [
-    2279,
+    2245,
     32,
 ],
     [
-    2165,
+    2148,
     6,
 ],
 ]
 
 [fine]
-model = "97dd865ecb4b754cc0edb1d45e30b1ce"
+model = "b633f07dea0d8484cf29710b8310aef1"
 size = [
     37,
     26,

@@ -1,5 +1,5 @@
 format = 1
-model = "c5febfac9aff0954a4f8578e5381de7b"
+model = "2cb9bf7335e46489c133ab9ffdd0f3f7"
 size = [
     11,
     13,
@@ -11,19 +11,19 @@ source = "written in Clay (assets/clay/i_t_ironmine.clay)"
 created = "2026-12-30T15:41:11Z"
 materials = [
     [
-    3598,
+    3223,
     887,
 ],
     [
-    3596,
+    2173,
     44,
 ],
     [
-    4079,
+    3397,
     34,
 ],
     [
-    425,
+    353,
     30,
 ],
     [
@@ -37,7 +37,7 @@ materials = [
 ]
 
 [fine]
-model = "7da9e7471e84448eb13c683799985f53"
+model = "90d1e61332ca693e1220cc0b8bb3fa4e"
 size = [
     43,
     49,

@@ -165,7 +165,7 @@ function M.fall(e, g, wait, o, risen)
         end
         game.remove(body)
         if g.state ~= "open" then
-            game.effect("poof", pos)
+            flair.effect("poof", pos)
             return
         end
         local rig = "shade_" .. (SHADES[string.match(e.rig, "^town_(%a+)$") or ""] or "villager")
@@ -233,7 +233,7 @@ function M.shut(g, how, by)
         for id in g.kin do
             local e = how ~= "gone" and game.entity(id)
             if e then
-                game.effect("poof", e.pos)
+                flair.effect("poof", e.pos)
                 game.remove(id)
             end
         end

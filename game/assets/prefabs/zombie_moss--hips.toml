@@ -1,5 +1,5 @@
 format = 1
-model = "53328cb43f2d596131221a73f735de3d"
+model = "9bd2a11f3798d8aaaf8c6e398dca2de1"
 size = [
     5,
     5,
@@ -11,21 +11,21 @@ source = "part of assets/clay/zombie_moss.clay"
 created = "2026-12-23T14:27:41Z"
 materials = [
     [
-    3071,
+    3069,
     62,
 ],
     [
-    3070,
+    2181,
     46,
 ],
     [
-    3068,
+    2085,
     14,
 ],
 ]
 
 [fine]
-model = "3eab96a2e2f3319e156923a8dcf80a37"
+model = "2decc759041c42f7ee3d3b738ea38e99"
 size = [
     18,
     17,
