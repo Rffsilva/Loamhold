@@ -86,7 +86,7 @@ end)
 
 ---------------------------------------------------------------- hitting
 
-local NAMES = { gloomling = "Gloomling", rattler = "Rattler", puffcap = "Puffcap", warden = "The Warden", dummy = "Practice dummy", zombie = "Zombie", nest = "Nest", animal = "Animal", scarecrow = "Scarecrow", treant = "Treant" }
+local NAMES = { gloomling = "Gloomling", rattler = "Rattler", puffcap = "Puffcap", warden = "The Warden", dummy = "Practice dummy", zombie = "Zombie", nest = "Nest", animal = "Animal", scarecrow = "Guard of Harrow", treant = "Treant" }
 local dealt, due = {}, {} -- "player/foe" -> what to show as one number
 local foe_turn = {}
 

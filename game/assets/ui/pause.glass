@@ -24,7 +24,7 @@ panel at=center w=1250 enter=grow,0.15 gap=16
     col gap=12 grow=1 across=fill
       row gap=14 w=full across=start
         text "W A S D" color=accent w=165
-        text "Walk, Shift runs, Space jumps" grow=1
+        text "Walk, Shift runs, Space jumps, C dodges" grow=1
       row gap=14 w=full across=start
         text "Left click" color=accent w=165
         text "What is in your hand: mine, hit, shoot, till" grow=1

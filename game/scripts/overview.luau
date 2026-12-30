@@ -945,7 +945,7 @@ local function info(v)
         elseif def.trains then
             line = "Right click the ground: where new people go"
         elseif def.staff then
-            line = #town.staff(t, b) .. " of " .. b.want .. " " .. def.who .. ". " .. (if town.room(t, def.makes) < 1 then "They rest: the warehouses are full" elseif town.starved(t, b.kind) then "They wait for more " .. town.good(town.starved(t, b.kind)) elseif t.slow and game.time() < t.slow.till then t.slow.why .. ", slow for another " .. math.ceil(t.slow.till - game.time()) .. " s" elseif town.pushed(t, def.makes) then "Working hard: " .. math.ceil(t.push.till - game.time()) .. " s" elseif b.want == 0 then "Closed" elseif #town.staff(t, b) < b.want then "Hire more: they come by themselves" else "All at work")
+            line = #town.staff(t, b) .. " of " .. b.want .. " " .. def.who .. ". " .. (if town.room(t, def.makes) < 1 then "They rest: the warehouses are full" elseif town.starved(t, b.kind) then "They wait for more " .. town.good(town.starved(t, b.kind)) elseif t.slow and game.time() < t.slow.till then t.slow.why .. ", slow for another " .. math.ceil(t.slow.till - game.time()) .. " s" elseif town.pushed(t, def.makes) then "Working hard: " .. math.ceil(t.push.till - game.time()) .. " s" elseif b.want == 0 then "Closed" elseif #town.staff(t, b) < b.want then "Hire more: they come by themselves" else "All at work") .. (if (t.fair or 0) > 0 then ". Marble: " .. math.round(t.fair * 100) .. "% faster" else "")
             local near = town.nearby(t, b.x, b.z, def.size)
             line ..= if near > 0 then ". Houses close by: " .. math.floor(near * 100 + 0.5) .. "% faster" else ". A house close by would make it faster"
             if b.rich or b.way == 2 then

@@ -36,9 +36,9 @@
           "bot": "ana",
           "act": "secondary",
           "aim_at": [
-            40,
-            5.5,
-            25
+            40.8,
+            7.0,
+            26.5
           ]
         }
       ]
@@ -110,6 +110,11 @@
       "expect": "entity_count",
       "kind": "merchant",
       "count": 2
+    },
+    {
+      "expect": "hud",
+      "bot": "ana",
+      "contains": "on the way to your town"
     }
   ]
 }

@@ -86,7 +86,7 @@
           "cheat": {
             "teleport": [
               270.5,
-              6.2,
+              8.2,
               190.5
             ]
           }
@@ -110,7 +110,7 @@
           "hold_primary": true,
           "aim_at": [
             270.5,
-            6.4,
+            7.4,
             187.5
           ]
         }
@@ -124,7 +124,7 @@
           "cheat": {
             "teleport": [
               270.5,
-              6.2,
+              8.2,
               188.5
             ]
           }
@@ -139,7 +139,7 @@
     {
       "expect": "hud",
       "bot": "ana",
-      "contains": "+1 Sulfur"
+      "contains": "+2 Sulfur"
     }
   ]
 }

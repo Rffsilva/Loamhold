@@ -27,19 +27,6 @@
           "bot": "ana",
           "move": [
             0,
-            1
-          ],
-          "run": true
-        }
-      ]
-    },
-    {
-      "ticks": 75,
-      "inputs": [
-        {
-          "bot": "ana",
-          "move": [
-            0,
             -1
           ],
           "run": true
@@ -119,6 +106,19 @@
           "move": [
             0,
             -1
+          ],
+          "run": true
+        }
+      ]
+    },
+    {
+      "ticks": 75,
+      "inputs": [
+        {
+          "bot": "ana",
+          "move": [
+            0,
+            1
           ],
           "run": true
         }
@@ -131,7 +131,7 @@
           "bot": "ana",
           "move": [
             0,
-            1
+            -1
           ],
           "run": true
         }

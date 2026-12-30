@@ -50,6 +50,9 @@ local PURSE = {
     void_climber = { 0.5, 1 }, void_breaker = { 1, 4 }, void_colossus = { 1, 8 }, void_hurler = { 1, 4 }, void_ladder = { 0, 1 }, void_gate = { 1, 5 }, rattler = { 0.3, 1 }, gloomling = { 0.2, 1 }, puffcap = { 0.2, 1 }, warden = { 1, 20 },
 }
 function M.purse(kind)
+    if string.sub(kind, 1, 5) == "dead_" then -- (warbands.luau says itself what its dead carry)
+        return 0
+    end
     local q = PURSE[kind] or PURSE.dead
     return if game.random() < q[1] then game.random(math.ceil(q[2] / 2), q[2]) else 0
 end
