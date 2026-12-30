@@ -1,0 +1,9 @@
+model i_tea_leaves "two leaves and a bud of tea"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color a #3f8f4a
+color b #8fc95a
+color c #2c6536
+cyl 0,0,0 0,0.4,0 r=0.03 color=c
+ball at=0.2,0.42,0 size=0.42,0.2,0.1 turn=0,0,35 color=a
+ball at=-0.2,0.42,0 size=0.42,0.2,0.1 turn=0,0,-35 color=a
+ball at=0,0.62,0 size=0.14,0.42,0.1 color=b

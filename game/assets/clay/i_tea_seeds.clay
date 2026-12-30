@@ -1,0 +1,7 @@
+model i_tea_seeds "three round tea seeds"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color a #7b4a2a
+color b #a8703c
+ball at=-0.16,0.14,0 size=0.28,0.28,0.28 color=a
+ball at=0.16,0.14,0.02 size=0.28,0.28,0.28 color=b
+ball at=0,0.36,0 size=0.28,0.28,0.28 color=a

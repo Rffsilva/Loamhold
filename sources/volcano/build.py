@@ -25,6 +25,7 @@ MATERIALS = [
     dict(name="jade_tile", color="#2f7f66", roughness=0.35, variation=0.12),
     dict(name="paper_lamp", color="#ff6a2a", roughness=0.7, emission=0.85, variation=0.06),
     dict(name="cinnabar", color="#d8301f", roughness=0.3, variation=0.2),
+    dict(name="sulfur", color="#dfe02c", roughness=0.6, variation=0.25),
 ]
 
 box = lambda m, a, b: {"shape": {"kind": "box", "min": a, "max": b}, "material": m}
@@ -35,7 +36,35 @@ def planks(m, seam):
     return cube(m) + [box(seam, [0, y, 0], [1, y + 0.0625, 1]) for y in (0, 0.25, 0.5, 0.75)]
 
 
+def tea(size, leaves, bloom=()):
+    """A clipped tea bush: two or three cushions of dark leaves, light tips where it is ready to pick."""
+    w, h = size
+    a, b = 0.5 - w / 2, 0.5 + w / 2
+    out = [box("lib_bark", [0.44, 0, 0.44], [0.56, h * 0.4, 0.56]), box("lib_leaf_dark", [a, h * 0.25, a], [b, h * 0.8, b])]
+    if w > 0.3:
+        out.append(box("lib_leaf_dark", [a + 0.1, h * 0.8, a + 0.1], [b - 0.1, h, b - 0.1]))
+    out += [box(leaves, [x, y, z], [x + 0.125, y + 0.125, z + 0.125]) for x, y, z in bloom]
+    return out
+
+
+TIPS = [(0.15, 0.7, 0.2), (0.45, 0.8, 0.3), (0.7, 0.7, 0.15), (0.25, 0.8, 0.6), (0.6, 0.8, 0.65), (0.8, 0.55, 0.5), (0.05, 0.5, 0.55), (0.45, 0.6, 0.85), (0.4, 0.55, 0.02)]
+
 PREFABS = {
+    # sulfur: a yellow crust with needles on black rock
+    "b_sulfur": [box("basalt", [0.05, 0, 0.05], [0.95, 0.35, 0.95]), box("sulfur", [0.12, 0.3, 0.15], [0.88, 0.45, 0.85])] + [
+        box("sulfur", [x, 0.4, z], [x + w, 0.4 + h, z + w]) for x, z, w, h in
+        ((0.4, 0.35, 0.2, 0.45), (0.18, 0.55, 0.16, 0.25), (0.68, 0.22, 0.14, 0.3), (0.62, 0.62, 0.18, 0.2), (0.22, 0.2, 0.12, 0.15))]
+        + [box("sulfur", [0.02, 0.05, 0.4], [0.1, 0.25, 0.7]), box("sulfur", [0.5, 0.1, 0.9], [0.8, 0.3, 0.98])],
+    # the wild tea bush (white flowers), and how it grows at home
+    "b_tea": tea((0.9, 0.85), "cloth_white", TIPS[:4]) + [box("lib_leaf_light", [x, y, z], [x + 0.125, y + 0.125, z + 0.125]) for x, y, z in TIPS[4:]],
+    "b_tea1": tea((0.25, 0.3), "lib_leaf_light"),
+    "b_tea2": tea((0.5, 0.5), "lib_leaf_light"),
+    "b_tea3": tea((0.8, 0.75), "lib_leaf_light", TIPS[5:7]),
+    "b_tea4": tea((0.85, 0.85), "lib_leaf_light", TIPS),
+    # the cloth in a shrine: it hangs from a gold rail, white, with a hem like fire
+    "b_hung_cloth": [box("city_gold", [0, 0.88, 0.44], [1, 0.96, 0.56]), box("cloth_white", [0.12, 0.2, 0.46], [0.88, 0.9, 0.54]),
+                     box("paper_lamp", [0.12, 0.08, 0.46], [0.88, 0.2, 0.54]), box("red_lacquer", [0.12, 0.72, 0.45], [0.88, 0.8, 0.55]),
+                     box("paper_lamp", [0.4, 0.4, 0.45], [0.6, 0.6, 0.55])],
     "i_red_planks": planks("red_lacquer", "su_wine"),
     # splinters of cinnabar on dark stone
     "b_cinnabar": [box("basalt", [0.05, 0, 0.1], [0.95, 0.3, 0.9])] + [
@@ -358,6 +387,11 @@ CLAY = {
     "i_palm_fan": ("the palm-leaf fan", FLAT % 0 + FAN, 4),
     "i_su_cloudstride": ("the head of the Cloudstride suit", FLAT % 0.012 + "\n" + head_of(CLOUD_SUIT), 5),
     "i_su_emberpaw": ("the head of the Emberpaw suit", FLAT % 0.012 + "\n" + head_of(LION_SUIT), 6),
+    "i_sulfur": ("a lump of sulfur, yellow needles on dark stone", FLAT % 0 + "\ncolor a #dfe02c\ncolor b #b3b01a\ncolor c #34323a\nball at=0,0.14,0 size=0.6,0.28,0.5 sides=6 color=c\nbox at=0,0.4,0 size=0.2,0.5,0.2 top=0.3 color=a\nbox at=0.17,0.3,0.06 size=0.17,0.34,0.17 top=0.3 color=b\nbox at=-0.18,0.3,0.05 size=0.18,0.36,0.18 top=0.3 color=a", 3),
+    "i_tea_leaves": ("two leaves and a bud of tea", FLAT % 0 + "\ncolor a #3f8f4a\ncolor b #8fc95a\ncolor c #2c6536\ncyl 0,0,0 0,0.4,0 r=0.03 color=c\nball at=0.2,0.42,0 size=0.42,0.2,0.1 turn=0,0,35 color=a\nball at=-0.2,0.42,0 size=0.42,0.2,0.1 turn=0,0,-35 color=a\nball at=0,0.62,0 size=0.14,0.42,0.1 color=b", 3),
+    "i_tea_seeds": ("three round tea seeds", FLAT % 0 + "\ncolor a #7b4a2a\ncolor b #a8703c\nball at=-0.16,0.14,0 size=0.28,0.28,0.28 color=a\nball at=0.16,0.14,0.02 size=0.28,0.28,0.28 color=b\nball at=0,0.36,0 size=0.28,0.28,0.28 color=a", 2),
+    "i_rock_tea": ("a bowl of dark tea on its saucer", FLAT % 0 + "\ncolor a #f3efe4\ncolor b #a8431c\ncolor c #2f6fa8\ncyl at=0,0.04,0 r=0.36 height=0.06 color=a\ncyl 0,0.07,0 0,0.42,0 r=0.15,0.3 color=a\ncyl at=0,0.3,0 r=0.27 height=0.06 color=c\ncyl at=0,0.42,0 r=0.25 height=0.04 color=b", 3),
+    "i_fire_cloth": ("a folded white cloth with a glowing hem", FLAT % 0 + "\ncolor a #f6f1e6\ncolor b #ff7a2a glow=0.7\ncolor c #a3271d\nbox base at=0,0,0 size=0.72,0.13,0.5 color=a\nbox base at=0,0.13,0 size=0.68,0.05,0.47 color=b\nbox base at=0,0.18,0 size=0.72,0.13,0.5 color=a\nbox base at=0,0.31,0 size=0.16,0.04,0.5 color=c", 3),
     "i_cinnabar": ("three splinters of cinnabar", FLAT % 0 + "\ncolor a #e0402c\ncolor b #8e1a14\nbox at=0,0.42,0 size=0.22,0.84,0.22 top=0.2 color=a\nbox at=0.2,0.26,0.05 size=0.18,0.52,0.18 top=0.2 color=b\nbox at=-0.2,0.2,0.06 size=0.18,0.4,0.18 top=0.2 color=b", 2),
     "i_fireworks": ("a bundle of rockets", FLAT % 0 + "\ncolor a #c22a20\ncolor b #f0b63c\ncolor c #7b4f2e\ncyl at=0,0.42,-0.17+0.17*i r=0.085 height=0.46 copies=3 color=a\ncyl -0,0.65,-0.17+0.17*i 0,0.82,-0.17+0.17*i r=0.1,0 copies=3 color=b\ncyl at=0,0.4,-0.17+0.17*i r=0.09 height=0.08 copies=3 color=b\ncyl at=-0.08,0.2,-0.17+0.17*i r=0.02 height=0.5 copies=3 color=c", 3),
     "p_rocket": ("one rocket", FLAT % 0 + "\ncolor a #c22a20\ncolor b #f0b63c\ncyl -0.18,0,0 0.14,0,0 r=0.06 color=a\ncyl 0.14,0,0 0.3,0,0 r=0.075,0 color=b\ncyl -0.5,0,0 -0.1,0,0 r=0.015 color=b", 2),
