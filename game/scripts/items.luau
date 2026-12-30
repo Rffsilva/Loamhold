@@ -444,7 +444,7 @@ for _, t in {
     { "forge", "silver_necklace", "silver", { silver = 5 } },
     { "loom", "sand_veil", "papyrus", { papyrus = 3, cloth = 3 } },
     { "forge", "smoke_pot", "peat", { peat = 4, barley = 4, copper = 1 } },
-    { "loom", "fire_scarf", "fire_cloth", { fire_cloth = 3 } },
+    { "loom", "fire_scarf", "fire_cloth", { fire_cloth = 2 } },
 } do
     local there = true
     for id in t[4] do

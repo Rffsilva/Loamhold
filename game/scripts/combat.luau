@@ -685,7 +685,7 @@ end
 
 -- Can foes not see p now (a rogue unseen, someone in smoke)? For all that picks whom to go after.
 function C.hidden(p)
-    return game.prop(p, "hidden") == true or game.hidden(p) ~= false
+    return game.prop(p, "hidden") == true or game.hidden(p) == true
 end
 
 -- The walkers of the kit turn to whoever strikes them: tell them who it is instead.

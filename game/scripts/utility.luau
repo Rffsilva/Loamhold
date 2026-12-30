@@ -15,6 +15,7 @@ local items = require("items")
 local I = items.I
 
 local M = {}
+M.storm = require("sandstorm") -- (from here, because main.luau has no room for more names of its own)
 
 M.SLOTS = 2 -- how many things one can wear; the screens show the first three
 M.KEYS = { "X", "Z", "B" } -- the key of each slot
@@ -226,7 +227,7 @@ end
 
 ---------------------------------------------------------------- smoke
 
-local clouds = {} -- { pos, ends, puff }
+local clouds = {} -- { pos, ends }
 
 local function smoke(p, m)
     local e, now = game.entity(p), game.time()
@@ -235,7 +236,8 @@ local function smoke(p, m)
     end
     m.ready.smoke_pot = now + N.smoke.rest
     m.given = nil
-    table.insert(clouds, { pos = e.pos, ends = now + N.smoke.lasts, puff = 0 })
+    table.insert(clouds, { pos = e.pos, ends = now + N.smoke.lasts })
+    game.flare("smoke_cloud", e.pos) -- (it is drawn for as long as `lasts` says)
     sound.at("puff_fuse", e.pos, 0.3)
     sound.at("whoosh", e.pos, 0.2)
     game.track("utility_smoke", p)
@@ -254,10 +256,6 @@ game.every(0.25, function()
         if now >= c.ends then
             table.remove(clouds, i)
             continue
-        end
-        if now >= c.puff and c.ends - now > 1 then
-            c.puff = now + 1
-            game.effect("smoke_cloud", add(c.pos, { x = 0, y = 1, z = 0 }, 0.8))
         end
         for _, q in kit.players() do
             local d = (q.pos.x - c.pos.x) ^ 2 + (q.pos.z - c.pos.z) ^ 2
