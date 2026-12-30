@@ -1051,6 +1051,7 @@ function M.cast(p, k, aim, eye)
     end
     b.pools[c.id] = math.max(0, (b.pools[c.id] or 0) - s.cost)
     cd = cd or (if c.new then shaman.cooldown(p, s.cd) else s.cd)
+    cd *= 1 - C.armour(p, "sooner") -- (cloth armour)
     b.ready[key], b.full[key] = now + cd, cd
     b.gcd = now + 0.4
     b.fought = now

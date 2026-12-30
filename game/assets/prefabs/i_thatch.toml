@@ -1,0 +1,21 @@
+format = 1
+model = "5187acb064cf3b497035135689709ba8"
+size = [
+    16,
+    16,
+    16,
+]
+solid = 4096
+description = "Loamhold's own thatch"
+source = "built from 2 shape(s)"
+created = "2026-12-30T13:33:22Z"
+materials = [
+    [
+    992,
+    3840,
+],
+    [
+    260,
+    256,
+],
+]

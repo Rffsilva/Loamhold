@@ -1,0 +1,7 @@
+model i_ice_crystal "three splinters of ice"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color a #a9e6ff glow=0.15
+color b #6db8e0
+box at=0,0.42,0 size=0.2,0.84,0.2 top=0.2 color=a
+box at=0.2,0.26,0.05 size=0.16,0.52,0.16 top=0.2 color=b
+box at=-0.2,0.2,0.06 size=0.16,0.4,0.16 top=0.2 color=b

@@ -1,0 +1,21 @@
+format = 1
+model = "0d52d58e250de09d689513a38f6d613b"
+size = [
+    16,
+    16,
+    16,
+]
+solid = 4096
+description = "Loamhold's own ice brick"
+source = "built from 7 shape(s)"
+created = "2026-12-30T13:33:21Z"
+materials = [
+    [
+    976,
+    3150,
+],
+    [
+    981,
+    946,
+],
+]

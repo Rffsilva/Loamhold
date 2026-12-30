@@ -135,6 +135,25 @@ things follow these rules.
 - Nothing assumes a group size. The arena shuts when a boss wakes, and its strength is set then
   from who is inside (`M.SHARE` and `hard` in `scripts/bosses.luau`).
 
+## Crafting and armour: the rules
+
+Recipes and items are data in `scripts/items.luau`; `scripts/crafting.luau` is the book, the stations and mending;
+the screen is `assets/ui/craft.glass`. Ricardo's decisions (2026-12-30): recipes come from finding a material, never from
+guessing; crafting is a loop of its own, not tied to the town's ages; one refining step for each material.
+
+- A recipe is known once one of `r.taught` was carried. That follows from what it takes (the rarest in `RARE`), or from `TAUGHT`.
+  `LEADS`: finding a thing also counts as finding what it is refined into. Saved as `cr_found` and `cr_made`, by the order of `ORDER`.
+- `recipe(...)` is a shape for the grid, `at(station, out, n, cost, crafter)` is made at a station. `crafter` is how many points
+  earned in the crafter's tree it takes. There is no other crafting level.
+- A land's own material: `M.OWN`, `SHAPES`, `BLOCK` in `nodes.luau` (villagers leave it alone), one thing made from it as it is,
+  and one line in `SMELT` (with `YIELD`) or a loom recipe into a shared one: carbon, crystal, cloth.
+- A new station is a block with `use = true`, its name in `crafting.STATIONS`, `NAME` and `use_thing` in main.luau, and a tab.
+  Its model has no gaps where a click could go through.
+- Armour has three kinds (`KINDS`, `SETS`): cloth shortens skills (`sooner`), leather adds critical chance (`crit`), metal
+  protects most and only adds `threat`. All of it by the piece, so mixing works. Say the price of each in its text. Scripts
+  read `combat.armour(p, what)`; `combat.taunted(id)` includes who metal armour draws, `combat.called(id)` only a real taunt.
+- Models, colours and the worn pieces are made by `sources/crafting/build.py` (names as arguments make only those).
+
 ## Towns: the rules
 
 - Players plan, villagers do the work: a new way to make a good is one building in `B` of

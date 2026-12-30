@@ -8,6 +8,7 @@
 -- Left click is always the tool: mine, strike, shoot, till.
 -- Right click is always the thing chosen on the bar: place, eat, throw; it also
 -- opens stations and doors.
+-- Making things: crafting.luau, with a station for each kind of work
 -- T: the trees (trees.luau), what each way of playing has earned
 -- M: the map of what you have seen (map.luau)
 -- E or I: inventory and crafting     Q: drop one of the thing chosen
@@ -56,6 +57,7 @@ local shade = require("shade")
 local void = require("void")
 local tales = require("tales")
 local map = require("map")
+local crafting = require("crafting")
 local I, B = items.I, items.B
 
 game.set_digging(false) -- the engine's fine-voxel digging is replaced by blocks
@@ -71,6 +73,8 @@ local BAG = 36 -- slots 1 to 9 are the hotbar
 local WORN = 40 -- 37 to 40: helmet, chestplate, leggings, boots
 local TOOL = 41 -- the tool equipped: a weapon with skills
 local SLOTS = 41
+local BOOK = 60 -- recipes there is room for beside the bag; the stations show all
+crafting.slots(BAG, WORN, SLOTS)
 -- Tab takes the tool out and puts it away, and so does G, which the screens said while Cubiq 0.18 lost every key after Tab.
 local KEYS = { primary = "MouseLeft", key0 = { "R", "0" }, own_menu = true, controls = { dev = "F3", tool = { "Tab", "G" }, suit = "F", trees = "T", class = "V", map = "M" } }
 -- On a controller LB takes the tool out, RB the thing on the bar, RS and Back are the suit's F and R.
@@ -181,6 +185,18 @@ local function armour_cut(p)
     return cut
 end
 
+-- What the kinds of armour do besides: cloth, leather and metal (items.luau, combat.luau).
+local function armour_does(p)
+    local does = { sooner = 0, crit = 0, threat = 0 }
+    for i = BAG + 1, WORN do
+        local a = st(p).inv[i]
+        for k in does do
+            does[k] += a and I[a.id][k] or 0
+        end
+    end
+    return does
+end
+
 local function show_vitals(p)
     local s = st(p)
     local max = health.max(p)
@@ -252,19 +268,11 @@ local function show_hand(p)
     gear.show(p, if it then look else nil, { id_at(BAG + 1), id_at(BAG + 2), id_at(BAG + 3), id_at(BAG + 4) }, animal, suits.of(p) ~= nil, load)
 end
 
--- Why this player can't make a thing: the better weapons take a crafter.
-local function too_hard(p, id)
-    local need = I[id].crafter
-    if need and trees.earned(p, "crafter") < need and not dev.free(p) then
-        return "Takes " .. need .. " points earned in the crafter's tree (" .. trees.earned(p, "crafter") .. " so far), yours or a friend's"
-    end
-    return nil
-end
-
 local affords, equip, take_out -- below
 
 local function refresh(p)
     local s = st(p)
+    combat.of(p).armour = armour_does(p)
     for i = 1, if s.menu then BAG else 9 do
         game.ui_set(p, "s" .. i, bag.view(s.inv[i], i == s.sel and not s.menu))
     end
@@ -290,7 +298,11 @@ local function refresh(p)
             game.ui_set(p, "a" .. i, if a then bag.view(a) else { icon = "i_ui_" .. items.PARTS[i], tip = "Put a " .. ({ "helmet", "chestplate", "pair of leggings", "pair of boots" })[i] .. " here" })
         end
         local cut = armour_cut(p)
-        game.ui_set(p, "guard", if cut > 0 then "Armour turns away " .. math.round(cut * 100) .. "%" else "No armour on")
+        local does = combat.of(p).armour
+        game.ui_set(p, "guard", if cut > 0 then "Armour " .. math.round(cut * 100) .. "%"
+            .. (if does.sooner > 0 then ", skills " .. math.round(does.sooner * 100) .. "% sooner" else "")
+            .. (if does.crit > 0 then ", critical +" .. math.round(does.crit * 100) .. "%" else "")
+            .. (if does.threat > 0 then ", threat +" .. math.round(does.threat * 100) .. "%" else "") else "No armour on")
     end
     if s.menu == "bag" or s.menu == "bench" then
         for i = 1, 9 do
@@ -299,20 +311,13 @@ local function refresh(p)
         local r = items.match(s.grid)
         s.recipe = r
         game.ui_set(p, "res", if r then bag.view(bag.new(r.out, r.n)) else nil)
-        for i, b in items.RECIPES do
-            local names = {}
-            for id, n in b.cost do
-                table.insert(names, n .. " " .. lower(id))
-            end
-            table.sort(names)
-            local here = b.hand or s.menu == "bench" or dev.free(p)
-            local hard = too_hard(p, b.out)
-            local can = here and not hard and affords(p, b.cost)
-            game.ui_set(p, "b" .. i, {
-                icon = "i_" .. b.out, count = b.n, dim = not can,
-                tip = I[b.out].label .. "\n" .. table.concat(names, ", ") .. (if hard then "\n" .. hard elseif not here then "\nMade at a workbench" elseif can then "\nClick to make" else "\nNot enough yet"),
-            })
+        local station = if s.menu == "bench" then "workbench" else nil
+        local known = crafting.short(p)
+        for i = 1, BOOK do
+            game.ui_set(p, "b" .. i, known[i] and crafting.short_view(p, known[i], station))
         end
+    elseif s.menu == "craft" then
+        crafting.draw(p)
     elseif s.menu == "chest" then
         for i = 1, 27 do
             game.ui_set(p, "c" .. i, bag.view(s.chest[i]))
@@ -671,7 +676,8 @@ end
 game.every(0.25, function()
     for _, k in kilns do
         local made = k[1] and items.SMELT[k[1].id]
-        local room = made and (not k[3] or (k[3].id == made and k[3].n < 64))
+        local yield = k[1] and items.YIELD[k[1].id] or 1
+        local room = made and (not k[3] or (k[3].id == made and k[3].n + yield <= 64))
         local before = k.done
         if k.burn <= 0 and made and room and k[2] and items.FUEL[k[2].id] then
             k.full = items.FUEL[k[2].id]
@@ -696,7 +702,7 @@ game.every(0.25, function()
                     k[1] = nil
                 end
                 k[3] = k[3] or { id = made, n = 0 }
-                k[3].n += 1
+                k[3].n += yield
                 trees.did(k.owner, "crafter", "smelted", 1, 2)
                 sound.at("kiln_done", k.at, 0.35)
                 save_kiln(k)
@@ -860,7 +866,7 @@ local function mining_time(p, b)
     local keeps = not b.tier or (right and d.tier >= b.tier) or false
     local time = b.hard
     if right then
-        time /= items.SPEED[d.tier]
+        time /= d.speed or items.SPEED[d.tier]
     end
     time /= 1 + 0.1 * trees.rank(p, "hands")
     return if keeps then time else time * 2.2, keeps
@@ -1058,7 +1064,7 @@ local function close_menu(p)
     if s.menu == "chest" then
         sound.at("chest_shut", game.entity(p).pos, 0.3)
         tales.shut(p)
-    elseif s.menu == "bag" or s.menu == "bench" then
+    elseif s.menu == "bag" or s.menu == "bench" or s.menu == "craft" then
         sound.to(p, "bag_open", 0.2)
     end
     s.menu, s.chest, s.kiln, s.stores = nil, nil, nil, nil
@@ -1218,28 +1224,31 @@ game.every(0.5, function()
     end
 end)
 
-local function made(p, r, times)
-    local id = r.out
-    times = times or 1
-    trees.did(p, "crafter", "made", times, times * (if I[id].tier then 4 * I[id].tier else 1))
-    for _ = 1, times do
-        if not I[id].class and game.random() < 0.08 * trees.rank(p, "spare") then
-            give(p, id, r.n)
-        end
-    end
-    flag(p, "made_" .. id)
-    if I[id].tool == "pick" then
-        flag(p, "made_pick")
-        if I[id].tier >= 3 then
-            flag(p, "iron_pick")
-        end
-    end
-    sound.to(p, "craft", 0.4)
+crafting.setup({
+    inv = function(p)
+        return st(p).inv
+    end,
+    affords = affords, count = count, give = give, hint = hint, flag = flag,
+    later = function(p, fn)
+        tip_later(p, 0.1, function()
+            if state[p] then
+                fn()
+            end
+        end)
+    end,
+})
+
+-- At a workbench, forge or loom; station nil: the recipe book, to read.
+local function open_craft(p, station, recipe)
+    close_menu(p)
+    crafting.open(p, station, recipe)
+    open_menu(p, "craft")
+    sound.to(p, "bag_open", 0.3)
 end
 
 local function craft_from_grid(p, s)
     local r = items.match(s.grid)
-    if not r or too_hard(p, r.out) then
+    if not r or crafting.too_hard(p, r) then
         return nil
     end
     for i = 1, 9 do
@@ -1251,7 +1260,7 @@ local function craft_from_grid(p, s)
             end
         end
     end
-    made(p, r)
+    crafting.made(p, r, 1)
     return r
 end
 
@@ -1304,32 +1313,17 @@ local function click_slot(p, id, right, shift)
             game.ui_set(p, "note", "Beat " .. trees.suit_from(suit.id) .. " to wear the " .. suit.name)
             sound.to(p, "ui_error", 0.2)
         end
-    elseif kind == "b" and items.RECIPES[n] then
-        -- the recipe book: make it straight from what is carried
-        local r = items.RECIPES[n]
-        local free = dev.free(p)
-        if not r.hand and s.menu ~= "bench" and not free then
-            game.ui_set(p, "note", "That needs a workbench (four planks)")
+    elseif kind == "b" and crafting.short_at(p, n) then
+        -- the recipe book: make it straight from what is carried, or see at which station
+        local r, station = crafting.short_at(p, n), if s.menu == "bench" then "workbench" else nil
+        if not crafting.here(p, r, station) then
+            open_craft(p, nil, r)
+            return
+        end
+        local note, bad = crafting.make(p, r, station, shift)
+        game.ui_set(p, "note", note)
+        if bad then
             sound.to(p, "ui_error", 0.2)
-        elseif not affords(p, r.cost) then
-            game.ui_set(p, "note", "Not enough yet for: " .. lower(r.out))
-            sound.to(p, "ui_error", 0.2)
-        elseif too_hard(p, r.out) then
-            game.ui_set(p, "note", too_hard(p, r.out))
-            sound.to(p, "ui_error", 0.2)
-        else
-            local k = 0
-            repeat
-                if not free then
-                    for item, c in r.cost do
-                        bag.take(s.inv, 1, SLOTS, item, c) -- (a mace made better may be the one in the hand)
-                    end
-                end
-                give(p, r.out, r.n)
-                k += 1
-            until not shift or k >= 16 or not affords(p, r.cost)
-            made(p, r, k)
-            game.ui_set(p, "note", "Made " .. (r.n * k) .. " " .. lower(r.out))
         end
     elseif kind == "res" then
         if shift then
@@ -1342,8 +1336,8 @@ local function click_slot(p, id, right, shift)
             end
         else
             local r = items.match(s.grid)
-            if r and too_hard(p, r.out) then
-                game.ui_set(p, "note", too_hard(p, r.out))
+            if r and crafting.too_hard(p, r) then
+                game.ui_set(p, "note", crafting.too_hard(p, r))
                 sound.to(p, "ui_error", 0.2)
             elseif r and (not s.cur or (s.cur.id == r.out and s.cur.n + r.n <= I[r.out].max)) then
                 craft_from_grid(p, s)
@@ -1421,6 +1415,15 @@ local function click_slot(p, id, right, shift)
     refresh(p)
 end
 
+-- A thing never held before opens its pages of the recipe book.
+game.every(0.5, function()
+    for p, s in state do
+        if not s.restoring and s.menu ~= "title" and worlds.inside(p) and not arena.on() and game.entity(p) and crafting.look(p, s.inv) and s.menu then
+            refresh(p)
+        end
+    end
+end)
+
 -- The trees, and what every land asks (trees.luau).
 tales.setup({
     open = function(p)
@@ -1478,6 +1481,16 @@ game.on("ui_click", function(p, id, screen, button, shift)
         tasks.click(p, id)
     elseif screen == "pages" and id ~= "close" then
         tales.click(p, id)
+    elseif screen == "craft" and id == "grid" then
+        close_menu(p)
+        open_menu(p, "bench")
+        sound.to(p, "bag_open", 0.3)
+    elseif screen == "craft" and id ~= "close" then
+        if st(p).menu == "craft" then
+            st(p).dirty = true
+            crafting.click(p, id, shift)
+            refresh(p)
+        end
     elseif screen == "map" and id ~= "close" then
         map.click(p, id)
     elseif not title.mine(screen) and screen ~= "dev" then
@@ -2769,7 +2782,7 @@ local function light_keg(p, t)
                         local b = B[name]
                         if name == "keg" then
                             light_keg(p, other)
-                        elseif b and b.hard and not (other and other.loot) and not city.owns(x, y, z) then
+                        elseif b and b.hard and not b.proof and not (other and other.loot) and not city.owns(x, y, z) then
                             if b.drop and game.random() < 0.3 and (b.tier or 0) < 3 then
                                 spill(bag.new(b.drop, 1), middle(x, y, z))
                             end
@@ -2827,9 +2840,8 @@ end
 local function use_thing(p, t)
     local s = st(p)
     local at = middle(t.x, t.y, t.z)
-    if t.name == "workbench" then
-        open_menu(p, "bench")
-        sound.to(p, "bag_open", 0.3)
+    if t.name == "workbench" or t.name == "forge" or t.name == "loom" then
+        open_craft(p, t.name)
     elseif t.name == "kiln" then
         s.kiln = kiln_of(p, t)
         sound.at("build", at, 0.25, "stone")
@@ -4128,6 +4140,7 @@ arena.setup({
 })
 local function enter_arena(p, hero)
     land.forget_player(p)
+    crafting.forget(p)
     state[p] = nil
     local s = st(p)
     s.restoring, s.menu = true, "title"
@@ -4174,6 +4187,7 @@ function enter_world(p, hero, first)
         return
     end
     land.forget_player(p)
+    crafting.forget(p)
     state[p] = nil
     local s = st(p)
     s.restoring, s.menu = true, "title"

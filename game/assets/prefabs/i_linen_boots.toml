@@ -1,0 +1,34 @@
+format = 1
+model = "540f340ff7f1d5e7492b2eacd152d416"
+size = [
+    14,
+    12,
+    3,
+]
+solid = 242
+description = "linen boots with a folded cuff"
+source = "written in Clay (assets/clay/i_linen_boots.clay)"
+created = "2026-12-30T13:36:49Z"
+materials = [
+    [
+    1219,
+    154,
+],
+    [
+    1218,
+    48,
+],
+    [
+    3530,
+    40,
+],
+]
+
+[fine]
+model = "1698d1a9c58bc3ed3eac8042b51230c4"
+size = [
+    56,
+    48,
+    10,
+]
+detail = 4

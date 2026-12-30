@@ -1,0 +1,30 @@
+format = 1
+model = "da7d19756b29d23f57947214ba5228f7"
+size = [
+    6,
+    4,
+    14,
+]
+solid = 206
+description = "a stamped bar of steel"
+source = "written in Clay (assets/clay/i_steel.clay)"
+created = "2026-12-30T13:33:25Z"
+materials = [
+    [
+    1161,
+    176,
+],
+    [
+    1073,
+    30,
+],
+]
+
+[fine]
+model = "174c9f79151f486ad987973e96c1c61a"
+size = [
+    24,
+    14,
+    54,
+]
+detail = 4

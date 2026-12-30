@@ -1,0 +1,30 @@
+format = 1
+model = "ce8483ad7d6f9ed4ca22314e955ab44f"
+size = [
+    4,
+    4,
+    3,
+]
+solid = 32
+description = "weave knee"
+source = "written in Clay (assets/clay/a_weave_knee.clay)"
+created = "2026-12-30T13:37:15Z"
+materials = [
+    [
+    1224,
+    21,
+],
+    [
+    1225,
+    11,
+],
+]
+
+[fine]
+model = "46376357803bece332b99d916920dde4"
+size = [
+    16,
+    16,
+    12,
+]
+detail = 4

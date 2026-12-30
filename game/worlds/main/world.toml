@@ -157,6 +157,12 @@ chance = 0.36000001430511475
 material = "coal_ore"
 radius = 1.7999999523162842
 
+[[params.ores]]
+below_m = 60
+chance = 0.25999999046325684
+material = "copper_ore"
+radius = 1.5
+
 [[params.trees]]
 biomes = ["forest"]
 leaves = "lib_leaf"

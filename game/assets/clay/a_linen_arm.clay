@@ -1,0 +1,9 @@
+model a_linen_arm "linen shoulder"
+style painted round=0.006 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color a #e9dfc8
+color d #b4a586
+color l #5f7fd6
+color g #c8962e
+part main at=0,2,0
+  ball at=0,0,0 size=0.22,0.16,0.21 color=l
+  box at=0,-0.07,0 size=0.18,0.14,0.17 round=0.03 color=a

@@ -1,0 +1,15 @@
+format = 1
+model = "1e55b0323d6949eb9755d5b4e40951e8"
+size = [
+    16,
+    16,
+    16,
+]
+solid = 4096
+description = "Loamhold's own obsidian"
+source = "built from 1 shape(s)"
+created = "2026-12-30T13:33:21Z"
+materials = [[
+    899,
+    4096,
+]]

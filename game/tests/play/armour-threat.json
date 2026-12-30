@@ -1,0 +1,424 @@
+{
+  "description": "A foe goes for whoever struck it in metal armour, though a friend stands nearer and struck it last",
+  "world": "main",
+  "bots": [
+    "ana",
+    "ben"
+  ],
+  "steps": [
+    {
+      "ticks": 30
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "click": "t_play",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "click": "t_play",
+          "bot": "ben"
+        }
+      ]
+    },
+    {
+      "ticks": 206
+    },
+    {
+      "ticks": 2,
+      "inputs": [
+        {
+          "controls": {
+            "dev": true
+          },
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 2,
+      "inputs": [
+        {
+          "controls": {
+            "dev": false
+          },
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "click": "tab_player",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "click": "sw_1",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "click": "tab_items",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "click": "kit_2",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "click": "close",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 6,
+      "inputs": [
+        {
+          "act": "inventory",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "click": "s8",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "click": "a1",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "click": "s10",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "click": "a2",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "click": "s11",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "click": "a3",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "click": "s12",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "click": "a4",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "click": "close",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 10
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "cheat": {
+            "teleport": [
+              36.5,
+              5.1,
+              20.5
+            ]
+          }
+        },
+        {
+          "bot": "ben",
+          "cheat": {
+            "teleport": [
+              26,
+              5.1,
+              24
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 6,
+      "inputs": [
+        {
+          "bot": "ana",
+          "yaw": 90
+        },
+        {
+          "bot": "ben"
+        }
+      ]
+    },
+    {
+      "ticks": 2,
+      "inputs": [
+        {
+          "controls": {
+            "dev": true
+          },
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 2,
+      "inputs": [
+        {
+          "controls": {
+            "dev": false
+          },
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "click": "tab_creatures",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "click": "fo_1",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "click": "close",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "cheat": {
+            "teleport": [
+              36.5,
+              5.1499999999999995,
+              24.73943737405781
+            ]
+          },
+          "act": "key1"
+        },
+        {
+          "bot": "ben",
+          "cheat": {
+            "teleport": [
+              36.5,
+              5.1499999999999995,
+              27.53943737405781
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 14,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "primary",
+          "aim_at": [
+            36.5,
+            6.05,
+            26.13943737405781
+          ]
+        },
+        {
+          "bot": "ben"
+        }
+      ]
+    },
+    {
+      "ticks": 14,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "primary",
+          "aim_at": [
+            36.5,
+            6.0001,
+            26.412770707391143
+          ]
+        },
+        {
+          "bot": "ben"
+        }
+      ]
+    },
+    {
+      "ticks": 2,
+      "inputs": [
+        {
+          "bot": "ana",
+          "cheat": {
+            "teleport": [
+              36.5,
+              5.100099999999999,
+              17.974992929613357
+            ]
+          }
+        },
+        {
+          "bot": "ben"
+        }
+      ]
+    },
+    {
+      "ticks": 15,
+      "inputs": [
+        {
+          "bot": "ana"
+        },
+        {
+          "bot": "ben",
+          "toward": [
+            36.5,
+            5.0001,
+            25.68165959628002
+          ],
+          "act": "primary",
+          "aim_at": [
+            36.5,
+            6.0001,
+            25.68165959628002
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 15,
+      "inputs": [
+        {
+          "bot": "ana"
+        },
+        {
+          "bot": "ben"
+        }
+      ]
+    },
+    {
+      "ticks": 15,
+      "inputs": [
+        {
+          "bot": "ana"
+        },
+        {
+          "bot": "ben"
+        }
+      ]
+    },
+    {
+      "ticks": 15,
+      "inputs": [
+        {
+          "bot": "ana"
+        },
+        {
+          "bot": "ben"
+        }
+      ]
+    }
+  ],
+  "expect": [
+    {
+      "expect": "no_errors"
+    },
+    {
+      "expect": "event",
+      "event": "track",
+      "trigger": "drew_foe",
+      "bot": "ana"
+    }
+  ]
+}

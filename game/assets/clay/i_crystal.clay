@@ -1,0 +1,7 @@
+model i_crystal "a cut crystal"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color a #e6d8ff glow=0.2
+color b #a58ae0
+cyl at=0,0.15,0 r=0.18 height=0.3 sides=6 color=b
+cyl at=0,0.4,0 r=0.28 height=0.22 sides=6 color=a
+cyl at=0,0.56,0 r=0.16 height=0.1 sides=6 color=b

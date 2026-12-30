@@ -1,0 +1,34 @@
+format = 1
+model = "bfd072520bc74d40266be81a06115d3f"
+size = [
+    12,
+    14,
+    3,
+]
+solid = 278
+description = "a hide helmet with a crest and cheek guards"
+source = "written in Clay (assets/clay/i_bonehide_helmet.clay)"
+created = "2026-12-30T13:37:18Z"
+materials = [
+    [
+    1229,
+    184,
+],
+    [
+    2222,
+    72,
+],
+    [
+    1216,
+    22,
+],
+]
+
+[fine]
+model = "f04735d4ab89c2fd2cb15b6371a4d95f"
+size = [
+    48,
+    55,
+    12,
+]
+detail = 4

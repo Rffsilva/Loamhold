@@ -194,7 +194,11 @@ local function give(p, id, n)
     local s = host.st(p)
     while n > 0 do
         local k = math.min(n, I[id].max)
-        if bag.put(table.clone(s.inv), 1, 36, { id = id, n = 1 }) then
+        local copy = {}
+        for i, one in s.inv do
+            copy[i] = table.clone(one)
+        end
+        if bag.put(copy, 1, 36, { id = id, n = 1 }) then
             return false
         end
         host.give(p, id, k)
@@ -483,7 +487,14 @@ local KITS = {
     { "Town supplies", { { "town_center", 1 }, { "log", 64 }, { "stone", 64 }, { "gold", 64 }, { "bread", 64 } } },
     { "Class weapons", {} },
     { "Boss trophies", {} },
+    { "Stations and materials", { { "workbench", 1 }, { "forge", 1 }, { "loom", 1 }, { "kiln", 1 }, { "coal", 64 }, { "planks", 64 }, { "copper", 32 }, { "ingot", 32 }, { "carbon", 32 }, { "crystal", 32 }, { "cloth", 32 }, { "steel", 16 }, { "hide", 32 }, { "bone", 32 }, { "tar", 16 }, { "amber", 16 }, { "obsidian", 16 }, { "ice_crystal", 16 }, { "flax", 16 } } },
+    { "Cloth, leather and metal armour", {} },
 }
+for _, set in { "linen", "weave", "hide", "bonehide", "iron", "star" } do
+    for _, part in { "helmet", "plate", "legs", "boots" } do
+        table.insert(KITS[9][2], { set .. "_" .. part, 1 })
+    end
+end
 for _, id in BLOCKS do
     table.insert(KITS[4][2], { id, 64 })
 end

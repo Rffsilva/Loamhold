@@ -1,0 +1,30 @@
+format = 1
+model = "f494fd0c47efc33756af875d96a21532"
+size = [
+    9,
+    14,
+    4,
+]
+solid = 99
+description = "three splinters of ice"
+source = "written in Clay (assets/clay/i_ice_crystal.clay)"
+created = "2026-12-30T13:33:28Z"
+materials = [
+    [
+    1211,
+    61,
+],
+    [
+    1187,
+    38,
+],
+]
+
+[fine]
+model = "0c8d9241ac6dc6e44a60a6cf23fb1feb"
+size = [
+    36,
+    54,
+    15,
+]
+detail = 4

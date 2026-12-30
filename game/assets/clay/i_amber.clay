@@ -1,0 +1,6 @@
+model i_amber "a drop of amber"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color a #e8962a glow=0.2
+color b #ffd078 glow=0.3
+ball at=0,0.3,0 size=0.5,0.6,0.42 sides=7 color=a
+ball at=0.08,0.42,0.14 size=0.22,0.26,0.2 sides=5 color=b

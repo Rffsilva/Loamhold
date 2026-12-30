@@ -1,0 +1,30 @@
+format = 1
+model = "8e4d64aac32062b09898d22b0265c520"
+size = [
+    6,
+    4,
+    14,
+]
+solid = 206
+description = "a stamped bar of copper"
+source = "written in Clay (assets/clay/i_copper.clay)"
+created = "2026-12-30T13:33:24Z"
+materials = [
+    [
+    1071,
+    176,
+],
+    [
+    1069,
+    30,
+],
+]
+
+[fine]
+model = "1f97e6e60fdd65133f774caf99e61e43"
+size = [
+    24,
+    14,
+    54,
+]
+detail = 4

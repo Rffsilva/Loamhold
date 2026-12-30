@@ -1,0 +1,30 @@
+format = 1
+model = "4a982bbc16498bf03708c22db3f357eb"
+size = [
+    4,
+    4,
+    4,
+]
+solid = 24
+description = "bonehide shoulder"
+source = "written in Clay (assets/clay/a_bonehide_arm.clay)"
+created = "2026-12-30T13:37:28Z"
+materials = [
+    [
+    1229,
+    16,
+],
+    [
+    1216,
+    8,
+],
+]
+
+[fine]
+model = "7cf9937512c0567ab020d61b60c665de"
+size = [
+    14,
+    14,
+    14,
+]
+detail = 4

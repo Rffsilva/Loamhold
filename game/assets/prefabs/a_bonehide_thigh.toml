@@ -1,0 +1,30 @@
+format = 1
+model = "06c927d3e2a7e37141c29da7fb0a98ca"
+size = [
+    4,
+    5,
+    4,
+]
+solid = 68
+description = "bonehide thigh plate"
+source = "written in Clay (assets/clay/a_bonehide_thigh.clay)"
+created = "2026-12-30T13:37:29Z"
+materials = [
+    [
+    1229,
+    54,
+],
+    [
+    2222,
+    14,
+],
+]
+
+[fine]
+model = "ec59f37b05c73b408a82397cdd468413"
+size = [
+    16,
+    20,
+    14,
+]
+detail = 4

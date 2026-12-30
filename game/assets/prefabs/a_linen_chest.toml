@@ -1,0 +1,30 @@
+format = 1
+model = "6f1e1e29fadf27ad3f8f2d552b5a06aa"
+size = [
+    6,
+    6,
+    8,
+]
+solid = 214
+description = "linen breastplate"
+source = "written in Clay (assets/clay/a_linen_chest.clay)"
+created = "2026-12-30T13:36:52Z"
+materials = [
+    [
+    1219,
+    200,
+],
+    [
+    1218,
+    14,
+],
+]
+
+[fine]
+model = "1fa3b0767f45a00cdf17a9ba5ecbc9b1"
+size = [
+    22,
+    23,
+    32,
+]
+detail = 4
