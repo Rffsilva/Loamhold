@@ -378,7 +378,7 @@ local function in_front(p, n, away)
     local list = {}
     for i = 1, n do
         local side = (i - (n + 1) / 2) * 1.8
-        local far = (away or 5.5) + (if n > 1 then 3 * game.random() else 0) -- not all in one another
+        local far = (away or 5.5) + (if away then 0 elseif n == 1 then 1.8 else 3 * game.random()) -- one alone always at the same spot, more not all in one another
         local x, z = e.pos.x + f.x * far - f.z * side, e.pos.z + f.z * far + f.x * side
         local y = host.ground(x, z)
         if not y or math.abs(y - e.pos.y) > 6 then
