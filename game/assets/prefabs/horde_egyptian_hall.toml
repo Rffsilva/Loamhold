@@ -1,0 +1,45 @@
+format = 1
+model = "c98f19859ce62695d078a30ba3654b09"
+size = [
+    46,
+    100,
+    112,
+]
+solid = 229040
+description = "the hall of a stronghold of the egyptian dead"
+source = "built from 34 shape(s)"
+created = "2026-12-30T14:21:44Z"
+materials = [
+    [
+    2008,
+    171776,
+],
+    [
+    2005,
+    36352,
+],
+    [
+    2006,
+    11200,
+],
+    [
+    2007,
+    3456,
+],
+    [
+    266,
+    3200,
+],
+    [
+    263,
+    2272,
+],
+    [
+    273,
+    624,
+],
+    [
+    302,
+    160,
+],
+]

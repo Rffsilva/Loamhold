@@ -57,6 +57,7 @@ local guide = require("guide")
 local foes = require("foes")
 local shade = require("shade")
 local void = require("void")
+local horde = require("horde")
 local tales = require("tales")
 local map = require("map")
 local crafting = require("crafting")
@@ -1601,6 +1602,7 @@ game.every(1, function()
         return
     elseif arena.on() then
         game.ui_set(nil, "clock", "Fighting simulator")
+        game.ui_set(nil, "threat", nil)
         for _, q in kit.players() do
             if worlds.inside(q.id) then
                 game.ui_set(q.id, "where", arena.line(q.id))
@@ -1613,14 +1615,17 @@ game.every(1, function()
         day += 1
         fade_night_things()
         void.dawn()
+        horde.dawn()
         events.dawn()
         kit.message(nil, "Dawn of day " .. day .. ".", 4)
     elseif night and not was_night and not first_clock then
-        kit.message(nil, if worlds.hard().calm then "Night falls." else "Night falls. The void may open a gate, but never near a lantern.", 5)
+        kit.message(nil, if worlds.hard().calm then "Night falls." else "Night falls. The dead walk, and the void may open a gate.", 5)
         raid.nightfall()
+        horde.nightfall()
     elseif part == "Midday" and was_part ~= "Midday" and not first_clock then
         events.midday()
     elseif part == "Dusk" and was_part ~= "Dusk" and not first_clock then
+        horde.dusk()
         raid.dusk((20 - game.time_of_day()) * DAY_MINUTES * 60 / 24)
     end
     was_part = part
@@ -1647,6 +1652,24 @@ game.every(1, function()
         if gate then
             text = (if tearing then "The air is tearing " elseif gate.rift then "Old rift " else "Void gate ") .. (heading(q.pos, gate.pos) or "right here") .. "   " .. text
         end
+        local here = horde.here(q.pos)
+        game.ui_set(q.id, "threat", if here then string.upper(string.sub(here.land, 1, 1)) .. string.sub(here.land, 2) .. ": " .. string.lower(here.word) .. (if town.lit(q.pos.x, q.pos.z) then ", safe behind lit walls" else "") else nil)
+        if here then
+            game.ui_set(q.id, "threat_n", here.threat)
+            game.ui_set(q.id, "threat_c", here.color)
+            if s and s.land ~= here.land then -- (told on the way into another land, not at its edge again and again)
+                s.land_for = if s.land_new == here.land then (s.land_for or 0) + 1 else 0
+                s.land_new = here.land
+                if s.land_for >= 3 then
+                    s.land = here.land
+                    kit.message(q.id, "The " .. here.land .. ". Threat: " .. string.lower(here.word) .. ". " .. here.about, 6)
+                end
+            end
+        end
+        local camp = horde.near(q.pos, 130)
+        if camp then
+            text = horde.NAMES[camp.size] .. " " .. (heading(q.pos, camp) or "right here") .. "   " .. text
+        end
         local oaths = hall and not saves.data(q.id, "oath") and heading(q.pos, hall.pos)
         if oaths then
             text ..= "   Hall of Oaths " .. oaths
@@ -1670,9 +1693,9 @@ game.every(1, function()
         if to_dead then
             text ..= "   " .. dead.name .. " " .. to_dead
         end
-        local here, how_many = zombies.report(q.pos)
-        if here and how_many then
-            text = here.name .. ": " .. how_many.nests .. (if how_many.nests == 1 then " nest" else " nests") .. " left, " .. how_many.near .. " dead about"
+        local city_here, how_many = zombies.report(q.pos)
+        if city_here and how_many then
+            text = city_here.name .. ": " .. how_many.nests .. (if how_many.nests == 1 then " nest" else " nests") .. " left, " .. how_many.near .. " dead about"
         end
         local mine = town.of(q.id)
         local way = mine and mine.builds[1] and heading(q.pos, town.middle_of(mine.builds[1]))
@@ -2241,7 +2264,7 @@ do
                 end
             end
         end
-        return not city.at(at.x, at.z, 15) and not town.building_at(at.x, at.z)
+        return not city.at(at.x, at.z, 15) and not town.building_at(at.x, at.z) and not town.lit(at.x, at.z)
     end
     void.setup({
         playing = function(p)
@@ -4022,6 +4045,9 @@ map.setup({
                 add({ x = c.at[1], z = c.at[2] }, "skull", "#C9D8B0", c.name)
             end
         end
+        for _, c in horde.camps do
+            add(c, "campfire", "#A6E36A", horde.NAMES[c.size])
+        end
         for _, t in town.towns do
             if t.builds[1] then
                 add(town.middle_of(t.builds[1]), "castle-turret", "#F2C75C", town.title(t))
@@ -4201,6 +4227,22 @@ volcano.setup({
         return suit ~= nil and suit.id == "emberpaw" or it ~= nil and it.id == "palm_fan"
     end,
 })
+-- What one of the dead leaves behind.
+local function dead_fell(p, kind, pos, n)
+    trees.fell(pos, n, p)
+    local at = { x = pos.x, y = pos.y + 0.5, z = pos.z }
+    local r = game.random()
+    if kind == "brute" then
+        spill(bag.new("raw_iron", game.random(2, 4)), at)
+        spill(bag.new("gold", 2), at)
+    elseif r < 0.12 then
+        spill(bag.new("gold", 1), at)
+    elseif r < 0.24 then
+        spill(bag.new("gloom", 1), at)
+    elseif r < 0.3 then
+        spill(bag.new("coal", 2), at)
+    end
+end
 zombies.setup({
     note = function(p, text, seconds)
         hint(p, text, seconds)
@@ -4210,21 +4252,7 @@ zombies.setup({
         land.remove(nil, x, y, z)
         sound.at("rock_break", { x = x + 0.5, y = y + 0.5, z = z + 0.5 }, 0.2)
     end,
-    fell = function(p, kind, pos, n)
-        trees.fell(pos, n, p)
-        local at = { x = pos.x, y = pos.y + 0.5, z = pos.z }
-        local r = game.random()
-        if kind == "brute" then
-            spill(bag.new("raw_iron", game.random(2, 4)), at)
-            spill(bag.new("gold", 2), at)
-        elseif r < 0.12 then
-            spill(bag.new("gold", 1), at)
-        elseif r < 0.24 then
-            spill(bag.new("gloom", 1), at)
-        elseif r < 0.3 then
-            spill(bag.new("coal", 2), at)
-        end
-    end,
+    fell = dead_fell,
     freed = function(p, c)
         local key = "city_" .. c.id
         guide.did(p, "oath_city")
@@ -4289,6 +4317,51 @@ explorer.setup({
             end
         end
         return list
+    end,
+})
+horde.setup({
+    day_seconds = DAY_MINUTES * 60,
+    playing = function(p)
+        local s = state[p]
+        return s ~= nil and worlds.inside(p) and not s.restoring and s.menu ~= "title" and not title.is_open(p)
+    end,
+    start = function()
+        local w = worlds.current()
+        return w and { x = w.at.start[1], z = w.at.start[2] }
+    end,
+    -- Nothing else stands or is meant to stand there, and nobody lives there.
+    free = function(x, z)
+        if bosses.near_lair(x, z, 14) or city.at(x, z, 24) or volcano.near_pagoda(x, z, 20) or (hall and math.abs(x - hall.pos.x) < 30 and math.abs(z - hall.pos.z) < 30) then
+            return false
+        end
+        for _, ruin in ruins do
+            if math.abs(x - ruin.pos.x) < 20 and math.abs(z - ruin.pos.z) < 20 then
+                return false
+            end
+        end
+        for _, q in kit.players() do
+            local home = worlds.inside(q.id) and home_of(q.id)
+            if home and math.abs(x - home.x) < 60 and math.abs(z - home.z) < 60 then
+                return false
+            end
+        end
+        return true
+    end,
+    fell = dead_fell,
+    cleared = function(c, by, word)
+        local at = { x = c.x, y = c.y + 0.6, z = c.z }
+        spill(bag.new("gold", 2 + 2 * c.size), at)
+        spill(bag.new("raw_iron", 1 + c.size), at)
+        if c.size >= 4 then
+            spill(bag.new("starstone", c.size - 3), at)
+        end
+        for _, q in kit.players() do
+            if state[q.id] and (q.id == by or kit.dist(q.pos, c) < 40) then
+                trees.did(q.id, "fighter", "foes", 0, 40 * c.size, at)
+                kit.message(q.id, "The " .. string.lower(horde.NAMES[c.size]) .. " is no more. Threat in the " .. c.land .. ": " .. string.lower(word), 6)
+                sound.to(q.id, "jingle_win", 0.4)
+            end
+        end
     end,
 })
 horses.setup({
@@ -4597,6 +4670,11 @@ function enter_world(p, hero, first)
     local function folk(breathe)
         town.wake(p, breathe)
     end
+    local function dead()
+        if first then
+            horde.enter(worlds.key(), worlds.hard().calm, saves.data(p, "horde"))
+        end
+    end
     local function charts(breathe)
         map.enter(p, breathe)
         explorer.enter(p)
@@ -4651,7 +4729,7 @@ function enter_world(p, hero, first)
     end
     steps.run(function()
         return state[p] == s -- (else they are gone again)
-    end, { ready, stand, kit_in_bag, land_there, towns_lined, towns_there, blocks_there, charts, find_room, finish, folk, company, dress })
+    end, { ready, stand, kit_in_bag, land_there, towns_lined, towns_there, blocks_there, charts, find_room, finish, folk, dead, company, dress })
 end
 
 function save(p)
@@ -4683,6 +4761,10 @@ function save(p)
     saves.set_data(p, "day", day)
     saves.set_data(p, "hour", math.floor((game.time_of_day() or 7) * 100) / 100)
     town.save(p)
+    local camps = horde.text()
+    if camps then
+        saves.set_data(p, "horde", camps)
+    end
     saves.keep_log(p)
     if e and not health.is_dead(p) then
         local at = overview.from(p) or e.pos
@@ -4772,6 +4854,7 @@ function clear_world()
     void.clear()
     pets.clear()
     raid.clear()
+    horde.clear()
     bosses.clear()
     city.clear()
     volcano.clear()

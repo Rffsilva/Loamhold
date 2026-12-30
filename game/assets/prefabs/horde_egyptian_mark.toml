@@ -1,0 +1,38 @@
+format = 1
+model = "6d8892f41d4ee5c2152e42398eb7420f"
+size = [
+    16,
+    51,
+    16,
+]
+solid = 5788
+description = "what the egyptian dead set up at the edge of a camp"
+source = "built from 18 shape(s)"
+created = "2026-12-30T14:21:43Z"
+materials = [
+    [
+    2008,
+    3872,
+],
+    [
+    2006,
+    1536,
+],
+    [
+    2007,
+    212,
+],
+    [
+    302,
+    168,
+],
+]
+
+[fine]
+model = "14ac8dccadb758fd0c0acd03dd9f4372"
+size = [
+    32,
+    102,
+    32,
+]
+detail = 2

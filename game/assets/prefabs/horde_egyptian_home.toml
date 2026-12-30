@@ -1,0 +1,42 @@
+format = 1
+model = "67a69495ec7fd131476713cf2e89fef6"
+size = [
+    61,
+    33,
+    51,
+]
+solid = 73307
+description = "a home in a camp of the egyptian dead"
+source = "built from 11 shape(s)"
+created = "2026-12-30T14:21:43Z"
+materials = [
+    [
+    2005,
+    64492,
+],
+    [
+    2006,
+    5841,
+],
+    [
+    266,
+    1690,
+],
+    [
+    1054,
+    963,
+],
+    [
+    263,
+    321,
+],
+]
+
+[fine]
+model = "9f4f7e92b8f1edb9c7026600d71bfbb2"
+size = [
+    122,
+    66,
+    102,
+]
+detail = 2

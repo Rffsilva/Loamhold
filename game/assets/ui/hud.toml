@@ -511,6 +511,32 @@ color = "#E8E4D8"
 max = "100"
 
 [[elements]]
+id = "thr"
+kind = "text"
+anchor = "top_right"
+offset = [-24.0, 80.0]
+size = [460.0, 28.0]
+text = "{threat}"
+font = 22.0
+align = "right"
+color = "{threat_c}"
+max = "100"
+show_if = "threat"
+
+[[elements]]
+id = "thb"
+kind = "bar"
+anchor = "top_right"
+offset = [-24.0, 112.0]
+size = [180.0, 9.0]
+font = 32.0
+color = "{threat_c}"
+background = "#14141AB0"
+value = "threat_n"
+max = "100"
+show_if = "threat"
+
+[[elements]]
 id = "qt"
 kind = "text"
 anchor = "top_left"
@@ -864,6 +890,9 @@ suit_1 = "F: spring, 3 more in the air"
 suit_2 = "Hold F at a wall: cling"
 suit_3 = "R in the air: belly flop"
 where = "Home 45 m NE"
+threat = "Plains: uneasy"
+threat_n = 32
+threat_c = "#F2D06B"
 xp = 40
 
 [preview.k1]

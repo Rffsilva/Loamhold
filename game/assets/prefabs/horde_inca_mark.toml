@@ -1,0 +1,38 @@
+format = 1
+model = "bb13f2dd9fb3dff0568cfdb9e93ce6d7"
+size = [
+    16,
+    45,
+    29,
+]
+solid = 4514
+description = "what the inca dead set up at the edge of a camp"
+source = "built from 23 shape(s)"
+created = "2026-12-30T14:22:00Z"
+materials = [
+    [
+    269,
+    2176,
+],
+    [
+    302,
+    1440,
+],
+    [
+    268,
+    546,
+],
+    [
+    2003,
+    352,
+],
+]
+
+[fine]
+model = "f943bb19ba16fd49a672db624da83379"
+size = [
+    32,
+    90,
+    58,
+]
+detail = 2

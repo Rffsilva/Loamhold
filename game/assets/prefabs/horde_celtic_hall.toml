@@ -1,0 +1,45 @@
+format = 1
+model = "2be4c6d9ad6c57071a2528da240e30fa"
+size = [
+    112,
+    88,
+    112,
+]
+solid = 435862
+description = "the hall of a stronghold of the celtic dead"
+source = "built from 34 shape(s)"
+created = "2026-12-30T14:21:59Z"
+materials = [
+    [
+    1058,
+    194100,
+],
+    [
+    1164,
+    128520,
+],
+    [
+    268,
+    54864,
+],
+    [
+    1057,
+    44992,
+],
+    [
+    266,
+    7392,
+],
+    [
+    1995,
+    4464,
+],
+    [
+    277,
+    1514,
+],
+    [
+    2097,
+    16,
+],
+]

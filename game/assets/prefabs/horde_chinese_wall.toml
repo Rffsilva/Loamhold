@@ -1,0 +1,38 @@
+format = 1
+model = "a049892d3f2d4199bffdc904aa36829e"
+size = [
+    16,
+    34,
+    64,
+]
+solid = 23136
+description = "four metres of wall round an outpost of the chinese dead"
+source = "built from 7 shape(s)"
+created = "2026-12-30T14:21:45Z"
+materials = [
+    [
+    275,
+    7680,
+],
+    [
+    269,
+    7168,
+],
+    [
+    2001,
+    4608,
+],
+    [
+    263,
+    3680,
+],
+]
+
+[fine]
+model = "20173e0777fe9da6c5c9dc0a58ceefa3"
+size = [
+    32,
+    67,
+    128,
+]
+detail = 2

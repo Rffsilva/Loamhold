@@ -294,6 +294,25 @@ guessing; crafting is a loop of its own, not tied to the town's ages; one refini
 - The colours are shared with the after-images; the whole of it uses no material of its own. Kinds in
   `combat.FIXED` (nest, gate) are never thrown or pulled.
 
+## The dead and lit walls: the rules
+
+`horde.luau` has the forces of the dead, `town.luau` ("what lit walls enclose") the light.
+
+- **Only walls keep them out**: no torches or lanterns that do it (Ricardo: else you plant them all over the land). `T.look_light` floods from outside;
+  what stays dry inside done walls, gates, buildings and water is lit. `T.lit(x, z)` is what everything asks. Set `t.relight = game.time()`
+  when something that may close or open a ring changes. Walls worn below `T.overrun` count as a gap (looked at every second).
+- Every step of the dead asks `w.shun` (walk.luau) so no way leads through lit land; whoever is caught in it leaves or crumbles (`burning`).
+  `walk.luau` keeps its own values in the same table (`k, way, to, at, near, speed...`): give yours other names.
+- **They are never gone for good**: `H.threat(land)` has a floor, and camps come back. **No town is ever lost**: `T.gnaw` stops at 20%, `T.dead_unseen`
+  takes no goods, leaves three villagers and does nothing to a town in a closed ring.
+- The threat (5 to 100, one for each `game.biome`) rises every dawn (`H.day`) unless enough fell there, and falls for a cleared camp. It says how big camps get
+  (`most_size`: 1-2 a camp, 3-4 an outpost, 5 a stronghold) and how many there are around a place (`allowed`). `H.here(pos)` is what the screen shows.
+- A stronghold raids on some nights, settled at dawn (`c.raids`). Never the void and the dead in one night: raid.luau asks `horde.raiding(t)`, `H.nightfall` looks at `t.raid`.
+- The void only wants towns from the Town age on (`T.envied`): too big and the void comes, too small and the dead take the land.
+- How a land's dead look: `H.LOOK[biome]` (rigs) and `H.STYLE[biome]` (home, mark, wall, high, hall), made by `sources/horde/build.py`.
+- To try it: developer menu, World: "Lit walls round the town", "Camp of the dead" (again: it grows), "Threat of this land +20", "The dead come tonight".
+- At most 16 lights show at once: only the lamps nearest to players light the ground, after dark.
+
 ## The story: pages
 
 - `scripts/tales.luau` holds ten pages of an old diary; `assets/ui/pages.glass` shows them (Esc, then Pages). Each
