@@ -23,7 +23,7 @@ climate = [
     0.15000000596046448,
     0.0,
 ]
-height_offset_m = 15.0
+height_offset_m = 14.4
 height_scale = 0.05
 name = "plains"
 rock = "rock"
