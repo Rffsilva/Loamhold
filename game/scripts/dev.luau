@@ -28,6 +28,7 @@ local zombies = require("zombies")
 local void = require("void")
 local pets = require("pets")
 local horde = require("horde")
+local merchants = require("merchants")
 
 local M = {}
 
@@ -529,7 +530,7 @@ local KITS = {
     { "Iron", { { "iron_pick", 1 }, { "iron_axe", 1 }, { "iron_shovel", 1 }, { "iron_sword", 1 }, { "iron_helmet", 1 }, { "iron_plate", 1 }, { "iron_legs", 1 }, { "iron_boots", 1 }, { "bow", 1 }, { "arrow", 64 }, { "cooked_meat", 16 } } },
     { "Starstone", { { "star_pick", 1 }, { "star_axe", 1 }, { "star_shovel", 1 }, { "star_sword", 1 }, { "star_helmet", 1 }, { "star_plate", 1 }, { "star_legs", 1 }, { "star_boots", 1 }, { "tonic", 16 }, { "maul", 1 }, { "breach_charge", 16 } } },
     { "Builder's blocks", {} },
-    { "Town supplies", { { "town_center", 1 }, { "log", 64 }, { "stone", 64 }, { "gold", 64 }, { "bread", 64 } } },
+    { "Town supplies", { { "town_center", 1 }, { "log", 64 }, { "stone", 64 }, { "gold", 64 }, { "gold_bar", 16 }, { "bread", 64 } } },
     { "Class weapons", {} },
     { "Boss trophies", {} },
     { "Stations and materials", { { "workbench", 1 }, { "forge", 1 }, { "loom", 1 }, { "kiln", 1 }, { "coal", 64 }, { "planks", 64 }, { "copper", 32 }, { "ingot", 32 }, { "carbon", 32 }, { "crystal", 32 }, { "cloth", 32 }, { "steel", 16 }, { "hide", 32 }, { "bone", 32 }, { "tar", 16 }, { "amber", 16 }, { "obsidian", 16 }, { "ice_crystal", 16 }, { "flax", 16 } } },
@@ -930,6 +931,16 @@ local LISTS = {
                     c.raids = c.size == horde.BIGGEST
                 end
                 note(p, horde.siege(t, math.max(4, horde.strength(t))) .. " of the dead are on their way to the town.")
+            end },
+            { name = "A wandering merchant", run = function(p) -- to the town, when close to one, else beside you
+                local t = town.of(p)
+                local c = t and t.builds[1] and town.middle_of(t.builds[1])
+                if c and kit.dist(c, game.entity(p).pos) < 60 then
+                    merchants.visit(t, "dev" .. math.floor(game.time())).always = true
+                    note(p, "A merchant is on the way to your town.")
+                else
+                    note(p, if merchants.beside(p) then "A merchant stands beside you." else "No room for one here.")
+                end
             end },
         }
     end,

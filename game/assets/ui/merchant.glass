@@ -1,0 +1,30 @@
+glass merchant "A wandering merchant: a few goods from other lands, for gold nuggets."
+look loam
+menu
+preview mc_have="23 nuggets"
+preview mc_note="Not enough gold. The dead and the creatures of the void carry some"
+preview mc_list=[{"slot":{"icon":"i_amber","count":4},"name":"4 amber","from":"From the forest","tip":"From old stumps in the forest. Glows in a lamp, or becomes carbon in a kiln","cost":"4 nuggets","left":"3 left","off":false},{"slot":{"icon":"i_sulfur","count":4},"name":"4 sulfur","from":"From the volcano","tip":"Yellow crust from the volcano. Every explosive needs it: blast kegs, breach charges and fireworks","cost":"6 nuggets","left":"2 left","off":false},{"slot":{"icon":"i_fire_cloth","count":1},"name":"1 fire-washed cloth","from":"From the volcano","tip":"From the shrines of the volcano. Fire does not burn it: it only makes it clean","cost":"12 nuggets","left":"1 left","off":true},{"slot":{"icon":"i_dates","count":5},"name":"5 dates","from":"From the desert","tip":"From the desert. In a town's warehouse: soldiers hit harder.","cost":"4 nuggets","left":"2 left","off":false},{"slot":{"icon":"i_tea","count":5},"name":"5 tea","from":"From the mountains","tip":"From the mountains. In a town's warehouse: villagers build faster.","cost":"Sold out","left":"","off":true}]
+
+veil fill=deep/60
+panel at=center w=1160 gap=12
+  row along=apart w=full across=middle
+    heading "Wandering merchant"
+    button close "Back" icon=arrow-left .quiet key="Esc" w=290
+  row along=apart w=full across=middle
+    small "What other lands have, and only so much of it. Tomorrow they are somewhere else."
+    row gap=10 across=middle
+      text "{mc_have}" size=24 color=accent
+  rule
+  grid cols=1 gap=10 w=full
+    button buy each=mc_list off=it.off min_h=84 .quiet say="{it.name} for {it.cost}"
+      row gap=18 w=full across=middle
+        slot value=it.slot w=62 h=62
+        col gap=2 grow=1
+          row gap=14 across=middle
+            text "{it.name}" size=24
+            small "{it.from}" color=accent
+          small "{it.tip}"
+        col gap=2 across=end w=150
+          text "{it.cost}" size=22 color=accent
+          small "{it.left}"
+  small "{mc_note}" color=bad if=mc_note

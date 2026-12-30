@@ -728,7 +728,7 @@ local function pick_all(v, fn)
     return out
 end
 
-local WORKING = { food = "farming", wood = "cutting wood", stone = "cutting stone", coal = "digging coal", jam = "making jam", coffee = "picking coffee", tea = "picking tea", dates = "picking dates", fish = "smoking fish", fireworks = "making fireworks", gold = "digging for gold", flour = "grinding flour", planks = "sawing planks", bread = "baking bread", tools = "forging tools" }
+local WORKING = { food = "farming", wood = "cutting wood", stone = "cutting stone", coal = "digging coal", jam = "making jam", coffee = "picking coffee", tea = "picking tea", dates = "picking dates", fish = "smoking fish", fireworks = "making fireworks", gold = "digging for gold", iron = "digging iron", flour = "grinding flour", planks = "sawing planks", bread = "baking bread", tools = "forging tools" }
 local DOING = { idle = "waiting", move = "walking", build = "building", attack = "fighting", follow = "guarding you" }
 
 local function doing(u)
@@ -760,7 +760,7 @@ local function actions(v)
                 continue
             end
             local shut = (u.age or 1) > t.age
-            table.insert(out, { do_ = "train", arg = kind, icon = u.icon, tip = "Hire a " .. string.lower(u.name) .. "\n" .. town.cost_text(u.cost) .. (if shut then "\nOpens in the " .. town.AGES[u.age].name .. " age" elseif u.cost.iron then "\nPlayers bring the iron" .. (if u.cost.starstone then " and the starstone" else "") .. ": put it in a warehouse" else "") .. (if u.cost.horses and not shut then "\nGive a wild horse wheat and lead it here. Two have foals" else ""), dim = shut or not b.done or not town.can_pay(t, u.cost) })
+            table.insert(out, { do_ = "train", arg = kind, icon = u.icon, tip = "Hire a " .. string.lower(u.name) .. "\n" .. town.cost_text(u.cost) .. (if shut then "\nOpens in the " .. town.AGES[u.age].name .. " age" elseif u.cost.iron then "\nIron comes from an iron mine, or players put it in a warehouse" .. (if u.cost.starstone then ". Players bring the starstone" else "") else "") .. (if u.cost.horses and not shut then "\nGive a wild horse wheat and lead it here. Two have foals" else ""), dim = shut or not b.done or not town.can_pay(t, u.cost) })
         end
         if b.kind == "center" then
             local a = town.next_age(t)
@@ -883,12 +883,12 @@ local function next_step(t)
         return "A mill grinds wheat into flour: the next age needs it"
     elseif t.age >= 2 and not have.quarry then
         return "A quarry brings in stone by itself: you need it for walls, upgrades and the next age"
-    elseif t.age >= 2 and not have.goldmine then
-        return "Gold comes from gold mines. They stand on gold rocks: choose the mine to see where some are"
     elseif t.age >= 3 and not have.bakery then
         return "A bakery makes bread of flour: war villagers and the City age need it"
+    elseif t.age >= 3 and not have.ironmine then
+        return "An iron mine digs iron: for the City age, for soldiers in armour, and for players at the market"
     elseif t.age >= 4 and not have.smithy then
-        return "A smithy makes tools: for level 3, and iron at the market"
+        return "A smithy makes tools: for level 3 of every building"
     elseif t.age >= 2 and not have.barracks and not have.range then
         return "The dead come at night: build an archery range"
     elseif t.age >= 3 and town.special(t) and not have[town.special(t)] then
@@ -998,9 +998,9 @@ function O.show(v)
         made = made or (table.find(town.MADE, k) ~= nil and t.stock[k] >= 1)
     end
     for _, k in town.KINDS do
-        if town.TREATS[k] or table.find(town.BROUGHT, k) then
+        if town.TREATS[k] or k == "iron" or table.find(town.BROUGHT, k) then
             if t.stock[k] >= 1 then
-                table.insert(treats, (if town.TREATS[k] then town.TREATS[k].name else string.upper(string.sub(k, 1, 1)) .. string.sub(k, 2)) .. " " .. math.floor(t.stock[k]))
+                table.insert(treats, (if town.TREATS[k] then town.TREATS[k].name else string.upper(string.sub(k, 1, 1)) .. string.sub(k, 2)) .. " " .. math.floor(t.stock[k]) .. (if k == "iron" and (income[k] or 0) > 0 then " (+" .. income[k] .. "/min)" else ""))
             end
             continue
         end

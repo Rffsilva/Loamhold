@@ -29,6 +29,7 @@ M.ORDER = {
     "cinnabar", "red_planks", "palm_fan", "fireworks",
     "detector", "field_map",
     "sulfur", "tea_leaves", "tea_seeds", "rock_tea", "fire_cloth",
+    "gold_bar",
 }
 
 local I = {}
@@ -110,7 +111,8 @@ item("pie", "Harvest pie", "From a city's market: a whole meal. Hold right click
 item("tonic", "Glow tonic", "Hold right click to drink: heals you", { heals = 80, food = 0, max = 16 })
 item("bow", "Bow", "Hold left click to draw, let go to shoot", { max = 1, uses = 240, damage = 5 })
 item("town_center", "Town center", "Right click on open ground to found a town, one in each kind of land.\nInside, press E at the map table to run it from above", { max = 1 })
-item("gold", "Gold nugget", "Towns pay for their special buildings with it")
+item("gold", "Gold nugget", "What wandering merchants take for their goods.\nThe dead and the creatures of the void carry them")
+item("gold_bar", "Gold", "Rare: from deep veins, most of them in the mountains, and from dungeons.\nBreaks into five nuggets by hand", { max = 16 })
 item("jam", "Jam", "From the plains. In a town's warehouse: villagers carry more.\nHold right click to eat", { food = 15 })
 item("coffee", "Coffee", "From the forest. In a town's warehouse: villagers work faster.\nHold right click to drink", { food = 5 })
 item("tea", "Tea", "From the mountains. In a town's warehouse: villagers build faster.\nHold right click to drink", { food = 5 })
@@ -277,7 +279,7 @@ M.BLOCKS = {
     { "crop1", model = "b_crop1", hard = 0.05 }, { "crop2", model = "b_crop2", hard = 0.05 },
     { "crop3", model = "b_crop3", hard = 0.05 }, { "crop4", model = "b_crop4", hard = 0.05 },
     { "bush", model = "b_bush", hard = 0.5 },
-    { "gold_ore", fill = "gold_ore", hard = 3.4, tool = "pick", tier = 1, drop = "gold", xp = 6 },
+    { "gold_ore", fill = "gold_ore", hard = 3.4, tool = "pick", tier = 1, drop = "gold_bar", xp = 15 },
     { "house_map", model = "b_house_map", hard = 1.6, tool = "axe", use = true, faces = true },
     { "copper_ore", fill = "copper_ore", hard = 3.4, tool = "pick", tier = 1, drop = "raw_copper", xp = 6 },
     -- what only one kind of land has (nodes.luau)
@@ -344,7 +346,7 @@ end
 -- and what its maker needs to have earned in the crafter's tree.
 local L = { p = "planks", s = "stone", o = "log", t = "stick", c = "coal", i = "ingot", m = "starstone", h = "hide", w = "wool", g = "glowshard",
     f = "feather", d = "gloom", a = "sand", e = "wheat", b = "berries",
-    v = "wood_mace", k = "copper", l = "flax", r = "amber", n = "obsidian", q = "tar", j = "ice_crystal", u = "cinnabar", y = "sulfur" }
+    v = "wood_mace", k = "copper", l = "flax", r = "amber", n = "obsidian", q = "tar", j = "ice_crystal", u = "cinnabar", y = "sulfur", G = "gold_bar" }
 M.RECIPES = {}
 local function recipe(out, n, ...)
     local rows, cost, cells, wide = { ... }, {}, {}, 0
@@ -369,6 +371,7 @@ recipe("workbench", 1, "pp", "pp")
 recipe("lantern", 4, "c", "t")
 recipe("stone_brick", 4, "ss", "ss")
 recipe("tonic", 1, "gb")
+recipe("gold", 5, "G")
 for _, set in { { "wood", "p" }, { "stone", "s" } } do
     local n, x = set[1], set[2]
     recipe(n .. "_pick", 1, x .. x .. x, " t ", " t ")
@@ -453,7 +456,7 @@ end
 -- A recipe is in the book once the rarest thing it takes was found. From common to rare; what is
 -- not here (a piece made better) never counts. Finding raw copper shows what the bar makes too.
 local RARE = { "planks", "stick", "log", "sand", "stone", "wheat", "berries", "coal", "wool", "feather", "flax", "cloth", "hide", "carbon",
-    "raw_copper", "copper", "raw_iron", "ingot", "bone", "amber", "tar", "ice_crystal", "obsidian", "cinnabar", "crystal", "glowshard", "gloom", "sulfur", "steel", "starstone", "loam_core" }
+    "raw_copper", "copper", "raw_iron", "ingot", "bone", "amber", "tar", "ice_crystal", "obsidian", "cinnabar", "crystal", "glowshard", "gloom", "sulfur", "gold_bar", "steel", "starstone", "loam_core" }
 M.LEADS = {
     log = { "planks", "stick" }, planks = { "stick" }, flax = { "cloth" }, wool = { "cloth" }, raw_copper = { "copper" }, raw_iron = { "ingot" },
     tar = { "carbon" }, amber = { "carbon" }, ice_crystal = { "crystal" }, obsidian = { "crystal" }, cinnabar = { "crystal" }, glowshard = { "crystal" },

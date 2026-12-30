@@ -1,0 +1,20 @@
+model i_t_ironmine "a pick before a rock with rust in it, and bars of iron"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color bark #6a4526
+color black #14161a
+color ironl #6e7680
+color steel #c4ccd4
+color rust #c67050
+color rustd #a8583c
+color rock #8d959b
+box at=-0.12,0.32,0 size=0.36,0.64,0.86 color=rock
+box at=-0.12,0.7,-0.05 size=0.3,0.14,0.5 color=rock
+box at=0.07,0.2,0.14 size=0.06,0.4,0.36 color=black
+box at=0.1,0.22,0.35 size=0.08,0.44,0.08 color=bark
+box at=0.1,0.22,-0.07 size=0.08,0.44,0.08 color=bark
+box at=0.1,0.45,0.14 size=0.08,0.08,0.54 color=bark
+box at=0.08,0.6,0.1 size=0.06,0.1,0.2 color=rust
+box at=0.08,0.34,-0.3 size=0.06,0.16,0.14 color=rust
+box at=0.08,0.56,-0.26 size=0.06,0.08,0.16 color=rustd
+box base at=0.26,0,-0.26 size=0.22,0.12,0.34 color=ironl
+box base at=0.26,0.12,-0.26 size=0.16,0.1,0.28 color=steel

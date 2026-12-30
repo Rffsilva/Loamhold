@@ -62,6 +62,7 @@ local tales = require("tales")
 local map = require("map")
 local crafting = require("crafting")
 local explorer = require("explorer")
+local merchants = require("merchants")
 local I, B = items.I, items.B
 
 game.set_digging(false) -- the engine's fine-voxel digging is replaced by blocks
@@ -498,7 +499,7 @@ game.on("tick", function(dt)
                     end
                     if not rest or rest.n < before then
                         feel.picked(q.id, I[item].label, before - (if rest then rest.n else 0))
-                        sound.to(q.id, if item == "glowshard" or item == "gold" or item == "starstone" then "gem_pickup" else "pickup", 0.3)
+                        sound.to(q.id, if item == "glowshard" or item == "gold" or item == "gold_bar" or item == "starstone" then "gem_pickup" else "pickup", 0.3)
                         s.dirty = true
                         refresh(q.id)
                         flag(q.id, "got_" .. item)
@@ -1102,6 +1103,7 @@ local function close_menu(p)
     if s.menu == "map" then
         map.close(p)
     end
+    merchants.closed(p)
     if s.menu == "chest" then
         sound.at("chest_shut", game.entity(p).pos, 0.3)
         tales.shut(p)
@@ -1533,6 +1535,8 @@ game.on("ui_click", function(p, id, screen, button, shift)
         click_stores(p, id)
     elseif screen == "market" and id ~= "close" then
         click_market(p, id)
+    elseif screen == "merchant" and id ~= "close" then
+        merchants.click(p, id)
     elseif screen == "task" and id ~= "close" then
         tasks.click(p, id)
     elseif screen == "animals" and id ~= "close" then
@@ -2109,6 +2113,10 @@ local function foe_down(id, p)
         if st(p).beaten >= 5 then
             guide.did(p, "oath_foes")
         end
+    end
+    local coins = if e.kind ~= "animal" then merchants.purse(e.kind) else 0
+    if coins > 0 then
+        give(p, "gold", coins)
     end
     if e.kind == "gloomling" then
         give(p, "gloom", game.random(1, 2))
@@ -2716,7 +2724,7 @@ function use_hall(p, id)
     local e = game.entity(id)
     if not e then
         return false
-    elseif arena.use(p, id) then
+    elseif arena.use(p, id) or merchants.use(p, id) then
         return true
     end
     if e.kind == "war_table" then
@@ -3507,6 +3515,8 @@ game.on("action", function(p, which, aim, eye)
         elseif at and at.kind == "work_post" then
             lend_hand(p, at.pos)
             return
+        elseif at and merchants.use(p, hit.id) then
+            return
         elseif which == "interact" and trains.ride(p, hit) then
             return
         end
@@ -4072,6 +4082,9 @@ map.setup({
         for _, c in horde.camps do
             add(c, "campfire", "#A6E36A", horde.NAMES[c.size])
         end
+        for _, at in merchants.met() do
+            add(at, "package", "#FFD95E", "Wandering merchant")
+        end
         for _, t in town.towns do
             if t.builds[1] then
                 add(town.middle_of(t.builds[1]), "castle-turret", "#F2C75C", town.title(t))
@@ -4258,13 +4271,14 @@ local function dead_fell(p, kind, pos, n)
     local r = game.random()
     if kind == "brute" then
         spill(bag.new("raw_iron", game.random(2, 4)), at)
-        spill(bag.new("gold", 2), at)
     elseif r < 0.12 then
-        spill(bag.new("gold", 1), at)
-    elseif r < 0.24 then
         spill(bag.new("gloom", 1), at)
-    elseif r < 0.3 then
+    elseif r < 0.18 then
         spill(bag.new("coal", 2), at)
+    end
+    local coins = merchants.purse(kind)
+    if coins > 0 then
+        spill(bag.new("gold", coins), at)
     end
 end
 zombies.setup({
@@ -4385,6 +4399,30 @@ horde.setup({
                 kit.message(q.id, "The " .. string.lower(horde.NAMES[c.size]) .. " is no more. Threat in the " .. c.land .. ": " .. string.lower(word), 6)
                 sound.to(q.id, "jingle_win", 0.4)
             end
+        end
+    end,
+})
+merchants.setup({
+    hint = hint, ground = ground_at, count = count, give = give, take = take,
+    day = function()
+        return day
+    end,
+    hour = function()
+        return game.time_of_day() or 12
+    end,
+    avoid = function(x, z)
+        return bosses.near_lair(x, z, 10) or city.at(x, z, 20) or volcano.near_pagoda(x, z, 14)
+    end,
+    playing = function(p)
+        local s = state[p]
+        return s ~= nil and worlds.inside(p) and not s.restoring and not title.is_open(p) and not arena.on()
+    end,
+    open = function(p)
+        open_menu(p, "merchant")
+    end,
+    close = function(p)
+        if state[p] and state[p].menu == "merchant" then
+            close_menu(p)
         end
     end,
 })
@@ -4702,6 +4740,7 @@ function enter_world(p, hero, first)
     local function charts(breathe)
         map.enter(p, breathe)
         explorer.enter(p)
+        merchants.enter(p)
     end
     local function company()
         local sat = vec_of(saves.data(p, "satchel_at"))
@@ -4861,6 +4900,7 @@ end
 game.on("leave", function(p)
     worlds.leave(p)
     pets.leave(p)
+    merchants.leave(p)
     state[p] = nil
     title.close(p)
 end)
@@ -4882,6 +4922,7 @@ function clear_world()
     bosses.clear()
     city.clear()
     volcano.clear()
+    merchants.clear()
     land.clear()
     for _, id in game.entities() do
         local e = game.entity(id)

@@ -183,7 +183,7 @@ end
 
 ---------------------------------------------------------------- things on the ground
 
-local RARE = { glowshard = "#7fe8ff", starstone = "#c99bff", gold = "#ffd23a", tonic = "#ff8fb0", ingot = "#dfe6ee", raw_iron = "#e8b48c", heartstone = "#ff6a8a", loam_core = "#ffb04a" }
+local RARE = { glowshard = "#7fe8ff", starstone = "#c99bff", gold = "#ffd23a", gold_bar = "#ffd23a", tonic = "#ff8fb0", ingot = "#dfe6ee", raw_iron = "#e8b48c", heartstone = "#ff6a8a", loam_core = "#ffb04a" }
 
 -- A soft light under what was dropped, coloured for what is worth more.
 function M.glow(id, item)
