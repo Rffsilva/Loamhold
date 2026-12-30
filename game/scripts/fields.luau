@@ -22,6 +22,7 @@ M.KINDS = {
     wheat = { one = "f_wheat", four = { "f_wheat1", "f_wheat2", "f_wheat3" }, label = "wheat" },
     grass = { one = "f_grass", four = { "f_grass1", "f_grass2", "f_grass3" }, label = "high grass" },
     fern = { one = "f_fern", four = { "f_fern1", "f_fern2", "f_fern3" }, label = "ferns", bare = "grass" },
+    reed = { one = "f_grass", four = { "f_grass1", "f_grass2", "f_grass3" }, label = "reeds", on = "sand" }, -- the green edge of the desert's rivers
 }
 local free = function(_x, _z)
     return true
@@ -58,6 +59,15 @@ function M.grows(x, z)
     local land_is = lands.of(x, z)
     if land_is == "forest" then
         return if smooth(x, z, 22, 23) > 0.5 then "fern" else nil
+    elseif land_is == "desert" then
+        for k = 0, 5 do -- (green as far as the water reaches)
+            local a, r = k * math.pi / 3 + 0.4, 5 + 8 * smooth(x, z, 13, 29)
+            local wx, wz = math.floor(x + math.cos(a) * r) + 0.5, math.floor(z + math.sin(a) * r) + 0.5
+            if lands.water(wx, wz) and lands.exact(wx, wz) == "desert" then -- (not by the sea)
+                return "reed"
+            end
+        end
+        return nil
     elseif land_is ~= "plains" then
         return nil
     end
@@ -83,7 +93,7 @@ local function lay(px, pz)
             local x, z = x0 + dx, z0 + dz
             local y = game.ground(x + 0.5, z + 0.5)
             y = y and (if kind == "fern" then nodes.ground(x + 0.5, z + 0.5) else math.round(y)) -- (ferns grow under the trees)
-            if not y or y < 1 or not free(x, z) or land.name(x, y - 1, z) ~= "grass" or land.name(x, y, z) ~= "air" or land.changed(x, y, z) then
+            if not y or y < (if kind == "reed" then 0 else 1) or not free(x, z) or land.name(x, y - 1, z) ~= (M.KINDS[kind].on or "grass") or land.name(x, y, z) ~= "air" or land.changed(x, y, z) then
                 y = false
             end
             first = first or y

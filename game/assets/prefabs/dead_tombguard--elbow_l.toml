@@ -1,0 +1,38 @@
+format = 1
+model = "c9140fd86305862d538ec001ceec446c"
+size = [
+    5,
+    14,
+    8,
+]
+solid = 129
+description = "part of the figure dead_tombguard"
+source = "sources/lands"
+created = "2026-12-30T17:25:35Z"
+materials = [
+    [
+    1054,
+    7,
+],
+    [
+    1055,
+    95,
+],
+    [
+    1635,
+    16,
+],
+    [
+    2487,
+    11,
+],
+]
+
+[fine]
+model = "cd734b5d3dfb9f7278743621fb055611"
+size = [
+    20,
+    56,
+    32,
+]
+detail = 4

@@ -1,0 +1,13 @@
+model i_papyrus_map "a map on papyrus"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color a #dcc48c
+color b #a8793a
+color c #7a4a22
+color d #3f73a0
+box base at=0,0.02,0 size=0.7,0.03,0.5 color=a
+cyl at=-0.36,0.02,0 r=0.06 height=0.1 color=b
+box base at=-0.36,0,0 size=0.1,0.1,0.56 color=b
+box base at=0.36,0,0 size=0.1,0.1,0.56 color=b
+box base at=-0.08,0.05,0.05 size=0.06,0.02,0.34 color=d
+box base at=0.02,0.05,-0.1 size=0.2,0.02,0.05 color=d
+box base at=0.16,0.05,0.1 size=0.1,0.02,0.1 color=c

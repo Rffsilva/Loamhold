@@ -36,7 +36,7 @@ M.GOODS = {
     plains = { { "flax", 8, 3, 3 }, { "jam", 5, 4, 2 }, { "marble", 8, 5, 3 }, { "concrete", 16, 5, 3 }, { "olive_sapling", 1, 8, 2 }, { "olive_oil", 2, 5, 3 } },
     forest = { { "amber", 4, 4, 3 }, { "rope", 8, 4, 3 }, { "vervain_seeds", 2, 5, 2 }, { "healing_draught", 1, 6, 3 }, { "coffee", 5, 4, 2 } },
     mountains = { { "obsidian", 6, 4, 3 }, { "silver", 3, 5, 3 }, { "qompi", 3, 5, 3 }, { "nuts", 8, 3, 3 }, { "tea", 5, 4, 2 } },
-    desert = { { "tar", 6, 4, 3 }, { "dates", 5, 4, 2 } },
+    desert = { { "salt", 4, 3, 3 }, { "papyrus", 6, 4, 3 }, { "papyrus_map", 1, 7, 2 }, { "sugar_cane", 6, 3, 3 }, { "tar", 6, 4, 3 }, { "dates", 5, 4, 2 } },
     tundra = { { "ice_crystal", 4, 4, 3 }, { "smoked_fish", 5, 4, 2 } },
     volcano = { { "sulfur", 4, 6, 3 }, { "cinnabar", 4, 4, 3 }, { "tea_seeds", 2, 6, 2 }, { "rock_tea", 2, 5, 2 }, { "fire_cloth", 1, 12, 1 } },
 }

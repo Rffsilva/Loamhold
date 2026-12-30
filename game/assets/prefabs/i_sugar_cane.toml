@@ -1,0 +1,38 @@
+format = 1
+model = "543d003ccbe544ff05a0b2fb3ac64d0e"
+size = [
+    9,
+    22,
+    4,
+]
+solid = 101
+description = "three stalks of sugar cane, tied"
+source = "written in Clay (assets/clay/i_sugar_cane.clay)"
+created = "2026-12-30T17:25:46Z"
+materials = [
+    [
+    1248,
+    75,
+],
+    [
+    1237,
+    15,
+],
+    [
+    1249,
+    7,
+],
+    [
+    1247,
+    4,
+],
+]
+
+[fine]
+model = "4133814c9c625c9db5f3ff8aab3ac522"
+size = [
+    33,
+    87,
+    13,
+]
+detail = 4

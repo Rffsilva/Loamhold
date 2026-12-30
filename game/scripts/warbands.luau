@@ -35,6 +35,12 @@ M.KINDS = {
     clubman = { name = "Dead warrior of the sun", rig = "dead_clubman", hp = 62, damage = 14, speed = 2.6, run = 4, reach = 2, clip = "attack", long = 0.75, lands = 0.3, every = 1.8, shield = true, worth = 20, drops = { bone = 1, copper = 0.4, gold = 0.3 } },
     sunpriest = { name = "Dead priest of the sun", rig = "dead_sunpriest", hp = 56, damage = 16, speed = 2, run = 3, shoots = 18, every = 4.4, reach = 1.9, clip = "attack", long = 0.75, lands = 0.3, worth = 28, drops = { silver = 0.8, nuts = 1, gold = 0.6 } },
     sapa = { name = "The Sapa, son of the sun", rig = "dead_sapa", hp = 240, damage = 20, speed = 2.2, run = 3.2, shoots = 20, every = 3, reach = 2.2, clip = "strike", long = 1.2, lands = 0.68, scale = 1.15, worth = 60, drops = { gold = 4, silver = 4, qompi = 3 } },
+    -- the desert: slow, and up again as long as their priest stands
+    mummy = { name = "Mummy", rig = "dead_mummy", hp = 58, damage = 15, speed = 1.2, run = 2.1, reach = 2, clip = "attack", long = 0.95, lands = 0.42, every = 2.2, worth = 18, drops = { cloth = 0.5, papyrus = 0.3, gold = 0.3 } },
+    tombguard = { name = "Guard of the tomb", rig = "dead_tombguard", hp = 74, damage = 16, speed = 1.3, run = 2.3, reach = 2.1, clip = "attack", long = 0.85, lands = 0.36, every = 2, shield = true, worth = 22, drops = { copper = 0.5, bone = 1, gold = 0.4 } },
+    bowman = { name = "Dead bowman", rig = "dead_bowman", hp = 34, damage = 9, speed = 1.5, run = 2.4, shoots = 18, every = 3.4, bow = "bonebow", worth = 16, drops = { arrow = 4, bone = 1, gold = 0.2 } },
+    embalmer = { name = "Priest of the jackal", rig = "dead_embalmer", hp = 78, damage = 7, speed = 1.4, run = 2.3, shoots = 16, every = 6, reach = 1.7, clip = "attack", long = 0.75, lands = 0.3, raises = true, worth = 40, drops = { papyrus = 3, salt = 2, gold = 1.5 } },
+    pharaoh = { name = "The Pharaoh", rig = "dead_pharaoh", hp = 250, damage = 19, speed = 1.5, run = 2.4, shoots = 17, every = 3.4, scale = 1.15, worth = 60, drops = { gold = 5, papyrus = 4, salt = 4 } },
 }
 for kind in M.KINDS do
     combat.FOES["dead_" .. kind] = true
@@ -43,6 +49,7 @@ end
 local bands = {}
 local unit_of = {} -- entity id -> its unit
 M.bands, M.unit_of = bands, unit_of
+M.risen = {} -- entity id -> true: it was raised, and leaves nothing
 
 -- playing(q): is this player in the world to be fought? harm(): how hard the world is (1 = as meant)
 local host = {
@@ -211,6 +218,9 @@ function M.join(band, kind, pos, o)
 end
 
 function M.remove(band)
+    if band.how.over then
+        band.how.over(band)
+    end
     band.over = true
     for _, u in band.units do
         unit_of[u.id] = nil
@@ -515,6 +525,7 @@ end
 M.PEOPLES = { rome = Rome }
 require("clans")(M)
 require("incas")(M)
+require("egypt")(M)
 
 ---------------------------------------------------------------- struck
 

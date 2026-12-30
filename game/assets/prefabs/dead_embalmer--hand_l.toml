@@ -1,0 +1,26 @@
+format = 1
+model = "2ef6df50ff005e8a95944a18f97357bc"
+size = [
+    3,
+    3,
+    2,
+]
+solid = 8
+description = "part of the figure dead_embalmer"
+source = "sources/lands"
+created = "2026-12-30T17:25:37Z"
+materials = [
+    [
+    1877,
+    8,
+],
+]
+
+[fine]
+model = "717866e8b00ca66d88a784ec10caf5f9"
+size = [
+    12,
+    12,
+    8,
+]
+detail = 4

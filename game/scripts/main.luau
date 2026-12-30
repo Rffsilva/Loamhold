@@ -2116,8 +2116,26 @@ game.every(10, function()
     end
 end)
 
+-- Is there water within r metres, on this level or just below it?
+function wilds.by_water(x, y, z, r)
+    for dx = -r, r do
+        for dz = -r, r do
+            for dy = 0, -2, -1 do
+                if land.name(x + dx, y + dy, z + dz) == "water" then
+                    return true
+                end
+            end
+        end
+    end
+    return false
+end
+
 function wilds.sow(p, seed, x, y, z)
     local plant = items.SEEDS[seed]
+    if plant.water and not wilds.by_water(x, y, z, plant.water) then
+        hint(p, plant.needs, 3)
+        return
+    end
     if not plant.on[land.name(x, y, z)] or land.name(x, y + 1, z) ~= "air" then
         hint(p, plant.needs, 3)
         return
@@ -2130,6 +2148,21 @@ function wilds.sow(p, seed, x, y, z)
     land.set(p, plant.name .. "1", x, y + 1, z)
     sound.at("build", middle(x, y, z), 0.35, "leaves")
     flag(p, "planted")
+end
+
+-- A map somebody drew long ago: all land around is on one's own map at once.
+function wilds.chart(p)
+    if not map.can_see(p) then
+        hint(p, "Read it under the open sky.", 3)
+        return
+    end
+    use_up(p)
+    sound.to(p, "equip", 0.4)
+    map.chart(p, game.entity(p).pos, 480, function(n)
+        if game.entity(p) then
+            hint(p, if n > 0 then "Drawn: " .. map.area(n) .. " of land around you." else "All of that is on your map already.", 4)
+        end
+    end)
 end
 
 local function till(p, x, y, z)
@@ -2270,6 +2303,11 @@ local function foe_down(id, p)
     p = if p and kit.is_player(p) then p else nil -- (a soldier of a town, a helper)
     local e = game.entity(id)
     local dead = e and wilds.warbands.KINDS[string.match(e.kind, "^dead_(.+)$") or ""]
+    if e and wilds.warbands.risen[id] then
+        wilds.warbands.risen[id] = nil
+        sound.at("zombie_die", e.pos, 0.35)
+        return
+    end
     if e and (dead or WORTH[e.kind]) then
         trees.fell(e.pos, if dead then dead.worth else WORTH[e.kind], p)
     end
@@ -3414,6 +3452,17 @@ local function use(p, aim, eye, again)
         if not again then
             wilds.pour(p, wilds.pours(hit, eye))
         end
+    elseif d.salts then
+        if again then
+            return
+        elseif (s.salt or 0) > 0 then
+            hint(p, "Your food is salted already, for " .. s.salt .. " more.", 3)
+        else
+            s.salt = d.salts
+            use_up(p)
+            sound.to(p, "eat", 0.3)
+            hint(p, "The next " .. d.salts .. " things you eat fill you half as much again.", 4)
+        end
     elseif B[it.id] then
         if hit then
             place(p, hit, aim)
@@ -3461,6 +3510,8 @@ local function use(p, aim, eye, again)
         sound.to(p, "equip", 0.4)
         hint(p, d.label .. " put on. Its key is " .. utility.KEYS[table.find(utility.worn(p), it.id)] .. ".", 3)
         refresh(p)
+    elseif it.id == "papyrus_map" then
+        wilds.chart(p)
     elseif items.CROPS[it.id] and hit then
         plant(p, x, y, z)
     elseif items.SEEDS[it.id] and hit then
@@ -3492,7 +3543,13 @@ local function hold_use(p, s, dt)
         game.ui_set(p, "draw", math.floor(100 * s.chew / 1.2))
         if s.chew >= 1.2 then
             s.eating = nil
-            s.food = math.min(100, s.food + d.food)
+            local full = d.food
+            if (s.salt or 0) > 0 and not d.brew and not d.heals then
+                s.salt -= 1
+                full *= 1.5
+                hint(p, if s.salt > 0 then "Well salted. Enough for " .. s.salt .. " more." else "Well salted. That was the last of it.", 2)
+            end
+            s.food = math.min(100, s.food + full)
             if d.keeps then
                 s.kept = game.time() + d.keeps
                 hint(p, "No hunger for " .. d.keeps // 60 .. " minutes.", 3)

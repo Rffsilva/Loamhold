@@ -770,41 +770,96 @@ function M.cinderforge(c, breathe)
     lamps(c, 5)
 end
 
----------------------------------------------------------------- Sunspire: sun-dried clay
+---------------------------------------------------------------- Sunspire: the city of a king
+
+-- A needle of stone with a point of gold, 3 x 3 at its foot.
+local function needle(c, x, z, tall)
+    c:put(x - 1, 0, z - 1, x + 4, 1, z + 4, STONE)
+    c:put(x, 1, z, x + 3, tall // 2, z + 3, STONE)
+    c:put(x, tall // 2, z, x + 3, tall // 2 + 1, z + 3, ROOF)
+    c:put(x + 1, tall // 2 + 1, z + 1, x + 2, tall, z + 2, STONE)
+    c:put(x + 1, tall, z + 1, x + 2, tall + 2, z + 2, TRIM)
+end
+
+local function palm(c, x, z, tall)
+    c:put(x, 0, z, x + 1, tall, z + 1, OTHER)
+    c:put(x - 2, tall, z, x + 3, tall + 1, z + 1, GLASS)
+    c:put(x, tall, z - 2, x + 1, tall + 1, z + 3, GLASS)
+    for _, d in { { -3, 0 }, { 3, 0 }, { 0, -3 }, { 0, 3 }, { -1, -1 }, { 1, 1 }, { -1, 1 }, { 1, -1 } } do
+        c:put(x + d[1], tall - 1, z + d[2], x + d[1] + 1, tall, z + d[2] + 1, GLASS)
+    end
+end
+
+-- One tower of a temple's gate: it grows narrower, painted bands, a cornice.
+local function pylon(c, x, z, w, tall)
+    for n = 0, 2 do
+        local y0, y1 = n * tall // 3, (n + 1) * tall // 3
+        c:put(x + n // 2, y0, z + n // 2, x + w - n // 2, y1, z + 4 - n // 2, STONE)
+        c:put(x + n // 2, y1 - 1, z + n // 2, x + w - n // 2, y1, z + 4 - n // 2, if n == 2 then TRIM else ROOF)
+    end
+    c:put(x, tall, z, x + w, tall + 1, z + 4, STONE)
+end
 
 function M.sunspire(c, breathe)
     streets(c, c.street)
     lots(function(x, z, i, k)
         local seed = i * 10 + k + 300
         if i == 2 and k == 3 then
-            -- the great dome and its two spires
-            c:put(x, 0, z, x + 17, 9, z + 17, STONE)
-            c:put(x + 1, 0, z + 1, x + 16, 9, z + 16, AIR)
-            c:put(x, 8, z, x + 17, 9, z + 17, STONE)
-            ball(c, x + 8, 9, z + 8, 7, ROOF, 0)
-            ball(c, x + 8, 9, z + 8, 6, AIR, -1)
-            c:put(x + 8, 16, z + 8, x + 9, 19, z + 9, TRIM)
-            for a = 3, 13, 5 do
-                c:put(x + a, 0, z, x + a + 2, 5, z + 1, AIR)
-                c:put(x + a, 0, z + 16, x + a + 2, 5, z + 17, AIR)
-                c:put(x, 3, z + a, x + 1, 6, z + a + 2, AIR)
+            -- the great temple: a gate between two towers, a court of columns, the dark room at its end
+            pylon(c, x, z, 7, 15)
+            pylon(c, x + 10, z, 7, 15)
+            c:put(x + 7, 7, z + 1, x + 10, 9, z + 3, STONE)
+            c:put(x + 8, 7, z, x + 9, 9, z + 1, TRIM)
+            for _, a in { 2, 14 } do -- masts with a flag
+                c:put(x + a, 0, z - 1, x + a + 1, 18, z, OTHER)
+                c:put(x + a + 1, 16, z - 1, x + a + 3, 18, z, CLOTH)
             end
-            c:building(x, z, x + 17, z + 17, 20, "dome")
+            c:put(x, 0, z + 4, x + 1, 6, z + 17, STONE)
+            c:put(x + 16, 0, z + 4, x + 17, 6, z + 17, STONE)
+            c:put(x, 0, z + 16, x + 17, 6, z + 17, STONE)
+            for a = 3, 12, 3 do
+                if a ~= 6 and a ~= 9 then
+                    continue
+                end
+                for b = 6, 14, 4 do
+                    local cx = if a == 6 then x + 4 else x + 12
+                    c:put(cx, 0, z + b, cx + 1, 5, z + b + 1, STONE)
+                    c:put(cx, 4, z + b, cx + 1, 5, z + b + 1, ROOF)
+                end
+            end
+            c:put(x + 1, 5, z + 5, x + 5, 6, z + 16, STONE)
+            c:put(x + 12, 5, z + 5, x + 16, 6, z + 16, STONE)
+            c:put(x + 6, 0, z + 11, x + 11, 5, z + 16, STONE)
+            c:put(x + 7, 0, z + 11, x + 10, 4, z + 15, AIR)
+            c:put(x + 6, 5, z + 11, x + 11, 6, z + 16, TRIM)
+            c:put(x + 8, 0, z + 14, x + 9, 2, z + 15, TRIM)
+            c:building(x, z, x + 17, z + 17, 19, "temple")
             c:nest(x + 8, 0, z + 8)
-        elseif (i == 1 and k == 3) or (i == 3 and k == 3) then
-            local mx, mz = x + 6, z + 6
-            c:put(mx, 0, mz, mx + 6, 26, mz + 6, WALL)
-            c:put(mx + 1, 0, mz + 1, mx + 5, 26, mz + 5, AIR)
-            for f = 8, 24, 8 do
-                c:put(mx - 1, f, mz - 1, mx + 7, f + 1, mz + 7, STONE)
+        elseif i == 3 and k == 2 then
+            -- a pyramid, white once, its point still gold; a way in, and a small room
+            for n = 0, 8 do
+                c:put(x + n, n * 2, z + n, x + 17 - n, n * 2 + 2, z + 17 - n, if n == 8 then TRIM elseif n % 3 == 2 then WALL else STONE)
             end
-            c:put(mx, 25, mz, mx + 6, 29, mz + 6, WALL)
-            c:put(mx, 26, mz + 1, mx + 6, 28, mz + 5, AIR)
-            c:put(mx + 1, 26, mz, mx + 5, 28, mz + 6, AIR)
-            ball(c, mx + 2, 29, mz + 2, 3, ROOF, 0)
-            c:put(mx + 2, 33, mz + 2, mx + 3, 35, mz + 3, TRIM)
-            c:put(mx + 2, 0, mz, mx + 4, 3, mz + 1, AIR)
-            c:building(mx - 1, mz - 1, mx + 7, mz + 7, 36, "spire")
+            c:put(x + 7, 0, z, x + 10, 3, z + 6, AIR)
+            c:put(x + 5, 0, z + 6, x + 12, 4, z + 12, AIR)
+            c:put(x + 7, 0, z + 10, x + 10, 1, z + 11, TRIM)
+            c:building(x, z, x + 17, z + 17, 18, "pyramid")
+        elseif (i == 1 and k == 2) or (i == 4 and k == 3) or (i == 2 and k == 1) then
+            -- a garden behind a wall: palms round a tiled pool
+            c:put(x, 0, z, x + 17, 3, z + 17, WALL)
+            c:put(x + 1, 0, z + 1, x + 16, 3, z + 16, AIR)
+            c:put(x + 7, 0, z, x + 10, 3, z + 1, AIR)
+            c:put(x + 7, 0, z + 16, x + 10, 3, z + 17, AIR)
+            c:put(x + 4, 0, z + 4, x + 13, 1, z + 13, STONE)
+            c:pave(x + 5, z + 5, x + 12, z + 12, "woad")
+            c:put(x + 5, 0, z + 5, x + 12, 1, z + 12, AIR)
+            for n, at in { { 2, 3 }, { 14, 2 }, { 3, 14 }, { 14, 13 }, { 2, 8 } } do
+                palm(c, x + at[1], z + at[2], 5 + n % 3)
+            end
+            c:put(x + 6, 3, z + 13, x + 11, 4, z + 16, CLOTH)
+            c:put(x + 6, 0, z + 13, x + 7, 3, z + 14, FRAME)
+            c:put(x + 10, 0, z + 13, x + 11, 3, z + 14, FRAME)
+            c:building(x, z, x + 17, z + 17, 9, "garden")
         else
             -- flat houses, each storey smaller than the one below
             local f = 2 + math.floor(hash(seed, 1, 1) * 3)
@@ -845,9 +900,6 @@ function M.sunspire(c, breathe)
             steps(c, x + 6, 0, z + 9, false, FLOOR)
             c:put(x + 7, 0, z, x + 9, 3, z + 1, AIR)
             c:put(x, 0, z + 11, x + 1, 3, z + 13, AIR)
-            if hash(seed, 7, 7) < 0.45 then
-                ball(c, x + 5, 5, z + 4, 3, ROOF, 0)
-            end
             -- an awning over the door
             c:put(x + 5, 4, z - 3, x + 12, 5, z, CLOTH)
             c:put(x + 5, 0, z - 3, x + 6, 4, z - 2, FRAME)
@@ -858,19 +910,44 @@ function M.sunspire(c, breathe)
             c:nest(x + 3, 0, z + 3)
         end
     end, breathe)
-    -- the town wall, with a gate on each side
+    -- the way of the king: needles where the ways cross, rams of stone along it
+    needle(c, 44, 44, 19)
+    needle(c, 49, 44, 19)
+    needle(c, 44, 49, 19)
+    needle(c, 49, 49, 19)
+    for z = 5, 88, 7 do
+        if z < 38 or z > 55 then
+            for _, x in { 43, 51 } do
+                c:put(x, 0, z, x + 2, 1, z + 4, STONE)
+                c:put(x, 1, z + 1, x + 2, 2, z + 4, STONE)
+                c:put(x, 1, z, x + 2, 3, z + 1, STONE)
+                c:put(x, 2, z, x + 2, 3, z + 1, ROOF)
+            end
+        end
+    end
+    -- the town wall, thicker at its foot, with a gate on each side
     for _, e in { 0, S - 2 } do
         for _, r in { { 0, 43 }, { 53, S } } do
             c:put(r[1], 0, e, r[2], 7, e + 2, WALL)
             c:put(e, 0, r[1], e + 2, 7, r[2], WALL)
         end
-        c:put(43, 5, e, 53, 7, e + 2, STONE)
-        c:put(e, 5, 43, e + 2, 7, 53, STONE)
+        c:put(43, 6, e, 53, 8, e + 2, STONE)
+        c:put(e, 6, 43, e + 2, 8, 53, STONE)
+        c:put(47, 6, e, 49, 8, e + 2, TRIM)
+        c:put(e, 6, 47, e + 2, 8, 49, TRIM)
+        for _, a in { 40, 53 } do
+            c:put(a, 0, e, a + 3, 10, e + 2, STONE)
+            c:put(e, 0, a, e + 2, 10, a + 3, STONE)
+            c:put(a, 9, e, a + 3, 10, e + 2, ROOF)
+            c:put(e, 9, a, e + 2, 10, a + 3, ROOF)
+        end
     end
     for n = 0, S - 1, 2 do
-        for _, e in { 0, S - 1 } do
-            c:put(n, 7, e, n + 1, 8, e + 1, WALL)
-            c:put(e, 7, n, e + 1, 8, n + 1, WALL)
+        if n < 40 or n > 56 then
+            for _, e in { 0, S - 1 } do
+                c:put(n, 7, e, n + 1, 8, e + 1, WALL)
+                c:put(e, 7, n, e + 1, 8, n + 1, WALL)
+            end
         end
     end
     lamps(c, 3)

@@ -81,6 +81,12 @@ function M.wet(x, z, y)
     return y == nil or y < 0 or game.voxel({ x = x, y = y + 0.5, z = z }) == "water"
 end
 
+-- Real water, not only a hole below the height of the sea.
+function M.water(x, z)
+    local y = game.ground(x, z)
+    return y ~= nil and game.voxel({ x = x, y = y + 0.5, z = z }) == "water"
+end
+
 -- The kind as the land itself has it: also "woods", "foothills", "sea".
 function M.exact(x, z)
     return raw(x, z)
