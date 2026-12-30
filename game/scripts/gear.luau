@@ -55,7 +55,7 @@ end
 -- What hangs on the belt is on the right for the first slot and on the left for the second.
 local HANGS = {
     grapple = { "belt", { 0.02, -0.02, 0.21 }, 0.42 }, belt_lantern = { "belt", { 0.05, -0.05, 0.22 }, 0.34 }, smoke_pot = { "belt", { 0.0, -0.02, 0.22 }, 0.42 },
-    silver_necklace = { "neck", { 0.05, 0.03, 0 }, 0.72 }, fire_scarf = { "neck", { 0.02, 0.06, 0 }, 0.6 }, sand_veil = { "neck", { 0.02, 0.24, 0 }, 0.6 },
+    silver_necklace = { "neck", { 0.21, 0.13, 0 }, 0.45 }, fire_scarf = { "neck", { 0.02, 0.06, 0 }, 0.6 }, sand_veil = { "neck", { 0.02, 0.24, 0 }, 0.6 },
     parachute = { "neck", { -0.22, 0.02, 0 }, 0.6 },
 }
 M.HANGS = HANGS
