@@ -173,9 +173,7 @@ local function site_of(way, x, y, z)
     return places.site(way.site, ox + s[1] / 2, y, oz + s[2] / 2, 0)
 end
 
-local function of(x, z)
-    return if lands.of then lands.of(x, z) else game.biome(x, z)
-end
+local of = lands.of
 
 -- A square whose ways in all find level ground, or nil.
 local function look(L, id, x, z, breathe)
@@ -207,6 +205,15 @@ local function look(L, id, x, z, breathe)
         p.kind = if way.pits then { pits = way.pits } else nil
         sites[i] = p
         low = math.min(low, y)
+    end
+    for i = 0, 8 do -- no river's bed, lake or pit comes down to the rooms
+        for k = 0, 8 do
+            local y = host.ground(math.floor(x + WIDE * i / 8) + 0.5, math.floor(z + WIDE * k / 8) + 0.5)
+            if not y or y < low - 6 then
+                return nil
+            end
+        end
+        breathe()
     end
     return sites, low
 end
