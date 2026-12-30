@@ -28,6 +28,7 @@ end
 C.unit = unit
 
 local flair = require("flair")
+local people = require("people")
 
 local function flat(v)
     return unit(v.x, 0, v.z)
@@ -181,18 +182,19 @@ local function body(p)
     end
     local m = C.of(p)
     local base = m.base or {}
-    local speed, hidden = 1 + 0.04 * trees.rank(p, "feet"), nil
+    local speed, hidden, light = 1 + 0.04 * trees.rank(p, "feet"), nil, nil
     local jump, gravity = base.jump or JUMP, base.gravity or GRAVITY
     for _, b in m.buffs do
         speed *= b.speed or 1
         jump = (b.jump or jump) * (b.lift or 1)
         gravity = b.gravity or gravity
         hidden = hidden or b.hidden
+        light = light or b.light
     end
     if m.dash then
         speed, jump = 0, 0 -- the dash carries them
     end
-    if m.weary then
+    if m.weary and not light then
         jump = math.min(jump, WEARY)
     end
     if speed == 1 and not m.weary and jump == JUMP and gravity == GRAVITY and not next(base) and not m.air then
@@ -254,7 +256,8 @@ function C.undrive(p)
     end
 end
 
--- b: label, and any of cut (share of damage taken away), immune, hidden,
+-- b: label, and any of cut (share of damage taken away), immune (to blows), untouched (nothing at all hurts), hidden,
+-- light (jumps as high as `lift` says, also when out of breath),
 -- dmg (times, skills only), might (times, everything), leech (share of damage healed), speed (times), jump, lift (times the jump), gravity,
 -- regen (health a second), shield (damage it takes), charges (blows it
 -- softens), thorns (slows who strikes), haste (times), breath (stamina.luau: 1 is twice as fast back), guard (fn(by): true
@@ -276,7 +279,11 @@ function C.unbuff(p, key)
         m.buffs[key] = nil
         if game.entity(p) then
             if b.rig then
-                game.rig(p, m.rig or game.prop(p, "own_rig") or "player")
+                if m.rig then
+                    game.rig(p, m.rig)
+                else
+                    people.own_body(p)
+                end
             end
             body(p)
             if b.on_end then
@@ -311,6 +318,11 @@ health.filter(function(id, amount, by)
             return math.min(amount, health.get(id) - 1)
         end
         return nil
+    end
+    for _, b in m.buffs do
+        if b.untouched then
+            return 0
+        end
     end
     if not by or by == id then
         return nil -- hunger, drowning and falls are your own business
@@ -751,6 +763,36 @@ function C.throw(id, from, speed, up)
     end
 end
 
+-- Bosses: what drags and holds the others does not move them.
+function C.heavy(id)
+    local e = game.entity(id)
+    return e == nil or e.kind == "boss" or e.kind == "warden" or e.kind == "dummy" or C.FIXED[e.kind] == true
+end
+
+-- What a drag or a wave has hold of does not walk or strike meanwhile. No stars: it is not stunned.
+function C.sweep(id, seconds)
+    if foe(id) then
+        local s = of(id)
+        local till = game.time() + seconds
+        s.swept = till
+        s.stun = math.max(s.stun, till)
+        game.set_prop(id, "busy_until", math.max(s.stun, s.fear))
+    end
+end
+
+-- Drag a foe over the ground towards a place, again and again while something pulls at it.
+function C.drag(id, to, speed)
+    local e = foe(id)
+    if e and not C.heavy(id) then
+        local x, z = to.x - e.pos.x, to.z - e.pos.z
+        local far = math.sqrt(x * x + z * z)
+        local k = math.min(speed, far * 4) / math.max(far, 0.01) -- (it does not shoot past the middle)
+        game.stop(id)
+        C.sweep(id, 0.35)
+        launch(id, { x = x * k, y = 3.2, z = z * k })
+    end
+end
+
 -- Pull a foe through the air to a place.
 function C.pull(id, to)
     local e = foe(id)
@@ -802,7 +844,7 @@ game.every(0.2, function()
             if not game.entity(id) then
                 ill[id] = nil
             else
-                if s.stun > now and (s.star or 0) < now then
+                if s.stun > math.max(now, s.swept or 0) and (s.star or 0) < now then
                     s.star = now + 0.7
                     game.effect(s.fx, at(e, 1.6))
                 end

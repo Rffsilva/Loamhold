@@ -79,4 +79,8 @@ return {
     r_villa_cellar = { 28, 24, tall = 12, deep = 3, { "r_villa_cellar-1", 8, 0, 8 }, { "r_villa_cellar-2", 8, 0, 20 }, { "r_villa_cellar-3", 22, 0, 8 }, { "r_villa_cellar-4", 22, 0, 20 } },
     r_well = { 7, 7, tall = 8, deep = 3, { "r_well-1", 3.5, 0, 3.5 } },
     r_well_dry = { 7, 7, tall = 8, deep = 3, { "r_well_dry-1", 3.5, 0, 3.5 } },
+    v_gate = { 25, 35, tall = 16, deep = 3, { "v_gate-1", 8, 0, 8 }, { "v_gate-2", 8, 0, 24 }, { "v_gate-3", 8, 0, 33.5 }, { "v_gate-4", 20.5, 0, 8 }, { "v_gate-5", 20.5, 0, 24 }, { "v_gate-6", 20.5, 0, 33.5 } },
+    v_shrine_door = { 9, 11, tall = 8, deep = 3, { "v_shrine_door-1", 4.5, 0, 5.5 } },
+    v_teahouse = { 15, 13, tall = 11, deep = 3, { "v_teahouse-1", 7.5, 0, 6.5 } },
+    v_teahouse_stair = { 15, 13, tall = 11, deep = 3, { "v_teahouse_stair-1", 7.5, 0, 6.5 } },
 }

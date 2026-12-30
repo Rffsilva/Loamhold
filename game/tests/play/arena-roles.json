@@ -1,5 +1,5 @@
 {
-  "description": "The fighting simulator: a mage who plays damage gets a tank and a healer for the boss; then the bell changes the role to healer",
+  "description": "The fighting simulator: a wizard who plays damage gets a tank and a healer for the boss; then the bell changes the role to healer",
   "world": "main",
   "bots": [
     "ana"
@@ -22,7 +22,7 @@
       "inputs": [
         {
           "bot": "ana",
-          "click": "s_class_7"
+          "click": "s_class_2"
         }
       ]
     },

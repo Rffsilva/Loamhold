@@ -1,0 +1,7 @@
+flare wz_tail "what a wizard's shot leaves behind it"
+loop 0.6
+color main #a884ff
+color core #ffffff
+at 0-0.6 glow size=0.55 fade=0.6 follow
+at 0-0.6 spark rate=34 area=0.12 speed=0.2..0.8 size=0.09>0.02 life=0.25..0.4 color=core>main follow=no
+at 0-0.6 light size=4 amount=1

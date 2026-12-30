@@ -1,0 +1,7 @@
+flare wz_aura_space "space grows round the body: waves go out to 4 m"
+loop 1
+color main #5cf0f0
+color core #e6fffb
+at 0-1 ring on=body pos=0,0.08,0 face=ground size=8 width=0.06 fade=0.8 follow
+at 0-1 ring every=0.5 on=body pos=0,0.09,0 face=ground size=1.4>8:out width=0.3>0.04 life=0.6 fade=0.8>0 follow
+at 0-1 spark rate=30 on=body pos=0,0.3,0 area=1 within=rim dir=out speed=5..7 size=0.05>0.02 stretch=7 life=0.45 color=core>main

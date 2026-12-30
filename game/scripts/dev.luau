@@ -566,6 +566,7 @@ local KITS = {
     { "Worn things of the lands", { { "grapple", 1 }, { "belt_lantern", 1 }, { "parachute", 1 }, { "silver_necklace", 1 }, { "sand_veil", 1 }, { "smoke_pot", 1 }, { "fire_scarf", 1 } } },
     { "Goods of the plains", { { "marble", 64 }, { "marble_statue", 4 }, { "concrete", 64 }, { "olives", 16 }, { "olive_sapling", 8 }, { "olive_oil", 8 }, { "oil_lamp", 8 } } },
     { "Goods of the forest", { { "amber_lamp", 16 }, { "rope", 32 }, { "vervain_seeds", 8 }, { "healing_draught", 4 }, { "vervain", 16 }, { "amber", 16 } } },
+    { "Clothes of the lands", { { "o_roman", 1 }, { "o_celtic", 1 }, { "o_inca", 1 }, { "o_egyptian", 1 }, { "o_norse", 1 }, { "o_chinese", 1 } } },
     { "Goods of the mountains", { { "silver", 16 }, { "qompi", 16 }, { "nuts", 16 }, { "obsidian", 32 } } },
     { "Goods of the desert", { { "salt", 16 }, { "papyrus", 32 }, { "papyrus_map", 4 }, { "sugar_cane", 16 } } },
     { "Goods of the snowfields", { { "peat", 32 }, { "hearth", 4 }, { "sailcloth", 32 }, { "boat", 1 }, { "barley", 16 }, { "beer", 4 } } },
@@ -830,6 +831,14 @@ local LISTS = {
             { name = "The deep: a week on", run = function(p)
                 dungeon.skip()
                 note(p, "A week is over: the deep falls in and is new.")
+            end },
+            { name = "The Bull Gate", run = function(p)
+                local D = dungeon.near(game.entity(p).pos, "volcano")
+                if D then
+                    go(p, dungeon.above(D), "The way into the fire caves", true)
+                else
+                    note(p, "No way into the fire caves has been found yet: go closer to the volcano.")
+                end
             end },
         }
     end,

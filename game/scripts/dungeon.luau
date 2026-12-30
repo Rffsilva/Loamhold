@@ -36,7 +36,10 @@ local DOWN, DEEP = 16, 12 -- the upper floor below the lowest way in, the lower 
 M.LEAVE = LEAVE
 
 -- ways: site, hole = the corner of its shaft in the site, wide = 3 or 5 (0: a drop into water), node = the place it
--- stands over, big = the great door, guard = { people, how many, x, z in the site }.
+-- stands over, big = the great door, guard = { people, how many, x, z in the site, yaw }, life = what lives at it (M.LIFE),
+-- front = true: the ground before its low z side must be as high as its own; pits = what is dug out before the site is put there (as in places.luau).
+-- lava = true: most rooms are islands and narrow paths in lava. Optional, else the plains': tablet (1 to 4 is put
+-- behind it), ferry, coin (models); in words stone, fire, cold, keeper, token, tokens, paid; loot, bumps.
 M.LANDS = {
     plains = {
         name = "The Catacombs", door = "The old farmhouse", people = "rome", foe = "legionary", soil = "dirt", top = "meadow",
@@ -57,6 +60,30 @@ M.LANDS = {
             name = "A name stone. Right click: call the name", wrong = "Out of turn. The dead do not like it.",
             flame = "The undying flame. Right click: take it along, and be quick", bowl = "A cold bowl. It waits for the undying flame",
             coin = "A coin for the ferryman. Right click: take it", ferry = "The ferryman holds out his hand. He wants three coins",
+            chest = "The last chest",
+        },
+    },
+    volcano = {
+        name = "The Fire Caves", door = "The Bull Gate", people = "court", foe = "monk", soil = "basalt", top = "ash", lava = true, bumps = 4,
+        wall = "basalt", floor = "travertine", deep_wall = "basalt", deep_floor = "terracotta", shaft = "basalt",
+        niche = "v_niche", arch = "v_arch", lamp = "v_lamp", ring = "v_ring", pillar = "v_pillar", tomb = "v_coffin", idol = "v_idol", clutter = { "v_jars", "v_arms", "v_jars" },
+        brazier = "v_brazier", stair = "v_spiral", tablet = "v_tablet", ferry = "v_oxhead", coin = "v_cash",
+        ways = {
+            { site = "v_gate", name = "The Bull Gate", hole = { 10, 27 }, wide = 5, node = { 2, 1 }, big = true, front = true, guard = { "court", 6, 12.5, 20.5, -90 }, life = "gate", pits = { { 0, -3, 3, 25, 0, 13 } } },
+            { site = "v_shrine_door", name = "A shrine with fresh incense", hole = { 3, 7 }, wide = 3, node = { 0, 3 }, life = "incense" },
+            { site = "v_teahouse_stair", name = "A tea house nobody keeps", hole = { 10, 8 }, wide = 3, node = { 4, 3 } },
+        },
+        loot = { { "gold", 8, 14, 1 }, { "gold_bar", 1, 2, 1 }, { "starstone", 5, 9, 1 }, { "ingot", 10, 16, 1 }, { "sulfur", 10, 16, 1 }, { "cinnabar", 5, 9, 1 }, { "fire_cloth", 1, 1, 0.5 }, { "rock_tea", 2, 4, 1 }, { "tonic", 3, 5, 1 } },
+        champion = "The Bull King's lieutenant", champions = { "horned", "monk", "monk", "ember", "ember", "monk" },
+        words = {
+            enter = "The Bull King's own caves. Mind your feet: four cold braziers stand round the last chest, and each task lights one.",
+            guard = "The lieutenant lies still for good.",
+            names = { "Spirit tablets: a stroke for each life lived. Call the oldest soul first.", "Spirit tablets: a stroke for each life lived. Call the youngest soul first." },
+            name = "A spirit tablet. Right click: call the soul", stone = "Spirit tablet", wrong = "Out of turn. The souls hiss like water on lava.",
+            flame = "Samadhi fire, which water cannot put out. Right click: take it along, and be quick", fire = "Samadhi fire",
+            bowl = "A cold bronze vessel. It waits for the samadhi fire", cold = "Cold vessel",
+            coin = "A coin for Ox-Head. Right click: take it", token = "Coin with a square hole", tokens = "coins for Ox-Head",
+            ferry = "Ox-Head keeps the gate of the dead. He wants three coins", keeper = "Ox-Head", paid = "Ox-Head bites each coin, and nods.",
             chest = "The last chest",
         },
     },
@@ -153,6 +180,9 @@ M.LANDS = {
         },
     },
 }
+
+-- What lives at a way in, by its `life`: { wake(p) once it stands, sleep(p) before it goes } (volcano.luau adds its own).
+M.LIFE = {}
 
 M.LOOT = { { "gold", 10, 18, 1 }, { "gold_bar", 1, 2, 1 }, { "starstone", 5, 9, 1 }, { "ingot", 12, 20, 1 }, { "glowshard", 8, 14, 1 }, { "crystal", 4, 8, 1 }, { "tonic", 3, 5, 1 }, { "bread", 3, 6, 0.8 } }
 places.LOOT.deep = { { "gold", 3, 7, 1 }, { "ingot", 2, 4, 0.8 }, { "tonic", 1, 2, 0.7 }, { "glowshard", 2, 4, 0.6 }, { "starstone", 1, 1, 0.25 } }
@@ -257,7 +287,14 @@ local function look(L, id, x, z, breathe)
         if not y or least < 2 or bumps > (L.bumps or 3) or land.touched(x0, z0, x1, z1) then
             return nil
         end
+        for _, out in if way.front then { 2.5, 5, 8 } else {} do
+            local h = host.ground(p.x, z0 + 3 - out)
+            if not h or h > y + 1 or h < y - 2 then
+                return nil
+            end
+        end
         p.y, p.way = y, way
+        p.kind = if way.pits then { pits = way.pits } else nil
         sites[i] = p
         low = math.min(low, y)
     end
@@ -279,15 +316,15 @@ local function find(id, cx, cz, era, breathe)
     local sx, sz = host.start()
     local r = rng(math.floor(sx) * 131 + math.floor(sz) * 17 + era * 7919 + #id * 101 + cx * 9176 + cz * 6121)
     local first = cx == 0 and cz == 0
-    for try = 1, 260 do
-        local a, d = r() * math.pi * 2, 110 + r() * (if try < 130 then 260 else 520)
+    for try = 1, 1500 do -- (the later ones only count where the land is this one: some lands are a small part of a square)
+        local a, d = r() * math.pi * 2, 110 + r() * (if try < 130 then 260 elseif try <= 260 then 520 else 890)
         local x, z = math.floor(sx + math.cos(a) * d - WIDE / 2), math.floor(sz + math.sin(a) * d - WIDE / 2)
         if not first then
             x = math.floor(sx + (cx + (a / math.pi / 2 - 0.5) * 0.9) * CELL - WIDE / 2)
             z = math.floor(sz + (cz + (r() - 0.5) * 0.9) * CELL - WIDE / 2)
         end
         local far = math.sqrt((x + WIDE / 2 - sx) ^ 2 + (z + WIDE / 2 - sz) ^ 2)
-        if far > 95 then
+        if far > 95 and (try <= 260 or of(x + WIDE / 2, z + WIDE / 2) == id) then
             local sites, low = look(L, id, x, z, breathe)
             if sites then
                 return { id = id, key = id .. ":" .. cx .. ":" .. cz, L = L, era = era, x = x, z = z, sites = sites, y1 = low - DOWN, y2 = low - DOWN - DEEP, try = try }
@@ -458,7 +495,7 @@ local function volume(D, material)
     local list = {}
     for i = 0, 1 do
         for k = 0, 1 do
-            box(list, D.x + i * WIDE / 2, D.y2 - 1, D.z + k * WIDE / 2, D.x + (i + 1) * WIDE / 2, D.y1 + 7, D.z + (k + 1) * WIDE / 2, material)
+            box(list, D.x + i * WIDE / 2, D.y2 - 3, D.z + k * WIDE / 2, D.x + (i + 1) * WIDE / 2, D.y1 + 7, D.z + (k + 1) * WIDE / 2, material)
         end
     end
     return list
@@ -496,6 +533,54 @@ local function dig(D, P, f)
         box(air, x0, a.y - 1, z0, x1, a.y, z1, ground)
     end
     return solid, air
+end
+
+-- Lava a step below the floor. In the small rooms a cross of paths and the middle stay; in the great ones the
+-- middle is an island with four bridges; along some passages the floor is two metres wide.
+local function flood(P, f)
+    local floor, list = P.floors[f], {}
+    local function pit(x0, z0, x1, z1, y)
+        box(list, x0, y - 3, z0, x1, y - 2, z1, "basalt")
+        box(list, x0, y - 2, z0, x1, y - 1, z1, "lava")
+        box(list, x0, y - 1, z0, x1, y, z1, nil)
+    end
+    for _, m in floor.list do
+        local h, great = m.half, m.role == "guard" or m.role == "chest" or m.role == "names"
+        if m.role == "way" or m.role == "stair" or h < 4 then
+            continue
+        end
+        m.lava = if great then "moat" else "cross"
+        local a, b = if great then (if h > 6 then h - 2 else h - 1) else 2, if great then h - 1 else h
+        for dx = -b, b do
+            local from = nil
+            for dz = -b, b + 1 do
+                local u, v = math.abs(dx), math.abs(dz)
+                local far, near = math.max(u, v), math.min(u, v)
+                local on = dz <= b and near >= 2 and (if great then far >= a and not (u == h - 2 and v == h - 2) else far >= 3)
+                if on and not from then
+                    from = dz
+                elseif from and not on then
+                    pit(m.x + dx, m.z + from, m.x + dx + 1, m.z + dz, m.y)
+                    from = nil
+                end
+            end
+        end
+    end
+    for n, j in floor.joins do
+        local a, b = floor.rooms[j[1] .. "," .. j[2]], floor.rooms[j[3] .. "," .. j[4]]
+        if a.i + a.k > b.i + b.k then
+            a, b = b, a
+        end
+        local s = if (n + a.i) % 2 == 0 then -1 else 1
+        if (n + a.k) % 3 == 0 then
+            continue
+        elseif a.k == b.k then
+            pit(a.x + a.half + 2, a.z + s, b.x - b.half - 1, a.z + s + 1, a.y)
+        else
+            pit(a.x + s, a.z + a.half + 2, a.x + s + 1, b.z - b.half - 1, a.y)
+        end
+    end
+    return list
 end
 
 -- A piece of `w` x `d` metres with its corner at x, z, turned by quarters.
@@ -580,10 +665,11 @@ local function furnish(D, P, m, list, holes)
     end
     -- the corners are not empty
     for _, c in { { -1, -1, 0 }, { 1, 1, 2 } } do
-        if r() < 0.6 then
+        if r() < 0.6 and not (L.lava and m.lava == "cross") then
             local model = L.clutter[r(1, #L.clutter)]
+            local big = string.find(model, "_debris$") ~= nil
             local x, z = if c[1] < 0 then m.x - h else m.x + h - 1, if c[2] < 0 then m.z - h else m.z + h
-            put(list, model, x, m.y, if c[2] < 0 then z else z - (if string.sub(model, -7) == "_debris" then 1 else 0), 2, if string.sub(model, -7) == "_debris" then 2 else 1, c[3])
+            put(list, model, x, m.y, if c[2] < 0 then z else z - (if big then 1 else 0), 2, if big then 2 else 1, c[3])
         end
     end
     local mid = { x = m.x + 0.5, y = m.y, z = m.z + 0.5 }
@@ -646,6 +732,21 @@ end
 
 local BRAZIERS = { { -3, -3 }, { 3, -3 }, { -3, 3 }, { 3, 3 } }
 
+-- Those who live at the ways in: up when all stands, gone before it goes.
+local function lives(D, up)
+    for _, p in D.sites do
+        local life = p.way and M.LIFE[p.way.life]
+        if life and (p.awake or false) ~= up then
+            p.awake = up
+            if up then
+                life.wake(p)
+            else
+                life.sleep(p)
+            end
+        end
+    end
+end
+
 local function let_go(D)
     for id in D.relics or {} do
         if game.entity(id) then
@@ -686,7 +787,7 @@ local function build(D, day, first)
         end
     end
     table.insert(pieces, function()
-        land.wipe(D.x - 1, D.y2 - 1, D.z - 1, D.x + WIDE + 1, D.y1 + 8, D.z + WIDE + 1)
+        land.wipe(D.x - 1, D.y2 - 3, D.z - 1, D.x + WIDE + 1, D.y1 + 8, D.z + WIDE + 1)
         game.edits(volume(D, "rock"))
     end)
     if first then
@@ -712,6 +813,12 @@ local function build(D, day, first)
         end)
         table.insert(pieces, function()
             game.edits(air)
+        end)
+        table.insert(pieces, function()
+            local list = if L.lava then flood(P, f) else {}
+            for i = 1, #list, 900 do -- (1000 at a time is what the engine takes)
+                game.edits(table.move(list, i, math.min(i + 899, #list), 1, {}))
+            end
         end)
     end
     table.insert(pieces, function()
@@ -758,6 +865,7 @@ local function build(D, day, first)
     table.insert(pieces, function()
         relics(D, P)
         D.built, D.busy, D.ready = true, nil, true
+        lives(D, true)
     end)
     steps.run(function()
         return turn == mine and not D.gone
@@ -766,8 +874,9 @@ end
 
 local function erase(D)
     let_go(D)
+    lives(D, false)
     if D.built or D.busy then
-        land.wipe(D.x - 1, D.y2 - 1, D.z - 1, D.x + WIDE + 1, D.y1 + 8, D.z + WIDE + 1)
+        land.wipe(D.x - 1, D.y2 - 3, D.z - 1, D.x + WIDE + 1, D.y1 + 8, D.z + WIDE + 1)
         game.edits(volume(D, "rock"))
         for _, p in D.sites do
             local w = math.max(p.way.wide, 1)
@@ -775,7 +884,7 @@ local function erase(D)
             land.box({ x = math.floor(x) - 1, y = D.y1, z = math.floor(z) - 1 }, { x = math.floor(x) + w + 1, y = p.y, z = math.floor(z) + w + 1 }, "rock")
             local x0, z0, x1, z1 = places.bounds(p, 0)
             land.wipe(x0, p.y - 3, z0, x1, p.y + 20, z1)
-            places.erase(p, D.L.top)
+            places.erase(p, D.L.top, D.L.soil)
         end
     end
     D.gone = true
@@ -862,7 +971,7 @@ function M.use(p, id)
     elseif it.what == "flame" and not D.lit.flame then
         D.carry = { p = p, ends = game.time() + 50 }
         sound.at("fire_cast", e.pos, 0.5)
-        kit.message(p, "Find the cold bowl before the flame dies.", 4)
+        kit.message(p, "Find " .. (if W.cold then "the " .. string.lower(W.cold) else "the cold bowl") .. " before the flame dies.", 4)
     elseif it.what == "bowl" and not D.lit.flame then
         if D.carry and D.carry.p == p then
             D.carry = nil
@@ -1210,11 +1319,11 @@ game.every(0.5, function()
 end)
 
 -- For the developer menu: the nearest one, its last chest, all four braziers lit, and a week gone by.
-function M.near(pos)
+function M.near(pos, id)
     local best, got = 1e9, nil
     for _, D in doors do
         local d = (D.x + WIDE / 2 - pos.x) ^ 2 + (D.z + WIDE / 2 - pos.z) ^ 2
-        if not D.none and d < best then
+        if not D.none and d < best and (not id or D.id == id) then
             best, got = d, D
         end
     end
@@ -1240,6 +1349,22 @@ function M.skip()
     skipped += 1
 end
 
+-- Has this land's door near here been looked for, and is none being built right now? (Until then nobody else
+-- should dig up its ground, or keep it waiting for its stones.)
+function M.settled(id, x, z)
+    if not M.on or not M.LANDS[id] then
+        return true
+    end
+    local sx, sz = host.start()
+    local cx, cz = (x - sx) / CELL, (z - sz) / CELL
+    for _, D in doors do
+        if D.busy and D.id == id then
+            return false
+        end
+    end
+    return doors[id .. ":" .. math.floor(cx + 0.5) .. ":" .. math.floor(cz + 0.5)] ~= nil
+end
+
 -- Every way in there is now, the hidden ones too: for the noses of cats, and for maps.
 function M.entrances()
     local list = {}
@@ -1257,6 +1382,7 @@ function M.clear()
     turn += 1
     for _, D in doors do
         let_go(D)
+        lives(D, false)
     end
     table.clear(doors)
     looking = nil

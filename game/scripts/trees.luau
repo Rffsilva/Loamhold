@@ -35,7 +35,7 @@ M.LIST = {
             { { "skin", "Thick skin", "20 more health", 5 }, { "arm", "Heavy hand", "Weapons and skills do 10% more, healing 6%", 5 } },
             { { "blood", "Second wind", "4 health for each creature that falls near you", 3 }, { "steady", "Steady", "Blows do 5% less", 3 } },
         },
-        stats_say = "Stats for the new class weapons (maces): take any of them",
+        stats_say = "Stats for the new class weapons (maces and wands): take any of them",
         stats = {
             { "str", "Strength", "Clicks hit 8% harder", 10 },
             { "agi", "Agility", "2% more critical blows", 10 },
@@ -493,6 +493,7 @@ function M.reach(p, tree, deed, n)
 end
 -- A thing was made: remembered only when an achievement asks for it.
 function M.made(p, id)
+    id = if id == "heart_wand" then "heart_mace" else id -- (one achievement for the best weapon of any class)
     if ASKING["crafter.m_" .. id] then
         M.reach(p, "crafter", "m_" .. id, 1)
     end

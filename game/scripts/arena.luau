@@ -19,6 +19,7 @@ local aiming = require("aim")
 local moves = require("moves")
 local foes = require("foes")
 local gear = require("gear")
+local people = require("people")
 local walk = require("walk")
 local stride = require("stride")
 local flair = require("flair")
@@ -288,26 +289,26 @@ end
 
 ---------------------------------------------------------------- the allies
 
--- How an ally plays a class in a role: its body, health, and its skills, first the one it likes best.
+-- How an ally plays a class in a role: its look (people.luau), health, and its skills, first the one it likes best.
 -- { number, within how many metres of the foe (0: always), how many foes close by it wants }.
 -- Only skills that need no player to steer them, and none that takes a shape or a pet.
 -- mend: the skill that heals everyone close by. Who stands first in a list comes first.
 local PLAYS = {
     tank = {
-        { class = "warrior", rig = "hero_smith", hp = 340, near = true, skills = { { 4, 6 }, { 3, 4, 2 }, { 5, 4 }, { 1, 4 } } },
-        { class = "paladin", rig = "hero_sailor", hp = 340, near = true, skills = { { 3, 4 }, { 1, 4 }, { 2, 12 } } },
+        { class = "warrior", look = "1.3.4.6.0.3.4", hp = 340, near = true, skills = { { 4, 6 }, { 3, 4, 2 }, { 5, 4 }, { 1, 4 } } },
+        { class = "paladin", look = "1.3.2.5.3.5.3", hp = 340, near = true, skills = { { 3, 4 }, { 1, 4 }, { 2, 12 } } },
     },
     healer = {
-        { class = "priest", rig = "hero_minstrel", hp = 150, mend = 2, skills = { { 5, 22 }, { 1, 22 } } },
-        { class = "paladin", rig = "hero_sailor", hp = 200, near = true, mend = 4, skills = { { 1, 4 } } },
+        { class = "priest", look = "2.2.6.2.8.1.0", hp = 150, mend = 2, skills = { { 5, 22 }, { 1, 22 } } },
+        { class = "paladin", look = "1.3.2.5.3.5.3", hp = 200, near = true, mend = 4, skills = { { 1, 4 } } },
     },
     damage = {
-        { class = "hunter", rig = "hero_ranger", hp = 150, skills = { { 1, 24 }, { 2, 18 } } },
-        { class = "mage", rig = "hero_scholar", hp = 130, skills = { { 2, 6 }, { 5, 22 }, { 1, 22 } } },
-        { class = "warrior", rig = "hero_smith", hp = 260, near = true, skills = { { 3, 4, 2 }, { 5, 4 }, { 1, 4 } } },
+        { class = "hunter", look = "2.1.2.5.7.4.0", hp = 150, skills = { { 1, 24 }, { 2, 18 } } },
+        { class = "wizard", look = "1.1.3.8.12.8.5", hp = 130, skills = { { 4, 8, 2 }, { 2, 18 }, { 1, 22 } } },
+        { class = "warrior", look = "1.3.4.6.0.3.4", hp = 260, near = true, skills = { { 3, 4, 2 }, { 5, 4 }, { 1, 4 } } },
     },
 }
-local CLIP = { warrior = "slash", paladin = "slash", hunter = "shoot", mage = "cast", priest = "cast" }
+local CLIP = { warrior = "slash", paladin = "slash", hunter = "shoot", wizard = "cast", priest = "cast" }
 
 local function name_tag(id, name)
     local part = health.get(id) / health.max(id)
@@ -377,11 +378,12 @@ local function gather(p)
         local how = pick(role)
         local c = classes.BY_ID[how.class]
         local pos = place(5, math.atan2(e.pos.z - MID.z, e.pos.x - MID.x) + (k - 2) * 0.7)
-        local a = game.spawn({ kind = "ally", name = c.name, pos = pos, rig = how.rig, props = { hp = how.hp, max_hp = how.hp, guard = true, own_rig = how.rig } })
+        local a = game.spawn({ kind = "ally", name = c.name, pos = pos, rig = "player", props = { hp = how.hp, max_hp = how.hp, guard = true } })
         if a then
             combat.base(a, { walk = 4.6, run = 4.6 })
             combat.buff(a, "ally", 1e6, { might = 0.5 }) -- they help; the fight is the player's to win
-            gear.show(a, c.weapon, {}, false, false)
+            people.be(a, people.read(how.look), people.USUAL)
+            gear.show(a, c.weapon, {}, false, false, nil, nil, nil, people.head(people.look(a)))
             flair.effect("holy_aura", pos)
             local title = if role == "damage" then c.name else c.name .. ", " .. role
             allies[a] = { id = a, class = c, role = role, title = title, how = how, n = k, next = game.time() + 1, stay = 0, ready = {} }

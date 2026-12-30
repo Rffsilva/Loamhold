@@ -951,7 +951,7 @@ click = true
 id = "t1"
 kind = "slot"
 anchor = "center"
-offset = [85.0, -196.0]
+offset = [46.0, -196.0]
 size = [62.0, 62.0]
 font = 20.0
 color = "#FFFFFF"
@@ -964,18 +964,105 @@ click = true
 id = "tl"
 kind = "text"
 anchor = "center"
-offset = [85.0, -240.0]
-size = [110.0, 24.0]
+offset = [46.0, -240.0]
+size = [62.0, 24.0]
 text = "Tool"
 font = 18.0
 color = "#F0DDB8"
 max = "100"
 
 [[elements]]
+id = "o1"
+kind = "slot"
+anchor = "center"
+offset = [112.0, -196.0]
+size = [62.0, 62.0]
+font = 20.0
+color = "#FFFFFF"
+background = "#574231FF"
+value = "o1"
+max = "100"
+click = true
+
+[[elements]]
+id = "ol"
+kind = "text"
+anchor = "center"
+offset = [112.0, -240.0]
+size = [76.0, 24.0]
+text = "Clothes"
+font = 18.0
+color = "#F0DDB8"
+max = "100"
+
+[[elements]]
+id = "al"
+kind = "text"
+anchor = "center"
+offset = [-53.0, -240.0]
+size = [140.0, 24.0]
+text = "Right click: hide"
+font = 16.0
+color = "#F0DDB8"
+max = "100"
+
+[[elements]]
+id = "ah1"
+kind = "text"
+anchor = "center"
+offset = [-86.0, -175.0]
+size = [62.0, 24.0]
+text = "{ah1}"
+font = 15.0
+color = "#FFE9A8"
+max = "100"
+background = "#14141ACC"
+show_if = "ah1"
+
+[[elements]]
+id = "ah2"
+kind = "text"
+anchor = "center"
+offset = [-20.0, -175.0]
+size = [62.0, 24.0]
+text = "{ah2}"
+font = 15.0
+color = "#FFE9A8"
+max = "100"
+background = "#14141ACC"
+show_if = "ah2"
+
+[[elements]]
+id = "ah3"
+kind = "text"
+anchor = "center"
+offset = [-86.0, -109.0]
+size = [62.0, 24.0]
+text = "{ah3}"
+font = 15.0
+color = "#FFE9A8"
+max = "100"
+background = "#14141ACC"
+show_if = "ah3"
+
+[[elements]]
+id = "ah4"
+kind = "text"
+anchor = "center"
+offset = [-20.0, -109.0]
+size = [62.0, 24.0]
+text = "{ah4}"
+font = 15.0
+color = "#FFE9A8"
+max = "100"
+background = "#14141ACC"
+show_if = "ah4"
+
+[[elements]]
 id = "w1"
 kind = "slot"
 anchor = "center"
-offset = [52.0, -130.0]
+offset = [46.0, -130.0]
 size = [62.0, 62.0]
 font = 20.0
 color = "#FFFFFF"
@@ -988,7 +1075,7 @@ click = true
 id = "w2"
 kind = "slot"
 anchor = "center"
-offset = [118.0, -130.0]
+offset = [112.0, -130.0]
 size = [62.0, 62.0]
 font = 20.0
 color = "#FFFFFF"
@@ -1001,7 +1088,7 @@ click = true
 id = "wl"
 kind = "text"
 anchor = "center"
-offset = [85.0, -86.0]
+offset = [79.0, -86.0]
 size = [140.0, 24.0]
 text = "Worn: X, Z"
 font = 18.0
@@ -2172,26 +2259,26 @@ icon = "i_planks"
 count = 2
 
 [preview.k1]
-icon = "i_k_mage_1"
+icon = "i_wz_1_gravity"
 tip = "Fireball"
 
 [preview.k2]
-icon = "i_k_mage_2"
+icon = "i_wz_2_gravity"
 tip = "Fireball"
 
 [preview.k3]
-icon = "i_k_mage_3"
+icon = "i_wz_3_space"
 count = 9
 left = 0.4
 dim = true
 tip = "Fireball"
 
 [preview.k4]
-icon = "i_k_mage_4"
+icon = "i_wz_4_matter"
 tip = "Fireball"
 
 [preview.k5]
-icon = "i_k_mage_5"
+icon = "i_wz_5_gravity"
 tip = "Fireball"
 
 [preview.res]

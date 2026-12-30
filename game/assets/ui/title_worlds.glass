@@ -1,11 +1,11 @@
 glass title_worlds "The saved worlds: play one, or delete it."
 look loam
 menu
-preview t_count="3 of 6" t_free=true w_last_2=false w_last_3=false w_last_4=false w_name_5="" w_land_5="" w_day_5="" w_hero_5="" w_last_5=false w_name_6="" w_land_6="" w_day_6="" w_hero_6="" w_last_6=false
-preview w_name_1="Willow Bank" w_land_1="Greenshore" w_day_1="Day 12, Normal" w_hero_1="Wayfarer" w_last_1=true
-preview w_name_2="The long cold winter" w_land_2="Frozen north" w_day_2="Day 3, Hard" w_hero_2="Lantern keeper"
-preview w_name_3="Sandy" w_land_3="Red desert" w_day_3="Not begun yet, Peaceful" w_hero_3="Smith"
-preview w_name_4="Four" w_land_4="Red desert" w_day_4="Day 1, Peaceful" w_hero_4="Smith"
+preview t_count="3 of 6" t_free=true w_last_2=false w_last_3=false w_last_4=false w_name_5="" w_land_5="" w_day_5="" w_last_5=false w_name_6="" w_land_6="" w_day_6="" w_last_6=false
+preview w_name_1="Willow Bank" w_land_1="Greenshore" w_day_1="Day 12, Normal" w_last_1=true
+preview w_name_2="The long cold winter" w_land_2="Frozen north" w_day_2="Day 3, Hard"
+preview w_name_3="Sandy" w_land_3="Red desert" w_day_3="Not begun yet, Peaceful"
+preview w_name_4="Four" w_land_4="Red desert" w_day_4="Day 1, Peaceful"
 
 page main
   veil fill=deep/70
@@ -19,7 +19,6 @@ page main
           text "{w_name_1}" size=28 color=ink
           small "{w_land_1}" color=accent
           small "{w_day_1}" color=ink
-          small "{w_hero_1}" color=ink
           space grow=1
           row gap=10 w=full
             button w_play_1 "Play" icon=play first grow=1 min_h=54
@@ -29,7 +28,6 @@ page main
           text "{w_name_2}" size=28 color=ink
           small "{w_land_2}" color=accent
           small "{w_day_2}" color=ink
-          small "{w_hero_2}" color=ink
           space grow=1
           row gap=10 w=full
             button w_play_2 "Play" icon=play grow=1 min_h=54
@@ -39,7 +37,6 @@ page main
           text "{w_name_3}" size=28 color=ink
           small "{w_land_3}" color=accent
           small "{w_day_3}" color=ink
-          small "{w_hero_3}" color=ink
           space grow=1
           row gap=10 w=full
             button w_play_3 "Play" icon=play grow=1 min_h=54
@@ -49,7 +46,6 @@ page main
           text "{w_name_4}" size=28 color=ink
           small "{w_land_4}" color=accent
           small "{w_day_4}" color=ink
-          small "{w_hero_4}" color=ink
           space grow=1
           row gap=10 w=full
             button w_play_4 "Play" icon=play grow=1 min_h=54
@@ -59,7 +55,6 @@ page main
           text "{w_name_5}" size=28 color=ink
           small "{w_land_5}" color=accent
           small "{w_day_5}" color=ink
-          small "{w_hero_5}" color=ink
           space grow=1
           row gap=10 w=full
             button w_play_5 "Play" icon=play grow=1 min_h=54
@@ -69,7 +64,6 @@ page main
           text "{w_name_6}" size=28 color=ink
           small "{w_land_6}" color=accent
           small "{w_day_6}" color=ink
-          small "{w_hero_6}" color=ink
           space grow=1
           row gap=10 w=full
             button w_play_6 "Play" icon=play grow=1 min_h=54

@@ -1,0 +1,42 @@
+format = 1
+model = "5e195581377656628bdd3a8cedbf5b32"
+size = [
+    7,
+    24,
+    13,
+]
+solid = 647
+description = "a man in inca clothes, build 3"
+source = "written in Clay (assets/clay/pe_inca_m3.clay)"
+created = "2026-12-30T16:30:17Z"
+materials = [
+    [
+    3648,
+    474,
+],
+    [
+    3627,
+    56,
+],
+    [
+    3650,
+    56,
+],
+    [
+    3631,
+    45,
+],
+    [
+    3250,
+    16,
+],
+]
+
+[fine]
+model = "1dee02ebdca708a05f2920bb63f34d26"
+size = [
+    49,
+    191,
+    102,
+]
+detail = 8

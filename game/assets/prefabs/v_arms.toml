@@ -1,0 +1,25 @@
+format = 1
+model = "49d621332bc37e67623526e4e294c2e8"
+size = [
+    32,
+    16,
+    16,
+]
+solid = 292
+description = "of the fire caves: arms"
+source = "sources/lands"
+created = "2026-12-30T16:13:32Z"
+materials = [
+    [
+    6,
+    54,
+],
+    [
+    2328,
+    62,
+],
+    [
+    3933,
+    176,
+],
+]

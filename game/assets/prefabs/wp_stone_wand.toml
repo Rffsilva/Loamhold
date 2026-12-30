@@ -1,0 +1,30 @@
+format = 1
+model = "dfba5997da690cf8993cc25d10e4c0f3"
+size = [
+    1,
+    14,
+    1,
+]
+solid = 4
+description = "a stone wand: a pointed stone bound to a stick"
+source = "written in Clay (assets/clay/wp_stone_wand.clay)"
+created = "2026-12-30T16:14:32Z"
+materials = [
+    [
+    3914,
+    3,
+],
+    [
+    4064,
+    1,
+],
+]
+
+[fine]
+model = "4c897a2741eeee442ddb2876fae0bb43"
+size = [
+    4,
+    53,
+    4,
+]
+detail = 4

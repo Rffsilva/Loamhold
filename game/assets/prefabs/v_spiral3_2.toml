@@ -1,0 +1,17 @@
+format = 1
+model = "af1f929008b2d0cfed8fc20f54066667"
+size = [
+    48,
+    16,
+    48,
+]
+solid = 4210
+description = "of the fire caves: spiral3 2"
+source = "sources/lands"
+created = "2026-12-30T16:13:32Z"
+materials = [
+    [
+    2002,
+    4210,
+],
+]

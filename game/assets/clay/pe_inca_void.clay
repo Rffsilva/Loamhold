@@ -1,0 +1,48 @@
+model pe_inca_void "inca clothes, gone over to the void"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color v0 #0e0b16 rough=0.95
+color v2 #2c2340 rough=0.95
+color v3 #443660 rough=0.95
+color rift #b45cff glow=1.2
+part hips at=0,0.82,0
+  box at=0,0.06,0 size=0.240,0.21,0.375 round=0.06 color=v2
+  box at=0,-0.015,0 size=0.303,0.350,0.446 top=0.93 round=0.03 color=v2
+  paint box at=0,-0.165,0 size=1,0.05,1 color=rift only=v2
+  paint box at=0,-0.12,0 size=1,0.025,1 color=v0 only=v2
+part belly on hips at=0,0.16,0
+  box at=0,0.09,0 size=0.233,0.25,0.38 round=0.07 color=v2
+  paint box at=0,0.07,0 size=1,0.11,1 color=v0 only=v2
+  paint box at=0,0.046000000000000006,-0.200 size=1,0.04,0.034 color=rift only=v0
+  paint box at=0,0.094,-0.150 size=1,0.04,0.034 color=v3 only=v0
+  paint box at=0,0.046000000000000006,-0.100 size=1,0.04,0.034 color=rift only=v0
+  paint box at=0,0.094,-0.050 size=1,0.04,0.034 color=v3 only=v0
+  paint box at=0,0.046000000000000006,0.000 size=1,0.04,0.034 color=rift only=v0
+  paint box at=0,0.094,0.050 size=1,0.04,0.034 color=v3 only=v0
+  paint box at=0,0.046000000000000006,0.100 size=1,0.04,0.034 color=rift only=v0
+  paint box at=0,0.094,0.150 size=1,0.04,0.034 color=v3 only=v0
+  paint box at=0,0.046000000000000006,0.200 size=1,0.04,0.034 color=rift only=v0
+part torso on belly at=0,0.17,0
+  box at=0,0.12,0 size=0.245,0.3,0.425 round=0.08 color=v2
+  box at=0.0,0.225,0 size=0.275,0.09,0.365 round=0.04 color=rift
+  paint box at=0,0.2,0 size=1,0.022,1 color=v3 only=rift
+  box at=-0.150,0.03,0 size=0.05,0.44,0.405 round=0.02 color=v3
+  paint box at=-0.2,-0.11,0 size=0.2,0.03,1 color=rift only=v3
+  paint box at=-0.2,0.0,0 size=0.2,0.02,1 color=v2 only=v3
+  ball at=0.142,0.19,0 size=0.04,0.075,0.075 color=rift
+part arm on torso at=0,0.22,0.28 pair
+  ball at=0,0.016,-0.014 size=0.196,0.178,0.196 color=v2
+  tube 0,0.02,-0.014 0,-0.1,-0.008 r=0.090,0.098 flat color=v2
+  cyl at=0,-0.092,-0.008 r=0.102 height=0.022 color=rift
+  cyl at=0,-0.21,0 r=0.078 height=0.03 color=rift
+part elbow on arm at=0,-0.25,0
+part hand on elbow at=0,-0.202,0
+part leg on hips at=0,0,0.1 pair
+  tube 0,0.02,0 0,-0.27,0 r=0.092,0.104 flat color=v2
+  cyl at=0,-0.26,0 r=0.108 height=0.03 color=rift
+  cyl at=0,-0.365,0 r=0.083 height=0.03 color=v2
+part knee on leg at=0,-0.394,0
+part foot on knee at=0,-0.326,0
+  box at=0.04,-0.083,0 size=0.275,0.028,0.158 color=v0
+  tube 0.09,-0.07,-0.08 0.075,0.028,0 0.09,-0.07,0.08 r=0.016 color=rift
+  tube 0.0,-0.07,-0.078 0.0,0.035,0 0.0,-0.07,0.078 r=0.016 color=rift
+  cyl at=0,0.05,0 r=0.068 height=0.03 color=v2

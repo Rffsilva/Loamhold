@@ -1,0 +1,61 @@
+model pe_norse_m2 "a man in norse clothes, build 2"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color linen #e6dcc4 rough=0.95
+color leather #6a4428 rough=0.95
+color dark #3a261a rough=0.95
+color sole #1e1612 rough=0.95
+color gold #dca83c rough=0.95
+color iron #8a929a rough=0.95
+color trouser #5a5648 rough=0.95
+color red #a8301e rough=0.95
+color wool #4a6888 rough=0.95
+color navy #2c3a56 rough=0.95
+color fur #a89a88 rough=0.95
+color fur_d #6a5c50 rough=0.95
+part hips at=0,0.82,0
+  box at=0,0.06,0 size=0.240,0.21,0.375 round=0.06 color=trouser
+  box at=0,-0.015,0 size=0.308,0.290,0.454 top=0.91 round=0.03 color=wool
+  paint box at=0,-0.14,0 size=1,0.035,1 color=red only=wool
+  paint box at=0,-0.14,0 size=1,0.01,1 color=gold only=red
+  box at=0,0.13,0 size=0.268,0.055,0.406 round=0.02 color=leather
+  box at=0.132,0.13,0 size=0.025,0.067,0.06 color=iron
+  box at=0.03,0.04,0.228 size=0.04,0.2,0.05 round=0.01 color=dark
+  box at=0.03,0.15,0.228 size=0.035,0.08,0.035 color=iron
+part belly on hips at=0,0.16,0
+  box at=0,0.09,0 size=0.233,0.25,0.38 round=0.07 color=wool
+  box at=-0.152,-0.03,0 size=0.045,0.32,0.445 round=0.02 color=navy
+part torso on belly at=0,0.17,0
+  box at=0,0.12,0 size=0.245,0.3,0.425 round=0.08 color=wool
+  box at=-0.02,0.215,0 size=0.320,0.12,0.475 top=0.8,0.7 round=0.045 color=fur
+  ball at=0.142,0.16,-0.153 size=0.075,0.09,0.085 color=fur
+  ball at=0.142,0.17200000000000001,-0.076 size=0.075,0.09,0.085 color=fur_d
+  ball at=0.142,0.184,0.000 size=0.075,0.09,0.085 color=fur
+  ball at=0.142,0.16,0.076 size=0.075,0.09,0.085 color=fur_d
+  ball at=0.142,0.17200000000000001,0.153 size=0.075,0.09,0.085 color=fur
+  ball at=-0.167,0.184,-0.170 size=0.075,0.09,0.085 color=fur_d
+  ball at=-0.167,0.16,-0.085 size=0.075,0.09,0.085 color=fur
+  ball at=-0.167,0.17200000000000001,0.000 size=0.075,0.09,0.085 color=fur_d
+  ball at=-0.167,0.184,0.085 size=0.075,0.09,0.085 color=fur
+  ball at=-0.167,0.16,0.170 size=0.075,0.09,0.085 color=fur_d
+  box at=-0.152,0.03,0 size=0.05,0.36,0.425 round=0.02 color=navy
+part arm on torso at=0,0.22,0.28 pair
+  tube 0,0.02,-0.014 0,-0.12,-0.006 0,-0.24,0 r=0.080,0.078,0.068 color=wool
+  ball at=0,0.012,-0.014 size=0.166,0.148,0.166 color=wool
+part elbow on arm at=0,-0.25,0
+  tube 0,0.01,0 0,-0.18,0 r=0.068,0.060 color=wool
+  tube 0,-0.05,0 0,-0.18,0 r=0.078,0.072 flat color=leather
+  cyl at=0,-0.07,0 r=0.082 height=0.016 color=iron
+  cyl at=0,-0.155,0 r=0.079 height=0.016 color=iron
+part hand on elbow at=0,-0.202,0
+part leg on hips at=0,0,0.1 pair
+  tube 0,0.02,0 0,-0.4,0 r=0.088,0.070 color=trouser
+part knee on leg at=0,-0.394,0
+  tube 0,0.01,0 0,-0.32,0 r=0.072,0.060 color=trouser
+  cyl at=0,-0.05,0 r=0.076 height=0.022 color=linen
+  cyl at=0,-0.095,0 r=0.076 height=0.022 color=linen
+  cyl at=0,-0.14,0 r=0.076 height=0.022 color=linen
+  tube 0,-0.2,0 0,-0.33,0 r=0.080,0.070 color=leather
+  cyl at=0,-0.195,0 r=0.090 height=0.045 color=fur
+part foot on knee at=0,-0.326,0
+  ball at=0.045,-0.03,0 size=0.280,0.145,0.160 color=leather
+  box at=0.04,-0.083,0 size=0.275,0.026,0.158 color=sole

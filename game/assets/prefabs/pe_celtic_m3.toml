@@ -1,0 +1,50 @@
+format = 1
+model = "0516c45564926401959fbcf93013653e"
+size = [
+    7,
+    24,
+    13,
+]
+solid = 765
+description = "a man in celtic clothes, build 3"
+source = "written in Clay (assets/clay/pe_celtic_m3.clay)"
+created = "2026-12-30T16:30:07Z"
+materials = [
+    [
+    3637,
+    432,
+],
+    [
+    3630,
+    147,
+],
+    [
+    2500,
+    68,
+],
+    [
+    3649,
+    53,
+],
+    [
+    3635,
+    42,
+],
+    [
+    3255,
+    21,
+],
+    [
+    3250,
+    2,
+],
+]
+
+[fine]
+model = "b623db746f302a5ff04559fa151f00a8"
+size = [
+    55,
+    190,
+    98,
+]
+detail = 8

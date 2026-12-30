@@ -1,0 +1,24 @@
+format = 1
+model = "7da8564cb4eb7f3df10cfc31d4fc5b39"
+size = [
+    4,
+    4,
+    6,
+]
+solid = 58
+description = "part of the model pe_egyptian_m1"
+source = "part of assets/clay/pe_egyptian_m1.clay"
+created = "2026-12-30T16:30:29Z"
+materials = [[
+    3652,
+    58,
+]]
+
+[fine]
+model = "6079c8161ab79c022536de3991830288"
+size = [
+    26,
+    32,
+    42,
+]
+detail = 8
