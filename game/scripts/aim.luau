@@ -3,12 +3,14 @@
 -- middle of the screen is found first, and the body then aims at that.
 -- Everything that hits, mines, places or casts asks here, never game.aim.
 -- world: none
-local M = {}
+local own = require("own")
+local M = { own = own }
 
 local HEIGHT, SIDE, FAR = 0.25, 0.7, 4 -- the camera: above the eyes, to the right, behind
 local REACH = 5
 local LINE = { "#ffffffb0", "#ffd76ae0" }
 
+local away = {} -- player -> true while a menu or the view from above has the camera
 local behind = {} -- player -> where their camera stands, while they play in third person
 
 -- Bodies that are not a person's size: how far behind, above the eyes, to the right.
@@ -22,8 +24,12 @@ local FIT = {
 function M.camera(p, third, fov, rig)
     local fit = FIT[rig or ""] or USUAL
     behind[p] = if third then fit else nil
+    away[p] = nil
     if third then
         return { view = "third", distance = fit.far, height = fit.up, side = fit.side, fov = fov, hide_within = 1.7 }
+    end
+    if own.on(p) then -- at the eyes, with the body drawn (scripts/own.luau)
+        return { view = "third", distance = 0, height = 0, side = 0, fov = fov, hide_within = 0 }
     end
     return { view = "first", fov = fov }
 end
@@ -38,6 +44,11 @@ function M.cursor(p)
     end
 end
 
+-- Do they see through their own eyes (and not a menu, or from behind)?
+function M.eyes(p)
+    return not behind[p] and not away[p]
+end
+
 function M.third(p)
     return behind[p] ~= nil
 end
@@ -45,6 +56,7 @@ end
 -- The menus and the view from above have a camera of their own.
 function M.off(p)
     behind[p] = nil
+    away[p] = true
     M.outline(p, nil)
 end
 
@@ -138,7 +150,8 @@ M.REACH = REACH
 
 function M.forget(p)
     M.outline(p, nil)
-    behind[p] = nil
+    behind[p], away[p] = nil, nil
+    own.forget(p)
 end
 
 return M

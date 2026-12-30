@@ -455,8 +455,10 @@ and Shift always runs; in some suits you jump higher or run faster.
 "Fighting simulator" on the main menu: pick a class and step into a ring made for trying it. Nothing there is saved or lost.
 
 - Bells (right click): **Enemies** calls two void fighters and a shooter, again and again if you like. **Boss** calls one of
-  the six bosses, another each time. **Allies** calls three who play other classes; only you can heal them. **Quiet**
+  the six bosses, another each time. **Allies** calls three who play other classes. **Quiet**
   sends everyone away and makes you as good as new.
+- Your role: damage, healer or tank, on the menu or with the bell **Your role**. The allies fill the others: play damage and
+  a tank holds the boss while a healer mends you; play healer and nobody heals but you. Each class remembers its role.
 - Practice dummies on the right, hurt dummies to heal on the left. The top right says how much damage you do a second.
 - Behind the bells floats the weapon of every class: right click changes class. You carry two, Tab changes between them.
 - 60 points for the fighter's tree (T) are yours to try.
@@ -507,7 +509,9 @@ bar shows every skill in the color of its element.
 | Avatar | A firestorm | A healing vortex | Skin of rock, foes go for you | Very fast, with lightning |
 
 - Left click is a quick blow, right click a slam that changes with the element in the mace.
-- An avatar lasts 15 seconds: the other four skills turn to its element and are ready at once.
+- An avatar lasts 15 seconds: you blaze from head to foot in the color of the element, the other
+  four skills turn to it and are ready at once.
+- In first person you see your own arms and mace do what others see them do, with the effects on the mace.
 - **Critical blows.** The mace glows brighter with each blow that is not critical, and the next
   one is likelier to be. A critical blow uses the glow up. It never takes more than ten.
 - **Better maces** are made at a workbench from the one before: wood, stone, iron, glowshard,

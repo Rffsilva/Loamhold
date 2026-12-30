@@ -276,7 +276,13 @@ replaced. Build nothing for a class before its design is settled.
 - What is called stays where it was called. Totems have the kind `totem`: shots and aim pass through them.
 - Foes' shots: put the id in `combat.hostile`, or the totem of air can't pull it in. Foes that choose whom to hit ask
   `combat.taunted(id)` first (it returns a player's id).
-- Through a player's own eyes the held mace is no part of the body: `M.EYES` in `shaman.luau` says where its head is.
+- First person with a new class's weapon is the real body (`scripts/own.luau`): the camera at the eyes, the figure drawn a
+  step back so that the head stays behind it. Effects hang on `hand_r` as in third person. Its upper body plays the clips
+  `own_*` (`assets/motions/player`), and others see those too; a new body clip needs one in `own.CLIPS`. No clip may lean
+  the back forward, or the head comes into view. After a change: `motion_write` on `player`, `suit_cinderwing` and
+  `suit_anvilgale`, then `tools/own-clips.py --clean`. Check it with pictures: standing, running, looking up and down.
+- Not so in the Morel suit, an animal shape and water: there the engine's hand holds the mace, which is no part of the body,
+  and `M.EYES` in `shaman.luau` says where its head is.
 - The fifth skills of both carried weapons share one cooldown.
 
 ## The fighting simulator
@@ -284,7 +290,10 @@ replaced. Build nothing for a class before its design is settled.
 - `scripts/arena.luau`: a ring opened from the main menu (`title_sim.glass`) to try classes in. To the rest of the game it
   is a world with `arena = true`; ask `arena.on()`. Nothing done there is saved (`saves.practise`), dug or won for good.
 - Every class of `classes.LIST` is on the menu and on a stand by itself, those with `new = true` first. For an ally to
-  play it, add a line to `PLAYS`: skills that need no player to steer them.
+  play it, add a line to `PLAYS` under a role: skills that need no player to steer them.
+- Players have a role (`arena.role`, kept per class as `me_role_<class>`; `MADE_FOR` is what a class starts with). `gather`
+  brings a tank and a healer unless a player plays that, and damage for the rest. The tank taunts (`combat.taunt`), but
+  never takes a foe from a player who taunted it.
 - Allies have the kind `ally` and are in `combat.allies()`; `combat.friends` returns them and the hurt dummies too, so a
   heal for friends must go over `combat.friends`, never `kit.players`.
 - The bosses are the real ones (`bosses.spar`), without trophies. `kit.players()` is a list all scripts share: clone it

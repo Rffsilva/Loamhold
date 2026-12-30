@@ -1,10 +1,11 @@
 -- The fighting simulator: a ring of its own, opened from the main menu, to try the classes in.
 -- Practice dummies, hurt dummies to heal, a stand with every class's weapon, and four bells: a few
--- weak enemies, a boss, allies who play other classes, and quiet. Nothing done here is saved.
+-- weak enemies, a boss, allies who play other classes, and quiet. A fifth changes the role you
+-- play; the allies fill the others. Nothing done here is saved.
 -- world: none
 --
 -- To the rest of the game it is a world (worlds.practise) with `arena = true`. A class of classes.LIST
--- is on the menu and on a stand by itself; to let an ally play it, add a line to PLAYS.
+-- is on the menu and on a stand by itself; to let an ally play it, add a line to PLAYS under the role it fills.
 
 local sound = require("sound")
 local kit = require("kit/core")
@@ -53,6 +54,30 @@ function M.classes()
     return list
 end
 
+-- What someone comes to do in a party. A class starts with the role it is made for; the one
+-- chosen for it is remembered with the player.
+M.ROLES = { { id = "damage", name = "Damage" }, { id = "healer", name = "Healer" }, { id = "tank", name = "Tank" } }
+local MADE_FOR = { priest = "healer", shaman = "healer", warrior = "tank", paladin = "tank" }
+
+local function class_id(p)
+    return (classes.BY_ID[game.data(p, "me_sim") or ""] or M.classes()[1]).id
+end
+
+function M.role(p)
+    local class = class_id(p)
+    local id = game.data(p, "me_role_" .. class) or MADE_FOR[class]
+    for i, r in M.ROLES do
+        if r.id == id then
+            return r, i
+        end
+    end
+    return M.ROLES[1], 1
+end
+
+function M.set_role(p, id)
+    game.set_data(p, "me_role_" .. class_id(p), id)
+end
+
 function M.start()
     return { x = MID.x, y = Y + 0.1, z = MID.z + 9 }
 end
@@ -91,8 +116,9 @@ local BELLS = {
     { id = "boss", name = "Boss", x = -2 },
     { id = "allies", name = "Allies", x = 2 },
     { id = "quiet", name = "Quiet", x = 6 },
+    { id = "role", name = "Your role", x = -10 },
 }
-local COLOUR = { foes = "#FF8A70", boss = "#FFB04A", allies = "#8FE88F", quiet = "#BFD8FF" }
+local COLOUR = { foes = "#FF8A70", boss = "#FFB04A", allies = "#8FE88F", quiet = "#BFD8FF", role = "#F2D06B" }
 
 local hurt_ones = {} -- the dummies to heal
 
@@ -262,19 +288,26 @@ end
 
 ---------------------------------------------------------------- the allies
 
--- How an ally plays a class: its body, health, and its skills, first the one it likes best.
+-- How an ally plays a class in a role: its body, health, and its skills, first the one it likes best.
 -- { number, within how many metres of the foe (0: always), how many foes close by it wants }.
 -- Only skills that need no player to steer them, and none that takes a shape or a pet.
+-- mend: the skill that heals everyone close by. Who stands first in a list comes first.
 local PLAYS = {
-    warrior = { rig = "hero_smith", hp = 260, near = true, skills = { { 4, 6 }, { 3, 4, 2 }, { 5, 4 }, { 1, 4 } } },
-    hunter = { rig = "hero_ranger", hp = 150, skills = { { 1, 24 }, { 2, 18 } } },
-    mage = { rig = "hero_scholar", hp = 130, skills = { { 2, 6 }, { 5, 22 }, { 1, 22 } } },
-    priest = { rig = "hero_minstrel", hp = 150, skills = { { 2, 0 }, { 5, 22 }, { 1, 22 } } },
+    tank = {
+        { class = "warrior", rig = "hero_smith", hp = 340, near = true, skills = { { 4, 6 }, { 3, 4, 2 }, { 5, 4 }, { 1, 4 } } },
+        { class = "paladin", rig = "hero_sailor", hp = 340, near = true, skills = { { 3, 4 }, { 1, 4 }, { 2, 12 } } },
+    },
+    healer = {
+        { class = "priest", rig = "hero_minstrel", hp = 150, mend = 2, skills = { { 5, 22 }, { 1, 22 } } },
+        { class = "paladin", rig = "hero_sailor", hp = 200, near = true, mend = 4, skills = { { 1, 4 } } },
+    },
+    damage = {
+        { class = "hunter", rig = "hero_ranger", hp = 150, skills = { { 1, 24 }, { 2, 18 } } },
+        { class = "mage", rig = "hero_scholar", hp = 130, skills = { { 2, 6 }, { 5, 22 }, { 1, 22 } } },
+        { class = "warrior", rig = "hero_smith", hp = 260, near = true, skills = { { 3, 4, 2 }, { 5, 4 }, { 1, 4 } } },
+    },
 }
--- Who comes: the first three that are not the ringer's own class. The healer comes last, so
--- whoever plays a healer has the healing to themselves.
-local PARTY = { "warrior", "hunter", "mage", "priest" }
-local CLIP = { warrior = "slash", hunter = "shoot", mage = "cast", priest = "cast" }
+local CLIP = { warrior = "slash", paladin = "slash", hunter = "shoot", mage = "cast", priest = "cast" }
 
 local function name_tag(id, name)
     local part = health.get(id) / health.max(id)
@@ -287,39 +320,99 @@ local function in_fight(id, yes) -- a boss counts them among those in its ring
     end
 end
 
-local function call_allies(p)
-    local class = spells.class_of(p)
-    local have, n = {}, 0
-    for _, w in allies do
-        have[w.class.id] = true
-        n += 1
+-- The roles three allies fill: what no player here plays, and the rest does damage.
+local function wanted()
+    local played, list = {}, {}
+    for _, q in here() do
+        played[M.role(q.id).id] = true
     end
-    local e = game.entity(p)
-    local came = false
-    for _, id in PARTY do
-        if n < 3 and not have[id] and not (class and class.id == id) then
-            n += 1
-            came = true
-            local how, c = PLAYS[id], classes.BY_ID[id]
-            local pos = place(5, math.atan2(e.pos.z - MID.z, e.pos.x - MID.x) + (n - 2) * 0.7)
-            local a = game.spawn({ kind = "ally", name = c.name, pos = pos, rig = how.rig, props = { hp = how.hp, max_hp = how.hp, guard = true, own_rig = how.rig } })
-            if a then
-                combat.base(a, { walk = 4.6, run = 4.6 })
-                combat.buff(a, "ally", 1e6, { might = 0.5 }) -- they help; the fight is the player's to win
-                gear.show(a, c.weapon, {}, false, false)
-                flair.effect("holy_aura", pos)
-                allies[a] = { id = a, class = c, how = how, n = n, next = game.time() + 1, stay = 0, ready = {} }
-                name_tag(a, c.name)
-                in_fight(a, true)
+    for _, id in { "tank", "healer" } do
+        if not played[id] then
+            table.insert(list, id)
+        end
+    end
+    while #list < 3 do
+        table.insert(list, "damage")
+    end
+    return list
+end
+
+-- Who plays a role: a class nobody here has yet, if there is one.
+local function pick(role)
+    local players, taken = {}, {}
+    for _, q in here() do
+        players[class_id(q.id)] = true
+    end
+    for _, w in allies do
+        taken[w.class.id] = true
+    end
+    for _, free in {
+        function(id) return not players[id] and not taken[id] end,
+        function(id) return not taken[id] end,
+        function() return true end,
+    } do
+        for _, how in PLAYS[role] do
+            if free(how.class) then
+                return how
             end
         end
     end
-    host.hint(p, if came then "They fight at your side, but nobody heals them unless you do." else "Your allies are all here.", 5)
+    return PLAYS[role][1]
+end
+
+-- The allies as the roles want them: who is not needed any more goes, who is missing comes.
+local function gather(p)
+    local need = wanted()
+    for id, w in table.clone(allies) do
+        local i = table.find(need, w.role)
+        if i then
+            table.remove(need, i)
+        else
+            in_fight(id, nil)
+            away(allies, id)
+        end
+    end
+    local e = game.entity(p)
+    for k, role in need do
+        local how = pick(role)
+        local c = classes.BY_ID[how.class]
+        local pos = place(5, math.atan2(e.pos.z - MID.z, e.pos.x - MID.x) + (k - 2) * 0.7)
+        local a = game.spawn({ kind = "ally", name = c.name, pos = pos, rig = how.rig, props = { hp = how.hp, max_hp = how.hp, guard = true, own_rig = how.rig } })
+        if a then
+            combat.base(a, { walk = 4.6, run = 4.6 })
+            combat.buff(a, "ally", 1e6, { might = 0.5 }) -- they help; the fight is the player's to win
+            gear.show(a, c.weapon, {}, false, false)
+            flair.effect("holy_aura", pos)
+            local title = if role == "damage" then c.name else c.name .. ", " .. role
+            allies[a] = { id = a, class = c, role = role, title = title, how = how, n = k, next = game.time() + 1, stay = 0, ready = {} }
+            name_tag(a, title)
+            in_fight(a, true)
+        end
+    end
+    return #need > 0
+end
+
+local DOING = {
+    damage = "You play damage: a tank holds the foes and a healer mends you.",
+    healer = "You play the healer: nobody heals your allies unless you do.",
+    tank = "You play the tank: keep the foes on you. A healer mends you.",
+}
+
+local function call_allies(p)
+    host.hint(p, if gather(p) then DOING[M.role(p).id] else "Your allies are all here.", 5)
+end
+
+-- The role or the class of a player changed: the allies who are here make room for it.
+local function regroup(p)
+    if next(allies) then
+        gather(p)
+    end
 end
 
 -- Skill k of its class, as a player's own key would. True when it was cast.
 local function cast(w, e, foe, k, now)
     local eye = up(e.pos, 1.5)
+    foe = foe or e -- (a heal needs nobody to look at)
     local aim = combat.unit(foe.pos.x - eye.x, foe.pos.y + 0.9 - eye.y, foe.pos.z - eye.z)
     local why = spells.SKILLS[w.class.id][k]({ p = w.id, e = e, pos = e.pos, aim = aim, eye = eye, me = combat.of(w.id) })
     if why then
@@ -366,6 +459,64 @@ local function foe_of(e)
     return foe, best
 end
 
+-- Who needs healing most, and how well they are (0 to 1). The hurt dummies are the players' to heal.
+local function patient_of(e)
+    local worst, one = 1, nil
+    for _, list in { here(), combat.allies() } do
+        for _, o in list do
+            local part = health.get(o.id) / health.max(o.id)
+            if part < worst and kit.dist(o.pos, e.pos) < 40 then
+                worst, one = part, o
+            end
+        end
+    end
+    return one, worst
+end
+
+-- A healer's turn: everyone at once with its own skill, else light for who needs it most.
+-- True when there was somebody to look after.
+local function mend(w, e, now)
+    local o, part = patient_of(e)
+    if not o or part > 0.9 then
+        return false
+    end
+    local d = kit.dist(o.pos, e.pos)
+    local all = now >= (w.ready[w.how.mend] or 0) and part < 0.8
+    if d > (if all then 9 else 16) then
+        stride.go(w, e, o.pos, 7, 4.6, o.id, "run")
+        return true
+    end
+    stride.halt(w)
+    if now < w.next then
+        return true
+    end
+    if o.id ~= w.id then
+        walk.face(w, o.pos)
+    end
+    w.stay, w.next = now + 0.5, now + 1.5
+    moves.act(w.id, "cast")
+    if not (all and cast(w, e, nil, w.how.mend, now)) then
+        health.heal(o.id, 10)
+        flair.effect("heal_aura", o.pos)
+        sound.at("sk_priest_2", o.pos, 0.12)
+    end
+    return true
+end
+
+-- A tank's shout: what is close by goes for it, unless a player called it out.
+local function hold(w, e, now)
+    if now < (w.shout or 0) then
+        return
+    end
+    w.shout = now + 1.5
+    for id, o in combat.foes_near(e.pos, 12) do
+        local by = combat.taunted(id)
+        if o.kind ~= "dummy" and (not by or by == w.id) then
+            combat.taunt(id, w.id, 3)
+        end
+    end
+end
+
 local function think_ally(w, now)
     local e = game.entity(w.id)
     if not e then
@@ -373,6 +524,11 @@ local function think_ally(w, now)
         return
     end
     if now < w.stay then
+        return
+    end
+    if w.role == "tank" then
+        hold(w, e, now)
+    elseif w.role == "healer" and mend(w, e, now) then
         return
     end
     local foe, d = foe_of(e)
@@ -503,6 +659,13 @@ local RING_BELL = {
         end
         host.hint(p, "Quiet. You are well again and every skill is ready.", 4)
     end,
+    role = function(p)
+        local _, i = M.role(p)
+        M.set_role(p, M.ROLES[i % #M.ROLES + 1].id)
+        regroup(p)
+        kit.message(p, "Your role: " .. M.role(p).name, 2)
+        host.hint(p, DOING[M.role(p).id], 5)
+    end,
 }
 
 local last_ring = 0
@@ -523,20 +686,25 @@ function M.use(p, id)
         flair.effect("holy_aura", game.entity(p).pos)
         kit.message(p, c.name, 2)
         game.set_data(p, "me_sim", c.id)
+        regroup(p)
         return true
     end
     return false
 end
 
-local function about(e)
+local function about(p, e)
     if e.kind == "arena_stand" then
         local c = classes.BY_ID[e.props.class]
         return c.name .. ": " .. c.about .. ". Right click: play it"
     end
     local bell = e.props.bell
+    if bell == "role" then
+        local r, i = M.role(p)
+        return "You play " .. string.lower(r.name) .. ". Right click: " .. string.lower(M.ROLES[i % #M.ROLES + 1].name) .. ". Your allies fill the other roles"
+    end
     return "Right click: " .. (if bell == "foes" then "two void fighters and a shooter come. Ring again for more"
         elseif bell == "boss" then bosses.LIST[turn_of_boss].name .. " comes. Another boss each time"
-        elseif bell == "allies" then "three allies of other classes come to fight with you"
+        elseif bell == "allies" then "three allies come, for the roles you do not play"
         else "everyone leaves, and you are as good as new")
 end
 
@@ -552,7 +720,7 @@ game.every(0.3, function()
         if e and (e.kind == "arena_bell" or e.kind == "arena_stand") then
             if looking[q.id] ~= hit.id then
                 looking[q.id] = hit.id
-                host.hint(q.id, about(e), 6)
+                host.hint(q.id, about(q.id, e), 6)
             end
         else
             looking[q.id] = nil
@@ -577,7 +745,7 @@ end)
 
 function M.line(p)
     local d = dealt[p]
-    local text = "Enemies " .. count(enemies) + (if awake() then 1 else 0) .. "   Allies " .. count(allies)
+    local text = M.role(p).name .. "   Enemies " .. count(enemies) + (if awake() then 1 else 0) .. "   Allies " .. count(allies)
     if d then
         text = "Damage " .. math.floor(d.sum) .. ", " .. math.floor(d.sum / math.max(1, d.last - d.from)) .. " a second   " .. text
     end
@@ -605,7 +773,7 @@ game.every(0.5, function()
     end
     for id, w in allies do
         if game.entity(id) then
-            name_tag(id, w.class.name)
+            name_tag(id, w.title)
         end
     end
     for _, id in hurt_ones do

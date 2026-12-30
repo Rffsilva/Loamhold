@@ -193,7 +193,7 @@ M.SKILLS = S
 ---------------- 1: Hurl Element
 
 S[1].fire = {
-    name = "Fire Hurl", brief = "{40} damage, then it burns for {24} more", act = "cast", tip = "{40} damage, and it burns for {24} more over 6 seconds. The most in all",
+    name = "Hurl Fire", brief = "{40} damage, then it burns for {24} more", act = "cast", tip = "{40} damage, and it burns for {24} more over 6 seconds. The most in all",
     cast = function(c)
         play("fire_cast", c.pos, 0.25)
         local hit, dot = magic(c.p, 40), magic(c.p, 24)
@@ -210,7 +210,7 @@ S[1].fire = {
 }
 
 S[1].water = {
-    name = "Water Hurl", brief = "{18} to foes, heals friends {28}, all within 4 m", act = "cast", tip = "A bubble that bursts at a foe or a friend: {18} damage to foes, {28} healing to friends within 4 m",
+    name = "Hurl Water", brief = "{18} to foes, heals friends {28}, all within 4 m", act = "cast", tip = "A bubble that bursts at a foe or a friend: {18} damage to foes, {28} healing to friends within 4 m",
     cast = function(c)
         play("sk_shaman_3", c.pos, 0.22)
         local harm, heal = magic(c.p, 18), magic(c.p, 28)
@@ -251,7 +251,7 @@ S[1].water = {
 }
 
 S[1].earth = {
-    name = "Earth Hurl", brief = "{50} damage and a stun of 2 seconds", act = "smash", tip = "A rock: {50} damage at once, and the foe is stunned for 2 seconds",
+    name = "Hurl Earth", brief = "{50} damage and a stun of 2 seconds", act = "smash", tip = "A rock: {50} damage at once, and the foe is stunned for 2 seconds",
     cast = function(c)
         play("throw", c.pos, 0.5)
         local harm = magic(c.p, 50)
@@ -268,7 +268,7 @@ S[1].earth = {
 }
 
 S[1].air = {
-    name = "Air Hurl", brief = "{26} damage, jumps to four more foes", act = "cast", tip = "Lightning: {26} damage, and it jumps on to four more foes close by, a little weaker each time",
+    name = "Hurl Lightning", brief = "{26} damage, jumps to four more foes", act = "cast", tip = "Lightning: {26} damage, and it jumps on to four more foes close by, a little weaker each time",
     cast = function(c)
         local id, e = C.target(c.p, c.aim, c.eye, 24)
         if not id then
@@ -826,6 +826,32 @@ local function before(p)
     }
 end
 
+-- An avatar blazes from head to foot in the colour of the element. The avatars themselves,
+-- through their own eyes, see it on their arms and at the edge of the view.
+local function blaze(p, m)
+    local b = game.entity(p) and C.of(p).buffs.avatar
+    local eyes = b and not aim.third(p)
+    local look = if not b then "" elseif eyes then b.el .. "o" else b.el
+    local n = if b then #kit.players() else 0
+    if m.avatar_look == look and m.avatar_seen == n then
+        return
+    end
+    m.avatar_look, m.avatar_seen = look, n
+    for _, id in m.blaze or {} do
+        game.flare_stop(id)
+    end
+    m.blaze = {}
+    if b then
+        for _, q in kit.players() do
+            local id = game.flare(if eyes and q.id == p then "sh_aura_eyes" else "sh_aura", p, { player = q.id, color = M.AURA[b.el] })
+            if id then
+                table.insert(m.blaze, id)
+            end
+        end
+    end
+end
+M.AURA = { fire = "#ff7a1e", water = "#2f8cff", earth = "#e8a83c", air = "#8fe4ff" }
+
 -- The glow of the mace: brighter the likelier the next blow is a critical one.
 local GLOWS = { 0.6, 1.1, 1.8, 2.8 }
 function M.glow(p, out)
@@ -833,7 +859,7 @@ function M.glow(p, out)
     local dull = (C.of(p).dull or 0) * (0.1 + 0.02 * C.stat(p, "agi"))
     local step = if not out or not game.entity(p) then 0 else 1 + math.min(3, math.floor(dull * 4.2))
     local el = M.imbued(p)
-    local own = not aim.third(p)
+    local own = not aim.third(p) and not aim.own.on(p) -- (an animal shape or a suit: only the mace is seen)
     local look = if step == 0 then "" else step .. (el or "") .. (if own then "o" else "")
     if m.look == look then
         return
@@ -858,6 +884,9 @@ function M.glow(p, out)
     -- held closer to the camera: for them it burns on something unseen that is kept there.
     if own and not (m.spot and game.entity(m.spot)) then
         m.spot = game.spawn({ kind = "mace_glow", pos = before(p) })
+    elseif m.spot and not own then
+        game.remove(m.spot)
+        m.spot = nil
     end
     for _, q in kit.players() do
         local eyes = own and q.id == p
@@ -873,6 +902,7 @@ end
 
 game.on("tick", function()
     for p, m in mine do
+        blaze(p, m)
         if m.spot and game.entity(m.spot) and next(m.loops or {}) then
             local pos = before(p)
             if pos then
@@ -886,6 +916,9 @@ M.HEAD = { x = 0.5, y = -0.13, z = 0 } -- the head of the mace, from the middle 
 function M.reset(p)
     if mine[p] then
         M.glow(p, false)
+        for _, id in mine[p].blaze or {} do
+            game.flare_stop(id)
+        end
         if mine[p].spot and game.entity(mine[p].spot) then
             game.remove(mine[p].spot)
         end

@@ -3,6 +3,7 @@ look loam
 menu
 preview c_name="Shaman: Skybreaker" c_about="A totem mace: storm, stone, fire and water listen to it."
 preview c_skill_1="Forked Lightning" c_tip_1="Lightning that jumps between up to four foes" c_skill_2="Molten Burst" c_tip_2="Lava: 34 damage, and it goes on burning" c_skill_3="Spring Totem" c_tip_3="A totem that heals everyone near it for 12 seconds" c_skill_4="Earthshaker" c_tip_4="The ground heaves: foes around you are thrown and stunned" c_skill_5="Spirit Wolf" c_tip_5="Run as a wolf: 60% faster for 8 seconds"
+preview role_1="Damage" role_on_1=false role_2="Healer" role_on_2=true role_3="Tank" role_on_3=false
 preview class_1="Warrior" class_on_1=false class_2="Paladin" class_on_2=false class_3="Hunter" class_on_3=false class_4="Rogue" class_on_4=false class_5="Priest" class_on_5=false class_6="Shaman" class_on_6=true class_7="Mage" class_on_7=false class_8="Warlock" class_on_8=false class_9="Monk" class_on_9=false class_10="Druid" class_on_10=false class_11="Demon Hunter" class_on_11=false class_12="Death Knight" class_on_12=false class_13="Evoker" class_on_13=false class_14="" class_on_14=false class_15="" class_on_15=false class_16="" class_on_16=false class_17="" class_on_17=false class_18="" class_on_18=false class_19="" class_on_19=false class_20="" class_on_20=false class_21="" class_on_21=false class_22="" class_on_22=false class_23="" class_on_23=false class_24="" class_on_24=false
 
 page main
@@ -65,6 +66,13 @@ page main
           col gap=0 grow=1 across=fill
             text "{c_skill_5}"
             small "{c_tip_5}" color=ink
+    row gap=14 w=full
+      col gap=2 w=330
+        text "Your role"
+        small "The allies you call fill the others." color=ink
+      button s_role_1 "{role_1}" on=role_on_1 grow=1 min_h=52
+      button s_role_2 "{role_2}" on=role_on_2 grow=1 min_h=52
+      button s_role_3 "{role_3}" on=role_on_3 grow=1 min_h=52
     row gap=14 w=full
       button t_back "Back" icon=arrow-left .quiet key="Esc" w=260 min_h=64
       button s_go "Enter the ring" icon=sword .primary first grow=1 min_h=64

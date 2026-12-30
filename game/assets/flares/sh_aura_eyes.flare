@@ -1,0 +1,10 @@
+flare sh_aura_eyes "the same blaze as the avatar sees it: on the arms and what they hold, and up both sides of the view"
+loop 0.8
+color main #ff7a1e
+color core #ffffff
+at 0-0.8 flame rate=26 on=hand_r pos=0.4,0,0 area=0.16 dir=up speed=0.6 size=0.12..0.2>0.05 stretch=1.8>2.8 rough=0.5 life=0.25..0.4 eaten=0>0.1>1 flow=3 follow
+at 0-0.8 flame rate=16 on=hand_l area=0.1 dir=up speed=0.5 size=0.1..0.17>0.04 stretch=1.8>2.6 rough=0.5 life=0.25..0.4 eaten=0>0.1>1 flow=3 follow
+at 0-0.8 flame rate=20 on=body pos=0.95,0.55,-0.95 area=0.22 dir=up speed=2..3 size=0.26..0.42>0.1 stretch=2.4>3.4 rough=0.45 life=0.28..0.4 eaten=0>0.15>1 flow=3 follow
+at 0-0.8 flame rate=20 on=body pos=0.95,0.55,1.0 area=0.22 dir=up speed=2..3 size=0.26..0.42>0.1 stretch=2.4>3.4 rough=0.45 life=0.28..0.4 eaten=0>0.15>1 flow=3 follow
+at 0-0.8 spark rate=40 on=body pos=0,0.6,0 area=0.9..1.6 within=rim dir=up speed=3..5 drag=0 size=0.04>0.015 stretch=8 life=0.4..0.6 color=core>main
+at 0-0.8 flash amount=0.07

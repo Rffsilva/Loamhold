@@ -399,6 +399,7 @@ end
 function fill.sim(p)
     local c = sim_class(p)
     show_choices(p, "class", host.classes(), c.id, 24)
+    show_choices(p, "role", host.roles, host.role(p).id, 3)
     game.ui_set(p, "c_name", c.name .. ": " .. c.label)
     game.ui_set(p, "c_about", c.about .. ".")
     for k = 1, 5 do
@@ -521,6 +522,13 @@ function press.s_class(p, _, n)
     local c = host.classes()[n]
     if c then
         game.set_data(p, "me_sim", c.id)
+        fill.sim(p)
+    end
+end
+
+function press.s_role(p, _, n)
+    if host.roles[n] then
+        host.set_role(p, host.roles[n].id)
         fill.sim(p)
     end
 end
