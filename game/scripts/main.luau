@@ -1,7 +1,7 @@
 -- Loamhold: dig, craft, build, farm and fight your way to the Warden.
 -- world: main
 --
--- Two tools are equipped at most, and Tab changes between them (X: bare hands).
+-- One tool is equipped, a weapon with skills. Tab changes between it and the bar of things.
 -- The tool that is out says what the one bar at the bottom is:
 --   no tool, or a tool to work with: nine things to use, 1 to 9 or the wheel
 --   a class weapon: its five skills, 1 to 5 (classes, spells, combat.luau)
@@ -69,10 +69,11 @@ local REACH = 5
 local DAY_MINUTES = 14
 local BAG = 36 -- slots 1 to 9 are the hotbar
 local WORN = 40 -- 37 to 40: helmet, chestplate, leggings, boots
-local SLOTS = 42 -- 41 and 42: the two tools equipped
--- Tab changes tools, and so does G, which the screens said while Cubiq 0.18 lost every key after Tab.
-local KEYS = { primary = "MouseLeft", key0 = { "R", "0" }, own_menu = true, controls = { dev = "F3", tool = { "Tab", "G" }, away = "X", suit = "F", trees = "T", class = "V", map = "M" } }
--- On a controller LB changes the tool, RB the thing on the bar, RS and Back are the suit's F and R.
+local TOOL = 41 -- the tool equipped: a weapon with skills
+local SLOTS = 41
+-- Tab takes the tool out and puts it away, and so does G, which the screens said while Cubiq 0.18 lost every key after Tab.
+local KEYS = { primary = "MouseLeft", key0 = { "R", "0" }, own_menu = true, controls = { dev = "F3", tool = { "Tab", "G" }, suit = "F", trees = "T", class = "V", map = "M" } }
+-- On a controller LB takes the tool out, RB the thing on the bar, RS and Back are the suit's F and R.
 if game.set_pad then -- (engine 0.17 and newer)
     game.set_pad({ scroll_up = false, controls = { tool = "LB", suit = "RS" }, key0 = "Back" })
 end
@@ -84,7 +85,7 @@ local state = {}
 local function st(p)
     local s = state[p]
     if not s then
-        s = { inv = {}, grid = {}, keys = {}, sel = 1, tool = 1, food = 100, air = 100, next_hit = 0 }
+        s = { inv = {}, grid = {}, keys = {}, sel = 1, food = 100, air = 100, next_hit = 0 }
         state[p] = s
     end
     return s
@@ -115,32 +116,32 @@ local function tip_later(p, seconds, fn)
     end)
 end
 
--- The slot of the tool that is out, or nil: bare hands.
-local function tool_slot(p)
+-- Is the tool out (s.out)? Then the bar is its skills. Else the player builds and crafts, and the bar is things.
+local function tool_out(p)
     local s = st(p)
-    return if not s.away and not tasks.carried(p) and s.inv[WORN + s.tool] then WORN + s.tool else nil
-end
-
-local function has_class_out(p)
-    local i = tool_slot(p)
-    return i ~= nil and I[st(p).inv[i].id].class ~= nil
+    return s.out == true and s.inv[TOOL] ~= nil and not tasks.carried(p)
 end
 
 -- The thing chosen on the bar, for the right button; none while the bar is skills.
 local function chosen(p)
     local s = st(p)
-    return if has_class_out(p) or tasks.carried(p) then nil else s.inv[s.sel]
+    return if tool_out(p) or tasks.carried(p) then nil else s.inv[s.sel]
 end
 
--- What is in the hand, for the left button: the tool that is out, else the thing
--- chosen. A tool only works from its slot: on the bar it is a thing carried.
-local function held(p)
-    local i = tool_slot(p)
-    if i then
-        return st(p).inv[i]
+-- The slot of what is in the hand: the tool that is out, else the thing chosen. A weapon with
+-- skills only works from its own slot: on the bar it is a thing carried.
+local function hand_slot(p)
+    if tool_out(p) then
+        return TOOL
     end
     local it = chosen(p)
-    return if it and not I[it.id].equip then it else nil
+    return if it and not I[it.id].equip then st(p).sel else nil
+end
+
+-- What is in the hand, for the left button.
+local function held(p)
+    local i = hand_slot(p)
+    return i and st(p).inv[i]
 end
 
 local function lower(id)
@@ -267,11 +268,8 @@ local function refresh(p)
     for i = 1, if s.menu then BAG else 9 do
         game.ui_set(p, "s" .. i, bag.view(s.inv[i], i == s.sel and not s.menu))
     end
-    for i = 1, 2 do
-        local t, on = s.inv[WORN + i], i == s.tool and not s.away
-        game.ui_set(p, "t" .. i, if t then bag.view(t, on) else { on = on or nil, tip = "No tool: bare hands\nPut any tool, bow or class weapon here" })
-    end
-    game.ui_set(p, "things", if has_class_out(p) then nil else true)
+    game.ui_set(p, "t1", bag.view(s.inv[TOOL], tool_out(p)) or { tip = "No tool equipped\nPut a weapon with skills here, and Tab takes it out" })
+    game.ui_set(p, "things", if tool_out(p) then nil else true)
     show_hand(p)
     game.ui_set(p, "armor", if s.menu ~= "bag" then (armour_cut(p) > 0 and math.round(armour_cut(p) * 100) or nil) else nil)
     if not s.menu then
@@ -381,12 +379,11 @@ end
 local function give(p, id, n, left)
     local s = st(p)
     local rest = bag.new(id, n, left)
-    if I[id].equip and n == 1 then
-        -- a tool goes to an empty tool slot, the one that is out first
-        for _, i in { WORN + s.tool, WORN + 3 - s.tool } do
-            if rest and not s.inv[i] then
-                s.inv[i], rest = rest, nil
-            end
+    if I[id].equip and n == 1 and not s.inv[TOOL] then
+        s.inv[TOOL], rest = rest, nil
+        if not s.out then
+            hint(p, I[id].label .. " equipped. Press Tab to take it out.", 4)
+            s.tab_told = s.hint_turn
         end
     end
     rest = rest and bag.put(s.inv, 1, BAG, rest)
@@ -569,7 +566,7 @@ local function wear(p, i)
     local it = s.inv[i]
     if not it or not I[it.id].uses then
         return
-    elseif I[it.id].equip and game.random() < 0.12 * trees.rank(p, "care") then
+    elseif I[it.id].tree and game.random() < 0.12 * trees.rank(p, "care") then
         return
     end
     it.left -= 1
@@ -898,7 +895,7 @@ local function mine(p, s, dt)
         stop_mining(p) -- a hoe turns soil over, it does not dig it out
         return
     end
-    local key = land.key(x, y, z) .. (tool_slot(p) or "")
+    local key = land.key(x, y, z) .. (hand_slot(p) or "")
     local m = s.mining
     if not m or m.key ~= key then
         local name = land.name(x, y, z)
@@ -949,7 +946,7 @@ local function mine(p, s, dt)
         flag(p, "got_stone")
     end
     if held(p) and I[held(p).id].tool then
-        wear(p, tool_slot(p))
+        wear(p, hand_slot(p))
     end
 end
 
@@ -1361,7 +1358,7 @@ local function click_slot(p, id, right, shift)
                 return I[item].part == n
             end
         elseif kind == "t" then
-            i = WORN + n
+            i = TOOL
             accepts = function(item)
                 return I[item].equip == true
             end
@@ -1393,8 +1390,8 @@ local function click_slot(p, id, right, shift)
                 rest = bag.put(s.kiln, 2, 2, stack)
             elseif part and not s.inv[BAG + part] then
                 s.inv[BAG + part] = stack
-            elseif I[stack.id].equip and not (s.inv[WORN + 1] and s.inv[WORN + 2]) then
-                s.inv[if s.inv[WORN + s.tool] then WORN + 3 - s.tool else WORN + s.tool] = stack
+            elseif I[stack.id].equip and not s.inv[TOOL] then
+                s.inv[TOOL] = stack
             elseif i <= 9 then
                 rest = bag.put(s.inv, 10, BAG, stack)
             else
@@ -1868,7 +1865,7 @@ local function till(p, x, y, z)
     end
     land.set(p, "tilled", x, y, z)
     moves.swing(p, "use")
-    wear(p, tool_slot(p))
+    wear(p, hand_slot(p))
     sound.at("dig", middle(x, y, z), 0.45, "dirt")
 end
 
@@ -2661,7 +2658,7 @@ function use_hall(p, id)
         sound.to(p, "sk_paladin_5", 0.3)
         require("flair").effect("holy_aura", game.entity(p).pos)
         kit.message(p, c.name .. ": " .. c.label, 3)
-        hint(p, "1 to 5: skills     Left click: strike" .. (if c.new then "     Right click: slam     V: choose the elements" else "") .. "     Tab: your other tool     X: bare hands     Point at the skills in the inventory (E) to read them", 9)
+        hint(p, "1 to 5: skills     Left click: strike" .. (if c.new then "     Right click: slam     V: choose the elements" else "") .. "     Tab: back to building     Point at the skills in the inventory (E) to read them", 9)
         return true
     end
     return false
@@ -2889,7 +2886,7 @@ local function strike(p, hit)
     sound.at(if d and d.tool == "sword" then "sword_hit" else "tool_hit", hit.point, 0.4)
     game.damage(hit.id, (d and d.damage or 7) * combat.power(p), p)
     if d and d.tool then
-        wear(p, tool_slot(p))
+        wear(p, hand_slot(p))
     end
 end
 
@@ -2904,8 +2901,8 @@ function maul_wall(p, aim, eye)
     game.swing(p)
     moves.act(p, "smash")
     game.after(0.24, function()
-        if city.hit(hit.point, 1.7, 150, p) > 0 then
-            wear(p, tool_slot(p))
+        if city.hit(hit.point, 1.7, 150, p) > 0 and held(p) and held(p).id == "maul" then
+            wear(p, hand_slot(p))
         end
     end)
     return true
@@ -3004,13 +3001,13 @@ local function use(p, aim, eye, again)
     local it = chosen(p)
     local d = it and I[it.id]
     if not d then
-        local tool = held(p)
-        if not again and tool and (tool.id == "bow" or tool.id == "hoe") then
-            hint(p, if tool.id == "bow" then "Hold left click to draw the bow." else "Left click grass or dirt to till it.", 3)
-        end
         return
     end
-    if d.equip then
+    if it.id == "bow" or it.id == "hoe" then
+        if not again then
+            hint(p, if it.id == "bow" then "Hold left click to draw the bow." else "Left click grass or dirt to till it.", 3)
+        end
+    elseif d.equip then
         if not again then
             equip(p, s.sel)
         end
@@ -3112,7 +3109,7 @@ local function hold_use(p, s, dt)
             end
             sound.at("bow_shot", eye, 0.35)
             moves.swing(p, "shoot")
-            wear(p, tool_slot(p))
+            wear(p, hand_slot(p))
         end
     end
     if down and it and B[it.id] then
@@ -3205,33 +3202,30 @@ end
 local function changed_tool(p)
     local s = st(p)
     s.dirty = true
+    if s.tab_told and s.tab_told == s.hint_turn then -- (told to press Tab: done)
+        game.ui_set(p, "hint", nil)
+    end
+    s.tab_told = nil
     stop_mining(p)
     refresh(p)
     sound.to(p, "equip", 0.2)
 end
 
--- Take the tool in slot i of the bag in the hand. It goes to the tool slot that is out
--- if that is empty, else to the other if that is; else it changes places with the one out.
+-- Equip the tool in slot i of the bag and take it out. The one that was equipped takes its place.
 function equip(p, i)
     local s = st(p)
-    local n = s.tool
-    if s.inv[WORN + n] and not s.inv[WORN + 3 - n] then
-        n = 3 - n
-    end
-    s.inv[WORN + n], s.inv[i] = s.inv[i], s.inv[WORN + n]
-    s.tool, s.away = n, nil
+    s.inv[TOOL], s.inv[i] = s.inv[i], s.inv[TOOL]
+    s.out = true
     changed_tool(p)
 end
 
 -- Have this tool out, wherever it is carried.
 function take_out(p, id)
     local s = st(p)
-    for n = 1, 2 do
-        if s.inv[WORN + n] and s.inv[WORN + n].id == id then
-            s.tool, s.away = n, nil
-            changed_tool(p)
-            return
-        end
+    if s.inv[TOOL] and s.inv[TOOL].id == id then
+        s.out = true
+        changed_tool(p)
+        return
     end
     for i = 1, BAG do
         if s.inv[i] and s.inv[i].id == id then
@@ -3254,25 +3248,22 @@ game.on("control", function(p, name, down)
         else
             hint(p, "F and R are for suits: press E and click one to wear it.", 3)
         end
-    elseif (name == "tool" or name == "away") and tasks.put_down(p) then
+    elseif name == "tool" and tasks.put_down(p) then
         sound.to(p, "touch_wood", 0.3)
     elseif name == "tool" then
-        -- from bare hands: the same tool again
-        if s.away then
-            s.away = nil
+        if s.inv[TOOL] then
+            s.out = not s.out
+            changed_tool(p)
         else
-            s.tool = 3 - s.tool
+            s.out = nil
+            hint(p, "No tool equipped: press E and put a weapon with skills beside your armour.", 3)
         end
-        changed_tool(p)
     elseif name == "trees" then
         open_trees(p)
     elseif name == "map" then
         open_map(p)
     elseif name == "class" then
         open_elements(p)
-    elseif name == "away" then
-        s.away = not s.away or nil
-        changed_tool(p)
     end
 end)
 
@@ -3391,7 +3382,7 @@ game.on("action", function(p, which, aim, eye)
         pick_slot(p, if which == "scroll_up" then (s.sel - 2) % 9 + 1 else s.sel % 9 + 1)
         local it = chosen(p)
         if it and I[it.id].equip then
-            hint(p, "Right click: take the " .. lower(it.id) .. " in your hand.", 2)
+            hint(p, "Right click: equip the " .. lower(it.id) .. ".", 2)
         end
     elseif which == "drop" then
         local it = chosen(p)
@@ -3636,19 +3627,24 @@ kit.on("death", function(id)
         return
     end
     -- One after-image at a time: with a new one the old is gone, and all it held. What is
-    -- equipped (the two tools, the armour) stays on its player.
+    -- equipped (the tool, the armour) stays on its player, and so does a pick, sword or the like chosen on the bar.
     local lost, carried, worn = s.satchel_text ~= nil, {}, {}
-    for i = 1, BAG do
-        carried[i], s.inv[i] = s.inv[i], nil
-    end
     for i = BAG + 1, SLOTS do
         worn[i - BAG] = s.inv[i]
+    end
+    for i = 1, BAG do
+        local it = s.inv[i]
+        if i == s.sel and it and I[it.id].tree and not I[it.id].equip then
+            worn[SLOTS - BAG + 1] = it
+        else
+            carried[i], s.inv[i] = it, nil
+        end
     end
     forget_things(id)
     s.dirty = true
     local text = bag.encode(carried, BAG)
     saves.set_data(id, "satchel", text)
-    saves.set_data(id, "satchel_look", bag.encode(worn, SLOTS - BAG))
+    saves.set_data(id, "satchel_look", bag.encode(worn, SLOTS - BAG + 1))
     if not text then
         saves.set_data(id, "satchel_at", nil)
         refresh(id)
@@ -3788,7 +3784,7 @@ trees.setup({
         show_tree(p)
     end,
     hand = function(p)
-        local i = tool_slot(p)
+        local i = hand_slot(p)
         return i and I[st(p).inv[i].id].tree
     end,
     boss = function(id)
@@ -4123,18 +4119,10 @@ arena.setup({
     feed = function(p)
         st(p).food = 100
     end,
-    -- into the empty tool slot, or in the place of the one that is out
+    -- in the place of the one before
     arm = function(p, id)
         local s = st(p)
-        for n = 1, 2 do
-            if s.inv[WORN + n] and s.inv[WORN + n].id == id then
-                take_out(p, id)
-                return
-            end
-        end
-        local n = if s.inv[WORN + s.tool] and not s.inv[WORN + 3 - s.tool] then 3 - s.tool else s.tool
-        s.inv[WORN + n] = bag.new(id, 1)
-        s.tool, s.away = n, nil
+        s.inv[TOOL], s.out = bag.new(id, 1), true
         changed_tool(p)
     end,
 })
@@ -4170,7 +4158,7 @@ local function enter_arena(p, hero)
         game.ui(p, "hud")
         game.ui_set(p, "goal", nil)
         local class = classes.BY_ID[game.data(p, "me_sim") or ""] or arena.classes()[1]
-        s.inv[WORN + 1] = bag.new(class.weapon, 1)
+        s.inv[TOOL], s.out = bag.new(class.weapon, 1), true
         refresh(p)
         show_vitals(p)
         arena.enter(p)
@@ -4202,16 +4190,23 @@ function enter_world(p, hero, first)
         if been then
             local text = (saves.data(p, "bag1") or string.rep("0", 100)) .. (saves.data(p, "bag2") or "")
             s.inv = bag.decode(text)
-            if #text <= 200 then
-                -- saved before there were tool slots: the first tool and the first class weapon of the bar
-                for i = 9, 1, -1 do
-                    local d = s.inv[i] and I[s.inv[i].id]
-                    if d and d.equip then
-                        local at = if d.class then SLOTS else WORN + 1
-                        s.inv[at], s.inv[i] = s.inv[i], s.inv[at]
-                        s.dirty = true
+            if #text ~= 5 * SLOTS then
+                -- saved with two tool slots, or none: one weapon with skills stays equipped, the rest goes in the bag
+                local was = { s.inv[TOOL] or false, s.inv[TOOL + 1] or false }
+                s.inv[TOOL], s.inv[TOOL + 1], s.no_room = nil, nil, {}
+                for _, stack in was do
+                    if stack and I[stack.id].equip and not s.inv[TOOL] then
+                        s.inv[TOOL] = stack
+                    elseif stack then
+                        table.insert(s.no_room, bag.put(s.inv, 1, BAG, stack))
                     end
                 end
+                for i = 1, 9 do
+                    if not s.inv[TOOL] and s.inv[i] and I[s.inv[i].id].equip then
+                        s.inv[TOOL], s.inv[i] = s.inv[i], nil
+                    end
+                end
+                s.dirty = true
             end
         else
             bag.put(s.inv, 1, BAG, bag.new("berries", 3))
@@ -4293,6 +4288,10 @@ function enter_world(p, hero, first)
         game.ui(p, "hud")
         s.in_hand = nil
         refresh(p)
+        for _, stack in s.no_room or {} do
+            give(p, stack.id, stack.n, stack.left)
+        end
+        s.no_room = nil
     end
     local function folk(breathe)
         town.wake(p, breathe)
@@ -4315,7 +4314,7 @@ function enter_world(p, hero, first)
         end
         guide.start(p)
         if title.settings(p).tips then
-            hint(p, "Hold left click: mine     Right click: place or use     E: inventory     1-9 or wheel: pick     Tab: change tool", 14)
+            hint(p, "Hold left click: mine     Right click: place or use     E: inventory     1-9 or wheel: pick", 14)
         end
         if starts_over then
             hint(p, "Levels are gone and everyone starts over: grow your trees and win the suits from the bosses. Press T.", 14)

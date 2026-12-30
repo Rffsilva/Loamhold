@@ -53,7 +53,7 @@ local function look(stacks)
     local hand, best, armour = nil, 0, {}
     for _, s in stacks do
         local d = I[s.id]
-        local worth = if d.class then 40 elseif d.equip then d.damage or 0 else 0
+        local worth = if d.class then 40 else d.damage or 0
         if worth > best then
             hand, best = s.id, worth
         end

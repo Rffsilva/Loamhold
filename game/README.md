@@ -8,12 +8,11 @@ down for ore, and get home before dark.
 | Key | What it does |
 |---|---|
 | W A S D, Space, Shift | Walk, jump, run |
-| Left click (hold) | Your tool: mine, hit, draw the bow, till |
+| Left click (hold) | With what is in your hand: mine, hit, draw the bow, till |
 | Right click (hold) | The thing chosen on the bar: place, eat, throw, put on armour. Also opens things |
-| Tab (or G) | Change between your two tools |
-| X | Bare hands, and back to the tool |
-| 1 to 9, wheel | Choose a thing on the bar; the number of a tool takes it in your hand |
-| 1 to 5, with a class weapon out | Its five skills |
+| Tab (or G) | Your tool and its skills, or building and crafting |
+| 1 to 9, wheel | Choose the thing in your hand |
+| 1 to 5, with your tool out | Its five skills |
 | V, with a mace out | Choose an element for each skill |
 | F, R | The suit you wear: its way of moving, and its one big move |
 | E | Inventory and crafting (Shift+click moves a stack quickly) |
@@ -22,21 +21,21 @@ down for ore, and get home before dark.
 | Esc | The pause menu: the keys, settings, main menu, save and quit |
 | F3 | The developer menu |
 
-## Tools: two at a time
+## One tool, and building
 
-Beside the bar are two tool slots. Any pick, axe, shovel, sword, bow, hoe,
-maul or class weapon goes in them, two at most, and Tab changes which one is
-out. The one that is out is how you play right now:
+Beside your armour in the inventory (E) is one slot for your tool: a weapon with
+skills of its own. Tab takes it out and puts it away, so there are two ways to play:
 
-- **No tool, or a tool to work with**: the bar is your nine things. The tool
-  stays in your hand while you place, eat and plant, so nobody has to change
-  from the pick to the planks and back.
-- **A class weapon**: the bar is its five skills.
+- **Your tool is out**: the bar is its five skills, left click strikes and right
+  click is its own attack where it has one.
+- **Building and crafting**: the bar is your nine things. What you choose is in
+  your hand: left click mines, hits, tills or draws the bow with it, right click
+  places, eats or plants it. Picks, axes, shovels, hoes, swords and bows are
+  things on the bar.
 
-A new tool goes to an empty tool slot by itself. Others can be carried in the
-bag or on the bar: press their number to change places with the one in your
-hand, or right click them in passing with the wheel. Worlds from before get
-their first tool and first class weapon put in the slots.
+A new weapon goes to the empty slot by itself. To change it, put another in the
+slot, or press the number of one on the bar. In worlds from before, one weapon with
+skills stays equipped and whatever else was in the two tool slots is in your bag.
 
 ## Worlds and characters
 
@@ -348,7 +347,7 @@ city, and the last somewhere you will know when you get there. Esc, then "Pages"
 
 ## When you fall
 
-You wake at your nearest town with your armour on and your two tools in their slots: what is equipped is never lost.
+You wake at your nearest town with your armour on, your tool in its slot, and the pick, sword or other tool you had chosen on the bar: those are never lost.
 What was in your bag stays where you fell, and so does your after-image: yourself, gone over to the void. It is weak and
 keeps to that place; your map (M) and the line at the top right say where. Beat it and the things are yours again.
 
@@ -467,20 +466,20 @@ and Shift always runs; in some suits you jump higher or run faster.
 - Your role: damage, healer or tank, on the menu or with the bell **Your role**. The allies fill the others: play damage and
   a tank holds the boss while a healer mends you; play healer and nobody heals but you. Each class remembers its role.
 - Practice dummies on the right, hurt dummies to heal on the left. The top right says how much damage you do a second.
-- Behind the bells floats the weapon of every class: right click changes class. You carry two, Tab changes between them.
+- Behind the bells floats the weapon of every class: right click changes class.
 - 60 points for the fighter's tree (T) are yours to try.
 
 ## Class weapons
 
-With bare hands or a tool to work with the game plays as above. The Hall of Oaths
+These are what goes in the tool slot. The Hall of Oaths
 (the top-right text says where) has thirteen weapons, free to take with a
-right click. While you hold one:
+right click. While one is out:
 
 | Key | What it does |
 |---|---|
 | 1 to 5 | The five skills of its class |
 | Left click (hold) | Its plain strike |
-| Tab, or X | Your other tool, or bare hands |
+| Tab | Back to building and crafting |
 | E | The inventory shows the skills: point at one to read it |
 
 The practice dummies cannot die; the bell calls three waves of creatures.

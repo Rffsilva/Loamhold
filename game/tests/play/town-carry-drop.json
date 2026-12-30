@@ -433,7 +433,7 @@
     {
      "bot": "ana",
      "controls": {
-      "away": true
+      "tool": true
      }
     }
    ]
@@ -444,7 +444,7 @@
     {
      "bot": "ana",
      "controls": {
-      "away": false
+      "tool": false
      }
     }
    ]
