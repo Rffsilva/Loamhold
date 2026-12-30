@@ -2544,6 +2544,7 @@ do
                 if worlds.inside(q.id) then
                     if kit.dist(q.pos, pos) < 40 then
                         trees.count(q.id, "fighter", "rifts")
+                        game.track("cave_safe", q.id)
                     end
                     local list = string.split(saves.data(q.id, "rifts") or "", ";")
                     if list[1] == "" then
