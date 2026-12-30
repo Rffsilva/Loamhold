@@ -494,7 +494,7 @@ Flat land to the horizon: wheat, high grass, few trees. Rome lived here, and its
 - **Roman concrete** is taken from temples and arches. Right click a town's wall, gate or tower with it: it holds half as much again.
   On a road, people run faster.
 - **Olives** grow on trees that bear again and again; saplings can be planted at home. Four press into oil: for the oil lamp, which shines
-  twice as far as a torch, or poured on your food, so that you don't get hungry for 4 minutes.
+  twice as far as a lantern, or poured on your food, so that you don't get hungry for 4 minutes.
 
 ## The dead, and lit walls
 
