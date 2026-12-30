@@ -87,6 +87,22 @@ M.LANDS = {
         { share = 0.04, sites = { "e_cart" }, name = "Broken cart" },
         { share = 0.08, band = { "egypt", 5, 0, 0 } },
     },
+    tundra = {
+        ground = "snow", bumps = 6, tries = 6,
+        { share = 0.09, sites = { "n_hall" }, name = "Hall of a jarl", chest = { 24, 0, 8 }, loot = "jarl", band = { "norse", 7, 14, 1 }, guard = true },
+        { share = 0.06, sites = { "n_stave" }, name = "House of the old gods", chest = { 5, 0, 13 }, loot = "gift", band = { "norse", 5, 9, 0 } },
+        { share = 0.08, sites = { "n_yard" }, name = "Shipyard", chest = { 7, 0, 13 }, loot = "ships", band = { "norse", 6, 13, 1 } },
+        { share = 0.10, sites = { "n_tents" }, name = "Camp of a crew", chest = { 13, 0, 9 }, loot = "ships", band = { "norse", 5, 9, 1 } },
+        { share = 0.07, sites = { "n_cutting" }, name = "Peat cutting" },
+        { share = 0.06, sites = { "n_catch" }, name = "Fishers' racks", chest = { 13, 0, 5 }, loot = "ships" },
+        { share = 0.05, sites = { "n_stones" }, name = "Ship of stones" },
+        { share = 0.05, sites = { "n_whale" }, name = "Bones of a whale" },
+        { share = 0.06, sites = { "n_rows" }, name = "Rune stones" },
+        { share = 0.05, sites = { "n_house" }, name = "Snowed-in house", chest = { 14, 0, 6 }, loot = "jarl" },
+        { share = 0.03, sites = { "n_fishing" }, name = "Fishing hole" },
+        { share = 0.03, sites = { "n_melt" }, name = "Stone where no snow lies" },
+        { share = 0.10, band = { "norse", 5, 0, 0 } },
+    },
 }
 
 -- What a chest may hold: { item, at least, at most, how often }.
@@ -98,6 +114,8 @@ M.LOOT = {
     sun = { { "arrow", 8, 16, 1 }, { "qompi", 3, 6, 1 }, { "silver", 2, 5, 0.9 }, { "nuts", 4, 8, 0.8 }, { "gold", 3, 7, 1 }, { "copper", 2, 6, 0.7 }, { "starstone", 1, 1, 0.3 } },
     tomb = { { "papyrus", 3, 7, 1 }, { "papyrus_map", 1, 1, 0.6 }, { "gold", 3, 8, 1 }, { "salt", 2, 5, 0.6 }, { "cloth", 2, 5, 0.7 }, { "crystal", 1, 2, 0.4 }, { "starstone", 1, 1, 0.3 } },
     salted = { { "salt", 3, 8, 1 }, { "papyrus", 2, 5, 1 }, { "cloth", 3, 6, 0.8 }, { "dates", 3, 6, 0.8 }, { "gold", 1, 4, 0.8 }, { "tonic", 1, 1, 0.4 } },
+    jarl = { { "beer", 1, 3, 1 }, { "gold", 3, 8, 1 }, { "sailcloth", 2, 5, 0.8 }, { "ingot", 2, 5, 0.8 }, { "barley", 3, 6, 0.8 }, { "hide", 2, 4, 0.6 }, { "starstone", 1, 1, 0.3 } },
+    ships = { { "sailcloth", 3, 6, 1 }, { "smoked_fish", 2, 5, 0.9 }, { "barley", 2, 6, 0.8 }, { "peat", 3, 8, 0.7 }, { "rope", 2, 4, 0.5 }, { "gold", 1, 4, 0.8 }, { "tonic", 1, 1, 0.35 } },
     gift = { { "gold", 3, 7, 1 }, { "tonic", 1, 2, 0.7 }, { "glowshard", 1, 3, 0.6 } },
     tea = { { "tea_leaves", 3, 6, 1 }, { "rock_tea", 1, 2, 0.8 }, { "tea_seeds", 1, 3, 0.6 }, { "gold", 2, 5, 0.7 }, { "sulfur", 1, 3, 0.5 } },
     camp = { { "arrow", 8, 16, 1 }, { "ingot", 2, 5, 1 }, { "gold", 4, 9, 1 }, { "bread", 2, 4, 0.8 }, { "tonic", 1, 2, 0.6 }, { "starstone", 1, 1, 0.3 } },

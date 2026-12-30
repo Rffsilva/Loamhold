@@ -59,6 +59,11 @@ NEW = {
     "egypt_dark": dict(color="#a57f4e", roughness=0.92, variation=0.1, surface=T("concrete", 2.0)),
     "salt": dict(color="#f2eee8", roughness=0.7, variation=0.06),
     "papyrus": dict(color="#e2cf9a", variation=0.1),
+    # the snowfields: the Norse (ice that shines is "su_ice", light timber "city_planks", roofs under "snow")
+    "norse_wood": dict(color="#543a27", roughness=0.85, variation=0.12, surface=T("planks", 1.0)),
+    "glacier": dict(color="#a3d3ea", roughness=0.3, variation=0.09),
+    "sailcloth": dict(color="#e4d8ba", variation=0.08),
+    "peat": dict(color="#3d2b20", roughness=0.98, variation=0.22),
 }
 FIRST, LAST = 2300, 2599
 

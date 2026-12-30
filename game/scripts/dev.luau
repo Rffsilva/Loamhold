@@ -569,6 +569,7 @@ local KITS = {
     { "Clothes of the lands", { { "o_roman", 1 }, { "o_celtic", 1 }, { "o_inca", 1 }, { "o_egyptian", 1 }, { "o_norse", 1 }, { "o_chinese", 1 } } },
     { "Goods of the mountains", { { "silver", 16 }, { "qompi", 16 }, { "nuts", 16 }, { "obsidian", 32 } } },
     { "Goods of the desert", { { "salt", 16 }, { "papyrus", 32 }, { "papyrus_map", 4 }, { "sugar_cane", 16 } } },
+    { "Goods of the snowfields", { { "barley", 16 }, { "hearth", 4 }, { "sailcloth", 32 }, { "boat", 1 }, { "peat", 32 }, { "beer", 4 } } },
 }
 for _, set in { "linen", "weave", "hide", "bonehide", "iron", "star" } do
     for _, part in { "helmet", "plate", "legs", "boots" } do
@@ -1033,7 +1034,7 @@ local LISTS = {
     end,
     ba = function() -- a band of a land's people, as they stand in the wild
         local list = {}
-        for _, b in { { "rome", "The legion", 8 }, { "celt", "The clans", 8 }, { "druids", "The druids", 7 }, { "inca", "The people of the sun", 8 }, { "egypt", "The dead of the desert", 8 } } do
+        for _, b in { { "rome", "The legion", 8 }, { "celt", "The clans", 8 }, { "druids", "The druids", 7 }, { "inca", "The people of the sun", 8 }, { "egypt", "The dead of the desert", 8 }, { "norse", "The crews of the snow", 7 } } do
             table.insert(list, { name = b[2], run = function(p)
                 local at = in_front(p, 1, 13)[1]
                 if at then

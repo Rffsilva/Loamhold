@@ -155,7 +155,7 @@ Ricardo (2026-12-30): running, dodging and jumping tire you. `scripts/stamina.lu
 
 ## Lands with a people, and the deep: the rules
 
-The plains are Rome (the first land done like this). The forest is the Celts', the mountains are the Inca's, the desert is Egypt's. Each land gets the same six things, as data:
+The plains are Rome (the first land done like this). The forest is the Celts', the mountains are the Inca's, the desert is Egypt's, the tundra is the Norse's. Each land gets the same six things, as data:
 
 - **Ground cover**: `scripts/fields.luau` (wheat, high grass; ferns, which grow under trees). Its plants are of `liquid` materials, in columns of at most 6 voxels:
   one walks through, and `land.name` says "air" there. A field is never saved.
@@ -171,6 +171,9 @@ The plains are Rome (the first land done like this). The forest is the Celts', t
   The dead of the desert (`scripts/egypt.luau`) fight by attrition: slow, but `how.fell` keeps a body where it fell and the priest (`sort.raises`)
   raises it. When he falls, the bodies and all he raised (`u.risen`) are dust. What was raised leaves nothing a second time (`W.risen`).
   On sand a fight with them slows players (the movement effect "sand"; a sand veil helps, a mount is not slowed).
+  The crews of the snow (`scripts/norse.luau`) fight by speed: they run round you and strike from all sides. A few seconds into a fight one
+  howls (`howling`, 1.85 s), and more come up out of the snow, at most three times. Any blow on the one who howls stops it. `band.quiet` never howls.
+  A way in may have a second band high up on it (`deck`, dungeon.luau).
 - **By the water**: in the desert `nodes.luau` (`shore`) sets sugar cane and palms along rivers and lakes, and `fields.luau` reeds. Ask `lands.water`,
   not `lands.wet`: a hole below the height of the sea counts as wet, too.
 - **The deep**: `dungeon.LANDS[land]`: ways in, look, dead, words. Every square of 2 km has one great door for each land in it.
@@ -179,6 +182,8 @@ The plains are Rome (the first land done like this). The forest is the Celts', t
   On hills (`bumps`) a place is cut into the slope; heights are asked of `nodes.ground`, which does not count trees.
 - **Materials**, three for each land: one to mine, one to take from buildings, one to farm. They give utility, never better gear.
   Trees that bear are in `items.PLANTS` and `items.SEEDS`, crops on tilled soil in `items.CROPS`.
+  A hearth is in `land.hearths`; who rests near one is "warm" (main.luau). The boat (`scripts/boats.luau`) is an item that becomes a thing in the
+  water and an item again: it is never saved, but "afloat" in saves.luau gives it back to who left the game while in it.
 - **The city**: `scripts/city.luau`, and the look of the dead in it by `look`.
 
 The volcano has the last four of these too: its deep is `dungeon.LANDS.volcano` with `lava = true` (rooms become islands and paths over
@@ -193,7 +198,7 @@ of warning, then whoever is inside dies and what they carried lies on the land a
 The great door moves every second week, once nobody is near. Nothing in the deep can be built in or saved.
 
 The models are made by `sources/lands/*.py` (art/models are never changed by hand). Material ids 1281 to 1629 are kept for lands.
-To see it: developer menu, Go: "Great door", "The last chest", "Light the braziers", "The deep: a week on", "The Bull Gate" (within 1 km of its square). Goods: Items, "Goods of the plains", "Goods of the forest", "Goods of the mountains", "Goods of the desert". Creatures: "The legion", "The clans", "The druids", "The people of the sun", "The dead of the desert".
+To see it: developer menu, Go: "Great door", "The last chest", "Light the braziers", "The deep: a week on", "The Bull Gate" (within 1 km of its square). Goods: Items, "Goods of the plains", "Goods of the forest", "Goods of the mountains", "Goods of the desert", "Goods of the snowfields". Creatures: "The legion", "The clans", "The druids", "The people of the sun", "The dead of the desert", "The crews of the snow".
 To a land: Go, the lair of its boss, then "Great door".
 
 ## The explorer: the rules

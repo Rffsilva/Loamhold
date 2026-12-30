@@ -1,0 +1,30 @@
+format = 1
+model = "234e251e8428e7fc0bbf2f6ecdb4631c"
+size = [
+    4,
+    5,
+    4,
+]
+solid = 20
+description = "part of the figure dead_berserker"
+source = "sources/lands"
+created = "2026-12-30T18:07:42Z"
+materials = [
+    [
+    1063,
+    12,
+],
+    [
+    1164,
+    8,
+],
+]
+
+[fine]
+model = "74d3bbf6b757bbfe0d919bad0268b338"
+size = [
+    16,
+    20,
+    16,
+]
+detail = 4

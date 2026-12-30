@@ -156,6 +156,29 @@ M.LANDS = {
             chest = "The last chest",
         },
     },
+    tundra = {
+        name = "The Hall of the Slain", door = "The ship in the ice", people = "norse", foe = "draugr", soil = "snow", top = "snow", bumps = 6,
+        wall = "menhir_dark", floor = "city_planks", deep_wall = "glacier", deep_floor = "norse_wood", shaft = "menhir_dark",
+        niche = "n_niche", arch = "n_arch", lamp = "n_lamp", ring = "n_wheel", pillar = "n_post", tomb = "n_tomb", idol = "n_god", clutter = { "n_goods", "n_debris", "n_goods" },
+        brazier = "n_brazier", stair = "n_spiral", tablet = "n_tablet", ferry = "n_ferry", coin = "n_armring",
+        ways = {
+            { site = "n_ship", name = "The ship in the ice", hole = { 14, 12 }, wide = 5, node = { 2, 1 }, big = true, guard = { "norse", 9, 17, 4 }, deck = { "norse", { "huntsman", "huntsman", "huntsman" }, 21, 14.5, 4 } },
+            { site = "n_house_open", name = "A trapdoor by a cold hearth", hole = { 10, 4 }, wide = 0, node = { 0, 3 } },
+            { site = "n_fishing_open", name = "A fishing hole cut too neatly", hole = { 6, 6 }, wide = 3, node = { 4, 3 } },
+            { site = "n_melt_open", name = "A stone where no snow lies", hole = { 5, 5 }, wide = 3, node = { 1, 4 } },
+        },
+        champion = "The Jarl and his crew", champions = { "jarl", "berserker", "berserker", "shieldman", "shieldman", "huntsman", "huntsman", "draugr" },
+        words = {
+            enter = "Four cold fire bowls stand round the last chest. Each task down here lights one.",
+            guard = "The Jarl will not rise again.",
+            names = { "Stones of the jarls: a stroke for each winter they ruled. Read the longest reign first.", "Stones of the jarls: a stroke for each winter they ruled. Read the shortest reign first." },
+            name = "A jarl's stone. Right click: say his name", stone = "Jarl's stone", wrong = "Out of turn. Ice cracks in the walls.",
+            flame = "The fire of the long night. Right click: take its flame along, and be quick", bowl = "A cold fire bowl. It waits for the fire of the long night", fire = "Fire of the long night", cold = "Cold fire bowl",
+            coin = "An arm ring of gold. Right click: take it", token = "Arm ring", ferry = "She holds out her hand. Three arm rings for the passage", keeper = "The Ferrywoman",
+            tokens = "arm rings for the Ferrywoman", paid = "She nods. The way is paid.",
+            chest = "The last chest",
+        },
+    },
 }
 
 -- What lives at a way in, by its `life`: { wake(p) once it stands, sleep(p) before it goes } (volcano.luau adds its own).
@@ -1103,6 +1126,12 @@ local function watch(D)
                             p.band, p.rest = nil, host.day()
                         end,
                     })
+                    local deck = p.way.deck -- those who stand high up on it
+                    if deck then
+                        local dx, dz = places.out(p, deck[3], deck[4])
+                        local b = warbands.band(deck[1], { x = dx, y = p.y + deck[5], z = dz }, { list = deck[2], guard = true, floor = true, yaw = -90, sees = 22, far = 34 })
+                        b.quiet = true
+                    end
                     break
                 end
             end

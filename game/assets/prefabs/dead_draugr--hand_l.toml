@@ -1,0 +1,26 @@
+format = 1
+model = "1b3642ea00ebc520599c24f195671713"
+size = [
+    3,
+    3,
+    2,
+]
+solid = 8
+description = "part of the figure dead_draugr"
+source = "sources/lands"
+created = "2026-12-30T18:07:40Z"
+materials = [
+    [
+    1063,
+    8,
+],
+]
+
+[fine]
+model = "a9ab596e9179a2bf63698a65ac36462a"
+size = [
+    12,
+    12,
+    8,
+]
+detail = 4

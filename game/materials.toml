@@ -43330,6 +43330,113 @@ relief = 1.0
 round = 1.0
 
 [[material]]
+id = 2498
+name = "norse_wood"
+description = ""
+color = "#543a27"
+roughness = 0.85
+emission = 0.0
+variation = 0.12
+
+[material.surface]
+texture = "planks"
+size = 1.0
+relief = 1.0
+round = 0.0
+
+[[material]]
+id = 2499
+name = "glacier"
+description = ""
+color = "#a3d3ea"
+roughness = 0.3
+emission = 0.0
+variation = 0.09
+
+[[material]]
+id = 2501
+name = "sailcloth"
+description = ""
+color = "#e4d8ba"
+roughness = 0.9
+emission = 0.0
+variation = 0.08
+
+[[material]]
+id = 2502
+name = "peat"
+description = ""
+color = "#3d2b20"
+roughness = 0.98
+emission = 0.0
+variation = 0.22
+
+[[material]]
+id = 1252
+name = "i_barley_0"
+description = "a colour of the model i_barley"
+color = "#b48728"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1253
+name = "i_barley_1"
+description = "a colour of the model i_barley"
+color = "#ebb941"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1254
+name = "i_beer_0"
+description = "a colour of the model i_beer"
+color = "#373c41"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1255
+name = "i_beer_1"
+description = "a colour of the model i_beer"
+color = "#fff0be"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1257
+name = "i_boat_0"
+description = "a colour of the model i_boat"
+color = "#d2191e"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
 id = 2023
 name = "wp_glow_wand_0"
 description = "a glowing colour of the model wp_glow_wand"

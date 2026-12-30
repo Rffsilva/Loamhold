@@ -1,0 +1,30 @@
+format = 1
+model = "1a61330f9823c9f7f99c559df46ad3fe"
+size = [
+    23,
+    8,
+    2,
+]
+solid = 12
+description = "part of the figure dead_jarl"
+source = "sources/lands"
+created = "2026-12-30T18:07:43Z"
+materials = [
+    [
+    1055,
+    2,
+],
+    [
+    1063,
+    10,
+],
+]
+
+[fine]
+model = "a49b363a01e56297bb73622ceee9ba00"
+size = [
+    92,
+    32,
+    8,
+]
+detail = 4

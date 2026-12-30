@@ -37,6 +37,7 @@ M.ORDER = {
     "salt", "papyrus", "papyrus_map", "sugar_cane",
     "stone_wand", "iron_wand", "glow_wand", "star_wand", "heart_wand",
     "o_roman", "o_celtic", "o_inca", "o_egyptian", "o_norse", "o_chinese",
+    "peat", "hearth", "sailcloth", "boat", "barley", "beer",
 }
 
 local I = {}
@@ -108,6 +109,12 @@ item("salt", "Salt", "From the dried-up lakes of the desert. Right click: the ne
 item("papyrus", "Papyrus", "Rolled up and tied by the scribes of the desert. Cut it from the\nblocks of rolls in temples and tents")
 item("papyrus_map", "Papyrus map", "Right click it under the open sky: all land for half a kilometre\naround you is drawn on your map. Used up", { max = 16 })
 item("sugar_cane", "Sugar cane", "Grows by the water, and quickly. Hold right click to eat. Put it\ninto the ground within 4 metres of water: cut only its top, and it grows again", { food = 9 })
+item("peat", "Peat", "Cut from the bogs of the snowfields. Burns four times as long as coal\nin a kiln, and one piece makes twelve lanterns")
+item("hearth", "Peat hearth", "A fire that never goes out. Rest by it: you heal, and leave it warm:\nfor 4 minutes stamina comes back half as fast again")
+item("sailcloth", "Sailcloth", "Wool, woven tight for the ships of the snowfields. Cut it from their\nsails and tents, or from the bales beside them. For boats")
+item("boat", "Boat", "Right click water: it carries you and a friend, faster than a horse with\nthe sail up (Shift). E: get out, and it is folded up again", { max = 1 })
+item("barley", "Barley", "Stands the cold. Plant it on tilled soil, snow too. Three make bread,\nand a kiln brews beer of it")
+item("beer", "Beer", "Warms from within. For 3 minutes stamina comes back twice as fast, and\nyou are a little quicker. Hold right click to drink", { food = 8, max = 16, brew = "beer" })
 item("healing_draught", "Healing draught", "Vervain and berries. Hold right click to drink: heals you", { heals = 60, food = 0, max = 16 })
 item("thatch", "Thatch", "Roofs of the plains")
 item("amber_lamp", "Amber lamp", "A block of still light that never burns down. Keeps creatures of\nthe night away, and makes a town as fair as six blocks of marble")
@@ -145,7 +152,7 @@ item("coffee", "Coffee", "From the forest. In a town's warehouse: villagers work
 item("tea", "Tea", "From the mountains. In a town's warehouse: villagers build faster.\nHold right click to drink", { food = 5 })
 item("dates", "Dates", "From the desert. In a town's warehouse: soldiers hit harder.\nHold right click to eat", { food = 15 })
 item("smoked_fish", "Smoked fish", "From the snow. In a town's warehouse: soldiers heal.\nHold right click to eat", { food = 25 })
-item("hoe", "Hoe", "Left click on grass or dirt to till it", { max = 1, uses = 130, damage = 5 })
+item("hoe", "Hoe", "Left click on grass, dirt, ash or snow to till it", { max = 1, uses = 130, damage = 5 })
 
 -- What a tool can dig is its tier; copper digs what stone does, but faster and for longer.
 M.TIERS = { wood = 1, stone = 2, iron = 3, star = 4 }
@@ -373,6 +380,12 @@ M.BLOCKS = {
     { "cane1", model = "b_cane1", hard = 0.1, plant = "cane", drop = "sugar_cane" },
     { "cane2", model = "b_cane2", hard = 0.2, plant = "cane", drop = "sugar_cane" },
     { "cane3", model = "b_cane3", hard = 0.2, plant = "cane", crown = 0, use = true, drop = "sugar_cane" },
+    { "peat", fill = "peat", hard = 0.9, tool = "shovel", xp = 2 },
+    { "hearth", model = "i_hearth", hard = 1, tool = "pick" },
+    { "sailcloth", model = "i_sailcloth", hard = 0.4 },
+    { "wild_barley", model = "b_wild_barley", hard = 0.15, drop = "barley", also = "barley", xp = 3 },
+    { "barley1", model = "b_barley1", hard = 0.05 }, { "barley2", model = "b_barley2", hard = 0.05 },
+    { "barley3", model = "b_barley3", hard = 0.05 }, { "barley4", model = "b_barley4", hard = 0.05 },
 }
 M.B = {}
 for i, b in M.BLOCKS do
@@ -388,6 +401,7 @@ M.CROPS = {
     tea_seeds = { name = "tea", gives = "tea_leaves", least = 2, most = 3, stays = 2 },
     vervain_seeds = { name = "vervain", gives = "vervain", least = 2, most = 3 },
     nuts = { name = "nuts", gives = "nuts", least = 2, most = 4 },
+    barley = { name = "barley", gives = "barley", least = 2, most = 4 },
 }
 M.CROP = {} -- block -> { seed, stage, ripe, of }
 for seed, c in M.CROPS do
@@ -418,7 +432,7 @@ M.GROUND = {
 
 -- What the lands' own places are built of (sources/lands).
 for block, list in {
-    stone = { "travertine", "tufa", "tufa_dark", "basalt", "menhir", "menhir_dark", "spiral_glow", "inca_stone", "inca_dark", "egypt_stone", "egypt_dark" }, salt = { "salt" }, papyrus = { "papyrus" }, silver_ore = { "silver" }, qompi = { "qompi_red", "qompi_gold" }, dirt = { "barrow_earth" }, log = { "bone_wood", "bone_wood_dark" }, rope = { "hemp_rope" }, marble = { "marble" }, concrete = { "roman_concrete" }, stone_brick = { "stucco", "roman_red", "roman_ochre", "bronze", "sun_gold" }, brick = { "terracotta" },
+    stone = { "travertine", "tufa", "tufa_dark", "basalt", "menhir", "menhir_dark", "spiral_glow", "inca_stone", "inca_dark", "egypt_stone", "egypt_dark" }, peat = { "peat" }, sailcloth = { "sailcloth" }, planks = { "norse_wood" }, snow = { "glacier", "su_ice" }, salt = { "salt" }, papyrus = { "papyrus" }, silver_ore = { "silver" }, qompi = { "qompi_red", "qompi_gold" }, dirt = { "barrow_earth" }, log = { "bone_wood", "bone_wood_dark" }, rope = { "hemp_rope" }, marble = { "marble" }, concrete = { "roman_concrete" }, stone_brick = { "stucco", "roman_red", "roman_ochre", "bronze", "sun_gold" }, brick = { "terracotta" },
     leaves = { "cypress", "olive_leaf", "oak_moss" }, wool = { "cloth_red", "woad", "su_leather" },
 } do
     for _, material in list do
@@ -437,7 +451,7 @@ end
 -- and what its maker needs to have earned in the crafter's tree.
 local L = { p = "planks", s = "stone", o = "log", t = "stick", c = "coal", i = "ingot", m = "starstone", h = "hide", w = "wool", g = "glowshard",
     f = "feather", d = "gloom", a = "sand", e = "wheat", b = "berries",
-    v = "wood_mace", W = "wood_wand", k = "copper", l = "flax", r = "amber", n = "obsidian", q = "tar", j = "ice_crystal", u = "cinnabar", x = "brick", y = "sulfur", M = "marble", z = "olives", O = "olive_oil", G = "gold_bar", V = "vervain", P = "papyrus" }
+    v = "wood_mace", W = "wood_wand", k = "copper", l = "flax", r = "amber", n = "obsidian", q = "tar", j = "ice_crystal", u = "cinnabar", x = "brick", y = "sulfur", M = "marble", z = "olives", O = "olive_oil", G = "gold_bar", V = "vervain", P = "papyrus", E = "peat", S = "sailcloth", B = "barley" }
 M.RECIPES = {}
 local function recipe(out, n, ...)
     local rows, cost, cells, wide = { ... }, {}, {}, 0
@@ -501,6 +515,10 @@ recipe("marble_statue", 1, "MM", "MM", "MM")
 recipe("olive_oil", 2, "zz", "zz")
 recipe("healing_draught", 1, "VV", "b")
 recipe("papyrus_map", 1, "PPP", "PcP")
+recipe("lantern", 12, "E", "t")
+recipe("hearth", 1, "sEs", "sss")
+recipe("boat", 1, " S ", "StS", "ppp")
+recipe("bread", 1, "BBB")
 recipe("oil_lamp", 2, "O", "x")
 -- the same mace, made better and better
 recipe("wood_mace", 1, "ppp", "ppp", " t ")
@@ -586,13 +604,13 @@ end
 
 -- A recipe is in the book once the rarest thing it takes was found. From common to rare; what is
 -- not here (a piece made better) never counts. Finding raw copper shows what the bar makes too.
-local RARE = { "planks", "stick", "log", "sand", "stone", "wheat", "berries", "coal", "wool", "feather", "flax", "cloth", "hide", "brick", "marble", "olives", "olive_oil", "carbon",
+local RARE = { "planks", "stick", "log", "sand", "stone", "wheat", "berries", "barley", "peat", "coal", "wool", "feather", "flax", "cloth", "hide", "brick", "marble", "olives", "olive_oil", "carbon",
     "raw_copper", "copper", "raw_iron", "ingot", "bone", "amber", "tar", "ice_crystal", "obsidian", "cinnabar", "crystal", "glowshard", "gloom", "sulfur", "gold_bar", "steel", "starstone", "loam_core" }
 M.LEADS = {
     log = { "planks", "stick" }, planks = { "stick" }, flax = { "cloth" }, olives = { "olive_oil" }, wool = { "cloth" }, raw_copper = { "copper" }, raw_iron = { "ingot" },
     tar = { "carbon" }, amber = { "carbon" }, ice_crystal = { "crystal" }, obsidian = { "crystal" }, cinnabar = { "crystal" }, glowshard = { "crystal" },
 }
-local TAUGHT = { forge = { "raw_copper", "raw_iron", "copper", "ingot" }, loom = { "flax", "wool", "hide", "cloth" } } -- by any of these
+local TAUGHT = { forge = { "raw_copper", "raw_iron", "copper", "ingot" }, loom = { "flax", "wool", "hide", "cloth" }, papyrus_map = { "papyrus" }, healing_draught = { "vervain" }, hearth = { "peat" }, boat = { "sailcloth" } } -- by any of these
 for id, by in OF_LAND do
     TAUGHT[id] = by
 end
@@ -651,9 +669,9 @@ function M.match(grid)
     return nil
 end
 
-M.SMELT = { raw_copper = "copper", tar = "carbon", amber = "carbon", ice_crystal = "crystal", obsidian = "crystal", cinnabar = "crystal", glowshard = "crystal", raw_iron = "ingot", raw_meat = "cooked_meat", tea_leaves = "rock_tea", sand = "glass", stone = "brick", log = "coal" }
+M.SMELT = { raw_copper = "copper", tar = "carbon", amber = "carbon", ice_crystal = "crystal", obsidian = "crystal", cinnabar = "crystal", glowshard = "crystal", raw_iron = "ingot", raw_meat = "cooked_meat", tea_leaves = "rock_tea", barley = "beer", sand = "glass", stone = "brick", log = "coal" }
 M.YIELD = { tar = 3, amber = 2, ice_crystal = 2, obsidian = 2, cinnabar = 2 } -- more than one from each
-M.FUEL = { coal = 40, log = 10, planks = 8, stick = 3, slab = 4, stairs = 8, workbench = 10, chest = 10 }
+M.FUEL = { peat = 160, coal = 40, log = 10, planks = 8, stick = 3, slab = 4, stairs = 8, workbench = 10, chest = 10 }
 M.SMELT_TIME = 5
 
 return M

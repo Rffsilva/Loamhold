@@ -27,7 +27,7 @@ local spells = require("spells")
 local school = require("school")
 local suits = require("suits")
 local nodes = require("nodes")
-local wilds = { fields = require("fields"), places = require("places"), dungeon = require("dungeon"), warbands = require("warbands"), merchants = require("merchants") } -- (one name for five: 200 is the limit)
+local wilds = { fields = require("fields"), places = require("places"), dungeon = require("dungeon"), warbands = require("warbands"), merchants = require("merchants"), boats = require("boats") } -- (one name for six: 200 is the limit)
 local town = require("town")
 local roads = require("roads")
 local tasks = require("tasks")
@@ -241,7 +241,7 @@ end
 -- What is in the hand, seen by the player.
 -- What gives light in the hand: { metres, colour, strength, flicker }.
 local LAMPS = {
-    lantern = { 11, "#ffc680", 2.2, 0.15 }, oil_lamp = { 22, "#ffb860", 3, 0.2 }, wall_lantern = { 11, "#ffc680", 2.2, 0.15 }, glowshard = { 8, "#8fe8ff", 1.6, 0 }, hollow_lantern = { 7, "#8dff6a", 1.2, 0.3 },
+    lantern = { 11, "#ffc680", 2.2, 0.15 }, oil_lamp = { 22, "#ffb860", 3, 0.2 }, wall_lantern = { 11, "#ffc680", 2.2, 0.15 }, glowshard = { 8, "#8fe8ff", 1.6, 0 }, hearth = { 13, "#ff9a48", 2.8, 0.3 }, hollow_lantern = { 7, "#8dff6a", 1.2, 0.3 },
 }
 
 local function show_hand(p)
@@ -415,7 +415,7 @@ local function past(p, eye, touch)
     if s.satchel and game.entity(s.satchel) then
         table.insert(list, s.satchel)
     end
-    local on = pets.riding(p)
+    local on = pets.riding(p) or wilds.boats.on(p)
     if on then
         table.insert(list, on)
     end
@@ -2219,8 +2219,8 @@ end
 
 local function till(p, x, y, z)
     local name = land.name(x, y, z)
-    if (name ~= "grass" and name ~= "dirt" and name ~= "ash") or land.name(x, y + 1, z) ~= "air" then
-        hint(p, "Till the top of grass, dirt or ash.", 2)
+    if (name ~= "grass" and name ~= "dirt" and name ~= "ash" and name ~= "snow") or land.name(x, y + 1, z) ~= "air" then
+        hint(p, "Till the top of grass, dirt, ash or snow.", 2)
         return
     end
     land.set(p, "tilled", x, y, z)
@@ -3571,6 +3571,8 @@ local function use(p, aim, eye, again)
         sound.to(p, "equip", 0.4)
         hint(p, d.label .. " put on. Its key is " .. utility.KEYS[table.find(utility.worn(p), it.id)] .. ".", 3)
         refresh(p)
+    elseif it.id == "boat" then
+        wilds.boats.launch(p, eye, aim)
     elseif it.id == "papyrus_map" then
         wilds.chart(p)
     elseif items.CROPS[it.id] and hit then
@@ -3588,7 +3590,7 @@ local function hold_use(p, s, dt)
     local down = free and game.held(p, "secondary")
     local it = chosen(p)
     local d = it and I[it.id]
-    local tea = d and d.brew and combat.of(p).buffs.tea
+    local tea = d and d.brew and combat.of(p).buffs[if d.brew == "beer" then "beer" else "tea"]
     if tea and tea.ends - game.time() > 30 then
         d = nil -- one bowl at a time
     end
@@ -3620,7 +3622,9 @@ local function hold_use(p, s, dt)
                 sound.to(p, "heal", 0.3)
                 require("flair").effect("heal_aura", game.entity(p).pos)
             end
-            if d.brew then -- rock tea: focus and stamina
+            if d.brew == "beer" then
+                combat.buff(p, "beer", 180, { label = "Beer", breath = 1, speed = 1.05 })
+            elseif d.brew then -- rock tea: focus and stamina
                 combat.buff(p, "tea", 180, { label = "Rock tea", sooner = 0.15, speed = 1.1, breath = 1 })
             end
             use_up(p)
@@ -3870,11 +3874,11 @@ game.on("action", function(p, which, aim, eye)
             close_menu(p)
             return
         end
-        if which == "interact" and pets.off(p) then
+        if which == "interact" and (pets.off(p) or wilds.boats.off(p)) then
             return
         end
         local hit = which == "interact" and game.hit_scan(eye, aim, REACH, past(p, eye, true))
-        if hit and hit.id and pets.use(p, hit.id) then
+        if hit and hit.id and (pets.use(p, hit.id) or wilds.boats.use(p, hit.id)) then
             return
         end
         local at = hit and hit.id and game.entity(hit.id)
@@ -3978,7 +3982,7 @@ game.on("action", function(p, which, aim, eye)
             if ground and not ground.id then
                 local x, y, z = cells_of(ground)
                 local name = land.name(x, y, z)
-                if name == "grass" or name == "dirt" or name == "ash" then
+                if name == "grass" or name == "dirt" or name == "ash" or name == "snow" then
                     till(p, x, y, z)
                     return
                 end
@@ -4967,8 +4971,44 @@ pets.setup({
 local let_go = suits.let_go
 suits.let_go = function(p) -- (who goes far away by magic leaves the horse behind)
     pets.off(p)
+    wilds.boats.off(p)
     let_go(p)
 end
+wilds.boats.setup({
+    hint = hint,
+    use_up = function(p)
+        use_up(p)
+        saves.set_data(p, "afloat", true)
+    end,
+    give = function(p)
+        saves.set_data(p, "afloat", nil)
+        give(p, "boat", 1)
+    end,
+    can = function(p)
+        return require("people").is_person(game.entity(p).rig or "player") and not health.is_dead(p) and not game.seat(p) or wilds.boats.on(p) ~= nil and not health.is_dead(p)
+    end,
+    busy = function(p)
+        return state[p] == nil or state[p].menu ~= nil or state[p].restoring
+    end,
+})
+-- Whoever rests by a hearth heals, and leaves it warm.
+game.every(1, function()
+    for t in land.hearths do
+        for _, q in kit.players() do
+            if kit.dist(t, q.pos) < 4.5 and not health.is_dead(q.id) and worlds.inside(q.id) then
+                local had = combat.of(q.id).buffs.warm
+                if health.get(q.id) < health.max(q.id) then
+                    health.heal(q.id, 2)
+                end
+                combat.buff(q.id, "warm", 240, { label = "Warm", breath = 0.5 })
+                if not had then
+                    hint(q.id, "Warm: you heal by the hearth, and your breath comes back faster for a while.", 4)
+                    game.track("warm", q.id, 1)
+                end
+            end
+        end
+    end
+end)
 trains.setup({
     note = function(p, text, seconds)
         hint(p, text .. ".", seconds)
@@ -5137,6 +5177,11 @@ function enter_world(p, hero, first)
                     s.no_room = s.no_room or {}
                     table.insert(s.no_room, bag.put(s.inv, 1, BAG, stack))
                 end
+            end
+            if saves.data(p, "afloat") then -- they left while they sat in their boat
+                saves.set_data(p, "afloat", nil)
+                s.no_room, s.dirty = s.no_room or {}, true
+                table.insert(s.no_room, bag.put(s.inv, 1, BAG, bag.new("boat", 1)))
             end
         else
             bag.put(s.inv, 1, BAG, bag.new("berries", 3))
@@ -5405,6 +5450,7 @@ end
 game.on("leave", function(p)
     worlds.leave(p)
     pets.leave(p)
+    wilds.boats.left(p)
     wilds.merchants.leave(p)
     state[p] = nil
     title.close(p)
