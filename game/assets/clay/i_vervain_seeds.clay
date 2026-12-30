@@ -1,0 +1,9 @@
+model i_vervain_seeds "a little heap of vervain seeds"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color a #6a5230
+color b #8a7ad0
+ball at=-0.16,0.08,0.04 size=0.16,0.14,0.14 color=a
+ball at=0.06,0.08,0.12 size=0.16,0.14,0.14 color=a
+ball at=0.2,0.08,-0.06 size=0.16,0.14,0.14 color=a
+ball at=0,0.18,0 size=0.16,0.14,0.14 color=a
+ball at=0.02,0.08,-0.14 size=0.16,0.14,0.14 color=b

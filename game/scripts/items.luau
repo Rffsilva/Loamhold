@@ -32,6 +32,7 @@ M.ORDER = {
     "grapple", "belt_lantern", "parachute", "silver_necklace", "sand_veil", "smoke_pot", "fire_scarf",
     "marble", "marble_statue", "concrete", "olives", "olive_sapling", "olive_oil", "oil_lamp",
     "gold_bar",
+    "rope", "vervain", "vervain_seeds", "healing_draught",
 }
 
 local I = {}
@@ -93,8 +94,12 @@ item("olives", "Olives", "Pick them from the olive trees of the plains. Four pre
 item("olive_sapling", "Olive sapling", "Plant it on grass or dirt with room above. It bears olives again and again")
 item("olive_oil", "Olive oil", "Burns in lamps. Hold right click to pour it on your food:\nyou don't get hungry for 4 minutes", { food = 6, keeps = 240 })
 item("oil_lamp", "Oil lamp", "Shines twice as far as a lantern, in the hand too.\nKeeps creatures of the night away over twice the distance")
+item("rope", "Rope", "Hemp, twisted by the clans of the forest. Cut it from their tents and nets")
+item("vervain", "Vervain", "The druids' herb. It heals: brew it with berries")
+item("vervain_seeds", "Vervain seeds", "Plant them on tilled soil. Two or three herbs from each")
+item("healing_draught", "Healing draught", "Vervain and berries. Hold right click to drink: heals you", { heals = 60, food = 0, max = 16 })
 item("thatch", "Thatch", "Roofs of the plains")
-item("amber_lamp", "Amber lamp", "A block of light. Keeps creatures of the night away")
+item("amber_lamp", "Amber lamp", "A block of still light that never burns down. Keeps creatures of\nthe night away, and makes a town as fair as six blocks of marble")
 item("obsidian_brick", "Obsidian brick", "Kegs don't break it")
 item("tar_planks", "Tarred planks")
 item("ice_brick", "Ice brick", "It never melts")
@@ -311,7 +316,7 @@ M.BLOCKS = {
     { "forge", model = "i_forge", hard = 3.4, tool = "pick", tier = 1, use = true, faces = true },
     { "loom", model = "i_loom", hard = 2.4, tool = "axe", use = true, faces = true },
     { "thatch", fill = "thatch", hard = 0.8, tool = "axe" },
-    { "amber_lamp", model = "i_amber_lamp", hard = 0.8 },
+    { "amber_lamp", model = "i_amber_lamp", hard = 0.8, fair = 6 },
     { "obsidian_brick", model = "i_obsidian_brick", hard = 5, tool = "pick", tier = 2, proof = true },
     { "tar_planks", model = "i_tar_planks", hard = 2.4, tool = "axe" },
     { "ice_brick", model = "i_ice_brick", hard = 1.8, tool = "pick", tier = 1 },
@@ -335,6 +340,10 @@ M.BLOCKS = {
     { "olive2", model = "b_olive2", hard = 1.6, tool = "axe", plant = "olive", crown = 1, drop = "olive_sapling" },
     { "olive3", model = "b_olive3", hard = 0.4, plant = "olive", crown = 1, use = true },
     { "oil_lamp", model = "i_oil_lamp", hard = 0.2 },
+    { "rope", model = "i_rope", hard = 0.2 },
+    { "wild_vervain", model = "b_wild_vervain", hard = 0.15, drop = "vervain", also = "vervain_seeds", xp = 3 },
+    { "vervain1", model = "b_vervain1", hard = 0.05 }, { "vervain2", model = "b_vervain2", hard = 0.05 },
+    { "vervain3", model = "b_vervain3", hard = 0.05 }, { "vervain4", model = "b_vervain4", hard = 0.05 },
 }
 M.B = {}
 for i, b in M.BLOCKS do
@@ -348,6 +357,7 @@ end
 M.CROPS = {
     seeds = { name = "crop", gives = "wheat", least = 1, most = 2 },
     tea_seeds = { name = "tea", gives = "tea_leaves", least = 2, most = 3, stays = 2 },
+    vervain_seeds = { name = "vervain", gives = "vervain", least = 2, most = 3 },
 }
 M.CROP = {} -- block -> { seed, stage, ripe, of }
 for seed, c in M.CROPS do
@@ -369,7 +379,7 @@ end
 
 -- The world's own ground, told by its material.
 M.GROUND = {
-    meadow = "grass", wheat_ground = "grass", grass_ground = "grass", wheat_stem = "air", wheat_ear = "air", tall_blade = "air", tall_tip = "air", poppy = "air", grass = "grass", undergrowth = "grass", dirt = "dirt", sand = "sand", snow = "snow", water = "water",
+    moss_ground = "grass", fern = "air", fern_tip = "air", meadow = "grass", wheat_ground = "grass", grass_ground = "grass", wheat_stem = "air", wheat_ear = "air", tall_blade = "air", tall_tip = "air", poppy = "air", grass = "grass", undergrowth = "grass", dirt = "dirt", sand = "sand", snow = "snow", water = "water",
     rock = "stone", moss_rock = "stone", lib_stone = "stone", lib_stone_dark = "stone", ruin_stone = "stone",
     bark = "log", lib_bark = "log", ash = "ash", basalt = "basalt", lava = "lava", leaf_red = "leaves", leaves = "leaves", leaves_dark = "leaves", lib_leaf = "leaves", lib_leaf_dark = "leaves", lib_leaf_light = "leaves",
     coal_ore = "coal_ore", iron_ore = "iron_ore", glowshard = "glow_ore", starstone = "star_ore", gold_ore = "gold_ore", copper_ore = "copper_ore", obsidian = "obsidian", tar = "tar", thatch = "thatch", lib_black = "bedrock", cloth_white = "wool",
@@ -377,8 +387,8 @@ M.GROUND = {
 
 -- What the lands' own places are built of (sources/lands).
 for block, list in {
-    stone = { "travertine", "tufa", "tufa_dark", "basalt" }, marble = { "marble" }, concrete = { "roman_concrete" }, stone_brick = { "stucco", "roman_red", "roman_ochre", "bronze" }, brick = { "terracotta" },
-    leaves = { "cypress", "olive_leaf" }, wool = { "cloth_red" },
+    stone = { "travertine", "tufa", "tufa_dark", "basalt", "menhir", "menhir_dark", "spiral_glow" }, dirt = { "barrow_earth" }, log = { "bone_wood", "bone_wood_dark" }, rope = { "hemp_rope" }, marble = { "marble" }, concrete = { "roman_concrete" }, stone_brick = { "stucco", "roman_red", "roman_ochre", "bronze" }, brick = { "terracotta" },
+    leaves = { "cypress", "olive_leaf", "oak_moss" }, wool = { "cloth_red", "woad", "su_leather" },
 } do
     for _, material in list do
         M.GROUND[material] = block
@@ -396,7 +406,7 @@ end
 -- and what its maker needs to have earned in the crafter's tree.
 local L = { p = "planks", s = "stone", o = "log", t = "stick", c = "coal", i = "ingot", m = "starstone", h = "hide", w = "wool", g = "glowshard",
     f = "feather", d = "gloom", a = "sand", e = "wheat", b = "berries",
-    v = "wood_mace", k = "copper", l = "flax", r = "amber", n = "obsidian", q = "tar", j = "ice_crystal", u = "cinnabar", x = "brick", y = "sulfur", M = "marble", z = "olives", O = "olive_oil", G = "gold_bar" }
+    v = "wood_mace", k = "copper", l = "flax", r = "amber", n = "obsidian", q = "tar", j = "ice_crystal", u = "cinnabar", x = "brick", y = "sulfur", M = "marble", z = "olives", O = "olive_oil", G = "gold_bar", V = "vervain" }
 M.RECIPES = {}
 local function recipe(out, n, ...)
     local rows, cost, cells, wide = { ... }, {}, {}, 0
@@ -458,6 +468,7 @@ recipe("red_planks", 8, "ppp", "pup", "ppp")
 recipe("fireworks", 3, "u", "y", "t")
 recipe("marble_statue", 1, "MM", "MM", "MM")
 recipe("olive_oil", 2, "zz", "zz")
+recipe("healing_draught", 1, "VV", "b")
 recipe("oil_lamp", 2, "O", "x")
 -- the same mace, made better and better
 recipe("wood_mace", 1, "ppp", "ppp", " t ")

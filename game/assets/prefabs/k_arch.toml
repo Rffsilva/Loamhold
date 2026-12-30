@@ -1,0 +1,25 @@
+format = 1
+model = "3472194fca64dc492fdeb8a7b3fc6ebe"
+size = [
+    80,
+    80,
+    16,
+]
+solid = 16762
+description = "a piece of the barrow, made in sources/lands/celt.py"
+source = "sources/lands"
+created = "2026-12-30T16:06:16Z"
+materials = [
+    [
+    6,
+    100,
+],
+    [
+    2475,
+    16532,
+],
+    [
+    2478,
+    130,
+],
+]

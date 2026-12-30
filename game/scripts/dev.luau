@@ -29,6 +29,7 @@ local trees = require("trees")
 local city = require("city")
 local zombies = require("zombies")
 local void = require("void")
+local warbands = require("warbands")
 local pets = require("pets")
 local horde = require("horde")
 local merchants = require("merchants")
@@ -377,7 +378,7 @@ local function in_front(p, n, away)
     local list = {}
     for i = 1, n do
         local side = (i - (n + 1) / 2) * 1.8
-        local far = (away or 5.5) + 3 * game.random() -- not all in one another
+        local far = (away or 5.5) + (if away then 0 elseif n == 1 then 1.8 else 3 * game.random()) -- one alone always at the same spot, more not all in one another
         local x, z = e.pos.x + f.x * far - f.z * side, e.pos.z + f.z * far + f.x * side
         local y = host.ground(x, z)
         if not y or math.abs(y - e.pos.y) > 6 then
@@ -564,6 +565,7 @@ local KITS = {
     { "Cloth, leather and metal armour", {} },
     { "Worn things of the lands", { { "grapple", 1 }, { "belt_lantern", 1 }, { "parachute", 1 }, { "silver_necklace", 1 }, { "sand_veil", 1 }, { "smoke_pot", 1 }, { "fire_scarf", 1 } } },
     { "Goods of the plains", { { "marble", 64 }, { "marble_statue", 4 }, { "concrete", 64 }, { "olives", 16 }, { "olive_sapling", 8 }, { "olive_oil", 8 }, { "oil_lamp", 8 } } },
+    { "Goods of the forest", { { "amber_lamp", 16 }, { "rope", 32 }, { "vervain_seeds", 8 }, { "healing_draught", 4 }, { "vervain", 16 }, { "amber", 16 } } },
 }
 for _, set in { "linen", "weave", "hide", "bonehide", "iron", "star" } do
     for _, part in { "helmet", "plate", "legs", "boots" } do
@@ -1018,6 +1020,19 @@ local LISTS = {
         end
         return list
     end,
+    ba = function() -- a band of a land's people, as they stand in the wild
+        local list = {}
+        for _, b in { { "rome", "The legion", 8 }, { "celt", "The clans", 8 }, { "druids", "The druids", 7 } } do
+            table.insert(list, { name = b[2], run = function(p)
+                local at = in_front(p, 1, 13)[1]
+                if at then
+                    warbands.band(b[1], at, { count = b[3] })
+                end
+                note(p, if at then b[2] .. ": " .. b[3] .. " of them, 13 m in front of you." else "No room for them here.")
+            end })
+        end
+        return list
+    end,
     fo = function()
         local list = {}
         for _, kind in { "gloomling", "rattler", "puffcap" } do
@@ -1171,7 +1186,7 @@ local LISTS = {
 
 local PAGES = {
     player = { "sw", "sp", "act", "bag" }, items = { "gr", "kit" }, go = { "pl", "ru", "la", "ci", "bi" }, world = { "tm", "ck", "we", "mr", "mb", "mc" },
-    creatures = { "many", "fo", "zo", "an", "hp", "bo", "cx" }, suits = { "su", "cl", "co" }, info = { "inf" },
+    creatures = { "many", "fo", "zo", "ba", "an", "hp", "bo", "cx" }, suits = { "su", "cl", "co" }, info = { "inf" },
 }
 
 ---------------------------------------------------------------- the numbers
