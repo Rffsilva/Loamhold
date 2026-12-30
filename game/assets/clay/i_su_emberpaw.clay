@@ -1,0 +1,18 @@
+model i_su_emberpaw "the head of the Emberpaw suit"
+style painted round=0.012 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color main #c22a20
+color dark #6e1717
+color gold #f0b63c
+color white #f6f1e6
+color jade #2f8f72
+color fire #ffa22a glow=1
+  box at=0,0.15,0 size=0.32,0.31,0.32 round=0.05 color=main
+  ball at=-0.06,0.15+0.12*i,0.17 size=0.24,0.14,0.14 copies=2 pair color=gold
+  ball at=-0.14,0.1+0.14*i,0 size=0.16,0.17,0.34 copies=2 color=gold
+  box at=0.17,0.08,0 size=0.1,0.12,0.26 round=0.03 color=white
+  box at=0.2,0.06,0 size=0.07,0.04,0.2 color=dark
+  ball at=0.2,0.15,0 size=0.08,0.07,0.1 color=jade
+  ball at=0.16,0.22,0.08 size=0.07,0.09,0.09 pair color=fire
+  box at=0.17,0.285,0.08 size=0.06,0.035,0.11 pair color=white
+  ball at=0.05,0.34,0.13 size=0.09,0.12,0.09 pair color=main
+  ball at=0.08,0.35,0 size=0.12,0.1,0.1 color=jade

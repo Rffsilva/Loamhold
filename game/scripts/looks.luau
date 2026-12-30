@@ -21,7 +21,7 @@ local STYLE = {
 }
 local ROOFS = { su_hood = true, lib_cloth_red = true, straw = true }
 local FLOORS = { dirt = true, lib_stone = true, lib_stone_dark = true }
-local PLAIN = { farm = true, dates = true, coffee = true, tea = true } -- gardens: they keep what they are made of
+local PLAIN = { farm = true, dates = true, coffee = true, tea = true, firework_shop = true } -- gardens (and the red workshop): they keep what they are made of
 local ROCKS = { quarry = true, goldmine = true, coalpit = true }
 
 ---------------------------------------------------------------- pieces
@@ -513,6 +513,21 @@ local MORE = {
             box(0.25, 2.25, 6, 6.75, 2.5, 6.25, "lib_wood_dark")
             for x = 0.75, 5.75, 1 do
                 box(x, 1.125, 6.0625, x + 0.5, 2.125, 6.1875, "lib_stone")
+            end
+        end
+    end,
+    firework_shop = function(box, S, _, level)
+        box(1.75, 4.375, 1, 5.25, 6, 3, "city_plaster")
+        for _, x in { 1.625, 4.875 } do
+            box(x, 4.375, 2.75, x + 0.5, 6, 3.125, "red_lacquer")
+        end
+        box(1, 6, 0.25, 6, 6.375, 3.75, "jade_tile")
+        box(2, 6.375, 1, 5, 6.875, 3, "jade_tile")
+        if level == 3 then
+            box(3.25, 6.875, 1.75, 3.75, 8.5, 2.25, "lib_gold")
+            for _, x in { 0.5, 6 } do
+                box(x, 0, 6, x + 0.375, 3.5, 6.375, "red_lacquer")
+                box(x - 0.125, 3.5, 5.875, x + 0.5, 4.25, 6.5, "paper_lamp")
             end
         end
     end,

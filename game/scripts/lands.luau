@@ -11,6 +11,7 @@ M.LIST = {
     { id = "highcrags", name = "High Crags", about = "Steep mountains with coal and iron near the top. Mind your step.", biome = "mountains" },
     { id = "sunreach", name = "Sunreach", about = "Open desert. Wide views, little wood: look for trees early.", biome = "desert" },
     { id = "frostmark", name = "Frostmark", about = "Snow and pines, far from anywhere.", biome = "tundra" },
+    { id = "emberpeaks", name = "Emberpeaks", about = "Ash, lava and red maples under dark peaks. Mind where you step.", biome = "volcano" },
 }
 M.HARDS = {
     { id = "peaceful", name = "Peaceful", about = "No creatures come at night or underground, and you never starve.", harm = 0.6, calm = true },
@@ -26,11 +27,12 @@ for _, h in M.HARDS do
 end
 
 -- The names in a layout, in the order they are saved, with their kind of
--- land, how far from the start they may be, and how much room they need.
+-- land, how far from the start they may be, and how much room they need. New ones only at the end.
 local SITES = {
     { "harrow", "plains", 130, 24 }, { "bramble", "forest", 110, 24 }, { "crag", "mountains", 130, 24 }, { "dune", "desert", 130, 24 }, { "rime", "tundra", 130, 24 },
     { "harrowgate", "plains", 200, 62 }, { "rootholm", "forest", 200, 62 }, { "cinderforge", "mountains", 200, 62 }, { "sunspire", "desert", 200, 62 }, { "frostport", "tundra", 200, 62 },
     { "heart", nil, 280, 24 },
+    { "bull", "volcano", 130, 24 }, { "lanternfall", "volcano", 200, 62 },
 }
 
 -- The land every world before 0.15 was in.
@@ -38,6 +40,7 @@ M.FIRST = {
     start = { 36, 18 },
     harrow = { 185, -215 }, bramble = { -80, -100 }, crag = { 55, 172 }, dune = { 182, 262 }, rime = { -160, 100 }, heart = { -4, -339 },
     harrowgate = { 100, -280 }, rootholm = { 0, -422 }, cinderforge = { -96, 222 }, sunspire = { -360, -140 }, frostport = { -190, 14 },
+    bull = { 270, 140 }, lanternfall = { 250, -860 },
 }
 
 local function hash(a, b)
@@ -100,7 +103,7 @@ local function try(want, sx, sz, ground, rest, same)
         end
         rest()
     end
-    for _, b in { "plains", "forest", "mountains", "desert", "tundra" } do
+    for _, b in { "plains", "forest", "mountains", "desert", "tundra", "volcano" } do
         if (seen[b] or 0) < 10 then
             return nil
         end
@@ -162,6 +165,8 @@ for _, s in SITES do
     table.insert(ORDER, s[1])
 end
 
+local OLDEST = 12 -- as many places as the worlds before 0.39 have
+
 function M.write(at)
     local out = {}
     for _, k in ORDER do
@@ -174,9 +179,56 @@ function M.read(text)
     local at, i = {}, 0
     for x, z in string.gmatch(text, "(%-?%d+),(%-?%d+)") do
         i += 1
+        if not ORDER[i] then
+            break
+        end
         at[ORDER[i]] = { tonumber(x), tonumber(z) }
     end
-    return if i == #ORDER then at else nil
+    return if i >= OLDEST then at else nil
+end
+
+-- A world made before a place was thought of: look for one, further and further
+-- out from its start. The same each time, so nothing has to be saved.
+function M.fill(at, ground, rest)
+    for _, s in SITES do
+        if at[s[1]] then
+            continue
+        end
+        local best, cost, looks, n = nil, nil, 0, 0
+        for far = s[3], 3600, STEP do
+            local steps = math.floor(far * 2 * math.pi / STEP)
+            for k = 1, steps do
+                local a = k / steps * math.pi * 2
+                local x, z = math.floor(at.start[1] + math.cos(a) * far), math.floor(at.start[2] + math.sin(a) * far)
+                n += 1
+                if n % 40 == 0 then
+                    rest()
+                end
+                if s[2] and game.biome(x, z) ~= s[2] then
+                    continue
+                end
+                local clear = true
+                for id, c in at do
+                    if id ~= "found" and math.abs(c[1] - x) < s[4] + 75 and math.abs(c[2] - z) < s[4] + 75 then
+                        clear = false
+                    end
+                end
+                if clear then
+                    looks += 1
+                    local bumps, deep = rough(ground, x, z, if s[4] > 30 then 40 else 13)
+                    local bad = bumps + far * 0.03 + (if deep < 1 then 12 else 0)
+                    if not cost or bad < cost then
+                        best, cost = { x, z }, bad
+                    end
+                    rest()
+                end
+            end
+            if looks >= 14 then
+                break
+            end
+        end
+        at[s[1]] = best
+    end
 end
 
 return M

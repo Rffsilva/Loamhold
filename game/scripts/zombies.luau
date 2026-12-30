@@ -1,4 +1,4 @@
--- The dead of the five cities: what they are, what they notice, and how a
+-- The dead of the six cities: what they are, what they notice, and how a
 -- crowd of them finds its way.
 -- world: none
 --
@@ -15,6 +15,7 @@ local health = require("kit/health")
 local city = require("city")
 local C = require("combat")
 local moves = require("moves")
+local flames = require("flames")
 
 local M = {}
 local S, H = city.S, city.H
@@ -29,6 +30,12 @@ local KINDS = {
     runner = { name = "Runner", hp = 26, damage = 6, speed = 4.3, every = 1, wreck = 8, sight = 20, xp = 10 },
     spitter = { name = "Spitter", hp = 45, damage = 9, speed = 1.6, every = 2.8, wreck = 10, sight = 20, range = 16, rig = "zombie_spitter", xp = 14 },
     brute = { name = "Brute", hp = 280, damage = 22, speed = 2.2, every = 2, wreck = 90, sight = 16, scale = 1.5, reach = 2.4, rig = "zombie_brute", xp = 40 },
+    -- Lanternfall. guard: it steps aside from the first blow and strikes back at once, then is open for so many seconds.
+    monk = { name = "Demon monk", hp = 62, damage = 12, speed = 3, every = 1.7, wreck = 10, sight = 18, guard = 2.4, rig = "zombie_monk", xp = 16 },
+    -- fire: where it strikes and where it falls, the ground burns for so many seconds
+    ember = { name = "Fire demon", hp = 44, damage = 8, speed = 2.1, every = 1.5, wreck = 14, sight = 16, fire = 4, xp = 11 },
+    -- rush: from this far it runs you down in a line, and throws you
+    horned = { name = "Horned lieutenant", hp = 300, damage = 20, speed = 2.4, every = 2, wreck = 90, sight = 20, scale = 1.5, reach = 2.4, rush = 13, rig = "zombie_horned", xp = 45 },
 }
 M.KINDS = KINDS
 M.cap = 60 -- how many walk at once for one player; each friend adds 15
@@ -226,7 +233,18 @@ local function gone(id)
     end
 end
 
-local function pick_kind()
+-- c.kinds: a city with dead of its own, { kind, share } (they add up to 1). Else the usual ones.
+local function pick_kind(c)
+    if c.kinds then
+        local r = game.random()
+        for _, k in c.kinds do
+            r -= k[2]
+            if r < 0 then
+                return k[1]
+            end
+        end
+        return c.kinds[1][1]
+    end
     local hour = game.time_of_day() or 12
     local night = hour > 19 or hour < 5.5
     local r = game.random()
@@ -325,7 +343,7 @@ game.every(0.5, function()
                 for _ = 1, 5 do
                     if a.n < want and a.left > 0 then
                         local x, y, z = somewhere(a, 16)
-                        if x and spawn(a, pick_kind(), x, y, z) then
+                        if x and spawn(a, pick_kind(c), x, y, z) then
                             a.left -= 1
                         end
                     end
@@ -336,7 +354,7 @@ game.every(0.5, function()
                         if a.n < cap and a.left > 0 then
                             local x, z = n.x + game.random(-2, 2), n.z + game.random(-2, 2)
                             if c:get(x, n.y, z) == AIR and c:get(x, n.y + 1, z) == AIR then
-                                if spawn(a, pick_kind(), x, n.y, z, "hunt") then
+                                if spawn(a, pick_kind(c), x, n.y, z, "hunt") then
                                     a.left -= 1
                                 end
                             end
@@ -363,10 +381,52 @@ local function bite(z, p)
             return
         end
         if (e.pos.x - z.x) ^ 2 + (e.pos.z - z.z) ^ 2 < ((z.k.reach or 1.7) + 0.5) ^ 2 and math.abs(e.pos.y - z.y) < 2.2 then
-            sound.at(if z.kind == "brute" then "thump" else "zombie_bite", e.pos, 0.35)
+            sound.at(if z.k.scale then "thump" else "zombie_bite", e.pos, 0.35)
             game.damage(p, z.k.damage, z.id)
+            if z.k.fire and now > (z.lit or 0) then
+                z.lit = now + 5
+                flames.put({ x = e.pos.x, y = e.pos.y, z = e.pos.z }, 1.5, z.k.fire)
+            end
         end
     end)
+end
+
+-- A lieutenant lowers its horns, waits long enough to be seen, and runs along that line.
+local RUN = { wait = 1, speed = 15, far = 14, throw = 17 }
+local function rush(z, e)
+    local now = game.time()
+    if now < (z.rested or 0) then
+        return false
+    end
+    z.rested = now + 7
+    z.busy, z.next, z.go = now + RUN.wait + 1.1, now + RUN.wait + 1.6, nil
+    z.face = e.pos
+    local dx, dz = e.pos.x - z.x, e.pos.z - z.z
+    local d = math.max(0.1, math.sqrt(dx * dx + dz * dz))
+    dx, dz = dx / d, dz / d
+    for s = 1, RUN.far, 2.6 do
+        game.ring({ x = z.x + dx * s, y = z.y + 0.05, z = z.z + dz * s }, 1.3, { color = "#FF5A24", seconds = RUN.wait, size = 4 })
+    end
+    sound.at("roar_bull", { x = z.x, y = z.y + 1.8, z = z.z }, 0.22)
+    game.after(RUN.wait, function()
+        if all[z.id] == z and not z.fly and (C.status(z.id) == nil or C.status(z.id).stun <= game.time()) then
+            z.fly = { x = dx * RUN.speed, y = 0, z = dz * RUN.speed, rush = game.time() + RUN.far / RUN.speed, hit = {} }
+        end
+    end)
+    return true
+end
+
+-- While it runs: whoever it meets is thrown ahead of it.
+local function run_down(z)
+    for _, p in kit.players() do
+        if not z.fly.hit[p.id] and (p.pos.x - z.x) ^ 2 + (p.pos.z - z.z) ^ 2 < 3.2 and math.abs(p.pos.y - z.y) < 2 and not health.is_dead(p.id) then
+            z.fly.hit[p.id] = true
+            local l = math.sqrt(z.fly.x ^ 2 + z.fly.z ^ 2)
+            game.damage(p.id, z.k.damage, z.id)
+            game.launch(p.id, { x = z.fly.x / l * RUN.throw, y = 6.5, z = z.fly.z / l * RUN.throw })
+            sound.at("thump", p.pos, 0.4)
+        end
+    end
 end
 
 -- Break what is in the way: the cell ahead and the one above it.
@@ -500,7 +560,7 @@ local function think(z, now, players)
         return
     end
     z.pace = if ail and ail.slow > now then ail.by else 1
-    if z.fly then
+    if z.fly or now < (z.busy or 0) then
         return
     end
     local near, d2 = nil, math.huge
@@ -554,6 +614,9 @@ local function think(z, now, players)
             z.go = nil
             z.face = near.pos
             bite(z, near.id)
+            return
+        elseif z.k.rush and d2 < z.k.rush ^ 2 and d2 > 14 and dy < 1 and now >= (z.rested or 0) and game.can_see({ x = z.x, y = z.y + 1.6, z = z.z }, near.id) then
+            rush(z, near)
             return
         elseif z.k.range and d2 < z.k.range ^ 2 and d2 > 16 then
             if now >= (z.look or 0) then
@@ -669,14 +732,18 @@ game.on("tick", function(dt)
         local moved = false
         local f = z.fly
         if f then
-            -- thrown: until it lands or meets a wall
-            f.y -= 24 * dt
+            -- thrown: until it lands or meets a wall (or running: until it has run far enough)
+            if f.rush then
+                run_down(z)
+            else
+                f.y -= 24 * dt
+            end
             local nx, ny, nz = z.x + f.x * dt, z.y + f.y * dt, z.z + f.z * dt
             local gx, gz = math.clamp(math.floor(nx - c.ox), 0, S - 1), math.clamp(math.floor(nz - c.oz), 0, S - 1)
             if c:get(gx, math.max(0, math.floor(z.y - c.oy + 0.5)), gz) == AIR then
                 z.x, z.z = math.clamp(nx, c.ox + 0.3, c.ox + S - 0.3), math.clamp(nz, c.oz + 0.3, c.oz + S - 0.3)
             else
-                f.x, f.z = 0, 0
+                f.x, f.z, f.rush = 0, 0, if f.rush then 0 else nil
                 gx, gz = math.clamp(math.floor(z.x - c.ox), 0, S - 1), math.clamp(math.floor(z.z - c.oz), 0, S - 1)
             end
             local floor = c.oy
@@ -686,7 +753,12 @@ game.on("tick", function(dt)
                     break
                 end
             end
-            if ny <= floor and f.y < 0 then
+            if f.rush then
+                z.yaw = if f.x ~= 0 or f.z ~= 0 then math.deg(math.atan2(f.z, f.x)) else z.yaw
+                if now >= f.rush or floor < z.y - 0.5 then
+                    z.fly, z.go = if floor < z.y - 0.5 then { x = 0, y = 0, z = 0 } else nil, nil
+                end
+            elseif ny <= floor and f.y < 0 then
                 z.y, z.fly, z.go = floor, nil, nil
             else
                 z.y = ny
@@ -749,7 +821,7 @@ end
 C.mover = function(id, v)
     local z = all[id]
     if z then
-        local k = if z.kind == "brute" then 0.35 else 1
+        local k = if z.k.scale then 0.35 else 1
         z.fly = { x = v.x * k, y = math.max(2, v.y * k), z = v.z * k }
         return true
     end
@@ -757,6 +829,37 @@ C.mover = function(id, v)
 end
 
 ---------------------------------------------------------------- hurt and dead
+
+-- A monk is not there when the first blow lands. Striking back leaves it open: that is when to hit it.
+health.filter(function(id, _, by)
+    local z = all[id]
+    local g = z and z.k.guard
+    if not g or not by or not kit.is_player(by) then
+        return nil
+    end
+    local now = game.time()
+    local ail = C.status(id)
+    if now < (z.open or 0) or z.state ~= "hunt" or z.fly or ail and (ail.stun > now or ail.root > now) then
+        return nil
+    end
+    z.open = now + g
+    local e = game.entity(by)
+    if e then
+        local dx, dz = e.pos.x - z.x, e.pos.z - z.z
+        local d = math.max(0.1, math.sqrt(dx * dx + dz * dz))
+        local side = if (z.id + math.floor(now)) % 2 == 0 then 1 else -1
+        z.fly = { x = -dz / d * 5 * side + dx / d * 1.5, y = 2.4, z = dx / d * 5 * side + dz / d * 1.5 }
+        z.next = now + 0.15 -- (it strikes back as soon as it lands)
+        game.effect("holy_hit", { x = z.x, y = z.y + 1.2, z = z.z })
+        sound.at("whoosh", { x = z.x, y = z.y + 1, z = z.z }, 0.25)
+        if not M.told[by] then
+            M.told[by] = true
+            host.note(by, "He steps aside and strikes back. Dodge that, then hit him while he is open.", 5)
+        end
+    end
+    return 0
+end)
+M.told = {}
 
 kit.on("damage", function(id, _, by)
     local z = all[id]
@@ -784,6 +887,10 @@ kit.on("death", function(id, by)
         gone(id)
         local pos = { x = z.x, y = z.y, z = z.z }
         sound.at("zombie_die", pos, 0.2)
+        if z.k.fire then
+            game.effect("fire_burst", { x = pos.x, y = pos.y + 0.4, z = pos.z })
+            flames.put(pos, 1.7, z.k.fire)
+        end
         if corpses < 24 then
             corpses += 1
             local e = game.entity(id)
@@ -901,7 +1008,7 @@ function M.crowd(c, n, kind)
             if a.n < n then
                 local x, y, z = somewhere(a, 8)
                 if x then
-                    spawn(a, kind or pick_kind(), x, y, z, "hunt")
+                    spawn(a, kind or pick_kind(c), x, y, z, "hunt")
                 end
             end
         end

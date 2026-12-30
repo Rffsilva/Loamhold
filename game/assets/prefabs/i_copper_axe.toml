@@ -1,0 +1,42 @@
+format = 1
+model = "3bb4e734ab6ddce4a2e2642064cc3943"
+size = [
+    14,
+    20,
+    3,
+]
+solid = 88
+description = "a bearded iron axe"
+source = "written in Clay (assets/clay/i_copper_axe.clay)"
+created = "2026-12-30T13:33:35Z"
+materials = [
+    [
+    1071,
+    54,
+],
+    [
+    1069,
+    21,
+],
+    [
+    1217,
+    7,
+],
+    [
+    2267,
+    5,
+],
+    [
+    3279,
+    1,
+],
+]
+
+[fine]
+model = "f813640e89dfa346c54c5d29ee68cdef"
+size = [
+    56,
+    77,
+    9,
+]
+detail = 4

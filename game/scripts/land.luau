@@ -308,7 +308,7 @@ function M.set(p, name, x, y, z, turn, quiet)
         if x2 then
             things[key(x2, y2, z2)] = t
         end
-        if name == "lantern" or name == "wall_lantern" then
+        if name == "lantern" or name == "wall_lantern" or name == "amber_lamp" then
             M.lanterns[t] = true
         elseif string.sub(name, 1, 4) == "crop" then
             M.crops[t] = true

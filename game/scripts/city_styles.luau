@@ -1,4 +1,4 @@
--- How each of the five dead cities looks. A builder gets the city's grid
+-- How each of the six dead cities looks. A builder gets the city's grid
 -- (city.luau): put(x0, y0, z0, x1, y1, z1, code) fills cells, pave() paints
 -- the street, building() names something that can fall, nest() a nest.
 -- world: none
@@ -596,6 +596,232 @@ function M.frostport(c, breathe)
         end
     end
     lamps(c, 6)
+end
+
+---------------------------------------------------------------- Lanternfall: pagodas and lanterns
+
+-- A tiled roof that reaches out past the walls, its corners turned up. ring:
+-- only what is outside the walls, for a tower that goes on above it.
+local function eaves(c, x0, z0, x1, z1, y, out, ring)
+    local a0, b0, a1, b1 = x0 - out, z0 - out, x1 + out, z1 + out
+    if ring then
+        c:put(a0, y, b0, a1, y + 1, z0, ROOF)
+        c:put(a0, y, z1, a1, y + 1, b1, ROOF)
+        c:put(a0, y, z0, x0, y + 1, z1, ROOF)
+        c:put(x1, y, z0, a1, y + 1, z1, ROOF)
+    else
+        c:put(a0, y, b0, a1, y + 1, b1, ROOF)
+    end
+    for _, x in { a0, a1 - 1 } do
+        for _, z in { b0, b1 - 1 } do
+            c:put(x, y + 1, z, x + 1, y + 2, z + 1, ROOF)
+        end
+    end
+end
+
+-- A whole roof: the eaves, then steps up to a ridge.
+local function hip(c, x0, z0, x1, z1, y)
+    eaves(c, x0, z0, x1, z1, y, 1)
+    local n, up = 0, y + 1
+    while x1 - x0 - 2 * n > 0 and z1 - z0 - 2 * n > 0 do
+        c:put(x0 + n, up, z0 + n, x1 - n, up + 1, z1 - n, ROOF)
+        n += 2
+        up += 1
+    end
+    return up
+end
+
+local function pagoda(c, mx, mz, storeys, widest)
+    for f = 0, storeys - 1 do
+        local h, y = math.max(4, widest - f // 2), f * 4
+        local x0, z0, x1, z1 = mx - h, mz - h, mx + h + 1, mz + h + 1
+        c:put(x0, y, z0, x1, y + 4, z1, if f == 0 then STONE else WALL)
+        c:put(x0 + 1, y, z0 + 1, x1 - 1, y + 3, z1 - 1, AIR)
+        c:put(x0, y + 3, z0, x1, y + 4, z1, FLOOR)
+        for x = x0, x1 - 1, h do
+            for z = z0, z1 - 1, h do
+                if x ~= mx or z ~= mz then
+                    c:put(x, y, z, x + 1, y + 3, z + 1, FRAME)
+                end
+            end
+        end
+        for _, q in { -2, 2 } do -- openings to look out of
+            c:put(mx + q, y + 1, z0, mx + q + 1, y + 3, z1, AIR)
+            c:put(x0, y + 1, mz + q, x1, y + 3, mz + q + 1, AIR)
+        end
+        if f > 0 then -- (the lines above went through the middle: nothing stands there)
+            c:put(x0 + 1, y, z0 + 1, x1 - 1, y + 3, z1 - 1, AIR)
+        end
+        eaves(c, x0, z0, x1, z1, y + 3, 2, true)
+        for _, x in { x0 - 2, x1 + 1 } do
+            for _, z in { z0 - 2, z1 + 1 } do
+                c:put(x, y + 2, z, x + 1, y + 3, z + 1, LIGHT)
+            end
+        end
+    end
+    for _, q in { { mx - 1, mz - widest }, { mx - 1, mz + widest } } do
+        c:put(q[1], 0, q[2], q[1] + 3, 3, q[2] + 1, AIR)
+    end
+    for f = 0, storeys - 2 do
+        local h = math.max(4, widest - f // 2)
+        steps(c, mx - h + 2, f * 4, if f % 2 == 0 then mz - h + 2 else mz + h - 2, false, FLOOR)
+    end
+    local h = math.max(4, widest - (storeys - 1) // 2)
+    local top = hip(c, mx - h, mz - h, mx + h + 1, mz + h + 1, storeys * 4)
+    c:put(mx, top, mz, mx + 1, top + 5, mz + 1, TRIM)
+    c:put(mx - 1, top, mz - 1, mx + 2, top + 2, mz + 2, TRIM) -- (a thick foot: a ring halfway up the pole looks like a cross)
+    c:building(mx - widest - 2, mz - widest - 2, mx + widest + 3, mz + widest + 3, top + 5, "pagoda")
+end
+
+-- A low hall under a tiled roof; door: the side it opens to.
+local function low_hall(c, x0, z0, x1, z1, door, seed)
+    c:put(x0, 0, z0, x1, 4, z1, WALL)
+    c:put(x0 + 1, 0, z0 + 1, x1 - 1, 4, z1 - 1, AIR)
+    for x = x0, x1 - 1, math.max(2, (x1 - x0 - 1) // 3) do
+        c:put(x, 0, z0, x + 1, 4, z0 + 1, FRAME)
+        c:put(x, 0, z1 - 1, x + 1, 4, z1, FRAME)
+    end
+    for _, x in { x0, x1 - 1 } do
+        for _, z in { z0, z1 - 1 } do
+            c:put(x, 0, z, x + 1, 4, z + 1, FRAME)
+        end
+    end
+    local mx, mz = (x0 + x1) // 2, (z0 + z1) // 2
+    if door == "z1" then
+        c:put(mx - 1, 0, z1 - 1, mx + 1, 3, z1, AIR)
+    elseif door == "x1" then
+        c:put(x1 - 1, 0, mz - 1, x1, 3, mz + 1, AIR)
+    else
+        c:put(x0, 0, mz - 1, x0 + 1, 3, mz + 1, AIR)
+    end
+    if hash(seed, x0, z0) < 0.7 then -- a paper window on the far side
+        if door == "z1" then
+            c:put(mx - 1, 1, z0, mx + 2, 3, z0 + 1, GLASS)
+        else
+            c:put(mx - 1, 1, z0, mx, 3, z0 + 1, GLASS)
+        end
+    end
+    c:put(mx, 0, mz, mx + 1, 1, mz + 1, FLOOR)
+    local top = hip(c, x0, z0, x1, z1, 4)
+    c:building(x0 - 1, z0 - 1, x1 + 1, z1 + 1, top, "hall")
+    return top
+end
+
+function M.lanternfall(c, breathe)
+    streets(c, c.street)
+    -- rivers of lava down the wide roads: three metres to walk on either side, and a few bridges
+    for _, a in { { 8, 21 }, { 26, 39 }, { 57, 70 }, { 75, 88 } } do
+        c:pave(45, a[1], 51, a[2], "lava")
+        c:pave(a[1], 45, a[2], 51, "lava")
+    end
+    lots(function(x, z, i, k)
+        local seed = i * 10 + k + 500
+        if (i == 2 and k == 2) or (i == 4 and k == 3) then
+            pagoda(c, x + 8, z + 8, if i == 2 then 7 else 5, 7)
+            c:nest(x + 11, 0, z + 11)
+        elseif hash(seed, 1, 1) < 0.62 then
+            -- a house around a courtyard, a wall and a gate to the street
+            low_hall(c, x + 1, z + 1, x + 16, z + 6, "z1", seed)
+            low_hall(c, x + 1, z + 8, x + 5, z + 15, "x1", seed)
+            low_hall(c, x + 12, z + 8, x + 16, z + 15, "x0", seed)
+            c:put(x + 5, 0, z + 15, x + 12, 3, z + 16, STONE)
+            c:put(x + 5, 3, z + 15, x + 12, 4, z + 16, ROOF)
+            c:put(x + 7, 0, z + 15, x + 10, 3, z + 16, AIR)
+            c:put(x + 8, 0, z + 10, x + 9, 1, z + 11, STONE) -- where incense burns
+            c:put(x + 8, 1, z + 10, x + 9, 2, z + 11, LIGHT)
+            if (i == 1 and k == 1) or (i == 4 and k == 1) or (i == 1 and k == 4) then
+                c:nest(x + 8, 0, z + 12)
+            end
+        else
+            -- a tea house of two storeys
+            local top = 0
+            for f = 0, 1 do
+                local n = f * 1
+                local x0, z0, x1, z1, y = x + 2 + n, z + 2 + n, x + 15 - n, z + 15 - n, f * 4
+                c:put(x0, y, z0, x1, y + 4, z1, WALL)
+                c:put(x0 + 1, y, z0 + 1, x1 - 1, y + 3, z1 - 1, AIR)
+                c:put(x0, y + 3, z0, x1, y + 4, z1, FLOOR)
+                for q = 0, 12 - 2 * n, 3 do
+                    for _, e in { z0, z1 - 1 } do
+                        c:put(math.min(x0 + q, x1 - 1), y, e, math.min(x0 + q, x1 - 1) + 1, y + 3, e + 1, FRAME)
+                        c:put(x0 + q + 1, y + 1, e, math.min(x0 + q + 3, x1 - 1), y + 3, e + 1, if hash(seed, q, e) < 0.6 then GLASS else AIR)
+                    end
+                end
+                if f == 0 then
+                    eaves(c, x0, z0, x1, z1, 3, 1, true)
+                else
+                    top = hip(c, x0, z0, x1, z1, 8)
+                end
+            end
+            c:put(x + 8, 0, z + 14, x + 10, 3, z + 15, AIR)
+            c:put(x + 7, 0, z + 2, x + 9, 3, z + 3, AIR)
+            steps(c, x + 4, 0, z + 4, false, FLOOR)
+            for _, q in { 5, 11 } do -- a counter and tables
+                c:put(x + q, 0, z + 9, x + q + 2, 1, z + 10, FLOOR)
+            end
+            for _, q in { 4, 12 } do
+                c:put(x + q, 2, z + 15, x + q + 1, 3, z + 16, LIGHT)
+            end
+            c:building(x + 1, z + 1, x + 16, z + 16, top, "tea house")
+        end
+    end, breathe)
+    -- the drum tower over the crossing, open below both ways
+    c:put(43, 0, 43, 53, 6, 53, STONE)
+    c:put(46, 0, 43, 50, 4, 53, AIR)
+    c:put(43, 0, 46, 53, 4, 50, AIR)
+    for _, x in { 44, 47, 48, 51 } do
+        for _, z in { 44, 51 } do
+            c:put(x, 6, z, x + 1, 10, z + 1, FRAME)
+        end
+    end
+    c:put(46, 6, 46, 50, 9, 50, CLOTH) -- the drum
+    c:put(46, 7, 45, 50, 8, 51, TRIM)
+    local top = hip(c, 44, 44, 52, 52, 10)
+    c:put(47, top, 47, 49, top + 3, 49, TRIM)
+    c:building(43, 43, 53, 53, top + 3, "drum tower")
+    -- lanterns strung over the wide roads
+    for _, a in { 6, 14, 30, 38, 58, 66, 82, 90 } do
+        for _, q in { 42, 53 } do
+            c:put(q, 0, a, q + 1, 6, a + 1, FRAME)
+            c:put(a, 0, q, a + 1, 6, q + 1, FRAME)
+        end
+        c:put(42, 6, a, 54, 7, a + 1, FRAME)
+        c:put(a, 6, 42, a + 1, 7, 54, FRAME)
+        for n = 45, 51, 3 do
+            if hash(a, n, 3) < 0.8 then
+                c:put(n, 5, a, n + 1, 6, a + 1, LIGHT)
+            end
+            if hash(n, a, 4) < 0.8 then
+                c:put(a, 5, n, a + 1, 6, n + 1, LIGHT)
+            end
+        end
+    end
+    -- the town wall: a walk along the top, and four gates under roofs of their own
+    for n = 0, S - 1 do
+        if n < 42 or n >= 54 then
+            local h = if hash(n // 3, 1, 9) < 0.12 then 3 else 6
+            for _, e in { 0, S - 2 } do
+                c:put(n, 0, e, n + 1, h, e + 2, STONE)
+                c:put(e, 0, n, e + 2, h, n + 1, STONE)
+            end
+            if h == 6 and n % 2 == 0 then
+                c:put(n, 6, 0, n + 1, 7, 1, STONE)
+                c:put(n, 6, S - 1, n + 1, 7, S, STONE)
+                c:put(0, 6, n, 1, 7, n + 1, STONE)
+                c:put(S - 1, 6, n, S, 7, n + 1, STONE)
+            end
+        end
+    end
+    for _, e in { 0, S - 3 } do
+        for _, q in { 41, 53 } do
+            c:put(q, 0, e, q + 2, 8, e + 3, FRAME)
+            c:put(e, 0, q, e + 3, 8, q + 2, FRAME)
+        end
+        c:put(41, 6, e, 55, 8, e + 3, FRAME)
+        c:put(e, 6, 41, e + 3, 8, 55, FRAME)
+        hip(c, 41, e, 55, e + 3, 8)
+        hip(c, e, 41, e + 3, 55, 8)
+    end
 end
 
 return M

@@ -1,0 +1,42 @@
+format = 1
+model = "fc14b1d79b98ee219ed925cf394cddfe"
+size = [
+    8,
+    25,
+    2,
+]
+solid = 101
+description = "a golden rocket"
+source = "written in Clay (assets/clay/kt_rocket_2.clay)"
+created = "2026-12-30T14:15:00Z"
+materials = [
+    [
+    633,
+    55,
+],
+    [
+    483,
+    21,
+],
+    [
+    615,
+    9,
+],
+    [
+    446,
+    8,
+],
+    [
+    3354,
+    8,
+],
+]
+
+[fine]
+model = "dbec2d037006698d7a6f8042856ef3ba"
+size = [
+    30,
+    98,
+    7,
+]
+detail = 4

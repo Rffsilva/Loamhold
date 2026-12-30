@@ -1,0 +1,50 @@
+model zombie_ember "a fire demon: a burnt body with embers in its cracks and a head of flame"
+style painted round=0.012 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color skin #5a211b rough=0.9
+color coal #231a1c rough=0.9
+color fire #ff7a1f glow=1
+color gold #c8902e
+color bone #e6d8b0
+
+part hips at=0,0.84,0
+  box at=0,0.05,0 size=0.255,0.24,0.42 round=0.03 color=coal
+  box at=0,0.135,0 size=0.27,0.06,0.435 round=0.015 color=gold
+  hull 0.14,0.12,-0.12 0.14,0.12,0.12 0.17,-0.3,-0.1 0.17,-0.3,0.1 0.12,0.12,0 0.13,-0.34,0 color=gold
+part spine on hips at=0,0.16,0
+  box at=0,0.09,0 size=0.245,0.24,0.41 round=0.03 color=skin
+  box at=0.125,0.07,0.04 size=0.02,0.1,0.03 color=fire
+part chest on spine at=0,0.17,0
+  box at=0,0.13,0 size=0.27,0.3,0.45 round=0.04 color=skin
+  box at=0.135,0.16,0 size=0.02,0.2,0.035 color=fire
+  box at=0.135,0.2,0.09 size=0.02,0.035,0.16 color=fire
+  box at=0.135,0.09,-0.08 size=0.02,0.035,0.18 color=fire
+  hull 0.1,0.26,0.24 -0.1,0.26,0.24 0,0.2,0.38 0,0.46,0.4 pair color=coal
+part neck on chest at=0,0.25,0
+  cyl at=0,0.02,0 r=0.075 height=0.08 color=skin
+part head on neck at=0,0.02,0
+  box at=0,0.15,0 size=0.31,0.31,0.31 round=0.045 color=skin
+  box at=0.16,0.18,0.075 size=0.02,0.05,0.075 pair color=fire
+  box at=0.165,0.06,0 size=0.03,0.055,0.2 color=coal
+  hull 0.17,0.03,0.09 0.19,0.03,0.07 0.17,0.03,0.05 0.18,0.13,0.07 pair color=bone
+  hull 0.1,0.26,0.1 0.02,0.26,0.13 0.1,0.26,0.16 0.16,0.5,0.17 pair color=bone
+  hull 0.1-0.1*i,0.28,-0.07 0.1-0.1*i,0.28,0.07 0-0.1*i,0.28,0 0.02-0.13*i,0.58-0.06*i,0 copies=3 color=fire
+part arm on chest at=0,0.22,0.285 pair
+  box at=0,-0.1,0 size=0.145,0.31,0.135 round=0.03 color=skin
+
+part elbow on arm at=0,-0.25,0
+  box at=0,-0.09,0 size=0.13,0.25,0.125 round=0.025 color=skin
+  box at=0.05,-0.08,0 size=0.05,0.16,0.03 color=fire
+  box at=0,-0.16,0 size=0.145,0.05,0.14 color=gold
+part hand on elbow at=0,-0.202,0
+  box at=0.005,-0.055,0 size=0.13,0.13,0.12 round=0.03 color=coal
+  hull 0.05,-0.1,-0.05+0.05*i 0.02,-0.1,-0.03+0.05*i 0.03,-0.1,-0.06+0.05*i 0.06,-0.19,-0.05+0.05*i copies=3 color=bone
+part leg on hips at=0,-0.01,0.105 pair
+  box at=0,-0.19,0 size=0.19,0.43,0.185 round=0.03 color=coal
+
+part knee on leg at=0,-0.394,0
+  box at=0,-0.14,0 size=0.175,0.35,0.175 round=0.025 color=coal
+  box at=0,-0.24,0 size=0.195,0.17,0.19 round=0.02 color=coal
+  box at=0.09,-0.05,0 size=0.02,0.14,0.03 color=fire
+part foot on knee at=0,-0.336,0
+  box at=0.04,-0.035,0 size=0.28,0.13,0.19 round=0.03 color=coal
+

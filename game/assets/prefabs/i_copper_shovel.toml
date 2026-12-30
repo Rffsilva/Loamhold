@@ -1,0 +1,42 @@
+format = 1
+model = "2836f01cf245ea00a8ae1089b6558b10"
+size = [
+    16,
+    16,
+    2,
+]
+solid = 39
+description = "a copper spade shaped like a leaf"
+source = "written in Clay (assets/clay/i_copper_shovel.clay)"
+created = "2026-12-30T13:33:35Z"
+materials = [
+    [
+    1071,
+    23,
+],
+    [
+    1217,
+    7,
+],
+    [
+    2267,
+    5,
+],
+    [
+    3279,
+    3,
+],
+    [
+    1069,
+    1,
+],
+]
+
+[fine]
+model = "5caff81534f175a2f4ca9dd4c43a8d42"
+size = [
+    63,
+    63,
+    7,
+]
+detail = 4

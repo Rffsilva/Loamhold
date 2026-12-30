@@ -1,0 +1,30 @@
+format = 1
+model = "4a24c4f3bc6709f89a4a01c96f9b11dd"
+size = [
+    4,
+    5,
+    4,
+]
+solid = 68
+description = "linen thigh plate"
+source = "written in Clay (assets/clay/a_linen_thigh.clay)"
+created = "2026-12-30T13:36:57Z"
+materials = [
+    [
+    1219,
+    54,
+],
+    [
+    3530,
+    14,
+],
+]
+
+[fine]
+model = "aecd8d9b60874eed69d4aec1855f1b1a"
+size = [
+    16,
+    20,
+    14,
+]
+detail = 4

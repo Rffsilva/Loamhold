@@ -1,0 +1,24 @@
+format = 1
+model = "1f8aa72434b23e3da1609e57a9350244"
+size = [
+    3,
+    6,
+    3,
+]
+solid = 26
+description = "part of the model zombie_ember"
+source = "part of assets/clay/zombie_ember.clay"
+created = "2026-12-30T14:04:43Z"
+materials = [[
+    3948,
+    26,
+]]
+
+[fine]
+model = "ec2c196cd0d1e0aa51167d87213244a6"
+size = [
+    20,
+    46,
+    19,
+]
+detail = 8

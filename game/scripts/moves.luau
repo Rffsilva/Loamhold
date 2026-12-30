@@ -19,6 +19,25 @@ local SUIT = { slash = "slash", use = "use", cast = "cast", smash = "smash", sla
 
 local turn, last, flinched = {}, {}, {}
 
+-- On an animal (pets.luau) the legs stay round its back; what the arms do goes over that.
+local seated = {}
+function M.sat(p, clip)
+    if seated[p] == clip then
+        return
+    end
+    seated[p] = clip
+    if not turn[p] and game.entity(p) then
+        if clip then
+            pcall(game.play, p, clip)
+        elseif own.on(p) then
+            pcall(game.play, p, nil)
+            own.rest(p)
+        else
+            pcall(game.play, p, nil)
+        end
+    end
+end
+
 -- Everyone's speed over the ground, for which legs to use.
 game.every(0.1, function()
     for _, p in game.players() do
@@ -56,7 +75,9 @@ game.every(0.03, function()
                 game.after(q.seconds, function()
                     if turn[id] == n then
                         turn[id] = nil
-                        if own.on(id) then
+                        if seated[id] then
+                            pcall(game.play, id, seated[id])
+                        elseif own.on(id) then
                             own.rest(id)
                         elseif game.entity(id) then
                             pcall(game.play, id, nil)
@@ -86,7 +107,9 @@ function M.act(p, name)
         return
     end
     local moving = last[p] ~= nil and last[p].speed > 1.2
-    if own.on(p) then
+    if seated[p] then
+        once(p, name, LENGTH[name], { over = "torso" })
+    elseif own.on(p) then
         -- never a clip made for third person: those swing the weapon before the eyes
         once(p, own.CLIPS[name] or own.CLIPS.cast, LENGTH[name], { over = own.back(p), fade = 0 })
     elseif heroes.is_person(e.rig or "player") then
@@ -127,7 +150,7 @@ end
 -- legs go on walking.
 function M.dig(p)
     local e = game.entity(p)
-    if not e or turn[p] or own.on(p) then
+    if not e or turn[p] or own.on(p) or seated[p] then
         return
     elseif heroes.is_person(e.rig or "player") then
         pcall(game.play, p, "dig", { over = "torso", once = true, speed = 1.5, fade = 0.05 })
@@ -141,7 +164,7 @@ end
 local clips = {}
 function M.flinch(id)
     local e = game.entity(id)
-    if not e or not e.rig or turn[id] or own.on(id) or game.time() < (flinched[id] or 0) then
+    if not e or not e.rig or turn[id] or own.on(id) or seated[id] or game.time() < (flinched[id] or 0) then
         return
     end
     if clips[e.rig] == nil then
@@ -178,12 +201,13 @@ function M.draw(p, on)
         if on then
             pcall(game.play, p, "shoot", { over = "torso", from = 0.2, speed = 0, fade = 0.15 })
         else
-            pcall(game.play, p, nil)
+            pcall(game.play, p, seated[p])
         end
     end
 end
 
 function M.forget(p)
+    seated[p] = nil
     turn[p], last[p], flinched[p], blows[p], drawing[p] = nil, nil, nil, nil, nil
 end
 

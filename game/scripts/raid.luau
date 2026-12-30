@@ -106,6 +106,9 @@ local function over(g)
     if t.builds[1] and town.towns[t.name] == t then
         local lost = t.raid and t.raid.lost or 0
         town.tell(t, "The raid is over: " .. g.fell .. " of " .. g.n .. " fell. " .. (if haul(took, folk) then "They got away with " .. haul(took, folk) else "They got nothing") .. (if lost > 0 then ", and you lost " .. lost .. " people" else ""), 9)
+        if not next(took) and folk == 0 and lost == 0 then
+            town.credit(t, "raids")
+        end
         t.raid, t.alarmed = nil, 0
         sound.at("bell", town.middle_of(t.builds[1]), 0.3)
     end

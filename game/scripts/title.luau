@@ -583,6 +583,11 @@ function press.t_pages(p)
     host.pages(p)
 end
 
+function press.t_animals(p)
+    pauses[p] = nil
+    host.animals(p)
+end
+
 function press.t_play(p, t)
     local w = last_world(p)
     if w then

@@ -21,7 +21,7 @@ target = "placed_workbench"
 
 [[steps]]
 id = "pick"
-text = "Right click the workbench: make a pick (needs sticks too)"
+text = "Right click the workbench: make sticks, then a pick"
 goal = "flag"
 target = "made_pick"
 
@@ -63,7 +63,7 @@ target = "smelted"
 
 [[steps]]
 id = "ironpick"
-text = "Make an iron pick"
+text = "Make a forge (copper and stone), and an iron pick at it"
 goal = "flag"
 target = "iron_pick"
 

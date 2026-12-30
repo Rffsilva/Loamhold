@@ -1,0 +1,6 @@
+model i_steel "a stamped bar of steel"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color a #6f86a6
+color b #3f4e66
+box base at=0,0,0 size=0.34,0.22,0.8 top=0.75 color=a
+box base at=0,0,0 size=0.38,0.05,0.84 color=b

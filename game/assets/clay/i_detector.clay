@@ -1,0 +1,14 @@
+model i_detector "a staff with a brass hoop, and a green crystal hung in it"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color shaft #7b4f2e
+color grip #3f7f86
+color band #3a2a22
+color brass #d9a441
+color gem #8fe06a
+tube 0.070,0.070,0 0.371,0.371,0 0.640,0.640,0 r=0.036 color=shaft
+cyl 0.108,0.108,0 0.310,0.310,0 r=0.047 color=grip
+ball at=0.070,0.070,0 size=0.11 color=band
+ball at=0.625,0.625,0 size=0.14 color=brass
+tube 1.110,0.860,0 1.085,0.968,0 1.016,1.055,0 0.916,1.104,0 0.804,1.104,0 0.704,1.055,0 0.635,0.968,0 0.610,0.860,0 0.635,0.752,0 0.704,0.665,0 0.804,0.616,0 0.916,0.616,0 1.016,0.665,0 1.085,0.752,0 1.110,0.860,0 r=0.042 color=brass
+cyl 0.86,1.09,0 0.86,0.95,0 r=0.018 color=band
+plate 0.86,0.98 0.94,0.86 0.86,0.72 0.78,0.86 plane=side thick=0.11 at=0,0,0 color=gem

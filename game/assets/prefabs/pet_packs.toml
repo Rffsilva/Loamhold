@@ -1,0 +1,38 @@
+format = 1
+model = "459a12014b21902d4caf12e87427b22e"
+size = [
+    10,
+    11,
+    15,
+]
+solid = 452
+description = "two woven packs and a rolled blanket for a llama"
+source = "written in Clay (assets/clay/pet_packs.clay)"
+created = "2026-12-30T14:00:49Z"
+materials = [
+    [
+    3889,
+    316,
+],
+    [
+    1367,
+    114,
+],
+    [
+    1366,
+    20,
+],
+    [
+    337,
+    2,
+],
+]
+
+[fine]
+model = "5047f70839fff43f324f0c9740bca84c"
+size = [
+    38,
+    41,
+    60,
+]
+detail = 4

@@ -1,0 +1,76 @@
+{
+  "description": "The dead of Lanternfall come and strike",
+  "world": "main",
+  "bots": [
+    "ana"
+  ],
+  "steps": [
+    {
+      "ticks": 30
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "t_play"
+        }
+      ]
+    },
+    {
+      "ticks": 206
+    },
+    {
+      "ticks": 300,
+      "inputs": [
+        {
+          "bot": "ana",
+          "cheat": {
+            "teleport": [
+              243.5,
+              18.1,
+              -830
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 60,
+      "inputs": [
+        {
+          "bot": "ana",
+          "cheat": {
+            "teleport": [
+              236.5,
+              18.1,
+              -821.5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 150
+    },
+    {
+      "ticks": 150
+    },
+    {
+      "ticks": 150
+    },
+    {
+      "ticks": 150
+    }
+  ],
+  "expect": [
+    {
+      "expect": "no_errors"
+    },
+    {
+      "expect": "heard",
+      "sound": "zombie_bite",
+      "bot": "ana"
+    }
+  ]
+}

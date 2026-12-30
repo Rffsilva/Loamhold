@@ -1,0 +1,6 @@
+model llama "a woolly cream llama with a tall neck"
+def alpaca like=deer leg=0.92 neck=2.1 head=1.05 ear=1.5 bulk=1.35,1.25 thick=1.5 tail=1.6 muzzle=0.8
+  color coat #e6dbc6 surface=fur length=0.03
+  color light #f3ecdd surface=fur length=0.03
+end
+animal alpaca tall=1.8 turn_neck=26 turn_head=-24

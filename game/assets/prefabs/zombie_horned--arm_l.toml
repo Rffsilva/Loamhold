@@ -1,0 +1,30 @@
+format = 1
+model = "a478626b333f6bfb94579fae5e3aa6be"
+size = [
+    3,
+    6,
+    3,
+]
+solid = 26
+description = "part of the model zombie_horned"
+source = "part of assets/clay/zombie_horned.clay"
+created = "2026-12-30T14:17:03Z"
+materials = [
+    [
+    3948,
+    25,
+],
+    [
+    3949,
+    1,
+],
+]
+
+[fine]
+model = "63aab6aa9d5c81ffb2827b94913cc9ce"
+size = [
+    20,
+    46,
+    19,
+]
+detail = 8

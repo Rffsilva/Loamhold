@@ -21,6 +21,13 @@ M.ORDER = {
     "porridge", "flatbread", "pie",
     "stone_mace", "iron_mace", "glow_mace", "star_mace", "heart_mace", "loam_core",
     "house_map",
+    "raw_copper", "copper", "steel", "carbon", "crystal", "cloth", "flax", "amber", "obsidian", "tar", "ice_crystal",
+    "forge", "loom", "thatch", "amber_lamp", "obsidian_brick", "tar_planks", "ice_brick",
+    "copper_pick", "copper_axe", "copper_shovel",
+    "linen_helmet", "linen_plate", "linen_legs", "linen_boots", "weave_helmet", "weave_plate", "weave_legs", "weave_boots",
+    "bonehide_helmet", "bonehide_plate", "bonehide_legs", "bonehide_boots",
+    "cinnabar", "red_planks", "palm_fan", "fireworks",
+    "detector", "field_map",
 }
 
 local I = {}
@@ -42,7 +49,7 @@ item("brick", "Brick")
 item("stone_brick", "Cut stone")
 item("wool", "Wool")
 item("snow", "Snow")
-item("workbench", "Workbench", "Right click it to craft on a 3 x 3 grid")
+item("workbench", "Workbench", "Right click it to make things from wood and stone")
 item("kiln", "Kiln", "Right click it to smelt and cook")
 item("chest", "Chest", "Right click it to store things")
 item("door", "Door", "Right click to open and close", { max = 16 })
@@ -53,6 +60,27 @@ item("stairs", "Plank stairs")
 item("house_map", "House map", "Put it up in a house. Right click it: everyone can draw on it what\nthey found, and see what the others did", { max = 1 })
 item("keg", "Blast keg", "Right click it to light it, then run", { max = 16 })
 item("heartstone", "Heartstone", "Wakes the Warden. Be ready", { max = 1 })
+-- What each land has of its own, and what it becomes: a few things that every recipe can use.
+item("raw_copper", "Raw copper", "Smelt it in a kiln")
+item("copper", "Copper bar", "The first metal: tools, and a forge")
+item("steel", "Steel bar", "Iron hardened with carbon. For the best tools and armour")
+item("carbon", "Carbon", "Hardens iron into steel at a forge.\nFrom tar or amber in a kiln, or from coal at a forge")
+item("crystal", "Cut crystal", "Woven into the best cloth.\nFrom ice crystals, obsidian, cinnabar or glowshards in a kiln")
+item("cloth", "Cloth", "Woven at a loom, from flax or wool. For cloth armour and beds")
+item("flax", "Flax", "Grows on the plains. A loom makes cloth of it")
+item("amber", "Amber", "From old stumps in the forest. Glows in a lamp, or becomes carbon in a kiln")
+item("obsidian", "Obsidian", "Black glass from the mountains. Takes a stone pick.\nKegs don't break it. Becomes crystal in a kiln")
+item("tar", "Tar", "From black pools in the desert. Darkens planks, or becomes carbon in a kiln")
+item("ice_crystal", "Ice crystal", "From the snowfields. Bricks of ice, or crystal in a kiln")
+item("cinnabar", "Cinnabar", "Red stone from the volcano. Paints planks, or becomes crystal in a kiln")
+item("forge", "Forge", "Right click it to work metal: tools, metal armour, the better weapons")
+item("loom", "Loom", "Right click it to weave cloth, and to make cloth and leather armour")
+item("thatch", "Thatch", "Roofs of the plains")
+item("amber_lamp", "Amber lamp", "A block of light. Keeps creatures of the night away")
+item("obsidian_brick", "Obsidian brick", "Kegs don't break it")
+item("tar_planks", "Tarred planks")
+item("ice_brick", "Ice brick", "It never melts")
+item("red_planks", "Red lacquered planks")
 item("stick", "Stick")
 item("coal", "Coal", "Smelts eight things in a kiln")
 item("raw_iron", "Raw iron", "Smelt it in a kiln")
@@ -84,6 +112,7 @@ item("dates", "Dates", "From the desert. In a town's warehouse: soldiers hit har
 item("smoked_fish", "Smoked fish", "From the snow. In a town's warehouse: soldiers heal.\nHold right click to eat", { food = 25 })
 item("hoe", "Hoe", "Left click on grass or dirt to till it", { max = 1, uses = 130, damage = 5 })
 
+-- What a tool can dig is its tier; copper digs what stone does, but faster and for longer.
 M.TIERS = { wood = 1, stone = 2, iron = 3, star = 4 }
 local TIER_NAME = { wood = "Wooden", stone = "Stone", iron = "Iron", star = "Starstone", hide = "Hide" }
 local USES = { 60, 132, 251, 1200 }
@@ -96,14 +125,53 @@ for name, tier in M.TIERS do
         item(name .. "_" .. tool, TIER_NAME[name] .. " " .. tool, does, { max = 1, uses = USES[tier], tool = tool, tier = tier, damage = HIT[tool][tier] })
     end
 end
--- Armour: which slot, and the share of a blow it takes.
+for _, t in { { "pick", 16 }, { "axe", 21 }, { "shovel", 11 } } do
+    item("copper_" .. t[1], "Copper " .. t[1], DOES[t[1]] .. ". Faster than stone", { max = 1, uses = 190, tool = t[1], tier = 2, speed = 5, damage = t[2] })
+end
+-- Armour: which slot, and the share of a blow it takes. Three kinds, for three ways to fight, and
+-- anyone may wear any of them, or mix them: each piece gives its share of what the whole set does.
+-- cloth: skills are ready sooner. leather: more critical blows. metal: only defence, and foes are
+-- drawn to who hurts them in it (`threat`, combat.luau).
+M.KINDS = {
+    cloth = { "Cloth", "Least defence" }, leather = { "Leather", "Medium defence" }, metal = { "Metal", "Most defence" },
+}
 M.PARTS = { "helmet", "plate", "legs", "boots" }
 local SHARE = { helmet = 0.17, plate = 0.38, legs = 0.30, boots = 0.15 }
-for name, set in { hide = { 0.3, 90 }, iron = { 0.6, 240 }, star = { 0.8, 600 } } do
+local SETS = {
+    -- name = { kind, what it is called, share of a blow it takes, uses, what the whole set gives }
+    linen = { "cloth", "Linen", 0.14, 90, { sooner = 0.1 } },
+    weave = { "cloth", "Crystalweave", 0.24, 300, { sooner = 0.2 } },
+    hide = { "leather", "Leather", 0.3, 90, { crit = 0.05 } },
+    bonehide = { "leather", "Bonehide", 0.45, 300, { crit = 0.1 } },
+    iron = { "metal", "Iron", 0.6, 240, { threat = 2 } },
+    star = { "metal", "Starstone", 0.8, 600, { threat = 2 } },
+}
+M.SETS = SETS
+local WORDS = { helmet = "helmet", plate = "chestplate", legs = "leggings", boots = "boots" }
+local SOFT = { helmet = "hood", plate = "robe", legs = "trousers", boots = "shoes" }
+local LEATHER = { helmet = "cap", plate = "jerkin", legs = "leggings", boots = "boots" }
+local function percent(n)
+    local v = math.round(n * 1000) / 10
+    return (if v % 1 == 0 then string.format("%d", v) else tostring(v)) .. "%"
+end
+M.percent = percent
+for name, set in SETS do
+    local kind = M.KINDS[set[1]]
     for i, part in M.PARTS do
-        local cut = set[1] * SHARE[part]
-        local label = ({ helmet = "helmet", plate = "chestplate", legs = "leggings", boots = "boots" })[part]
-        item(name .. "_" .. part, TIER_NAME[name] .. " " .. label, "Turns away " .. math.round(cut * 100) .. "% of every blow", { max = 1, uses = set[2], part = i, cut = cut })
+        local cut, gives = set[3] * SHARE[part], set[5]
+        local tip = kind[1] .. " armour. " .. kind[2] .. "\nTurns away " .. percent(cut) .. " of every blow"
+        local more = { max = 1, uses = set[4], part = i, cut = cut, kind = set[1], set = name }
+        for what, n in gives do
+            more[what] = n * SHARE[part]
+        end
+        if more.sooner then
+            tip ..= "\nSkills are ready " .. percent(more.sooner) .. " sooner"
+        elseif more.crit then
+            tip ..= "\n" .. percent(more.crit) .. " more critical blows (maces)"
+        else
+            tip ..= "\nFoes you hurt come for you: " .. percent(more.threat) .. " more threat"
+        end
+        item(name .. "_" .. part, set[2] .. " " .. (if set[1] == "cloth" then SOFT elseif set[1] == "leather" then LEATHER else WORDS)[part], tip, more)
     end
 end
 
@@ -113,12 +181,14 @@ item("bramble_mantle", "Bramble Mantle", "Mother Bramblehart's living bark.\nTur
 item("crag_greaves", "Crag Greaves", "Stone from Cragmaw's knees.\nTurns away 26% of every blow", { max = 1, uses = 4000, part = 3, cut = 0.26 })
 item("dune_treads", "Dune Treads", "The Sand Tyrant's shell, made into boots.\nTurns away 13% of every blow", { max = 1, uses = 4000, part = 4, cut = 0.13 })
 item("rimefang", "Rimefang", "A tooth of Rimewarden's ice. Hits for 52 damage", { max = 1, uses = 4000, tool = "sword", tier = 4, damage = 52 })
+item("palm_fan", "Palm-leaf Fan", "It puts out any fire: in your hand, you walk on lava unharmed.\nHits for 44 damage and blows back whoever stands before you", { max = 1, uses = 4000, tool = "sword", tier = 4, damage = 44 })
 -- (no longer dropped: the Loam Heart leaves its core, for the last mace)
 item("loamsong", "Loamsong", "Grown from the Loam Heart itself. Hits for 64 damage", { max = 1, uses = 6000, tool = "sword", tier = 4, damage = 64 })
 
 item("loam_core", "Core of the Loam", "The Loam Heart's own heart, still beating.\nA crafter can set it in a starstone mace", { max = 4 })
 
 -- For the dead cities: what brings a wall down.
+item("fireworks", "Fireworks", "Right click: a rocket opens in the sky. In a dead city it draws the dead there.\nIn a town's warehouse: fewer raiders dare to come", { max = 32 })
 item("maul", "Wrecker's maul", "Breaks the walls of the dead cities, three blocks at a time.\nHits for 34 damage", { max = 1, uses = 900, tool = "pick", tier = 3, damage = 34 })
 item("breach_charge", "Breach charge", "Right click to throw it. It sticks, and takes a wall with it", { max = 16 })
 
@@ -136,16 +206,20 @@ for _, c in classes.LIST do
     item(c.weapon, c.label, c.name .. ". " .. c.about .. "\nIn the hand, the bar at the bottom is its skills: 1 to 5", { max = 1, class = c.id })
 end
 
+-- The explorer's tools: their skills are in explorer.luau.
+item("detector", "Detector", "Explorer. Tingles near metals and chests, faster the closer you are\nand when you hold it toward them\n1 to 5: what it listens for   Left click: show where it is", { max = 1, explores = true })
+item("field_map", "Field map", "Explorer. In the hand, you draw half as far again on your map\n1 to 3: survey, mark, read the land   Left click: open the map", { max = 1, explores = true })
+
 -- What goes in the tool slot, and works only from there: whatever has skills of its own.
 -- Picks, axes, swords, bows and hoes work from the bar.
 for _, d in I do
-    d.equip = d.class ~= nil or nil
+    d.equip = d.class ~= nil or d.explores
 end
 
 -- The tree each tool belongs to (trees.luau): every tool has one.
 local TREE = { pick = "crafter", axe = "crafter", shovel = "crafter", sword = "fighter" }
 for _, d in I do
-    d.tree = if d.class then "fighter" else TREE[d.tool]
+    d.tree = if d.class then "fighter" elseif d.explores then "explorer" else TREE[d.tool]
 end
 I.bow.tree, I.hoe.tree, I.maul.tree = "fighter", "builder", "explorer"
 for id, d in I do
@@ -199,6 +273,26 @@ M.BLOCKS = {
     { "bush", model = "b_bush", hard = 0.5 },
     { "gold_ore", fill = "gold_ore", hard = 3.4, tool = "pick", tier = 1, drop = "gold", xp = 6 },
     { "house_map", model = "b_house_map", hard = 1.6, tool = "axe", use = true, faces = true },
+    { "copper_ore", fill = "copper_ore", hard = 3.4, tool = "pick", tier = 1, drop = "raw_copper", xp = 6 },
+    -- what only one kind of land has (nodes.luau)
+    { "wild_flax", model = "b_flax", hard = 0.15, drop = "flax", xp = 3 },
+    { "amber_stump", model = "b_amber", hard = 2.4, tool = "axe", drop = "amber", xp = 4 },
+    { "obsidian", fill = "obsidian", hard = 6, tool = "pick", tier = 2, xp = 5, proof = true },
+    { "tar", fill = "tar", hard = 1.2, tool = "shovel", xp = 4 },
+    { "ice_cluster", model = "b_ice", hard = 2.4, tool = "pick", tier = 1, drop = "ice_crystal", xp = 4 },
+    { "forge", model = "i_forge", hard = 3.4, tool = "pick", tier = 1, use = true, faces = true },
+    { "loom", model = "i_loom", hard = 2.4, tool = "axe", use = true, faces = true },
+    { "thatch", fill = "thatch", hard = 0.8, tool = "axe" },
+    { "amber_lamp", model = "i_amber_lamp", hard = 0.8 },
+    { "obsidian_brick", model = "i_obsidian_brick", hard = 5, tool = "pick", tier = 2, proof = true },
+    { "tar_planks", model = "i_tar_planks", hard = 2.4, tool = "axe" },
+    { "ice_brick", model = "i_ice_brick", hard = 1.8, tool = "pick", tier = 1 },
+    -- the volcano (only add at the end)
+    { "ash", hard = 0.75, tool = "shovel", drop = "dirt" },
+    { "basalt", hard = 2.4, tool = "pick", tier = 1, drop = "stone" },
+    { "lava", hard = 3, tool = "shovel" },
+    { "cinnabar_rock", model = "b_cinnabar", hard = 2.6, tool = "pick", tier = 1, drop = "cinnabar", xp = 4 },
+    { "red_planks", model = "i_red_planks", hard = 2.2, tool = "axe" },
 }
 M.B = {}
 for i, b in M.BLOCKS do
@@ -211,8 +305,8 @@ end
 M.GROUND = {
     grass = "grass", undergrowth = "grass", dirt = "dirt", sand = "sand", snow = "snow", water = "water",
     rock = "stone", moss_rock = "stone", lib_stone = "stone", lib_stone_dark = "stone", ruin_stone = "stone",
-    bark = "log", lib_bark = "log", leaves = "leaves", leaves_dark = "leaves", lib_leaf = "leaves", lib_leaf_dark = "leaves", lib_leaf_light = "leaves",
-    coal_ore = "coal_ore", iron_ore = "iron_ore", glowshard = "glow_ore", starstone = "star_ore", gold_ore = "gold_ore", lib_black = "bedrock", cloth_white = "wool",
+    bark = "log", lib_bark = "log", ash = "ash", basalt = "basalt", lava = "lava", leaf_red = "leaves", leaves = "leaves", leaves_dark = "leaves", lib_leaf = "leaves", lib_leaf_dark = "leaves", lib_leaf_light = "leaves",
+    coal_ore = "coal_ore", iron_ore = "iron_ore", glowshard = "glow_ore", starstone = "star_ore", gold_ore = "gold_ore", copper_ore = "copper_ore", obsidian = "obsidian", tar = "tar", thatch = "thatch", lib_black = "bedrock", cloth_white = "wool",
 }
 
 for material, block in require("city").GROUND do
@@ -221,10 +315,12 @@ end
 
 ---------------------------------------------------------------- recipes
 
--- What is made, how many, and the pattern on the grid (letters below).
+-- What is made, how many, and the pattern on the grid (letters below). What fits 2 x 2 is made by
+-- hand, the rest at a workbench. `at` is for the other stations: no pattern, only what it takes,
+-- and what its maker needs to have earned in the crafter's tree.
 local L = { p = "planks", s = "stone", o = "log", t = "stick", c = "coal", i = "ingot", m = "starstone", h = "hide", w = "wool", g = "glowshard",
     f = "feather", d = "gloom", a = "sand", e = "wheat", b = "berries",
-    v = "wood_mace", x = "stone_mace", y = "iron_mace", z = "glow_mace", u = "star_mace", k = "loam_core" }
+    v = "wood_mace", k = "copper", l = "flax", r = "amber", n = "obsidian", q = "tar", j = "ice_crystal", u = "cinnabar" }
 M.RECIPES = {}
 local function recipe(out, n, ...)
     local rows, cost, cells, wide = { ... }, {}, {}, 0
@@ -238,7 +334,10 @@ local function recipe(out, n, ...)
             end
         end
     end
-    table.insert(M.RECIPES, { out = out, n = n, wide = wide, tall = #rows, cells = cells, cost = cost, hand = wide <= 2 and #rows <= 2 })
+    table.insert(M.RECIPES, { out = out, n = n, wide = wide, tall = #rows, cells = cells, cost = cost, hand = wide <= 2 and #rows <= 2, at = if wide <= 2 and #rows <= 2 then "hand" else "workbench" })
+end
+local function at(station, out, n, cost, crafter)
+    table.insert(M.RECIPES, { out = out, n = n, cost = cost, at = station, crafter = crafter })
 end
 recipe("planks", 4, "o")
 recipe("stick", 4, "p", "p")
@@ -246,26 +345,20 @@ recipe("workbench", 1, "pp", "pp")
 recipe("lantern", 4, "c", "t")
 recipe("stone_brick", 4, "ss", "ss")
 recipe("tonic", 1, "gb")
-for _, set in { { "wood", "p" }, { "stone", "s" }, { "iron", "i" }, { "star", "m" } } do
+for _, set in { { "wood", "p" }, { "stone", "s" } } do
     local n, x = set[1], set[2]
     recipe(n .. "_pick", 1, x .. x .. x, " t ", " t ")
     recipe(n .. "_axe", 1, x .. x, x .. "t", " t")
     recipe(n .. "_shovel", 1, x, "t", "t")
     recipe(n .. "_sword", 1, x, x, "t")
 end
-for _, set in { { "hide", "h" }, { "iron", "i" }, { "star", "m" } } do
-    local n, x = set[1], set[2]
-    local three, two = x .. x .. x, x .. " " .. x
-    recipe(n .. "_helmet", 1, three, two)
-    recipe(n .. "_plate", 1, two, three, three)
-    recipe(n .. "_legs", 1, three, two, two)
-    recipe(n .. "_boots", 1, two, two)
-end
 recipe("kiln", 1, "sss", "s s", "sss")
 recipe("chest", 1, "ppp", "p p", "ppp")
 recipe("door", 3, "pp", "pp", "pp")
 recipe("bed", 1, "www", "ppp")
 recipe("house_map", 1, "tht", "tht", "ppp")
+recipe("field_map", 1, "tht", "hch", "tht")
+recipe("detector", 1, "kck", " t ", " t ")
 recipe("slab", 6, "ppp")
 recipe("stairs", 4, "p  ", "pp ", "ppp")
 recipe("bread", 1, "eee")
@@ -273,17 +366,97 @@ recipe("hoe", 1, "ss", " t", " t")
 recipe("bow", 1, " th", "t h", " th")
 recipe("arrow", 4, "s", "t", "f")
 recipe("keg", 1, "dad", "ada", "dad")
-recipe("maul", 1, "iii", "iti", " t ")
 recipe("breach_charge", 2, "cdc", "dad", "cic")
 recipe("heartstone", 1, "dmd", "mim", "dmd")
 recipe("town_center", 1, "ppp", "pop", "sss")
+recipe("forge", 1, "kkk", "sss", "s s")
+recipe("loom", 1, "ptp", "t t", "ptp")
+-- each land's own blocks
+recipe("thatch", 4, "ll", "ll")
+recipe("amber_lamp", 2, " r ", "rcr", " r ")
+recipe("obsidian_brick", 4, "nn", "nn")
+recipe("tar_planks", 8, "ppp", "pqp", "ppp")
+recipe("ice_brick", 4, "jj", "jj")
+recipe("red_planks", 8, "ppp", "pup", "ppp")
+recipe("fireworks", 3, "u", "c", "t")
 -- the same mace, made better and better
 recipe("wood_mace", 1, "ppp", "ppp", " t ")
 recipe("stone_mace", 1, "sss", "svs", "sss")
-recipe("iron_mace", 1, " i ", "ixi", " i ")
-recipe("glow_mace", 1, "ggg", "gyg", "ggg")
-recipe("star_mace", 1, " m ", "mzm", " m ")
-recipe("heart_mace", 1, " k ", "mum", " m ")
+
+at("forge", "carbon", 1, { coal = 2 })
+at("forge", "steel", 1, { ingot = 1, carbon = 1 }, 3)
+for _, t in { { "pick", 3, 2 }, { "axe", 3, 2 }, { "shovel", 1, 2 }, { "sword", 2, 1 } } do
+    if t[1] ~= "sword" then
+        at("forge", "copper_" .. t[1], 1, { copper = t[2], stick = t[3] })
+    end
+end
+for _, t in { { "pick", 3, 2 }, { "axe", 3, 2 }, { "shovel", 1, 2 }, { "sword", 2, 1 } } do
+    at("forge", "iron_" .. t[1], 1, { ingot = t[2], stick = t[3] })
+end
+for _, t in { { "pick", 3, 2 }, { "axe", 3, 2 }, { "shovel", 1, 2 }, { "sword", 2, 1 } } do
+    at("forge", "star_" .. t[1], 1, { starstone = t[2], steel = t[3] }, 6)
+end
+at("forge", "maul", 1, { ingot = 5, stick = 2 })
+at("forge", "iron_mace", 1, { stone_mace = 1, ingot = 4 })
+at("forge", "glow_mace", 1, { iron_mace = 1, glowshard = 8 })
+at("forge", "star_mace", 1, { glow_mace = 1, starstone = 4 })
+at("forge", "heart_mace", 1, { star_mace = 1, loam_core = 1, starstone = 3 })
+-- Armour: the first of each kind is made, the better one is the same piece made better.
+for i, part in M.PARTS do
+    at("forge", "iron_" .. part, 1, { ingot = ({ 5, 8, 7, 4 })[i] })
+end
+for i, part in M.PARTS do
+    at("forge", "star_" .. part, 1, { ["iron_" .. part] = 1, starstone = ({ 3, 5, 4, 2 })[i], steel = 1 }, 6)
+end
+at("loom", "cloth", 2, { flax = 3 })
+at("loom", "cloth", 1, { wool = 1 })
+at("loom", "bed", 1, { cloth = 3, planks = 3 })
+for i, part in M.PARTS do
+    at("loom", "linen_" .. part, 1, { cloth = ({ 3, 5, 4, 2 })[i] })
+end
+for i, part in M.PARTS do
+    at("loom", "hide_" .. part, 1, { hide = ({ 5, 8, 7, 4 })[i] })
+end
+for i, part in M.PARTS do
+    at("loom", "weave_" .. part, 1, { ["linen_" .. part] = 1, cloth = 1, crystal = ({ 2, 4, 3, 2 })[i] }, 3)
+end
+for i, part in M.PARTS do
+    at("loom", "bonehide_" .. part, 1, { ["hide_" .. part] = 1, bone = ({ 3, 5, 4, 2 })[i], gloom = ({ 1, 2, 2, 1 })[i] }, 3)
+end
+
+---------------------------------------------------------------- the recipe book
+
+-- A recipe is in the book once the rarest thing it takes was found. From common to rare; what is
+-- not here (a piece made better) never counts. Finding raw copper shows what the bar makes too.
+local RARE = { "planks", "stick", "log", "sand", "stone", "wheat", "berries", "coal", "wool", "feather", "flax", "cloth", "hide", "carbon",
+    "raw_copper", "copper", "raw_iron", "ingot", "bone", "amber", "tar", "ice_crystal", "obsidian", "cinnabar", "crystal", "glowshard", "gloom", "steel", "starstone", "loam_core" }
+M.LEADS = {
+    log = { "planks", "stick" }, planks = { "stick" }, flax = { "cloth" }, wool = { "cloth" }, raw_copper = { "copper" }, raw_iron = { "ingot" },
+    tar = { "carbon" }, amber = { "carbon" }, ice_crystal = { "crystal" }, obsidian = { "crystal" }, cinnabar = { "crystal" }, glowshard = { "crystal" },
+}
+local TAUGHT = { forge = { "raw_copper", "raw_iron", "copper", "ingot" }, loom = { "flax", "wool", "hide", "cloth" } } -- by any of these
+for i, r in M.RECIPES do
+    local rank = 0
+    for id in r.cost do
+        rank = math.max(rank, table.find(RARE, id) or 0)
+    end
+    assert(rank > 0, r.out)
+    r.i, r.page = i, RARE[rank]
+    r.taught = TAUGHT[r.out] or { r.page }
+    r.crafter = r.crafter or I[r.out].crafter
+end
+M.PAGES = RARE
+
+-- What mends a thing: a third of a tool for each, or one piece's worth of armour.
+local MENDS = { wood = "planks", stone = "stone", copper = "copper", iron = "ingot", star = "starstone", hide = "hide", bonehide = "hide", linen = "cloth", weave = "cloth" }
+for id, d in I do
+    local by = MENDS[string.match(id, "^(%a+)_") or ""]
+    if d.uses and by then
+        d.mend = by
+    end
+end
+I.bow.mend, I.hoe.mend, I.maul.mend = "stick", "stone", "ingot"
+M.MENDS_AT = { planks = "workbench", stick = "workbench", stone = "workbench", copper = "forge", ingot = "forge", starstone = "forge", hide = "loom", cloth = "loom" }
 
 -- The recipe laid out on a grid (3 wide, cells 1 to 9), or nil. Patterns may
 -- sit anywhere on it, and be mirrored.
@@ -299,7 +472,7 @@ function M.match(grid)
         return nil
     end
     for _, r in M.RECIPES do
-        if r.wide == x1 - x0 + 1 and r.tall == y1 - y0 + 1 then
+        if r.cells and r.wide == x1 - x0 + 1 and r.tall == y1 - y0 + 1 then
             local same, mirrored = true, true
             for y = 1, r.tall do
                 for x = 1, r.wide do
@@ -317,7 +490,8 @@ function M.match(grid)
     return nil
 end
 
-M.SMELT = { raw_iron = "ingot", raw_meat = "cooked_meat", sand = "glass", stone = "brick", log = "coal" }
+M.SMELT = { raw_copper = "copper", tar = "carbon", amber = "carbon", ice_crystal = "crystal", obsidian = "crystal", cinnabar = "crystal", glowshard = "crystal", raw_iron = "ingot", raw_meat = "cooked_meat", sand = "glass", stone = "brick", log = "coal" }
+M.YIELD = { tar = 3, amber = 2, ice_crystal = 2, obsidian = 2, cinnabar = 2 } -- more than one from each
 M.FUEL = { coal = 40, log = 10, planks = 8, stick = 3, slab = 4, stairs = 8, workbench = 10, chest = 10 }
 M.SMELT_TIME = 5
 

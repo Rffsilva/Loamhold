@@ -516,7 +516,7 @@ local function choose(w, e, now)
     end
     for _, id in game.near(home, WORK, "animal") do
         local a = game.entity(id)
-        if a and (game.prop(id, "busy_until") or 0) < now and a.props.species ~= "wolf" then
+        if a and (game.prop(id, "busy_until") or 0) < now and a.props.species ~= "wolf" and a.props.species ~= "wildcat" and a.props.species ~= "salamander" then
             offer("animal", id, id, a.pos, 2)
         end
     end

@@ -1,0 +1,30 @@
+format = 1
+model = "113913d50ec28595e7c8b17b2e65d2b6"
+size = [
+    7,
+    10,
+    7,
+]
+solid = 189
+description = "a drop of amber"
+source = "written in Clay (assets/clay/i_amber.clay)"
+created = "2026-12-30T13:33:26Z"
+materials = [
+    [
+    1163,
+    185,
+],
+    [
+    1186,
+    4,
+],
+]
+
+[fine]
+model = "9e036f4245be515b376a9ea3d4cac492"
+size = [
+    28,
+    37,
+    26,
+]
+detail = 4

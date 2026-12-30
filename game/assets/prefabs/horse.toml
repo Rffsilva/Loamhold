@@ -1,34 +1,46 @@
 format = 1
-model = "1f0eae24921a282656866abb3c9aa30c"
+model = "074cf145dff68c7b2884c924d0b4e0a6"
 size = [
-    33,
-    33,
+    39,
+    31,
     10,
 ]
-solid = 1332
+solid = 2211
 description = "a chestnut horse with a dark mane"
 source = "written in Clay (assets/clay/horse.clay)"
-created = "2026-12-29T11:14:48Z"
+created = "2026-12-30T14:00:22Z"
 materials = [
     [
-    3873,
-    1106,
+    1303,
+    1322,
 ],
     [
-    3276,
-    216,
+    1304,
+    710,
 ],
     [
-    3874,
-    10,
+    1309,
+    127,
+],
+    [
+    1301,
+    26,
+],
+    [
+    1308,
+    20,
+],
+    [
+    1310,
+    6,
 ],
 ]
 
 [fine]
-model = "3c64b53b3a405b20d81bedbad0d891f9"
+model = "3e427cc696d60fbbe6f4ac294e60d5c4"
 size = [
-    261,
-    258,
-    80,
+    78,
+    62,
+    20,
 ]
-detail = 8
+detail = 2

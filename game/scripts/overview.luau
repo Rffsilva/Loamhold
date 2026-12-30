@@ -736,7 +736,7 @@ local function pick_all(v, fn)
     return out
 end
 
-local WORKING = { food = "farming", wood = "cutting wood", stone = "cutting stone", coal = "digging coal", jam = "making jam", coffee = "picking coffee", tea = "picking tea", dates = "picking dates", fish = "smoking fish", gold = "digging for gold", flour = "grinding flour", planks = "sawing planks", bread = "baking bread", tools = "forging tools" }
+local WORKING = { food = "farming", wood = "cutting wood", stone = "cutting stone", coal = "digging coal", jam = "making jam", coffee = "picking coffee", tea = "picking tea", dates = "picking dates", fish = "smoking fish", fireworks = "making fireworks", gold = "digging for gold", flour = "grinding flour", planks = "sawing planks", bread = "baking bread", tools = "forging tools" }
 local DOING = { idle = "waiting", move = "walking", build = "building", attack = "fighting", follow = "guarding you" }
 
 local function doing(u)

@@ -932,9 +932,18 @@ local function show_target(p)
     end
 end
 
+-- Another kind of tool draws its own bar (set by main.luau: explorer.show). True when it did.
+M.other = function(_p, _more)
+    return false
+end
+
 function M.show(p)
     local b = book(p)
     local c = b.class
+    if not c and M.other(p, text_of(p)) then
+        shaman.glow(p, false)
+        return
+    end
     if not c then
         shaman.glow(p, false)
         for _, key in { "k1", "k2", "k3", "k4", "k5", "k1_c", "k2_c", "k3_c", "k4_c", "k5_c", "elements", "cls", "pow", "pow_c", "pow_t" } do
@@ -1051,6 +1060,7 @@ function M.cast(p, k, aim, eye)
     end
     b.pools[c.id] = math.max(0, (b.pools[c.id] or 0) - s.cost)
     cd = cd or (if c.new then shaman.cooldown(p, s.cd) else s.cd)
+    cd *= 1 - C.armour(p, "sooner") -- (cloth armour)
     b.ready[key], b.full[key] = now + cd, cd
     b.gcd = now + 0.4
     b.fought = now

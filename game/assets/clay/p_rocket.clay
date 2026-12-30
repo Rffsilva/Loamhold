@@ -1,0 +1,7 @@
+model p_rocket "one rocket"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color a #c22a20
+color b #f0b63c
+cyl -0.18,0,0 0.14,0,0 r=0.06 color=a
+cyl 0.14,0,0 0.3,0,0 r=0.075,0 color=b
+cyl -0.5,0,0 -0.1,0,0 r=0.015 color=b

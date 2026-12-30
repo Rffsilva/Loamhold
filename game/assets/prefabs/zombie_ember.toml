@@ -1,0 +1,42 @@
+format = 1
+model = "c7c42e5dd63511cb18dfdd08db564da5"
+size = [
+    7,
+    33,
+    13,
+]
+solid = 859
+description = "a fire demon: a burnt body with embers in its cracks and a head of flame"
+source = "written in Clay (assets/clay/zombie_ember.clay)"
+created = "2026-12-30T14:04:43Z"
+materials = [
+    [
+    3947,
+    411,
+],
+    [
+    3948,
+    397,
+],
+    [
+    3949,
+    40,
+],
+    [
+    3942,
+    9,
+],
+    [
+    3950,
+    2,
+],
+]
+
+[fine]
+model = "8ced2a08e8d73202ebd5f17d11b91058"
+size = [
+    56,
+    261,
+    104,
+]
+detail = 8
