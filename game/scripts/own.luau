@@ -6,18 +6,25 @@
 -- world: none
 local M = {}
 
-local BACK, LEFT = -0.27, -0.08 -- the body, from its place: metres ahead and to the right
+local BACK, LEFT = -0.3, -0.08 -- the body, from its place: metres ahead and to the right
 local REACH = 0.1 -- the arms come this much forward at the shoulders
+local UPRIGHT = 9 -- degrees back while running
 local STEEP = 70 -- degrees the arms follow the view up and down
 M.CLIPS = { slash = "own_slash", slam = "own_slam", cast = "own_cast", call = "own_call", palms = "own_palms", smash = "own_slam" }
 
-local on = {} -- player -> { rig, pitch }
+local on = {} -- player -> { rig, pitch, fast }
 
 local heroes = require("heroes")
 
--- Bodies that have the clips.
+-- Bodies that have the clips: people, and the suits of a person's size.
 function M.fits(rig)
-    return heroes.is_person(rig)
+    return heroes.is_person(rig) or string.sub(rig, 1, 5) == "suit_" and string.sub(rig, 1, 10) ~= "suit_morel"
+end
+
+-- The lowest part of the back: all from there up plays the clips, and the legs go on walking.
+function M.back(p)
+    local e = game.entity(p)
+    return if e and not heroes.is_person(e.rig) then "spine" else "belly"
 end
 
 function M.on(p)
@@ -26,7 +33,7 @@ end
 
 -- Standing ready, the weapon in view; the legs walk by themselves.
 function M.rest(p)
-    pcall(game.play, p, "own_ready", { over = "torso", fade = 0.12 })
+    pcall(game.play, p, "own_ready", { over = M.back(p), fade = 0.12 })
 end
 
 local function arms(p, pitch, fade)
@@ -49,7 +56,7 @@ function M.set(p, yes)
         M.rest(p)
     else
         on[p] = nil
-        for _, part in { "hips", "arm_r", "arm_l" } do
+        for _, part in { "hips", "belly", "spine", "arm_r", "arm_l" } do
             pcall(game.bend, p, part)
         end
         pcall(game.play, p, nil)
@@ -65,6 +72,13 @@ game.on("tick", function()
             if math.abs(pitch - s.pitch) > 1 then
                 s.pitch = pitch
                 arms(p, pitch, 0.05)
+            end
+            -- running bodies lean forward: this one must not, or the head comes before the eyes
+            local v = game.motion(p).velocity
+            local fast = v.x * v.x + v.z * v.z > 25
+            if fast ~= s.fast then
+                s.fast = fast
+                game.bend(p, M.back(p), { turn = { 0, 0, if fast then UPRIGHT else 0 }, fade = 0.2 })
             end
         end
     end

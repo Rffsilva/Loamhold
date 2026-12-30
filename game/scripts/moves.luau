@@ -87,7 +87,7 @@ function M.act(p, name)
     end
     local moving = last[p] ~= nil and last[p].speed > 1.2
     if own.on(p) and own.CLIPS[name] then
-        once(p, own.CLIPS[name], LENGTH[name], { over = "torso", fade = 0.05 })
+        once(p, own.CLIPS[name], LENGTH[name], { over = own.back(p), fade = 0.05 })
     elseif heroes.is_person(e.rig or "player") then
         once(p, if moving and not STILL[name] then name .. "_go" else name, LENGTH[name])
     elseif string.sub(e.rig, 1, 5) == "suit_" then

@@ -1,0 +1,11 @@
+flare sh_aura "an avatar: the whole body blazes in one colour, tall tongues stream up past the head"
+loop 0.8
+color main #ff7a1e
+color core #ffffff
+at 0-0.8 glow on=body pos=0,1.1,0 size=3.4 behind=0.7 fade=0.55
+at 0-0.8 flame rate=16 on=body pos=0,0.05,0 area=0.1..0.25 within=rim dir=up speed=0.6 size=0.9..1.15>0.7 stretch=2.6>3 rough=0.4 life=0.4..0.55 eaten=0>0.1>1 flow=3 behind=0.6 fade=0.8 follow
+at 0-0.8 flame rate=34 on=body pos=0,0,0 area=0.42..0.6 within=rim dir=up speed=2.6..3.8 size=0.36..0.52>0.16 stretch=2.6>3.8 rough=0.45 life=0.34..0.5 eaten=0>0.15>1 flow=3 behind=0.45 follow
+at 0-0.8 flame rate=30 on=body pos=0,0.9,0 area=0.3..0.45 within=rim dir=up speed=2..3 size=0.3..0.42>0.12 stretch=2.6>3.8 rough=0.45 life=0.3..0.42 eaten=0>0.15>1 flow=3 behind=0.4 follow
+at 0-0.8 figure on=body size=1.05 color=main core=main edge=main behind=-0.25 fade=0.42
+at 0-0.8 spark rate=26 on=body pos=0,0.1,0 area=0.8 within=floor dir=up speed=3..5.5 drag=0 size=0.05>0.02 stretch=8 life=0.4..0.6 color=core>main
+at 0-0.8 ring every=0.4 on=body pos=0,0.06,0 face=ground size=1.2>3.4 width=0.2>0.04 life=0.4 eaten=0>0.2>1 follow

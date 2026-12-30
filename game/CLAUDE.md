@@ -276,7 +276,13 @@ replaced. Build nothing for a class before its design is settled.
 - What is called stays where it was called. Totems have the kind `totem`: shots and aim pass through them.
 - Foes' shots: put the id in `combat.hostile`, or the totem of air can't pull it in. Foes that choose whom to hit ask
   `combat.taunted(id)` first (it returns a player's id).
-- Through a player's own eyes the held mace is no part of the body: `M.EYES` in `shaman.luau` says where its head is.
+- First person with a new class's weapon is the real body (`scripts/own.luau`): the camera at the eyes, the figure drawn a
+  step back so that the head stays behind it. Effects hang on `hand_r` as in third person. Its upper body plays the clips
+  `own_*` (`assets/motions/player`), and others see those too; a new body clip needs one in `own.CLIPS`. No clip may lean
+  the back forward, or the head comes into view. After a change: `motion_write` on `player`, `suit_cinderwing` and
+  `suit_anvilgale`, then `tools/own-clips.py --clean`. Check it with pictures: standing, running, looking up and down.
+- Not so in the Morel suit, an animal shape and water: there the engine's hand holds the mace, which is no part of the body,
+  and `M.EYES` in `shaman.luau` says where its head is.
 - The fifth skills of both carried weapons share one cooldown.
 
 ## The fighting simulator

@@ -826,6 +826,32 @@ local function before(p)
     }
 end
 
+-- An avatar blazes from head to foot in the colour of the element. The avatars themselves,
+-- through their own eyes, see it on their arms and at the edge of the view.
+local function blaze(p, m)
+    local b = game.entity(p) and C.of(p).buffs.avatar
+    local eyes = b and not aim.third(p)
+    local look = if not b then "" elseif eyes then b.el .. "o" else b.el
+    local n = if b then #kit.players() else 0
+    if m.avatar_look == look and m.avatar_seen == n then
+        return
+    end
+    m.avatar_look, m.avatar_seen = look, n
+    for _, id in m.blaze or {} do
+        game.flare_stop(id)
+    end
+    m.blaze = {}
+    if b then
+        for _, q in kit.players() do
+            local id = game.flare(if eyes and q.id == p then "sh_aura_eyes" else "sh_aura", p, { player = q.id, color = M.AURA[b.el] })
+            if id then
+                table.insert(m.blaze, id)
+            end
+        end
+    end
+end
+M.AURA = { fire = "#ff7a1e", water = "#2f8cff", earth = "#e8a83c", air = "#8fe4ff" }
+
 -- The glow of the mace: brighter the likelier the next blow is a critical one.
 local GLOWS = { 0.6, 1.1, 1.8, 2.8 }
 function M.glow(p, out)
@@ -858,6 +884,9 @@ function M.glow(p, out)
     -- held closer to the camera: for them it burns on something unseen that is kept there.
     if own and not (m.spot and game.entity(m.spot)) then
         m.spot = game.spawn({ kind = "mace_glow", pos = before(p) })
+    elseif m.spot and not own then
+        game.remove(m.spot)
+        m.spot = nil
     end
     for _, q in kit.players() do
         local eyes = own and q.id == p
@@ -873,6 +902,7 @@ end
 
 game.on("tick", function()
     for p, m in mine do
+        blaze(p, m)
         if m.spot and game.entity(m.spot) and next(m.loops or {}) then
             local pos = before(p)
             if pos then
@@ -886,6 +916,9 @@ M.HEAD = { x = 0.5, y = -0.13, z = 0 } -- the head of the mace, from the middle 
 function M.reset(p)
     if mine[p] then
         M.glow(p, false)
+        for _, id in mine[p].blaze or {} do
+            game.flare_stop(id)
+        end
         if mine[p].spot and game.entity(mine[p].spot) then
             game.remove(mine[p].spot)
         end
