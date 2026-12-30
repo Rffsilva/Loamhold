@@ -162,7 +162,7 @@ The plains are Rome (the first land done like this). The forest is the Celts'. E
 - **Places**: `places.LANDS[land]`, the models in `scripts/sites.luau`. A piece of 92 m has the same place in every session, worked out
   from where it is; its chest holds something for each player once ("hoards" in saves.luau).
 - **People**: `warbands.KINDS` (one of them) and `warbands.PEOPLES` (how they fight together). Romans march in fours or eights and close their shields.
-  The clans (`scripts/clans.luau`) fight by ambush, Ricardo's word for them is awareness: they kneel in a ring round a place (`u.low`),
+  The clans (`scripts/clans.luau`) fight by ambush: they ask for awareness. They kneel in a ring round a place (`u.low`),
   and rise once somebody is in the middle of it. They must always give a sign first (a leaf, a sound), and a blow at one who kneels
   counts three times. Druids pray until one is near, then call roots where one stands: they show 1.15 s before they hold.
 - **The deep**: `dungeon.LANDS[land]`: ways in, look, dead, words. Every square of 2 km has one great door for each land in it.
