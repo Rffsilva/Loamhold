@@ -39,12 +39,18 @@ M.LANDS = {
         { share = 0.07, band = { "rome", 4, 0, 0 } }, -- a patrol on its way
         { share = 0.06, sites = { "r_olive", "r_cypress" }, around = { "r_olive", 3 } },
     },
+    volcano = {
+        ground = "ash",
+        { share = 0.06, sites = { "v_teahouse" }, name = "Tea house", chest = { 2, 0, 5 }, loot = "tea" },
+        { share = 0.05, band = { "court", 3, 0, 0 } }, -- two monks and a fire demon on their way
+    },
 }
 
 -- What a chest may hold: { item, at least, at most, how often }.
 M.LOOT = {
     house = { { "bread", 1, 3, 1 }, { "gold", 2, 6, 1 }, { "olives", 2, 5, 0.6 }, { "olive_oil", 1, 2, 0.4 }, { "flax", 2, 5, 0.6 }, { "ingot", 1, 3, 0.5 }, { "tonic", 1, 1, 0.35 }, { "lantern", 1, 2, 0.4 } },
     gift = { { "gold", 3, 7, 1 }, { "tonic", 1, 2, 0.7 }, { "glowshard", 1, 3, 0.6 } },
+    tea = { { "tea_leaves", 3, 6, 1 }, { "rock_tea", 1, 2, 0.8 }, { "tea_seeds", 1, 3, 0.6 }, { "gold", 2, 5, 0.7 }, { "sulfur", 1, 3, 0.5 } },
     camp = { { "arrow", 8, 16, 1 }, { "ingot", 2, 5, 1 }, { "gold", 4, 9, 1 }, { "bread", 2, 4, 0.8 }, { "tonic", 1, 2, 0.6 }, { "starstone", 1, 1, 0.3 } },
 }
 
@@ -126,11 +132,11 @@ function M.lay(p, bare)
 end
 
 -- The ground as if nothing had ever stood there.
-function M.erase(p, ground)
+function M.erase(p, ground, soil)
     local s = SITES[p.site]
     local x0, z0, x1, z1 = bounds(p, 0)
     land.box({ x = x0, y = p.y, z = z0 }, { x = x1, y = p.y + s.tall - s.deep + 1, z = z1 }, nil)
-    land.box({ x = x0, y = p.y - s.deep - 1, z = z0 }, { x = x1, y = p.y - 1, z = z1 }, "dirt")
+    land.box({ x = x0, y = p.y - s.deep - 1, z = z0 }, { x = x1, y = p.y - 1, z = z1 }, soil or "dirt")
     land.box({ x = x0, y = p.y - 1, z = z0 }, { x = x1, y = p.y, z = z1 }, ground)
     fields.forget(x0, z0, x1, z1)
     p.laid = false

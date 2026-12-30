@@ -64,7 +64,7 @@ M.LANDS = {
         },
     },
     volcano = {
-        name = "The Fire Caves", door = "The Bull Gate", people = "court", foe = "monk", soil = "basalt", top = "ash", lava = true, bumps = 6,
+        name = "The Fire Caves", door = "The Bull Gate", people = "court", foe = "monk", soil = "basalt", top = "ash", lava = true, bumps = 4,
         wall = "basalt", floor = "travertine", deep_wall = "basalt", deep_floor = "terracotta", shaft = "basalt",
         niche = "v_niche", arch = "v_arch", lamp = "v_lamp", ring = "v_ring", pillar = "v_pillar", tomb = "v_coffin", idol = "v_idol", clutter = { "v_jars", "v_arms", "v_jars" },
         brazier = "v_brazier", stair = "v_spiral", tablet = "v_tablet", ferry = "v_oxhead", coin = "v_cash",
@@ -224,7 +224,7 @@ local function find(id, cx, cz, era, breathe)
     local sx, sz = host.start()
     local r = rng(math.floor(sx) * 131 + math.floor(sz) * 17 + era * 7919 + #id * 101 + cx * 9176 + cz * 6121)
     local first = cx == 0 and cz == 0
-    for try = 1, 6000 do -- (the later ones only count where the land is this one: some lands are a small part of a square)
+    for try = 1, 1500 do -- (the later ones only count where the land is this one: some lands are a small part of a square)
         local a, d = r() * math.pi * 2, 110 + r() * (if try < 130 then 260 elseif try <= 260 then 520 else 890)
         local x, z = math.floor(sx + math.cos(a) * d - WIDE / 2), math.floor(sz + math.sin(a) * d - WIDE / 2)
         if not first then
@@ -786,7 +786,7 @@ local function erase(D)
             land.box({ x = math.floor(x) - 1, y = D.y1, z = math.floor(z) - 1 }, { x = math.floor(x) + w + 1, y = p.y, z = math.floor(z) + w + 1 }, "rock")
             local x0, z0, x1, z1 = places.bounds(p, 0)
             land.wipe(x0, p.y - 3, z0, x1, p.y + 20, z1)
-            places.erase(p, D.L.top)
+            places.erase(p, D.L.top, D.L.soil)
         end
     end
     D.gone = true
@@ -1245,13 +1245,19 @@ function M.skip()
     skipped += 1
 end
 
--- Has this land's door near here been looked for? (Until then nobody else should dig up its ground.)
+-- Has this land's door near here been looked for, and is none being built right now? (Until then nobody else
+-- should dig up its ground, or keep it waiting for its stones.)
 function M.settled(id, x, z)
     if not M.on or not M.LANDS[id] then
         return true
     end
     local sx, sz = host.start()
     local cx, cz = (x - sx) / CELL, (z - sz) / CELL
+    for _, D in doors do
+        if D.busy and D.id == id then
+            return false
+        end
+    end
     return doors[id .. ":" .. math.floor(cx + 0.5) .. ":" .. math.floor(cz + 0.5)] ~= nil
 end
 

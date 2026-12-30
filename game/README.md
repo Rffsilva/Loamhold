@@ -631,6 +631,15 @@ it from burning you.
 - **Stone lions** guard the pagodas, the lair and the gates of Lanternfall. They open their eyes, a
   circle shows on the ground, and then they spit fire at it. Step out, or get past: they only look ahead.
   They let you by once you beat the boss, and those of Lanternfall once you freed it.
+- **The Fire Caves** of the Bull Demon King lie under the rock, on the same terms as the Catacombs of the plains: four tasks,
+  four cold braziers round the last chest, new every week. The great door is the **Bull Gate**, a red gate at the end of a stone
+  bridge over a river of lava, with two lions beside it and six guards behind. Two small ways in are hidden: not every shrine is
+  empty where incense still burns, and not every tea house has only a stove. Below, most rooms are islands with narrow paths over lava.
+- **His court** fights by the rules of a duel: one steps up at a time while the others watch, unless you come too close. A
+  **demon monk** steps out of your first blow and strikes back; hit him right after. A **fire demon** sets the floor alight where you
+  stand. A **horned lieutenant** shows on the ground where he will run: get out of the line, or he throws you into the lava.
+  They go round lava themselves. Two monks and a fire demon also wander the land.
+- **Tea houses** nobody keeps stand here and there, most with a small chest.
 - **Sulfur** is what you mine here: a yellow crust on black rock. No keg, breach charge or firework is
   made without it, in any land.
 - **Tea** is what you farm: wild bushes with white flowers stand on the ash. Each gives leaves and a seed.
