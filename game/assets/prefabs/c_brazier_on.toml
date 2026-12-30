@@ -1,0 +1,29 @@
+format = 1
+model = "f42118c804b6ab5f21567777acb295a4"
+size = [
+    16,
+    32,
+    16,
+]
+solid = 1358
+description = "a piece of the catacombs, made in sources/lands/rome.py"
+source = "sources/lands"
+created = "2026-12-30T15:16:39Z"
+materials = [
+    [
+    270,
+    278,
+],
+    [
+    271,
+    224,
+],
+    [
+    2328,
+    848,
+],
+    [
+    3930,
+    8,
+],
+]

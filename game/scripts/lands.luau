@@ -115,10 +115,11 @@ local function number_of(text)
 end
 
 -- How uneven the ground is around a place, and how low it lies.
-local function rough(ground, x, z, r)
+local function rough(ground, x, z, r, rest)
     local low, high = math.huge, -math.huge
     for dx = -r, r, r do
         for dz = -r, r, r do
+            rest() -- (ground nobody has looked at yet takes a while)
             local y = ground(x + dx + 0.5, z + dz + 0.5) or -20
             low, high = math.min(low, y), math.max(high, y)
         end
@@ -137,8 +138,10 @@ local function survey(sx, sz, rest)
     for i = -WIDE, WIDE do
         for k = -WIDE, WIDE do
             kind[(i + WIDE) * side + k + WIDE] = raw(sx + i * STEP, sz + k * STEP)
+            if k % 3 == 0 then
+                rest()
+            end
         end
-        rest()
     end
     local function at(i, k)
         return if math.abs(i) <= WIDE and math.abs(k) <= WIDE then kind[(i + WIDE) * side + k + WIDE] else nil
@@ -247,14 +250,14 @@ local function place_all(want, sx, sz, ground, rest, found)
                     end
                     if clear and looks < 36 and hash(x, z) < 0.6 then
                         looks += 1
-                        local bumps, deep = rough(ground, x, z, if s[3] > 30 then 40 else 13)
+                        local bumps, deep = rough(ground, x, z, if s[3] > 30 then 40 else 13, rest)
                         local bad = bumps + hash(z, x) * 3 + (if deep < 2 then 40 else 0)
                         if not cost or bad < cost then
                             best, cost = { x, z }, bad
                         end
                     end
                 end
-                if n % 10 == 0 or looks > 0 then
+                if n % 2 == 0 or looks > 0 then
                     rest()
                 end
             end
@@ -281,19 +284,18 @@ function M.find(land, seed, ground, rest, starts)
     for k = 1, 6000 do
         local sx = math.floor((hash(n, k) * 2 - 1) * REACH)
         local sz = math.floor((hash(k, n) * 2 - 1) * REACH)
-        if k % 20 == 0 then
-            rest()
-        end
+        rest() -- (a place nobody has asked about yet costs about a millisecond)
         local ok = raw(sx, sz) == want
         for _, s in starts or {} do
             ok = ok and math.max(math.abs(s[1] - sx), math.abs(s[2] - sz)) > SPREAD
         end
         for j = 0, if ok then 15 else -1 do -- the same kind of land all around
+            rest()
             local a, r = j * math.pi / 4, if j < 8 then 300 else 1100
             ok = ok and raw(sx + math.cos(a) * r, sz + math.sin(a) * r) == want
         end
         if ok then
-            local uneven, low = rough(ground, sx, sz, 6)
+            local uneven, low = rough(ground, sx, sz, 6, rest)
             local found = low >= 2 and uneven <= 9 and survey(sx, sz, rest)
             local at = found and place_all(want, sx, sz, ground, rest, found)
             if at then
@@ -337,9 +339,9 @@ end
 
 -- The land of the first world, of the shared one and of the play tests.
 M.FIRST = {
-    start = { 36, 18 }, harrow = { 331, -715 }, bramble = { 7327, -2418 }, crag = { 1669, 6772 }, dune = { -7283, -1190 },
-    rime = { 6795, 2340 }, harrowgate = { 1384, -517 }, rootholm = { 5894, -2284 }, cinderforge = { 2664, 5938 }, sunspire = { -7244, -677 },
-    frostport = { 7514, -1155 }, heart = { -3030, 2112 }, bull = { -7045, 9278 }, lanternfall = { -10018, 6468 },
+    start = { 36, 18 }, harrow = { 331, -715 }, bramble = { 6740, -2396 }, crag = { 1669, 6772 }, dune = { -7283, -1190 },
+    rime = { 7771, 815 }, harrowgate = { 1384, -517 }, rootholm = { 5894, -2284 }, cinderforge = { 2664, 5938 }, sunspire = { -7326, -2445 },
+    frostport = { 7514, -1155 }, heart = { -1880, -2685 }, bull = { -7045, 9278 }, lanternfall = { -10018, 6468 },
 }
 
 local ORDER = { "start" }

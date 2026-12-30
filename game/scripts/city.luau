@@ -26,9 +26,10 @@ M.CODE = { AIR = AIR, WALL = WALL, FRAME = FRAME, FLOOR = FLOOR, ROOF = ROOF, GL
 -- street: what lies underfoot; under: what the city stands on.
 M.LIST = {
     {
-        id = "harrowgate", name = "Harrowgate", biome = "plains", at = { 0, 0 }, about = "a market town of timber and plaster",
-        mats = { "city_plaster", "city_beam", "city_planks", "city_redtile", "glass", "city_cobble", "city_beam", "lantern_light", "cloth_red", "city_plaster", "planks" },
-        hp = { 34, 60, 40, 26, 5, 100, 50, 5, 6, 16, 45 }, ground = "grass", street = "city_cobble", under = "dirt", zombie = "zombie_farmer",
+        id = "harrowgate", name = "Harrowgate", biome = "plains", at = { 0, 0 }, about = "a city of the old empire: forum, baths and arena",
+        mats = { "stucco", "travertine", "city_planks", "terracotta", "roman_red", "roman_concrete", "marble", "lib_flame", "cloth_red", "tufa", "planks" },
+        hp = { 40, 70, 40, 26, 40, 120, 80, 5, 6, 16, 45 }, ground = "meadow", street = "basalt", under = "dirt", zombie = "zombie_farmer",
+        look = { walker = "dead_legionary", runner = "dead_archer", brute = "dead_centurion" },
     },
     {
         id = "rootholm", name = "Rootholm", biome = "forest", at = { 0, 0 }, about = "a town hung in giant trees",

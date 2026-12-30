@@ -1,0 +1,26 @@
+format = 1
+model = "828dc43dd0bc6b496002ccf9fb55d1aa"
+size = [
+    3,
+    3,
+    2,
+]
+solid = 8
+description = "part of the figure dead_legionary"
+source = "sources/lands"
+created = "2026-12-30T14:19:01Z"
+materials = [
+    [
+    1816,
+    8,
+],
+]
+
+[fine]
+model = "27b83ebf44e3a0def8ec1e4d6325c592"
+size = [
+    12,
+    12,
+    8,
+]
+detail = 4

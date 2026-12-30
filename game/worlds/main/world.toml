@@ -21,9 +21,9 @@ shore_below_m = 2.0
 [[params.land.biomes]]
 name = "plains"
 climate = [-0.08, -0.2]
-height_offset_m = 10.0
+height_offset_m = 14.4
 height_scale = 0.05
-surface = "grass"
+surface = "meadow"
 surface_depth_m = 1.0
 soil = "dirt"
 soil_depth_m = 3.0
@@ -33,9 +33,9 @@ cliff_slope = 9.0
 [[params.land.biomes]]
 name = "steppe"
 climate = [0.2, -0.0]
-height_offset_m = 10.0
+height_offset_m = 14.4
 height_scale = 0.05
-surface = "grass"
+surface = "meadow"
 surface_depth_m = 1.0
 soil = "dirt"
 soil_depth_m = 3.0

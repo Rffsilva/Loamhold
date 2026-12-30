@@ -1010,11 +1010,13 @@ T.U = U
 local ROLES = { "villager", "warrior", "archer", "militia", "knight", "slinger", "crossbow", "horseman", "lancer" } -- only add at the end
 T.LINES = { foot = { "militia", "warrior", "knight" }, far = { "slinger", "archer", "crossbow" }, horse = { "horseman", "lancer" } } -- from the weakest
 
+local FIRMER = 1.5 -- a wall, gate or tower with Roman concrete in it
+
 -- What a building has of something (posts, beds, rooms, room for goods) at its level.
 local function amount(b, what)
     local tiers = B[b.kind].tiers
     if tiers and what == "hp" then
-        return tiers[b.level or 1].hp * (if b.kind == "wall" then b.len else 1)
+        return tiers[b.level or 1].hp * (if b.kind == "wall" then b.len else 1) * (if b.firm then FIRMER else 1)
     end
     local n = B[b.kind][what]
     local level = if what == "staff" and b.way == 2 then 2 else b.level or 1
@@ -1384,7 +1386,7 @@ function T.faster(t, b)
     if b.rich == nil then
         b.rich = T.is_rich(b.kind, b.x, b.z)
     end
-    return (1 + T.nearby(t, b.x, b.z, B[b.kind].size)) * (if b.rich then RICH.faster else 1) * (if b.way ~= 2 then 1 elseif MASTERS[b.kind] then MASTERS.with_side else MASTERS.faster) * (1 + 0.02 * T.rank("foreman"))
+    return (1 + T.nearby(t, b.x, b.z, B[b.kind].size)) * (1 + (t.fair or 0)) * (if b.rich then RICH.faster else 1) * (if b.way ~= 2 then 1 elseif MASTERS[b.kind] then MASTERS.with_side else MASTERS.faster) * (1 + 0.02 * T.rank("foreman"))
 end
 
 -- How much of each good the stores hold, and what still fits of one.
@@ -2697,7 +2699,7 @@ walk.setup(function(x, z)
     end
     return false
 end, function(x, z)
-    return if roads.at(x, z) then roads.FASTER else nil
+    return roads.speed(x, z)
 end)
 
 ---------------------------------------------------------------- people
@@ -4331,6 +4333,51 @@ game.every(0.4, function()
     end
 end)
 
+-- Roman concrete for the wall, gate, tower or road at a place, from someone who has `have` blocks of it.
+-- Returns how many it takes and what to say, or nil and why not.
+function T.firm(x, z, have)
+    local b = T.building_at(x, z)
+    if not b then
+        local n = roads.pour(math.floor(x), math.floor(z))
+        return if n > 0 then 1 else nil, if n > 0 then "Concrete: people run on this road." else "This road is all concrete already."
+    end
+    local name = string.lower(B[b.kind].name)
+    if b.kind ~= "wall" and b.kind ~= "gate" and b.kind ~= "tower" then
+        return nil, "Concrete is for walls, gates, towers and roads."
+    elseif b.firm then
+        return nil, "This " .. name .. " has its concrete already."
+    elseif not b.done then
+        return nil, "Wait until it is built."
+    end
+    local need = if b.kind == "wall" then math.ceil(b.len / 2) else 4
+    if have < need then
+        return nil, "This " .. name .. " takes " .. need .. " concrete."
+    end
+    local share = b.hp / b.max
+    b.firm = true
+    b.max = amount(b, "hp")
+    b.hp = b.max * share
+    b.t.dirty = true
+    return need, "Reinforced: this " .. name .. " holds half as much again."
+end
+
+-- Marble in and around a town makes it fair: up to a quarter faster work, with a hundred blocks.
+local FAIR = { far = 45, most = 0.25, each = 0.0025 }
+game.every(5, function()
+    local sum = {}
+    for thing, worth in land.fair do
+        for _, t in towns do
+            local hall = t.builds[1]
+            if hall and (hall.x + 5.5 - thing.x) ^ 2 + (hall.z + 5.5 - thing.z) ^ 2 < FAIR.far ^ 2 then
+                sum[t] = (sum[t] or 0) + worth
+            end
+        end
+    end
+    for _, t in towns do
+        t.fair = math.min(FAIR.most, (sum[t] or 0) * FAIR.each)
+    end
+end)
+
 -- Raiders break a building down.
 function T.hurt(b, n, pos)
     local t = b.t
@@ -4550,7 +4597,7 @@ local function write(t, set)
     set("ts", nil) -- (until 0.24)
     local list = {}
     for _, b in t.builds do
-        table.insert(list, num(b.want or b.army or 0, 1) .. num(if b.way == 2 then 4 elseif b.way_to == 2 then 5 else b.level, 1) .. num(b.ore or 0, 2) .. num(if b.grow then 1 + math.floor(60 * b.grow) else 0, 1))
+        table.insert(list, num(b.want or b.army or 0, 1) .. num((if b.way == 2 then 4 elseif b.way_to == 2 then 5 else b.level) + (if b.firm then 8 else 0), 1) .. num(b.ore or 0, 2) .. num(if b.grow then 1 + math.floor(60 * b.grow) else 0, 1))
     end
     save_list(set, "tv", list, 60, 11)
     list = {}
@@ -4670,7 +4717,8 @@ local function restore(founder, slot, p, get, away)
         b.prog = read(q, 13, 1) / 60
         local v = more[i]
         if v then
-            local l = math.max(1, read(v, 2, 1)) -- 4: level 3 with masters; 5: on the way to that
+            b.firm = read(v, 2, 1) >= 8 or nil
+            local l = math.max(1, read(v, 2, 1) % 8) -- 4: level 3 with masters; 5: on the way to that
             b.level = if l == 4 then 3 elseif l == 5 then 2 else l
             b.way, b.way_to = if l == 4 then 2 else nil, if l == 5 then 2 else nil
             b.to = if B[kind].tiers and b.level < 3 then b.level + 1 else nil
