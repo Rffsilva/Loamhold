@@ -31,7 +31,7 @@ rock = "rock"
 cliff_slope = 9.0
 
 [[params.land.biomes]]
-name = "plains"
+name = "steppe"
 climate = [0.2, -0.0]
 height_offset_m = 10.0
 height_scale = 0.05
@@ -58,7 +58,7 @@ cliff_slope = 9.0
 name = "forest"
 climate = [0.0, 0.7]
 height_offset_m = 20.0
-height_scale = 0.32
+height_scale = 0.36
 surface = "grass"
 surface_depth_m = 1.0
 soil = "dirt"
@@ -69,8 +69,8 @@ cliff_slope = 9.0
 [[params.land.biomes]]
 name = "foothills"
 climate = [-0.5, -0.22]
-height_offset_m = 30.0
-height_scale = 0.5
+height_offset_m = 34.0
+height_scale = 0.55
 surface = "grass"
 surface_depth_m = 1.0
 soil = "dirt"
@@ -81,8 +81,8 @@ cliff_slope = 9.0
 [[params.land.biomes]]
 name = "mountains"
 climate = [-0.82, -0.35]
-height_offset_m = 82.0
-height_scale = 1.0
+height_offset_m = 96.0
+height_scale = 1.6
 surface = "grass"
 surface_depth_m = 1.0
 soil = "dirt"
@@ -90,7 +90,7 @@ soil_depth_m = 2.0
 rock = "rock"
 cliff_slope = 9.0
 peak = "snow"
-peak_above_m = 130.0
+peak_above_m = 150.0
 
 [[params.land.biomes]]
 name = "tundra"
@@ -131,8 +131,8 @@ cliff_slope = 9.0
 [[params.land.biomes]]
 name = "volcano"
 climate = [0.8, 0.45]
-height_offset_m = 46.0
-height_scale = 0.9
+height_offset_m = 56.0
+height_scale = 1.15
 surface = "ash"
 surface_depth_m = 1.0
 soil = "basalt"
@@ -179,7 +179,7 @@ step_m = 14.0
 
 [[params.land.layers]]
 kind = "ridged"
-wavelength_m = 2600.0
+wavelength_m = 1500.0
 amplitude_m = 60.0
 octaves = 2
 step_m = 4.0
@@ -223,7 +223,7 @@ material = "glowshard"
 radius = 1.0
 
 [[params.ores]]
-below_m = 12
+below_m = 90
 chance = 0.30000001192092896
 material = "iron_ore"
 radius = 1.399999976158142
@@ -235,7 +235,7 @@ material = "coal_ore"
 radius = 1.7999999523162842
 
 [[params.ores]]
-below_m = 60
+below_m = 200
 chance = 0.25999999046325684
 material = "copper_ore"
 radius = 1.5
@@ -263,9 +263,42 @@ trunk_blocks = [
 ]
 
 [[params.trees]]
-biomes = ["plains"]
+biomes = ["woods"]
 leaves = "lib_leaf"
-per_hectare = 22.0
+per_hectare = 36.0
+shape = "round"
+trunk = "lib_bark"
+trunk_blocks = [
+    4,
+    2,
+]
+
+[[params.trees]]
+biomes = ["woods"]
+leaves = "lib_leaf_light"
+per_hectare = 12.0
+shape = "round"
+trunk = "lib_bark"
+trunk_blocks = [
+    4,
+    2,
+]
+
+[[params.trees]]
+biomes = ["foothills"]
+leaves = "lib_leaf_dark"
+per_hectare = 16.0
+shape = "cone"
+trunk = "lib_bark"
+trunk_blocks = [
+    6,
+    3,
+]
+
+[[params.trees]]
+biomes = ["plains", "steppe"]
+leaves = "lib_leaf"
+per_hectare = 2.5
 shape = "round"
 trunk = "lib_bark"
 trunk_blocks = [

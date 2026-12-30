@@ -30,7 +30,12 @@ end
 
 -- The land leads over from one kind to the next: thin woods lie before the forest, foothills before the
 -- mountains, and the sea or a strait between some. Scripts want one of the six: ask M.of, never game.biome.
+local SAME = { steppe = "plains" } -- (a second kind with its own place in the climate, or it could not have trees)
 local BELONGS = { woods = "forest", foothills = "mountains" }
+local function raw(x, z)
+    local b = game.biome(x, z)
+    return SAME[b] or b
+end
 local PIECE = 64 -- metres: beaches and water are looked at once in each square of this size
 local shores = {}
 
@@ -44,7 +49,7 @@ local function shore(x, z)
             local n, most = {}, 0
             for k = 0, 11 do
                 local a = k * math.pi / 6
-                local b = game.biome(mx + math.cos(a) * r, mz + math.sin(a) * r)
+                local b = raw(mx + math.cos(a) * r, mz + math.sin(a) * r)
                 b = BELONGS[b] or b
                 if b and b ~= "sea" then
                     n[b] = (n[b] or 0) + 1
@@ -65,7 +70,7 @@ end
 
 -- The land a place belongs to: one of the six. The sea and its beaches belong to the nearest one.
 function M.of(x, z)
-    local b = game.biome(x, z)
+    local b = raw(x, z)
     return if b == "sea" then shore(x, z) else BELONGS[b] or b
 end
 
@@ -78,7 +83,7 @@ end
 
 -- The kind as the land itself has it: also "woods", "foothills", "sea".
 function M.exact(x, z)
-    return game.biome(x, z)
+    return raw(x, z)
 end
 
 ---------------------------------------------------------------- a new world
@@ -131,7 +136,7 @@ local function survey(sx, sz, rest)
     local kind, side = {}, WIDE * 2 + 1
     for i = -WIDE, WIDE do
         for k = -WIDE, WIDE do
-            kind[(i + WIDE) * side + k + WIDE] = game.biome(sx + i * STEP, sz + k * STEP)
+            kind[(i + WIDE) * side + k + WIDE] = raw(sx + i * STEP, sz + k * STEP)
         end
         rest()
     end
@@ -230,7 +235,7 @@ local function place_all(want, sx, sz, ground, rest, found)
                     local x = math.floor(c.x + (hash(c.x + try * 7, c.z) - 0.5) * STEP * 0.9)
                     local z = math.floor(c.z + (hash(c.z, c.x + try * 7) - 0.5) * STEP * 0.9)
                     local far = math.sqrt((x - gate.x) ^ 2 + (z - gate.z) ^ 2)
-                    if far < least or far > most or not (c.inner or round > 2) or game.biome(x, z) ~= land then
+                    if far < least or far > most or not (c.inner or round > 2) or raw(x, z) ~= land then
                         continue
                     end
                     local clear = true
@@ -279,13 +284,13 @@ function M.find(land, seed, ground, rest, starts)
         if k % 20 == 0 then
             rest()
         end
-        local ok = game.biome(sx, sz) == want
+        local ok = raw(sx, sz) == want
         for _, s in starts or {} do
             ok = ok and math.max(math.abs(s[1] - sx), math.abs(s[2] - sz)) > SPREAD
         end
         for j = 0, if ok then 15 else -1 do -- the same kind of land all around
             local a, r = j * math.pi / 4, if j < 8 then 300 else 1100
-            ok = ok and game.biome(sx + math.cos(a) * r, sz + math.sin(a) * r) == want
+            ok = ok and raw(sx + math.cos(a) * r, sz + math.sin(a) * r) == want
         end
         if ok then
             local uneven, low = rough(ground, sx, sz, 6)
@@ -321,7 +326,7 @@ function M.nearest(kind, x, z, rest)
         for k = 0, n - 1 do
             local a = k / n * math.pi * 2
             local px, pz = x + math.cos(a) * r, z + math.sin(a) * r
-            if game.biome(px, pz) == kind then
+            if raw(px, pz) == kind then
                 return px, pz
             end
         end
@@ -332,9 +337,9 @@ end
 
 -- The land of the first world, of the shared one and of the play tests.
 M.FIRST = {
-    start = { 36, 18 }, harrow = { 785, 804 }, bramble = { 7327, -2418 }, crag = { 1954, 7259 }, dune = { -7283, -1190 },
-    rime = { 6795, 2340 }, harrowgate = { 1384, -517 }, rootholm = { 5894, -2284 }, cinderforge = { 2870, 7281 }, sunspire = { -7022, -1681 },
-    frostport = { 6430, 2868 }, heart = { -1237, -2512 }, bull = { -7265, 9197 }, lanternfall = { -8463, 8591 },
+    start = { 36, 18 }, harrow = { 331, -715 }, bramble = { 7327, -2418 }, crag = { 1669, 6772 }, dune = { -7283, -1190 },
+    rime = { 6795, 2340 }, harrowgate = { 1384, -517 }, rootholm = { 5894, -2284 }, cinderforge = { 2664, 5938 }, sunspire = { -7244, -677 },
+    frostport = { 7514, -1155 }, heart = { -3030, 2112 }, bull = { -7045, 9278 }, lanternfall = { -10018, 6468 },
 }
 
 local ORDER = { "start" }

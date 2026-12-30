@@ -1581,27 +1581,6 @@ local function heading(from, to)
     return (if d < 1000 then math.floor(d) .. " m " else string.format("%.1f km ", d / 1000)) .. ({ "N", "NE", "E", "SE", "S", "SW", "W", "NW" })[a + 1]
 end
 
--- What there is to look for in a land, told on the way in: a land is far too wide to find it by chance.
-local LAND_BOSS = {}
-for _, l in trees.LANDS do
-    LAND_BOSS[l.id] = l
-end
-local function far_things(land_id, q)
-    local l, list = LAND_BOSS[land_id], {}
-    if not l then
-        return nil
-    end
-    local c = city.BY[l.city or ""]
-    if c and c.ready and not saves.data(q.id, "city_" .. c.id) then
-        table.insert(list, "The dead hold " .. c.name .. ", " .. lands.way(q.pos.x, q.pos.z, c.at[1], c.at[2]))
-    end
-    local lair = bosses.lair(l.boss)
-    if lair and not trees.beaten(q.id, l.boss) then
-        table.insert(list, bosses.BY[l.boss].name .. " waits " .. lands.way(q.pos.x, q.pos.z, lair.pos.x, lair.pos.z))
-    end
-    return if #list > 0 then table.concat(list, ". ") .. "." else nil
-end
-
 local ruins = {} -- filled in below
 local hall -- { pos }, too
 local use_hall -- below
@@ -1684,7 +1663,7 @@ game.every(1, function()
                 if s.land_for >= 3 then
                     s.land = here.land
                     kit.message(q.id, "The " .. here.land .. ". Threat: " .. string.lower(here.word) .. ". " .. here.about, 6)
-                    local told = far_things(here.land, q)
+                    local told = require("signs").told(here.land, q)
                     if told then
                         game.after(7, function()
                             if game.entity(q.id) then
