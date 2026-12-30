@@ -455,6 +455,7 @@ replaced. Build nothing for a class before its design is settled.
   them in the world: woods before the forest, foothills before the mountains, sea between plains, desert and volcano. `biome_size_m` 15000 makes a land
   7 to 8 km across. Any change there moves the ground: `M.FIRST` in lands.luau (made with `M.around`) and the play tests' heights follow.
 - Which land is it: `lands.of(x, z)`, one of the six, never `game.biome` (which also says woods, steppe, foothills and sea). `lands.exact` tells woods from forest.
+- The plains are two entries, "plains" and "steppe": change both alike. The first look at a far place (`lands.of`, `game.ground`) can take 1 to 20 ms: `rest()` between them.
 - Is it dry: `lands.wet(x, z, y)`, never only `y < 1`. `game.ground` is the bed, and rivers and lakes lie above the height of the sea.
 - Ore depths in world.toml (`below_m`) are heights above the sea, not depths: the mountains reach 130 m.
 - Worlds begin up to 70 km out. A key for a place is `(x + 524288) * 1048576 + z + 524288`, never a smaller one.
