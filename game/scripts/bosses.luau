@@ -877,7 +877,7 @@ local function finish(f, won)
             host.give(p, "glowshard", 6)
             kit.message(p, f.def.name .. " is beaten!", 5)
             sound.to(p, "jingle_win", 0.35)
-            host.note(p, if first and f.def.final then "Its core is yours: a crafter can set it in a starstone mace." elseif first then "A trophy, gold and starstone are yours." else "Gold and starstone are yours.", 6)
+            host.note(p, if first and f.def.final then "Its core is yours: a crafter can set it in a starstone mace or wand." elseif first then "A trophy, gold and starstone are yours." else "Gold and starstone are yours.", 6)
             local left = 0
             for _, id in NORMAL do
                 if not saves.data(p, "won_" .. id) then

@@ -303,11 +303,11 @@ local PLAYS = {
     },
     damage = {
         { class = "hunter", rig = "hero_ranger", hp = 150, skills = { { 1, 24 }, { 2, 18 } } },
-        { class = "mage", rig = "hero_scholar", hp = 130, skills = { { 2, 6 }, { 5, 22 }, { 1, 22 } } },
+        { class = "wizard", rig = "hero_scholar", hp = 130, skills = { { 4, 8, 2 }, { 2, 18 }, { 1, 22 } } },
         { class = "warrior", rig = "hero_smith", hp = 260, near = true, skills = { { 3, 4, 2 }, { 5, 4 }, { 1, 4 } } },
     },
 }
-local CLIP = { warrior = "slash", paladin = "slash", hunter = "shoot", mage = "cast", priest = "cast" }
+local CLIP = { warrior = "slash", paladin = "slash", hunter = "shoot", wizard = "cast", priest = "cast" }
 
 local function name_tag(id, name)
     local part = health.get(id) / health.max(id)

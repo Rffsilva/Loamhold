@@ -21,7 +21,7 @@ M.LIST = {
         { "foes", "A thousand down", "Be near when 1000 creatures fall", 2, "foes", 1000 },
     },
     crafter = {
-        { "heart", "Heart of the forge", "Make the Heart mace", 3, "m_heart_mace", 1 },
+        { "heart", "Heart of the forge", "Make the Heart mace or the Heart wand", 3, "m_heart_mace", 1 },
         { "starset", "Dressed in starlight", "Make every piece of starstone armour", 3, { "m_star_helmet", "m_star_plate", "m_star_legs", "m_star_boots" } },
         { "weaveset", "Finest thread", "Make every piece of the better cloth armour", 2, { "m_weave_helmet", "m_weave_plate", "m_weave_legs", "m_weave_boots" } },
         { "first50", "Knows how", "Make 50 different things", 3, "first", 50 },

@@ -1,0 +1,14 @@
+flare wz_end_matter "a black hole spits out what it took: splinters all round, 10 m"
+color main #a884ff
+color core #ffffff
+color edge #1c1030
+at 0 star pos=0,1.6,0 size=4>8:out width=0.25 life=0.13
+at 0 disc pos=0,1.6,0 size=2.4>7:out rough=0.7 life=0.35 eaten=0>0.15>1
+at 0 ring pos=0,0.08,0 face=ground size=2>20:out width=1>0.06 life=0.5 eaten=0>0.1>1
+at 0.08 ring pos=0,0.08,0 face=ground size=1>13:out width=0.6>0.05 life=0.5 color=core eaten=0>0.1>1
+at 0 spark count=44 pos=0,1.6,0 dir=out speed=10..22 drag=2 size=0.14>0.02 stretch=7 life=0.35..0.6 color=core>main
+at 0 crack on=ground face=ground size=8 width=0.14 life=1.4 color=edge eaten=0>0@0.5>1
+at 0 light pos=0,1.6,0 size=18 amount=3>0 life=0.5
+at 0 shake amount=0.05>0 life=0.5
+at 0 shard count=80 pos=0,1.6,0 dir=out speed=11..24 rise=-8 size=0.16..0.5 stretch=2.4 life=0.5..1 lands core=#d8dee4 color=#8b97a4 edge=#4c5866
+at 0.03 smoke count=12 pos=0,0.6,0 area=2 dir=out speed=3..7 drag=3 size=0.7>2:out life=0.5..0.9 color=#8f7c64 core=#c8b89c edge=#4a3d30 eaten=0>0.2>1

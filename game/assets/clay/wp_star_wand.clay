@@ -1,0 +1,20 @@
+model wp_star_wand "a starstone wand: the stone floats in a golden claw"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color wrap #643a22
+color dark #5c6876
+color gold #ffcc40
+color star #b278ff glow=0.35
+cyl 0,-0.13,0 0,0.5,0 r=0.017 color=dark
+cyl 0,-0.06,0 0,0.09,0 r=0.027 color=wrap
+box at=0,-0.14,0 size=0.05,0.05,0.05 color=gold
+box at=0.034,0.530,0.000 size=0.022,0.111,0.022 color=gold
+box at=0.031,0.600,0.000 size=0.019,0.043,0.019 color=gold
+box at=-0.034,0.530,0.000 size=0.022,0.111,0.022 color=gold
+box at=-0.031,0.600,0.000 size=0.019,0.043,0.019 color=gold
+box at=0.000,0.530,0.034 size=0.022,0.111,0.022 color=gold
+box at=0.000,0.600,0.031 size=0.019,0.043,0.019 color=gold
+box at=0.000,0.530,-0.034 size=0.022,0.111,0.022 color=gold
+box at=0.000,0.600,-0.031 size=0.019,0.043,0.019 color=gold
+box at=0.000,0.470,0.000 size=0.062,0.034,0.062 color=gold
+box at=0.000,0.620,0.000 size=0.056,0.093,0.056 color=star
+box at=0.000,0.620,0.000 size=0.031,0.136,0.031 color=star

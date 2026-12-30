@@ -1,0 +1,4 @@
+flare wz_way "the way somebody was drawn back through time"
+color main #ffd45a
+color core #fffbe6
+at 0 beam pos=0,1,0 to=target size=0.35>0.05 reach=0>1@0.2>1 from=0>0@0.3>1 rough=0.5 flow=-5 life=0.55 fade=0.8

@@ -1,0 +1,12 @@
+model wp_wood_wand "a wooden wand: a twig with a knot at its end"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color wood #8a5230
+color wrap #643a22
+color head #b07846
+cyl 0,-0.13,0 0,0.5,0 r=0.017 color=wood
+cyl 0,-0.06,0 0,0.09,0 r=0.027 color=wrap
+box at=0,-0.14,0 size=0.05,0.05,0.05 color=wrap
+box at=0.004,0.530,0.002 size=0.028,0.102,0.028 color=head
+box at=0.000,0.610,0.000 size=0.019,0.068,0.019 color=head
+box at=0.007,0.400,0.000 size=0.043,0.043,0.043 color=head
+box at=-0.025,0.250,0.006 size=0.031,0.025,0.025 color=wood

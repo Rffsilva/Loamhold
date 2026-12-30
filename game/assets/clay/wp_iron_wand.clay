@@ -1,0 +1,19 @@
+model wp_iron_wand "an iron wand: four prongs round an iron ball"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color wood #8a5230
+color wrap #643a22
+color iron #c8d0d8
+color grey #8b97a4
+cyl 0,-0.13,0 0,0.5,0 r=0.017 color=wood
+cyl 0,-0.06,0 0,0.09,0 r=0.027 color=wrap
+box at=0,-0.14,0 size=0.05,0.05,0.05 color=iron
+box at=0.034,0.530,0.000 size=0.022,0.111,0.022 color=grey
+box at=0.031,0.600,0.000 size=0.019,0.043,0.019 color=grey
+box at=-0.034,0.530,0.000 size=0.022,0.111,0.022 color=grey
+box at=-0.031,0.600,0.000 size=0.019,0.043,0.019 color=grey
+box at=0.000,0.530,0.034 size=0.022,0.111,0.022 color=grey
+box at=0.000,0.600,0.031 size=0.019,0.043,0.019 color=grey
+box at=0.000,0.530,-0.034 size=0.022,0.111,0.022 color=grey
+box at=0.000,0.600,-0.031 size=0.019,0.043,0.019 color=grey
+box at=0.000,0.470,0.000 size=0.062,0.034,0.062 color=iron
+box at=0.000,0.560,0.000 size=0.043,0.060,0.043 color=iron
