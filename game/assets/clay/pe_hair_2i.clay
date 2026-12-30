@@ -1,0 +1,22 @@
+model pe_hair_2i "hair and beards, colour 2"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color scarf #a85238 rough=0.95
+color hair #3a2618 rough=0.95
+part h9 at=0,1,0.00
+  box at=-0.012,0.205,0 size=0.24,0.12,0.23 round=0.05 color=hair
+  box at=-0.075,0.135,0 size=0.1,0.2,0.232 round=0.045 color=hair
+  ball at=-0.03,0.305,0 size=0.13,0.11,0.13 color=hair
+  cyl at=-0.03,0.267,0 r=0.05 height=0.025 color=scarf
+  box at=0.02,0.165,0.11 size=0.05,0.08,0.018 round=0.006 pair color=hair
+part h10 at=0,1,0.45
+  box at=-0.02,0.2,0 size=0.225,0.14,0.236 round=0.055 color=hair
+  box at=-0.075,0.135,0 size=0.1,0.2,0.232 round=0.045 color=hair
+  box at=0.06,0.24,0.056 size=0.13,0.05,0.104 round=0.02 turn=0,8,0 pair color=hair
+part h11 at=0,1,0.90
+  box at=-0.01,0.255,0 size=0.25,0.075,0.085 round=0.025 color=hair
+  box at=0.0,0.29,0 size=0.2,0.07,0.055 round=0.02 color=hair
+  box at=-0.115,0.17,0 size=0.04,0.2,0.08 round=0.015 color=hair
+  box at=0.08,0.275,0 size=0.12,0.07,0.07 round=0.02 turn=12,0,0 color=hair
+part h12 at=0,1,1.35
+  box at=-0.02,0.2,0 size=0.225,0.14,0.236 round=0.055 color=hair
+  box at=0.055,0.245,0.05 size=0.15,0.06,0.115 round=0.028 turn=0,12,0 pair color=hair

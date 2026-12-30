@@ -1,0 +1,30 @@
+format = 1
+model = "7e14fa38c420cd00a41237a5e4c50faf"
+size = [
+    4,
+    23,
+    12,
+]
+solid = 276
+description = "what is worn under armour"
+source = "written in Clay (assets/clay/pe_under.clay)"
+created = "2026-12-30T16:40:56Z"
+materials = [
+    [
+    3640,
+    258,
+],
+    [
+    2500,
+    18,
+],
+]
+
+[fine]
+model = "1312849786a12a4dc27b05476bd2c2cc"
+size = [
+    32,
+    181,
+    92,
+]
+detail = 8

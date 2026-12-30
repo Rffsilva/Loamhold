@@ -1,0 +1,58 @@
+format = 1
+model = "2c09c21575f2799a762703c7e13b1fb4"
+size = [
+    5,
+    24,
+    11,
+]
+solid = 390
+description = "a woman in traveler clothes, build 1"
+source = "written in Clay (assets/clay/pe_traveler_f1.clay)"
+created = "2026-12-30T16:29:34Z"
+materials = [
+    [
+    3651,
+    130,
+],
+    [
+    2159,
+    119,
+],
+    [
+    2500,
+    63,
+],
+    [
+    3640,
+    54,
+],
+    [
+    3652,
+    8,
+],
+    [
+    3646,
+    6,
+],
+    [
+    3255,
+    5,
+],
+    [
+    3250,
+    4,
+],
+    [
+    3643,
+    1,
+],
+]
+
+[fine]
+model = "34ee39d496fd0e93d02b1bb7e80da1e7"
+size = [
+    40,
+    188,
+    88,
+]
+detail = 8

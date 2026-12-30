@@ -1,0 +1,215 @@
+description = "No body at all, with the parts of player: people.luau draws the pieces of a person over it"
+
+[[parts]]
+name = "hips"
+model = ""
+pivot = [0.0, 0.82, 0.0]
+offset = [0.0078125, 0.04718750715255737, -0.03125]
+
+[[parts]]
+name = "belly"
+model = ""
+parent = "hips"
+pivot = [0.0, 0.16, 0.0]
+offset = [0.0, 0.09812498092651367, 0.0]
+
+[[parts]]
+name = "torso"
+model = ""
+parent = "belly"
+pivot = [0.0, 0.17, 0.0]
+offset = [0.0, 0.1312500238418579, 0.0]
+carry = [0.0, -0.03, 0.0]
+
+[[parts]]
+name = "head"
+model = ""
+parent = "torso"
+pivot = [0.0, 0.258, 0.0]
+offset = [-0.0390625, 0.13106250762939453, 0.0]
+
+[[parts]]
+name = "arm_l"
+model = ""
+parent = "torso"
+pivot = [0.0, 0.22, -0.28]
+offset = [0.0, -0.10437500476837158, 0.0065625011920928955]
+carry = [0.0, -0.28, 0.0]
+
+[[parts]]
+name = "elbow_l"
+model = ""
+parent = "arm_l"
+pivot = [0.0, -0.25, 0.0]
+offset = [0.0, -0.08875000476837158, -0.0012499988079071045]
+
+[[parts]]
+name = "hand_l"
+model = ""
+parent = "elbow_l"
+pivot = [0.0, -0.202, 0.0]
+offset = [0.0, -0.050812482833862305, -0.009062498807907104]
+
+[[parts]]
+name = "leg_l"
+model = ""
+parent = "hips"
+pivot = [0.0, 0.0, -0.1]
+offset = [0.0, -0.18718749284744263, -0.0015624985098838806]
+carry = [0.0, -0.41, 0.0]
+
+[[parts]]
+name = "knee_l"
+model = ""
+parent = "leg_l"
+pivot = [0.0, -0.394, 0.0]
+offset = [0.0, -0.16818749904632568, -0.0015624985098838806]
+
+[[parts]]
+name = "foot_l"
+model = ""
+parent = "knee_l"
+pivot = [0.0, -0.326, 0.0]
+offset = [0.046875, -0.014062494039535522, -0.0015624985098838806]
+
+[[parts]]
+name = "arm_r"
+model = ""
+parent = "torso"
+pivot = [0.0, 0.22, 0.28]
+offset = [0.0, -0.10437500476837158, -0.0065625011920928955]
+carry = [0.0, -0.28, 0.0]
+
+[[parts]]
+name = "elbow_r"
+model = ""
+parent = "arm_r"
+pivot = [0.0, -0.25, 0.0]
+offset = [0.0, -0.08875000476837158, 0.0012499988079071045]
+
+[[parts]]
+name = "hand_r"
+model = ""
+parent = "elbow_r"
+pivot = [0.0, -0.202, 0.0]
+offset = [0.0078125, -0.050812482833862305, -0.0065625011920928955]
+
+[[parts]]
+name = "leg_r"
+model = ""
+parent = "hips"
+pivot = [0.0, 0.0, 0.1]
+offset = [0.0, -0.18718749284744263, 0.0015624985098838806]
+carry = [0.0, -0.41, 0.0]
+
+[[parts]]
+name = "knee_r"
+model = ""
+parent = "leg_r"
+pivot = [0.0, -0.394, 0.0]
+offset = [0.0, -0.16818749904632568, 0.0015624985098838806]
+
+[[parts]]
+name = "foot_r"
+model = ""
+parent = "knee_r"
+pivot = [0.0, -0.326, 0.0]
+offset = [0.046875, -0.014062494039535522, 0.0015624985098838806]
+
+[[parts]]
+name = "neck_1"
+model = ""
+parent = "torso"
+pivot = [0.0, 0.0, 0.0]
+offset = [0.0, 0.0, 0.0]
+
+[[parts]]
+name = "neck_2"
+model = ""
+parent = "torso"
+pivot = [0.0, 0.0, 0.0]
+offset = [0.0, 0.0, 0.0]
+
+[[parts]]
+name = "belt_1"
+model = ""
+parent = "hips"
+pivot = [0.0, 0.0, 0.0]
+offset = [0.0, 0.0, 0.0]
+
+[[parts]]
+name = "belt_2"
+model = ""
+parent = "hips"
+pivot = [0.0, 0.0, 0.0]
+offset = [0.0, 0.0, 0.0]
+
+[[parts]]
+name = "face"
+model = ""
+parent = "head"
+pivot = [0.0, 0.0, 0.0]
+offset = [0.0, 0.0, 0.0]
+
+[[parts]]
+name = "hair"
+model = ""
+parent = "head"
+pivot = [0.0, 0.0, 0.0]
+offset = [0.0, 0.0, 0.0]
+
+[[parts]]
+name = "locks"
+model = ""
+parent = "head"
+pivot = [0.0, 0.0, 0.0]
+offset = [0.0, 0.0, 0.0]
+
+[[parts]]
+name = "beard"
+model = ""
+parent = "head"
+pivot = [0.0, 0.0, 0.0]
+offset = [0.0, 0.0, 0.0]
+
+[[parts]]
+name = "barearm_r"
+model = ""
+parent = "arm_r"
+pivot = [0.0, 0.0, 0.0]
+offset = [0.0, 0.0, 0.0]
+
+[[parts]]
+name = "barearm_l"
+model = ""
+parent = "arm_l"
+pivot = [0.0, 0.0, 0.0]
+offset = [0.0, 0.0, 0.0]
+
+[[parts]]
+name = "bareleg_r"
+model = ""
+parent = "leg_r"
+pivot = [0.0, 0.0, 0.0]
+offset = [0.0, 0.0, 0.0]
+
+[[parts]]
+name = "bareleg_l"
+model = ""
+parent = "leg_l"
+pivot = [0.0, 0.0, 0.0]
+offset = [0.0, 0.0, 0.0]
+
+[[parts]]
+name = "barefoot_r"
+model = ""
+parent = "foot_r"
+pivot = [0.0, 0.0, 0.0]
+offset = [0.0, 0.0, 0.0]
+
+[[parts]]
+name = "barefoot_l"
+model = ""
+parent = "foot_l"
+pivot = [0.0, 0.0, 0.0]
+offset = [0.0, 0.0, 0.0]

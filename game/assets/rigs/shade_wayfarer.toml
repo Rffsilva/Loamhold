@@ -111,6 +111,76 @@ parent = "knee_l"
 pivot = [0.0, -0.32600000500679016, 0.0]
 offset = [0.04296875, -0.029687494039535522, -0.0015624985098838806]
 
+[[parts]]
+name = "face"
+model = ""
+parent = "head"
+pivot = [0.0, 0.0, 0.0]
+offset = [0.0, 0.0, 0.0]
+
+[[parts]]
+name = "hair"
+model = ""
+parent = "head"
+pivot = [0.0, 0.0, 0.0]
+offset = [0.0, 0.0, 0.0]
+
+[[parts]]
+name = "locks"
+model = ""
+parent = "head"
+pivot = [0.0, 0.0, 0.0]
+offset = [0.0, 0.0, 0.0]
+
+[[parts]]
+name = "beard"
+model = ""
+parent = "head"
+pivot = [0.0, 0.0, 0.0]
+offset = [0.0, 0.0, 0.0]
+
+[[parts]]
+name = "barearm_r"
+model = ""
+parent = "arm_r"
+pivot = [0.0, 0.0, 0.0]
+offset = [0.0, 0.0, 0.0]
+
+[[parts]]
+name = "barearm_l"
+model = ""
+parent = "arm_l"
+pivot = [0.0, 0.0, 0.0]
+offset = [0.0, 0.0, 0.0]
+
+[[parts]]
+name = "bareleg_r"
+model = ""
+parent = "leg_r"
+pivot = [0.0, 0.0, 0.0]
+offset = [0.0, 0.0, 0.0]
+
+[[parts]]
+name = "bareleg_l"
+model = ""
+parent = "leg_l"
+pivot = [0.0, 0.0, 0.0]
+offset = [0.0, 0.0, 0.0]
+
+[[parts]]
+name = "barefoot_r"
+model = ""
+parent = "foot_r"
+pivot = [0.0, 0.0, 0.0]
+offset = [0.0, 0.0, 0.0]
+
+[[parts]]
+name = "barefoot_l"
+model = ""
+parent = "foot_l"
+pivot = [0.0, 0.0, 0.0]
+offset = [0.0, 0.0, 0.0]
+
 [clips]
 
 [clips.die]

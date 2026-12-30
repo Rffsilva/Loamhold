@@ -1,0 +1,38 @@
+format = 1
+model = "7a4e799f7f2c68e6137df7f35a25561d"
+size = [
+    12,
+    12,
+    3,
+]
+solid = 223
+description = "inca clothes"
+source = "written in Clay (assets/clay/i_o_inca.clay)"
+created = "2026-12-30T16:29:03Z"
+materials = [
+    [
+    3648,
+    128,
+],
+    [
+    3650,
+    58,
+],
+    [
+    3627,
+    26,
+],
+    [
+    3652,
+    11,
+],
+]
+
+[fine]
+model = "d4894363f72f24c76be0831c50c1f042"
+size = [
+    46,
+    47,
+    10,
+]
+detail = 4

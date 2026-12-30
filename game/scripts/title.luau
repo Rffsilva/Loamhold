@@ -1,6 +1,6 @@
 -- world: none
 -- The main menu and the pause screen: what they show, where a click goes, the camera behind
--- them, the figure of the chosen character, and the settings of a person.
+-- them, the character creator with its figure, and the settings of a person.
 -- Every page is a screen of its own (assets/ui/title*.glass, pause.glass), so this script always
 -- knows which one is up. Settings are kept with the person (game.data, keys me_...), not with a world.
 local sound = require("sound")
@@ -8,6 +8,8 @@ local aiming = require("aim")
 local friends = require("friends")
 local on_server = require("on_server")
 local version = require("version")
+local gear = require("gear")
+local people = require("people")
 local M = {}
 local host
 
@@ -234,37 +236,39 @@ local function look_over()
 end
 
 local function no_figure(t)
-    if t.figure and game.entity(t.figure) then
-        game.remove(t.figure)
+    if t.figure then
+        gear.forget(t.figure)
+        if game.entity(t.figure) then
+            game.remove(t.figure)
+        end
     end
     t.figure = nil
 end
 
+local FRONT = 168 -- how the figure is turned at first: to the camera, which is to the west
 local function show_figure(p, t)
-    no_figure(t)
     t.spot = t.spot or free_spot(t)
     local s = t.spot
-    local h = host.heroes[t.at_hero]
-    t.figure = game.spawn({ kind = "menu_figure", name = "", pos = { x = s.x, y = s.y + 0.02, z = s.z }, yaw = 168, rig = h.rig, size = { x = 0.6, y = 1.8, z = 0.6 } })
-    -- the camera is to the west; it looks past the figure's side, so that it stands right of the panel
+    if not t.figure or not game.entity(t.figure) then
+        t.figure = game.spawn({ kind = "menu_figure", name = "", pos = { x = s.x, y = s.y + 0.02, z = s.z }, yaw = FRONT + t.turned_by, rig = "player", size = { x = 0.6, y = 1.8, z = 0.6 } })
+        t.drawn = nil
+    end
+    if t.drawn ~= t.look then
+        t.drawn = t.look
+        people.body(t.figure, t.look, people.USUAL)
+        gear.show(t.figure, nil, {}, false, false, nil, nil, nil, people.head(t.look))
+    end
+    -- it looks past the figure's side, so that it stands right of the panel; close for a face, back for a body
+    local far, high, aside = if t.close then 1.75 else BACK, if t.close then 1.62 else 1.45, if t.close then 0.42 else 1.0
     game.set_camera({
-        view = "first", fov = 58, ease = if t.staged then 0 else 0.6,
-        at = { x = s.x - BACK, y = s.y + 1.45, z = s.z },
-        look_at = { x = s.x, y = s.y + 0.98, z = s.z - 1.0 },
+        view = "first", fov = 58, ease = if t.staged then 0.35 else 0,
+        at = { x = s.x - far, y = s.y + high, z = s.z },
+        look_at = { x = s.x, y = s.y + (if t.close then 1.56 else 0.98), z = s.z - aside },
     }, p)
     t.staged = true
 end
 
 ---------------------------------------------------------------- the pages
-
-local function hero_by_id(id)
-    for i, h in host.heroes do
-        if h.id == id then
-            return h, i
-        end
-    end
-    return host.heroes[1], 1
-end
 
 local function named(list, id)
     for _, one in list do
@@ -334,7 +338,7 @@ function fill.main(p)
     game.ui_set(p, "t_home", not friends.is_host(p))
     game.ui_set(p, "t_sim_ok", friends.is_host(p) and host.can_practise())
     game.ui_set(p, "t_shut", if friends.ONLINE_OPEN then nil else "Not available for now")
-    game.ui_set(p, "t_who", (hero_by_id(host.hero(p))).name)
+    game.ui_set(p, "t_who", if host.hero(p) == "" then "Make your own" else people.about(people.read(host.hero(p))))
 end
 
 function fill.new(p, t)
@@ -345,9 +349,7 @@ function fill.new(p, t)
     show_choices(p, "hard", host.hards, f.hard, 4)
     game.ui_set(p, "t_land_about", named(host.lands, f.land).about)
     game.ui_set(p, "t_hard_about", named(host.hards, f.hard).about)
-    local h = hero_by_id(f.hero)
-    game.ui_set(p, "t_hero_name", h.name)
-    game.ui_set(p, "t_hero_line", h.about)
+    game.ui_set(p, "t_who", people.about(people.read(f.hero)))
 end
 
 function fill.worlds(p, t)
@@ -359,7 +361,6 @@ function fill.worlds(p, t)
         if w then
             game.ui_set(p, "w_land_" .. i, named(host.lands, w.land).name)
             game.ui_set(p, "w_day_" .. i, (if w.new then "Not begun yet" else "Day " .. (w.day or 1)) .. ", " .. named(host.hards, w.hard).name)
-            game.ui_set(p, "w_hero_" .. i, (hero_by_id(w.hero)).name)
             game.ui_set(p, "w_last_" .. i, w == last)
         end
     end
@@ -372,13 +373,17 @@ function fill.delete(p, t)
     game.ui_set(p, "t_gone_day", day_text(t.gone))
 end
 
+-- The creator: a row of buttons or dots for some of what one can choose, an arrow to each side for the rest.
 function fill.hero(p, t)
-    local h = host.heroes[t.at_hero]
-    game.ui_set(p, "h_name", h.name)
-    game.ui_set(p, "h_about", h.about)
-    game.ui_set(p, "h_gift", h.gift_text)
-    game.ui_set(p, "h_n", t.at_hero .. " of " .. #host.heroes)
-    show_choices(p, "hero", host.heroes, h.id, 8)
+    for _, row in people.ROWS do
+        local at = t.look[row.id] - row.from + 1
+        game.ui_set(p, "kw_" .. row.id, people.word(t.look, row))
+        for i = 1, row.n do
+            game.ui_set(p, "k_on_" .. row.id .. "_" .. i, if i == at then true else nil)
+        end
+    end
+    game.ui_set(p, "k_man", t.look.sex == 1)
+    game.ui_set(p, "k_near", if t.close then "Farther" else "Closer")
     show_figure(p, t)
 end
 
@@ -438,7 +443,7 @@ local function turn(p, page)
 end
 
 local function new_form(p, t)
-    t.form = { name = free_name(p), land = host.lands[1].id, hard = usual_hard(), seed_text = "", hero = host.hero(p) or host.heroes[1].id }
+    t.form = { name = free_name(p), land = host.lands[1].id, hard = usual_hard(), seed_text = "", hero = host.hero(p) }
 end
 
 local function back(p)
@@ -458,8 +463,7 @@ end
 
 local function pick_hero(p, t, page)
     t.hero_for = page
-    local _, i = hero_by_id(if page == "new" then t.form.hero else host.hero(p))
-    t.at_hero = i
+    t.look, t.turned_by, t.close = people.read(if page == "new" then t.form.hero else host.hero(p)), 0, false
     turn(p, "hero")
 end
 
@@ -656,30 +660,51 @@ function press.t_delete(p, t)
     turn(p, if #host.worlds(p) > 0 then "worlds" else "main")
 end
 
-local function hero_at(p, t, n)
-    t.at_hero = (n - 1) % #host.heroes + 1
+-- k_<row>_<n>: this one; k_<row>_less and k_<row>_more: the one before or after it, round and round.
+for _, row in people.ROWS do
+    local function choose(p, t, n)
+        t.look = people.with(t.look, row.id, row.from + (n - 1) % row.n)
+        t.close = row.id ~= "sex" and row.id ~= "build" and row.id ~= "skin"
+        fill.hero(p, t)
+    end
+    press["k_" .. row.id] = choose
+    press["k_" .. row.id .. "_less"] = function(p, t)
+        choose(p, t, t.look[row.id] - row.from)
+    end
+    press["k_" .. row.id .. "_more"] = function(p, t)
+        choose(p, t, t.look[row.id] - row.from + 2)
+    end
+end
+
+function press.h_any(p, t)
+    t.look, t.close = people.any(game.random), false
     fill.hero(p, t)
 end
 
-function press.h_pick(p, t, n)
-    hero_at(p, t, n)
+local function turn_figure(p, t, by)
+    t.turned_by = (t.turned_by + by) % 360
+    game.move(t.figure, game.entity(t.figure).pos, FRONT + t.turned_by)
 end
 
-function press.h_prev(p, t)
-    hero_at(p, t, t.at_hero - 1)
+function press.h_left(p, t)
+    turn_figure(p, t, 45)
 end
 
-function press.h_next(p, t)
-    hero_at(p, t, t.at_hero + 1)
+function press.h_right(p, t)
+    turn_figure(p, t, -45)
+end
+
+function press.h_near(p, t)
+    t.close = not t.close
+    fill.hero(p, t)
 end
 
 function press.h_take(p, t)
-    local id = host.heroes[t.at_hero].id
+    local look = people.code(t.look)
     if t.hero_for == "new" then
-        t.form.hero = id
-    else
-        host.set_hero(p, id)
+        t.form.hero = look
     end
+    host.set_hero(p, look)
     turn(p, t.hero_for)
 end
 

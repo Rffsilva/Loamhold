@@ -1,0 +1,62 @@
+format = 1
+model = "98639ccdb200ae16918dae5475507119"
+size = [
+    7,
+    24,
+    12,
+]
+solid = 536
+description = "a woman in norse clothes, build 2"
+source = "written in Clay (assets/clay/pe_norse_f2.clay)"
+created = "2026-12-30T16:30:42Z"
+materials = [
+    [
+    3635,
+    254,
+],
+    [
+    2500,
+    86,
+],
+    [
+    3629,
+    63,
+],
+    [
+    3640,
+    61,
+],
+    [
+    3645,
+    52,
+],
+    [
+    3648,
+    9,
+],
+    [
+    3641,
+    4,
+],
+    [
+    3250,
+    4,
+],
+    [
+    3255,
+    2,
+],
+    [
+    3651,
+    1,
+],
+]
+
+[fine]
+model = "108b18af680603df10c132a65f91a602"
+size = [
+    49,
+    187,
+    90,
+]
+detail = 8

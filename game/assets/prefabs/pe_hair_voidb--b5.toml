@@ -1,0 +1,24 @@
+format = 1
+model = "5db124388c980963a58176d4c3e26b5d"
+size = [
+    5,
+    7,
+    4,
+]
+solid = 17
+description = "part of the model pe_hair_voidb"
+source = "part of assets/clay/pe_hair_voidb.clay"
+created = "2026-12-30T16:32:28Z"
+materials = [[
+    3634,
+    17,
+]]
+
+[fine]
+model = "5c3a46268d616eac76d9543c6240aa7d"
+size = [
+    34,
+    52,
+    29,
+]
+detail = 8

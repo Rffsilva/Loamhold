@@ -1,0 +1,38 @@
+model pe_chinese_void "chinese clothes, gone over to the void"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color v0 #0e0b16 rough=0.95
+color v2 #2c2340 rough=0.95
+color v3 #443660 rough=0.95
+color rift #b45cff glow=1.2
+part hips at=0,0.82,0
+  box at=0,0.06,0 size=0.240,0.21,0.375 round=0.06 color=v2
+  box at=0,0.12,0 size=0.270,0.1,0.408 round=0.02 color=v0
+  box at=0,0.12,0 size=0.280,0.02,0.418 round=0.01 color=rift
+  box at=0,-0.035,0 size=0.308,0.330,0.454 top=0.91 round=0.03 color=v2
+  box at=0.149,-0.05,0.0 size=0.03,0.3,0.075 color=v0
+  box at=0.153,-0.18,0 size=0.03,0.03,0.085 color=rift
+  ball at=0.158,0.12,0 size=0.03,0.06,0.06 color=v3
+part belly on hips at=0,0.16,0
+  box at=0,0.09,0 size=0.233,0.25,0.38 round=0.07 color=v2
+part torso on belly at=0,0.17,0
+  box at=0,0.12,0 size=0.245,0.3,0.425 round=0.08 color=v2
+  box at=0.092,0.235,0 size=0.05,0.06,0.11 color=v3
+  tube 0.0,0.268,-0.085 0.113,0.225,-0.075 0.127,0.13,0.0 0.117,0.0,0.085 r=0.022 color=rift
+  tube 0.0,0.268,0.085 0.113,0.225,0.075 0.122,0.15,0.018 r=0.022 color=rift
+  tube 0.0,0.272,-0.085 -0.09,0.275,0 0.0,0.272,0.085 r=0.022 color=rift
+part arm on torso at=0,0.22,0.28 pair
+  tube 0,0.02,-0.014 0,-0.12,-0.006 0,-0.24,0 r=0.080,0.078,0.084 color=v2
+  ball at=0,0.012,-0.014 size=0.166,0.148,0.166 color=v2
+part elbow on arm at=0,-0.25,0
+  tube 0,0.02,0 0,-0.17,0 r=0.084,0.108 flat color=v2
+  cyl at=0,-0.165,0 r=0.112 height=0.035 color=rift
+part hand on elbow at=0,-0.202,0
+part leg on hips at=0,0,0.1 pair
+  box at=0,-0.185,-0.001 size=0.265,0.45,0.206 round=0.03 color=v2
+part knee on leg at=0,-0.394,0
+  box at=0,-0.12,0.003 size=0.285,0.33,0.218 top=0.94 round=0.02 color=v2
+  box at=0,-0.262,0.003 size=0.293,0.03,0.226 round=0.01 color=v0
+  box at=0,-0.232,0.003 size=0.289,0.03,0.226 round=0.01 color=rift
+part foot on knee at=0,-0.326,0
+  ball at=0.045,-0.03,0 size=0.280,0.145,0.160 color=v0
+  box at=0.04,-0.083,0 size=0.275,0.026,0.158 color=v3

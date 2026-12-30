@@ -1,0 +1,38 @@
+format = 1
+model = "d3915bfbd50fc3750e50285782c25667"
+size = [
+    6,
+    24,
+    12,
+]
+solid = 466
+description = "inca clothes, gone over to the void"
+source = "written in Clay (assets/clay/pe_inca_void.clay)"
+created = "2026-12-30T16:30:22Z"
+materials = [
+    [
+    3632,
+    334,
+],
+    [
+    3624,
+    52,
+],
+    [
+    3868,
+    42,
+],
+    [
+    3634,
+    38,
+],
+]
+
+[fine]
+model = "614c30c141a3664aebbd0cbdc24a65e3"
+size = [
+    45,
+    189,
+    96,
+]
+detail = 8

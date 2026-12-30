@@ -1,0 +1,14 @@
+model i_o_norse "norse clothes"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color leather #6a4428 rough=0.95
+color iron #8a929a rough=0.95
+color wool #4a6888 rough=0.95
+color fur #a89a88 rough=0.95
+plate 0.330,0.860 0.420,0.790 0.580,0.790 0.670,0.860 0.700,0.500 0.760,0.140 0.240,0.140 0.300,0.500 plane=side thick=0.14 at=0,0,0 color=wool
+plate 0.350,0.860 0.180,0.760 0.090,0.400 0.240,0.360 0.340,0.660 plane=side thick=0.14 at=0,0,0 color=wool
+plate 0.650,0.860 0.820,0.760 0.910,0.400 0.760,0.360 0.660,0.660 plane=side thick=0.14 at=0,0,0 color=wool
+plate 0.240,0.190 0.760,0.190 0.770,0.130 0.230,0.130 plane=side thick=0.16 at=0,0,0 color=leather
+plate 0.300,0.500 0.700,0.500 0.710,0.430 0.290,0.430 plane=side thick=0.17 at=0,0,0 color=leather
+plate 0.440,0.800 0.340,0.900 0.140,0.780 0.160,0.660 0.300,0.680 0.420,0.720 plane=side thick=0.17 at=0,0,0 color=fur
+plate 0.560,0.800 0.660,0.900 0.860,0.780 0.840,0.660 0.700,0.680 0.580,0.720 plane=side thick=0.17 at=0,0,0 color=fur
+ball at=0.5,0.465,0 size=0.1,0.1,0.18 color=iron
