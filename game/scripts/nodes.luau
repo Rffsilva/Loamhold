@@ -405,7 +405,7 @@ function M.take(p, node, n)
             node.gone = true
             M.forget_tree(node)
             M.clear_tree(math.floor(node.x), node.y, math.floor(node.z), node.top, node.wide)
-            game.effect("poof", { x = node.x, y = node.top, z = node.z })
+            require("flair").effect("poof", { x = node.x, y = node.top, z = node.z })
             sound.at("break", { x = node.x, y = node.y + 1, z = node.z }, 0.3, "bark")
             return k, true
         end

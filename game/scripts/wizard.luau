@@ -280,7 +280,7 @@ S[2].matter = {
             end
         end, on_end = function()
             play("rock_break", pos, 0.3)
-            game.effect("poof", pos)
+            flair.effect("poof", pos)
             if id and game.entity(id) then
                 game.remove(id)
             end

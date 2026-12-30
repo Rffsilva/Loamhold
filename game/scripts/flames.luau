@@ -33,7 +33,7 @@ game.every(EVERY, function()
         if now >= f.ends then
             table.remove(list, i)
         else
-            game.effect("floor_fire", { x = f.x, y = f.y + 0.1, z = f.z })
+            require("flair").effect("floor_fire", { x = f.x, y = f.y + 0.1, z = f.z })
         end
     end
     for _, q in kit.players() do

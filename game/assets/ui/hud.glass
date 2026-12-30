@@ -1,0 +1,145 @@
+glass hud "What a player sees all the time: life, food, the bar, the tool, the suit, where they are, what they fight."
+look loam
+hud
+margin 18
+style plate fill=deep/70 corner=round,10 line=2,edge/50 pad=14,8
+style slot fill=#3A2A1E/85 corner=round,8 line=2,#6B4C33/70
+style slot:on fill=#5A412C line=3,accent glow=10,accent/45
+style bar corner=round,6 fill=deep/75
+style key size=18
+preview life=76 life_t="84 / 110" fed=70 armor=45 air=70 stam=60 stam_c="#F2D06B" buffs="Frost Barrier 40" clock="Day 2  Morning" where="Home 45 m NE" things=true draw=50
+preview feat="Achievement: City founder" feat2="+4 points for the builder (T)" feat_c="#7FB3E8" foe="Rattler  (held)" foe_hp=60 hint="Hold left click: mine" tree="Crafter +2" tree_c="#E0B04A" xp=40
+preview message="Night falls" goal="Make a pick (0/1)" sel_name="Iron pick" threat="Plains: uneasy" threat_n=32 threat_c="#F2D06B" pow=70 pow_c="#3D7DF0" pow_t="Mana 70"
+preview suit="Marshleap" suit_1="F: spring, 3 more in the air" suit_2="Hold F at a wall: cling" suit_3="R in the air: belly flop" suit_i={"icon":"i_su_marshleap"} got_1="+3 Oak log" got_2="+1 Stone" wk1="X" wk2="Z"
+preview w1={"icon":"i_lantern"} t1={"icon":"i_iron_pick","left":0.6} s1={"icon":"i_iron_pick","left":0.6,"on":true} s2={"icon":"i_stone_axe","left":0.3} s3={"icon":"i_iron_sword"} s4={"icon":"i_dirt","count":64} s5={"icon":"i_stone","count":42} s6={"icon":"i_planks","count":17} s7={"icon":"i_lantern","count":9} s8={"icon":"i_bread","count":5} s9={"icon":"i_bow"}
+
+// Where a blow came from.
+shape at=top w=full h=90 y=-18 fill=#E02020/75>#E02020/0 if=hurt_t
+shape at=bottom w=full h=90 y=18 fill=#E02020/0>#E02020/75 if=hurt_b
+shape at=left w=90 h=full x=-18 fill=#E02020/75>#E02020/0:right if=hurt_l
+shape at=right w=90 h=full x=18 fill=#E02020/0>#E02020/75:right if=hurt_r
+
+plate goalp at=top_left gap=12 across=middle if=goal enter=left,0.25
+  icon flag-banner .gold icon_size=26
+  text "{goal}" size=22 color=accent max_w=370
+
+plate wherep at=top_right pad=16,10
+  col gap=5 across=end
+    text "{clock}" size=24 color=ink
+    text "{where}" size=19 color=faint max_w=330 text=right if=where
+    row gap=8 across=middle if=threat
+      icon skull icon_size=20 icon_color={threat_c}
+      text "{threat}" size=20 color={threat_c}
+    bar thb value=threat_n h=8 w=190 full={threat_c} if=threat
+
+col top at=top gap=8 across=middle
+  plate raidp fill=#4A0C0C/92 line=3,#C8402F pad=20,8 if=t_raid enter=drop,0.25
+    col gap=4 across=middle w=560
+      text "{t_raidh}" size=30 color={t_raidc} readable=no
+      text "{t_raid}" size=21 color=ink max_w=560 text=center
+      bar raidb value=t_raidn h=8 w=full full=#FF5038 if=t_raidn
+  col bossc gap=4 across=middle if=boss enter=fade,0.3
+    text "{boss}" size=32 font=lilita color=#FFB04A outline=2,black/70 drop=0,2,4,black/70
+    bar bossb value=boss_hp h=24 w=600 full=#C8302A react=boss_hp,flash
+    text "{boss_tip}" size=22 color=#B8F0FF max_w=600 text=center outline=2,black/70 drop=0,2,4,black/70 if=boss_tip
+  col foec gap=4 across=middle if=foe enter=fade,0.15
+    text "{foe}" size=24 color=white outline=2,black/70 drop=0,2,4,black/70
+    bar foeb value=foe_hp h=18 w=420 full=#D8432F react=foe_hp,flash
+  col foec2 gap=4 across=middle if=foe2 enter=fade,0.15
+    text "{foe2}" size=24 color=white outline=2,black/70 drop=0,2,4,black/70
+    bar foeb2 value=foe2_hp h=18 w=420 full=#D8432F react=foe2_hp,flash
+  plate sackp pad=14,6 if=sack
+    text "{sack}" size=22 color=accent
+  plate hintp pad=18,8 if=hint enter=fade,0.15
+    text "{hint}" size=24 color=white max_w=570 text=center
+  plate featp pad=26,10 line=3,accent if=feat enter=pop,0.3
+    col gap=2 across=middle
+      text "{feat}" size=32 font=lilita color={feat_c}
+      text "{feat2}" size=22 color=ink if=feat2
+
+text msg at=center y=-170 "{message}" size=46 font=lilita color=white outline=3,black/75 drop=0,4,8,black/60 if=message enter=pop,0.2
+bar drawb at=center y=34 value=draw w=96 h=10 full=accent if=draw
+
+col got at=right y=100 gap=5 across=end
+  plate g4 pad=12,4 if=got_4 opacity=0.6
+    text "{got_4}" size=20 color=ink
+  plate g3 pad=12,4 if=got_3 opacity=0.7
+    text "{got_3}" size=20 color=ink
+  plate g2 pad=12,4 if=got_2 opacity=0.8
+    text "{got_2}" size=21 color=ink
+  plate g1 pad=12,5 if=got_1 enter=left,0.15
+    text "{got_1}" size=24 color=white
+
+col devi at=left gap=2
+  text "{dev_info_1}" size=19 color=accent outline=2,black/70 if=dev_info_1
+  text "{dev_info_2}" size=19 color=accent outline=2,black/70 if=dev_info_2
+  text "{dev_info_3}" size=19 color=accent outline=2,black/70 if=dev_info_3
+
+// The bar, and above it what keeps one alive.
+col main at=bottom gap=6 across=middle
+  text name "{sel_name}" size=28 color=white outline=2,black/70 drop=0,2,5,black/70 if=sel_name enter=fade,0.1
+  text buf "{buffs}" size=22 color=#BFF0FF outline=2,black/70 drop=0,2,4,black/70 if=buffs
+  plate lvl pad=12,3 if=tree enter=rise,0.2
+    text "{tree}" size=19 color={tree_c}
+  row vitals gap=8 across=end
+    plate vl pad=8,6
+     col gap=5 w=336 across=end
+      row gap=6 across=middle if=armor
+        icon shield icon_size=20 icon_color=#C9D2DE
+        bar arm value=armor w=300 h=10 full=#C9D2DE
+      row gap=6 across=middle
+        icon heart icon_size=30 icon_color=#E8503E
+        stack
+          bar life_b value=life w=298 h=26 full=#E0533A react=life,flash
+          text "{life_t}" at=center size=20 color=white readable=no outline=2,black/70 drop=0,2,4,black/70
+    plate vr pad=8,6
+     col gap=5 w=336 across=start
+      row gap=6 across=middle if=air
+        bar airb value=air w=300 h=10 full=#58B6F0
+        icon drop icon_size=20 icon_color=#58B6F0
+      row gap=6 across=middle if=stam
+        bar stamb value=stam w=300 h=10 full={stam_c}
+        icon lightning icon_size=20 icon_color={stam_c}
+      row gap=6 across=middle
+        bar fed_b value=fed w=298 h=26 full=#D9973F
+        picture i_ui_food w=34 h=34
+  stack
+    plate barp pad=8 w=712
+      col gap=6 across=middle w=full
+        bar xpbar value=xp w=full h=7 full={tree_c}
+        row things gap=4 if=things
+          slot s1 value=s1 w=74 h=74
+          slot s2 value=s2 w=74 h=74
+          slot s3 value=s3 w=74 h=74
+          slot s4 value=s4 w=74 h=74
+          slot s5 value=s5 w=74 h=74
+          slot s6 value=s6 w=74 h=74
+          slot s7 value=s7 w=74 h=74
+          slot s8 value=s8 w=74 h=74
+          slot s9 value=s9 w=74 h=74
+        row skills gap=8 across=middle if=cls
+          text "{cls}" size=21 color=ink w=132 text=center
+          slot k1 value=k1 key="1" w=74 h=74 fill={k1_c}
+          slot k2 value=k2 key="2" w=74 h=74 fill={k2_c}
+          slot k3 value=k3 key="3" w=74 h=74 fill={k3_c}
+          slot k4 value=k4 key="4" w=74 h=74 fill={k4_c}
+          slot k5 value=k5 key="5" w=74 h=74 fill={k5_c}
+          col gap=3 w=132 across=middle
+            text "{pow_t}" size=19 color=ink
+            bar powb value=pow w=126 h=14 full={pow_c}
+    row left at=left x=-104 gap=6 across=end
+      plate tb pad=8
+        slot t1 value=t1 key="Tab" w=74 h=74
+    row worn at=left x=-270 gap=6 across=end
+      plate wb2 pad=6 if=wk2
+        slot w2 value=w2 key="{wk2}" w=60 h=60
+      plate wb1 pad=6 if=wk1
+        slot w1 value=w1 key="{wk1}" w=60 h=60
+
+plate sub at=bottom_right gap=14 across=middle pad=12,10 if=suit enter=right,0.2
+  slot sui value=suit_i w=84 h=84
+  col gap=3 w=300
+    text "{suit}" size=23 color=accent
+    text "{suit_1}" size=18 color=ink
+    text "{suit_2}" size=18 color=ink
+    text "{suit_3}" size=18 color=ink

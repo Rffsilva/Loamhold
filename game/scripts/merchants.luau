@@ -230,7 +230,7 @@ local function put_away(m, puff)
         if e then
             m.at = if w == m then e.pos else m.at
             if puff then
-                game.effect("poof", e.pos)
+                require("flair").effect("poof", e.pos)
             end
             walk.halt(w)
             game.remove(w.id)

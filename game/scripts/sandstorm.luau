@@ -89,7 +89,7 @@ game.every(0.5, function()
         end
         show(p, if here and on then (if host.veil(p) then "veil" else "bare") else nil)
         if here and on and math.floor(now * 2) % 2 == 0 then
-            game.effect("sandstorm", { x = q.pos.x - 5, y = q.pos.y + 1.6, z = q.pos.z - 2 }, { x = 1, y = 0, z = 0.35 })
+            require("flair").effect("sandstorm", { x = q.pos.x - 5, y = q.pos.y + 1.6, z = q.pos.z - 2 }, { x = 1, y = 0, z = 0.35 })
         end
     end
 end)

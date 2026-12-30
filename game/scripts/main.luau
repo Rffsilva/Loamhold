@@ -1793,7 +1793,7 @@ local function fade_night_things()
         for _, id in game.entities(kind) do
             local e = game.entity(id)
             if e and not under_ground(e.pos) and not game.prop(id, "guard") then
-                game.effect("poof", e.pos)
+                require("flair").effect("poof", e.pos)
                 game.remove(id)
             end
         end
@@ -1913,7 +1913,7 @@ game.every(1, function()
         if way then
             text ..= "   " .. town.title(mine) .. " " .. way
         end
-        game.ui_set(q.id, "where", text)
+        game.ui_set(q.id, "where", (string.gsub(text, "   ", "\n"))) -- (each place on a line of its own)
     end
 end)
 
@@ -1932,13 +1932,6 @@ game.every(5, function()
         if raining <= 0 then
             set_rain(0)
             return
-        end
-        for _, q in kit.players() do
-            if not under_ground(q.pos) then
-                if raining % 15 == 0 then
-                    game.effect("rain", { x = q.pos.x, y = q.pos.y + 7, z = q.pos.z })
-                end
-            end
         end
     elseif not arena.on() and game.random(60) == 1 then -- about every five minutes
         set_rain(75)
@@ -2125,7 +2118,7 @@ game.on("enter_water", function(id)
         wet[id] = now + 1.2
         local m = game.motion(id)
         sound.at("splash", e.pos, if m and m.velocity.y < -4 then 0.6 else 0.3)
-        game.effect("splash", { x = e.pos.x, y = e.pos.y + 0.5, z = e.pos.z })
+        require("flair").effect("splash", { x = e.pos.x, y = e.pos.y + 0.5, z = e.pos.z })
     end
 end)
 game.on("leave", function(p)
@@ -2263,7 +2256,7 @@ end
 
 local function spawn_foe(kind, pos, guard, tough, more)
     tough = tough or 1
-    game.effect("poof", pos)
+    require("flair").effect("poof", pos)
     if kind == "rattler" then
         local props = { attack = "none", damage = 7, range = 13, sight = 20, leash = if guard then 14 else 45,
                 max_hp = 35 * tough, flee_below = 0, points = 0, run = false, guard = guard } -- (foes.luau draws its bow)
@@ -2970,7 +2963,7 @@ game.every(0.5, function()
     if not e or health.is_dead(p) or kit.dist(e.pos, hall.pos) > 45 or game.time() > trial.ends then
         for _, id in trial.foes do
             if game.entity(id) then
-                game.effect("poof", game.entity(id).pos)
+                require("flair").effect("poof", game.entity(id).pos)
                 game.remove(id)
             end
         end
@@ -4991,6 +4984,27 @@ wilds.boats.setup({
         return state[p] == nil or state[p].menu ~= nil or state[p].restoring
     end,
 })
+-- Flames in the hearths and braziers, smoke over a kiln at work, rain on who stands in the open.
+game.every(1, function()
+    local want, players = {}, kit.players()
+    if raining > 0 then
+        for _, q in players do
+            if worlds.inside(q.id) and not under_ground(q.pos) and not game.raycast({ x = q.pos.x, y = q.pos.y + 1.5, z = q.pos.z }, { x = 0, y = 1, z = 0 }, 30) then
+                table.insert(want, { key = "rain " .. q.id, name = "lh_rain", where = q.id, player = q.id })
+            end
+        end
+    end
+    for t in land.hearths do
+        require("flair").near(want, players, t, "lh_hearth", t.x + 0.5, t.y + 0.35, t.z + 0.5)
+    end
+    require("dungeon").fires(want, players)
+    for _, k in kilns do
+        if k.burn > 0 then
+            require("flair").near(want, players, k.key .. k.owner, "lh_chimney", k.at.x, k.at.y + 0.6, k.at.z)
+        end
+    end
+    require("flair").keep(want)
+end)
 -- Whoever rests by a hearth heals, and leaves it warm.
 game.every(1, function()
     for t in land.hearths do

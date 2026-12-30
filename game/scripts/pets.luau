@@ -196,7 +196,7 @@ function M.tell(p, kind, mode)
     a.post = nil
     if mode == "rest" then
         if id then
-            game.effect("poof", game.entity(id).pos)
+            flair.effect("poof", game.entity(id).pos)
         end
         put_away(a)
         host.hint(p, "Your " .. string.lower(k.name) .. " goes to rest. Call it with H.", 3)

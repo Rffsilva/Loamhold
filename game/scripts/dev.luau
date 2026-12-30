@@ -687,7 +687,7 @@ local function set_pace(p, k, name)
     note(p, name .. ".")
 end
 
--- Three lines at the left of the hud (dev_info_1 to 3 in hud.toml).
+-- Three lines at the left of the hud (dev_info_1 to 3 in hud.glass).
 local function show_info(p, text)
     local lines = string.split(text or "", "\n")
     for i = 1, 3 do

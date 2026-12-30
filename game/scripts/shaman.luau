@@ -209,7 +209,7 @@ S[2].fire = {
             end
         end, on_end = function()
             if id and game.entity(id) then
-                game.effect("poof", pos)
+                flair.effect("poof", pos)
                 game.remove(id)
             end
         end })
@@ -303,7 +303,7 @@ local function totem(c, el, every, tick)
     C.zone({ pos = pos, radius = 1, seconds = TOTEM, every = every, tick = function()
         tick(pos, id)
     end, on_end = function()
-        game.effect("poof", pos)
+        flair.effect("poof", pos)
         if loop then
             game.flare_stop(loop)
         end

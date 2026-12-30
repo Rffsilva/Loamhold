@@ -1,0 +1,9 @@
+flare lh_floor_fire "a patch of ground that burns, for a second"
+look real
+color main #ff7a14
+color core #ffe9a8
+color edge #7a1602
+at 0-0.75 flame rate=26 area=1.2 within=floor size=0.35..0.65>0.3 stretch=1.6..2.3 life=0.4..0.7 eaten=0.35>0>0.2>1 rough=0.6 add=0.6 follow=no
+at 0-0.75 spark rate=14 area=1.1 within=floor dir=up spread=20 speed=0.8..2 rise=0.5 life=0.5..1 size=0.014 stretch=3..5
+at 0-0.75 smoke rate=4 area=0.8 pos=0,0.7,0 dir=up spread=20 speed=0.6..1 size=0.3>0.9 life=0.8..1.2 soft=0.8 fade=0.35>0 color=#58504a core=#837a72 edge=#302b28
+at 0-0.75 light size=6 amount=1.4 color=main

@@ -465,7 +465,7 @@ S.morel = {
                     elseif C.room({ x = q.x, y = q.y + 0.05, z = q.z }) then
                         game.move(u.p, { x = q.x, y = q.y + 0.05, z = q.z })
                         u.last = nil
-                        game.effect("poof", u.at)
+                        require("flair").effect("poof", u.at)
                         sound("whoosh", u, 0.08)
                         return
                     end
@@ -707,7 +707,7 @@ S.harebell = {
                 go(u, { x = u.v.x, y = math.clamp((top + 0.12 - u.at.y) * 12, -2, 9) + 0.8, z = u.v.z }, true)
                 u.sent, u.steady = nil, true
                 if u.n % 8 == 0 then
-                    game.effect("splash", { x = u.at.x, y = top, z = u.at.z })
+                    require("flair").effect("splash", { x = u.at.x, y = top, z = u.at.z })
                     sound("foot", u, 0.1, "water")
                 end
             end

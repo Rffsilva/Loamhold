@@ -245,7 +245,7 @@ and none of them only good for one land. `scripts/utility.luau` has the slots, t
 `scripts/sandstorm.luau` the desert's storms.
 
 - **The number of slots is `utility.SLOTS`** (2, which is our choice: one picks what to bring). The bag keeps them behind the 41 other
-  places, so changing it also needs `w3`, `wk3` in `bag.toml` and `hud.toml`, a third key in `KEYS` (B is there) and `neck_3`, `belt_3` in the rigs.
+  places, so changing it also needs `w3`, `wk3` in `bag.toml` and `hud.glass`, a third key in `KEYS` (B is there) and `neck_3`, `belt_3` in the rigs.
 - X and Z are theirs. No suit, tool or skill takes them, and a worn thing never takes a key everyone has: the parachute opens on
   Space only while one falls, so a jump stays a jump. Hook and parachute rest while a suit is on: that has its own way to move.
 - Nothing worn is used up, rests longer than a minute, or makes blows stronger in general.

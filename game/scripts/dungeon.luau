@@ -1318,6 +1318,19 @@ game.every(0.5, function()
     end
 end)
 
+-- The braziers that burn, for flair.near.
+function M.fires(want, players)
+    for _, D in doors do
+        local c = D.P and D.P.chest
+        for i, what in M.TASKS do
+            if c and D.lit and D.lit[what] then
+                local b = BRAZIERS[i]
+                flair.near(want, players, `brazier {D.x} {D.z} {i}`, "lh_hearth", c.x + b[1] + 0.5, c.y + 1.05, c.z + b[2] + 0.5)
+            end
+        end
+    end
+end
+
 -- For the developer menu: the nearest one, its last chest, all four braziers lit, and a week gone by.
 function M.near(pos, id)
     local best, got = 1e9, nil

@@ -370,7 +370,7 @@ game.every(0.25, function()
             local from = { x = l.pos.x, y = l.pos.y + 1.7, z = l.pos.z }
             local dx, dy, dz = at.x - from.x, at.y + 0.4 - from.y, at.z - from.z
             local far = math.max(0.1, math.sqrt(dx * dx + dy * dy + dz * dz))
-            game.effect("fire_breath", from, { x = dx / far, y = dy / far, z = dz / far })
+            flair.effect("fire_breath", from, { x = dx / far, y = dy / far, z = dz / far })
             for s = 1.5, far, 1.5 do
                 game.effect("fire_trail", { x = from.x + dx / far * s, y = from.y + dy / far * s, z = from.z + dz / far * s })
             end
@@ -660,7 +660,7 @@ game.every(0.9, function()
     for _, s in smokes do
         for _, q in kit.players() do
             if kit.dist(q.pos, s) < 60 then
-                game.effect("incense", s)
+                flair.effect("incense", s)
                 break
             end
         end

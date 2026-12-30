@@ -1,0 +1,7 @@
+flare lh_sand "a gust of a sandstorm goes by"
+look real
+color main #c2996a
+color core #e2c194
+color edge #8a663e
+at 0-1 smoke rate=7 pos=-2..2,-0.8..2,-6..6 dir=1,0.03,0 spread=6 speed=6..9 size=1.2>2.4 life=1.1..1.6 soft=0.9 rough=0.8 flow=0.8 fade=0>0.4>0
+at 0-1 spark rate=130 pos=-2..2,-1..3,-6..6 dir=1,0,0 spread=5 speed=11..16 life=0.6..0.9 size=0.012..0.02 stretch=8..14 fade=0.7 add=0 color=core

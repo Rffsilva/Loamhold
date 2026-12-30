@@ -1,0 +1,6 @@
+flare lh_vanish "dark smoke that hides who slips away"
+look real
+color main #4a4552
+color core #726b7c
+color edge #26222c
+at 0 smoke count=16 pos=0,-0.4..0.7,0 area=0.4 within=shell dir=out speed=1.5..4 drag=5 rise=0.2 size=0.5>1.2..1.7:out life=0.9..1.6 rough=0.8 soft=0.5 flow=0.5 fade=0.95>0.8>0

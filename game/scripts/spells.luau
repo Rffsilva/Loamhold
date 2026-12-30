@@ -62,7 +62,7 @@ local function pet(c, props, rig, name, seconds)
     local spot = C.beyond(c.pos, { x = -c.aim.z, y = 0, z = c.aim.x }, 2) or c.pos
     props.owner, props.ends, props.summoned = c.p, game.time() + seconds, true
     props.damage *= C.power(c.p)
-    game.effect("poof", spot)
+    flair.effect("poof", spot)
     m.pet = game.spawn({ kind = "companion", name = name, pos = spot, rig = rig, script = "companion", props = props })
     if rig == "skeleton" then
         require("foes").arm(m.pet, "sword")
@@ -274,7 +274,7 @@ S.rogue = {
         C.buff(c.p, "step", 3, { label = "From behind", dmg = 1.3 })
     end,
     function(c)
-        game.effect("smoke", at(c.e, 0.5))
+        flair.effect("smoke", at(c.e, 0.5))
         flair.effect("shadow_burst", at(c.e))
         play("sk_rogue_3", c.pos, 0.23)
         C.buff(c.p, "vanish", 6, { label = "Unseen", hidden = true, dmg = 2.5, speed = 1.25 })
@@ -722,7 +722,7 @@ S.evoker = {
             end
             for _, side in { -0.35, 0, 0.35 } do
                 local d = { x = aim.x - aim.z * side, y = aim.y, z = aim.z + aim.x * side }
-                game.effect("fire_breath", { x = eye.x + d.x, y = eye.y - 0.3 + d.y, z = eye.z + d.z }, d)
+                flair.effect("fire_breath", { x = eye.x + d.x, y = eye.y - 0.3 + d.y, z = eye.z + d.z }, d)
             end
             for _, id in C.cone(e.pos, aim, 8.5, 0.72) do
                 C.dot(c.p, id, "breath", 18, 6, "fire_hit")

@@ -1,0 +1,9 @@
+flare lh_breath "one breath of fire, blown forward"
+look real
+color main #ff8416
+color core #fff0b4
+color edge #7c1a02
+at 0-0.2 disc rate=60 dir=1,0,0 spread=12 speed=10..15 drag=1.6 size=0.2>1..1.5 life=0.4..0.6 eaten=0>0.1>0.9 rough=1 follow=no
+at 0-0.2 flame rate=45 pos=0.6..5,-0.2..0.2,-0.3..0.3 size=0.5..0.9 stretch=1.5 life=0.25..0.45 eaten=0.2>0>1 rough=1 add=0.6 follow=no
+at 0-0.2 spark rate=60 dir=1,0,0 spread=14 speed=8..15 drag=1 life=0.3..0.6 size=0.02 stretch=4 color=core>main>edge
+at 0 light size=9 amount=2.5>0 pos=2,0.2,0 life=0.4 color=main

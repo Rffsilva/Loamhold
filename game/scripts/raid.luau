@@ -472,7 +472,7 @@ local function throw(w, e, b, now)
                 return
             end
             flair.effect("shadow_burst", { x = at.x, y = at.y + 1, z = at.z })
-            game.effect("explosion", { x = at.x, y = at.y + 0.5, z = at.z })
+            flair.effect("explosion", { x = at.x, y = at.y + 0.5, z = at.z })
             sound.at("boss_slam", at, 0.6)
             if not b.gone then
                 town.hurt(b, w.how.damage * g.might * (if town.B[b.kind].tiers then 1 else 0.4), at)

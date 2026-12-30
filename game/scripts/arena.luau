@@ -190,7 +190,7 @@ local function away(list, id)
     combat.forget(id)
     local e = game.entity(id)
     if e then
-        game.effect("poof", e.pos)
+        flair.effect("poof", e.pos)
         game.remove(id)
     end
 end
@@ -810,7 +810,7 @@ kit.on("death", function(id)
             pcall(game.play, body, "die")
             game.after(2.4, function()
                 if game.entity(body) then
-                    game.effect("poof", e.pos)
+                    flair.effect("poof", e.pos)
                     game.remove(body)
                 end
             end)

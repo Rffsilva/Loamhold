@@ -1,0 +1,8 @@
+flare lh_splash "somebody drops into water: a crown of water, drops and a ring that runs out"
+look real
+color main #8fa3ad
+color core #f5faff
+color edge #2f3f47
+at 0 spray count=12 area=0.3 within=rim dir=up spread=55 size=0.4>1:out stretch=0.8 life=0.5..0.8 cells=5 eaten=0.13>0.2>1
+at 0 spark count=50 area=0.2 dir=up spread=32 speed=3..6.5 rise=-9 life=0.5..0.9 size=0.022..0.04 stretch=2.4 color=core edge=main
+at 0 ring size=0.8>4:out width=0.16 face=ground life=0.9 fade=0.7>0
