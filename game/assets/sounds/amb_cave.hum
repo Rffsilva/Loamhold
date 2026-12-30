@@ -1,15 +1,7 @@
+// amb_cave: made from real recordings, see CREDITS.md
 meant deep cave air len=3-9
-gain -0.7
-voice v445
-  noise 1 color=brown lp=900
-  filter bp cut=320 res=0.35 env=0.6 a=2.5 d=3
-  amp 2 3 0.3 1.2
-  level -4.0
-voice v446
-  noise 1 color=pink
-  filter bp cut=850 res=0.3
-  amp 2.2 3 0.2 1.2
-  tremolo 0.4 0.4
-  level 0.0
-at 0.000 v445 x 5.6
-at 0.000 v446 x 5.6
+gain -5.6
+take t0 = sound-of-the-wind-425044@0.1+5.3: semi -3; filter lp cut=900; filter hp cut=60; fade 1.5 2; level -2
+take t1 = ambience-1@0.0+4.5: level -3; fade 1 1.5
+at 0 t0 x
+at 0.8 t1 x

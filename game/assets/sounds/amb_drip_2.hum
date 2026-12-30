@@ -1,12 +1,5 @@
+// amb_drip_2: made from real recordings, see CREDITS.md
 meant a drop falls and rings in a cave len=0.05-2.5
-gain 4.2
-voice v438
-  osc sine
-  osc sine oct=1 level=0.15
-  osc pink level=0.08 decay=0.02
-  pitch slide=7
-  amp 0.002 0.16 0 0.12
-  delay 0.21 0.4 0.4
-  level 0.0
-at 0.000 v438 D6 0.18 0.9
-at 0.500 v438 A5 0.18 0.6
+gain -0.6
+take t0 = water-drop-03@0.0+0.4: fade 0.002 0.080; onset; semi 2; reverb 0.5 0.9; delay 0.3 0.2 0.25; drive 0.5
+at 0 t0 x

@@ -1,21 +1,7 @@
+// zap_shot: made from real recordings, see CREDITS.md
 meant staff bolt len=0.15-0.7
-gain 9.0
-voice v309
-  osc tri
-  osc pink level=0.25
-  filter lp cut=4500
-  pitch slide=-9
-  amp 0.005 0.18 0.3 0.06
-  level -6.0
-voice v310
-  osc pink lp=5200
-  filter bp cut=1500 res=0.35 env=1 a=0.056 d=0.224
-  amp 0.056 0.224 0 0.08
-  level 3.0
-voice v311
-  noise 1 lp=3410 hp=1500
-  amp 0.004 0.095 0 0.048
-  level -6.0
-at 0.000 v309 E5 0.180
-at 0.000 v310 x 0.280
-at 0.000 v311 x 0.095 1
+gain -2.4
+take t0 = electricspark@0.02+0.3: filter hp cut=300; semi 2; fade 0.002 0.12; drive 0.5
+take t1 = woosh-2@0.0+0.3: fade 0.002 0.080; level -3; semi 2; drive 0.5
+at 0 t0 x
+at 0 t1 x

@@ -1,13 +1,7 @@
+// shade_voice: made from real recordings, see CREDITS.md
 meant a hollow voice, almost a person's, before a blow
-gain 7
-reverb 0.2
-voice a
-  osc saw
-  noise 0.45 color=pink
-  filter bp cut=760 res=0.4
-  filter hp cut=300
-  pitch slide=5 vib=5/0.5
-  amp 0.08 0.3 0.5 0.25
-  tremolo 9 0.4
-  drive 0.25
-at 0 a E2 0.6
+gain -7.8
+take t0 = shade8@0.08: semi -3; delay 0.12 0.3 0.2; fade 0.015 0.05
+take t1 = four-voices-whispering-3-wecho-193816@0.08: level -8; semi -4; fade 0.015 0.05
+at 0 t0 x
+at 0.1 t1 x

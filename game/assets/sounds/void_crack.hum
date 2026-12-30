@@ -1,14 +1,9 @@
+// void_crack: made from real recordings, see CREDITS.md
 meant a blow on glass that hums, the gate splinters
-gain 6
-reverb 0.25
-voice b
-  noise 1 color=white lp=6500 hp=900
-  amp 0.002 0.12 0.05 0.15
-  level -6
-voice c
-  osc sine
-  pitch slide=-5
-  amp 0.002 0.25 0.05 0.2
-at 0 b x 0.2
-at 0 c D5 0.3
-at 0.01 c G#5 0.25
+gain -0.8
+take t0 = glass-breaking-2: fade 0.002 0.080; onset; semi -5
+take t1 = impactbell-heavy-001@0.0+1.7: fade 0.002 0.080; onset; semi -5; level -2
+take t2 = ledasluzta4@0.0+1.0: fade 0.002 0.080; level -7; semi -4
+at 0 t0 x
+at 0 t1 x
+at 0.12 t2 x

@@ -1,27 +1,631 @@
-// music_compose: exact settings
+// music_fight: the old tune on real guitars, see CREDITS.md
 meant exact settings
-tempo 116
-key D harmonic_minor
+gain -2.0
+reverb 0.14
 loop
-reverb 0.12
-gain -4.9
-
-voice melody = flute
-voice chords = strings
-voice low = bass
-voice kick = kick
-voice snare = snare
-voice hat = hat
-
-melody vol=-2: | D5! G5? - G5? G5 D5? G5 D5? | E5! G5? G5? G5? G5 E5? G5 E5? | D5! G5? - G5? G5 D5? G5 D5? | A5! C#6? - C#6? E6 A5? E6 A5? |
-  | D5! G5? - G5? G5 D5? G5 D5? | E5! G5? G5? G5? G5 E5? G5 E5? | D5! G5? - G5? G5 D5? G5 D5? | A5! C#6? - C#6? C#6 A5? E6 D5? |
-chords vol=-8: | [D3 F3 A3] | [E3 G3 Bb3] | [D3 F3 A3] | [A3 C#4 E4] |
-  | [D3 F3 A3] | [E3 G3 Bb3] | [D3 F3 A3] | [A3 C#4 E4] |
-low vol=-4: | D2! . D2? . D2 . D2? . | E2! . E2? . E2 . E2? . | D2! . D2? . D2 . D2? . | A2! . A2? . A2 . A2? . |
-  | D2! . D2? . D2 . D2? . | E2! . E2? . E2 . E2? . | D2! . D2? . D2 . D2? . | A2! . A2? . A2 . A2? . |
-kick: | x . . . x . . . | x . . . x . . . | x . . . x . . . | x . . . x . . . |
-  | x . . . x . . . | x . . . x . . . | x . . . x . . . | x . . . x . . . |
-snare vol=-2: | . . . . . . x . | . . . . . . x . | . . . . . . x . | . . . . . . x x? |
-  | . . . . . . x . | . . . . . . x . | . . . . . . x . | . . . . . . x x? |
-hat vol=-4: | x x x x x x x x | x x x x x x x x | x x x x x x x x | x x x x x x x x |
-  | x x? x x? x x? x x? x x? x x? x x? x x? | x x? x x? x x? x x? x x? x x? x x? x x? | x x? x x? x x? x x? x x? x x? x x? x x? | x x? x x? x x? x x? x x? x x? x x? x x? |
+length 33.1034
+take n0 = insbasselectric-stringa-pick-d2-01@0+0.38: onset; fade 0.001 0.13; level -6
+take n1 = insbasselectric-stringa-pick-d2-01@0+0.38: onset; fade 0.001 0.13; level -9.6
+take n2 = insbasselectric-stringa-pick-d2-01@0+0.38: onset; fade 0.001 0.13; level -7.8
+take n3 = insbasselectric-stringa-pick-e2-01@0+0.38: onset; fade 0.001 0.13; level -6
+take n4 = insbasselectric-stringa-pick-e2-01@0+0.38: onset; fade 0.001 0.13; level -9.6
+take n5 = insbasselectric-stringa-pick-e2-01@0+0.38: onset; fade 0.001 0.13; level -7.8
+take n6 = insbasselectric-stringa-pick-a2-01@0+0.38: onset; fade 0.001 0.13; level -6
+take n7 = insbasselectric-stringa-pick-a2-01@0+0.38: onset; fade 0.001 0.13; level -9.6
+take n8 = insbasselectric-stringa-pick-a2-01@0+0.38: onset; fade 0.001 0.13; level -7.8
+take n9 = insguitarsteel-stringa-vel03-d3-01@0+0.83: onset; fade 0.001 0.29; level -15
+take n10 = insguitarsteel-stringa-vel03-f3-01@0+0.83: onset; fade 0.001 0.29; level -15
+take n11 = insguitarsteel-stringa-vel03-a3-01@0+0.83: onset; fade 0.001 0.29; level -15
+take n12 = insguitarsteel-stringa-vel03-d4-01@0+0.83: onset; fade 0.001 0.29; level -15
+take n13 = insguitarsteel-stringa-vel03-d3-01@0+0.83: onset; fade 0.001 0.29; level -17
+take n14 = insguitarsteel-stringa-vel03-f3-01@0+0.83: onset; fade 0.001 0.29; level -17
+take n15 = insguitarsteel-stringa-vel03-a3-01@0+0.83: onset; fade 0.001 0.29; level -17
+take n16 = insguitarsteel-stringa-vel03-d4-01@0+0.83: onset; fade 0.001 0.29; level -17
+take n17 = insguitarsteel-stringa-vel03-d3-01@0+0.57: onset; fade 0.001 0.20; level -17
+take n18 = insguitarsteel-stringa-vel03-f3-01@0+0.57: onset; fade 0.001 0.20; level -17
+take n19 = insguitarsteel-stringa-vel03-a3-01@0+0.57: onset; fade 0.001 0.20; level -17
+take n20 = insguitarsteel-stringa-vel03-d4-01@0+0.57: onset; fade 0.001 0.20; level -17
+take n21 = insguitarsteel-stringa-vel03-e3-01@0+0.83: onset; fade 0.001 0.29; level -15
+take n22 = insguitarsteel-stringa-vel03-g3-01@0+0.83: onset; fade 0.001 0.29; level -15
+take n23 = insguitarsteel-stringa-vel03-as3-01@0+0.83: onset; fade 0.001 0.29; level -15
+take n24 = insguitarsteel-stringa-vel03-e4-01@0+0.83: onset; fade 0.001 0.29; level -15
+take n25 = insguitarsteel-stringa-vel03-e3-01@0+0.83: onset; fade 0.001 0.29; level -17
+take n26 = insguitarsteel-stringa-vel03-g3-01@0+0.83: onset; fade 0.001 0.29; level -17
+take n27 = insguitarsteel-stringa-vel03-as3-01@0+0.83: onset; fade 0.001 0.29; level -17
+take n28 = insguitarsteel-stringa-vel03-e4-01@0+0.83: onset; fade 0.001 0.29; level -17
+take n29 = insguitarsteel-stringa-vel03-e3-01@0+0.57: onset; fade 0.001 0.20; level -17
+take n30 = insguitarsteel-stringa-vel03-g3-01@0+0.57: onset; fade 0.001 0.20; level -17
+take n31 = insguitarsteel-stringa-vel03-as3-01@0+0.57: onset; fade 0.001 0.20; level -17
+take n32 = insguitarsteel-stringa-vel03-e4-01@0+0.57: onset; fade 0.001 0.20; level -17
+take n33 = insguitarsteel-stringa-vel03-cs4-01@0+0.83: onset; fade 0.001 0.29; level -15
+take n34 = insguitarsteel-stringb-vel03-a4-01@0+0.83: onset; fade 0.001 0.29; level -15
+take n35 = insguitarsteel-stringa-vel03-cs4-01@0+0.83: onset; fade 0.001 0.29; level -17
+take n36 = insguitarsteel-stringb-vel03-a4-01@0+0.83: onset; fade 0.001 0.29; level -17
+take n37 = insguitarsteel-stringa-vel03-cs4-01@0+0.57: onset; fade 0.001 0.20; level -17
+take n38 = insguitarsteel-stringb-vel03-a4-01@0+0.57: onset; fade 0.001 0.20; level -17
+take n39 = insguitarsteel-stringa-vel03-d4-01@0+0.76: onset; fade 0.001 0.27; level -7
+take n40 = insguitarsteel-stringb-vel03-g4-01@0+1.02: onset; fade 0.001 0.36; level -10.6
+take n41 = insguitarsteel-stringb-vel03-g4-01@0+0.76: onset; fade 0.001 0.27; level -10.6
+take n42 = insguitarsteel-stringb-vel03-g4-01@0+0.76: onset; fade 0.001 0.27; level -8.8
+take n43 = insguitarsteel-stringa-vel03-d4-01@0+0.76: onset; fade 0.001 0.27; level -10.6
+take n44 = insguitarsteel-stringa-vel03-e4-01@0+0.76: onset; fade 0.001 0.27; level -7
+take n45 = insguitarsteel-stringa-vel03-e4-01@0+0.76: onset; fade 0.001 0.27; level -10.6
+take n46 = insguitarsteel-stringb-vel03-a4-01@0+0.76: onset; fade 0.001 0.27; level -7
+take n47 = insguitarsteel-stringb-vel03-cs5-01@0+1.02: onset; fade 0.001 0.36; level -10.6
+take n48 = insguitarsteel-stringb-vel03-cs5-01@0+0.76: onset; fade 0.001 0.27; level -10.6
+take n49 = insguitarsteel-stringb-vel03-e5-01@0+0.76: onset; fade 0.001 0.27; level -8.8
+take n50 = insguitarsteel-stringb-vel03-a4-01@0+0.76: onset; fade 0.001 0.27; level -10.6
+take n51 = insguitarsteel-stringb-vel03-cs5-01@0+0.76: onset; fade 0.001 0.27; level -8.8
+take n52 = impactsoft-heavy-000: onset; fade 0.001 0.05; level -5; semi -4; filter lp cut=1500
+take n53 = impactsoft-heavy-001: onset; fade 0.001 0.05; level -5; semi -4; filter lp cut=1500
+take n54 = barrelhits-178838-e2@0+0.35: onset; fade 0.001 0.12; level -9; semi -2
+take n55 = maraca-hit-1-204649: onset; fade 0.001 0.05; level -17; filter hp cut=1500
+take n56 = maraca-hit-1-204649: onset; fade 0.001 0.05; level -20; filter hp cut=1500
+take n57 = impactsoft-heavy-002: onset; fade 0.001 0.05; level -5; semi -4; filter lp cut=1500
+take n58 = impactsoft-heavy-003: onset; fade 0.001 0.05; level -5; semi -4; filter lp cut=1500
+take n59 = barrelhits-178838-e2@0+0.3: onset; fade 0.001 0.10; level -13; semi 1
+take n60 = insguitarsteel-stringb-vel03-d5-01@0+0.76: onset; fade 0.001 0.27; level -7
+take n61 = insguitarsteel-stringb-vel03-g5-01@0+1.02: onset; fade 0.001 0.36; level -10.6
+take n62 = insguitarsteel-stringb-vel03-g5-01@0+0.76: onset; fade 0.001 0.27; level -10.6
+take n63 = insguitarsteel-stringb-vel03-g5-01@0+0.76: onset; fade 0.001 0.27; level -8.8
+take n64 = insguitarsteel-stringb-vel03-d5-01@0+0.76: onset; fade 0.001 0.27; level -10.6
+take n65 = insguitarsteel-stringb-vel03-e5-01@0+0.76: onset; fade 0.001 0.27; level -7
+take n66 = insguitarsteel-stringb-vel03-e5-01@0+0.76: onset; fade 0.001 0.27; level -10.6
+take n67 = insguitarsteel-stringhighe-vel03-a5-01@0+0.76: onset; fade 0.001 0.27; level -7
+take n68 = insguitarsteel-stringhighe-vel03-c6-01@0+1.02: onset; fade 0.001 0.36; level -10.6; semi 1
+take n69 = insguitarsteel-stringhighe-vel03-c6-01@0+0.76: onset; fade 0.001 0.27; level -10.6; semi 1
+take n70 = insguitarsteel-stringhighe-vel03-c6-01@0+0.76: onset; fade 0.001 0.27; level -8.8; semi 4
+take n71 = insguitarsteel-stringhighe-vel03-a5-01@0+0.76: onset; fade 0.001 0.27; level -10.6
+take n72 = insguitarsteel-stringhighe-vel03-c6-01@0+0.76: onset; fade 0.001 0.27; level -8.8; semi 1
+at 0.0000 n0 x
+at 0.0000 n39 x
+at 0.0000 n52 x
+at 0.0000 n55 x
+at 0.0000 n9 x
+at 0.0103 n10 x
+at 0.0207 n11 x
+at 0.0310 n12 x
+at 0.2586 n40 x
+at 0.2586 n56 x
+at 0.5172 n1 x
+at 0.5172 n55 x
+at 0.7759 n13 x
+at 0.7759 n41 x
+at 0.7759 n56 x
+at 0.7862 n14 x
+at 0.7966 n15 x
+at 0.8069 n16 x
+at 1.0345 n2 x
+at 1.0345 n42 x
+at 1.0345 n53 x
+at 1.0345 n55 x
+at 1.2931 n43 x
+at 1.2931 n56 x
+at 1.5517 n1 x
+at 1.5517 n17 x
+at 1.5517 n42 x
+at 1.5517 n54 x
+at 1.5517 n55 x
+at 1.5621 n18 x
+at 1.5724 n19 x
+at 1.5828 n20 x
+at 1.8103 n43 x
+at 1.8103 n56 x
+at 2.0690 n21 x
+at 2.0690 n3 x
+at 2.0690 n44 x
+at 2.0690 n53 x
+at 2.0690 n55 x
+at 2.0793 n22 x
+at 2.0897 n23 x
+at 2.1000 n24 x
+at 2.3276 n41 x
+at 2.3276 n56 x
+at 2.5862 n4 x
+at 2.5862 n41 x
+at 2.5862 n55 x
+at 2.8448 n25 x
+at 2.8448 n41 x
+at 2.8448 n56 x
+at 2.8552 n26 x
+at 2.8655 n27 x
+at 2.8759 n28 x
+at 3.1034 n42 x
+at 3.1034 n5 x
+at 3.1034 n55 x
+at 3.1034 n57 x
+at 3.3621 n45 x
+at 3.3621 n56 x
+at 3.6207 n29 x
+at 3.6207 n4 x
+at 3.6207 n42 x
+at 3.6207 n54 x
+at 3.6207 n55 x
+at 3.6310 n30 x
+at 3.6414 n31 x
+at 3.6517 n32 x
+at 3.8793 n45 x
+at 3.8793 n56 x
+at 4.1379 n0 x
+at 4.1379 n39 x
+at 4.1379 n55 x
+at 4.1379 n57 x
+at 4.1379 n9 x
+at 4.1483 n10 x
+at 4.1586 n11 x
+at 4.1690 n12 x
+at 4.3966 n40 x
+at 4.3966 n56 x
+at 4.6552 n1 x
+at 4.6552 n55 x
+at 4.9138 n13 x
+at 4.9138 n41 x
+at 4.9138 n56 x
+at 4.9241 n14 x
+at 4.9345 n15 x
+at 4.9448 n16 x
+at 5.1724 n2 x
+at 5.1724 n42 x
+at 5.1724 n55 x
+at 5.1724 n58 x
+at 5.4310 n43 x
+at 5.4310 n56 x
+at 5.6897 n1 x
+at 5.6897 n17 x
+at 5.6897 n42 x
+at 5.6897 n54 x
+at 5.6897 n55 x
+at 5.7000 n18 x
+at 5.7103 n19 x
+at 5.7207 n20 x
+at 5.9483 n43 x
+at 5.9483 n56 x
+at 6.2069 n11 x
+at 6.2069 n46 x
+at 6.2069 n55 x
+at 6.2069 n58 x
+at 6.2069 n6 x
+at 6.2172 n33 x
+at 6.2276 n24 x
+at 6.2379 n34 x
+at 6.4655 n47 x
+at 6.4655 n56 x
+at 6.7241 n55 x
+at 6.7241 n7 x
+at 6.9828 n15 x
+at 6.9828 n48 x
+at 6.9828 n56 x
+at 6.9931 n35 x
+at 7.0034 n28 x
+at 7.0138 n36 x
+at 7.2414 n49 x
+at 7.2414 n52 x
+at 7.2414 n55 x
+at 7.2414 n8 x
+at 7.5000 n50 x
+at 7.5000 n56 x
+at 7.7586 n19 x
+at 7.7586 n49 x
+at 7.7586 n54 x
+at 7.7586 n55 x
+at 7.7586 n7 x
+at 7.7690 n37 x
+at 7.7793 n32 x
+at 7.7897 n38 x
+at 8.0172 n50 x
+at 8.0172 n56 x
+at 8.0172 n59 x
+at 8.2759 n0 x
+at 8.2759 n39 x
+at 8.2759 n52 x
+at 8.2759 n55 x
+at 8.2759 n9 x
+at 8.2862 n10 x
+at 8.2966 n11 x
+at 8.3069 n12 x
+at 8.5345 n40 x
+at 8.5345 n56 x
+at 8.7931 n1 x
+at 8.7931 n55 x
+at 9.0517 n13 x
+at 9.0517 n41 x
+at 9.0517 n56 x
+at 9.0621 n14 x
+at 9.0724 n15 x
+at 9.0828 n16 x
+at 9.3103 n2 x
+at 9.3103 n42 x
+at 9.3103 n53 x
+at 9.3103 n55 x
+at 9.5690 n43 x
+at 9.5690 n56 x
+at 9.8276 n1 x
+at 9.8276 n17 x
+at 9.8276 n42 x
+at 9.8276 n54 x
+at 9.8276 n55 x
+at 9.8379 n18 x
+at 9.8483 n19 x
+at 9.8586 n20 x
+at 10.0862 n43 x
+at 10.0862 n56 x
+at 10.3448 n21 x
+at 10.3448 n3 x
+at 10.3448 n44 x
+at 10.3448 n53 x
+at 10.3448 n55 x
+at 10.3552 n22 x
+at 10.3655 n23 x
+at 10.3759 n24 x
+at 10.6034 n41 x
+at 10.6034 n56 x
+at 10.8621 n4 x
+at 10.8621 n41 x
+at 10.8621 n55 x
+at 11.1207 n25 x
+at 11.1207 n41 x
+at 11.1207 n56 x
+at 11.1310 n26 x
+at 11.1414 n27 x
+at 11.1517 n28 x
+at 11.3793 n42 x
+at 11.3793 n5 x
+at 11.3793 n55 x
+at 11.3793 n57 x
+at 11.6379 n45 x
+at 11.6379 n56 x
+at 11.8966 n29 x
+at 11.8966 n4 x
+at 11.8966 n42 x
+at 11.8966 n54 x
+at 11.8966 n55 x
+at 11.9069 n30 x
+at 11.9172 n31 x
+at 11.9276 n32 x
+at 12.1552 n45 x
+at 12.1552 n56 x
+at 12.4138 n0 x
+at 12.4138 n39 x
+at 12.4138 n55 x
+at 12.4138 n57 x
+at 12.4138 n9 x
+at 12.4241 n10 x
+at 12.4345 n11 x
+at 12.4448 n12 x
+at 12.6724 n40 x
+at 12.6724 n56 x
+at 12.9310 n1 x
+at 12.9310 n55 x
+at 13.1897 n13 x
+at 13.1897 n41 x
+at 13.1897 n56 x
+at 13.2000 n14 x
+at 13.2103 n15 x
+at 13.2207 n16 x
+at 13.4483 n2 x
+at 13.4483 n42 x
+at 13.4483 n55 x
+at 13.4483 n58 x
+at 13.7069 n43 x
+at 13.7069 n56 x
+at 13.9655 n1 x
+at 13.9655 n17 x
+at 13.9655 n42 x
+at 13.9655 n54 x
+at 13.9655 n55 x
+at 13.9759 n18 x
+at 13.9862 n19 x
+at 13.9966 n20 x
+at 14.2241 n43 x
+at 14.2241 n56 x
+at 14.4828 n11 x
+at 14.4828 n46 x
+at 14.4828 n55 x
+at 14.4828 n58 x
+at 14.4828 n6 x
+at 14.4931 n33 x
+at 14.5034 n24 x
+at 14.5138 n34 x
+at 14.7414 n47 x
+at 14.7414 n56 x
+at 15.0000 n55 x
+at 15.0000 n7 x
+at 15.2586 n15 x
+at 15.2586 n48 x
+at 15.2586 n56 x
+at 15.2690 n35 x
+at 15.2793 n28 x
+at 15.2897 n36 x
+at 15.5172 n51 x
+at 15.5172 n52 x
+at 15.5172 n55 x
+at 15.5172 n8 x
+at 15.7759 n50 x
+at 15.7759 n56 x
+at 16.0345 n19 x
+at 16.0345 n49 x
+at 16.0345 n54 x
+at 16.0345 n55 x
+at 16.0345 n7 x
+at 16.0448 n37 x
+at 16.0552 n32 x
+at 16.0655 n38 x
+at 16.2931 n43 x
+at 16.2931 n56 x
+at 16.2931 n59 x
+at 16.5517 n0 x
+at 16.5517 n52 x
+at 16.5517 n55 x
+at 16.5517 n60 x
+at 16.5517 n9 x
+at 16.5621 n10 x
+at 16.5724 n11 x
+at 16.5828 n12 x
+at 16.8103 n56 x
+at 16.8103 n61 x
+at 17.0690 n1 x
+at 17.0690 n55 x
+at 17.3276 n13 x
+at 17.3276 n56 x
+at 17.3276 n62 x
+at 17.3379 n14 x
+at 17.3483 n15 x
+at 17.3586 n16 x
+at 17.5862 n2 x
+at 17.5862 n53 x
+at 17.5862 n55 x
+at 17.5862 n63 x
+at 17.8448 n56 x
+at 17.8448 n64 x
+at 18.1034 n1 x
+at 18.1034 n17 x
+at 18.1034 n54 x
+at 18.1034 n55 x
+at 18.1034 n63 x
+at 18.1138 n18 x
+at 18.1241 n19 x
+at 18.1345 n20 x
+at 18.3621 n56 x
+at 18.3621 n64 x
+at 18.6207 n21 x
+at 18.6207 n3 x
+at 18.6207 n53 x
+at 18.6207 n55 x
+at 18.6207 n65 x
+at 18.6310 n22 x
+at 18.6414 n23 x
+at 18.6517 n24 x
+at 18.8793 n56 x
+at 18.8793 n62 x
+at 19.1379 n4 x
+at 19.1379 n55 x
+at 19.1379 n62 x
+at 19.3966 n25 x
+at 19.3966 n56 x
+at 19.3966 n62 x
+at 19.4069 n26 x
+at 19.4172 n27 x
+at 19.4276 n28 x
+at 19.6552 n5 x
+at 19.6552 n55 x
+at 19.6552 n57 x
+at 19.6552 n63 x
+at 19.9138 n56 x
+at 19.9138 n66 x
+at 20.1724 n29 x
+at 20.1724 n4 x
+at 20.1724 n54 x
+at 20.1724 n55 x
+at 20.1724 n63 x
+at 20.1828 n30 x
+at 20.1931 n31 x
+at 20.2034 n32 x
+at 20.4310 n56 x
+at 20.4310 n66 x
+at 20.6897 n0 x
+at 20.6897 n55 x
+at 20.6897 n57 x
+at 20.6897 n60 x
+at 20.6897 n9 x
+at 20.7000 n10 x
+at 20.7103 n11 x
+at 20.7207 n12 x
+at 20.9483 n56 x
+at 20.9483 n61 x
+at 21.2069 n1 x
+at 21.2069 n55 x
+at 21.4655 n13 x
+at 21.4655 n56 x
+at 21.4655 n62 x
+at 21.4759 n14 x
+at 21.4862 n15 x
+at 21.4966 n16 x
+at 21.7241 n2 x
+at 21.7241 n55 x
+at 21.7241 n58 x
+at 21.7241 n63 x
+at 21.9828 n56 x
+at 21.9828 n64 x
+at 22.2414 n1 x
+at 22.2414 n17 x
+at 22.2414 n54 x
+at 22.2414 n55 x
+at 22.2414 n63 x
+at 22.2517 n18 x
+at 22.2621 n19 x
+at 22.2724 n20 x
+at 22.5000 n56 x
+at 22.5000 n64 x
+at 22.7586 n11 x
+at 22.7586 n55 x
+at 22.7586 n58 x
+at 22.7586 n6 x
+at 22.7586 n67 x
+at 22.7690 n33 x
+at 22.7793 n24 x
+at 22.7897 n34 x
+at 23.0172 n56 x
+at 23.0172 n68 x
+at 23.2759 n55 x
+at 23.2759 n7 x
+at 23.5345 n15 x
+at 23.5345 n56 x
+at 23.5345 n69 x
+at 23.5448 n35 x
+at 23.5552 n28 x
+at 23.5655 n36 x
+at 23.7931 n52 x
+at 23.7931 n55 x
+at 23.7931 n70 x
+at 23.7931 n8 x
+at 24.0517 n56 x
+at 24.0517 n71 x
+at 24.3103 n19 x
+at 24.3103 n54 x
+at 24.3103 n55 x
+at 24.3103 n7 x
+at 24.3103 n70 x
+at 24.3207 n37 x
+at 24.3310 n32 x
+at 24.3414 n38 x
+at 24.5690 n56 x
+at 24.5690 n59 x
+at 24.5690 n71 x
+at 24.8276 n0 x
+at 24.8276 n52 x
+at 24.8276 n55 x
+at 24.8276 n60 x
+at 24.8276 n9 x
+at 24.8379 n10 x
+at 24.8483 n11 x
+at 24.8586 n12 x
+at 25.0862 n56 x
+at 25.0862 n61 x
+at 25.3448 n1 x
+at 25.3448 n55 x
+at 25.6034 n13 x
+at 25.6034 n56 x
+at 25.6034 n62 x
+at 25.6138 n14 x
+at 25.6241 n15 x
+at 25.6345 n16 x
+at 25.8621 n2 x
+at 25.8621 n53 x
+at 25.8621 n55 x
+at 25.8621 n63 x
+at 26.1207 n56 x
+at 26.1207 n64 x
+at 26.3793 n1 x
+at 26.3793 n17 x
+at 26.3793 n54 x
+at 26.3793 n55 x
+at 26.3793 n63 x
+at 26.3897 n18 x
+at 26.4000 n19 x
+at 26.4103 n20 x
+at 26.6379 n56 x
+at 26.6379 n64 x
+at 26.8966 n21 x
+at 26.8966 n3 x
+at 26.8966 n53 x
+at 26.8966 n55 x
+at 26.8966 n65 x
+at 26.9069 n22 x
+at 26.9172 n23 x
+at 26.9276 n24 x
+at 27.1552 n56 x
+at 27.1552 n62 x
+at 27.4138 n4 x
+at 27.4138 n55 x
+at 27.4138 n62 x
+at 27.6724 n25 x
+at 27.6724 n56 x
+at 27.6724 n62 x
+at 27.6828 n26 x
+at 27.6931 n27 x
+at 27.7034 n28 x
+at 27.9310 n5 x
+at 27.9310 n55 x
+at 27.9310 n57 x
+at 27.9310 n63 x
+at 28.1897 n56 x
+at 28.1897 n66 x
+at 28.4483 n29 x
+at 28.4483 n4 x
+at 28.4483 n54 x
+at 28.4483 n55 x
+at 28.4483 n63 x
+at 28.4586 n30 x
+at 28.4690 n31 x
+at 28.4793 n32 x
+at 28.7069 n56 x
+at 28.7069 n66 x
+at 28.9655 n0 x
+at 28.9655 n55 x
+at 28.9655 n57 x
+at 28.9655 n60 x
+at 28.9655 n9 x
+at 28.9759 n10 x
+at 28.9862 n11 x
+at 28.9966 n12 x
+at 29.2241 n56 x
+at 29.2241 n61 x
+at 29.4828 n1 x
+at 29.4828 n55 x
+at 29.7414 n13 x
+at 29.7414 n56 x
+at 29.7414 n62 x
+at 29.7517 n14 x
+at 29.7621 n15 x
+at 29.7724 n16 x
+at 30.0000 n2 x
+at 30.0000 n55 x
+at 30.0000 n58 x
+at 30.0000 n63 x
+at 30.2586 n56 x
+at 30.2586 n64 x
+at 30.5172 n1 x
+at 30.5172 n17 x
+at 30.5172 n54 x
+at 30.5172 n55 x
+at 30.5172 n63 x
+at 30.5276 n18 x
+at 30.5379 n19 x
+at 30.5483 n20 x
+at 30.7759 n56 x
+at 30.7759 n64 x
+at 31.0345 n11 x
+at 31.0345 n55 x
+at 31.0345 n58 x
+at 31.0345 n6 x
+at 31.0345 n67 x
+at 31.0448 n33 x
+at 31.0552 n24 x
+at 31.0655 n34 x
+at 31.2931 n56 x
+at 31.2931 n68 x
+at 31.5517 n55 x
+at 31.5517 n7 x
+at 31.8103 n15 x
+at 31.8103 n56 x
+at 31.8103 n69 x
+at 31.8207 n35 x
+at 31.8310 n28 x
+at 31.8414 n36 x
+at 32.0690 n52 x
+at 32.0690 n55 x
+at 32.0690 n72 x
+at 32.0690 n8 x
+at 32.3276 n56 x
+at 32.3276 n71 x
+at 32.5862 n19 x
+at 32.5862 n54 x
+at 32.5862 n55 x
+at 32.5862 n7 x
+at 32.5862 n70 x
+at 32.5966 n37 x
+at 32.6069 n32 x
+at 32.6172 n38 x
+at 32.8448 n56 x
+at 32.8448 n59 x
+at 32.8448 n64 x

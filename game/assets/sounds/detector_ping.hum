@@ -1,15 +1,5 @@
+// detector_ping: made from real recordings, see CREDITS.md
 meant a soft bell that echoes len=0.6-2.6
-gain 0.8
-voice v1
-  osc sine fm=1:0.6 fmdecay=0.4 hp=200
-  osc sine semi=12 cents=6 level=0.25
-  amp 0.004 1.4 0 0.5
-  reverb 0.3 0.7
-  level 0.0
-voice v2
-  osc sine hp=300
-  amp 0.02 1.1 0 0.4
-  reverb 0.35 0.7
-  level -5.0
-at 0.000 v1 D5 1.10
-at 0.280 v2 A5 0.90
+gain -3.3
+take t0 = bell-ding3@0.0+1.8: onset; semi 5; delay 0.32 0.35 0.35; fade 0.002 0.4
+at 0 t0 x
