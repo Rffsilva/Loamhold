@@ -598,7 +598,7 @@ local function prey_of(w, e, far)
     end
     for _, q in kit.players() do
         local d = kit.dist(q.pos, e.pos)
-        if d < best and not health.is_dead(q.id) and not game.prop(q.id, "hidden") then
+        if d < best and not health.is_dead(q.id) and not combat.hidden(q.id) then
             best, prey = d, game.entity(q.id)
         end
     end
