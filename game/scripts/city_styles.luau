@@ -953,87 +953,219 @@ function M.sunspire(c, breathe)
     lamps(c, 3)
 end
 
----------------------------------------------------------------- Frostport: concrete and glass
+---------------------------------------------------------------- Frostport: longhouses round a frozen harbour
+
+-- A longhouse along x: low walls, a high roof under snow, a door at each end, a fire down the middle.
+local function longhouse(c, x0, z0, w, d, tall, seed)
+    local x1, z1, half = x0 + w, z0 + d, d // 2
+    c:put(x0, 0, z0, x1, tall, z1, WALL)
+    c:put(x0 + 1, 0, z0 + 1, x1 - 1, tall, z1 - 1, AIR)
+    for a = x0, x1 - 1, 4 do
+        c:put(a, 0, z0, a + 1, tall, z0 + 1, FRAME)
+        c:put(a, 0, z1 - 1, a + 1, tall, z1, FRAME)
+    end
+    gable(c, x0, z0 - 1, x1, z1 + 1, tall, ROOF, WALL)
+    for i = 0, half do -- what lies on it, not everywhere
+        local a, b = x0 + math.floor(hash(seed, i, 1) * 4), x1 - math.floor(hash(seed, i, 2) * 4)
+        if i % 3 ~= 1 then
+            c:put(a, tall + i + 1, z0 - 1 + i, b, tall + i + 2, z0 + i, 10)
+            c:put(a, tall + i + 1, z1 - i, b, tall + i + 2, z1 + 1 - i, 10)
+        end
+    end
+    local mz = z0 + half
+    for _, e in { x0, x1 - 1 } do -- the crossed beams over each door
+        local wide = if tall > 5 then 2 else 1
+        c:put(e, 0, mz - wide, e + 1, 2 + wide, mz + wide, AIR)
+        c:put(e, 2 + wide, mz - wide - 1, e + 1, 3 + wide, mz + wide + 1, FRAME)
+        c:put(e, tall + half + 1, mz - 1, e + 1, tall + half + 2, mz + 1, FRAME)
+        c:put(e, tall + half + 2, mz - 2, e + 1, tall + half + 3, mz - 1, FRAME)
+        c:put(e, tall + half + 2, mz + 1, e + 1, tall + half + 3, mz + 2, FRAME)
+    end
+    c:put(x0 + 3, tall - 1, z0 + 1, x0 + 4, tall, z1 - 1, FRAME)
+    c:put(x1 - 4, tall - 1, z0 + 1, x1 - 3, tall, z1 - 1, FRAME)
+    c:put(x0 + 5, 0, mz, x1 - 5, 1, mz + 1, STONE)
+    if hash(seed, 7, 7) < 0.5 then
+        c:put(x0 + w // 2, 1, mz, x0 + w // 2 + 1, 2, mz + 1, LIGHT)
+    end
+    c:put(x0 + 3, 0, z0 + 1, x1 - 3, 1, z0 + 2, FLOOR) -- benches
+    return tall + half + 2
+end
+
+-- A longship in the ice, along x: bow and stern drawn up high, shields along the side, its sail hanging.
+local function longship(c, x, z, long, sail)
+    c:put(x + 2, 0, z + 1, x + long - 2, 1, z + 4, WALL)
+    c:put(x + 1, 1, z, x + long - 1, 2, z + 5, WALL)
+    c:put(x + 2, 1, z + 1, x + long - 2, 2, z + 4, AIR)
+    for a = 3, long - 4, 2 do
+        c:put(x + a, 2, z, x + a + 1, 3, z + 1, if a % 4 == 3 then TRIM else CLOTH)
+        c:put(x + a, 2, z + 4, x + a + 1, 3, z + 5, if a % 4 == 3 then CLOTH else TRIM)
+    end
+    for _, e in { 0, long - 1 } do
+        c:put(x + e, 1, z + 2, x + e + 1, 6, z + 3, FRAME)
+    end
+    c:put(x - 1, 5, z + 2, x, 6, z + 3, TRIM)
+    c:put(x + long, 5, z + 2, x + long + 1, 6, z + 3, FRAME)
+    local m = x + long // 2
+    c:put(m, 1, z + 2, m + 1, 11, z + 3, FRAME)
+    if sail then
+        c:put(m, 9, z - 1, m + 1, 10, z + 6, FRAME)
+        for b = -1, 5 do
+            c:put(m, 5 + b % 2, z + b, m + 1, 9, z + b + 1, if b % 2 == 0 then CLOTH else 10)
+        end
+    end
+end
 
 function M.frostport(c, breathe)
     streets(c, c.street)
-    c:pave(47, 0, 49, S, "snow")
-    c:pave(0, 47, S, 49, "snow")
+    c:pave(74, 3, 93, 93, "su_ice")
     lots(function(x, z, i, k)
         local seed = i * 10 + k + 400
-        local mid = math.abs(i - 2.5) + math.abs(k - 2.5)
-        local f = math.floor(if mid < 1.5 then 8 + hash(seed, 1, 1) * 3 elseif mid < 2.5 then 5 + hash(seed, 1, 1) * 3 else 3 + hash(seed, 1, 1) * 2)
-        local x0, z0, w, d = x + 1, z + 1, 15, 15
-        local ruin = hash(seed, 2, 2) < 0.3 -- its top is torn open
-        for n = 0, f - 1 do
-            local y = n * 4
-            c:put(x0, y, z0, x0 + w, y + 3, z0 + d, if n == 0 then WALL else GLASS)
-            c:put(x0 + 1, y, z0 + 1, x0 + w - 1, y + 3, z0 + d - 1, AIR)
-            c:put(x0, y + 3, z0, x0 + w, y + 4, z0 + d, FLOOR)
-            for _, a in { 0, 4, 10, 14 } do
-                for _, e in { 0, 14 } do
-                    c:put(x0 + a, y, z0 + e, x0 + a + 1, y + 4, z0 + e + 1, FRAME)
-                    c:put(x0 + e, y, z0 + a, x0 + e + 1, y + 4, z0 + a + 1, FRAME)
+        if i == 4 then
+            -- the harbour
+            if k == 1 or k == 3 then
+                longship(c, x + 1, z + 2, 15, k == 3)
+                longship(c, x + 2, z + 11, 13, k == 1)
+            elseif k == 2 then -- a ship never finished: keel and ribs on the slip
+                c:put(x + 1, 0, z + 8, x + 16, 1, z + 9, FRAME)
+                for a = 2, 14, 2 do
+                    c:put(x + a, 0, z + 6, x + a + 1, 1, z + 11, FRAME)
+                    c:put(x + a, 1, z + 5, x + a + 1, 3, z + 6, WALL)
+                    c:put(x + a, 1, z + 11, x + a + 1, 3, z + 12, WALL)
                 end
-            end
-            -- the core: lifts, and steps round it
-            c:put(x0 + 6, y, z0 + 6, x0 + 9, y + 4, z0 + 9, WALL)
-            steps(c, x0 + 4, y, if n % 2 == 0 then z0 + 4 else z0 + 10, false, FLOOR)
-            for a = 1, 13 do
-                if n > 0 and hash(seed + n, a, 6) < 0.16 then
-                    local e = if a % 2 == 0 then 0 else 14
-                    if a ~= 4 and a ~= 10 then
-                        c:put(x0 + a, y, z0 + e, x0 + a + 1, y + 3, z0 + e + 1, AIR)
-                        c:put(x0 + 14 - e, y, z0 + a, x0 + 15 - e, y + 3, z0 + a + 1, AIR)
+                c:put(x + 1, 1, z + 8, x + 2, 5, z + 9, FRAME)
+                for n = 0, 2 do
+                    c:put(x + 3 + n * 4, 0, z + 1, x + 6 + n * 4, 2 - n % 2, z + 3, FLOOR)
+                    c:put(x + 3 + n * 4, 0, z + 14, x + 5 + n * 4, 1 + n % 2, z + 16, CLOTH)
+                end
+            else -- the boat house, and racks for the catch
+                c:building(x, z, x + 17, z + 9, longhouse(c, x, z + 1, 17, 7, 4, seed), "house")
+                for n = 0, 1 do
+                    for a = 1, 13, 4 do
+                        c:put(x + a, 0, z + 11 + n * 4, x + a + 1, 3, z + 12 + n * 4, FRAME)
+                    end
+                    c:put(x + 1, 3, z + 11 + n * 4, x + 14, 4, z + 12 + n * 4, FRAME)
+                    for a = 2, 12, 2 do
+                        c:put(x + a, 2, z + 11 + n * 4, x + a + 1, 3, z + 12 + n * 4, 10)
                     end
                 end
             end
-        end
-        c:put(x0 + 5, 0, z0, x0 + 10, 3, z0 + 1, AIR)
-        c:put(x0 + 5, 0, z0 + 14, x0 + 10, 3, z0 + 15, AIR)
-        c:put(x0 + 1, 1, z0, x0 + 4, 3, z0 + 1, GLASS)
-        c:put(x0 + 11, 1, z0, x0 + 14, 3, z0 + 1, GLASS)
-        local top = f * 4
-        if ruin then
-            for a = 0, 14 do
-                for b = 0, 14 do
-                    local cut = math.floor(hash(a // 3, b // 3, seed) * 6 + (a + b) * 0.25)
-                    c:put(x0 + a, top - cut, z0 + b, x0 + a + 1, top, z0 + b + 1, AIR)
+            c:put(x - 4, 0, z + 8, x + 12, 1, z + 10, if k == 2 then AIR else FLOOR) -- a jetty between them
+        elseif i == 2 and k == 3 then
+            -- the hall of the jarls: broad, high, gold on its gable
+            local top = longhouse(c, x, z + 1, 17, 15, 7, seed)
+            for _, e in { x, x + 16 } do
+                c:put(e, 8, z + 8, e + 1, 12, z + 9, TRIM)
+                for _, b in { 5, 11 } do
+                    c:put(e, 0, z + b, e + 1, 8, z + b + 1, TRIM)
                 end
             end
+            for a = 4, 12, 4 do
+                c:put(x + a, 0, z + 5, x + a + 1, 10, z + 6, FRAME)
+                c:put(x + a, 0, z + 11, x + a + 1, 10, z + 12, FRAME)
+            end
+            c:put(x + 13, 0, z + 6, x + 16, 1, z + 11, STONE)
+            c:put(x + 14, 1, z + 8, x + 15, 2, z + 9, TRIM)
+            c:put(x + 15, 1, z + 8, x + 16, 4, z + 9, TRIM)
+            c:building(x, z, x + 17, z + 17, top, "hall")
+            c:nest(x + 8, 0, z + 3)
+        elseif i == 3 and k == 2 then
+            -- the house of the old gods: roof over roof, a dragon's head on each
+            c:put(x + 1, 0, z + 1, x + 16, 1, z + 16, STONE)
+            local y = 1
+            for n, r in { 6, 4, 2 } do
+                local a0, b0, a1, b1 = x + 8 - r, z + 8 - r, x + 9 + r, z + 9 + r
+                local h = if n == 1 then 5 else 3
+                c:put(a0, y, b0, a1, y + h, b1, WALL)
+                c:put(a0 + 1, y, b0 + 1, a1 - 1, y + h, b1 - 1, AIR)
+                for _, a in { a0, a1 - 1 } do
+                    for _, b in { b0, b1 - 1 } do
+                        c:put(a, y, b, a + 1, y + h, b + 1, FRAME)
+                    end
+                end
+                for s = 0, 1 do
+                    c:put(a0 - 1 + s, y + h + s, b0 - 1 + s, a1 + 1 - s, y + h + s + 1, b1 + 1 - s, if s == 1 then 10 else ROOF)
+                end
+                c:put(a0 + 2, y + h, b0 + 2, a1 - 2, y + h + 2, b1 - 2, AIR)
+                for _, a in { a0 - 2, a1 + 1 } do
+                    c:put(a, y + h + 1, z + 8, a + 1, y + h + 3, z + 9, TRIM)
+                end
+                y += h + 2
+            end
+            c:put(x + 7, y, z + 7, x + 10, y + 2, z + 10, ROOF)
+            c:put(x + 8, y + 2, z + 8, x + 9, y + 7, z + 9, FRAME)
+            c:put(x + 8, y + 6, z + 7, x + 9, y + 7, z + 10, TRIM)
+            c:put(x + 7, 1, z + 2, x + 10, 4, z + 3, AIR)
+            c:put(x + 7, 0, z, x + 10, 1, z + 1, STONE)
+            for _, a in { 6, 8, 10 } do
+                c:put(x + a, 1, z + 12, x + a + 1, 4, z + 13, FRAME)
+                c:put(x + a, 4, z + 12, x + a + 1, 5, z + 13, TRIM)
+            end
+            c:building(x, z, x + 17, z + 17, y + 8, "temple")
+        elseif i == 2 and k == 2 then
+            -- where they held their council: stones in the shape of a ship round a fire
+            for a = 0, 16, 2 do
+                local w = math.floor(7 * math.sin((a + 0.5) / 17 * math.pi) + 0.5)
+                local h = 2 + (if a < 3 or a > 13 then 3 else 0) + a % 3 // 2
+                c:put(x + a, 0, z + 8 - w, x + a + 1, h, z + 9 - w, STONE)
+                c:put(x + a, 0, z + 8 + w, x + a + 1, h, z + 9 + w, STONE)
+            end
+            c:put(x + 7, 0, z + 7, x + 10, 1, z + 10, STONE)
+            c:put(x + 8, 1, z + 8, x + 9, 2, z + 9, LIGHT)
         else
-            c:put(x0, top, z0, x0 + w, top + 1, z0 + d, ROOF)
-            c:put(x0 + 4, top, z0 + 10, x0 + 9, top + 1, z0 + 11, AIR)
-            c:put(x0 + 4, top, z0 + 4, x0 + 9, top + 1, z0 + 5, AIR)
-            if f >= 8 and f < 10 then
-                c:put(x0 + 7, top, z0 + 7, x0 + 8, top + 7, z0 + 8, FRAME)
-                c:put(x0 + 7, top + 7, z0 + 7, x0 + 8, top + 8, z0 + 8, LIGHT)
+            -- two houses to a lot, one of them at times burnt down to its posts
+            for n = 0, 1 do
+                local b = z + n * 9 + 1
+                if hash(seed, n, 3) < 0.2 then
+                    for a = 0, 16, 4 do
+                        c:put(x + a, 0, b, x + a + 1, 2 + a % 3, b + 1, OTHER)
+                        c:put(x + a, 0, b + 6, x + a + 1, 4 - a % 3, b + 7, OTHER)
+                    end
+                    c:put(x + 4, 0, b + 3, x + 13, 1, b + 4, STONE)
+                    c:put(x + 1, 0, b + 1, x + 6, 1, b + 3, 10)
+                else
+                    local cut = math.floor(hash(seed, n, 4) * 4)
+                    c:building(x, b - 1, x + 17, b + 8, longhouse(c, x + cut, b, 17 - cut, 7, 4, seed + n * 50), "house")
+                end
             end
         end
-        c:building(x0, z0, x0 + w, z0 + d, math.min(48, top + 1), "tower")
-        if (i == 1 and k == 1) or (i == 4 and k == 1) or (i == 2 and k == 3) or (i == 4 and k == 4) then
-            c:nest(x0 + 11, 0, z0 + 7)
+        if (i == 1 and k == 1) or (i == 3 and k == 4) or (i == 4 and k == 2) then
+            c:nest(x + 9, 0, z + 9)
         end
     end, breathe)
-    -- cars left where they stopped, and drifts of ice
-    for n = 1, 16 do
-        local along = n % 2 == 0
-        local a = 4 + math.floor(hash(n, 1, 41) * 84)
-        local b = 43 + math.floor(hash(n, 2, 41) * 8)
-        if a < 40 or a > 56 then
-            local x, z = if along then a else b, if along then b else a
-            c:put(x, 0, z, x + (if along then 4 else 2), 1, z + (if along then 2 else 4), if n % 3 == 0 then TRIM else FRAME)
-            c:put(x + (if along then 1 else 0), 1, z + (if along then 0 else 1), x + (if along then 3 else 2), 2, z + (if along then 2 else 3), GLASS)
+    -- sharpened logs round it all, a gate where each road comes in, the sea gate wide open
+    for n = 0, S - 1 do
+        local h = 5 + math.floor(hash(n, 1, 9) * 2.4)
+        for _, e in { 0, S - 1 } do
+            if n < 43 or n >= 53 then
+                c:put(n, 0, e, n + 1, h, e + 1, FRAME)
+                if e == 0 or n < 25 or n > 70 then
+                    c:put(e, 0, n, e + 1, h, n + 1, FRAME)
+                end
+            end
         end
     end
-    for n = 1, 14 do
-        local x, z = 43 + math.floor(hash(n, 3, 41) * 9), 2 + math.floor(hash(n, 4, 41) * 90)
+    for _, a in { 40, 53 } do
+        for _, e in { 0, S - 3 } do
+            for _, at in { { a, e }, { e, a } } do -- a tower on four legs at each side of a gate
+                local x, z = at[1], at[2]
+                c:put(x, 0, z, x + 3, 8, z + 3, FRAME)
+                c:put(x + 1, 0, z, x + 2, 6, z + 3, AIR)
+                c:put(x, 0, z + 1, x + 3, 6, z + 2, AIR)
+                c:put(x, 8, z, x + 3, 9, z + 3, WALL)
+                c:put(x + 1, 8, z + 1, x + 2, 9, z + 2, AIR)
+                c:put(x + 1, 8, z + 1, x + 2, 9, z + 2, LIGHT)
+            end
+        end
+    end
+    -- drifts in the lanes, wood for the winter
+    for n = 1, 22 do
+        local x, z = 21 + math.floor(hash(n, 3, 41) * 3), 2 + math.floor(hash(n, 4, 41) * 90)
         if n % 2 == 0 then
-            x, z = z, x
+            x, z = 2 + math.floor(hash(n, 4, 43) * 68), 71 + math.floor(hash(n, 3, 43) * 3)
         end
         if c:get(x, 0, z) == AIR then
-            c:put(x, 0, z, x + 2, 1, z + 2, CLOTH)
-            c:put(x, 1, z, x + 1, 2, z + 1, CLOTH)
+            c:put(x, 0, z, x + 2, 1, z + 2, if n % 5 == 0 then OTHER else 10)
+            c:put(x, 1, z, x + 1, if n % 5 == 0 then 2 else 1, z + 2, if n % 5 == 0 then OTHER else 10)
         end
     end
     lamps(c, 6)

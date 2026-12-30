@@ -1,0 +1,222 @@
+{
+  "description": "Goods of the snowfields: a peat hearth warms, a boat sails on water and comes back into the bag",
+  "world": "main",
+  "bots": [
+    "ana"
+  ],
+  "steps": [
+    {
+      "ticks": 30
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "t_play"
+        }
+      ]
+    },
+    {
+      "ticks": 206
+    },
+    {
+      "ticks": 2,
+      "inputs": [
+        {
+          "bot": "ana",
+          "controls": {
+            "dev": true
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "controls": {
+            "dev": false
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "tab_items"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "kit_15"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "close"
+        }
+      ]
+    },
+    {
+      "ticks": 6
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "key5"
+        }
+      ]
+    },
+    {
+      "ticks": 6,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "secondary",
+          "aim_at": [
+            36.5,
+            13.95,
+            20.5
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 10
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "key4"
+        }
+      ]
+    },
+    {
+      "ticks": 6,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "secondary",
+          "aim_at": [
+            38.5,
+            13.95,
+            20.5
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 50
+    },
+    {
+      "ticks": 6,
+      "inputs": [
+        {
+          "bot": "ana",
+          "cheat": {
+            "teleport": [
+              558.5,
+              4.2,
+              496
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 200
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "key7"
+        }
+      ]
+    },
+    {
+      "ticks": 6,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "secondary",
+          "aim": [
+            -2.157727616887107,
+            -1.3,
+            -0.4291987084354822
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 10
+    },
+    {
+      "ticks": 90,
+      "inputs": [
+        {
+          "bot": "ana",
+          "move": [
+            -0.9807852804032304,
+            -0.19509032201612825
+          ],
+          "run": true
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "interact"
+        }
+      ]
+    },
+    {
+      "ticks": 20
+    }
+  ],
+  "expect": [
+    {
+      "expect": "no_errors"
+    },
+    {
+      "expect": "event",
+      "event": "track",
+      "trigger": "placed_peat"
+    },
+    {
+      "expect": "event",
+      "event": "track",
+      "trigger": "warm"
+    },
+    {
+      "expect": "event",
+      "event": "track",
+      "trigger": "launched"
+    },
+    {
+      "expect": "event",
+      "event": "track",
+      "trigger": "ashore"
+    }
+  ]
+}

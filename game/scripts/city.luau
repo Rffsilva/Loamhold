@@ -50,9 +50,10 @@ M.LIST = {
         look = { walker = "dead_mummy", runner = "dead_bowman", brute = "dead_pharaoh" },
     },
     {
-        id = "frostport", name = "Frostport", biome = "tundra", at = { 0, 0 }, about = "a frozen city of concrete and glass",
-        mats = { "city_concrete", "city_steel", "city_concrete", "snow", "city_pane", "city_blocks", "city_rust", "city_lamp", "su_ice", "city_concrete", "planks" },
-        hp = { 80, 140, 80, 14, 8, 120, 70, 5, 20, 26, 45 }, ground = "snow", street = "asphalt", under = "rock", zombie = "zombie_frost",
+        id = "frostport", name = "Frostport", biome = "tundra", at = { 0, 0 }, about = "a harbour in the ice: longhouses, a hall of jarls, ships that never sailed again",
+        mats = { "norse_wood", "bark", "planks", "thatch", "su_ice", "menhir_dark", "city_gold", "lib_flame", "sailcloth", "snow", "city_beam" },
+        hp = { 40, 70, 40, 16, 20, 110, 60, 5, 6, 8, 45 }, ground = "snow", street = "city_planks", under = "rock", zombie = "zombie_frost",
+        look = { walker = "dead_draugr", runner = "dead_berserker", brute = "dead_jarl" },
     },
     {
         id = "lanternfall", name = "Lanternfall", biome = "volcano", at = { 0, 0 }, about = "a walled town of pagodas and paper lanterns",

@@ -1,0 +1,29 @@
+format = 1
+model = "4d68ba5b8d0ec0012ad9970f4836a5d9"
+size = [
+    16,
+    32,
+    16,
+]
+solid = 1662
+description = "a piece of the snowfields, made in sources/lands/norse.py"
+source = "sources/lands"
+created = "2026-12-30T18:03:16Z"
+materials = [
+    [
+    4,
+    308,
+],
+    [
+    293,
+    66,
+],
+    [
+    2475,
+    1240,
+],
+    [
+    2486,
+    48,
+],
+]

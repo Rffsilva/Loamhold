@@ -335,6 +335,72 @@ def quiver():
 EGYPT = dict(skin=near("#7d6248"), linen=near("#d8cba6"), old=near("#a8966c"), wrap=near("#b09a70"), white=near("#ece4cf"), black=near("#1f1c1c"), blue="woad", red=near("#a8452c"), metal="sun_gold", bronze=near("#b5803a"), dark=near("#6a4a2c"), wood=near("#5a3c26"),
              sandal=near("#8a6a40"), spots=near("#c08a3e"), jar=near("#d9cbb0"), glow=near("#7fe0c0", True), gore=near("#6d2424"), bone=near("#ddd3b4"))
 
+# ---------------------------------------------------------------- the snowfields: the Norse
+# the chest filled, the head thrown back, both arms wide: he calls the others
+HOWL = still("howl", 2.2, [
+    (0.0, {"spine": (0, 0, -10), "neck": (0, 0, -14), "arm_r": (0, 0, 20), "elbow_r": (0, 0, 40), "arm_l": (0, 0, 20), "elbow_l": (0, 0, 40)}, {"hips": (0, -0.03, 0)}),
+    (0.45, {"spine": (0, 0, -20), "chest": (0, 0, -8), "neck": (0, 0, -20), "arm_r": (10, 0, 30), "elbow_r": (0, 0, 70), "arm_l": (-10, 0, 30), "elbow_l": (0, 0, 70), "leg_r": (0, 0, 14), "knee_r": (0, 0, -28), "leg_l": (0, 0, 14), "knee_l": (0, 0, -28)}, {"hips": (0, -0.08, 0)}),
+    (0.8, {"spine": (0, 0, 16), "chest": (0, 0, 10), "neck": (0, 0, 34), "arm_r": (62, 0, -14), "elbow_r": (0, 0, 24), "arm_l": (-62, 0, -14), "elbow_l": (0, 0, 24)}, {"hips": (0, 0.0, 0)}),
+    (1.8, {"spine": (0, 0, 18), "chest": (0, 0, 12), "neck": (0, 0, 38), "arm_r": (68, 0, -18), "elbow_r": (0, 0, 20), "arm_l": (-68, 0, -18), "elbow_l": (0, 0, 20)}, {"hips": (0, 0.0, 0)}),
+    (2.2, {"spine": (0, 0, -6), "arm_r": (0, 0, 20), "elbow_r": (0, 0, 40), "arm_l": (0, 0, 20), "elbow_l": (0, 0, 40)}, {"hips": (0, -0.02, 0)}),
+], loop=False)
+
+
+def norse(top="helm", mail=False, bare=False):
+    """Blue of the cold, a braided beard, wool and fur, straps round the legs."""
+    s = body("skin", "skin" if bare else ("mail" if mail else "wool"), "trousers", "leather", "fur", hair="hair" if top != "bear" else None, sleeve=None if bare else ("mail" if mail else "wool"), bare=bare, eyes="glow")
+    if not bare:
+        s += [box("hips", (0, -0.1, 0), (0.29, 0.24, 0.46), "mail" if mail else "wool"), box("hips", (0, -0.21, 0), (0.3, 0.035, 0.47), "trim")]
+        s += [box("chest", (0.0, 0.05, 0), (0.28, 0.05, 0.13), "leather", 40), box("spine", (0, 0.1, 0), (0.255, 0.03, 0.42), "leather")]
+    else:  # painted, scarred
+        s += [box("chest", (0.137, 0.12, 0.1), (0.01, 0.22, 0.04), "blue", 0), box("chest", (0.137, 0.12, -0.1), (0.01, 0.22, 0.04), "blue"), box("chest", (0.137, 0.05, 0), (0.01, 0.03, 0.26), "blue"), box("spine", (0.125, 0.1, 0.05), (0.01, 0.16, 0.03), "gore")]
+        s += pair(box("arm_r", (0.0, -0.16, 0), (0.152, 0.04, 0.142), "blue")) + pair(box("arm_r", (0.0, -0.08, 0), (0.152, 0.025, 0.142), "blue"))
+    s += [box("hips", (0.15, 0.135, 0), (0.03, 0.08, 0.09), "metal")]
+    for y in (-0.02, -0.1, -0.18):
+        s += pair(box("knee_r", (0, y, 0), (0.18, 0.03, 0.18), "strap"))
+    # fur on the shoulders
+    s += [box("chest", (-0.05, 0.27, 0), (0.33, 0.11, 0.53), "fur"), box("chest", (-0.17, 0.12, 0), (0.08, 0.36, 0.48), "fur"), box("chest", (-0.19, -0.12, 0.05), (0.06, 0.24, 0.34), "fur_dark")]
+    s += pair(box("arm_r", (-0.01, 0.06, 0.02), (0.2, 0.1, 0.19), "fur_dark")) + pair(box("elbow_r", (0, -0.12, 0), (0.145, 0.13, 0.14), "leather"))
+    # the beard
+    s += [box("head", (0.14, 0.02, 0), (0.07, 0.13, 0.25), "beard"), box("head", (0.15, -0.09, 0), (0.06, 0.14, 0.16), "beard"), box("head", (0.15, -0.2, 0), (0.05, 0.1, 0.07), "beard"), box("head", (0.155, -0.17, 0), (0.055, 0.025, 0.08), "metal"), box("head", (0.165, 0.09, 0), (0.03, 0.03, 0.22), "beard")]
+    if top in ("helm", "gold"):
+        a, b = ("iron", "bronze") if top == "helm" else ("metal", "iron")
+        s += [box("head", (-0.01, 0.28, 0), (0.35, 0.12, 0.35), a), box("head", (-0.01, 0.37, 0), (0.26, 0.08, 0.26), a), box("head", (-0.01, 0.43, 0), (0.13, 0.07, 0.13), a), box("head", (0.0, 0.23, 0), (0.365, 0.035, 0.365), b), box("head", (0.0, 0.36, 0), (0.3, 0.14, 0.035), b)]
+        s += [box("head", (0.18, 0.15, 0), (0.03, 0.16, 0.04), b)] + pair(box("head", (0.175, 0.215, 0.075), (0.03, 0.03, 0.12), b)) + pair(box("head", (0.175, 0.17, 0.135), (0.03, 0.09, 0.025), b)) + [box("head", (-0.17, 0.1, 0), (0.04, 0.2, 0.3), "mail")]
+    if top == "gold":
+        s += pair(box("head", (0.0, 0.42, 0.17), (0.12, 0.06, 0.06), "metal")) + pair(box("head", (-0.07, 0.52, 0.2), (0.05, 0.2, 0.05), "metal", 18))  # wings of gold
+        s += [box("chest", (-0.22, -0.2, 0), (0.04, 0.8, 0.5), "red"), box("chest", (-0.225, -0.58, 0), (0.045, 0.05, 0.51), "metal"), box("chest", (0.15, 0.24, 0.12), (0.03, 0.09, 0.09), "metal"), box("spine", (0.13, 0.02, 0), (0.02, 0.07, 0.42), "metal")] + pair(box("elbow_r", (0, -0.05, 0), (0.15, 0.05, 0.145), "metal"))
+    if top == "bear":  # the head of a bear over his own
+        s += [box("head", (-0.04, 0.32, 0), (0.36, 0.14, 0.38), "bear"), box("head", (-0.17, 0.15, 0), (0.1, 0.34, 0.38), "bear"), box("head", (0.2, 0.34, 0), (0.2, 0.09, 0.2), "bear"), box("head", (0.31, 0.36, 0), (0.03, 0.05, 0.08), "black"), box("head", (0.2, 0.275, 0), (0.17, 0.02, 0.16), "bone")]
+        s += pair(box("head", (0.0, 0.42, 0.15), (0.06, 0.1, 0.1), "bear")) + pair(box("head", (0.13, 0.4, 0.09), (0.03, 0.03, 0.04), "black")) + pair(box("head", (0.02, 0.12, 0.18), (0.16, 0.3, 0.05), "bear"))
+        s += [box("chest", (-0.2, -0.2, 0), (0.07, 0.6, 0.46), "bear"), box("chest", (-0.21, -0.53, 0.12), (0.05, 0.2, 0.12), "bear"), box("chest", (-0.21, -0.52, -0.14), (0.05, 0.16, 0.12), "bear")]
+    return s
+
+
+def handaxe(hand="hand_r"):
+    return [box(hand, (0.2, -0.06, 0), (0.56, 0.04, 0.04), "wood"), box(hand, (0.42, -0.12, 0), (0.1, 0.14, 0.03), "iron"), box(hand, (0.42, -0.2, 0), (0.2, 0.05, 0.025), "iron"), box(hand, (0.42, -0.228, 0), (0.22, 0.02, 0.015), "edge"), box(hand, (0.42, -0.06, 0), (0.09, 0.055, 0.055), "iron")]
+
+
+def roundshield():
+    s = []
+    for k in range(8):
+        dz = -0.245 + k * 0.07
+        h = 2 * (0.3 ** 2 - min(0.29, abs(dz)) ** 2) ** 0.5
+        s += [box("elbow_l", (0.12, -0.12, dz), (0.035, h, 0.07), "red" if k % 4 < 2 else "linen")]
+    return s + [ball("elbow_l", (0.14, -0.12, 0), (0.1, 0.17, 0.17), "iron"), box("elbow_l", (0.142, -0.12, 0), (0.012, 0.56, 0.03), "iron"), box("elbow_l", (0.142, -0.12, 0), (0.012, 0.03, 0.56), "iron")]
+
+
+def greataxe():
+    return [box("hand_r", (0.25, -0.06, 0), (1.35, 0.05, 0.05), "wood"), box("hand_r", (0.2, -0.06, 0), (0.12, 0.06, 0.06), "metal"), box("hand_r", (0.8, -0.16, 0), (0.12, 0.2, 0.035), "iron"), box("hand_r", (0.8, -0.28, 0), (0.34, 0.08, 0.03), "iron"), box("hand_r", (0.8, -0.325, 0), (0.4, 0.03, 0.02), "glow"), box("hand_r", (0.8, 0.02, 0), (0.1, 0.1, 0.035), "iron"), box("hand_r", (0.94, -0.06, 0), (0.08, 0.04, 0.03), "metal"), box("hand_r", (0.8, -0.2, 0.02), (0.05, 0.12, 0.01), "metal")]
+
+
+def back_quiver():
+    return [box("chest", (-0.23, 0.05, 0.08), (0.09, 0.46, 0.13), "leather", -14), box("chest", (-0.3, 0.32, 0.08), (0.05, 0.1, 0.11), "linen", -14)]
+
+
+NORSE = dict(skin=near("#7f98a6"), wool=near("#3f5a6e"), trousers=near("#4a4440"), leather=near("#5a3c26"), fur="lib_fur_grey", fur_dark=near("#55514c"), trim=near("#c9a24a"), strap=near("#b9a886"), hair=near("#a8895a"), beard=near("#b08c50"), iron=near("#8d959c"), bronze=near("#b5803a"),
+             mail=near("#6d757c"), metal="sun_gold", blue="woad", red=near("#a02a20"), linen=near("#e0d6bd"), bear=near("#4a3426"), black=near("#1c1a1a"), wood=near("#6a4a2c"), edge=near("#d8dde0"), glow="fx_storm_b", gore=near("#5a2a2c"), bone=near("#ddd3b4"))
+
 INCA = dict(skin=near("#8f8468"), red="qompi_red", gold="qompi_gold", white=near("#e8e0c8"), black=near("#26221f"), blue="woad", dark=near("#5a3c26"), sandal=near("#8a6a40"), hair=near("#1f1a18"), metal="sun_gold", bronze=near("#b5803a"),
             wood=near("#6a4a2c"), rope="hemp_rope", stone=near("#8a8a86"), glow=near("#ffcf5a", True), fire=near("#ffb030", True), gore=near("#6d2424"), bone=near("#ddd3b4"))
 
@@ -354,6 +420,11 @@ FIGURES = {
     "dead_bowman": lambda n: rig(n, "a dead archer of the desert", kilt("cloth") + quiver(), EGYPT, usual()),
     "dead_embalmer": lambda n: rig(n, "a dead priest behind a jackal's face, a jar in his hand that glows", jackalhead(), EGYPT, usual(**{"raise": RAISE})),
     "dead_pharaoh": lambda n: rig(n, "the king of the desert: gold and blue, crook and flail, the double crown", kilt("king") + crook(), EGYPT, usual(**{"raise": RAISE})),
+    "dead_draugr": lambda n: rig(n, "a dead one of the snowfields: a helmet with eyes of iron, an axe", norse() + handaxe(), NORSE, usual(howl=HOWL)),
+    "dead_shieldman": lambda n: rig(n, "a dead one of the snowfields behind a round shield", norse(mail=True) + handaxe() + roundshield(), NORSE, usual(howl=HOWL, guard=GUARD)),
+    "dead_berserker": lambda n: rig(n, "a dead one of the snowfields under a bear's skin, an axe in each hand", norse("bear", bare=True) + handaxe() + handaxe("hand_l"), NORSE, usual(howl=HOWL)),
+    "dead_huntsman": lambda n: rig(n, "a dead archer of the snowfields", norse("none") + back_quiver(), NORSE, usual(howl=HOWL)),
+    "dead_jarl": lambda n: rig(n, "the jarl of the drowned ship: gold wings, a red cloak, an axe as long as he is tall", norse("gold", mail=True) + greataxe(), NORSE, usual(howl=HOWL)),
     "boss_harrow": lambda n: rig(n, "Harrow, the last legate of the plains: gold plates, a red cloak, the eagle on his back", legate(), ROME, of_harrow()),
     "dead_legionary": lambda n: rig(n, "a dead soldier of the plains behind his great shield", roman() + sword(), ROME, usual(guard=GUARD)),
     "dead_archer": lambda n: rig(n, "a dead archer of the plains", archer(), ROME, usual()),

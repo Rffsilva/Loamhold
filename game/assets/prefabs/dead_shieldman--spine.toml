@@ -1,0 +1,30 @@
+format = 1
+model = "9ae256bd6ce9a8cfeebd6f68ca50a8a3"
+size = [
+    6,
+    5,
+    8,
+]
+solid = 96
+description = "part of the figure dead_shieldman"
+source = "sources/lands"
+created = "2026-12-30T18:07:41Z"
+materials = [
+    [
+    1164,
+    24,
+],
+    [
+    1954,
+    72,
+],
+]
+
+[fine]
+model = "37df1d187d205ef1db9084c181925f5e"
+size = [
+    24,
+    20,
+    32,
+]
+detail = 4

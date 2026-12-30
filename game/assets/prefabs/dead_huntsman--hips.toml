@@ -1,0 +1,42 @@
+format = 1
+model = "faf743a3f1d9619e157dfbc234c7c827"
+size = [
+    6,
+    7,
+    8,
+]
+solid = 230
+description = "part of the figure dead_huntsman"
+source = "sources/lands"
+created = "2026-12-30T18:07:42Z"
+materials = [
+    [
+    1164,
+    32,
+],
+    [
+    1185,
+    56,
+],
+    [
+    1278,
+    44,
+],
+    [
+    1952,
+    96,
+],
+    [
+    2487,
+    2,
+],
+]
+
+[fine]
+model = "265277c27d68cabc08165550affe6d91"
+size = [
+    24,
+    28,
+    32,
+]
+detail = 4

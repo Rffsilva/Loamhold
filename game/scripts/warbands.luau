@@ -40,6 +40,12 @@ M.KINDS = {
     tombguard = { name = "Guard of the tomb", rig = "dead_tombguard", hp = 74, damage = 16, speed = 1.3, run = 2.3, reach = 2.1, clip = "attack", long = 0.85, lands = 0.36, every = 2, shield = true, worth = 22, drops = { copper = 0.5, bone = 1, gold = 0.4 } },
     bowman = { name = "Dead bowman", rig = "dead_bowman", hp = 34, damage = 9, speed = 1.5, run = 2.4, shoots = 18, every = 3.4, bow = "bonebow", worth = 16, drops = { arrow = 4, bone = 1, gold = 0.2 } },
     embalmer = { name = "Priest of the jackal", rig = "dead_embalmer", hp = 78, damage = 7, speed = 1.4, run = 2.3, shoots = 16, every = 6, reach = 1.7, clip = "attack", long = 0.75, lands = 0.3, raises = true, worth = 40, drops = { papyrus = 3, salt = 2, gold = 1.5 } },
+    -- the snowfields: fast, and never alone for long
+    draugr = { name = "Draugr", rig = "dead_draugr", hp = 38, damage = 7, speed = 2.8, run = 5.4, reach = 2, clip = "attack", long = 0.7, lands = 0.28, every = 1.4, calls = true, worth = 18, drops = { bone = 1, barley = 0.6, gold = 0.3 } },
+    shieldman = { name = "Draugr with a shield", rig = "dead_shieldman", hp = 56, damage = 9, speed = 2.6, run = 4.6, reach = 2, clip = "attack", long = 0.75, lands = 0.3, every = 1.7, shield = true, calls = true, worth = 20, drops = { bone = 1, ingot = 0.3, gold = 0.3 } },
+    berserker = { name = "Berserker", rig = "dead_berserker", hp = 64, damage = 9, speed = 2.8, run = 6, reach = 2.1, clip = "attack", long = 0.65, lands = 0.26, every = 1.05, calls = true, worth = 28, drops = { hide = 1.5, beer = 0.4, gold = 0.6 } },
+    huntsman = { name = "Dead huntsman", rig = "dead_huntsman", hp = 32, damage = 9, speed = 2.8, run = 5, shoots = 18, every = 2.7, bow = "bonebow", worth = 16, drops = { arrow = 4, bone = 1, gold = 0.2 } },
+    jarl = { name = "The Jarl", rig = "dead_jarl", hp = 230, damage = 21, speed = 2.6, run = 5, reach = 2.7, clip = "strike", long = 1.2, lands = 0.68, every = 2, scale = 1.16, breaks = true, worth = 60, drops = { gold = 5, sailcloth = 3, beer = 3 } },
     pharaoh = { name = "The Pharaoh", rig = "dead_pharaoh", hp = 250, damage = 19, speed = 1.5, run = 2.4, shoots = 17, every = 3.4, scale = 1.15, worth = 60, drops = { gold = 5, papyrus = 4, salt = 4 } },
 }
 for kind in M.KINDS do
@@ -526,6 +532,7 @@ M.PEOPLES = { rome = Rome }
 require("clans")(M)
 require("incas")(M)
 require("egypt")(M)
+require("norse")(M)
 
 ---------------------------------------------------------------- struck
 

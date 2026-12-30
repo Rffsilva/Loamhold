@@ -557,6 +557,23 @@ White sand, a green edge of reeds, palms and sugar cane along the rivers, and ol
   under the open sky, and all land for half a kilometre around you is on your map.
 - **Sugar cane** grows by the water, and quickly. Right click cuts only its top, and it is back soon. Plant it within four metres of water.
 
+## The snowfields, and those who howl
+
+Turf-roofed halls under snow, rune stones, shipyards, whale bones, ships that froze where they lay. This was the land of the Norse.
+
+- **They are fast, and never alone for long.** They run round you and strike from all sides. A few seconds into a fight one of them
+  throws back his head and howls: more come up out of the snow. Strike the one who howls and nobody comes. Beat them all quickly,
+  and nobody is left to howl. The **Jarl** splits the ice in a line before him; it shows first.
+- **Frostport** is a harbour in the ice: longhouses, the hall of the jarls with gold on its gable, a house of the old gods with roof over roof.
+- **The Hall of the Slain** lies below. The great door: a longship frozen into a glacier, its crew still on deck, a hole broken in its
+  side. Three small ways in are hidden here too. Four tasks, one last chest, new every week.
+- **Peat** is dug from the bogs. It burns four times as long as coal in a kiln, one piece makes twelve lanterns, and with stone it makes
+  a **hearth**, a fire that never goes out: rest by it and you heal, and your breath comes back faster for four minutes after.
+- **Sailcloth** is cut from sails and tents, or from the bales beside them. With planks it makes a **boat**: right click water and off you
+  go, with room for a friend. Shift sets the sail, faster than a horse. E: get out, and it is back in your bag.
+- **Barley** stands the cold and grows on tilled snow, too. Three make bread. A kiln brews **beer** of it: for three minutes your breath
+  comes back twice as fast.
+
 ## The dead, and lit walls
 
 Every kind of land has its own force of the dead, with a threat level: calm, uneasy, dangerous or deadly.
@@ -635,7 +652,7 @@ The top right of the screen points to the nearest one you have not freed.
 | Rootholm | forest | cabins and platforms in giant trees, joined by bridges |
 | Cinderforge | mountains | the goldsmiths' city of the sun: terraces, furnaces, a temple |
 | Sunspire | desert | the city of a king: a temple, a pyramid, needles of stone, gardens |
-| Frostport | tundra | a frozen downtown of glass towers |
+| Frostport | tundra | a harbour in the ice: longhouses, the hall of the jarls, frozen ships |
 | Lanternfall | volcano | a walled town of pagodas and red gates, with lava down its wide streets |
 
 - **The dead** stand about until they see or hear you; then they come from all

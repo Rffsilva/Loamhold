@@ -37,7 +37,7 @@ M.GOODS = {
     forest = { { "amber", 4, 4, 3 }, { "rope", 8, 4, 3 }, { "vervain_seeds", 2, 5, 2 }, { "healing_draught", 1, 6, 3 }, { "coffee", 5, 4, 2 } },
     mountains = { { "obsidian", 6, 4, 3 }, { "silver", 3, 5, 3 }, { "qompi", 3, 5, 3 }, { "nuts", 8, 3, 3 }, { "tea", 5, 4, 2 } },
     desert = { { "salt", 4, 3, 3 }, { "papyrus", 6, 4, 3 }, { "papyrus_map", 1, 7, 2 }, { "sugar_cane", 6, 3, 3 }, { "tar", 6, 4, 3 }, { "dates", 5, 4, 2 } },
-    tundra = { { "ice_crystal", 4, 4, 3 }, { "smoked_fish", 5, 4, 2 } },
+    tundra = { { "peat", 6, 4, 3 }, { "sailcloth", 4, 4, 3 }, { "barley", 6, 3, 3 }, { "beer", 2, 4, 2 }, { "ice_crystal", 4, 4, 3 }, { "smoked_fish", 5, 4, 2 } },
     volcano = { { "sulfur", 4, 6, 3 }, { "cinnabar", 4, 4, 3 }, { "tea_seeds", 2, 6, 2 }, { "rock_tea", 2, 5, 2 }, { "fire_cloth", 1, 12, 1 } },
 }
 local LAND = { plains = "the plains", forest = "the forest", mountains = "the mountains", desert = "the desert", tundra = "the snow", volcano = "the volcano" }

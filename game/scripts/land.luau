@@ -86,6 +86,7 @@ end
 
 -- Blocks that are more than a cube of one material, by each cell they fill.
 local things = {}
+M.hearths = {} -- fires to warm oneself at
 M.lanterns, M.crops, M.plants, M.fair = {}, {}, {}, {} -- (fair: what makes a town a better place)
 
 function M.thing(x, y, z)
@@ -299,6 +300,7 @@ end
 -- stays standing (another world lies elsewhere).
 function M.clear()
     table.clear(M.lanterns)
+    table.clear(M.hearths)
     table.clear(M.crops)
     table.clear(M.plants)
     table.clear(M.fair)
@@ -318,7 +320,7 @@ function M.remove(p, x, y, z, into)
         if x2 then
             things[key(x2, y2, z2)] = nil
         end
-        M.lanterns[t], M.crops[t], M.plants[t], M.fair[t] = nil, nil, nil, nil
+        M.hearths[t], M.lanterns[t], M.crops[t], M.plants[t], M.fair[t] = nil, nil, nil, nil, nil
         t.gone = true
         M.on_gone(t)
         clear(t.x, t.y, t.z, x2, y2, z2)
@@ -361,6 +363,8 @@ function M.set(p, name, x, y, z, turn, quiet)
         end
         if name == "lantern" or name == "wall_lantern" or name == "amber_lamp" or name == "oil_lamp" then
             M.lanterns[t] = true
+        elseif name == "hearth" then
+            M.hearths[t] = true
         elseif CROP[name] then
             M.crops[t] = true
         elseif b.plant then
@@ -466,7 +470,7 @@ function M.wipe(x0, y0, z0, x1, y1, z1)
     for k, t in table.clone(things) do
         if t.x >= x0 and t.x < x1 and t.y >= y0 and t.y < y1 and t.z >= z0 and t.z < z1 then
             things[k] = nil
-            M.lanterns[t], M.crops[t], M.plants[t], M.fair[t] = nil, nil, nil, nil
+            M.hearths[t], M.lanterns[t], M.crops[t], M.plants[t], M.fair[t] = nil, nil, nil, nil, nil
             t.gone = true
         end
     end
