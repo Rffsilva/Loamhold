@@ -163,6 +163,10 @@ panel at=center w=1370 h=880 gap=14
       button pl_2 "{dev_pl_2}" if=dev_pl_2
       button pl_3 "{dev_pl_3}" if=dev_pl_3
       button pl_4 "{dev_pl_4}" if=dev_pl_4
+      button pl_5 "{dev_pl_5}" if=dev_pl_5
+      button pl_6 "{dev_pl_6}" if=dev_pl_6
+      button pl_7 "{dev_pl_7}" if=dev_pl_7
+      button pl_8 "{dev_pl_8}" if=dev_pl_8
     label "Ruins"
     grid cols=5 gap=10
       button ru_1 "{dev_ru_1}" if=dev_ru_1

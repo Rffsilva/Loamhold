@@ -3314,6 +3314,13 @@ game.on("projectile_hit", function(hit)
 end)
 
 -- Roman concrete, on what a town built.
+-- The place in the wall or road that is looked at (the ray stops on its face), or nil.
+function wilds.pours(hit, eye)
+    local d = { x = hit.point.x - eye.x, y = hit.point.y - eye.y, z = hit.point.z - eye.z }
+    local n = 0.3 / math.max(0.1, math.sqrt(d.x ^ 2 + d.y ^ 2 + d.z ^ 2))
+    local at = { x = hit.point.x + d.x * n, y = hit.point.y, z = hit.point.z + d.z * n }
+    return if town.building_at(at.x, at.z) or roads.at(math.floor(at.x), math.floor(at.z)) then at else nil
+end
 function wilds.pour(p, at)
     local need, why = town.firm(at.x, at.z, count(p, "concrete"))
     if not need then
@@ -3387,9 +3394,9 @@ local function use(p, aim, eye, again)
         if not again then
             equip(p, s.sel)
         end
-    elseif it.id == "concrete" and hit and town.building_at(hit.point.x, hit.point.z) or it.id == "concrete" and hit and roads.at(math.floor(hit.point.x), math.floor(hit.point.z)) then
+    elseif it.id == "concrete" and hit and wilds.pours(hit, eye) then
         if not again then
-            wilds.pour(p, hit.point)
+            wilds.pour(p, wilds.pours(hit, eye))
         end
     elseif B[it.id] then
         if hit then

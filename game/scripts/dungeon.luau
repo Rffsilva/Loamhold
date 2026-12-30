@@ -91,8 +91,9 @@ function M.read(text)
     ran = math.max(ran, tonumber(text) or 0)
 end
 
+local skipped = 0 -- weeks the developer menu went on
 function M.week()
-    return 1 + (if on_server then ran // (WEEK * 86400) else (host.day() - 1) // WEEK)
+    return 1 + skipped + (if on_server then ran // (WEEK * 86400) else (host.day() - 1) // WEEK)
 end
 
 -- How long until all of it is new.
@@ -254,13 +255,17 @@ end
 -- Everything of a day: rooms of both floors with what is in them.
 local function plan(D, day)
     local r = rng(D.x * 31 + D.z * 7 + day * 6007 + 5)
+    for _ = 1, 4 do -- the first ones of neighbouring seeds are alike
+        r()
+    end
     local keep1, keep2 = { ["2,2"] = true }, { ["2,2"] = true }
     for _, p in D.sites do
         keep1[p.way.node[1] .. "," .. p.way.node[2]] = true
     end
     local corners = { "0,0", "4,0", "0,4", "4,4" }
-    local last = corners[r(1, 4)]
-    local hall = ({ "2,0", "0,2", "4,2", "2,4" })[r(1, 4)]
+    local odd = day % 2 * 2 -- never the same corner and hall two weeks running
+    local last = corners[r(1, 2) + odd]
+    local hall = ({ "2,0", "0,2", "4,2", "2,4" })[r(1, 2) + odd]
     keep2[last], keep2[hall] = true, true
     local floors = {}
     for f, keep in { keep1, keep2 } do
@@ -1092,6 +1097,37 @@ game.every(0.5, function()
         end
     end
 end)
+
+-- For the developer menu: the nearest one, its last chest, all four braziers lit, and a week gone by.
+function M.near(pos)
+    local best, got = 1e9, nil
+    for _, D in doors do
+        local d = (D.x + WIDE / 2 - pos.x) ^ 2 + (D.z + WIDE / 2 - pos.z) ^ 2
+        if not D.none and d < best then
+            best, got = d, D
+        end
+    end
+    return got
+end
+function M.hoard(D)
+    for id, it in D.relics do
+        local e = it.what == "chest" and game.entity(id)
+        if e then
+            return e.pos
+        end
+    end
+    return nil
+end
+function M.light(D, p)
+    for _, what in M.TASKS do
+        if not D.lit[what] then
+            task_done(D, what, p)
+        end
+    end
+end
+function M.skip()
+    skipped += 1
+end
 
 -- Every way in there is now, the hidden ones too: for the noses of cats, and for maps.
 function M.entrances()

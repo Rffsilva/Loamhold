@@ -8,6 +8,7 @@
 local on_server = require("on_server")
 local sound = require("sound")
 local kit = require("kit/core")
+local dungeon = require("dungeon")
 local health = require("kit/health")
 local items = require("items")
 local bag = require("bag")
@@ -773,6 +774,32 @@ local LISTS = {
                 else
                     note(p, "You have not gone anywhere yet.")
                 end
+            end },
+            { name = "Great door", run = function(p)
+                local D = dungeon.near(game.entity(p).pos)
+                local s = D and D.sites[1]
+                go(p, s and { x = s.x, y = s.y + 0.1, z = s.z + 24 }, "The way into the deep")
+            end },
+            { name = "The last chest", run = function(p)
+                local D = dungeon.near(game.entity(p).pos)
+                local at = D and D.ready and dungeon.hoard(D)
+                if at then
+                    go(p, { x = at.x + 2.2, y = at.y + 0.1, z = at.z }, "The last chest", true)
+                else
+                    note(p, "Go to the great door first: the deep is dug when somebody comes near.")
+                end
+            end },
+            { name = "Light the braziers", run = function(p)
+                local D = dungeon.at(game.entity(p).pos)
+                if D and D.ready then
+                    dungeon.light(D, p)
+                else
+                    note(p, "Only down in the deep.")
+                end
+            end },
+            { name = "The deep: a week on", run = function(p)
+                dungeon.skip()
+                note(p, "A week is over: the deep falls in and is new.")
             end },
         }
     end,
