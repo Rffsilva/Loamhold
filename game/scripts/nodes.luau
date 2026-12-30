@@ -212,7 +212,7 @@ local ROCK = { stone = true, basalt = true, dirt = true }
 function M.vein(cx, cz)
     local x = math.floor((cx + 0.1 + 0.8 * hash(cx, cz, 91)) * WIDE)
     local z = math.floor((cz + 0.1 + 0.8 * hash(cx, cz, 92)) * WIDE)
-    if hash(cx, cz, 90) < (VEINS[game.biome(x, z) or ""] or 0) then
+    if hash(cx, cz, 90) < (VEINS[lands.of(x, z) or ""] or 0) then
         return x, z, 14 + math.floor(16 * hash(cx, cz, 93))
     end
     return nil
@@ -220,7 +220,7 @@ end
 
 local function lay_vein(x, z, deep)
     local top = ground(x + 0.5, z + 0.5)
-    if not top or top < 1 then
+    if not top or top < 1 or lands.wet(x + 0.5, z + 0.5, top) then
         return
     end
     for _, c in LUMP do
