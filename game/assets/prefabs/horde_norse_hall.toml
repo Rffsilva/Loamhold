@@ -1,0 +1,37 @@
+format = 1
+model = "d2c7c156cde41853ca617cc8675ceb5e"
+size = [
+    140,
+    93,
+    72,
+]
+solid = 351024
+description = "the hall of a stronghold of the norse dead"
+source = "built from 47 shape(s)"
+created = "2026-12-30T14:22:09Z"
+materials = [
+    [
+    260,
+    220060,
+],
+    [
+    1994,
+    116564,
+],
+    [
+    4,
+    4928,
+],
+    [
+    266,
+    4480,
+],
+    [
+    273,
+    3328,
+],
+    [
+    819,
+    1664,
+],
+]

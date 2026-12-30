@@ -1,5 +1,5 @@
 format = 1
-model = "f04c8984c075af59301a62cf0d4511ee"
+model = "0c3cf70b0c3f4d7941f370d84c4b5f11"
 size = [
     7,
     13,
@@ -8,20 +8,20 @@ size = [
 solid = 197
 description = "a small copper oil lantern"
 source = "written in Clay (assets/clay/i_belt_lantern.clay)"
-created = "2026-12-30T15:10:12Z"
+created = "2026-12-30T15:18:16Z"
 materials = [
     [
-    1231,
+    2019,
     126,
 ],
     [
-    1233,
+    2020,
     71,
 ],
 ]
 
 [fine]
-model = "29703d2eacc2109d83f8144d9976b394"
+model = "5b044f8ef505f8817eb3dd4fc4a99043"
 size = [
     26,
     52,

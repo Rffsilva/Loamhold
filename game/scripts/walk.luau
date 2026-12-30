@@ -71,7 +71,8 @@ local WAYS = { { 1, 0, 1 }, { -1, 0, 1 }, { 0, 1, 1 }, { 0, -1, 1 }, { 1, 1, 1.4
 
 -- From a place to within `near` of another: a list of { x, z }, and whether it
 -- gets there (else it ends as close as it could come).
-local function find(from, to, near, most)
+-- shun(x, z): where this one never goes (the dead, into the light), or nil.
+local function find(from, to, near, most, shun)
     local sx, sz = math.floor(from.x), math.floor(from.z)
     local function guess(x, z)
         local dx, dz = math.abs(x + 0.5 - to.x), math.abs(z + 0.5 - to.z)
@@ -144,7 +145,7 @@ local function find(from, to, near, most)
                 if i <= 4 or (open[w[4]] and open[w[5]]) then
                     local x, z = c.x + w[1], c.z + w[2]
                     local y = height(x, z)
-                    if y and y - c.y <= 1.05 and c.y - y <= 3 then
+                    if y and y - c.y <= 1.05 and c.y - y <= 3 and not (shun and shun(x, z)) then
                         if i <= 4 then
                             open[i] = true
                         end
@@ -252,7 +253,7 @@ game.on("tick", function(dt)
             w.asked = true
             job = coroutine.create(function()
                 local to = w.to
-                local way, all = find(e.pos, to, math.max(0.75, w.near), w.most)
+                local way, all = find(e.pos, to, math.max(0.75, w.near), w.most, w.shun)
                 w.asked = nil
                 if w.to ~= to or not game.entity(w.id) then
                     return -- called off meanwhile

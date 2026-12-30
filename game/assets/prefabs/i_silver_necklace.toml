@@ -1,5 +1,5 @@
 format = 1
-model = "c73ff7860dde3d32a913b3b51826c451"
+model = "41deed0b267249f57deb8445d28984b2"
 size = [
     2,
     12,
@@ -8,14 +8,14 @@ size = [
 solid = 4
 description = "a silver chain with a crescent moon"
 source = "written in Clay (assets/clay/i_silver_necklace.clay)"
-created = "2026-12-30T15:10:17Z"
+created = "2026-12-30T15:18:22Z"
 materials = [[
-    1234,
+    2021,
     4,
 ]]
 
 [fine]
-model = "5c53c7bdb339c9e756a3ef8ca864aaec"
+model = "6db46e54882482f299c3345ce2f22eb5"
 size = [
     5,
     45,

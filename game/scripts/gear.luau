@@ -44,7 +44,7 @@ local function wield(want, id)
     if arms then
         want.hand_r = if arms.r then { "wp_" .. id, arms.r } else nil
         want.hand_l = if arms.l then { "wp_" .. id, arms.l } else nil
-    elseif it and (it.tool or id == "bow" or id == "hoe") then
+    elseif it and (it.tool or it.explores or id == "bow" or id == "hoe") then
         want.hand_r = { "i_" .. id, { scale = 0.5, offset = { 0.17, 0.16, 0 } } }
     elseif it then -- blocks, food and the rest: small, in the palm
         want.hand_r = { "i_" .. id, { scale = 0.28, offset = { 0.06, -0.06, 0 } } }

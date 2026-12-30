@@ -194,8 +194,24 @@ function T.rank(id)
     return n
 end
 
--- Tell the founder, and whoever is near.
 local NEAR = 150
+-- A town came this far: an achievement (feats.luau) for its founder and whoever is there.
+-- `n`: as far as this, nil: once more.
+function T.credit(t, deed, n)
+    local c = t.builds[1]
+    for _, p in host.inside() do
+        local e = game.entity(p)
+        if p == t.p or (c and e and kit.dist(e.pos, { x = c.x, y = c.y, z = c.z }) < NEAR) then
+            if n then
+                trees.reach(p, "builder", deed, n)
+            else
+                trees.count(p, "builder", deed)
+            end
+        end
+    end
+end
+
+-- Tell the founder, and whoever is near.
 function T.tell(t, text, seconds)
     local b = t.builds[1]
     for _, p in host.inside() do
@@ -956,7 +972,7 @@ local B = {
         box(4.75, 20.5, 4.75, 6.25, 21.5, 6.25, "paper_lamp")
     end),
     -- walls and gates stand along a line, not on a square
-    wall = { name = "Wall", about = "Click where it starts, then where it ends", icon = "t_wall", work = 1, age = 2, line = true, tiers = {
+    wall = { name = "Wall", about = "Click where it starts, then where it ends. Its lamps keep the dead away: close a ring of walls, with a gate, and all inside is safe", icon = "t_wall", work = 1, age = 2, line = true, tiers = {
         { name = "Wooden wall", cost = { wood = 2 }, hp = 60 }, { name = "Reinforced wall", cost = { wood = 1, stone = 2 }, hp = 110 }, { name = "Stone wall", cost = { stone = 4 }, hp = 200 },
     } },
     gate = { name = "Gate", about = "Opens for your people, shuts when raiders are near", icon = "t_gate", work = 20, age = 2, line = true, tiers = {
@@ -1185,6 +1201,7 @@ local function age_up(t)
     end
     T.tell(t, "Your town is a " .. AGES[t.age].name .. " now. New: " .. AGES[t.age].opens, 10)
     game.track("town_age_" .. t.age, hand(t))
+    T.credit(t, "age", t.age)
 end
 
 T.age_up = age_up
@@ -1365,7 +1382,7 @@ function T.faster(t, b)
     if b.rich == nil then
         b.rich = T.is_rich(b.kind, b.x, b.z)
     end
-    return (1 + T.nearby(t, b.x, b.z, B[b.kind].size)) * (if b.rich then RICH.faster else 1) * (if b.way ~= 2 then 1 elseif MASTERS[b.kind] then MASTERS.with_side else MASTERS.faster)
+    return (1 + T.nearby(t, b.x, b.z, B[b.kind].size)) * (if b.rich then RICH.faster else 1) * (if b.way ~= 2 then 1 elseif MASTERS[b.kind] then MASTERS.with_side else MASTERS.faster) * (1 + 0.02 * T.rank("foreman"))
 end
 
 -- How much of each good the stores hold, and what still fits of one.
@@ -1374,7 +1391,7 @@ function T.cap(t)
     for _, b in t.builds do
         n += if b.done then amount(b, "holds") or 0 else 0
     end
-    return n
+    return math.floor(n * (1 + 0.04 * T.rank("shelves")))
 end
 function T.room(t, res)
     return math.max(0, T.cap(t) - t.stock[res])
@@ -1469,6 +1486,193 @@ function T.owns(x, y, z)
     return nil
 end
 
+---------------------------------------------------------------- what lit walls enclose
+
+-- Walls and gates carry lamps. Where they close a ring (houses, towers and water may be part of
+-- it), all inside is lit land, and the dead (horde.luau) never set foot on it. There is no other
+-- light that keeps them out: no torches to plant. A ring is looked for again whenever something
+-- stands or falls: flooded from outside, what stays dry is inside.
+local OUT, SOLID, WET = 1, 2, 3
+local LEAST = 40 -- metres of ground inside, else it is no ring
+local WIDEST = 400 -- metres: a longer line of walls is no town
+
+-- Looks at the ring of a town: `rest` is called now and then, and may wait.
+function T.look_light(t, rest)
+    t.relight = nil
+    local x0, z0, x1, z1 = math.huge, math.huge, -math.huge, -math.huge
+    for _, b in t.builds do
+        if b.len and b.done then
+            x0, z0 = math.min(x0, b.x - 1), math.min(z0, b.z - 1)
+            x1, z1 = math.max(x1, b.x + (if b.turn == 0 then b.len else 1)), math.max(z1, b.z + (if b.turn == 0 then 1 else b.len))
+        end
+    end
+    local w, h = x1 - x0 + 1, z1 - z0 + 1
+    if x0 == math.huge or w > WIDEST or h > WIDEST then
+        t.light = nil
+        return
+    end
+    local cells = buffer.create(w * h)
+    for _, o in towns do
+        for _, b in o.builds do
+            if b.done and b.kind ~= "farm" and not (b.len and T.overrun(b)) and b.x <= x1 and b.z <= z1 and b.x > x0 - 16 and b.z > z0 - 16 then
+                for _, c in cells_of(b) do
+                    local x, z = c[1] - x0, c[2] - z0
+                    if x >= 0 and z >= 0 and x < w and z < h then
+                        buffer.writeu8(cells, z * w + x, SOLID)
+                    end
+                end
+            end
+        end
+    end
+    if rest then
+        rest()
+    end
+    local list, n = {}, 0
+    local function reach(x, z)
+        local at = z * w + x
+        if x >= 0 and z >= 0 and x < w and z < h and buffer.readu8(cells, at) == 0 then
+            if game.voxel({ x = x0 + x + 0.5, y = -0.5, z = z0 + z + 0.5 }) == "water" then
+                buffer.writeu8(cells, at, WET) -- they don't swim
+            else
+                buffer.writeu8(cells, at, OUT)
+                n += 1
+                list[n] = at
+            end
+        end
+    end
+    for x = 0, w - 1 do
+        reach(x, 0)
+        reach(x, h - 1)
+    end
+    for z = 0, h - 1 do
+        reach(0, z)
+        reach(w - 1, z)
+    end
+    local i = 0
+    while i < n do
+        i += 1
+        local at = list[i]
+        local x, z = at % w, at // w
+        reach(x + 1, z)
+        reach(x - 1, z)
+        reach(x, z + 1)
+        reach(x, z - 1)
+        if rest and i % 300 == 0 then
+            rest()
+        end
+    end
+    local inside = 0
+    for at = 0, w * h - 1 do
+        inside += if buffer.readu8(cells, at) == 0 then 1 else 0
+    end
+    t.light = if inside >= LEAST then { x0 = x0, z0 = z0, w = w, h = h, cells = cells, inside = inside } else nil
+end
+
+local function in_light(l, x, z)
+    x, z = math.floor(x) - l.x0, math.floor(z) - l.z0
+    if x < 0 or z < 0 or x >= l.w or z >= l.h then
+        return false
+    end
+    local v = buffer.readu8(l.cells, z * l.w + x)
+    return v == 0 or v == SOLID
+end
+
+-- Is this place inside lit walls?
+function T.lit(x, z)
+    for _, t in towns do
+        if t.light and in_light(t.light, x, z) then
+            return true
+        end
+    end
+    return false
+end
+
+-- Does a building stand in the light, all round it?
+function T.sheltered(b)
+    local s = B[b.kind].size
+    for k = 0, s, math.max(1, s // 2) do
+        if not (T.lit(b.x + k, b.z - 1) and T.lit(b.x + k, b.z + s) and T.lit(b.x - 1, b.z + k) and T.lit(b.x + s, b.z + k)) then
+            return false
+        end
+    end
+    return true
+end
+
+-- What the dead can get at: finished buildings outside the light. (Not walls, and not the town center.)
+function T.exposed(t)
+    local list = {}
+    for _, b in t.builds do
+        if b.done and not b.len and b.kind ~= "center" and not b.gone and not T.sheltered(b) then
+            table.insert(list, b)
+        end
+    end
+    return list
+end
+
+-- Whoever wore a wall down or mended it: worn below T.overrun its lamps are out, and that is a gap.
+game.every(1, function()
+    for _, t in towns do
+        local out = 0
+        for _, b in t.builds do
+            if b.len and b.done then
+                local worn = T.overrun(b)
+                out += if worn then 1 else 0
+                if worn ~= (b.dark or false) then
+                    T.darken(b, worn)
+                end
+            end
+        end
+        if out ~= (t.lamps_out or 0) then
+            t.lamps_out = out
+            t.relight = game.time()
+        end
+    end
+end)
+
+-- Once in a while: rings that may have closed or opened.
+local looking
+game.on("tick", function()
+    if looking then
+        local ok, err = coroutine.resume(looking.job)
+        if not ok or coroutine.status(looking.job) == "dead" then
+            local t, was = looking.t, looking.was
+            looking = nil
+            if not ok then
+                error(err)
+            elseif towns[t.name] == t and t.told_light and (t.light ~= nil) ~= was then
+                if t.light then
+                    local out = #T.exposed(t)
+                    game.track("town_lit", hand(t))
+                    T.tell(t, "The ring of walls is closed and its lamps burn: the dead will not come in" .. (if out > 0 then ". " .. out .. (if out == 1 then " building stands" else " buildings stand") .. " outside" else ""), 9)
+                    sound.at("bell", T.middle_of(t.builds[1]), 0.3)
+                else
+                    T.tell(t, "There is a gap in the walls: the dead can come in", 8)
+                end
+            end
+            t.told_light = true
+        end
+        return
+    end
+    local now = game.time()
+    for _, t in towns do
+        if t.relight and now >= t.relight and not t.loading then
+            local ms = game.clock
+            looking = { t = t, was = t.light ~= nil }
+            local from
+            looking.job = coroutine.create(function()
+                from = ms()
+                T.look_light(t, function()
+                    if ms() - from > 2 then
+                        coroutine.yield()
+                        from = ms()
+                    end
+                end)
+            end)
+            return
+        end
+    end
+end)
+
 local function middle_of(b)
     if b.len then
         local k = b.len / 2
@@ -1498,6 +1702,59 @@ T.door_of = door_of
 
 ---------------------------------------------------------------- drawing buildings
 
+-- A lamp on top of a wall: what keeps the dead away (see T.lit).
+local LAMPS = 5 -- one every so many metres
+local function lamp(l, x, y, z)
+    table.insert(l, { x - 0.125, y, z - 0.125, x + 0.125, y + 1, z + 0.125, "lib_bark" })
+    table.insert(l, { x - 0.3125, y + 1, z - 0.3125, x + 0.3125, y + 1.625, z + 0.3125, "lantern_light" })
+    table.insert(l, { x - 0.375, y + 1.625, z - 0.375, x + 0.375, y + 1.75, z + 0.375, "lib_bark" })
+end
+
+-- After dark the lamps near somebody light the ground too: every second one, and few, because
+-- a player sees at most 16 lights at once.
+local GLOWS = 10
+local glows = {} -- "x,z" -> mark
+game.every(1.5, function()
+    local h = game.time_of_day() or 12
+    local want, n = {}, 0
+    if h > 18.5 or h < 6 then
+        local list = {}
+        for _, q in kit.players() do
+            for _, t in towns do
+                for _, b in t.builds do
+                    if b.len and b.done and not T.overrun(b) and kit.dist(q.pos, middle_of(b)) < 50 then
+                        for k, c in cells_of(b) do
+                            if (c[1] + c[2]) % (LAMPS * 2) == 0 then
+                                local y = (b.ys and b.ys[k] or b.y) + 4.4
+                                table.insert(list, { kit.dist(q.pos, { x = c[1], y = y, z = c[2] }), c[1] + 0.5, y, c[2] + 0.5 })
+                            end
+                        end
+                    end
+                end
+            end
+        end
+        table.sort(list, function(a, b)
+            return a[1] < b[1]
+        end)
+        for _, l in list do
+            local key = l[2] .. "," .. l[4]
+            if n < GLOWS * #kit.players() and not want[key] then
+                want[key] = l
+                n += 1
+            end
+        end
+    end
+    for key, id in table.clone(glows) do
+        if not want[key] then
+            game.stop(id)
+            glows[key] = nil
+        end
+    end
+    for key, l in want do
+        glows[key] = glows[key] or game.light({ x = l[2], y = l[3], z = l[4] }, 11, { color = "#ffc36a", strength = 2, flicker = 0.12 })
+    end
+end)
+
 local function wall_boxes(b)
     local l = {}
     for k, c in cells_of(b) do
@@ -1509,6 +1766,9 @@ local function wall_boxes(b)
         end
         if (x + z) % 2 == 0 then
             table.insert(l, { x, y + 3, z, x + 1, y + 3.5, z + 1, if b.level < 3 then "lib_bark" else "lib_stone" })
+        end
+        if (x + z) % LAMPS == 0 then
+            lamp(l, x + 0.5, y + 3, z + 0.5)
         end
     end
     return l
@@ -1534,8 +1794,11 @@ local function gate_boxes(b)
     for k = 0, 4, 2 do
         put(k, 5, k + 1, 5.5, beam)
     end
-    put(0, 5, 1, 6, "su_blue")
-    put(4, 5, 5, 6, "su_blue")
+    put(0, 5, 1, 5.75, "su_blue")
+    put(4, 5, 5, 5.75, "su_blue")
+    for _, k in { 0.5, 4.5 } do
+        lamp(l, b.x + (if b.turn == 0 then k else 0.5), y + 5.25, b.z + (if b.turn == 0 then 0.5 else k))
+    end
     return l
 end
 
@@ -1566,6 +1829,17 @@ end
 
 local function put_box(q, fill)
     land.box({ x = q[1], y = q[2], z = q[3] }, { x = q[4], y = q[5], z = q[6] }, fill)
+end
+
+-- The lamps of a wall or gate go out, or burn again.
+function T.darken(b, dark)
+    b.dark = dark
+    for i = 1, b.up do
+        local q = boxes_of(b)[i]
+        if q[7] == "lantern_light" then
+            put_box(q, if dark then "lib_black" else q[7])
+        end
+    end
 end
 
 -- As much of it stands as work was done.
@@ -1706,8 +1980,14 @@ local function finish(t, b)
         redraw(t, b)
     end
     furnish(t, b)
+    t.relight = game.time() + 1
     t.dirty = true
+    if B[b.kind].wonder and not t.loading then
+        T.credit(t, "wonder", 1)
+    end
 end
+
+T.finish = finish
 
 -- The builders are done with the next level.
 local function level_up(t, b)
@@ -1726,6 +2006,7 @@ end
 local heights = {} -- "x,z" -> { y, till }, see level_at
 local function wreck(t, b)
     claim(b, false)
+    t.relight = game.time() + 1
     local cs = cells_of(b)
     walk.changed(cs[1][1] - 2, cs[1][2] - 2, cs[#cs][1] + 2, cs[#cs][2] + 2)
     for _, c in cs do
@@ -3004,6 +3285,11 @@ end
 -- Villagers with nothing to do find it themselves: first what is being built, then the
 -- posts, beginning with the good the town has least of, then what is broken. A few
 -- change places when one good runs out while another is plenty.
+-- So broken that nobody can work there.
+function T.overrun(b)
+    return b.done and b.hp < b.max * 0.3
+end
+
 function T.manage(t, now)
     T.recruit(t)
     local free, posts, counts, sites = {}, {}, {}, {}
@@ -3011,8 +3297,8 @@ function T.manage(t, now)
         local job = u.job
         if job.type == "staff" then
             counts[job.b] = (counts[job.b] or 0) + 1
-            if counts[job.b] > job.b.want then
-                T.order(t, u, { type = "idle" }) -- the players want fewer here
+            if counts[job.b] > job.b.want or T.overrun(job.b) then
+                T.order(t, u, { type = "idle" }) -- the players want fewer here, or it has to be mended first
             end
         elseif job.type == "build" then
             sites[job.b] = (sites[job.b] or 0) + 1
@@ -3049,7 +3335,7 @@ function T.manage(t, now)
             sent = true -- everybody is busy: somebody leaves their work for it
             T.send_builders(t, b)
         end
-        if b.done and def.staff and b.ore ~= 0 and T.room(t, def.makes) > T.cap(t) * 0.05 and not T.starved(t, b.kind) then
+        if b.done and def.staff and b.ore ~= 0 and T.room(t, def.makes) > T.cap(t) * 0.05 and not T.starved(t, b.kind) and not T.overrun(b) then
             for _ = (counts[b] or 0) + 1, b.want do
                 table.insert(posts, b)
             end
@@ -3264,6 +3550,13 @@ end
 
 ---------------------------------------------------------------- raids nobody sees
 
+-- The void wants what a grown town has: until this age it leaves a town alone, and only the dead
+-- (horde.luau) trouble it. Too big, and the void comes; too small, and the dead take the land.
+T.ENVIED = 3
+function T.envied(t)
+    return t.age >= T.ENVIED
+end
+
 -- How many raiders a town draws: more for every night it stood, for its people, its buildings
 -- and above all for what lies in its warehouses; and for every friend there to help.
 function T.raiders(t)
@@ -3364,6 +3657,53 @@ function T.raid_unseen(t, n)
     return out
 end
 
+-- A night with n of the dead about a town that nobody is near. What stands inside lit walls is
+-- never touched; outside it buildings are overrun and people may die, but nothing falls, no goods
+-- go and three villagers always live. Returns { n, shut, held, hurt, villagers }.
+function T.dead_unseen(t, n)
+    local out = { n = n, hurt = 0, villagers = 0 }
+    local list, power, folk = T.exposed(t), 0, {}
+    out.shut = t.light ~= nil and #list == 0
+    if out.shut then
+        return out
+    end
+    for _, u in t.units do
+        power += u.def.power or 0
+        if not u.def.soldier then
+            table.insert(folk, u)
+        end
+    end
+    for _, b in t.builds do
+        power += if b.done and b.kind == "tower" then 1 + b.level else 0
+    end
+    local through = math.ceil(n - power * 1.5)
+    out.held = through <= 0
+    for _ = 1, math.min(through, 5) do
+        local b = #list > 0 and table.remove(list, game.random(1, #list))
+        if b then
+            b.hp = math.max(b.max * 0.2, b.hp - b.max * 0.45 * (1 - 0.2 * T.rank("walls")))
+            out.hurt += 1
+        end
+    end
+    if not t.light then -- (else they sleep inside)
+        out.villagers = math.clamp(through // 6, 0, math.max(0, #folk - 3))
+        for i = 1, out.villagers do
+            dismiss(t, folk[#folk + 1 - i])
+        end
+    end
+    t.dirty = true
+    return out
+end
+
+function T.dead_news(r)
+    if r.shut then
+        return "The dead stood around your walls at night and went away again"
+    elseif r.held then
+        return r.n .. " of the dead came at night and were beaten"
+    end
+    return r.n .. " of the dead came at night: " .. r.hurt .. (if r.hurt == 1 then " building" else " buildings") .. " outside lit walls damaged" .. (if r.villagers > 0 then ", " .. r.villagers .. (if r.villagers == 1 then " villager" else " villagers") .. " killed" else "")
+end
+
 -- What such a raid did, in words.
 function T.raid_news(r)
     local lost = {}
@@ -3393,7 +3733,7 @@ function T.while_away(t, seconds)
         T.produce(t, seconds / (parts + 1), got)
         T.recruit(t, true)
         t.nights = (t.nights or 0) + nights // parts
-        if t.nights > 1 and game.random() >= 0.12 * T.rank("quiet") then
+        if t.nights > 1 and T.envied(t) and game.random() >= 0.12 * T.rank("quiet") then
             table.insert(raids, T.raid_unseen(t, T.raiders(t)))
         end
     end
@@ -3591,6 +3931,10 @@ local function fight(t, u, e, now)
         local best
         for id, f in foes do
             local d = kit.dist(f.pos, e.pos)
+            -- (from inside lit walls nobody runs out to the dead: those who shoot do that from there)
+            if f.kind == "zombie" and d > def.range and not T.lit(f.pos.x, f.pos.z) and T.lit(post.x, post.z) then
+                continue
+            end
             if d < def.sight and kit.dist(f.pos, post) < def.sight + 6 and (not best or d < best) then
                 best, target = d, f
             end
@@ -3950,6 +4294,28 @@ function T.hurt(b, n, pos)
     end
 end
 
+-- The dead at a building: they wreck what is in it, but it stays standing (T.overrun). False: nothing is left to break.
+function T.gnaw(b, n, pos)
+    if b.gone or b.hp <= b.max * 0.2 then
+        return false
+    end
+    b.hp = math.max(b.max * 0.2, b.hp - n * (1 - 0.2 * T.rank("walls")))
+    b.hit = game.time()
+    sound.at("dig", pos, 0.25, "planks")
+    game.effect("dust", { x = pos.x, y = pos.y + 1, z = pos.z }, { x = 0, y = 1, z = 0 }, "planks")
+    b.t.dirty = true
+    if T.overrun(b) and not b.told_overrun then
+        b.told_overrun = true
+        if not b.len then -- (a wall this worn has its lamps out: a gap in the ring, see below T.exposed)
+            T.tell(b.t, "The dead have overrun your " .. string.lower(B[b.kind].name) .. ": no work there until it is mended")
+        end
+    elseif not T.overrun(b) then
+        b.told_overrun = nil
+        T.alarm(b.t, "The dead are at your " .. string.lower(B[b.kind].name) .. (if b.len then "!" else ", outside the walls!"))
+    end
+    return true
+end
+
 function T.alarm(t, text)
     local now = game.time()
     if now > (t.alarmed or 0) then
@@ -4169,6 +4535,14 @@ function T.save(p)
     for _, t in T.own(p) do
         if t.p == p and not t.loading and (t.dirty or game.time() >= (t.saved or 0) + 20) then
             t.dirty, t.saved = false, game.time()
+            -- (what the town became while its founder was away, or before there were achievements)
+            trees.reach(p, "builder", "age", t.age)
+            trees.reach(p, "builder", "line", if t.lines and #t.lines > 0 then 1 else 0)
+            for _, b in t.builds do
+                if b.done and B[b.kind].wonder then
+                    trees.reach(p, "builder", "wonder", 1)
+                end
+            end
             write(t, function(key, text)
                 saves.set_data(p, key_of(t.slot, key), text)
             end)
@@ -4400,6 +4774,8 @@ local function wake(t, breathe)
             breathe()
         end
     end
+    T.look_light(t, breathe)
+    t.told_light = true
     t.loading, t.get, t.closed = nil, nil, nil
     local got, raids = T.while_away(t, t.away)
     local news = {}

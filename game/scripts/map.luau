@@ -25,7 +25,7 @@ local host = {}
 -- open(p): puts the screen up; hint(p, text, seconds); below(pos): under the ground?;
 -- sees(p): out in the world, not at a menu or above a town; places(): what stands where,
 -- a list of { x, z, i = icon, c = colour, t = name }; home(p); fallen(p): where their things
--- lie, and is it an after-image?
+-- lie, and is it an after-image?; sight(p): how much farther than usual p sees; day()
 function M.setup(h)
     host = h
 end
@@ -236,7 +236,7 @@ local function save_house(p, h)
     h.sheet.dirty = {}
     if h.changed then
         h.changed = nil
-        saves.set_data(p, key, string.sub((h.at or "off") .. "|" .. table.concat(h.who, ","), 1, 300))
+        saves.set_data(p, key, string.sub((h.at or "off") .. "|" .. (h.day or 0) .. "|" .. table.concat(h.who, ","), 1, 300))
         for i = 1, HOUSE_MARKS do
             local m = h.marks[i]
             saves.set_data(p, "hq" .. h.slot .. "_" .. i, m and mark_text(m))
@@ -250,11 +250,14 @@ local function load_house(p, slot, breathe)
         return
     end
     local w, name = houses(), kit.name(p)
-    local place, names = string.match(text, "^([^|]*)|(.*)$")
+    local place, drawn, names = string.match(text, "^([^|]*)|(%d+)|(.*)$")
+    if not place then -- from before 0.41, with no day on it
+        place, names = string.match(text, "^([^|]*)|(.*)$")
+    end
     local h = w.by[name .. "/" .. slot]
     local known = h ~= nil and h.whole
     if not known then -- (from its top again if the work was cut off)
-        h = { sheet = sheet(), owner = name, slot = slot, who = {}, marks = {} }
+        h = { sheet = sheet(), owner = name, slot = slot, who = {}, marks = {}, day = tonumber(drawn) }
         w.by[name .. "/" .. slot] = h
         for who in string.gmatch(names or "", "[^,]+") do
             table.insert(h.who, who)
@@ -320,6 +323,7 @@ local function add(p, h)
     end
     h.marks, h.changed = marks, true
     if n > 0 or new > 0 then
+        h.day = host.day()
         add_name(h, name)
     end
     return n, new
@@ -486,7 +490,7 @@ local function draw_side(p)
     game.ui_set(p, "mp_house", if h then true else nil)
     game.ui_set(p, "mp_title", if h then "House map" else "Your map")
     game.ui_set(p, "mp_size", area(shown_sheet(p).cells) .. " seen")
-    game.ui_set(p, "mp_who", if h then (if #h.who > 0 then "Drawn by " .. table.concat(h.who, ", ") else "Nobody has drawn on it yet") else nil)
+    game.ui_set(p, "mp_who", if h then (if #h.who > 0 then "Drawn by " .. table.concat(h.who, ", ") .. (if (h.day or 0) > 0 then ". Last on day " .. h.day .. ": the land may have changed since" else "") else "Nobody has drawn on it yet") else nil)
     game.ui_set(p, "mp_note", v.note)
     game.ui_set(p, "mp_name", v.name)
     game.ui_set(p, "mp_full", if not h and #own[p].marks >= MARKS then true else nil)
@@ -608,7 +612,7 @@ end)
 
 local RING = {} -- squares around a place, the nearest first
 do
-    local r = FAR // CELL + 1
+    local r = math.ceil(FAR * 2.3) // CELL + 1 -- (the farthest sight there is, explorer.luau)
     for x = -r, r do
         for z = -r, r do
             table.insert(RING, { x, z, math.sqrt(x * x + z * z) * CELL })
@@ -620,15 +624,17 @@ do
 end
 
 local todo = {} -- player -> { x, z, far, i }: the ring they look over now
+local strips = {} -- player -> { cells, i, new, done }: a survey being drawn
 
 game.every(0.5, function()
     for p, s in own do
         local e = s.ready and game.entity(p)
         if e and host.sees(p) then
             local x, z, up = e.pos.x // CELL, e.pos.z // CELL, e.pos.y // 6
-            if (s.x ~= x or s.z ~= z or s.up ~= up) and not host.below(e.pos) then
-                s.x, s.z, s.up = x, z, up
-                todo[p] = { x = x, z = z, far = math.clamp(NEAR + (e.pos.y - 6) * 1.1, NEAR, FAR), i = 1 }
+            local wide = host.sight(p)
+            if (s.x ~= x or s.z ~= z or s.up ~= up or s.wide ~= wide) and not host.below(e.pos) then
+                s.x, s.z, s.up, s.wide = x, z, up, wide
+                todo[p] = { x = x, z = z, far = math.clamp(NEAR + (e.pos.y - 6) * 1.1, NEAR, FAR) * wide, i = 1 }
             end
         end
         local v = view[p]
@@ -644,6 +650,23 @@ end)
 -- A few looks each tick: one costs the engine about a fifth of a millisecond.
 game.on("tick", function()
     local looks = 6
+    for p, t in strips do
+        local s = own[p]
+        while s and t.cells[t.i] and looks > 0 do
+            local c = t.cells[t.i]
+            t.i += 1
+            if not at(s, c[1], c[2]) then
+                looks -= 1
+                t.new += if put(s, c[1], c[2], look(c[1], c[2])) then 1 else 0
+            end
+        end
+        if not s or not t.cells[t.i] then
+            strips[p] = nil
+            if s then
+                t.done(t.new)
+            end
+        end
+    end
     for p, t in todo do
         local s = own[p]
         for _ = 1, 120 do
@@ -669,6 +692,92 @@ game.on("tick", function()
         end
     end
 end)
+
+---------------------------------------------------------------- for the explorer's tools (explorer.luau)
+
+function M.can_see(p)
+    local e = game.entity(p)
+    return e ~= nil and own[p] ~= nil and host.sees(p) and not host.below(e.pos)
+end
+
+M.area = area
+function M.size(p)
+    return if own[p] then area(own[p].cells) else ""
+end
+
+-- Draws a strip `long` metres the way p looks, wider the farther it is. done(n): how many squares were new.
+function M.survey(p, pos, dir, long, done)
+    local flat = math.max(0.01, math.sqrt(dir.x * dir.x + dir.z * dir.z))
+    local ax, az = dir.x / flat, dir.z / flat
+    local cx, cz, r = pos.x // CELL, pos.z // CELL, long // CELL + 1
+    local cells = {}
+    for x = -r, r do
+        for z = -r, r do
+            local ahead, aside = (x * ax + z * az) * CELL, math.abs(x * az - z * ax) * CELL
+            if ahead > 0 and ahead <= long and aside <= 16 + 0.3 * ahead then
+                table.insert(cells, { cx + x, cz + z, ahead })
+            end
+        end
+    end
+    table.sort(cells, function(a, b)
+        return if a[3] ~= b[3] then a[3] < b[3] elseif a[1] ~= b[1] then a[1] < b[1] else a[2] < b[2]
+    end)
+    strips[p] = { cells = cells, i = 1, new = 0, done = done }
+end
+
+-- A mark on p's own map. False when there is no room for one more.
+function M.mark(p, x, z, name)
+    local s = own[p]
+    if not s or #s.marks >= MARKS then
+        return false
+    end
+    table.insert(s.marks, { x = math.floor(x), z = math.floor(z), t = if name then clean(name) else "Mark " .. #s.marks + 1 })
+    keep_marks(p, s)
+    return true
+end
+
+-- What stands on land that is not on p's map, and has no mark there yet.
+function M.unknown(p)
+    local s, out = own[p], {}
+    for _, o in if s then host.places() else {} do
+        local new = not at(s, o.x // CELL, o.z // CELL)
+        for _, m in s.marks do
+            new = new and (m.x - o.x) ^ 2 + (m.z - o.z) ^ 2 > 100
+        end
+        if new then
+            table.insert(out, o)
+        end
+    end
+    return out
+end
+
+-- The nearest land that nobody here has drawn, on any map: its place and how far (in tens of metres).
+function M.nearest_new(p, pos)
+    local sheets = {}
+    for _, s in own do
+        table.insert(sheets, s)
+    end
+    for _, h in houses().by do
+        table.insert(sheets, h.sheet)
+    end
+    local best, bx, bz = 1200, nil, nil
+    for k = 0, 15 do
+        local a = k / 8 * math.pi
+        local ax, az = math.cos(a), math.sin(a)
+        for d = 40, best - 10, 16 do
+            local x, z = pos.x + ax * d, pos.z + az * d
+            local known = false
+            for _, s in sheets do
+                known = known or at(s, x // CELL, z // CELL) ~= nil
+            end
+            if not known then
+                best, bx, bz = d, x, z
+                break
+            end
+        end
+    end
+    return bx, bz, math.floor(best / 10 + 0.5) * 10
+end
 
 ---------------------------------------------------------------- saves
 
@@ -717,7 +826,12 @@ function M.save(p)
 end
 
 function M.leave(p)
-    own[p], view[p], todo[p] = nil, nil, nil
+    own[p], view[p], todo[p], strips[p] = nil, nil, nil, nil
+end
+
+-- How many squares of 8 m p's own map has.
+function M.squares(p)
+    return own[p] and own[p].ready and own[p].cells or 0
 end
 
 -- The world is shut.
@@ -725,6 +839,7 @@ function M.clear()
     table.clear(looked)
     table.clear(own)
     table.clear(todo)
+    table.clear(strips)
 end
 
 return M

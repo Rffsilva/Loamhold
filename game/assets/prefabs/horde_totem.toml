@@ -1,0 +1,50 @@
+format = 1
+model = "0adff18cf48dacceb570c1e0e378ea96"
+size = [
+    14,
+    61,
+    33,
+]
+solid = 3988
+description = "a pole of skulls grown over by the nest"
+source = "built from 23 shape(s)"
+created = "2026-12-30T14:21:40Z"
+materials = [
+    [
+    2097,
+    1610,
+],
+    [
+    277,
+    932,
+],
+    [
+    263,
+    835,
+],
+    [
+    2104,
+    338,
+],
+    [
+    2106,
+    109,
+],
+    [
+    2101,
+    82,
+],
+    [
+    2102,
+    82,
+],
+]
+
+[fine]
+model = "2a947934d7dc69048663e79186f0adce"
+size = [
+    28,
+    122,
+    66,
+]
+detail = 2

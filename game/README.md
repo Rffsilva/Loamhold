@@ -25,7 +25,7 @@ down for ore, and get home before dark.
 ## One tool, and building
 
 Beside your armour in the inventory (E) is one slot for your tool: a weapon with
-skills of its own. Tab takes it out and puts it away, so there are two ways to play:
+skills of its own, or one of the explorer's tools. Tab takes it out and puts it away, so there are two ways to play:
 
 - **Your tool is out**: the bar is its five skills, left click strikes and right
   click is its own attack where it has one.
@@ -108,7 +108,9 @@ switch on goes off when you leave the world. What you take stays.
 
 There is no level. Each way of playing has a tree: **fighter**, **crafter**, **builder**
 and **explorer**. What you do fills the bar of the tree it belongs to, and a full bar
-is a point for that tree's choices (T). Being near a creature when it falls counts as
+is a point for that tree's choices (T). Doing things gives up to 20 points in each tree;
+**achievements** give more: being there when a boss falls, taking a town to the City age,
+filling your map, making starstone armour. Being near a creature when it falls counts as
 much as striking it. Every tool belongs to a tree, and the bar at the bottom shows the
 tree of the tool that is out.
 
@@ -173,6 +175,24 @@ a mark in the list to look there. Your map and marks are kept with the world, an
 right click it. **Add what I know** draws all you have seen on it, and your marks with your name. Everyone who comes to
 it sees what everybody found, so one can go north and one south, and the map at home shows it all. It says who drew on
 it. Take it down and the next one you put up shows the same. You can have three.
+
+The house map says on which day it was last drawn, since the land may have changed since.
+
+## The explorer's tools
+
+Both are made at a workbench and go in the tool slot, like a weapon with skills.
+
+- **The detector** (two copper bars, a coal, two sticks) ticks faster and pulls harder the closer you are to what it
+  feels, and most of all when you point it there. Choose what it feels with 1 and 2: metals within 14 m, chests within 60 m.
+  Besides those in ruins there are old chests in the ground all over the land, two blocks down. 5 or left click sends a ping that shows
+  the places to everyone near.
+- **The field map** (four sticks, four hides, a coal) draws half as far again around you while you hold it. 1 is a survey: a long strip of the land
+  you look at, best from high up. 2 marks the place you look at. Left click opens your map.
+
+What the explorer's tree (T) adds: seeing and feeling farther, being ready sooner and luck with chests, for every explorer; and
+masteries, where you go one way. A **Prospector** knows which ore it is and feels starstone and glowshards; a **Treasure hunter** feels buried
+treasure that nobody else can find. A **Surveyor** draws much farther; a **Pathfinder** reads the land and marks places not found yet.
+What lies in the ground moves every five days, so there is always something new to find.
 
 ## Your own town
 
@@ -308,7 +328,7 @@ place it there. Each land has one building that stands nowhere else (4 villagers
   What stands stays as it is: choose a piece to make it better, or press "Better walls everywhere".
   A wall costs 2 wood, or 1 wood and 2 stone, or 4 stone a metre. You may build as many as you like.
 - Soldiers live in their barracks and take no room in the houses.
-- Raids come out of the void. At dusk the air tears somewhere outside the town: you hear it, a line says on which
+- From the Town age on the void envies you. Then raids come out of it: at dusk the air tears somewhere outside the town: you hear it, a line says on which
   side and how many will come, and an arrow on the land points there. At nightfall the gate opens. Press T to look at it.
 - While they are here your village is under attack: a red bar at the top says so and how many are left, a horn and then the bell sound,
   and a red light burns over the town center. Every soldier leaves their place and goes for whoever comes near a building; with nobody
@@ -409,6 +429,28 @@ it, and that cave is safe for good.
 
 Where the void comes from is told by the pages of an old diary. One lies in the chest of each ruin, one in each dead
 city, and the last somewhere you will know when you get there. Esc, then "Pages", to read them again.
+
+## The dead, and lit walls
+
+Every kind of land has its own force of the dead, with a threat level: calm, uneasy, dangerous or deadly.
+It stands under the clock at the top right, for the land you are in, with a bar.
+
+- Every day that nobody fights in a land, its threat rises. The dead set up small camps first, then build them up into
+  outposts with walls, and in a deadly land into a stronghold. Each land builds in its own style: Roman tents and
+  palisades on the plains, longhouses in the snow, sandstone gates in the desert.
+- To clear a camp, burst its nests: the dead around them crumble, the camp leaves gold and iron, and the threat falls,
+  most of all for a stronghold. Beating five of the dead in a day keeps it from rising.
+- They are never gone for good. The land is quiet for a day or two, then they gather again.
+- Camps near stand on the map (campfires) and in the line under the clock.
+- From the Village age on the dead come to your town at night. **They never set foot inside lit walls.** Walls and gates
+  carry lamps: close a ring with them (water, houses and towers may be part of it) and you are told so.
+  There are no torches to plant: only walls keep them out.
+- What stands outside the ring they wreck until nobody can work there. It never falls: your people mend it.
+- A stronghold near your town raids it on some nights; you hear its drums at dusk. Raiders go for the walls themselves.
+  A piece that is worn down goes dark, and that is a gap until it is mended. Towers, soldiers and you can stop them,
+  or burn the stronghold down.
+- While nobody is there or the world is closed, the camps grow and the nights are worked out: a town inside a closed ring
+  loses nothing, and no town is ever lost.
 
 ## When you fall
 

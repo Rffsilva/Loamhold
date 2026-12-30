@@ -1,0 +1,42 @@
+format = 1
+model = "638896c02349ac72435bb998287c019a"
+size = [
+    7,
+    55,
+    18,
+]
+solid = 1172
+description = "what the roman dead set up at the edge of a camp"
+source = "built from 10 shape(s)"
+created = "2026-12-30T14:21:40Z"
+materials = [
+    [
+    273,
+    588,
+],
+    [
+    302,
+    280,
+],
+    [
+    263,
+    180,
+],
+    [
+    277,
+    122,
+],
+    [
+    2097,
+    2,
+],
+]
+
+[fine]
+model = "e91d6b64ab717f38ee8d4e3e159923eb"
+size = [
+    13,
+    109,
+    36,
+]
+detail = 2

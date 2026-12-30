@@ -8,7 +8,7 @@ size = [
 solid = 1388
 description = "a parachute of qompi cloth, open, with its cords"
 source = "written in Clay (assets/clay/wu_parachute_open.clay)"
-created = "2026-12-30T15:10:16Z"
+created = "2026-12-30T15:18:21Z"
 materials = [
     [
     3944,
@@ -21,7 +21,7 @@ materials = [
 ]
 
 [fine]
-model = "df7f689f1c39c79135e4d81ce1bd4835"
+model = "1f72bc1a23fa9081dffc8e8c78131698"
 size = [
     160,
     139,

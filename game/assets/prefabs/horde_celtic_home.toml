@@ -1,0 +1,50 @@
+format = 1
+model = "5fcfb8c07d2cfb729398b6004a803b86"
+size = [
+    62,
+    48,
+    62,
+]
+solid = 73592
+description = "a home in a camp of the celtic dead"
+source = "built from 15 shape(s)"
+created = "2026-12-30T14:21:58Z"
+materials = [
+    [
+    1058,
+    32802,
+],
+    [
+    1164,
+    30168,
+],
+    [
+    1057,
+    4560,
+],
+    [
+    263,
+    3636,
+],
+    [
+    266,
+    2240,
+],
+    [
+    277,
+    184,
+],
+    [
+    2097,
+    2,
+],
+]
+
+[fine]
+model = "529fe5574787b09830ad132e9965a235"
+size = [
+    124,
+    96,
+    124,
+]
+detail = 2

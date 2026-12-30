@@ -1,5 +1,5 @@
 format = 1
-model = "b0d2fb6aa4167a45c24514c714f82442"
+model = "f60b5c01ae74d553b0aa763654b4d638"
 size = [
     11,
     9,
@@ -8,20 +8,20 @@ size = [
 solid = 101
 description = "a veil wound for the face, with a blue hem"
 source = "written in Clay (assets/clay/i_sand_veil.clay)"
-created = "2026-12-30T15:10:19Z"
+created = "2026-12-30T15:18:24Z"
 materials = [
     [
     1216,
     72,
 ],
     [
-    1235,
+    2022,
     29,
 ],
 ]
 
 [fine]
-model = "3f4a61286e2f1913289ce589d1d04556"
+model = "2356f24afcf9de70bb1f77fe35ef0b7b"
 size = [
     41,
     35,
