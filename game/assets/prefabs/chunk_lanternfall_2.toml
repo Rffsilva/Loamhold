@@ -1,0 +1,15 @@
+format = 1
+model = "1db0ad0423a66a11b10a2faafee42377"
+size = [
+    12,
+    14,
+    12,
+]
+solid = 1632
+description = "Loamhold's own lanternfall 2"
+source = "built from 2 shape(s)"
+created = "2026-12-30T14:04:32Z"
+materials = [[
+    3933,
+    1632,
+]]

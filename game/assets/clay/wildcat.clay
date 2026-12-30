@@ -1,0 +1,2 @@
+model wildcat "a striped forest cat"
+animal house_cat height=0.42 brush=1.5 tail=0.9 ear=1.1 thick=1.15

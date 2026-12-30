@@ -1,0 +1,9 @@
+model a_linen_thigh "linen thigh plate"
+style painted round=0.006 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color a #e9dfc8
+color d #b4a586
+color l #5f7fd6
+color g #c8962e
+part main at=0,2,0
+  box at=0,-0.17,0 size=0.225,0.31,0.21 round=0.025 color=a
+  box at=0,-0.05,0 size=0.24,0.06,0.215 round=0.015 color=d

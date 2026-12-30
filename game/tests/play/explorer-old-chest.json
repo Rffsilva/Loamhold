@@ -1,0 +1,244 @@
+{
+  "description": "The detector leads to an old chest in the ground, and digging there opens it",
+  "world": "main",
+  "bots": [
+    "ana"
+  ],
+  "steps": [
+    {
+      "ticks": 30
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "t_play"
+        }
+      ]
+    },
+    {
+      "ticks": 60
+    },
+    {
+      "ticks": 2,
+      "inputs": [
+        {
+          "bot": "ana",
+          "controls": {
+            "dev": true
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 3,
+      "inputs": [
+        {
+          "bot": "ana",
+          "controls": {
+            "dev": false
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "tab_items"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "gr_4"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "it_24"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "it_13"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "close"
+        }
+      ]
+    },
+    {
+      "ticks": 4
+    },
+    {
+      "ticks": 2,
+      "inputs": [
+        {
+          "bot": "ana",
+          "controls": {
+            "tool": true
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 5,
+      "inputs": [
+        {
+          "bot": "ana",
+          "controls": {
+            "tool": false
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 3,
+      "inputs": [
+        {
+          "bot": "ana",
+          "cheat": {
+            "teleport": [
+              -23.5,
+              9.5,
+              -35.2
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 20
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "key2"
+        }
+      ]
+    },
+    {
+      "ticks": 20,
+      "inputs": [
+        {
+          "bot": "ana",
+          "aim_at": [
+            -23.5,
+            7.0,
+            -36.5
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 2,
+      "inputs": [
+        {
+          "bot": "ana",
+          "controls": {
+            "tool": true
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 5,
+      "inputs": [
+        {
+          "bot": "ana",
+          "controls": {
+            "tool": false
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "key4"
+        }
+      ]
+    },
+    {
+      "ticks": 45,
+      "inputs": [
+        {
+          "bot": "ana",
+          "aim_at": [
+            -23.5,
+            7.9,
+            -36.5
+          ],
+          "hold_primary": true
+        }
+      ]
+    },
+    {
+      "ticks": 45,
+      "inputs": [
+        {
+          "bot": "ana",
+          "aim_at": [
+            -23.5,
+            7.0,
+            -36.5
+          ],
+          "hold_primary": true
+        }
+      ]
+    },
+    {
+      "ticks": 45,
+      "inputs": [
+        {
+          "bot": "ana",
+          "aim_at": [
+            -23.5,
+            6.1,
+            -36.5
+          ],
+          "hold_primary": true
+        }
+      ]
+    }
+  ],
+  "expect": [
+    {
+      "expect": "no_errors"
+    },
+    {
+      "expect": "hud",
+      "bot": "ana",
+      "contains": "An old chest!"
+    },
+    {
+      "expect": "heard",
+      "sound": "level_up_chime",
+      "bot": "ana"
+    }
+  ]
+}

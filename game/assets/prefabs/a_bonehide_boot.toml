@@ -1,0 +1,30 @@
+format = 1
+model = "02b2a2f81548a36a8fe66a49e5b72e57"
+size = [
+    6,
+    5,
+    4,
+]
+solid = 74
+description = "bonehide boot"
+source = "written in Clay (assets/clay/a_bonehide_boot.clay)"
+created = "2026-12-30T13:37:33Z"
+materials = [
+    [
+    1229,
+    62,
+],
+    [
+    1216,
+    12,
+],
+]
+
+[fine]
+model = "6d70b464324d87fbbf4ac1260766c2b0"
+size = [
+    22,
+    19,
+    14,
+]
+detail = 4

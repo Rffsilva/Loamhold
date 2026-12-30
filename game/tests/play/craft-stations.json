@@ -1,0 +1,624 @@
+{
+  "description": "Finding materials fills the recipe book; cloth and a robe come from the loom, a pick and a helmet from the forge, worn things are mended there, and a kiln turns tar into carbon",
+  "world": "main",
+  "bots": [
+    "ana"
+  ],
+  "steps": [
+    {
+      "ticks": 30
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "click": "t_play",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 206
+    },
+    {
+      "ticks": 2,
+      "inputs": [
+        {
+          "controls": {
+            "dev": true
+          },
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 2,
+      "inputs": [
+        {
+          "controls": {
+            "dev": false
+          },
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "click": "tab_items",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "click": "kit_8",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "click": "kit_1",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "click": "close",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 20
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "act": "key4",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 6,
+      "inputs": [
+        {
+          "act": "secondary",
+          "aim_at": [
+            34.5,
+            6.0,
+            21.5
+          ],
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "act": "key5",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 6,
+      "inputs": [
+        {
+          "act": "secondary",
+          "aim_at": [
+            35.5,
+            6.0,
+            21.5
+          ],
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "act": "key6",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 6,
+      "inputs": [
+        {
+          "act": "secondary",
+          "aim_at": [
+            36.5,
+            6.0,
+            21.5
+          ],
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "act": "key7",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 6,
+      "inputs": [
+        {
+          "act": "secondary",
+          "aim_at": [
+            37.5,
+            5.0,
+            21.5
+          ],
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "act": "key1",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 8,
+      "inputs": [
+        {
+          "act": "interact",
+          "aim_at": [
+            36.5,
+            6.3,
+            21.5
+          ],
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "click": "recipe.1",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "click": "many",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "click": "recipe.4",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "click": "make",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "click": "close",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 12
+    },
+    {
+      "ticks": 8,
+      "inputs": [
+        {
+          "act": "interact",
+          "aim_at": [
+            34.5,
+            6.3,
+            21.5
+          ],
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "click": "recipe.1",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "click": "many",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "click": "close",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 12
+    },
+    {
+      "ticks": 8,
+      "inputs": [
+        {
+          "act": "interact",
+          "aim_at": [
+            35.5,
+            6.3,
+            21.5
+          ],
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "click": "recipe.6",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "click": "make",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "click": "recipe.12",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "click": "make",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "click": "recipe.2",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "click": "close",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 12
+    },
+    {
+      "ticks": 6,
+      "inputs": [
+        {
+          "act": "inventory",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "click": "s29",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "click": "s1",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "click": "s1",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "click": "s5",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "click": "a2",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "click": "s5",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "click": "s1",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "click": "close",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 10
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "act": "key1",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 90,
+      "inputs": [
+        {
+          "act": "primary",
+          "hold_primary": true,
+          "aim_at": [
+            34.5,
+            5.9,
+            17.5
+          ],
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 8,
+      "inputs": [
+        {
+          "act": "interact",
+          "aim_at": [
+            35.5,
+            6.3,
+            21.5
+          ],
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "click": "mend.1",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "click": "close",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 12
+    },
+    {
+      "ticks": 8,
+      "inputs": [
+        {
+          "act": "interact",
+          "aim_at": [
+            37.5,
+            5.3,
+            21.5
+          ],
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 6
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "click": "s19",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "click": "kin",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "click": "s28",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "click": "kfuel",
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 240
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "click": "kout",
+          "bot": "ana"
+        }
+      ]
+    }
+  ],
+  "expect": [
+    {
+      "expect": "no_errors"
+    },
+    {
+      "expect": "event",
+      "event": "track",
+      "trigger": "recipes",
+      "bot": "ana"
+    },
+    {
+      "expect": "event",
+      "event": "track",
+      "trigger": "made_cloth",
+      "bot": "ana"
+    },
+    {
+      "expect": "event",
+      "event": "track",
+      "trigger": "made_linen_plate",
+      "bot": "ana"
+    },
+    {
+      "expect": "event",
+      "event": "track",
+      "trigger": "made_stick",
+      "bot": "ana"
+    },
+    {
+      "expect": "event",
+      "event": "track",
+      "trigger": "iron_pick",
+      "bot": "ana"
+    },
+    {
+      "expect": "event",
+      "event": "track",
+      "trigger": "made_iron_helmet",
+      "bot": "ana"
+    },
+    {
+      "expect": "event",
+      "event": "track",
+      "trigger": "mended",
+      "bot": "ana"
+    },
+    {
+      "expect": "event",
+      "event": "track",
+      "trigger": "smelted",
+      "bot": "ana"
+    }
+  ]
+}

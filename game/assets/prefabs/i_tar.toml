@@ -1,0 +1,30 @@
+format = 1
+model = "82f6e527d7b9dd2904d79dd523341b06"
+size = [
+    10,
+    8,
+    9,
+]
+solid = 417
+description = "a pot of tar"
+source = "written in Clay (assets/clay/i_tar.clay)"
+created = "2026-12-30T13:36:42Z"
+materials = [
+    [
+    2267,
+    416,
+],
+    [
+    2639,
+    1,
+],
+]
+
+[fine]
+model = "3695fd5f7e91d1acb42e30ee53934c1d"
+size = [
+    37,
+    29,
+    34,
+]
+detail = 4

@@ -1,0 +1,30 @@
+format = 1
+model = "d0d0cb387a003f717c77f46d49c4f4cf"
+size = [
+    6,
+    4,
+    8,
+]
+solid = 120
+description = "linen belt plates"
+source = "written in Clay (assets/clay/a_linen_belly.clay)"
+created = "2026-12-30T13:36:54Z"
+materials = [
+    [
+    3530,
+    80,
+],
+    [
+    1219,
+    40,
+],
+]
+
+[fine]
+model = "37ae74c87f3fec7c42eace15dfd5aacc"
+size = [
+    21,
+    13,
+    32,
+]
+detail = 4

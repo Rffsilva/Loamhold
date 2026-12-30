@@ -1,0 +1,66 @@
+{
+  "description": "The Monkey King in the first pagoda talks, and gives fireworks the first time",
+  "world": "main",
+  "bots": [
+    "ana"
+  ],
+  "steps": [
+    {
+      "ticks": 30
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "t_play"
+        }
+      ]
+    },
+    {
+      "ticks": 206
+    },
+    {
+      "ticks": 240,
+      "inputs": [
+        {
+          "bot": "ana",
+          "cheat": {
+            "teleport": [
+              308.5,
+              7.1,
+              120
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 6,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "secondary",
+          "aim_at": [
+            308.5,
+            7.4,
+            118
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 6
+    }
+  ],
+  "expect": [
+    {
+      "expect": "no_errors"
+    },
+    {
+      "expect": "hud",
+      "bot": "ana",
+      "contains": "Bull Demon King on my road"
+    }
+  ]
+}

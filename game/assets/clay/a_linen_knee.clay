@@ -1,0 +1,9 @@
+model a_linen_knee "linen knee"
+style painted round=0.006 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color a #e9dfc8
+color d #b4a586
+color l #5f7fd6
+color g #c8962e
+part main at=0,2,0
+  ball at=0.06,-0.01,0 size=0.17,0.17,0.2 color=l
+  box at=0,-0.1,0 size=0.21,0.13,0.2 round=0.02 color=a

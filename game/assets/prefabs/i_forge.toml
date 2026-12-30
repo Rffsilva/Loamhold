@@ -1,0 +1,29 @@
+format = 1
+model = "d290634f232adb4a80ee4630d56bc713"
+size = [
+    16,
+    16,
+    16,
+]
+solid = 2596
+description = "Loamhold's own forge"
+source = "built from 10 shape(s)"
+created = "2026-12-30T13:33:22Z"
+materials = [
+    [
+    3,
+    2108,
+],
+    [
+    1999,
+    368,
+],
+    [
+    1060,
+    72,
+],
+    [
+    1990,
+    48,
+],
+]

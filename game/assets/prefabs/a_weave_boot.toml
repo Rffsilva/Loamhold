@@ -1,0 +1,30 @@
+format = 1
+model = "df9db4c61afb116c59e5984c5439505b"
+size = [
+    6,
+    5,
+    4,
+]
+solid = 74
+description = "weave boot"
+source = "written in Clay (assets/clay/a_weave_boot.clay)"
+created = "2026-12-30T13:37:17Z"
+materials = [
+    [
+    1224,
+    62,
+],
+    [
+    1225,
+    12,
+],
+]
+
+[fine]
+model = "45caef9ce69617747c87eb2bb088e683"
+size = [
+    22,
+    19,
+    14,
+]
+detail = 4

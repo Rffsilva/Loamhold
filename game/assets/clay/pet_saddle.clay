@@ -1,0 +1,11 @@
+model pet_saddle "a leather riding saddle on a red blanket"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color leather #6b3d22
+color cloth #a8322c
+color trim #e0b04a
+cyl -0.3,0,0 0.3,0,0 r=0.3 color=cloth
+cyl -0.33,0,0 -0.29,0,0 r=0.31 color=trim
+cyl 0.29,0,0 0.33,0,0 r=0.31 color=trim
+hull -0.22,0.27,0.12 -0.22,0.27,-0.12 0.2,0.27,0.09 0.2,0.27,-0.09 -0.24,0.4,0.08 -0.24,0.4,-0.08 0.2,0.38,0.04 0.2,0.38,-0.04 -0.05,0.31,0.12 -0.05,0.31,-0.12 round=0.03 color=leather
+tube 0.02,0.2,0.27 0.02,-0.15,0.33 r=0.02 pair color=leather
+cut box at=0,-0.55,0 size=2,0.9,2

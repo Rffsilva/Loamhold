@@ -111,7 +111,7 @@ A tool is a way to play: whoever has it out is a miner, a mage, a farmer. New
 things follow these rules.
 
 - One tool is equipped, in its own slot beside the armour (bag slot 41), and works only from there: something with skills
-  of its own (`equip` in `scripts/items.luau`; today the class weapons). Tab takes it out (`s.out`) and puts it away.
+  of its own (`equip` in `scripts/items.luau`; today the class weapons and the explorer's tools). Tab takes it out (`s.out`) and puts it away.
 - With it away the player builds and crafts: the bar is things, and the one chosen is in the hand. Picks, axes, hoes, swords and bows are such things.
 - There is one bar: the tool's skills, or things. Never show two bars, or make the wheel the only way to something.
 - Left click uses what is in the hand (`held`, `hand_slot`), right click places, eats or plants the thing chosen (`chosen`).
@@ -129,11 +129,50 @@ things follow these rules.
   tool has one) and its `tr_` key in `scripts/saves.luau`. Never change or reuse an id: saves hold them.
 - Something a player did: `trees.did(p, tree, deed, n, worth, pos, land)`. A choice works where a
   script asks `trees.rank(p, id)`.
+- Points (Ricardo, 2026-12-30): doing things gives at most `trees.CAP` (20) in a tree, more come from achievements
+  (`scripts/feats.luau`, one line each), which count from the start. They reward going out and doing something, being there and never
+  the last blow. Counters go up through `trees.did` (fills the bar too), `trees.count` or `trees.reach` (as far as), a
+  town's through `T.credit` (its founder and who is near). A new boss in `trees.LANDS` has its achievement by itself.
+- A tree needs room for its points, about 40: `pairs` (one of two) and `stats` (any of them), at most 4 pairs and 4 stats on the page.
 - Each tree may have a `drawback` that grows with it; only the builder's is decided.
 - A land's boss waits for one task of every tree, done by anyone in the world. Beating it opens its
   suits to everyone in the world (`trees.LANDS`).
 - Nothing assumes a group size. The arena shuts when a boss wakes, and its strength is set then
   from who is inside (`M.SHARE` and `hard` in `scripts/bosses.luau`).
+
+## The explorer: the rules
+
+Ricardo (2026-12-30): "I want it to feel like a class", somebody you want in your party, who sails off and brings back a map
+for the wall that shows "what the world looks like. On that day". Exploring is never finished: things move.
+
+- `scripts/explorer.luau`: the tools (`M.TOOLS`), what they can do and the numbers. A tool is one item with `explores` and `equip`
+  in `scripts/items.luau` and one table there; its keys 1 to 5 are the bar, left click its first use.
+- A skill with `needs` opens with that mastery. A mastery makes a tool better or lets it find what nobody else's finds; the talents under them (`stats`) are for every explorer.
+- The detector feels one kind of thing at a time (`mode`), stronger when near and when held toward it. Without a mastery it never says which ore.
+- More things to feel (a cave mouth, a hidden door): add a function to `explorer.FINDS` that returns `{ key, pos, name }`. Only what this player has not found.
+- What lies buried is worked out from the place and the day (`cache_in`), not saved; only what was dug up is (`xc`). It moves every 5 days (`DAYS`).
+- What an explorer finds is for everybody: a ping is seen by all who are near, and a house map keeps the day it was last drawn.
+- Ore is looked for a few cells a tick (`FRESH`, `KNOWN`) for all players together. Whoever changes cells in another way than `land.on_cell` must tell `explorer.laid` or `dug`.
+- The models come from `sources/explorer/build.py`.
+
+## Crafting and armour: the rules
+
+Recipes and items are data in `scripts/items.luau`; `scripts/crafting.luau` is the book, the stations and mending;
+the screen is `assets/ui/craft.glass`. Ricardo's decisions (2026-12-30): recipes come from finding a material, never from
+guessing; crafting is a loop of its own, not tied to the town's ages; one refining step for each material.
+
+- A recipe is known once one of `r.taught` was carried. That follows from what it takes (the rarest in `RARE`), or from `TAUGHT`.
+  `LEADS`: finding a thing also counts as finding what it is refined into. Saved as `cr_found` and `cr_made`, by the order of `ORDER`.
+- `recipe(...)` is a shape for the grid, `at(station, out, n, cost, crafter)` is made at a station. `crafter` is how many points
+  earned in the crafter's tree it takes. There is no other crafting level.
+- A land's own material: `M.OWN`, `SHAPES`, `BLOCK` in `nodes.luau` (villagers leave it alone), one thing made from it as it is,
+  and one line in `SMELT` (with `YIELD`) or a loom recipe into a shared one: carbon, crystal, cloth.
+- A new station is a block with `use = true`, its name in `crafting.STATIONS`, `NAME` and `use_thing` in main.luau, and a tab.
+  Its model has no gaps where a click could go through.
+- Armour has three kinds (`KINDS`, `SETS`): cloth shortens skills (`sooner`), leather adds critical chance (`crit`), metal
+  protects most and only adds `threat`. All of it by the piece, so mixing works. Say the price of each in its text. Scripts
+  read `combat.armour(p, what)`; `combat.taunted(id)` includes who metal armour draws, `combat.called(id)` only a real taunt.
+- Models, colours and the worn pieces are made by `sources/crafting/build.py` (names as arguments make only those).
 
 ## Towns: the rules
 
@@ -172,7 +211,7 @@ things follow these rules.
 - A barracks or range has a `line` (`T.LINES`, from the weakest kind) and `army` in `B`: beds, and `b.army` is how many the players want. `T.recruit` keeps
   the town at that with the best kind it can pay for (`T.best`), and swaps weaker ones; `T.heads(t, line)` counts a line. New kinds go at the end of `ROLES`. Looks: `rig`, `tool` in `U`; soldiers and villagers are counted apart (`T.heads(t, kind)`).
 - Riders (`line = "horse"`) are the rig `horse` with a seated model (`rider` in `U`) on its spine; `pace` makes them faster. Horses are the good `horses`:
-  horses.luau leads a fed one after the player, and a stable takes it in; raiders never steal them.
+  horses.luau leads a fed one after a player who has a horse of their own already (the first is theirs, pets.luau), and a stable takes it in; raiders never steal them.
 - Events (events.luau) are cards with one decision: a new kind is one function in `KINDS` and its name in `ORDER`. `t.event` and `t.slow` are not saved.
   The developer menu's "An event in the town" begins the next kind.
 - `T.faster(t, b)` is everything that speeds one workplace up (houses, rich ground, masters): add new effects there, both the walking town and `T.produce` use it.
@@ -212,6 +251,24 @@ things follow these rules.
   kind of foe there and nowhere else. They walk with `walk.luau`; the engine's walkers do not
   find a way over a step of a whole block.
 
+## Animals: the rules
+
+- One kind for each land (`pets.KINDS` in pets.luau), and a player has one of each: horse (plains, fastest), camel (desert, carries two,
+  sand never slows it), llama (mountains, 27 slots), wolf (tundra, fights or guards), wildcat (forest, `cat` in the code), salamander (volcano).
+  A new kind: an entry in `KINDS` and `ORDER`, its rig, its place in `HERDS` and its food in `FODDER`, its drops, `VOICES` and `CRIES` (main.luau).
+- `HERDS` is what lives wild in each land. Every land keeps something to eat.
+- Nothing harms a player's own animals: they have no health. Saved as one text, `pets` (`horse=follow;wolf=stay:x,y,z`), and `llama` (as a chest).
+  `rest` means it is not in the world. A save with only the old `wolf` gets its wolf.
+- Whoever walks behind its owner or stands guard is companion.luau; pets.luau has whose they are, riding and the hunts. While
+  the prop `busy` is set, companion.luau leaves it alone.
+- Riding: the mount has a fixed body and is moved each tick by our own code (`ride_on`), the riders sit with `game.sit`. The engine
+  gives no body to anything it has ever walked itself (`walk_to`, `follow`), so big animals only walk by walk.luau.
+  `game.move` on a rider does nothing: call `pets.off(p)` first (`suits.let_go` does). `moves.sat` keeps the legs round its back.
+- What a player clicks passes their own and others' animals (`past`), except for E.
+- The cat's hunts: each entry of `pets.FINDS` gives the nearest hidden thing, the first that has one wins. Dungeon doors come from
+  `require("dungeon").entrances()`, a list of `{ pos, name, big }`; until there is such a script that entry finds nothing.
+- The developer menu (Creatures) has all wild ones, "My ..." for one's own, and "Cat: seek".
+
 ## The void: the rules
 
 - Nothing hostile appears by itself. What comes at night walks out of a gate (`scripts/void.luau`), and what lives
@@ -236,6 +293,25 @@ things follow these rules.
   `short`, `again` and `asked` belong to walk.luau.
 - The colours are shared with the after-images; the whole of it uses no material of its own. Kinds in
   `combat.FIXED` (nest, gate) are never thrown or pulled.
+
+## The dead and lit walls: the rules
+
+`horde.luau` has the forces of the dead, `town.luau` ("what lit walls enclose") the light.
+
+- **Only walls keep them out**: no torches or lanterns that do it (Ricardo: else you plant them all over the land). `T.look_light` floods from outside;
+  what stays dry inside done walls, gates, buildings and water is lit. `T.lit(x, z)` is what everything asks. Set `t.relight = game.time()`
+  when something that may close or open a ring changes. Walls worn below `T.overrun` count as a gap (looked at every second).
+- Every step of the dead asks `w.shun` (walk.luau) so no way leads through lit land; whoever is caught in it leaves or crumbles (`burning`).
+  `walk.luau` keeps its own values in the same table (`k, way, to, at, near, speed...`): give yours other names.
+- **They are never gone for good**: `H.threat(land)` has a floor, and camps come back. **No town is ever lost**: `T.gnaw` stops at 20%, `T.dead_unseen`
+  takes no goods, leaves three villagers and does nothing to a town in a closed ring.
+- The threat (5 to 100, one for each `game.biome`) rises every dawn (`H.day`) unless enough fell there, and falls for a cleared camp. It says how big camps get
+  (`most_size`: 1-2 a camp, 3-4 an outpost, 5 a stronghold) and how many there are around a place (`allowed`). `H.here(pos)` is what the screen shows.
+- A stronghold raids on some nights, settled at dawn (`c.raids`). Never the void and the dead in one night: raid.luau asks `horde.raiding(t)`, `H.nightfall` looks at `t.raid`.
+- The void only wants towns from the Town age on (`T.envied`): too big and the void comes, too small and the dead take the land.
+- How a land's dead look: `H.LOOK[biome]` (rigs) and `H.STYLE[biome]` (home, mark, wall, high, hall), made by `sources/horde/build.py`.
+- To try it: developer menu, World: "Lit walls round the town", "Camp of the dead" (again: it grows), "Threat of this land +20", "The dead come tonight".
+- At most 16 lights show at once: only the lamps nearest to players light the ground, after dark.
 
 ## The story: pages
 
@@ -270,6 +346,7 @@ things follow these rules.
 - A house map belongs to who put it up and is in their save. What friends add while the owner is away waits in `kept`.
   Taken down, it keeps what is on it for the next one.
 - The screen shows 200 things of a list, so land is drawn as boxes of one colour in 8 lists, with fewer heights when there are too many.
+- How far a player draws is `sight` (the field map and the talent Far sight); a survey draws a strip (`M.survey`), some squares a tick.
 - "Map table" is the table in a town center; this one is always called "house map".
 
 ## The new classes (the shaman first)
@@ -334,3 +411,8 @@ replaced. Build nothing for a class before its design is settled.
   Clips from `assets/motions/<rig>/*.kata`; loads on the back are `ld_*`.
 - Fighting breaks no buildings (Ricardo, 2026-12-30): never call `city.hit` from a weapon, a skill or a suit's slam. Kegs, the maul,
   breach charges, a giant Morel's walk and the dead still do. More items that break walls may come later.
+- The volcano (`scripts/volcano.luau`: lava, pagodas, lions, the Monkey King) is the land of tight ground
+  (Ricardo, 2026-12-30): lava a step down that you fall into, thin paths, fire left on the floor
+  (`scripts/flames.luau`), foes that push you off. Its models come from `sources/volcano/build.py`.
+- `kinds` in `scripts/city.luau`: a city with dead of its own, `{ kind, share }` from `KINDS` in `zombies.luau`.
+- Adding a kind of land shifts the ground a little everywhere, so play tests with fixed places need new ones.

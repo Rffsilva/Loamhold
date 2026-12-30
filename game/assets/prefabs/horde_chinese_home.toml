@@ -1,0 +1,46 @@
+format = 1
+model = "f939759728dfa6e84494b487ed06472e"
+size = [
+    54,
+    48,
+    54,
+]
+solid = 69712
+description = "a home in a camp of the chinese dead"
+source = "built from 17 shape(s)"
+created = "2026-12-30T14:21:45Z"
+materials = [
+    [
+    1989,
+    32672,
+],
+    [
+    2001,
+    25440,
+],
+    [
+    269,
+    8448,
+],
+    [
+    275,
+    1536,
+],
+    [
+    266,
+    1360,
+],
+    [
+    302,
+    256,
+],
+]
+
+[fine]
+model = "5d54c0ef1c733edc8b0d22651fbc37be"
+size = [
+    108,
+    96,
+    108,
+]
+detail = 2

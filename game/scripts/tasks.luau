@@ -32,15 +32,15 @@ local B = town.B
 local ROUND = {
     farm = { 8 }, camp = { 8 }, quarry = { 7 }, goldmine = { 4 }, coalpit = { 6 },
     mill = { 12, { "food", 20 }, "farm" }, sawmill = { 12, { "wood", 20 }, "camp" }, bakery = { 11, { "flour", 9 }, "mill" }, smithy = { 6, { "coal", 10 }, "coalpit" },
-    kitchen = { 3 }, coffee = { 3 }, tea = { 3 }, dates = { 3 }, smokehouse = { 3 },
+    kitchen = { 3 }, coffee = { 3 }, tea = { 3 }, dates = { 3 }, smokehouse = { 3 }, firework_shop = { 3 },
 }
 M.ROUND = ROUND
-local NOISE = { farm = "dig_grass", camp = "dig_wood", quarry = "dig_stone", goldmine = "dig_sand", coalpit = "dig_stone", mill = "touch_wood", sawmill = "dig_wood", bakery = "touch_dirt", smithy = "dig_metal", kitchen = "touch_water", coffee = "dig_grass", tea = "dig_grass", dates = "dig_grass", smokehouse = "touch_wood" }
+local NOISE = { farm = "dig_grass", camp = "dig_wood", quarry = "dig_stone", goldmine = "dig_sand", coalpit = "dig_stone", mill = "touch_wood", sawmill = "dig_wood", bakery = "touch_dirt", smithy = "dig_metal", kitchen = "touch_water", coffee = "dig_grass", tea = "dig_grass", dates = "dig_grass", smokehouse = "touch_wood", firework_shop = "touch_wood" }
 
 ---------------------------------------------------------------- the board
 
 -- What is behind the work (drawn in task.glass): fields under the sky, trees, a room, a cave, a smithy.
-local SCENE = { farm = "field", camp = "wood", quarry = "field", goldmine = "cave", coalpit = "cave", mill = "room", sawmill = "wood", bakery = "room", smithy = "forge", kitchen = "room", coffee = "field", tea = "field", dates = "field", smokehouse = "forge" }
+local SCENE = { farm = "field", camp = "wood", quarry = "field", goldmine = "cave", coalpit = "cave", mill = "room", sawmill = "wood", bakery = "room", smithy = "forge", kitchen = "room", coffee = "field", tea = "field", dates = "field", smokehouse = "forge", firework_shop = "room" }
 
 local function piece(x, y, w, h, c, more)
     local out = { x = x, y = y, w = w, h = h, c = c }
@@ -832,6 +832,53 @@ function START.smokehouse(S)
         table.insert(S.art, pic("fish_up", -360 + n * 145, -72, 80))
         n += 1
     end)
+end
+
+-- Rockets into the rack in the order that is written, then the fuse is lit.
+function START.firework_shop(S)
+    S.of = 9
+    local KINDS = { { "Red", "#C8283A" }, { "Gold", "#E8BC48" }, { "Green", "#6FA83E" }, { "Blue", "#4F86A8" } }
+    local order, at = {}, 1
+    for i = 1, 8 do
+        order[i] = game.random(#KINDS)
+    end
+    local function lay()
+        S.say = "Into the rack, from left to right as it is written"
+        S.art = { pic("pole", 0, 40, 105), piece(0, -216, 700, 78, "#33241AE8") }
+        for i, k in order do
+            if i == at then
+                table.insert(S.art, piece(-294 + (i - 1) * 84, -216, 76, 70, LIT))
+            end
+            table.insert(S.art, piece(-294 + (i - 1) * 84, -216, 44, 44, KINDS[k][2], { o = if i < at then true else nil }))
+            if i < at then
+                table.insert(S.art, pic("rocket_" .. k, -364 + (i - 1) * 104, 40, 92))
+            end
+        end
+        S.bits = {}
+        if at > #order then
+            S.say = "Light the fuse"
+            S.bits = { pic("firewood", 0, 246, 125, { fn = function()
+                good(S)
+                for i, k in order do
+                    burst(S, -364 + (i - 1) * 104, -90, { { KINDS[k][2], "#FFFFFF" }, n = 6, v = 9, size = 13 })
+                end
+                done(S)
+            end }) }
+            return
+        end
+        for k, kind in KINDS do
+            table.insert(S.bits, pic("rocket_" .. k, -360 + (k - 1) * 240, 246, 120, { t = kind[1], fn = function()
+                if order[at] ~= k then
+                    bad(S, "Not that one: look at the row above the rack")
+                    return
+                end
+                good(S)
+                at += 1
+                lay()
+            end }))
+        end
+    end
+    lay()
 end
 
 ---------------------------------------------------------------- the way in

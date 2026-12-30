@@ -1,0 +1,30 @@
+format = 1
+model = "88e3be0e3d9ab2d5a53fd8edb2b93812"
+size = [
+    4,
+    4,
+    4,
+]
+solid = 24
+description = "weave shoulder"
+source = "written in Clay (assets/clay/a_weave_arm.clay)"
+created = "2026-12-30T13:37:12Z"
+materials = [
+    [
+    1224,
+    16,
+],
+    [
+    1225,
+    8,
+],
+]
+
+[fine]
+model = "a10c353714ba0168c4adf08e964c57d2"
+size = [
+    14,
+    14,
+    14,
+]
+detail = 4

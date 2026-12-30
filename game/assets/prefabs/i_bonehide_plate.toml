@@ -1,0 +1,34 @@
+format = 1
+model = "425c5e9e1d1f0c06e3fc6eaeaf0e9218"
+size = [
+    15,
+    13,
+    3,
+]
+solid = 245
+description = "a hide breastplate with round shoulders"
+source = "written in Clay (assets/clay/i_bonehide_plate.clay)"
+created = "2026-12-30T13:37:19Z"
+materials = [
+    [
+    1229,
+    149,
+],
+    [
+    2222,
+    86,
+],
+    [
+    1216,
+    10,
+],
+]
+
+[fine]
+model = "05388fe914697ced7b0ce8226471bef7"
+size = [
+    58,
+    51,
+    12,
+]
+detail = 4

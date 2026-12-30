@@ -1,0 +1,10 @@
+model i_flax "a bundle of flax"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color a #8a9a4a
+color b #6f8fe0
+color c #7b4f2e
+cyl at=0,0.32,0 r=0.1 height=0.64 color=a
+cyl at=0,0.24,0 r=0.13 height=0.08 color=c
+ball at=0,0.7,0 size=0.3,0.2,0.3 color=b
+ball at=0.16,0.6,0 size=0.16,0.14,0.16 color=b
+ball at=-0.16,0.6,0.02 size=0.16,0.14,0.16 color=b

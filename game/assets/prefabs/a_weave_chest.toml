@@ -1,0 +1,30 @@
+format = 1
+model = "fee1ce2fd439e1ecd6c4fa91becb46d0"
+size = [
+    6,
+    6,
+    8,
+]
+solid = 214
+description = "weave breastplate"
+source = "written in Clay (assets/clay/a_weave_chest.clay)"
+created = "2026-12-30T13:37:09Z"
+materials = [
+    [
+    1224,
+    200,
+],
+    [
+    1225,
+    14,
+],
+]
+
+[fine]
+model = "5e687dd4c7bde938ac3171f1086b0e1e"
+size = [
+    22,
+    23,
+    32,
+]
+detail = 4

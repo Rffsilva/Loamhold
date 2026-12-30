@@ -1,0 +1,11 @@
+model a_weave_boot "weave boot"
+style painted round=0.006 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color a #5b4f9e
+color d #352c68
+color l #bfe6ff
+color g #e6d8ff
+part main at=0,2,0
+  box at=0.045,-0.03,0 size=0.33,0.14,0.215 round=0.035 color=a
+  box at=0,0.09,0 size=0.225,0.19,0.215 round=0.02 color=a
+  box at=0,0.18,0 size=0.245,0.05,0.23 round=0.018 color=l
+  box at=0.17,-0.05,0 size=0.09,0.09,0.2 round=0.025 color=d

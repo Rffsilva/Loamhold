@@ -1,0 +1,21 @@
+format = 1
+model = "23e3003b04ab77a9ad954d1668846ca9"
+size = [
+    16,
+    16,
+    16,
+]
+solid = 4096
+description = "Loamhold's own amber lamp"
+source = "built from 13 shape(s)"
+created = "2026-12-30T13:33:22Z"
+materials = [
+    [
+    941,
+    3456,
+],
+    [
+    260,
+    640,
+],
+]

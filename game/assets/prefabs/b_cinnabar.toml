@@ -1,0 +1,21 @@
+format = 1
+model = "e3c2244c31abccdf843fdee80e35c959"
+size = [
+    14,
+    14,
+    12,
+]
+solid = 1146
+description = "Loamhold's own cinnabar"
+source = "built from 6 shape(s)"
+created = "2026-12-30T14:04:32Z"
+materials = [
+    [
+    3930,
+    730,
+],
+    [
+    3936,
+    416,
+],
+]

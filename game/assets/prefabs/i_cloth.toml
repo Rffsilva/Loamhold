@@ -1,0 +1,30 @@
+format = 1
+model = "7b893e2655394146bfed7679dbd84b82"
+size = [
+    11,
+    5,
+    8,
+]
+solid = 440
+description = "a folded cloth"
+source = "written in Clay (assets/clay/i_cloth.clay)"
+created = "2026-12-30T13:33:33Z"
+materials = [
+    [
+    1216,
+    352,
+],
+    [
+    1212,
+    88,
+],
+]
+
+[fine]
+model = "c744737aa7fe204df9fabfd2a7ab49ad"
+size = [
+    44,
+    19,
+    32,
+]
+detail = 4

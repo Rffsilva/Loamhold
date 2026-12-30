@@ -1,0 +1,13 @@
+model i_palm_fan "the palm-leaf fan"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color leaf #3f9a4a
+color rib #c8e06a
+color grip #b3261e
+color gold #f0b63c
+plate 0,0.12 0.2,0.24 0.34,0.5 0.3,0.82 0.14,1.02 0,1.1 -0.14,1.02 -0.3,0.82 -0.34,0.5 -0.2,0.24 smooth plane=side thick=0.05 color=leaf
+plate 0,0.1 0.03,0.6 0,1.08 -0.03,0.6 plane=side thick=0.08 color=rib
+cyl 0,0.24+0.18*i,0 0.22-0.02*i,0.4+0.18*i,0 r=0.035 copies=4 color=rib
+cyl 0,0.24+0.18*i,0 -0.22+0.02*i,0.4+0.18*i,0 r=0.035 copies=4 color=rib
+cyl 0,-0.2,0 0,0.16,0 r=0.03 color=grip
+ball at=0,-0.22,0 size=0.09 color=gold
+ball at=0,0.15,0 size=0.1,0.07,0.1 color=gold

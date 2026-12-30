@@ -139,10 +139,11 @@ local MELEE = {
 local function melee(id, now, k)
     local e = game.entity(id)
     local best, prey = k.reach, nil
+    local wants = combat.taunted(id)
     for _, q in kit.players() do
         local dx, dz = q.pos.x - e.pos.x, q.pos.z - e.pos.z
         local d = math.sqrt(dx * dx + dz * dz)
-        if d < best and math.abs(q.pos.y - e.pos.y) < 1.6 and not health.is_dead(q.id) and not game.prop(q.id, "hidden") then
+        if d < (if q.id == wants then k.reach elseif prey and prey.id == wants then 0 else best) and math.abs(q.pos.y - e.pos.y) < 1.6 and not health.is_dead(q.id) and not game.prop(q.id, "hidden") then
             best, prey = d, q
         end
     end

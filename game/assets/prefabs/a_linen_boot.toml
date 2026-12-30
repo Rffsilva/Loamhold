@@ -1,0 +1,30 @@
+format = 1
+model = "de2c5d5674b014dc5c40dc88e75ce829"
+size = [
+    6,
+    5,
+    4,
+]
+solid = 74
+description = "linen boot"
+source = "written in Clay (assets/clay/a_linen_boot.clay)"
+created = "2026-12-30T13:37:01Z"
+materials = [
+    [
+    1219,
+    62,
+],
+    [
+    1218,
+    12,
+],
+]
+
+[fine]
+model = "05539ac1c880d654602d255b7f16d53e"
+size = [
+    22,
+    19,
+    14,
+]
+detail = 4

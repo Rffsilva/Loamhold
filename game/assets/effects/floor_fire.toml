@@ -1,0 +1,14 @@
+description = "a patch of floor on fire for a second"
+burst = 16
+rate = 90.0
+duration = 0.75
+life = [0.35, 0.75]
+speed = [0.5, 1.7]
+direction = [0.0, 1.0, 0.0]
+spread = 16.0
+radius = 1.25
+gravity = -1.0
+drag = 0.6
+size = [0.24, 0.02]
+materials = ["fx_fire_a", "fx_fire_b", "fx_fire_c"]
+spin = true

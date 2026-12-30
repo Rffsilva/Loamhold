@@ -1,0 +1,42 @@
+format = 1
+model = "f5dc08d93ca7b28729da716d0c43b6c3"
+size = [
+    8,
+    25,
+    2,
+]
+solid = 101
+description = "a red rocket"
+source = "written in Clay (assets/clay/kt_rocket_1.clay)"
+created = "2026-12-30T14:15:00Z"
+materials = [
+    [
+    443,
+    55,
+],
+    [
+    483,
+    21,
+],
+    [
+    442,
+    9,
+],
+    [
+    446,
+    8,
+],
+    [
+    3354,
+    8,
+],
+]
+
+[fine]
+model = "0b9779c7d5101ee289f71aaeea0bcc79"
+size = [
+    30,
+    98,
+    7,
+]
+detail = 4

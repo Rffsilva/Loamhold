@@ -1,0 +1,77 @@
+{
+  "description": "Lava burns whoever falls in: four seconds in it are the end",
+  "world": "main",
+  "bots": [
+    "ana"
+  ],
+  "steps": [
+    {
+      "ticks": 30
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "t_play"
+        }
+      ]
+    },
+    {
+      "ticks": 206
+    },
+    {
+      "ticks": 120,
+      "inputs": [
+        {
+          "bot": "ana",
+          "cheat": {
+            "teleport": [
+              270.5,
+              8.1,
+              151.5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 10,
+      "inputs": [
+        {
+          "bot": "ana",
+          "cheat": {
+            "teleport": [
+              283,
+              7.1,
+              143
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 220
+    }
+  ],
+  "expect": [
+    {
+      "expect": "no_errors"
+    },
+    {
+      "expect": "heard",
+      "sound": "pain",
+      "bot": "ana"
+    },
+    {
+      "expect": "far",
+      "bot": "ana",
+      "at": [
+        283,
+        7,
+        143
+      ],
+      "beyond": 50
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+format = 1
+model = "37b02e8c6e7b92a68da8b54454c16978"
+size = [
+    11,
+    9,
+    9,
+]
+solid = 232
+description = "a lump of copper ore, green on orange"
+source = "written in Clay (assets/clay/i_raw_copper.clay)"
+created = "2026-12-30T13:33:23Z"
+materials = [
+    [
+    1068,
+    192,
+],
+    [
+    1062,
+    40,
+],
+]
+
+[fine]
+model = "cf34601ac3a077ff923c9dba04561d73"
+size = [
+    41,
+    35,
+    33,
+]
+detail = 4

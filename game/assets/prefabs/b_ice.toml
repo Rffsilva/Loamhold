@@ -1,0 +1,15 @@
+format = 1
+model = "7c7fae81afec12b9f52e8ef625369100"
+size = [
+    12,
+    15,
+    12,
+]
+solid = 509
+description = "Loamhold's own ice"
+source = "built from 10 shape(s)"
+created = "2026-12-30T13:33:22Z"
+materials = [[
+    971,
+    509,
+]]

@@ -1,0 +1,21 @@
+format = 1
+model = "9e4bc8a935c0b5856b483cb4ee760caf"
+size = [
+    16,
+    16,
+    16,
+]
+solid = 4096
+description = "Loamhold's own obsidian brick"
+source = "built from 7 shape(s)"
+created = "2026-12-30T13:33:21Z"
+materials = [
+    [
+    899,
+    3150,
+],
+    [
+    988,
+    946,
+],
+]

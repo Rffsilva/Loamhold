@@ -1,0 +1,42 @@
+format = 1
+model = "b54d0042dbc35a44682364e7df57e7e3"
+size = [
+    26,
+    36,
+    12,
+]
+solid = 1090
+description = "the Monkey King: golden mail, a tiger skirt, two long feathers and his iron staff"
+source = "written in Clay (assets/clay/wukong.clay)"
+created = "2026-12-30T14:04:41Z"
+materials = [
+    [
+    3945,
+    492,
+],
+    [
+    3944,
+    241,
+],
+    [
+    3943,
+    185,
+],
+    [
+    2075,
+    147,
+],
+    [
+    3946,
+    25,
+],
+]
+
+[fine]
+model = "f5b0c22df430eab7e6eba11aa96096a3"
+size = [
+    208,
+    284,
+    94,
+]
+detail = 8

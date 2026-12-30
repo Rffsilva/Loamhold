@@ -1,0 +1,38 @@
+format = 1
+model = "f450edaf44599bdcc51cf9168d0ef823"
+size = [
+    10,
+    12,
+    10,
+]
+solid = 141
+description = "the head of the Cloudstride suit"
+source = "written in Clay (assets/clay/i_su_cloudstride.clay)"
+created = "2026-12-30T14:04:58Z"
+materials = [
+    [
+    3952,
+    97,
+],
+    [
+    3945,
+    33,
+],
+    [
+    3368,
+    9,
+],
+    [
+    3953,
+    2,
+],
+]
+
+[fine]
+model = "d66a8b626b9a47c6fe9b6055a2af0d83"
+size = [
+    39,
+    46,
+    38,
+]
+detail = 4

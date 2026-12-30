@@ -1,0 +1,21 @@
+format = 1
+model = "a4ebd9481294d28fb963d06ce44d717f"
+size = [
+    14,
+    13,
+    13,
+]
+solid = 1402
+description = "Loamhold's own amber"
+source = "built from 5 shape(s)"
+created = "2026-12-30T13:33:22Z"
+materials = [
+    [
+    263,
+    1021,
+],
+    [
+    909,
+    381,
+],
+]

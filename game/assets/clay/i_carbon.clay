@@ -1,0 +1,6 @@
+model i_carbon "a pressed block of carbon"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color a #2b2b32
+color b #55566a
+box base at=0,0,0 size=0.6,0.34,0.6 color=a
+box base at=0,0.34,0 size=0.42,0.06,0.42 color=b

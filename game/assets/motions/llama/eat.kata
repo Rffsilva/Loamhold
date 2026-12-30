@@ -1,0 +1,9 @@
+body dog height=1.0
+in_place
+at 0 stand
+at 0.5 same : neck bend=98; head bend=-14
+at 0.8 same : neck bend=92; head bend=-20
+at 1.1 same : neck bend=98; head bend=-14
+at 1.4 same : neck bend=92; head bend=-20
+at 1.9 stand stop
+length 1.9

@@ -1,0 +1,21 @@
+format = 1
+model = "328ea88e6ac8d9660a412e6cd2744a91"
+size = [
+    16,
+    16,
+    16,
+]
+solid = 4096
+description = "Loamhold's own red planks"
+source = "built from 5 shape(s)"
+created = "2026-12-30T14:04:32Z"
+materials = [
+    [
+    3933,
+    3072,
+],
+    [
+    801,
+    1024,
+],
+]

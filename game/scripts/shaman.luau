@@ -849,7 +849,7 @@ M.AURA = { fire = "#ff7a1e", water = "#2f8cff", earth = "#e8a83c", air = "#8fe4f
 local GLOWS = { 0.6, 1.1, 1.8, 2.8 }
 function M.glow(p, out)
     local m = of(p)
-    local dull = (C.of(p).dull or 0) * (0.1 + 0.02 * C.stat(p, "agi"))
+    local dull = (C.of(p).dull or 0) * C.crit_first(p)
     local step = if not out or not game.entity(p) then 0 else 1 + math.min(3, math.floor(dull * 4.2))
     local el = M.imbued(p)
     local own = not aim.third(p) and not aim.own.on(p) -- (an animal shape or a suit: only the mace is seen)

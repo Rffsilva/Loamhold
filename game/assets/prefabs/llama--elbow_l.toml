@@ -1,0 +1,30 @@
+format = 1
+model = "969a03d89fcce4f0b2ae1bd95d661473"
+size = [
+    3,
+    5,
+    2,
+]
+solid = 5
+description = "part of the model llama"
+source = "part of assets/clay/llama.clay"
+created = "2026-12-30T14:00:34Z"
+materials = [
+    [
+    1325,
+    3,
+],
+    [
+    1326,
+    2,
+],
+]
+
+[fine]
+model = "7cccb185b337cfa7eb45104e933d1c80"
+size = [
+    5,
+    10,
+    3,
+]
+detail = 2

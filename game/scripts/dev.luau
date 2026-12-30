@@ -26,6 +26,8 @@ local trees = require("trees")
 local city = require("city")
 local zombies = require("zombies")
 local void = require("void")
+local pets = require("pets")
+local horde = require("horde")
 
 local M = {}
 
@@ -128,9 +130,43 @@ local function put_up(t, kind)
     return nil
 end
 
+-- A closed ring of finished walls round the town, `r` metres from its middle, with a gate in the
+-- south: a piece at a time. done(why): why is nil when all went well.
+local function ring(t, r, done)
+    t.age = math.max(t.age, 2)
+    for _, res in town.KINDS do
+        t.stock[res] = math.max(t.stock[res], 2000)
+    end
+    local m, first, k = town.middle_of(t.builds[1]), #t.builds + 1, 0
+    local x0, z0, x1, z1 = m.x - r, m.z - r, m.x + r, m.z + r
+    local sides = { { x0, z0, x1, z0 }, { x1, z0 + 1, x1, z1 }, { x1 - 1, z1, x0, z1 }, { x0, z1 - 1, x0, z0 + 1 } }
+    local function go()
+        k += 1
+        local q = sides[k]
+        if q then
+            local why = select(2, town.wall(t, { x = q[1], z = q[2] }, { x = q[3], z = q[4] }))
+            if why then
+                return done(why)
+            end
+        elseif k == 5 then
+            town.gate(t, { x = m.x, y = m.y, z = z1 })
+        else
+            local b = t.builds[first]
+            if not b then
+                return done(nil)
+            elseif not b.done then
+                town.finish(t, b)
+            end
+            first += 1
+        end
+        game.after(0.05, go)
+    end
+    go()
+end
+
 -- A second town in the nearest other land, a station in both and a line between them: a little at a time.
 -- Returns why not.
-local LANDS = { plains = true, forest = true, mountains = true, desert = true, tundra = true }
+local LANDS = { plains = true, forest = true, mountains = true, desert = true, tundra = true, volcano = true }
 local function new_line(p)
     local t = town.of(p)
     if not t or not t.builds[1] then
@@ -194,7 +230,11 @@ local function give(p, id, n)
     local s = host.st(p)
     while n > 0 do
         local k = math.min(n, I[id].max)
-        if bag.put(table.clone(s.inv), 1, 36, { id = id, n = 1 }) then
+        local copy = {}
+        for i, one in s.inv do
+            copy[i] = table.clone(one)
+        end
+        if bag.put(copy, 1, 36, { id = id, n = 1 }) then
             return false
         end
         host.give(p, id, k)
@@ -324,6 +364,15 @@ local function in_front(p, n, away)
         table.insert(list, at)
     end
     return list
+end
+
+-- A step or two before them: for one animal, within reach.
+local function close_by(p)
+    local e = game.entity(p)
+    local f = combat.flat(game.aim(p) or { x = 1, y = 0, z = 0 })
+    local x, z = e.pos.x + f.x * 2.8, e.pos.z + f.z * 2.8
+    local y = host.ground(x, z)
+    return { x = x, y = if y and math.abs(y - e.pos.y) < 2 then y else e.pos.y, z = z }
 end
 
 -- One of the dead. In a dead city it is one of the crowd; elsewhere it walks as the night's creatures do.
@@ -483,7 +532,14 @@ local KITS = {
     { "Town supplies", { { "town_center", 1 }, { "log", 64 }, { "stone", 64 }, { "gold", 64 }, { "bread", 64 } } },
     { "Class weapons", {} },
     { "Boss trophies", {} },
+    { "Stations and materials", { { "workbench", 1 }, { "forge", 1 }, { "loom", 1 }, { "kiln", 1 }, { "coal", 64 }, { "planks", 64 }, { "copper", 32 }, { "ingot", 32 }, { "carbon", 32 }, { "crystal", 32 }, { "cloth", 32 }, { "steel", 16 }, { "hide", 32 }, { "bone", 32 }, { "tar", 16 }, { "amber", 16 }, { "obsidian", 16 }, { "ice_crystal", 16 }, { "flax", 16 } } },
+    { "Cloth, leather and metal armour", {} },
 }
+for _, set in { "linen", "weave", "hide", "bonehide", "iron", "star" } do
+    for _, part in { "helmet", "plate", "legs", "boots" } do
+        table.insert(KITS[9][2], { set .. "_" .. part, 1 })
+    end
+end
 for _, id in BLOCKS do
     table.insert(KITS[4][2], { id, 64 })
 end
@@ -510,7 +566,7 @@ for _, g in GROUPS do
 end
 for _, id in items.ORDER do
     local t = I[id]
-    local k = if TROPHY[id] then 7 elseif t.class then 6 elseif t.part then 5 elseif t.tool or t.uses then 4 elseif t.food then 3 elseif B[id] then 1 else 2
+    local k = if TROPHY[id] then 7 elseif t.class then 6 elseif t.part then 5 elseif t.tool or t.uses or t.explores then 4 elseif t.food then 3 elseif B[id] then 1 else 2
     table.insert(GROUPS[k].list, id)
 end
 
@@ -652,6 +708,10 @@ local LISTS = {
             { name = "Fall here", run = function()
                 host.close(p)
                 health.kill(p)
+            end },
+            { name = "Next achievement", run = function()
+                local name = trees.finish_next(p)
+                note(p, if name then "Done: " .. name else "This tree has none left.")
             end },
         }
     end,
@@ -830,6 +890,47 @@ local LISTS = {
                 town.B[kind].people = people
                 note(p, if b then town.B[kind].name .. " stands." else "There is no place for it, or it stands already.")
             end },
+            { name = "Lit walls round the town", run = function(p)
+                local t = town.of(p)
+                if not t or not t.builds[1] then
+                    note(p, "You have no town yet: place a Town center first.")
+                    return
+                end
+                ring(t, 12, function(why)
+                    note(p, why or "A ring of walls, with a gate in the south.")
+                end)
+            end },
+            { name = "Camp of the dead", run = function(p)
+                local at, c = in_front(p, 1, 26)[1], horde.near(game.entity(p).pos, 60)
+                if c then
+                    c.size = c.size % horde.BIGGEST + 1
+                    horde.redraw(c)
+                elseif at then
+                    c = horde.put(at, 1)
+                end
+                note(p, if c then horde.NAMES[c.size] .. ", size " .. c.size .. ". Press again: it grows." else "No room for a camp here.")
+            end },
+            { name = "Threat of this land +20", run = function(p)
+                local here = horde.here(game.entity(p).pos)
+                if not here then
+                    note(p, "A peaceful world: the dead have no camps here.")
+                    return
+                end
+                horde.set_threat(here.land, if here.threat >= 100 then 5 else here.threat + 20)
+                here = horde.here(game.entity(p).pos)
+                note(p, "Threat in the " .. here.land .. ": " .. here.threat .. ", " .. string.lower(here.word) .. ".")
+            end },
+            { name = "The dead come tonight", run = function(p)
+                local t = town.of(p)
+                if not t or not t.builds[1] then
+                    note(p, "You have no town yet: place a Town center first.")
+                    return
+                end
+                for _, c in horde.camps do
+                    c.raids = c.size == horde.BIGGEST
+                end
+                note(p, horde.siege(t, math.max(4, horde.strength(t))) .. " of the dead are on their way to the town.")
+            end },
         }
     end,
     mr = marks("ruins", ruin_marks),
@@ -898,14 +999,25 @@ local LISTS = {
     end,
     an = function()
         local list = {}
-        for _, kind in { "sheep", "pig", "cow", "chicken", "wolf", "horse" } do
+        for _, kind in { "sheep", "pig", "cow", "chicken", "horse", "camel", "llama", "wolf", "wildcat", "salamander" } do
             table.insert(list, { name = big(kind), run = function(p)
-                for _, at in in_front(p, of(p).many) do
-                    host.spawn_animal(kind, at)
+                local places = if of(p).many == 1 then { close_by(p) } else in_front(p, of(p).many)
+                for _, at in places do
+                    local id = host.spawn_animal(kind, at)
+                    game.set_prop(id, "busy_until", game.time() + 8) -- it stands a while, to be looked at
                 end
                 note(p, of(p).many .. " x " .. big(kind) .. " in front of you.")
             end })
         end
+        for _, kind in pets.ORDER do
+            table.insert(list, { name = "My " .. (if kind == "salamander" then kind else string.lower(pets.KINDS[kind].name)), run = function(p)
+                pets.win(p, kind, close_by(p))
+                note(p, "The " .. string.lower(pets.KINDS[kind].name) .. " is yours.")
+            end })
+        end
+        table.insert(list, { name = "Cat: seek", run = function(p)
+            note(p, if pets.hunt(p) then "It leads you." else "It smells nothing here.")
+        end })
         return list
     end,
     hp = function(p)

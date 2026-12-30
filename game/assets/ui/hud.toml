@@ -511,6 +511,32 @@ color = "#E8E4D8"
 max = "100"
 
 [[elements]]
+id = "thr"
+kind = "text"
+anchor = "top_right"
+offset = [-24.0, 80.0]
+size = [460.0, 28.0]
+text = "{threat}"
+font = 22.0
+align = "right"
+color = "{threat_c}"
+max = "100"
+show_if = "threat"
+
+[[elements]]
+id = "thb"
+kind = "bar"
+anchor = "top_right"
+offset = [-24.0, 112.0]
+size = [180.0, 9.0]
+font = 32.0
+color = "{threat_c}"
+background = "#14141AB0"
+value = "threat_n"
+max = "100"
+show_if = "threat"
+
+[[elements]]
 id = "qt"
 kind = "text"
 anchor = "top_left"
@@ -687,6 +713,30 @@ max = "100"
 show_if = "hint"
 
 [[elements]]
+id = "feat"
+kind = "text"
+anchor = "top"
+offset = [0.0, 236.0]
+size = [1100.0, 44.0]
+text = "{feat}"
+font = 32.0
+color = "{feat_c}"
+max = "100"
+show_if = "feat"
+
+[[elements]]
+id = "feat2"
+kind = "text"
+anchor = "top"
+offset = [0.0, 280.0]
+size = [1100.0, 32.0]
+text = "{feat2}"
+font = 24.0
+color = "#FFFFFF"
+max = "100"
+show_if = "feat"
+
+[[elements]]
 id = "msg"
 kind = "text"
 anchor = "center"
@@ -821,6 +871,9 @@ buffs = "Frost Barrier 40"
 clock = "Day 2  Morning"
 things = true
 draw = 50
+feat = "Achievement: City founder"
+feat2 = "+4 points for the builder (T)"
+feat_c = "#7FB3E8"
 foe = "Rattler  (held)"
 foe_hp = 60
 hint = "Hold left click: mine"
@@ -837,6 +890,9 @@ suit_1 = "F: spring, 3 more in the air"
 suit_2 = "Hold F at a wall: cling"
 suit_3 = "R in the air: belly flop"
 where = "Home 45 m NE"
+threat = "Plains: uneasy"
+threat_n = 32
+threat_c = "#F2D06B"
 xp = 40
 
 [preview.k1]
