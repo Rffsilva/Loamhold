@@ -340,6 +340,7 @@ def hamlet():
             limb(v, "bark", (19 + j * 0.5 + k * 0.25, G + 0.24 + k * 0.42, 3), (19 + j * 0.5 + k * 0.25, G + 0.24 + k * 0.42, 5), 0.24)
     limb(v, "bark", (15.4, G, 5), (15.4, G + 2.6, 5), 0.11), skull(v, 15.4, G + 2.6, 4.8, 0.5)
     ferns(v, 34, 15, lambda x, z: np.hypot((x - 12) / 11, (z - 10) / 8.6) < 1)
+    roll(v, 14, DEEP, 13), roll(v, 15, DEEP, 13)
     return v
 
 
@@ -358,6 +359,11 @@ def tent(v, x, z, m, G=DEEP):
     limb(v, "hemp_rope", (x + 2, G + 2.5, z + 5), (x + 2, G + 0.1, z + 6.4), 0.07)
 
 
+def roll(v, x, y, z):
+    """A roll of rope, one block."""
+    v.where("hemp_rope", lambda X, Y, Z: (np.hypot(X - x - 0.5, Z - z - 0.5) < 0.43 + 0.05 * np.sin((Y - y) * 25)) & (Y >= y) & (Y < y + 1))
+
+
 def camp():
     """A camp of the clans: four tents on ropes, nets between posts, an idol, a fire that smokes."""
     v = Vox(22, 9, 22)
@@ -367,12 +373,15 @@ def camp():
     for x, z, m in ((3, 14, "bark"), (9, 15, "woad"), (15, 14, "bark")):
         tent(v, x, z, m if m != "bark" else "tent_hide" if "tent_hide" in ids() else "thatch")
     # nets hung to dry
+    # (a block is known by what is in its middle, near its top: strings run through there, so each metre cut gives rope)
     for x in (2, 7):
-        limb(v, "bark", (x, G, 5), (x, G + 2.8, 5), 0.11)
+        limb(v, "bark", (x, G, 5.5), (x, G + 3, 5.5), 0.11)
     for k in range(6):
-        limb(v, "hemp_rope", (2, G + 2.6 - k * 0.4, 5), (4.5, G + 2.2 - k * 0.38, 5), 0.05), limb(v, "hemp_rope", (4.5, G + 2.2 - k * 0.38, 5), (7, G + 2.6 - k * 0.4, 5), 0.05)
-    for k in range(10):
-        limb(v, "hemp_rope", (2.4 + k * 0.48, G + 0.3, 5), (2.4 + k * 0.48, G + 2.4, 5), 0.04)
+        limb(v, "hemp_rope", (2, G + 0.45 + k * 0.5, 5.5), (7, G + 0.45 + k * 0.5, 5.5), 0.06)
+    for k in range(9):
+        limb(v, "hemp_rope", (2.5 + k * 0.5, G + 0.2, 5.5), (2.5 + k * 0.5, G + 3, 5.5), 0.06)
+    for x, y, z in ((13, 0, 11), (13, 1, 11), (14, 0, 11), (7, 0, 17)):  # rope wound into rolls
+        roll(v, x, G + y, z)
     v.put(idol(), 17, G, 5)
     for a in np.arange(0, 6.28, 0.7):
         v.ball("menhir_dark", 11 + np.cos(a) * 0.9, G + 0.1, 8 + np.sin(a) * 0.9, 0.24)
