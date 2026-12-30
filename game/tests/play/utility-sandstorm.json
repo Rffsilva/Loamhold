@@ -1,0 +1,204 @@
+{
+  "description": "A sandstorm comes up in the desert, and the veil is asked for",
+  "world": "main",
+  "bots": [
+    "ana"
+  ],
+  "steps": [
+    {
+      "ticks": 30
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "t_play"
+        }
+      ]
+    },
+    {
+      "ticks": 206
+    },
+    {
+      "ticks": 2,
+      "inputs": [
+        {
+          "bot": "ana",
+          "controls": {
+            "dev": true
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 2,
+      "inputs": [
+        {
+          "bot": "ana",
+          "controls": {
+            "dev": false
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "tab_items"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "kit_10"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "close"
+        }
+      ]
+    },
+    {
+      "ticks": 4
+    },
+    {
+      "ticks": 6,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "inventory"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "s6"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "w2"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "s6"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "close"
+        }
+      ]
+    },
+    {
+      "ticks": 6
+    },
+    {
+      "ticks": 30,
+      "inputs": [
+        {
+          "bot": "ana",
+          "cheat": {
+            "teleport": [
+              173.5,
+              2.1,
+              234.5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 2,
+      "inputs": [
+        {
+          "bot": "ana",
+          "controls": {
+            "dev": true
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 2,
+      "inputs": [
+        {
+          "bot": "ana",
+          "controls": {
+            "dev": false
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "tab_world"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "we_13"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "close"
+        }
+      ]
+    },
+    {
+      "ticks": 4
+    },
+    {
+      "ticks": 60
+    }
+  ],
+  "expect": [
+    {
+      "expect": "no_errors"
+    },
+    {
+      "expect": "hud",
+      "bot": "ana",
+      "contains": "Your veil will let you see"
+    }
+  ]
+}
