@@ -16,6 +16,7 @@ local kit = require("kit/core")
 local health = require("kit/health")
 local flair = require("flair")
 local land = require("land")
+local lands = require("lands") :: any
 local places = require("places")
 local sound = require("sound")
 local steps = require("steps")
@@ -24,6 +25,8 @@ local M = {}
 
 local ERA = 3 -- days the doors stay
 local LEAVE = 180 -- seconds from dawn until the deep falls in on those inside
+local CELL = 2000 -- metres: in every square this big each land in it has one great door
+local SEEK = 900 -- metres from a square: its doors are looked for
 local NEAR, FAR = 150, 260 -- metres from the middle: built, may move away
 local WIDE, FIRST, NODE = 96, 10, 19
 local DOWN, DEEP = 16, 12 -- the upper floor below the lowest way in, the lower one below that
@@ -68,7 +71,7 @@ function M.setup(h)
 end
 
 M.on = false
-local doors = {} -- land -> what stands now
+local doors = {} -- land:square -> what stands now
 M.doors = doors
 local turn = 0 -- goes up when the world is closed: work for the old one stops
 
@@ -113,10 +116,14 @@ local function site_of(way, x, y, z)
     return places.site(way.site, ox + s[1] / 2, y, oz + s[2] / 2, 0)
 end
 
+local function of(x, z)
+    return if lands.of then lands.of(x, z) else game.biome(x, z)
+end
+
 -- A square whose ways in all find level ground, or nil.
 local function look(L, id, x, z, breathe)
     local mid = { x + WIDE / 2, z + WIDE / 2 }
-    if game.biome(mid[1], mid[2]) ~= id or not host.free(mid[1], mid[2]) then
+    if of(mid[1], mid[2]) ~= id or not host.free(mid[1], mid[2]) then
         return nil
     end
     local sites, low = {}, 1e9
@@ -124,7 +131,7 @@ local function look(L, id, x, z, breathe)
         local p = site_of(way, x, 0, z)
         local x0, z0, x1, z1 = places.bounds(p, 3)
         for _, c in { { x0, z0 }, { x1, z0 }, { x0, z1 }, { x1, z1 }, { p.x, p.z } } do
-            if game.biome(c[1], c[2]) ~= id or not host.free(c[1], c[2]) then
+            if of(c[1], c[2]) ~= id or not host.free(c[1], c[2]) then
                 return nil
             end
         end
@@ -140,18 +147,24 @@ local function look(L, id, x, z, breathe)
     return sites, low
 end
 
-local function find(id, era, breathe)
+-- The squares are counted from where the world begins. In the first one the door is near the start.
+local function find(id, cx, cz, era, breathe)
     local L = M.LANDS[id]
     local sx, sz = host.start()
-    local r = rng(math.floor(sx) * 131 + math.floor(sz) * 17 + era * 7919 + #id * 101)
+    local r = rng(math.floor(sx) * 131 + math.floor(sz) * 17 + era * 7919 + #id * 101 + cx * 9176 + cz * 6121)
+    local first = cx == 0 and cz == 0
     for try = 1, 260 do
         local a, d = r() * math.pi * 2, 110 + r() * (if try < 130 then 260 else 520)
         local x, z = math.floor(sx + math.cos(a) * d - WIDE / 2), math.floor(sz + math.sin(a) * d - WIDE / 2)
+        if not first then
+            x = math.floor(sx + (cx + (a / math.pi / 2 - 0.5) * 0.9) * CELL - WIDE / 2)
+            z = math.floor(sz + (cz + (r() - 0.5) * 0.9) * CELL - WIDE / 2)
+        end
         local far = math.sqrt((x + WIDE / 2 - sx) ^ 2 + (z + WIDE / 2 - sz) ^ 2)
         if far > 95 then
             local sites, low = look(L, id, x, z, breathe)
             if sites then
-                return { id = id, L = L, era = era, x = x, z = z, sites = sites, y1 = low - DOWN, y2 = low - DOWN - DEEP, try = try }
+                return { id = id, key = id .. ":" .. cx .. ":" .. cz, L = L, era = era, x = x, z = z, sites = sites, y1 = low - DOWN, y2 = low - DOWN - DEEP, try = try }
             end
         end
         breathe()
@@ -380,7 +393,7 @@ end
 
 local function relic(D, what, model, pos, o)
     o = o or {}
-    local id = game.spawn({ kind = "relic", name = o.name, pos = pos, model = model, yaw = o.yaw, hover = o.hover, scale = o.scale, size = o.size or { x = 1, y = 1.8, z = 1 }, props = { what = what, n = o.n, land = D.id } })
+    local id = game.spawn({ kind = "relic", name = o.name, pos = pos, model = model, yaw = o.yaw, hover = o.hover, scale = o.scale, size = o.size or { x = 1, y = 1.8, z = 1 }, props = { what = what, n = o.n, land = D.key } })
     if id then
         D.relics[id] = { what = what, n = o.n, about = o.about, pos = pos, room = o.room }
     end
@@ -488,7 +501,7 @@ local function relics(D, P)
                 relic(D, "coin", "c_coin", { x = m.x + 0.5 + (if m.role == "tomb" then 2 else 0), y = m.y + 0.5, z = m.z + 2.5 }, { about = W.coin, name = "Coin", hover = true, size = { x = 0.8, y = 0.8, z = 0.8 }, room = m })
             end
             if m.box then
-                host.chest(m.box[1], m.box[2], m.box[3], 0, "d" .. D.id .. D.day .. m.key .. f, "deep", true)
+                host.chest(m.box[1], m.box[2], m.box[3], 0, "d" .. D.key .. D.day .. m.key .. f, "deep", true)
             end
         end
     end
@@ -924,32 +937,72 @@ function M.grave(pos)
     return if D then pos else nil
 end
 
-local looking = {} -- land -> being looked for
+local looking = nil -- the door that is being looked for: one at a time
 
-local function seek(id, era)
-    looking[id] = true
+local function seek(key, id, cx, cz, era)
+    looking = key
     local mine, got = turn, nil
     steps.run(function()
         return turn == mine
     end, {
         function(breathe)
-            got = find(id, era, breathe)
+            got = find(id, cx, cz, era, breathe)
         end,
         function()
-            looking[id] = nil
+            looking = nil
             if got then
-                doors[id] = got
+                doors[key] = got
                 got.relics, got.bands, got.lit, got.met = {}, {}, {}, {}
                 for _, p in got.sites do
                     local x0, z0, x1, z1 = places.bounds(p, 4)
-                    table.insert(places.blocked, { x0, z0, x1, z1, sites = { p }, of = id })
+                    table.insert(places.blocked, { x0, z0, x1, z1, sites = { p }, of = key })
                 end
             else
-                doors[id] = { none = true, era = era, sites = {}, relics = {}, x = 1e9, z = 1e9, y1 = 0, y2 = 0, met = {}, lit = {}, bands = {} }
+                doors[key] = { key = key, none = true, era = era, sites = {}, relics = {}, x = 1e9, z = 1e9, y1 = 0, y2 = 0, met = {}, lit = {}, bands = {} }
             end
         end,
     })
 end
+
+local function forget(key)
+    doors[key] = nil
+    for i = #places.blocked, 1, -1 do
+        if places.blocked[i].of == key then
+            table.remove(places.blocked, i)
+        end
+    end
+end
+
+-- Doors that nobody has looked for yet, in the squares people are in or close to. The nearest square first.
+game.every(1, function()
+    if not M.on or looking then
+        return
+    end
+    local sx, sz = host.start()
+    local best, want = 1e9, nil
+    for _, q in kit.players() do
+        if host.playing(q) then
+            local x, z = (q.pos.x - sx) / CELL, (q.pos.z - sz) / CELL
+            for cx = math.floor(x + 0.5) - 1, math.floor(x + 0.5) + 1 do
+                for cz = math.floor(z + 0.5) - 1, math.floor(z + 0.5) + 1 do
+                    local off = math.max(math.abs(x - cx), math.abs(z - cz)) - 0.5
+                    if off < best and off * CELL < SEEK then
+                        for id in M.LANDS do
+                            local key = id .. ":" .. cx .. ":" .. cz
+                            if not doors[key] then
+                                best, want = off, { key, id, cx, cz }
+                                break
+                            end
+                        end
+                    end
+                end
+            end
+        end
+    end
+    if want then
+        seek(want[1], want[2], want[3], want[4], host.day() // ERA)
+    end
+end)
 
 local function nearest(D)
     local best = 1e9
@@ -964,23 +1017,11 @@ game.every(0.5, function()
         return
     end
     local now, day = game.time(), host.day()
-    for id in M.LANDS do
-        local D = doors[id]
-        if not D then
-            if not looking[id] then
-                seek(id, day // ERA)
-            end
-            continue
-        end
+    for key, D in table.clone(doors) do
         local d = nearest(D)
         if D.era ~= day // ERA and (d > FAR or D.none) and not D.busy then
             erase(D)
-            doors[id] = nil
-            for i = #places.blocked, 1, -1 do
-                if places.blocked[i].of == id then
-                    table.remove(places.blocked, i)
-                end
-            end
+            forget(key)
             continue
         elseif D.none then
             continue
@@ -1029,10 +1070,10 @@ end)
 -- Every way in there is now, the hidden ones too: for the noses of cats, and for maps.
 function M.entrances()
     local list = {}
-    for id, D in doors do
+    for _, D in doors do
         for _, p in D.sites do
             local x, z = places.out(p, p.way.hole[1] + math.max(p.way.wide, 1) / 2, p.way.hole[2] + math.max(p.way.wide, 1) / 2)
-            table.insert(list, { pos = { x = x, y = p.y, z = z }, name = p.way.name, big = p.way.big == true, land = id })
+            table.insert(list, { pos = { x = x, y = p.y, z = z }, name = p.way.name, big = p.way.big == true, land = D.id })
         end
     end
     return list
@@ -1045,7 +1086,7 @@ function M.clear()
         let_go(D)
     end
     table.clear(doors)
-    table.clear(looking)
+    looking = nil
 end
 
 return M
