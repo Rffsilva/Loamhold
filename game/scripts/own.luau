@@ -39,12 +39,14 @@ function M.rest(p)
     pcall(game.play, p, "own_ready", { over = M.back(p), fade = 0 })
 end
 
-local function arms(p, pitch, fade)
+-- aside: 0 to 1, how much they step to the right; the walk then turns the body in, and the mace with it.
+local function arms(p, pitch, fade, aside)
     -- looking up, the shoulders come along: turned only in place, the arms would rise before the eyes
     local a = math.rad(math.clamp(pitch, 0, 50))
     local x, y = SHOULDER.x * math.cos(a) - SHOULDER.y * math.sin(a) - SHOULDER.x, SHOULDER.x * math.sin(a) + SHOULDER.y * math.cos(a) - SHOULDER.y
     for _, part in { "arm_r", "arm_l" } do
-        game.bend(p, part, { shift = { REACH + x, y, 0 }, turn = { 0, 0, pitch }, fade = fade })
+        local out = if part == "arm_r" then aside or 0 else 0
+        game.bend(p, part, { shift = { REACH + x, y - 0.06 * out, 0.16 * out }, turn = { 0, 0, pitch }, fade = fade })
     end
 end
 
@@ -75,12 +77,15 @@ game.on("tick", function()
         local d = game.entity(p) and game.aim(p)
         if d then
             local pitch = math.clamp(math.deg(math.asin(math.clamp(d.y, -1, 1))), -STEEP, STEEP)
-            if math.abs(pitch - s.pitch) > 1 then
-                s.pitch = pitch
-                arms(p, pitch, 0.05)
-            end
             -- running bodies lean forward: this one must not, or the head comes before the eyes
             local v = game.motion(p).velocity
+            local flat = math.max(0.01, math.sqrt(d.x * d.x + d.z * d.z))
+            local aside = math.clamp((v.z * d.x - v.x * d.z) / flat / 4.4, 0, 1)
+            aside = math.floor(aside * 4 + 0.5) / 4
+            if math.abs(pitch - s.pitch) > 1 or aside ~= s.aside then
+                arms(p, pitch, if aside ~= s.aside then 0.12 else 0.05, aside)
+                s.pitch, s.aside = pitch, aside
+            end
             local fast = v.x * v.x + v.z * v.z > 25
             if fast ~= s.fast then
                 s.fast = fast
