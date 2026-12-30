@@ -8,6 +8,7 @@
 
 local kit = require("kit/core")
 local land = require("land")
+local lands = require("lands")
 local nodes = require("nodes")
 local sound = require("sound")
 local M = {}
@@ -54,7 +55,7 @@ end
 -- What grows at a place: "wheat", "grass" or nil. Fields have straight edges and
 -- a path between them, as sown long ago; the grass goes where it likes.
 function M.grows(x, z)
-    local land_is = game.biome(x, z)
+    local land_is = lands.of(x, z)
     if land_is == "forest" then
         return if smooth(x, z, 22, 23) > 0.5 then "fern" else nil
     elseif land_is ~= "plains" then

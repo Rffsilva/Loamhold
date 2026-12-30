@@ -1,0 +1,46 @@
+format = 1
+model = "c5febfac9aff0954a4f8578e5381de7b"
+size = [
+    11,
+    13,
+    14,
+]
+solid = 1023
+description = "a pick before a rock with rust in it, and bars of iron"
+source = "written in Clay (assets/clay/i_t_ironmine.clay)"
+created = "2026-12-30T15:41:11Z"
+materials = [
+    [
+    3598,
+    887,
+],
+    [
+    3596,
+    44,
+],
+    [
+    4079,
+    34,
+],
+    [
+    425,
+    30,
+],
+    [
+    3483,
+    18,
+],
+    [
+    436,
+    10,
+],
+]
+
+[fine]
+model = "7da9e7471e84448eb13c683799985f53"
+size = [
+    43,
+    49,
+    56,
+]
+detail = 4

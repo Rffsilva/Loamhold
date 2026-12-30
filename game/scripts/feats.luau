@@ -4,7 +4,7 @@
 --
 -- One line each: { id, name, what to do, points, deed, how many }. `deed` is a counter of that tree
 -- (trees.did, trees.count or trees.reach raise it); a list of counters asks for each of them once.
--- `km = true`: the counter is map squares of 8 m, shown as km². Ids are saved: never change or reuse one.
+-- `km = true`: the counter is map squares of 16 m, shown as km². Ids are saved: never change or reuse one.
 -- The fighter's lines for bosses come from trees.LANDS by themselves. `LANDS` and `CITIES` stand for how
 -- many lands and dead cities there are. Only add what can really be done in every kind of world,
 -- and at most 15 for a tree: the page (assets/ui/trees.glass) holds no more.
@@ -44,9 +44,9 @@ M.LIST = {
         { "bred", "Full stables", "Breed 30 animals", 1, "bred", 30 },
     },
     explorer = {
-        { "map1", "First sheet", "Fill a quarter of a square kilometre of your map", 1, "map", 3907, km = true },
-        { "map2", "Mapmaker", "Fill 1 square kilometre of your map", 2, "map", 15625, km = true },
-        { "map3", "The known world", "Fill 3 square kilometres of your map", 3, "map", 46875, km = true },
+        { "map1", "First sheet", "Fill 1 square kilometre of your map", 1, "map", 3907, km = true },
+        { "map2", "Mapmaker", "Fill 5 square kilometres of your map", 2, "map", 19532, km = true },
+        { "map3", "The known world", "Fill 20 square kilometres of your map", 3, "map", 78125, km = true },
         { "ruin4", "Nothing left behind", "Open the chest of 4 ruins", 2, "ruins", 4 },
         { "lairs", "Where they sleep", "Find every boss's lair", 3, "lairs", LANDS },
         { "lost", "Names on old stones", "Find every dead city", 3, "lost", CITIES },

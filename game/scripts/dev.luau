@@ -5,6 +5,7 @@
 -- Every button of assets/ui/dev.glass is one entry of a list made here; its id
 -- is "list_number", so what a click does stands next to what the button says.
 
+local lands = require("lands")
 local on_server = require("on_server")
 local sound = require("sound")
 local kit = require("kit/core")
@@ -31,6 +32,7 @@ local void = require("void")
 local warbands = require("warbands")
 local pets = require("pets")
 local horde = require("horde")
+local merchants = require("merchants")
 local stamina = require("stamina")
 
 local M = {}
@@ -190,25 +192,41 @@ local function new_line(p)
             put_up(t, "station")
         end)
         game.after(5, function()
-            put_up(o, "station")
+            local b = put_up(o, "station")
+            if b and not b.done then -- (nobody is there to see it built)
+                town.finish(o, b)
+            end
         end)
         game.after(10, function()
             for _, x in { { t, o }, { o, t } } do -- (room for what the train brings)
                 x[1].stock[town.own_treat(x[2])] = 0
             end
-            local why = trains.connect(p, t, o)
-            if why then
-                say(why)
+            local function line(tries)
+                if not trains.metres(t, o) and tries > 0 then -- (far away things get done more slowly)
+                    game.after(2, function()
+                        line(tries - 1)
+                    end)
+                    return
+                end
+                local far = trains.metres(t, o) or 0
+                for res, n in trains.COST do
+                    t.stock[res] = math.max(t.stock[res], math.ceil(n * far * 1.5))
+                end
+                local why = trains.connect(p, t, o)
+                if why then
+                    say(why)
+                end
             end
+            line(30)
         end)
     end
     local function look(i)
-        for k = i, i + 11 do
-            local r, a = 60 + k // 24 * 20, k % 24 * math.pi / 12
+        for k = i, i + 71 do
+            local r, a = 100 + k // 24 * 60, k % 24 * math.pi / 12
             local x, z = math.floor(m.x + math.cos(a) * r), math.floor(m.z + math.sin(a) * r)
-            local b = game.biome(x, z)
+            local b = lands.exact(x, z)
             local y = b ~= here and LANDS[b] and host.ground(x, z)
-            if y and y >= 3 and math.abs(y - m.y) < 9 and not town.found(p, { x = x, y = y, z = z }) then
+            if y and y >= 3 and math.abs(y - m.y) < 9 and not lands.wet(x, z, y) and not town.found(p, { x = x, y = y, z = z }) then
                 for _, o in town.own(p) do
                     if o ~= t then
                         lay(o)
@@ -217,11 +235,11 @@ local function new_line(p)
                 return
             end
         end
-        if i > 420 then
+        if i > 6000 then
             say("No fair place for a second town near this one")
         else
             game.after(0.05, function()
-                look(i + 12)
+                look(i + 72)
             end)
         end
     end
@@ -311,34 +329,41 @@ local function find_biome(p, name)
     end
     local d = of(p)
     d.search = (d.search or 0) + 1
-    local turn, from, r = d.search, e.pos, 0
+    local turn, from = d.search, e.pos
     note(p, "Looking for " .. name .. "...")
+    local job = coroutine.create(function()
+        local function rest()
+            if game.time_left() < 38 then
+                coroutine.yield()
+            end
+        end
+        return lands.nearest(name, from.x, from.z, rest)
+    end)
     local function look()
         if mine[p] ~= d or d.search ~= turn then
             return
         end
-        local start = game.clock()
-        while game.clock() - start < 5 do
-            local n = math.max(1, math.floor(r * 2 * math.pi / 32))
-            for k = 1, n do
-                local a = k / n * 2 * math.pi
-                local x, z = from.x + math.cos(a) * r, from.z + math.sin(a) * r
-                if game.biome(x, z) == name and not city.at(x, z, 12) then
-                    local y = game.ground(x, z)
-                    if y and y > 0.5 then
-                        go(p, { x = x, y = y, z = z }, big(name))
-                        return
-                    end
+        local ok, x, z = coroutine.resume(job)
+        if ok and coroutine.status(job) ~= "dead" then
+            game.after(0, look)
+        elseif ok and x then
+            -- a little into it, where it is dry
+            local dx, dz = x - from.x, z - from.z
+            local l = math.max(1, math.sqrt(dx * dx + dz * dz))
+            for k = 0, 40 do
+                local px, pz = x + dx / l * k * 25, z + dz / l * k * 25
+                local y = game.ground(px, pz)
+                if y and y > 0.5 and lands.exact(px, pz) == name and not lands.wet(px, pz) and not city.at(px, pz, 12) then
+                    go(p, { x = px, y = y, z = pz }, big(name))
+                    return
                 end
             end
-            r += 32
-            if r > 3200 then
-                note(p, "No " .. name .. " within 3 km.")
-                M.show(p)
-                return
-            end
+            note(p, "No dry place in the " .. name .. " there.")
+            M.show(p)
+        else
+            note(p, "No " .. name .. " within 25 km.")
+            M.show(p)
         end
-        game.after(0, look)
     end
     look()
 end
@@ -533,7 +558,7 @@ local KITS = {
     { "Iron", { { "iron_pick", 1 }, { "iron_axe", 1 }, { "iron_shovel", 1 }, { "iron_sword", 1 }, { "iron_helmet", 1 }, { "iron_plate", 1 }, { "iron_legs", 1 }, { "iron_boots", 1 }, { "bow", 1 }, { "arrow", 64 }, { "cooked_meat", 16 } } },
     { "Starstone", { { "star_pick", 1 }, { "star_axe", 1 }, { "star_shovel", 1 }, { "star_sword", 1 }, { "star_helmet", 1 }, { "star_plate", 1 }, { "star_legs", 1 }, { "star_boots", 1 }, { "tonic", 16 }, { "maul", 1 }, { "breach_charge", 16 } } },
     { "Builder's blocks", {} },
-    { "Town supplies", { { "town_center", 1 }, { "log", 64 }, { "stone", 64 }, { "gold", 64 }, { "bread", 64 } } },
+    { "Town supplies", { { "town_center", 1 }, { "log", 64 }, { "stone", 64 }, { "gold", 64 }, { "gold_bar", 16 }, { "bread", 64 } } },
     { "Class weapons", {} },
     { "Boss trophies", {} },
     { "Stations and materials", { { "workbench", 1 }, { "forge", 1 }, { "loom", 1 }, { "kiln", 1 }, { "coal", 64 }, { "planks", 64 }, { "copper", 32 }, { "ingot", 32 }, { "carbon", 32 }, { "crystal", 32 }, { "cloth", 32 }, { "steel", 16 }, { "hide", 32 }, { "bone", 32 }, { "tar", 16 }, { "amber", 16 }, { "obsidian", 16 }, { "ice_crystal", 16 }, { "flax", 16 } } },
@@ -970,6 +995,16 @@ local LISTS = {
                 host.storm.start(120, true)
                 note(p, "A sandstorm in the desert, for two minutes.")
             end },
+            { name = "A wandering merchant", run = function(p) -- to the town, when close to one, else beside you
+                local t = town.of(p)
+                local c = t and t.builds[1] and town.middle_of(t.builds[1])
+                if c and kit.dist(c, game.entity(p).pos) < 60 then
+                    merchants.visit(t, "dev" .. math.floor(game.time())).always = true
+                    note(p, "A merchant is on the way to your town.")
+                else
+                    note(p, if merchants.beside(p) then "A merchant stands beside you." else "No room for one here.")
+                end
+            end },
         }
     end,
     mr = marks("ruins", ruin_marks),
@@ -1164,7 +1199,7 @@ local function numbers(p)
     if not e then
         return nil
     end
-    local biome = game.biome(e.pos.x, e.pos.z) or "?"
+    local biome = lands.of(e.pos.x, e.pos.z) or "?"
     return string.format("%.1f  %.1f  %.1f   %s\nscript %.1f ms a tick, worst %.1f\n%d entities, %d land edits waiting", e.pos.x, e.pos.y, e.pos.z, biome, cost, slowest, #game.entities(), land.waiting() + city.waiting())
 end
 

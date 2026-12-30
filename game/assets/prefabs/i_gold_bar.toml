@@ -1,0 +1,34 @@
+format = 1
+model = "eb45ae8c5ee24efabf105a9708688cee"
+size = [
+    11,
+    9,
+    9,
+]
+solid = 248
+description = "a lump of gold"
+source = "written in Clay (assets/clay/i_gold_bar.clay)"
+created = "2026-12-30T15:41:09Z"
+materials = [
+    [
+    483,
+    197,
+],
+    [
+    446,
+    30,
+],
+    [
+    484,
+    21,
+],
+]
+
+[fine]
+model = "7920792c1ba0dc93fba5f95f3ef57657"
+size = [
+    42,
+    34,
+    33,
+]
+detail = 4

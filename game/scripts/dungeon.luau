@@ -85,7 +85,7 @@ M.LANDS = {
     },
 }
 
-M.LOOT = { { "gold", 10, 18, 1 }, { "starstone", 5, 9, 1 }, { "ingot", 12, 20, 1 }, { "glowshard", 8, 14, 1 }, { "crystal", 4, 8, 1 }, { "tonic", 3, 5, 1 }, { "bread", 3, 6, 0.8 } }
+M.LOOT = { { "gold", 10, 18, 1 }, { "gold_bar", 1, 2, 1 }, { "starstone", 5, 9, 1 }, { "ingot", 12, 20, 1 }, { "glowshard", 8, 14, 1 }, { "crystal", 4, 8, 1 }, { "tonic", 3, 5, 1 }, { "bread", 3, 6, 0.8 } }
 places.LOOT.deep = { { "gold", 3, 7, 1 }, { "ingot", 2, 4, 0.8 }, { "tonic", 1, 2, 0.7 }, { "glowshard", 2, 4, 0.6 }, { "starstone", 1, 1, 0.25 } }
 
 -- day(); start(): x, z where this world begins; ground, free: as for places; hint(p, text, s);
@@ -166,9 +166,7 @@ local function site_of(way, x, y, z)
     return places.site(way.site, ox + s[1] / 2, y, oz + s[2] / 2, 0)
 end
 
-local function of(x, z)
-    return if lands.of then lands.of(x, z) else game.biome(x, z)
-end
+local of = lands.of
 
 -- A square whose ways in all find level ground, or nil.
 local function look(L, id, x, z, breathe)
@@ -193,6 +191,15 @@ local function look(L, id, x, z, breathe)
         p.y, p.way = y, way
         sites[i] = p
         low = math.min(low, y)
+    end
+    for i = 0, 8 do -- no river's bed, lake or pit comes down to the rooms
+        for k = 0, 8 do
+            local y = host.ground(math.floor(x + WIDE * i / 8) + 0.5, math.floor(z + WIDE * k / 8) + 0.5)
+            if not y or y < low - 6 then
+                return nil
+            end
+        end
+        breathe()
     end
     return sites, low
 end

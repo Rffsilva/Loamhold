@@ -9,6 +9,7 @@
 
 local kit = require("kit/core")
 local land = require("land")
+local lands = require("lands")
 local fields = require("fields")
 local nodes = require("nodes")
 local warbands = require("warbands")
@@ -120,7 +121,7 @@ function M.lay(p, bare)
     if not bare then
         local x0, z0, x1, z1 = bounds(p, 1)
         land.box({ x = x0, y = p.y, z = z0 }, { x = x1, y = p.y + s.tall - s.deep + 2, z = z1 }, nil)
-        if game.biome(p.x, p.z) == "forest" then -- no tree is left standing over it
+        if lands.of(p.x, p.z) == "forest" then -- no tree is left standing over it
             land.box({ x = x0, y = p.y, z = z0 }, { x = x1, y = p.y + 15, z = z1 }, nil)
         end
     end
@@ -160,8 +161,9 @@ function M.level(x, z, w, d, breathe)
     local nx, nz = math.clamp(math.ceil(w / 7), 1, 6), math.clamp(math.ceil(d / 7), 1, 6)
     for i = 0, nx do
         for k = 0, nz do
-            local y = nodes.ground(math.floor(x - w / 2 + w * i / nx) + 0.5, math.floor(z - d / 2 + d * k / nz) + 0.5)
-            if not y then
+            local px, pz = math.floor(x - w / 2 + w * i / nx) + 0.5, math.floor(z - d / 2 + d * k / nz) + 0.5
+            local y = nodes.ground(px, pz)
+            if not y or lands.wet(px, pz, y) then
                 return nil
             end
             table.insert(ys, y)
@@ -193,7 +195,7 @@ M.in_blocked = in_blocked
 
 local function plan(cx, cz)
     local mx, mz = (cx + 0.5) * CELL, (cz + 0.5) * CELL
-    local of = M.LANDS[game.biome(mx, mz) or ""]
+    local of = M.LANDS[lands.of(mx, mz) or ""]
     if not of then
         return false
     end
@@ -218,7 +220,7 @@ local function plan(cx, cz)
         local x, z = mx + (hash(cx, cz, 54 + try) * 2 - 1) * room, mz + (hash(cx, cz, 64 + try) * 2 - 1) * room
         local p = if site then M.site(site, x, 0, z, turn) else { x = math.floor(x), z = math.floor(z), w = 6, d = 6, turn = 0 }
         local x0, z0, x1, z1 = bounds(p, 2)
-        local ok = game.biome(x, z) == game.biome(mx, mz) and not in_blocked(x0, z0, x1, z1)
+        local ok = lands.of(x, z) == lands.of(mx, mz) and not in_blocked(x0, z0, x1, z1)
         for _, c in { { x0, z0 }, { x1, z0 }, { x0, z1 }, { x1, z1 }, { x, z } } do
             ok = ok and host.free(c[1], c[2])
         end

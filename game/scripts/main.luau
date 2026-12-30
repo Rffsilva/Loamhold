@@ -27,7 +27,7 @@ local spells = require("spells")
 local shaman = require("shaman")
 local suits = require("suits")
 local nodes = require("nodes")
-local wilds = { fields = require("fields"), places = require("places"), dungeon = require("dungeon"), warbands = require("warbands") } -- (one name for four: 200 is the limit)
+local wilds = { fields = require("fields"), places = require("places"), dungeon = require("dungeon"), warbands = require("warbands"), merchants = require("merchants") } -- (one name for five: 200 is the limit)
 local town = require("town")
 local roads = require("roads")
 local tasks = require("tasks")
@@ -552,7 +552,7 @@ game.on("tick", function(dt)
                     end
                     if not rest or rest.n < before then
                         feel.picked(q.id, I[item].label, before - (if rest then rest.n else 0))
-                        sound.to(q.id, if item == "glowshard" or item == "gold" or item == "starstone" then "gem_pickup" else "pickup", 0.3)
+                        sound.to(q.id, if item == "glowshard" or item == "gold" or item == "gold_bar" or item == "starstone" then "gem_pickup" else "pickup", 0.3)
                         s.dirty = true
                         refresh(q.id)
                         flag(q.id, "got_" .. item)
@@ -1228,6 +1228,7 @@ local function close_menu(p)
     if s.menu == "map" then
         map.close(p)
     end
+    wilds.merchants.closed(p)
     if s.menu == "chest" then
         sound.at("chest_shut", game.entity(p).pos, 0.3)
         tales.shut(p)
@@ -1671,6 +1672,8 @@ game.on("ui_click", function(p, id, screen, button, shift)
         click_stores(p, id)
     elseif screen == "market" and id ~= "close" then
         click_market(p, id)
+    elseif screen == "merchant" and id ~= "close" then
+        wilds.merchants.click(p, id)
     elseif screen == "task" and id ~= "close" then
         tasks.click(p, id)
     elseif screen == "animals" and id ~= "close" then
@@ -1726,7 +1729,7 @@ local function heading(from, to)
         return nil
     end
     local a = math.floor(math.deg(math.atan2(dx, -dz)) / 45 + 0.5) % 8
-    return math.floor(d) .. " m " .. ({ "N", "NE", "E", "SE", "S", "SW", "W", "NW" })[a + 1]
+    return (if d < 1000 then math.floor(d) .. " m " else string.format("%.1f km ", d / 1000)) .. ({ "N", "NE", "E", "SE", "S", "SW", "W", "NW" })[a + 1]
 end
 
 local ruins = {} -- filled in below
@@ -1811,6 +1814,14 @@ game.every(1, function()
                 if s.land_for >= 3 then
                     s.land = here.land
                     kit.message(q.id, "The " .. here.land .. ". Threat: " .. string.lower(here.word) .. ". " .. here.about, 6)
+                    local told = require("signs").told(here.land, q)
+                    if told then
+                        game.after(7, function()
+                            if game.entity(q.id) then
+                                kit.message(q.id, told, 8)
+                            end
+                        end)
+                    end
                 end
             end
         end
@@ -1824,7 +1835,7 @@ game.every(1, function()
         end
         for _, r in ruins do
             if not saves.data(q.id, r.key) then
-                local there = heading(q.pos, r.pos)
+                local there = kit.dist(q.pos, r.pos) < 1500 and heading(q.pos, r.pos)
                 if there then
                     text ..= "   Ruin " .. there
                 end
@@ -2014,7 +2025,7 @@ game.every(1.5, function()
             air, loud = "loop_city", 0.2
         elseif by_water(q.pos) then
             air, loud = "loop_waves", 0.14
-        elseif BARE[game.biome(q.pos.x, q.pos.z) or ""] then
+        elseif BARE[lands.of(q.pos.x, q.pos.z) or ""] then
             air, loud = "loop_wind", 0.16
         elseif night and raining <= 0 then
             air, loud = "loop_crickets", 0.06
@@ -2041,7 +2052,7 @@ game.every(1.5, function()
                 if roll < 0.2 then
                     name, volume, wait = "amb_owl", 0.1, 8 + 6 * game.random()
                 end
-            elseif part ~= "Dusk" and not BARE[game.biome(q.pos.x, q.pos.z) or ""] then
+            elseif part ~= "Dusk" and not BARE[lands.of(q.pos.x, q.pos.z) or ""] then
                 name, volume, wait = "amb_birds", 0.1, 5 + 9 * game.random()
             end
             if name then
@@ -2289,6 +2300,10 @@ local function foe_down(id, p)
             guide.did(p, "oath_foes")
         end
     end
+    local coins = if e.kind ~= "animal" then wilds.merchants.purse(e.kind) else 0
+    if coins > 0 then
+        give(p, "gold", coins)
+    end
     if e.kind == "gloomling" then
         give(p, "gloom", game.random(1, 2))
         if game.random() < 0.35 then
@@ -2371,7 +2386,7 @@ game.every(6, function()
         if worlds.inside(q.id) and not arena.on() and not under_ground(q.pos) and not city.at(q.pos.x, q.pos.z, 30) and #game.near(q.pos, 60, "animal") < 8 and #game.entities("animal") < 24 then
             local at = spot_near(q.pos, false, 18, 45)
             if at then
-                local herd = HERDS[game.biome(at.x, at.z) or ""] or HERDS.plains
+                local herd = HERDS[lands.of(at.x, at.z) or ""] or HERDS.plains
                 spawn_animal(herd[game.random(#herd)], at)
             end
         end
@@ -2634,7 +2649,7 @@ local function flat_place(x, z, breathe)
             for dx = 0, 9, 3 do
                 for dz = 0, 9, 3 do
                     local y = ground_at(cx + dx + 0.5, cz + dz + 0.5) or -99
-                    low, high = math.min(low, y), math.max(high, y)
+                    low, high = math.min(low, if lands.wet(cx + dx + 0.5, cz + dz + 0.5, y) then -99 else y), math.max(high, y)
                 end
             end
             local cost = (high - low) + r * 0.3
@@ -2696,7 +2711,7 @@ local function find_hall(sx, sz, found, breathe) -- near where players start
     end
     local best, at
     for r = 22, 46, 8 do
-        for a = 0, 11 do
+        for a = 6, 17 do -- (from the west: the first world's town goes to the east)
             breathe()
             local cx, cz = math.floor(sx + math.cos(a * 0.5236) * r), math.floor(sz + math.sin(a * 0.5236) * r)
             local low, high = math.huge, -math.huge
@@ -2706,7 +2721,7 @@ local function find_hall(sx, sz, found, breathe) -- near where players start
                     low, high = math.min(low, y), math.max(high, y)
                 end
             end
-            local cost = (high - low) + r * 0.1
+            local cost = (high - low) + math.abs(r - 30) * 0.1
             if low > 0 and (not best or cost < best) then
                 best, at = cost, { cx, math.round((low + high) / 2), cz }
             end
@@ -2772,9 +2787,7 @@ function build_world(at)
     end
     local mine = build_turn
     local sx, sz = at.start[1], at.start[2]
-    local pieces = { function(breathe)
-        lands.fill(at, ground_at, breathe)
-    end }
+    local pieces = {}
     for i, spot in RUIN_SPOTS do
         table.insert(pieces, function(breathe)
             local place = at.found["ruin" .. i]
@@ -2901,7 +2914,7 @@ function use_hall(p, id)
     local e = game.entity(id)
     if not e then
         return false
-    elseif arena.use(p, id) or wilds.dungeon.use(p, id) then
+    elseif arena.use(p, id) or wilds.merchants.use(p, id) or wilds.dungeon.use(p, id) then
         return true
     end
     if e.kind == "war_table" then
@@ -3759,6 +3772,8 @@ game.on("action", function(p, which, aim, eye)
         elseif at and at.kind == "work_post" then
             lend_hand(p, at.pos)
             return
+        elseif at and wilds.merchants.use(p, hit.id) then
+            return
         elseif which == "interact" and trains.ride(p, hit) then
             return
         end
@@ -4212,6 +4227,10 @@ bosses.setup({
 ---------------------------------------------------------------- the trees
 
 trees.setup({
+    way = function(p, boss)
+        local e, lair = game.entity(p), bosses.lair(boss)
+        return e and lair and heading(e.pos, lair.pos) or nil
+    end,
     told = function(p, text, seconds)
         hint(p, text, seconds)
     end,
@@ -4333,6 +4352,9 @@ map.setup({
         end
         for _, c in horde.camps do
             add(c, "campfire", "#A6E36A", horde.NAMES[c.size])
+        end
+        for _, at in wilds.merchants.met() do
+            add(at, "package", "#FFD95E", "Wandering merchant")
         end
         for _, t in town.towns do
             if t.builds[1] then
@@ -4623,13 +4645,14 @@ local function dead_fell(p, kind, pos, n)
     local r = game.random()
     if kind == "brute" then
         spill(bag.new("raw_iron", game.random(2, 4)), at)
-        spill(bag.new("gold", 2), at)
     elseif r < 0.12 then
-        spill(bag.new("gold", 1), at)
-    elseif r < 0.24 then
         spill(bag.new("gloom", 1), at)
-    elseif r < 0.3 then
+    elseif r < 0.18 then
         spill(bag.new("coal", 2), at)
+    end
+    local coins = wilds.merchants.purse(kind)
+    if coins > 0 then
+        spill(bag.new("gold", coins), at)
     end
 end
 zombies.setup({
@@ -4750,6 +4773,30 @@ horde.setup({
                 kit.message(q.id, "The " .. string.lower(horde.NAMES[c.size]) .. " is no more. Threat in the " .. c.land .. ": " .. string.lower(word), 6)
                 sound.to(q.id, "jingle_win", 0.4)
             end
+        end
+    end,
+})
+wilds.merchants.setup({
+    hint = hint, ground = ground_at, count = count, give = give, take = take,
+    day = function()
+        return day
+    end,
+    hour = function()
+        return game.time_of_day() or 12
+    end,
+    avoid = function(x, z)
+        return bosses.near_lair(x, z, 10) or city.at(x, z, 20) or volcano.near_pagoda(x, z, 14) or wilds.places.covers(x, z)
+    end,
+    playing = function(p)
+        local s = state[p]
+        return s ~= nil and worlds.inside(p) and not s.restoring and not title.is_open(p) and not arena.on()
+    end,
+    open = function(p)
+        open_menu(p, "merchant")
+    end,
+    close = function(p)
+        if state[p] and state[p].menu == "merchant" then
+            close_menu(p)
         end
     end,
 })
@@ -5076,6 +5123,7 @@ function enter_world(p, hero, first)
     local function charts(breathe)
         map.enter(p, breathe)
         explorer.enter(p)
+        wilds.merchants.enter(p)
     end
     local function company()
         local sat = vec_of(saves.data(p, "satchel_at"))
@@ -5243,6 +5291,7 @@ end
 game.on("leave", function(p)
     worlds.leave(p)
     pets.leave(p)
+    wilds.merchants.leave(p)
     state[p] = nil
     title.close(p)
 end)
@@ -5268,6 +5317,7 @@ function clear_world()
     bosses.clear()
     city.clear()
     volcano.clear()
+    wilds.merchants.clear()
     land.clear()
     for _, id in game.entities() do
         local e = game.entity(id)
