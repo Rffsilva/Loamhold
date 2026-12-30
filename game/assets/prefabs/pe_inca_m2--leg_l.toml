@@ -1,5 +1,5 @@
 format = 1
-model = "cbf474a0afcd577ecf386e71d0740eee"
+model = "2b77dc0cc3c322f70e65d55714c7388e"
 size = [
     4,
     7,
@@ -11,17 +11,17 @@ source = "part of assets/clay/pe_inca_m2.clay"
 created = "2026-12-30T16:30:15Z"
 materials = [
     [
-    3648,
+    318,
     31,
 ],
     [
-    3650,
+    1366,
     4,
 ],
 ]
 
 [fine]
-model = "5ffab9154b17e2041054009178df4377"
+model = "2a4b93b81140ccb08f38c0c3f4e88af1"
 size = [
     28,
     55,

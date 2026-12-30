@@ -1,5 +1,5 @@
 format = 1
-model = "19979173701a6bbc8279f35d32184b2a"
+model = "34315cc3204ccd99e4c66c9987e77008"
 size = [
     3,
     3,
@@ -10,12 +10,12 @@ description = "a minus: fewer workers"
 source = "written in Clay (assets/clay/i_t_less.clay)"
 created = "2026-12-28T22:53:52Z"
 materials = [[
-    3795,
+    1366,
     99,
 ]]
 
 [fine]
-model = "628512d52671d05d145a50c33bbe3655"
+model = "22383977ec9531034df60f304b1c23ab"
 size = [
     12,
     11,

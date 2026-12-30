@@ -1,5 +1,5 @@
 format = 1
-model = "2d79fefec6cdd7a4e6e30331a4c7b46a"
+model = "d0410b08c30ebd493490e31bd5559768"
 size = [
     13,
     21,
@@ -11,19 +11,19 @@ source = "written in Clay (assets/clay/tl_bonebow_drawn.clay)"
 created = "2026-12-26T23:56:38Z"
 materials = [
     [
-    3383,
+    881,
     6,
 ],
     [
-    3384,
+    2480,
     4,
 ],
     [
-    3370,
-    3,
+    3046,
+    4,
 ],
     [
-    3372,
+    3031,
     2,
 ],
     [
@@ -31,21 +31,17 @@ materials = [
     2,
 ],
     [
-    3371,
-    1,
-],
-    [
     3387,
     1,
 ],
     [
-    3534,
+    3439,
     1,
 ],
 ]
 
 [fine]
-model = "7894f6b06e729b222886964cf46bddad"
+model = "0a6242bd220bc4722af8c01509c6e018"
 size = [
     51,
     84,

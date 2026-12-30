@@ -1,5 +1,5 @@
 format = 1
-model = "363ecbe4cdad641d12c5965487fac256"
+model = "1233cbd5d8f51d48c6ac2160835fb901"
 size = [
     3,
     6,
@@ -10,12 +10,12 @@ description = "part of the model zombie_monk"
 source = "part of assets/clay/zombie_monk.clay"
 created = "2026-12-30T14:17:01Z"
 materials = [[
-    3965,
+    438,
     26,
 ]]
 
 [fine]
-model = "47d2c854adc6eb786ac4067a2c21b6f0"
+model = "50a9d9edf9ae5d0397a10262d755fd84"
 size = [
     20,
     45,

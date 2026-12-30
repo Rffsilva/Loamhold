@@ -1,5 +1,5 @@
 format = 1
-model = "ad369c0f68edb6d3ad2ba2917b678e97"
+model = "8327a0ccda233ad5fec7e1d302e61db5"
 size = [
     2,
     6,
@@ -11,17 +11,17 @@ source = "part of assets/clay/pe_traveler_f1.clay"
 created = "2026-12-30T16:29:34Z"
 materials = [
     [
-    3651,
+    1216,
     12,
 ],
     [
-    3652,
+    333,
     2,
 ],
 ]
 
 [fine]
-model = "63a4db8877bfc2ba44f6a16d8c72234f"
+model = "53c8326575fbe6283ab0e811075495db"
 size = [
     16,
     48,

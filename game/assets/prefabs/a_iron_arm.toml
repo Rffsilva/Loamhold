@@ -1,5 +1,5 @@
 format = 1
-model = "bc8f65707dee5b913b333b68bd9e8e10"
+model = "60ca88b4ea619bf40aabfdca61164919"
 size = [
     4,
     4,
@@ -11,11 +11,11 @@ source = "written in Clay (assets/clay/a_iron_arm.clay)"
 created = "2026-12-22T20:40:26Z"
 materials = [
     [
-    1699,
+    1698,
     10,
 ],
     [
-    1701,
+    1699,
     10,
 ],
     [
@@ -33,7 +33,7 @@ materials = [
 ]
 
 [fine]
-model = "d5812c39718832093a404f5beed17c17"
+model = "e01b6a7abb862b93ac3bfed05f78ffa3"
 size = [
     16,
     15,

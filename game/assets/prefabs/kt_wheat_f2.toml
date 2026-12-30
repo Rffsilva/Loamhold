@@ -1,5 +1,5 @@
 format = 1
-model = "69b05c115db33f340afbd4764e4c90d8"
+model = "5141f61760194a4d413a4ee595d5851f"
 size = [
     48,
     32,
@@ -11,7 +11,7 @@ source = "written in Clay (assets/clay/kt_wheat_f2.clay)"
 created = "2026-12-30T09:11:10Z"
 materials = [
     [
-    483,
+    405,
     11,
 ],
     [
@@ -25,7 +25,7 @@ materials = [
 ]
 
 [fine]
-model = "45348f1116b7cbedc59d3143713dc50e"
+model = "90c34d63b26232d85d64f8fd797af8ce"
 size = [
     191,
     127,

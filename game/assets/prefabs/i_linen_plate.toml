@@ -1,5 +1,5 @@
 format = 1
-model = "b4eb4f872f7a13e2ee41181ba6e932ba"
+model = "78c2004a9aad1dcfa90a29e0084319fc"
 size = [
     15,
     13,
@@ -11,11 +11,11 @@ source = "written in Clay (assets/clay/i_linen_plate.clay)"
 created = "2026-12-30T13:36:47Z"
 materials = [
     [
-    1219,
+    1216,
     149,
 ],
     [
-    3530,
+    3043,
     86,
 ],
     [
@@ -25,7 +25,7 @@ materials = [
 ]
 
 [fine]
-model = "ccfa64adff76f918d1eeaa9927fc65bb"
+model = "19fdf51527742809311f2d6a632b70b4"
 size = [
     58,
     51,

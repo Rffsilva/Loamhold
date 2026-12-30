@@ -1,5 +1,5 @@
 format = 1
-model = "aa6c06d08a54698099a978594bbb4d72"
+model = "b9b3edd5b8cfb720f3bad56e9412bb1f"
 size = [
     6,
     28,
@@ -11,12 +11,8 @@ source = "written in Clay (assets/clay/zombie_dust.clay)"
 created = "2026-12-23T09:25:45Z"
 materials = [
     [
-    2054,
-    135,
-],
-    [
     2052,
-    126,
+    261,
 ],
     [
     2055,
@@ -39,11 +35,11 @@ materials = [
     79,
 ],
     [
-    2050,
+    335,
     58,
 ],
     [
-    2049,
+    855,
     50,
 ],
     [
@@ -55,13 +51,13 @@ materials = [
     11,
 ],
     [
-    2058,
+    432,
     4,
 ],
 ]
 
 [fine]
-model = "b107af50403c0541e4f5cbb6f5f360eb"
+model = "0c4467db47448279feda2fbcb7cd6e7c"
 size = [
     23,
     112,

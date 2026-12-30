@@ -1,5 +1,5 @@
 format = 1
-model = "c4526504043dcab5cbebb6501e3db514"
+model = "4c853416ab29b79583bdc1e254422d1e"
 size = [
     10,
     7,
@@ -11,7 +11,7 @@ source = "written in Clay (assets/clay/i_carbon.clay)"
 created = "2026-12-30T13:33:30Z"
 materials = [
     [
-    2336,
+    2127,
     576,
 ],
     [
@@ -21,7 +21,7 @@ materials = [
 ]
 
 [fine]
-model = "18f9e4297bcd7e55b0eb09d9e6ba42ca"
+model = "a6353a4bcf5ac41e3729d9792f2bc60f"
 size = [
     38,
     26,

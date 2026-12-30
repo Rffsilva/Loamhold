@@ -1,5 +1,5 @@
 format = 1
-model = "dedd88238491c800f449c05f802c514b"
+model = "c63de13d8b752596245390028732d322"
 size = [
     7,
     31,
@@ -11,11 +11,11 @@ source = "written in Clay (assets/clay/wp_elderbough.clay)"
 created = "2026-12-22T20:40:46Z"
 materials = [
     [
-    1933,
+    1445,
     5,
 ],
     [
-    1934,
+    1686,
     3,
 ],
     [
@@ -29,7 +29,7 @@ materials = [
 ]
 
 [fine]
-model = "53068db47b917f0e76d3b3fd998fc732"
+model = "dea172aaab1ef128d6600c7c1e9450f8"
 size = [
     27,
     121,

@@ -1,5 +1,5 @@
 format = 1
-model = "460e1dfc8c92083c3e07f2ea2a476bcd"
+model = "6d652d6c29201913444defc56d3834d4"
 size = [
     9,
     14,
@@ -11,7 +11,7 @@ source = "written in Clay (assets/clay/i_cinnabar.clay)"
 created = "2026-12-30T14:05:00Z"
 materials = [
     [
-    3962,
+    437,
     68,
 ],
     [
@@ -21,7 +21,7 @@ materials = [
 ]
 
 [fine]
-model = "d9417611ea6a19294e8ae8477aacb530"
+model = "ff2c1da08f8ab0bf460919d9e3c55fad"
 size = [
     36,
     54,

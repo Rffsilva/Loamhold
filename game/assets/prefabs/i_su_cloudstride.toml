@@ -1,5 +1,5 @@
 format = 1
-model = "f450edaf44599bdcc51cf9168d0ef823"
+model = "9178b218e7c9ebfb05bfbc27e5b71b27"
 size = [
     10,
     12,
@@ -11,25 +11,25 @@ source = "written in Clay (assets/clay/i_su_cloudstride.clay)"
 created = "2026-12-30T14:04:58Z"
 materials = [
     [
-    3952,
+    3341,
     97,
 ],
     [
-    3945,
+    3500,
     33,
 ],
     [
-    3368,
+    333,
     9,
 ],
     [
-    3953,
+    3939,
     2,
 ],
 ]
 
 [fine]
-model = "d66a8b626b9a47c6fe9b6055a2af0d83"
+model = "6bbc1e1c3a6d4a5feb546a038b862865"
 size = [
     39,
     46,

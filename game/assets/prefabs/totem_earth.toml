@@ -1,5 +1,5 @@
 format = 1
-model = "982a9eb4c7023b76be3a7784f8056283"
+model = "e7724cb7f60c3e025b67fbec40f53eeb"
 size = [
     8,
     26,
@@ -11,15 +11,15 @@ source = "written in Clay (assets/clay/totem_earth.clay)"
 created = "2026-12-29T13:03:52Z"
 materials = [
     [
-    3915,
+    341,
     476,
 ],
     [
-    3914,
+    1229,
     392,
 ],
     [
-    3926,
+    1216,
     40,
 ],
     [
@@ -29,7 +29,7 @@ materials = [
 ]
 
 [fine]
-model = "4569cca9dc94ebe2e2f39e0ff0e73ace"
+model = "8d96c9576bea4e3ed50965c6f442b76a"
 size = [
     32,
     102,

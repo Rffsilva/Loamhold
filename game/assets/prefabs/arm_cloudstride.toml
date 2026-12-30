@@ -1,5 +1,5 @@
 format = 1
-model = "3933ff73d53a3cd7524fb60600bb3de0"
+model = "c7fff76d730ab5c4f34f0196a32a4f92"
 size = [
     4,
     4,
@@ -11,11 +11,11 @@ source = "written in Clay (assets/clay/arm_cloudstride.clay)"
 created = "2026-12-30T14:04:50Z"
 materials = [
     [
-    3945,
+    3500,
     96,
 ],
     [
-    3952,
+    3341,
     48,
 ],
     [
@@ -23,13 +23,13 @@ materials = [
     32,
 ],
     [
-    3953,
+    3939,
     16,
 ],
 ]
 
 [fine]
-model = "fcbe215741192a3435985c055882e534"
+model = "d7b6aed51b4c2dea30872c96b85d28c5"
 size = [
     16,
     16,

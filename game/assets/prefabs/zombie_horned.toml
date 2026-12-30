@@ -1,5 +1,5 @@
 format = 1
-model = "3e930bb1110592c18484d13614e3db20"
+model = "7bb95040ed5c9cffba05b17ee5514faa"
 size = [
     10,
     33,
@@ -11,19 +11,19 @@ source = "written in Clay (assets/clay/zombie_horned.clay)"
 created = "2026-12-30T14:17:03Z"
 materials = [
     [
-    3948,
+    357,
     403,
 ],
     [
-    3947,
+    274,
     399,
 ],
     [
-    3949,
+    446,
     72,
 ],
     [
-    3950,
+    433,
     42,
 ],
     [
@@ -33,7 +33,7 @@ materials = [
 ]
 
 [fine]
-model = "97853a80dbef8bd8c52212d905757d40"
+model = "01d67f7290551d988fd644c6c670a809"
 size = [
     73,
     261,

@@ -1,5 +1,5 @@
 format = 1
-model = "d6ff825bbf5e8261fcd149fffbfbcc90"
+model = "b9a49fdb0c21b2c2f8968d4a6b94db60"
 size = [
     4,
     4,
@@ -10,12 +10,12 @@ description = "part of the model pe_roman_f2"
 source = "part of assets/clay/pe_roman_f2.clay"
 created = "2026-12-30T17:05:47Z"
 materials = [[
-    3652,
+    333,
     24,
 ]]
 
 [fine]
-model = "2b0a45aa3d363953da842c3e7d021f45"
+model = "c1d45b3ff622fcb4235887cbfa90053b"
 size = [
     26,
     31,

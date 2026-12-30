@@ -1,5 +1,5 @@
 format = 1
-model = "a408315003f99ecad0d802ef978fc905"
+model = "e9c1d86b2908e63bbfe6b0077f8f8c8f"
 size = [
     4,
     14,
@@ -11,7 +11,7 @@ source = "written in Clay (assets/clay/wp_star_mace.clay)"
 created = "2026-12-29T13:03:44Z"
 materials = [
     [
-    3924,
+    3504,
     28,
 ],
     [
@@ -21,7 +21,7 @@ materials = [
 ]
 
 [fine]
-model = "1cd976866bb7e84356b7221bfe2b6aa4"
+model = "ac237b8fa70215162d030b130d1e84cc"
 size = [
     16,
     55,

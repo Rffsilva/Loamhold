@@ -1,5 +1,5 @@
 format = 1
-model = "5daad2f21b6b4a6a78b12cf2f9a4ddb3"
+model = "34e064adda792c6e9500fbbc0a6e2f52"
 size = [
     2,
     2,
@@ -10,12 +10,12 @@ description = "part of the model pig"
 source = "part of assets/clay/pig.clay"
 created = "2026-12-23T14:27:11Z"
 materials = [[
-    2697,
+    2696,
     1,
 ]]
 
 [fine]
-model = "5fe12bb53a7abe408d7a43010ea9d289"
+model = "0acecfb9fbaa4019ac6808a75b0c3422"
 size = [
     7,
     7,

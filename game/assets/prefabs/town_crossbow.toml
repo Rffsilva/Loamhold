@@ -1,5 +1,5 @@
 format = 1
-model = "114de4945b69a9e26d970a603185698a"
+model = "fa7631b2eedbcc80cadcd961db42f3dc"
 size = [
     8,
     31,
@@ -11,7 +11,7 @@ source = "written in Clay (assets/clay/town_crossbow.clay)"
 created = "2026-12-30T08:56:17Z"
 materials = [
     [
-    3774,
+    2412,
     158,
 ],
     [
@@ -39,7 +39,7 @@ materials = [
     70,
 ],
     [
-    2222,
+    2175,
     47,
 ],
     [
@@ -51,11 +51,11 @@ materials = [
     39,
 ],
     [
-    3576,
+    2189,
     39,
 ],
     [
-    3815,
+    2127,
     37,
 ],
     [
@@ -63,7 +63,7 @@ materials = [
     36,
 ],
     [
-    403,
+    379,
     24,
 ],
     [
@@ -71,15 +71,15 @@ materials = [
     15,
 ],
     [
-    3125,
+    2151,
     13,
 ],
     [
-    2460,
+    2245,
     4,
 ],
     [
-    3773,
+    2411,
     4,
 ],
     [
@@ -93,7 +93,7 @@ materials = [
 ]
 
 [fine]
-model = "cb8ac286580d298de5ddc47a132de0da"
+model = "e4ee516dc111c8abc98517247cc859dc"
 size = [
     58,
     243,

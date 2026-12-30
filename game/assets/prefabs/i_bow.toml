@@ -1,5 +1,5 @@
 format = 1
-model = "38516c161a4e317b60f46b374be80325"
+model = "00714e707ebb3c1875e66861891ab140"
 size = [
     15,
     15,
@@ -11,11 +11,11 @@ source = "written in Clay (assets/clay/i_bow.clay)"
 created = "2026-12-23T11:39:29Z"
 materials = [
     [
-    2248,
+    2188,
     12,
 ],
     [
-    2246,
+    417,
     8,
 ],
     [
@@ -23,7 +23,7 @@ materials = [
     8,
 ],
     [
-    2249,
+    2245,
     6,
 ],
     [
@@ -33,7 +33,7 @@ materials = [
 ]
 
 [fine]
-model = "d3cad514ca198cb43e8978df6de91540"
+model = "4a7579ec322ff05f8e6fbcae3040bc18"
 size = [
     60,
     60,

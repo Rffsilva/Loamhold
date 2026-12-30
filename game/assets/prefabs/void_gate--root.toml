@@ -1,5 +1,5 @@
 format = 1
-model = "7f6c35db05b80d0889a31d854acbd7c0"
+model = "66b383bdf0dbf9774053bece6efdda6c"
 size = [
     29,
     27,
@@ -11,7 +11,7 @@ source = "part of assets/clay/void_gate.clay"
 created = "2026-12-29T10:50:41Z"
 materials = [
     [
-    3865,
+    353,
     155,
 ],
     [
@@ -21,7 +21,7 @@ materials = [
 ]
 
 [fine]
-model = "7ad0bd3dbc01e807c6250a5139bbb942"
+model = "b10e24bb77ba2f1e83879ac5f718e226"
 size = [
     116,
     106,

@@ -1,5 +1,5 @@
 format = 1
-model = "6f1e1e29fadf27ad3f8f2d552b5a06aa"
+model = "5352c86bbcc7c72d855a2083da9f0da4"
 size = [
     6,
     6,
@@ -11,7 +11,7 @@ source = "written in Clay (assets/clay/a_linen_chest.clay)"
 created = "2026-12-30T13:36:52Z"
 materials = [
     [
-    1219,
+    1216,
     200,
 ],
     [
@@ -21,7 +21,7 @@ materials = [
 ]
 
 [fine]
-model = "1fa3b0767f45a00cdf17a9ba5ecbc9b1"
+model = "5e30873e6946ab5d2deb36c722c4e6f5"
 size = [
     22,
     23,

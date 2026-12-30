@@ -1,5 +1,5 @@
 format = 1
-model = "14a203875c20c8423a0bad10f97ac9c5"
+model = "188c0390fe13bdc8a336c42fdd6c3e24"
 size = [
     15,
     12,
@@ -11,11 +11,11 @@ source = "part of assets/clay/horse.clay"
 created = "2026-12-30T14:00:22Z"
 materials = [
     [
-    1303,
+    283,
     528,
 ],
     [
-    1304,
+    310,
     87,
 ],
     [
@@ -25,7 +25,7 @@ materials = [
 ]
 
 [fine]
-model = "4c847aa0c7e16b612677eaec3c806c87"
+model = "e70aaafb35cf00373d724efb9f434a85"
 size = [
     29,
     24,

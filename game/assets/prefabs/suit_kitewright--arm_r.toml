@@ -1,5 +1,5 @@
 format = 1
-model = "5730857bed256f5bc1ae05d070412884"
+model = "a14a72db2f34d27f1ec711d7a56b493c"
 size = [
     3,
     6,
@@ -11,7 +11,7 @@ source = "part of assets/clay/suit_kitewright.clay"
 created = "2026-12-22T20:40:01Z"
 materials = [
     [
-    1517,
+    1290,
     8,
 ],
     [
@@ -23,25 +23,21 @@ materials = [
     4,
 ],
     [
-    1514,
+    1387,
     3,
 ],
     [
-    1520,
-    2,
+    1518,
+    3,
 ],
     [
     1521,
     2,
 ],
-    [
-    1518,
-    1,
-],
 ]
 
 [fine]
-model = "9f34f74d9b2cc205af4d9ecf846667db"
+model = "171c4a22a5c1e1aebf7f3e5d9c7551d1"
 size = [
     10,
     23,

@@ -1,5 +1,5 @@
 format = 1
-model = "3076c03448071c14a75c856c7866ed3f"
+model = "eebf8c1789e57872210ded0c138e4cbb"
 size = [
     2,
     4,
@@ -11,17 +11,17 @@ source = "part of assets/clay/imp.clay"
 created = "2026-12-23T14:27:34Z"
 materials = [
     [
-    2973,
+    358,
     2,
 ],
     [
-    2971,
+    357,
     1,
 ],
 ]
 
 [fine]
-model = "d70689fcc9f7eaf66a989f09597223f4"
+model = "f57ec0e588116cf4d69ff24c3a1d6687"
 size = [
     6,
     14,

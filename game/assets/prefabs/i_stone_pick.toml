@@ -1,5 +1,5 @@
 format = 1
-model = "46b9f35ef2d765c5fa63b52ad3705e10"
+model = "d1b5c16ebfcc1f812ce3d777000d6ecd"
 size = [
     18,
     16,
@@ -11,7 +11,7 @@ source = "written in Clay (assets/clay/i_stone_pick.clay)"
 created = "2026-12-23T11:39:26Z"
 materials = [
     [
-    2164,
+    2045,
     29,
 ],
     [
@@ -19,7 +19,7 @@ materials = [
     18,
 ],
     [
-    2166,
+    2043,
     9,
 ],
     [
@@ -33,7 +33,7 @@ materials = [
 ]
 
 [fine]
-model = "ee0738998bc30a2079b191d9981bbd56"
+model = "b659362d2f03506f6c9045e06f4e7455"
 size = [
     71,
     64,

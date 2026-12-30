@@ -1,5 +1,5 @@
 format = 1
-model = "6c4f76a6dcc9c8bcac9b40f123ef47b8"
+model = "e8bd6df58a15ee82d0bf9cf78dcd3283"
 size = [
     6,
     24,
@@ -11,11 +11,11 @@ source = "written in Clay (assets/clay/pe_egyptian_f3.clay)"
 created = "2026-12-30T17:05:56Z"
 materials = [
     [
-    3652,
+    333,
     660,
 ],
     [
-    3650,
+    1366,
     45,
 ],
     [
@@ -23,17 +23,17 @@ materials = [
     35,
 ],
     [
-    3628,
+    394,
     15,
 ],
     [
-    3250,
+    274,
     12,
 ],
 ]
 
 [fine]
-model = "71d3204ef1305c517e378934853d8d1e"
+model = "bdf1771df21aff2fa66ec49f1eb4d8b2"
 size = [
     44,
     191,

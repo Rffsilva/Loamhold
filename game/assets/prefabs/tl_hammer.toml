@@ -1,5 +1,5 @@
 format = 1
-model = "02fd5e3a2a1fa4531997c7740d9206b3"
+model = "58981cc4078a3320200308fbf51cfdbd"
 size = [
     5,
     8,
@@ -11,29 +11,25 @@ source = "written in Clay (assets/clay/tl_hammer.clay)"
 created = "2026-12-26T23:50:14Z"
 materials = [
     [
-    2296,
-    8,
+    2189,
+    9,
 ],
     [
     4039,
     2,
 ],
     [
-    2195,
+    2193,
     1,
 ],
     [
-    4041,
-    1,
-],
-    [
-    4081,
+    3359,
     1,
 ],
 ]
 
 [fine]
-model = "1216b86ba80e159534897fcba0a10141"
+model = "b79bb152bc1a77eff2d039abb0698e3d"
 size = [
     17,
     31,

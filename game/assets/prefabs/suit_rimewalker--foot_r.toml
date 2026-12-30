@@ -1,5 +1,5 @@
 format = 1
-model = "1600dce8aa6a63ea969d4aa98769bc50"
+model = "b7558ead6c5c74713b20a854204bc46a"
 size = [
     8,
     3,
@@ -11,7 +11,7 @@ source = "part of assets/clay/suit_rimewalker.clay"
 created = "2026-12-22T20:39:58Z"
 materials = [
     [
-    1492,
+    1264,
     21,
 ],
     [
@@ -21,7 +21,7 @@ materials = [
 ]
 
 [fine]
-model = "973f4d8aff284b131ab7af2e4b66aa25"
+model = "c0b99a05573ce71c8b7ba19e9845b594"
 size = [
     29,
     10,

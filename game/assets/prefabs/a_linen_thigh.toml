@@ -1,5 +1,5 @@
 format = 1
-model = "4a24c4f3bc6709f89a4a01c96f9b11dd"
+model = "bd03368fff0965ed65e41873587142cf"
 size = [
     4,
     5,
@@ -11,17 +11,17 @@ source = "written in Clay (assets/clay/a_linen_thigh.clay)"
 created = "2026-12-30T13:36:57Z"
 materials = [
     [
-    1219,
+    1216,
     54,
 ],
     [
-    3530,
+    3043,
     14,
 ],
 ]
 
 [fine]
-model = "aecd8d9b60874eed69d4aec1855f1b1a"
+model = "14324a3b54cce64d4b6eb0da8e913532"
 size = [
     16,
     20,

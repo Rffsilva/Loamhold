@@ -1,5 +1,5 @@
 format = 1
-model = "62bdc26c69bfb66fecd7b94289a14d5a"
+model = "4855e74b18811c92c5337c7c0496aea3"
 size = [
     7,
     7,
@@ -11,11 +11,11 @@ source = "written in Clay (assets/clay/a_bramble_mantle_chest.clay)"
 created = "2026-12-22T20:40:39Z"
 materials = [
     [
-    1789,
+    1251,
     132,
 ],
     [
-    1791,
+    1312,
     70,
 ],
     [
@@ -23,17 +23,17 @@ materials = [
     19,
 ],
     [
-    1788,
+    1456,
     10,
 ],
     [
-    1793,
+    1655,
     1,
 ],
 ]
 
 [fine]
-model = "2b4a4755984ee6bc4222a3952a4f3c3a"
+model = "f28832bf247c9b8283b2cfe807eca51d"
 size = [
     28,
     25,

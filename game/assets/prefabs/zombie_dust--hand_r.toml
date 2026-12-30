@@ -1,5 +1,5 @@
 format = 1
-model = "7c79b914c9c90e1fea3315f71d54ac14"
+model = "18a43fb6f26d05b47d567b10e9113999"
 size = [
     3,
     3,
@@ -11,7 +11,7 @@ source = "part of assets/clay/zombie_dust.clay"
 created = "2026-12-23T09:25:45Z"
 materials = [
     [
-    2050,
+    335,
     4,
 ],
     [
@@ -21,7 +21,7 @@ materials = [
 ]
 
 [fine]
-model = "cadadbd3589ed190f1070760773cc12c"
+model = "63958e78faa300429f584d31740fb245"
 size = [
     9,
     9,

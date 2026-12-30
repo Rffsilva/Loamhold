@@ -1,5 +1,5 @@
 format = 1
-model = "1f8aa72434b23e3da1609e57a9350244"
+model = "34d2643a41761ff6223045df0c9464a7"
 size = [
     3,
     6,
@@ -10,12 +10,12 @@ description = "part of the model zombie_horned"
 source = "part of assets/clay/zombie_horned.clay"
 created = "2026-12-30T14:17:03Z"
 materials = [[
-    3948,
+    357,
     26,
 ]]
 
 [fine]
-model = "43a21315d197930d153b04a328b2079f"
+model = "534c716106ae436ac915fcd9c07fa649"
 size = [
     20,
     46,

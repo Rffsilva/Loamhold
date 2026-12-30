@@ -1,5 +1,5 @@
 format = 1
-model = "36daa2407f0b0734f4cab0e57c214ecc"
+model = "3adba93822e38f8aaf3f79f2f0cdd049"
 size = [
     3,
     3,
@@ -11,7 +11,7 @@ source = "part of assets/clay/suit_linesman.clay"
 created = "2026-12-22T20:40:04Z"
 materials = [
     [
-    1544,
+    1405,
     4,
 ],
     [
@@ -25,7 +25,7 @@ materials = [
 ]
 
 [fine]
-model = "4044746e45273debec00f50873110f09"
+model = "24fd9543d33c643ca61f10b6d48f8560"
 size = [
     9,
     9,

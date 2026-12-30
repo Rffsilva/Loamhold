@@ -1,5 +1,5 @@
 format = 1
-model = "178caf7bfad7902325933c55049dd5eb"
+model = "170421bfa026985422eb1015a709f93d"
 size = [
     4,
     9,
@@ -10,12 +10,12 @@ description = "part of the model zombie_ember"
 source = "part of assets/clay/zombie_ember.clay"
 created = "2026-12-30T14:04:43Z"
 materials = [[
-    3947,
+    274,
     69,
 ]]
 
 [fine]
-model = "77db2d5dda20864679a35814787a941a"
+model = "b5e4053a3b00f2f33f25208c02d4fd5e"
 size = [
     26,
     65,

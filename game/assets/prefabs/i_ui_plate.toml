@@ -1,5 +1,5 @@
 format = 1
-model = "b706d9c2c63a7bd581cef191782ce833"
+model = "849a094113679bd561a7150664af45eb"
 size = [
     15,
     13,
@@ -11,29 +11,29 @@ source = "written in Clay (assets/clay/i_ui_plate.clay)"
 created = "2026-12-23T11:39:34Z"
 materials = [
     [
-    2344,
+    2337,
     113,
 ],
     [
-    2345,
+    395,
     89,
 ],
     [
-    2343,
+    2127,
     20,
 ],
     [
-    2346,
+    2340,
     12,
 ],
     [
-    2342,
+    2039,
     11,
 ],
 ]
 
 [fine]
-model = "e2ddc6721b72fc22d3594539d6b16a91"
+model = "450065ffc2856a64ec11458b45ba94e6"
 size = [
     58,
     51,

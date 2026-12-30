@@ -1,5 +1,5 @@
 format = 1
-model = "5785c062e45ec1475a2aef6033371bea"
+model = "9706636cbfbd7b96a53eb827655153e6"
 size = [
     6,
     6,
@@ -11,7 +11,7 @@ source = "written in Clay (assets/clay/carry_flour.clay)"
 created = "2026-12-30T09:29:20Z"
 materials = [
     [
-    841,
+    432,
     276,
 ],
     [
@@ -21,7 +21,7 @@ materials = [
 ]
 
 [fine]
-model = "e2dc2af209e69e3524a5184e129ea1de"
+model = "80a86580ba1f3843778894bf77fd0b11"
 size = [
     24,
     21,

@@ -1,5 +1,5 @@
 format = 1
-model = "ee4bfb2ff06154dbc78e32ca32afe8a5"
+model = "b98dc10880bdf2e24ba0babd60d6e965"
 size = [
     5,
     3,
@@ -10,12 +10,12 @@ description = "part of the model town_militia"
 source = "part of assets/clay/town_militia.clay"
 created = "2026-12-30T08:56:07Z"
 materials = [[
-    2496,
+    2139,
     30,
 ]]
 
 [fine]
-model = "a9daa02371a5e9081a29d3d47b694e81"
+model = "d354c149c824b15a4f8c03d885e931a7"
 size = [
     38,
     19,

@@ -1,5 +1,5 @@
 format = 1
-model = "893b2b926520c848c097b321cb43c15a"
+model = "f904a5f1b6b5fecf040e8cc24f744c37"
 size = [
     13,
     5,
@@ -11,21 +11,21 @@ source = "written in Clay (assets/clay/dig_spot.clay)"
 created = "2026-12-30T14:00:51Z"
 materials = [
     [
-    3554,
+    3461,
     231,
 ],
     [
-    2387,
+    2139,
     55,
 ],
     [
-    3889,
+    2985,
     15,
 ],
 ]
 
 [fine]
-model = "811a1d7d6132f4b7f23e5d8bf400ba21"
+model = "62a0ab5a338bb4c33781c0be9351d01d"
 size = [
     52,
     17,

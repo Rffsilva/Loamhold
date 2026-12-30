@@ -1,5 +1,5 @@
 format = 1
-model = "710322ae8ff40f4215924b6eaea5bb05"
+model = "961316f2448bd2728b0b55c609f782f3"
 size = [
     3,
     8,
@@ -11,15 +11,15 @@ source = "part of assets/clay/wayfarer.clay"
 created = "2026-12-23T11:39:49Z"
 materials = [
     [
-    2566,
+    2175,
     14,
 ],
     [
-    2562,
+    2014,
     10,
 ],
     [
-    2561,
+    2151,
     9,
 ],
     [
@@ -29,7 +29,7 @@ materials = [
 ]
 
 [fine]
-model = "7d71a60b9d4601730699a84b0f01c0a2"
+model = "d23f53317023e24bc5db86a0529fac90"
 size = [
     12,
     31,

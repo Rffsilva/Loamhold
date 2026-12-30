@@ -1,5 +1,5 @@
 format = 1
-model = "304546e7a9537dd4dd8049f637449268"
+model = "f9126e4bba4746a8d0000de31a5b62ae"
 size = [
     7,
     29,
@@ -11,7 +11,7 @@ source = "written in Clay (assets/clay/zombie_smith.clay)"
 created = "2026-12-23T09:25:44Z"
 materials = [
     [
-    2037,
+    353,
     263,
 ],
     [
@@ -19,12 +19,12 @@ materials = [
     189,
 ],
     [
-    2038,
-    144,
+    2040,
+    147,
 ],
     [
-    2041,
-    125,
+    2038,
+    144,
 ],
     [
     2045,
@@ -43,21 +43,17 @@ materials = [
     29,
 ],
     [
-    2040,
-    22,
-],
-    [
-    2047,
+    396,
     12,
 ],
     [
-    2046,
+    336,
     9,
 ],
 ]
 
 [fine]
-model = "9ba08be9ef4eb0ae5308ba1a1660c0e5"
+model = "4b54b33345f8cfbdc928f5810bf77a69"
 size = [
     25,
     114,

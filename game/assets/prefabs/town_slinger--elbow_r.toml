@@ -1,5 +1,5 @@
 format = 1
-model = "5306f75f7229726b2c991ed9c77c3252"
+model = "4845fd94c708c299a79d0ee578b3e576"
 size = [
     3,
     5,
@@ -11,7 +11,7 @@ source = "part of assets/clay/town_slinger.clay"
 created = "2026-12-30T08:56:03Z"
 materials = [
     [
-    2244,
+    2146,
     5,
 ],
     [
@@ -31,13 +31,13 @@ materials = [
     3,
 ],
     [
-    2243,
+    2188,
     2,
 ],
 ]
 
 [fine]
-model = "6e8a0a952f40a234619cdc0ff254b56f"
+model = "18d9d1d286fb1756e1fe5e538f788578"
 size = [
     20,
     34,

@@ -1,5 +1,5 @@
 format = 1
-model = "5a0109a7de9aa9866406483fa53d198d"
+model = "4fff414ce237cf52923a66483b817492"
 size = [
     7,
     7,
@@ -11,11 +11,11 @@ source = "part of assets/clay/suit_marshleap.clay"
 created = "2026-12-22T20:39:53Z"
 materials = [
     [
-    1455,
+    1250,
     42,
 ],
     [
-    1458,
+    1297,
     32,
 ],
     [
@@ -43,7 +43,7 @@ materials = [
     3,
 ],
     [
-    1452,
+    1358,
     1,
 ],
     [
@@ -53,7 +53,7 @@ materials = [
 ]
 
 [fine]
-model = "33c3df5a51e6f6e095a64af7e84fabb2"
+model = "bd0a87f09a4cf1b734c16f77a8d23eb2"
 size = [
     28,
     26,

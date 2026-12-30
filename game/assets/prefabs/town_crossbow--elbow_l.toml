@@ -1,5 +1,5 @@
 format = 1
-model = "95a8bd1857ff37af1f4220e0d87af9bc"
+model = "1edd7d625cf008d3e09f6bc57fbe9d7b"
 size = [
     3,
     5,
@@ -11,7 +11,7 @@ source = "part of assets/clay/town_crossbow.clay"
 created = "2026-12-30T08:56:18Z"
 materials = [
     [
-    3576,
+    2189,
     11,
 ],
     [
@@ -21,7 +21,7 @@ materials = [
 ]
 
 [fine]
-model = "1f43e967a66861e5b2afc983c06da138"
+model = "71c49d2521fed076dc1f2ebc03510fe5"
 size = [
     18,
     34,

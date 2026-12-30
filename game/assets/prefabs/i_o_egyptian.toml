@@ -1,5 +1,5 @@
 format = 1
-model = "69c247ae348f359710294e6652fe1f64"
+model = "edacaeebe40fef14d07f4b5406bba571"
 size = [
     11,
     13,
@@ -11,15 +11,15 @@ source = "written in Clay (assets/clay/i_o_egyptian.clay)"
 created = "2026-12-30T16:29:05Z"
 materials = [
     [
-    3652,
+    333,
     182,
 ],
     [
-    3650,
+    1366,
     59,
 ],
     [
-    3628,
+    394,
     18,
 ],
     [
@@ -29,7 +29,7 @@ materials = [
 ]
 
 [fine]
-model = "da03c9bc9fda5162be09a66d03523259"
+model = "24b6482da3c4eacffc00e78f12f6aabf"
 size = [
     42,
     52,

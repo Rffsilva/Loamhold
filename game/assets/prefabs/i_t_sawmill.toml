@@ -1,5 +1,5 @@
 format = 1
-model = "e1b852439219436727cd8a1510d9b894"
+model = "03978e502705db3aa6867b554ed315d0"
 size = [
     7,
     13,
@@ -11,21 +11,21 @@ source = "written in Clay (assets/clay/i_t_sawmill.clay)"
 created = "2026-12-29T10:25:00Z"
 materials = [
     [
-    3354,
+    2245,
     469,
 ],
     [
-    3848,
+    3483,
     65,
 ],
     [
-    3849,
+    2162,
     18,
 ],
 ]
 
 [fine]
-model = "d788d3a579fe326c7868388c7819d1a4"
+model = "2622a8e6de8fbf346073292a92452c7e"
 size = [
     26,
     52,

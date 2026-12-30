@@ -1,5 +1,5 @@
 format = 1
-model = "51d635a46b06def4c3b14c1bbc6f723b"
+model = "a14076d890f0308e210aeb6619faf9ec"
 size = [
     5,
     14,
@@ -11,7 +11,7 @@ source = "written in Clay (assets/clay/wp_iron_mace.clay)"
 created = "2026-12-29T13:03:38Z"
 materials = [
     [
-    3848,
+    3483,
     32,
 ],
     [
@@ -19,17 +19,17 @@ materials = [
     16,
 ],
     [
-    3915,
+    341,
     8,
 ],
     [
-    3914,
+    1229,
     1,
 ],
 ]
 
 [fine]
-model = "9587ddb76510c159769a3c9bbe7cdc51"
+model = "2312a700fdcdb5466f31d1f8d125c7fe"
 size = [
     19,
     56,

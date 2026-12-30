@@ -1,5 +1,5 @@
 format = 1
-model = "4cebca92897b4dd3ce95f06b151bf893"
+model = "2ec49625b8d510c6baf9201284b41f22"
 size = [
     19,
     19,
@@ -11,7 +11,7 @@ source = "written in Clay (assets/clay/i_detector.clay)"
 created = "2026-12-30T14:33:21Z"
 materials = [
     [
-    3793,
+    1366,
     35,
 ],
     [
@@ -23,17 +23,17 @@ materials = [
     8,
 ],
     [
-    2460,
+    2245,
     4,
 ],
     [
-    3279,
+    3254,
     1,
 ],
 ]
 
 [fine]
-model = "6c202de2456fc0a4a6c9eb67908b7c47"
+model = "502fc1792cb6a82a970a1b3c8999fa51"
 size = [
     73,
     73,

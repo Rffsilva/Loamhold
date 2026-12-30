@@ -1,5 +1,5 @@
 format = 1
-model = "c7c6389b9f4c3d6ceb01abf90566a3b1"
+model = "d9e108bbbbf8a7007582816e2c72bdcb"
 size = [
     10,
     15,
@@ -11,11 +11,11 @@ source = "written in Clay (assets/clay/i_linen_legs.clay)"
 created = "2026-12-30T13:36:48Z"
 materials = [
     [
-    1219,
+    1216,
     172,
 ],
     [
-    3530,
+    3043,
     50,
 ],
     [
@@ -25,7 +25,7 @@ materials = [
 ]
 
 [fine]
-model = "1fa62d3da65c509dd7d61acaba615888"
+model = "50250dba3b2e5fd37d75e4f29e30a2bd"
 size = [
     40,
     58,

@@ -1,5 +1,5 @@
 format = 1
-model = "b72e446ba5efbd85952afbfa61e435bf"
+model = "58feb138392ef4f90ac5a596b1fe3779"
 size = [
     21,
     36,
@@ -11,7 +11,7 @@ source = "written in Clay (assets/clay/wz_wall.clay)"
 created = "2026-12-30T16:07:02Z"
 materials = [
     [
-    3917,
+    3639,
     5533,
 ],
     [
@@ -25,7 +25,7 @@ materials = [
 ]
 
 [fine]
-model = "a5506fd2eac1eadb46b8b7d4469c2630"
+model = "eb9089547ff386bda56969b58164174e"
 size = [
     42,
     72,

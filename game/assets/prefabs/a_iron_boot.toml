@@ -1,5 +1,5 @@
 format = 1
-model = "d0ffe24631ab5dfe6c8b46e38c4304f0"
+model = "d053fe54c872e85ad025ec828fd8b71e"
 size = [
     6,
     5,
@@ -11,28 +11,20 @@ source = "written in Clay (assets/clay/a_iron_boot.clay)"
 created = "2026-12-22T20:40:30Z"
 materials = [
     [
-    1722,
+    1703,
+    22,
+],
+    [
+    1702,
+    19,
+],
+    [
+    1700,
     16,
 ],
     [
-    1725,
+    1704,
     14,
-],
-    [
-    1726,
-    14,
-],
-    [
-    1723,
-    10,
-],
-    [
-    1724,
-    9,
-],
-    [
-    1727,
-    8,
 ],
     [
     1728,
@@ -41,7 +33,7 @@ materials = [
 ]
 
 [fine]
-model = "5b94bf41571062cc5bb3e1bc3386ad05"
+model = "9f01c4d12a9fe24434ed081347035dfc"
 size = [
     22,
     19,

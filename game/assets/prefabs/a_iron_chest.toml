@@ -1,5 +1,5 @@
 format = 1
-model = "b132c24519218a2ab9d29e8ae1ecc5ad"
+model = "fc179af1d589d5f110a08fd7398c8ae9"
 size = [
     6,
     6,
@@ -10,12 +10,12 @@ description = "iron breastplate"
 source = "written in Clay (assets/clay/a_iron_chest.clay)"
 created = "2026-12-22T20:40:25Z"
 materials = [[
-    1692,
+    1447,
     200,
 ]]
 
 [fine]
-model = "08b5a118779afc374a10d27dca19008d"
+model = "1b9dbc6f16c0ba2f014e2726a6cf35e2"
 size = [
     21,
     21,

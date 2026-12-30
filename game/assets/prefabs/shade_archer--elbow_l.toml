@@ -1,5 +1,5 @@
 format = 1
-model = "7e51cffe3a38cbaecc082293ba65346c"
+model = "e45cc4a2418af15f99c2911bf2bc8bc2"
 size = [
     3,
     4,
@@ -11,7 +11,7 @@ source = "part of assets/clay/shade_archer.clay"
 created = "2026-12-29T11:10:22Z"
 materials = [
     [
-    3004,
+    2393,
     12,
 ],
     [
@@ -21,7 +21,7 @@ materials = [
 ]
 
 [fine]
-model = "afdd0080f509c0a97385072b17a2f2fb"
+model = "99d8ff0ad291e21a1efe9f1aa55ebb36"
 size = [
     18,
     32,

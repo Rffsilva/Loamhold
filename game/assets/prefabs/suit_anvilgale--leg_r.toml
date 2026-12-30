@@ -1,5 +1,5 @@
 format = 1
-model = "7ee9bccfe49e42195f931091cb802012"
+model = "a44a306cc3bcb3153ed91efa66999dc6"
 size = [
     4,
     8,
@@ -9,19 +9,13 @@ solid = 59
 description = "part of the model suit_anvilgale"
 source = "part of assets/clay/suit_anvilgale.clay"
 created = "2026-12-22T20:39:51Z"
-materials = [
-    [
-    1436,
-    37,
-],
-    [
-    1437,
-    22,
-],
-]
+materials = [[
+    1232,
+    59,
+]]
 
 [fine]
-model = "21f6500088f730a2768c32e91cf655e2"
+model = "83fef2a624d6cd44c5f80e0865860033"
 size = [
     14,
     32,

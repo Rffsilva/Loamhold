@@ -1,5 +1,5 @@
 format = 1
-model = "0bc3b5f7836ac28a3b515c7eaa5ac065"
+model = "0857b72177cdc0ac6f81a5c4d1ddc9d0"
 size = [
     3,
     8,
@@ -11,17 +11,17 @@ source = "written in Clay (assets/clay/tl_sling.clay)"
 created = "2026-12-29T10:51:35Z"
 materials = [
     [
-    3332,
+    2519,
     4,
 ],
     [
-    3477,
+    3223,
     2,
 ],
 ]
 
 [fine]
-model = "2e1745f85e84b45d7f8598ad49252879"
+model = "1dd0fd08d8230d7d6d203756e5f55525"
 size = [
     9,
     32,

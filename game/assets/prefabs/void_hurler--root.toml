@@ -1,5 +1,5 @@
 format = 1
-model = "80afd953d80cc804766506db888e1aea"
+model = "fc5fa2ea48131d7dc6cfa71ffacda5bf"
 size = [
     58,
     39,
@@ -11,11 +11,11 @@ source = "part of assets/clay/void_hurler.clay"
 created = "2026-12-30T14:34:23Z"
 materials = [
     [
-    3004,
+    2393,
     1569,
 ],
     [
-    3867,
+    3644,
     1028,
 ],
     [
@@ -23,7 +23,7 @@ materials = [
     767,
 ],
     [
-    3866,
+    2586,
     600,
 ],
     [
@@ -33,7 +33,7 @@ materials = [
 ]
 
 [fine]
-model = "da593cb4ccd7fd3ad33506e4f208978a"
+model = "9a40fc9f9fdc27778193e39a879e8546"
 size = [
     232,
     153,

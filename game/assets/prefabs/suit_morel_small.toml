@@ -1,5 +1,5 @@
 format = 1
-model = "bb2df5531ff3c7d129199583b7312805"
+model = "2db029fe185455a2b0789d5d0c33991c"
 size = [
     5,
     13,
@@ -11,11 +11,11 @@ source = "written in Clay (assets/clay/suit_morel_small.clay)"
 created = "2026-12-22T20:39:47Z"
 materials = [
     [
-    1410,
+    1396,
     16,
 ],
     [
-    1414,
+    1398,
     14,
 ],
     [
@@ -23,7 +23,7 @@ materials = [
     12,
 ],
     [
-    1413,
+    1400,
     9,
 ],
     [
@@ -31,11 +31,11 @@ materials = [
     8,
 ],
     [
-    1418,
+    1290,
     7,
 ],
     [
-    1409,
+    1395,
     4,
 ],
     [
@@ -53,7 +53,7 @@ materials = [
 ]
 
 [fine]
-model = "086adf630c05ebc525184bb7b4fca466"
+model = "8c5e870bc9a96b68a2dc16c9934d6fb0"
 size = [
     18,
     52,

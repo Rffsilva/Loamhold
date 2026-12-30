@@ -1,5 +1,5 @@
 format = 1
-model = "01dc86852266d8df24bccfde38a42601"
+model = "9dc6f6d26b80178834c9d5371cc2f78e"
 size = [
     3,
     3,
@@ -10,12 +10,12 @@ description = "part of the model suit_cloudstride"
 source = "part of assets/clay/suit_cloudstride.clay"
 created = "2026-12-30T14:04:46Z"
 materials = [[
-    3952,
+    3341,
     8,
 ]]
 
 [fine]
-model = "f47ba0f8b9535735e4eded3d6110578e"
+model = "f963407ff9af9b7cd232705434deb3aa"
 size = [
     38,
     39,

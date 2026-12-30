@@ -1,5 +1,5 @@
 format = 1
-model = "e96e4250bd72471a52e0f36cc980d310"
+model = "2790ab922db1dfb37c59d3963cab7d56"
 size = [
     4,
     7,
@@ -11,7 +11,7 @@ source = "part of assets/clay/zombie_smith.clay"
 created = "2026-12-23T09:25:44Z"
 materials = [
     [
-    2037,
+    353,
     32,
 ],
     [
@@ -25,7 +25,7 @@ materials = [
 ]
 
 [fine]
-model = "41ae84fa1e0e83d32bfca91ca0dee3ad"
+model = "8bd97db0f78498d32b886fcaab304885"
 size = [
     14,
     27,

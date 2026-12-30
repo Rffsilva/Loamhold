@@ -1,5 +1,5 @@
 format = 1
-model = "17e4fbdbd98d89eb9564d0cce51293cc"
+model = "6553ebb7bc6d8ffb20c72cf74806a8a1"
 size = [
     9,
     16,
@@ -11,29 +11,29 @@ source = "written in Clay (assets/clay/i_door.clay)"
 created = "2026-12-23T11:39:41Z"
 materials = [
     [
-    2448,
+    2139,
     106,
 ],
     [
-    2447,
+    278,
     63,
 ],
     [
-    2449,
+    2148,
     58,
 ],
     [
-    2446,
+    2175,
     46,
 ],
     [
-    2450,
+    2146,
     31,
 ],
 ]
 
 [fine]
-model = "cf5e1777c52209fc36006add482fe7d6"
+model = "b5b4a9203832fcdc9abdf3266ee0e5f7"
 size = [
     36,
     63,

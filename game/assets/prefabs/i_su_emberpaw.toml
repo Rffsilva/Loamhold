@@ -1,5 +1,5 @@
 format = 1
-model = "e8821e5bbcd0de2fd048cbb5ce2c7f60"
+model = "3fc5842417385c382e5f7f9f9d18b058"
 size = [
     8,
     7,
@@ -11,7 +11,7 @@ source = "written in Clay (assets/clay/i_su_emberpaw.clay)"
 created = "2026-12-30T14:05:00Z"
 materials = [
     [
-    3945,
+    3500,
     128,
 ],
     [
@@ -19,7 +19,7 @@ materials = [
     43,
 ],
     [
-    3368,
+    333,
     5,
 ],
     [
@@ -27,13 +27,13 @@ materials = [
     4,
 ],
     [
-    3956,
+    2740,
     1,
 ],
 ]
 
 [fine]
-model = "4063592b0d3f3aad6eb0038f265693e6"
+model = "1ee4c18ddd4e5eb0b2342456ee27bbe6"
 size = [
     29,
     26,

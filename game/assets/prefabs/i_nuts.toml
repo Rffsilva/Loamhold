@@ -1,5 +1,5 @@
 format = 1
-model = "a8fc507cb68dd63a28df7d13b19489e4"
+model = "49fff865874ecf9be626dfba7c995891"
 size = [
     9,
     7,
@@ -11,17 +11,17 @@ source = "written in Clay (assets/clay/i_nuts.clay)"
 created = "2026-12-30T17:00:10Z"
 materials = [
     [
-    1242,
+    1234,
     77,
 ],
     [
-    1241,
+    3614,
     35,
 ],
 ]
 
 [fine]
-model = "231de4f1b9d07a5e25ce9914b40e9590"
+model = "a43d6fd327683f36afbfc31c4e417b5e"
 size = [
     34,
     25,

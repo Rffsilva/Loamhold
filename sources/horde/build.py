@@ -71,7 +71,7 @@ def fence():
 def totem():
     parts = [rod([0, 0, 0], [0, 2.95, 0], 0.15, WOOD), rod([0, 2.5, -0.95], [0, 2.75, 0.95], 0.09, WOOD),
              {"shape": {"kind": "sphere", "center": [0, 0, 0], "radius": 0.45}, "material": DARK},
-             rod([0.1, 0.1, 0.2], [0.15, 1.6, 0.1], 0.07, "zombie_nest_4"), rod([-0.1, 0.1, -0.2], [-0.15, 2.1, -0.05], 0.06, "zombie_nest_5")]
+             rod([0.1, 0.1, 0.2], [0.15, 1.6, 0.1], 0.07, "zombie_nest_4"), rod([-0.1, 0.1, -0.2], [-0.15, 2.1, -0.05], 0.06, "zombie_nest_6")]
     parts += skull(0, 2.9, 0, 1.6)
     for z, y in ((-0.85, 1.95), (0.85, 2.2)):
         parts += [rod([0, y + 0.3, z], [0, y + 0.55, z], 0.03, ROPE), *skull(0, y, z)]

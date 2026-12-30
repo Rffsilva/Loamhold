@@ -1,5 +1,5 @@
 format = 1
-model = "a93d4627dce2493646c41b897e0d11db"
+model = "7904d4391526386cc8b2db78bcd3cb6d"
 size = [
     9,
     9,
@@ -11,7 +11,7 @@ source = "written in Clay (assets/clay/p_wz_gravity.clay)"
 created = "2026-12-30T16:06:59Z"
 materials = [
     [
-    3004,
+    2393,
     92,
 ],
     [
@@ -21,7 +21,7 @@ materials = [
 ]
 
 [fine]
-model = "7f4b81965ea2ea391c59f36445d79e0e"
+model = "5a69db9a74c38167031ea801937c3522"
 size = [
     34,
     34,

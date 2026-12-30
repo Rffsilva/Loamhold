@@ -1,5 +1,5 @@
 format = 1
-model = "e0c41ed5a4cf3a86848f23330a0694e4"
+model = "80946c6dfe4e18767f407eb4439b96a9"
 size = [
     11,
     9,
@@ -11,33 +11,29 @@ source = "written in Clay (assets/clay/i_coal.clay)"
 created = "2026-12-23T11:39:35Z"
 materials = [
     [
-    2360,
-    117,
+    2359,
+    135,
 ],
     [
-    2358,
+    1343,
     51,
 ],
     [
-    2361,
+    2127,
     26,
-],
-    [
-    2359,
-    18,
 ],
     [
     2362,
     15,
 ],
     [
-    2363,
+    2130,
     5,
 ],
 ]
 
 [fine]
-model = "a66b2cad18ed0d4542e638f7c490db29"
+model = "5846e1a83b879f0adaab410b3ae7c3ec"
 size = [
     41,
     35,

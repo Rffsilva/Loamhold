@@ -1,5 +1,5 @@
 format = 1
-model = "c3d7fb2c5829cfcc099b4f6d8cb36e11"
+model = "9a1d3dbcb5a4b77f13f1b0274de9ccfa"
 size = [
     8,
     18,
@@ -11,17 +11,17 @@ source = "written in Clay (assets/clay/i_horses.clay)"
 created = "2026-12-29T11:14:52Z"
 materials = [
     [
-    3879,
+    342,
     311,
 ],
     [
-    3276,
+    2097,
     56,
 ],
 ]
 
 [fine]
-model = "36afcadd27842d0cff18812c05811f77"
+model = "27f357d3df55f6e8f227bcc801fe4d40"
 size = [
     30,
     70,

@@ -1,5 +1,5 @@
 format = 1
-model = "661b47401c4280f5cf8dc568d140763f"
+model = "ffc7874d2e2cdf10c67c0ef53217be9f"
 size = [
     6,
     4,
@@ -11,7 +11,7 @@ source = "written in Clay (assets/clay/a_bonehide_belly.clay)"
 created = "2026-12-30T13:37:26Z"
 materials = [
     [
-    2222,
+    2175,
     80,
 ],
     [
@@ -21,7 +21,7 @@ materials = [
 ]
 
 [fine]
-model = "3c71a43a7a4c012d4608797814bb4bc2"
+model = "1138a2a89e27712d6f2e2ddb40ca22f8"
 size = [
     21,
     13,

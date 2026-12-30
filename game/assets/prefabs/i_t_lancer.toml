@@ -1,5 +1,5 @@
 format = 1
-model = "bb20e29ecf6e7c54d0cf0f8fe299a71a"
+model = "ff190ea484ce5f71c5ce6511d867f4bb"
 size = [
     10,
     16,
@@ -11,21 +11,21 @@ source = "written in Clay (assets/clay/i_t_lancer.clay)"
 created = "2026-12-29T11:15:31Z"
 materials = [
     [
-    3881,
+    318,
     56,
 ],
     [
-    3877,
+    423,
     12,
 ],
     [
-    3482,
+    346,
     5,
 ],
 ]
 
 [fine]
-model = "47e83953bd1040189889e9abf1548907"
+model = "8c5f37a66d90e0da8ce75947128b88a8"
 size = [
     39,
     63,

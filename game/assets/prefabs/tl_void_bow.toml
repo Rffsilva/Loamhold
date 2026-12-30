@@ -1,5 +1,5 @@
 format = 1
-model = "cfaece84162a9ffc0ad95d66884227e8"
+model = "55a84c4c783d8e71235f20c25df8b0ee"
 size = [
     4,
     20,
@@ -10,12 +10,12 @@ description = "a bow of bone with a string of light"
 source = "written in Clay (assets/clay/tl_void_bow.clay)"
 created = "2026-12-29T11:03:12Z"
 materials = [[
-    3867,
+    3644,
     14,
 ]]
 
 [fine]
-model = "645783e52ad25b48ab3943b9ad6302a8"
+model = "5a0fac92df9a2cce6e6e828dc3e5865b"
 size = [
     14,
     80,

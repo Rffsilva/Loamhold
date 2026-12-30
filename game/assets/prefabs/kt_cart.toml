@@ -1,5 +1,5 @@
 format = 1
-model = "e68ddd18319412159c385d467a015c01"
+model = "dec9aa92cdb5ccd96b1a38fe4018bad9"
 size = [
     144,
     71,
@@ -11,7 +11,7 @@ source = "written in Clay (assets/clay/kt_cart.clay)"
 created = "2026-12-30T09:10:36Z"
 materials = [
     [
-    3354,
+    2245,
     8980,
 ],
     [
@@ -19,21 +19,21 @@ materials = [
     812,
 ],
     [
-    3357,
+    2250,
     288,
 ],
     [
-    2165,
+    2148,
     268,
 ],
     [
-    3596,
+    2173,
     6,
 ],
 ]
 
 [fine]
-model = "25a3e7e0fcd3aedc98e4af751d726ffa"
+model = "674621aa3fe2af4c25c4636440476349"
 size = [
     576,
     282,

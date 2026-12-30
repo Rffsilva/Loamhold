@@ -1,5 +1,5 @@
 format = 1
-model = "b7b2487d55c2f0251c82bda5d559d832"
+model = "be821284cff6db1df23c2f2a203d371e"
 size = [
     6,
     24,
@@ -11,11 +11,11 @@ source = "written in Clay (assets/clay/pe_traveler_f2.clay)"
 created = "2026-12-30T16:29:40Z"
 materials = [
     [
-    2159,
+    2142,
     169,
 ],
     [
-    3651,
+    1216,
     125,
 ],
     [
@@ -27,25 +27,25 @@ materials = [
     49,
 ],
     [
-    3646,
+    2576,
     10,
 ],
     [
-    3652,
+    333,
     8,
 ],
     [
-    3255,
+    2175,
     7,
 ],
     [
-    3250,
+    274,
     2,
 ],
 ]
 
 [fine]
-model = "d499661947e88ef9a564f0fe07a0c578"
+model = "579ad0d8ac9a742ed1cde5f0bf505d13"
 size = [
     42,
     188,

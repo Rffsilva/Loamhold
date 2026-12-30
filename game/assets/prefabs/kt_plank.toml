@@ -1,5 +1,5 @@
 format = 1
-model = "f7295b2594c02c954dcc37277859d916"
+model = "bb42b61cce3ef97222788a606de91376"
 size = [
     35,
     7,
@@ -11,7 +11,7 @@ source = "written in Clay (assets/clay/kt_plank.clay)"
 created = "2026-12-30T09:11:23Z"
 materials = [
     [
-    3849,
+    2162,
     175,
 ],
     [
@@ -25,7 +25,7 @@ materials = [
 ]
 
 [fine]
-model = "b8e7be527e8efcc49804409f6ea6b23b"
+model = "3653c43eb372a51f7b315b10d16f8be8"
 size = [
     140,
     27,

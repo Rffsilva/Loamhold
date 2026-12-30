@@ -1,5 +1,5 @@
 format = 1
-model = "540f340ff7f1d5e7492b2eacd152d416"
+model = "34ecdc32dbd1d04887d0aed1a365ba90"
 size = [
     14,
     12,
@@ -11,7 +11,7 @@ source = "written in Clay (assets/clay/i_linen_boots.clay)"
 created = "2026-12-30T13:36:49Z"
 materials = [
     [
-    1219,
+    1216,
     154,
 ],
     [
@@ -19,13 +19,13 @@ materials = [
     48,
 ],
     [
-    3530,
+    3043,
     40,
 ],
 ]
 
 [fine]
-model = "1698d1a9c58bc3ed3eac8042b51230c4"
+model = "d89d59c567b0eea2f31f1d8f5110a114"
 size = [
     56,
     48,

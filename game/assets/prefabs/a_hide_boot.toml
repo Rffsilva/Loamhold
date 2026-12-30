@@ -1,5 +1,5 @@
 format = 1
-model = "4ca3866da9d71862d92d10c529f2811a"
+model = "4bef30494e8810ca2b065ef6685583b8"
 size = [
     6,
     5,
@@ -11,29 +11,25 @@ source = "written in Clay (assets/clay/a_hide_boot.clay)"
 created = "2026-12-22T20:40:22Z"
 materials = [
     [
-    1679,
+    1632,
+    34,
+],
+    [
+    1378,
     20,
 ],
     [
-    1678,
-    18,
-],
-    [
-    1675,
+    1312,
     17,
 ],
     [
-    1677,
-    16,
-],
-    [
-    1676,
+    1333,
     3,
 ],
 ]
 
 [fine]
-model = "f1165f26a71424f2d3c6ab13cafca87c"
+model = "e03c2ad9c863cd570ffa4b47fa542bcc"
 size = [
     22,
     19,

@@ -1,5 +1,5 @@
 format = 1
-model = "6572a54a14b50fa173474eb6c18a29a2"
+model = "387cb98ed70e2d2dbbf6bf342deee2e0"
 size = [
     12,
     13,
@@ -11,41 +11,29 @@ source = "written in Clay (assets/clay/tl_pick.clay)"
 created = "2026-12-26T23:50:14Z"
 materials = [
     [
-    4052,
+    396,
+    4,
+],
+    [
+    3574,
     2,
 ],
     [
-    4055,
+    4039,
     2,
 ],
     [
-    2195,
+    2138,
     1,
 ],
     [
-    4028,
-    1,
-],
-    [
-    4029,
-    1,
-],
-    [
-    4048,
-    1,
-],
-    [
-    4049,
-    1,
-],
-    [
-    4053,
+    2189,
     1,
 ],
 ]
 
 [fine]
-model = "088c61535339ce0d83881f9e50b3b5b7"
+model = "3c84e8995ad1885e22b1f932e3b56413"
 size = [
     48,
     50,

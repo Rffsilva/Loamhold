@@ -1,5 +1,5 @@
 format = 1
-model = "139511e89f2100adca42c592a2e43616"
+model = "1f9bf1f51f2dcbffaf550f42281709df"
 size = [
     2,
     9,
@@ -11,29 +11,21 @@ source = "written in Clay (assets/clay/wp_quiet_twins.clay)"
 created = "2026-12-22T20:40:44Z"
 materials = [
     [
-    1874,
+    1706,
     9,
 ],
     [
+    1690,
+    4,
+],
+    [
     1865,
-    2,
-],
-    [
-    1866,
-    2,
-],
-    [
-    1870,
-    2,
-],
-    [
-    1871,
-    2,
+    4,
 ],
 ]
 
 [fine]
-model = "7c4e6e3ace81b040a12e306778acf74a"
+model = "0573ba34a4854e1d1ed0b8ab0cbecdac"
 size = [
     8,
     34,

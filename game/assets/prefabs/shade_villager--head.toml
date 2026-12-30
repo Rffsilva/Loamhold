@@ -1,5 +1,5 @@
 format = 1
-model = "e5321e020392d2e16d6b55f422172a84"
+model = "61714e9a901e32d04765c35d7dacd3f7"
 size = [
     11,
     8,
@@ -11,7 +11,7 @@ source = "part of assets/clay/shade_villager.clay"
 created = "2026-12-29T11:10:19Z"
 materials = [
     [
-    3866,
+    2586,
     106,
 ],
     [
@@ -21,7 +21,7 @@ materials = [
 ]
 
 [fine]
-model = "6a895d28e93ba6439ff1364aae95fdd4"
+model = "b6b3fcc08c129bbd077b2ab9da34e031"
 size = [
     168,
     115,

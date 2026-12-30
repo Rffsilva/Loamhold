@@ -1,5 +1,5 @@
 format = 1
-model = "fe04ef85118503aeec076de0cc7b95df"
+model = "082ac9e800d8460a396a52425dfa95db"
 size = [
     18,
     40,
@@ -11,11 +11,11 @@ source = "written in Clay (assets/clay/void_breaker.clay)"
 created = "2026-12-29T11:03:19Z"
 materials = [
     [
-    3866,
+    2586,
     3379,
 ],
     [
-    3004,
+    2393,
     852,
 ],
     [
@@ -27,13 +27,13 @@ materials = [
     115,
 ],
     [
-    3867,
+    3644,
     1,
 ],
 ]
 
 [fine]
-model = "d76316149eed00dbe23f33e44f8dd1bf"
+model = "1f7750005dec8508a3022fad5f653f01"
 size = [
     143,
     316,

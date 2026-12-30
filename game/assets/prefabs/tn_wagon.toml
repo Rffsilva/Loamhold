@@ -1,5 +1,5 @@
 format = 1
-model = "216eb644dcaa3decccf08ba38891605f"
+model = "03ca77e1846ef5828af9d90d43be31f1"
 size = [
     42,
     22,
@@ -11,15 +11,15 @@ source = "written in Clay (assets/clay/tn_wagon.clay)"
 created = "2026-12-29T12:10:26Z"
 materials = [
     [
-    3888,
+    2274,
     4212,
 ],
     [
-    4072,
+    3362,
     3863,
 ],
     [
-    3891,
+    3459,
     2310,
 ],
     [
@@ -29,7 +29,7 @@ materials = [
 ]
 
 [fine]
-model = "ea56a7ee7826d3e4894974c4f022f465"
+model = "3dd024d46955129c5ddf7de252bea1c5"
 size = [
     168,
     87,

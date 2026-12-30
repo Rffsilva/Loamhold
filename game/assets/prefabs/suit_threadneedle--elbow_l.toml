@@ -1,5 +1,5 @@
 format = 1
-model = "3a4dad5bf1c92aeb6905fbc7d6d9516a"
+model = "fce2d9fa0157c50c6c014729eaa232b6"
 size = [
     3,
     6,
@@ -11,12 +11,12 @@ source = "part of assets/clay/suit_threadneedle.clay"
 created = "2026-12-22T20:39:44Z"
 materials = [
     [
-    1387,
+    1290,
     6,
 ],
     [
-    1390,
-    4,
+    1387,
+    6,
 ],
     [
     1393,
@@ -27,17 +27,13 @@ materials = [
     3,
 ],
     [
-    1388,
-    2,
-],
-    [
     1391,
     2,
 ],
 ]
 
 [fine]
-model = "c7d2a4e3e0bf7374fbfb94bafb8bda69"
+model = "87d376245df73191060be4d5f16011e3"
 size = [
     10,
     23,

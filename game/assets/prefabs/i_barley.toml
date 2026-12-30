@@ -1,5 +1,5 @@
 format = 1
-model = "3fcf5efc739e6538ee885c39cb4e30bf"
+model = "eab6a88d71e2cdf11f8599a0c2a6d408"
 size = [
     7,
     21,
@@ -11,17 +11,17 @@ source = "written in Clay (assets/clay/i_barley.clay)"
 created = "2026-12-30T18:13:03Z"
 materials = [
     [
-    1253,
+    488,
     50,
 ],
     [
-    1252,
+    3517,
     45,
 ],
 ]
 
 [fine]
-model = "a0385f0a1d0647d699be29c005a93528"
+model = "0f1b40334c202a5b96992ed72fe0028c"
 size = [
     28,
     83,

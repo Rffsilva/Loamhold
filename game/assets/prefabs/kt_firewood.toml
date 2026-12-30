@@ -1,5 +1,5 @@
 format = 1
-model = "7c4528bcde1ee6843be2288850de9206"
+model = "2451452cdf8ea13d8611e53042d976de"
 size = [
     18,
     10,
@@ -11,7 +11,7 @@ source = "written in Clay (assets/clay/kt_firewood.clay)"
 created = "2026-12-30T09:11:04Z"
 materials = [
     [
-    3354,
+    2245,
     38,
 ],
     [
@@ -19,13 +19,13 @@ materials = [
     22,
 ],
     [
-    3849,
+    2162,
     9,
 ],
 ]
 
 [fine]
-model = "f24a3e705f4fcb59c150999f4ff19dcd"
+model = "0052aa12fe291205a6a32357cccde53c"
 size = [
     72,
     38,

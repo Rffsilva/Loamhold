@@ -1,5 +1,5 @@
 format = 1
-model = "81fee330a65da6159fa9566145089de5"
+model = "37161cc4ee75e370a4092c118336f387"
 size = [
     2,
     15,
@@ -11,17 +11,17 @@ source = "written in Clay (assets/clay/i_t_crossbow.clay)"
 created = "2026-12-29T10:51:39Z"
 materials = [
     [
-    3848,
+    3483,
     56,
 ],
     [
-    3355,
+    2274,
     53,
 ],
 ]
 
 [fine]
-model = "397a5161dd8f7dfe9a3d5224b4269db0"
+model = "22533fb959320ee2d9d82211a789c8a0"
 size = [
     7,
     58,

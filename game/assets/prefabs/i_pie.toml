@@ -1,5 +1,5 @@
 format = 1
-model = "7c37ac8bb4df541c2c18dceeae9913cd"
+model = "6121e6be5a814b0e65cff8d4ae87728a"
 size = [
     15,
     6,
@@ -11,17 +11,17 @@ source = "written in Clay (assets/clay/i_pie.clay)"
 created = "2026-12-29T10:25:11Z"
 materials = [
     [
-    3840,
+    3362,
     503,
 ],
     [
-    3861,
+    2138,
     216,
 ],
 ]
 
 [fine]
-model = "8b8cbdb5d2e03221e6e9ab3af91f8db6"
+model = "3db3efc01088ee5f5655388b1f136d40"
 size = [
     58,
     23,

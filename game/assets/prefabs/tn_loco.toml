@@ -1,5 +1,5 @@
 format = 1
-model = "4a9bf5d0c7b3354207d0448780b472ad"
+model = "7c2ee6849824e547385ade49da276e5d"
 size = [
     54,
     37,
@@ -11,11 +11,11 @@ source = "written in Clay (assets/clay/tn_loco.clay)"
 created = "2026-12-29T12:10:23Z"
 materials = [
     [
-    3889,
+    2985,
     6698,
 ],
     [
-    3888,
+    2274,
     4746,
 ],
     [
@@ -23,13 +23,13 @@ materials = [
     4634,
 ],
     [
-    3857,
+    1366,
     932,
 ],
 ]
 
 [fine]
-model = "8eef4a580e891b021c43cab7fd4bd219"
+model = "873a42191ef2809b106c1c08b143fd40"
 size = [
     215,
     147,

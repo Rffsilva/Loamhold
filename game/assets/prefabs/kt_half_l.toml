@@ -1,5 +1,5 @@
 format = 1
-model = "deee263d89ca991928ea89363b8e9d5b"
+model = "e1885b762d6151f157fc2cc3260a3c11"
 size = [
     20,
     36,
@@ -11,11 +11,11 @@ source = "written in Clay (assets/clay/kt_half_l.clay)"
 created = "2026-12-30T09:10:26Z"
 materials = [
     [
-    3354,
+    2245,
     276,
 ],
     [
-    3357,
+    2250,
     32,
 ],
     [
@@ -25,7 +25,7 @@ materials = [
 ]
 
 [fine]
-model = "330cb3a123419d0ff2fe63c40280ee46"
+model = "b236d1eedfc452aa476aeb8328e4f7dd"
 size = [
     79,
     142,

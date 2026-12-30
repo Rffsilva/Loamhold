@@ -1,5 +1,5 @@
 format = 1
-model = "708b1b734734f843416fbec191db230b"
+model = "338dc5e4b51c726c3f47c1fcc81d31f1"
 size = [
     4,
     5,
@@ -11,20 +11,16 @@ source = "written in Clay (assets/clay/a_star_thigh.clay)"
 created = "2026-12-22T20:40:35Z"
 materials = [
     [
-    1763,
+    1760,
+    25,
+],
+    [
+    1731,
     22,
 ],
     [
-    1759,
+    1737,
     14,
-],
-    [
-    1762,
-    14,
-],
-    [
-    1760,
-    11,
 ],
     [
     1761,
@@ -37,7 +33,7 @@ materials = [
 ]
 
 [fine]
-model = "ad072d9cbdb65a8140dce216ab62a04f"
+model = "278e755922d10fe534f607c5c31e6caf"
 size = [
     16,
     20,

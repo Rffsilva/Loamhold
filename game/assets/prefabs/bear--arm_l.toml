@@ -1,5 +1,5 @@
 format = 1
-model = "209ab880762bf0b1dd3a36b694dcf3b4"
+model = "05e06de0a2a9ddda8ba1bd0fa66dc4c5"
 size = [
     5,
     5,
@@ -11,25 +11,17 @@ source = "part of assets/clay/bear.clay"
 created = "2026-12-23T14:27:24Z"
 materials = [
     [
-    2824,
-    7,
-],
-    [
     2821,
-    1,
+    9,
 ],
     [
-    2822,
-    1,
-],
-    [
-    2827,
+    2826,
     1,
 ],
 ]
 
 [fine]
-model = "002d3a2570d824aaebc6cce5052af6d1"
+model = "4b41d86b76945a23c4ca2caca97588b8"
 size = [
     20,
     19,

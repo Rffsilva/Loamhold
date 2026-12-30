@@ -1,5 +1,5 @@
 format = 1
-model = "461f50e2a1c391b2af23492da6677ee7"
+model = "d22845c771d3727d60b9ff52487d1f56"
 size = [
     9,
     12,
@@ -11,7 +11,7 @@ source = "part of assets/clay/warden.clay"
 created = "2026-12-26T16:32:46Z"
 materials = [
     [
-    4011,
+    3286,
     143,
 ],
     [
@@ -19,7 +19,7 @@ materials = [
     75,
 ],
     [
-    4006,
+    3295,
     23,
 ],
     [
@@ -27,7 +27,7 @@ materials = [
     17,
 ],
     [
-    4004,
+    3304,
     12,
 ],
     [
@@ -39,7 +39,7 @@ materials = [
     7,
 ],
     [
-    4000,
+    2969,
     4,
 ],
     [
@@ -51,13 +51,13 @@ materials = [
     2,
 ],
     [
-    2577,
+    353,
     1,
 ],
 ]
 
 [fine]
-model = "527692b99ad4eda3f40df17484dddf62"
+model = "44e38b25bd26f1a74bc0eb7c6c91f1a5"
 size = [
     33,
     48,

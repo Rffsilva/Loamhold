@@ -1,5 +1,5 @@
 format = 1
-model = "1d1fef2a1f742182a070bd78f4bb7a8b"
+model = "5dccf43c46e3f245365f99474c4c0119"
 size = [
     6,
     12,
@@ -11,21 +11,21 @@ source = "written in Clay (assets/clay/i_t_smithy.clay)"
 created = "2026-12-29T10:25:03Z"
 materials = [
     [
-    3854,
+    2134,
     214,
 ],
     [
-    3354,
+    2245,
     178,
 ],
     [
-    3855,
+    343,
     16,
 ],
 ]
 
 [fine]
-model = "cd1cbe340d13673e28b1713bcd053eda"
+model = "90482426bac8f6db152bde7227c7ecdf"
 size = [
     24,
     45,

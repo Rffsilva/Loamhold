@@ -1,5 +1,5 @@
 format = 1
-model = "a24bdbbc6e8ade69985c16ba94c053d8"
+model = "227549480af30ae13d1eb0b6c7e12021"
 size = [
     14,
     7,
@@ -11,7 +11,7 @@ source = "part of assets/clay/suit_morel_giant.clay"
 created = "2026-12-22T20:39:50Z"
 materials = [
     [
-    1425,
+    1251,
     749,
 ],
     [
@@ -25,7 +25,7 @@ materials = [
 ]
 
 [fine]
-model = "b9e2f26360e0400cf26cf1f9150ffe10"
+model = "002950b648981bc363ac87704dd2f210"
 size = [
     28,
     14,

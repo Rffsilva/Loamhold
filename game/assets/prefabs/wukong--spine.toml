@@ -1,5 +1,5 @@
 format = 1
-model = "0252ce11366012507ffa99ae3f1593d6"
+model = "5b310cdbbc7a3b0419371030eef57f67"
 size = [
     5,
     5,
@@ -11,7 +11,7 @@ source = "part of assets/clay/wukong.clay"
 created = "2026-12-30T14:04:41Z"
 materials = [
     [
-    3945,
+    3500,
     97,
 ],
     [
@@ -21,7 +21,7 @@ materials = [
 ]
 
 [fine]
-model = "acbea2ad2cd4043b1824a62b4e2133e2"
+model = "32c476f7748fc4eace0fa3932458426a"
 size = [
     34,
     33,

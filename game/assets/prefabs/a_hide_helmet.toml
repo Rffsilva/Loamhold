@@ -1,5 +1,5 @@
 format = 1
-model = "61046fc55e643a7b561c5131ed28a9d4"
+model = "904321812741250e5a9123efb46e8614"
 size = [
     7,
     6,
@@ -11,33 +11,25 @@ source = "written in Clay (assets/clay/a_hide_helmet.clay)"
 created = "2026-12-22T20:40:16Z"
 materials = [
     [
-    1631,
-    16,
+    1333,
+    27,
 ],
     [
-    1630,
-    11,
-],
-    [
-    1634,
+    1378,
     10,
 ],
     [
-    1635,
+    1402,
     8,
 ],
     [
-    1633,
-    5,
-],
-    [
     1632,
-    1,
+    6,
 ],
 ]
 
 [fine]
-model = "ae611185011c677ca1926f11837b815d"
+model = "8ac51200f5a0736292992b1a7c2bb498"
 size = [
     28,
     23,

@@ -1,5 +1,5 @@
 format = 1
-model = "8b7cc63dbb24f19b5c7567365b1c21c7"
+model = "48ffd772386698f983bb55b6d653f8e3"
 size = [
     48,
     16,
@@ -9,19 +9,13 @@ solid = 444
 description = "a cloud"
 source = "written in Clay (assets/clay/kt_cloud.clay)"
 created = "2026-12-30T09:11:05Z"
-materials = [
-    [
-    3369,
-    225,
-],
-    [
+materials = [[
     424,
-    219,
-],
-]
+    444,
+]]
 
 [fine]
-model = "8afde795e207274ac9ba1bfd71e62693"
+model = "241a45076013dfd3a0698ebc30a9fb4f"
 size = [
     189,
     61,

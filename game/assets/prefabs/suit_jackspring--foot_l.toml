@@ -1,5 +1,5 @@
 format = 1
-model = "c1a0e3cbb6dc1f447e96e8a4dd7acff8"
+model = "f28debeb058eae393312d965ae16b939"
 size = [
     5,
     3,
@@ -10,12 +10,12 @@ description = "part of the model suit_jackspring"
 source = "part of assets/clay/suit_jackspring.clay"
 created = "2026-12-22T20:40:02Z"
 materials = [[
-    1525,
+    1438,
     30,
 ]]
 
 [fine]
-model = "c9af94bd82d9dfa10bcd4cba2c52c07c"
+model = "5131d46a74eb1a44ffeada25efe098ed"
 size = [
     19,
     10,

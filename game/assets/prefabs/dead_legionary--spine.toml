@@ -1,5 +1,5 @@
 format = 1
-model = "54acd8f81a7f86715701fee6c9ffa555"
+model = "5d956508a239f6a6bfe2073cf1f8f5b3"
 size = [
     6,
     5,
@@ -11,17 +11,17 @@ source = "sources/lands"
 created = "2026-12-30T14:19:00Z"
 materials = [
     [
-    1417,
-    24,
+    1267,
+    96,
 ],
     [
-    1561,
-    96,
+    1417,
+    24,
 ],
 ]
 
 [fine]
-model = "30b751d66fd91057f74d8aae0cc5c283"
+model = "08af882af1cb6de6fcea10d3471943be"
 size = [
     24,
     20,

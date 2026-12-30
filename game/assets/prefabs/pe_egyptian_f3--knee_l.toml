@@ -1,5 +1,5 @@
 format = 1
-model = "ace7e2585804d88de4a260e2d0977510"
+model = "bff14c2057123dfb28448add11716c1b"
 size = [
     5,
     6,
@@ -11,7 +11,7 @@ source = "part of assets/clay/pe_egyptian_f3.clay"
 created = "2026-12-30T17:05:56Z"
 materials = [
     [
-    3652,
+    333,
     80,
 ],
     [
@@ -19,13 +19,13 @@ materials = [
     19,
 ],
     [
-    3650,
+    1366,
     1,
 ],
 ]
 
 [fine]
-model = "6e30af5742aa4a61d68a3b0c9ea45608"
+model = "9724fb24c6c493160c2da796cc3da5f1"
 size = [
     40,
     42,

@@ -1,5 +1,5 @@
 format = 1
-model = "a8c92509c8f43b0f5f09d3157d5ff6f1"
+model = "222a65b2b36066cb5c7e3f2cf8052a7f"
 size = [
     6,
     4,
@@ -11,19 +11,19 @@ source = "written in Clay (assets/clay/a_bramble_mantle_belly.clay)"
 created = "2026-12-22T20:40:40Z"
 materials = [
     [
-    1798,
+    1312,
     33,
 ],
     [
-    1795,
+    1647,
     20,
 ],
     [
-    1800,
+    1333,
     16,
 ],
     [
-    1797,
+    1251,
     15,
 ],
     [
@@ -37,7 +37,7 @@ materials = [
 ]
 
 [fine]
-model = "d3ade9dec9ff7ece6d40cd87df134353"
+model = "6e0695f84710d95656ff5ffaa6f2b32a"
 size = [
     24,
     13,

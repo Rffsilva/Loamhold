@@ -1,5 +1,5 @@
 format = 1
-model = "82f6e527d7b9dd2904d79dd523341b06"
+model = "5be42ae768c7b3e7c1312a63406f0a64"
 size = [
     10,
     8,
@@ -11,17 +11,17 @@ source = "written in Clay (assets/clay/i_tar.clay)"
 created = "2026-12-30T13:36:42Z"
 materials = [
     [
-    2267,
+    2245,
     416,
 ],
     [
-    2639,
+    353,
     1,
 ],
 ]
 
 [fine]
-model = "3695fd5f7e91d1acb42e30ee53934c1d"
+model = "26392d90f7d2a1e186969f8c7dab6e3b"
 size = [
     37,
     29,

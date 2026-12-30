@@ -1,5 +1,5 @@
 format = 1
-model = "bed8dcff4f4583e66d41b029d06edcf2"
+model = "70fd1151385869827ec4f8fdf0bbfbdd"
 size = [
     32,
     13,
@@ -11,25 +11,25 @@ source = "written in Clay (assets/clay/volcano.clay)"
 created = "2026-12-29T13:03:54Z"
 materials = [
     [
-    3927,
+    3887,
     4069,
 ],
     [
-    3919,
+    1362,
     114,
 ],
     [
-    3917,
+    3639,
     72,
 ],
     [
-    3928,
+    2989,
     14,
 ],
 ]
 
 [fine]
-model = "8996413a33974dd10931a1404443df06"
+model = "0b54f525ece24f313732468d6ae85f8e"
 size = [
     126,
     52,

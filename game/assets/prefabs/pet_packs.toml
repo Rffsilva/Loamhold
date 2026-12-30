@@ -1,5 +1,5 @@
 format = 1
-model = "459a12014b21902d4caf12e87427b22e"
+model = "e2e5d9b5e7d65d11166ac4fcc93bf12a"
 size = [
     10,
     11,
@@ -11,11 +11,11 @@ source = "written in Clay (assets/clay/pet_packs.clay)"
 created = "2026-12-30T14:00:49Z"
 materials = [
     [
-    3889,
+    2985,
     316,
 ],
     [
-    1367,
+    1230,
     114,
 ],
     [
@@ -29,7 +29,7 @@ materials = [
 ]
 
 [fine]
-model = "5047f70839fff43f324f0c9740bca84c"
+model = "c888e2118c74851053f199e40391afdc"
 size = [
     38,
     41,

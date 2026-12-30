@@ -1,5 +1,5 @@
 format = 1
-model = "ae98e3636814cc101d92442b7c033778"
+model = "f778dbd9c130f977c033697374c2f534"
 size = [
     9,
     16,
@@ -11,25 +11,25 @@ source = "written in Clay (assets/clay/i_t_market.clay)"
 created = "2026-12-29T10:25:04Z"
 materials = [
     [
-    3355,
+    2274,
     484,
 ],
     [
-    3856,
+    2457,
     165,
 ],
     [
-    3367,
+    1216,
     102,
 ],
     [
-    3857,
+    1366,
     21,
 ],
 ]
 
 [fine]
-model = "06998eb5fb32b98cf69affc912d6f014"
+model = "19423ce770d722b9fa880f688f2ea335"
 size = [
     35,
     61,

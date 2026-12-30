@@ -1,5 +1,5 @@
 format = 1
-model = "0147c257405c59e27df5d26c54efc440"
+model = "24556806a6f503c0a7c10f6d4645f7e8"
 size = [
     4,
     4,
@@ -11,15 +11,15 @@ source = "part of assets/clay/zombie_frost.clay"
 created = "2026-12-23T14:27:42Z"
 materials = [
     [
-    2070,
+    315,
     44,
 ],
     [
-    2067,
+    435,
     32,
 ],
     [
-    2071,
+    1069,
     8,
 ],
     [
@@ -29,7 +29,7 @@ materials = [
 ]
 
 [fine]
-model = "210e3e0af6e71c43426b3a1aed2343d6"
+model = "a972518b75e50a51612fc65b6258dc5c"
 size = [
     16,
     16,

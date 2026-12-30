@@ -1,5 +1,5 @@
 format = 1
-model = "9a8fc6874d140e81dd4c4e6067557ec6"
+model = "18489965ff61331ed35b391c1c8740ee"
 size = [
     14,
     20,
@@ -11,11 +11,11 @@ source = "written in Clay (assets/clay/i_stone_axe.clay)"
 created = "2026-12-23T11:39:26Z"
 materials = [
     [
-    2172,
+    2044,
     53,
 ],
     [
-    2169,
+    2163,
     30,
 ],
     [
@@ -23,17 +23,17 @@ materials = [
     9,
 ],
     [
-    2174,
+    2168,
     7,
 ],
     [
-    2170,
+    2081,
     1,
 ],
 ]
 
 [fine]
-model = "1a0fb81848bc476cb3da55a6e22415e6"
+model = "dd3e13974da3608f64db328762c3ab20"
 size = [
     56,
     77,

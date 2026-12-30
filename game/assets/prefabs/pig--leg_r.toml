@@ -1,5 +1,5 @@
 format = 1
-model = "0ac448d494052a828532587ad8a9d757"
+model = "e23aeb910155118aad106b9e1cdd9f15"
 size = [
     3,
     5,
@@ -11,25 +11,25 @@ source = "part of assets/clay/pig.clay"
 created = "2026-12-23T14:27:11Z"
 materials = [
     [
-    2714,
+    2711,
     3,
 ],
     [
-    2697,
+    2696,
     2,
 ],
     [
-    2719,
+    2715,
     2,
 ],
     [
-    2701,
+    2698,
     1,
 ],
 ]
 
 [fine]
-model = "3eb0c9bf210021f72f428be3fc195fc6"
+model = "e89d2acbb263ad132d94255fe22601c0"
 size = [
     12,
     18,

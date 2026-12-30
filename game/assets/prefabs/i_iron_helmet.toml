@@ -1,5 +1,5 @@
 format = 1
-model = "cac1bb0c1cb8e9a046d12dead78d659c"
+model = "1a93d3236f9a5cf4257caa6752a77c3b"
 size = [
     12,
     14,
@@ -11,19 +11,19 @@ source = "written in Clay (assets/clay/i_iron_helmet.clay)"
 created = "2026-12-23T11:39:31Z"
 materials = [
     [
-    2291,
+    2193,
     82,
 ],
     [
-    2290,
+    2189,
     72,
 ],
     [
-    2288,
+    2133,
     58,
 ],
     [
-    2292,
+    2190,
     55,
 ],
     [
@@ -31,13 +31,13 @@ materials = [
     7,
 ],
     [
-    2293,
+    2196,
     4,
 ],
 ]
 
 [fine]
-model = "08440562372f398437d78f1dd5d7ec08"
+model = "658a317860c88d805b1c7be01e3e5afa"
 size = [
     48,
     55,

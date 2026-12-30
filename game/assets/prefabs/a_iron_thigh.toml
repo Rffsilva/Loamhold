@@ -1,5 +1,5 @@
 format = 1
-model = "0973fb6883ff56730a558bee1f987c03"
+model = "410a477b6f4a88323ebfa263d9cebcca"
 size = [
     4,
     5,
@@ -11,23 +11,19 @@ source = "written in Clay (assets/clay/a_iron_thigh.clay)"
 created = "2026-12-22T20:40:28Z"
 materials = [
     [
-    1709,
+    1703,
+    24,
+],
+    [
+    1702,
     15,
 ],
     [
-    1710,
-    13,
-],
-    [
-    1712,
-    11,
-],
-    [
-    1708,
+    1698,
     8,
 ],
     [
-    1713,
+    1705,
     6,
 ],
     [
@@ -35,17 +31,17 @@ materials = [
     6,
 ],
     [
-    1711,
+    1447,
     5,
 ],
     [
-    1707,
+    1700,
     4,
 ],
 ]
 
 [fine]
-model = "7c0e40d74f077e64ff9e2c80e3fa5e2d"
+model = "4c6e10dfe925b5adc39ca89898156ec5"
 size = [
     16,
     20,

@@ -1,5 +1,5 @@
 format = 1
-model = "e236817b575850943fc3bbb74282b80d"
+model = "667059f363dc9850149efd1231987fd7"
 size = [
     16,
     16,
@@ -11,11 +11,11 @@ source = "written in Clay (assets/clay/i_star_shovel.clay)"
 created = "2026-12-23T11:39:28Z"
 materials = [
     [
-    2525,
+    2520,
     37,
 ],
     [
-    2522,
+    2139,
     12,
 ],
     [
@@ -23,13 +23,13 @@ materials = [
     6,
 ],
     [
-    2524,
+    2513,
     5,
 ],
 ]
 
 [fine]
-model = "40785ad53f3bbb3415cf8bc5ed031e11"
+model = "58af002566f1cb893b6119aca7b684ef"
 size = [
     63,
     63,
