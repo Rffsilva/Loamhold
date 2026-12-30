@@ -1,5 +1,5 @@
 """The materials of the lands, written straight into game/materials.toml.
-Numbers are permanent; ours are 2300 to 2599. Run: python3 sources/lands/materials.py"""
+Numbers are permanent; ours are 2300 to 2599, and 1281 to 1629 for the pictures of things. Run: python3 sources/lands/materials.py"""
 import json, os, re
 
 TOP = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -11,7 +11,7 @@ G = lambda length, density, tip: dict(kind="grass", length=length, density=densi
 # `liquid` plants: the engine lets everybody walk through a liquid. Someone wades in it only when 0.45 m of
 # it stands in the middle of the body, so no column of a plant holds more than 0.375 m (plants.py).
 NEW = {
-    # the plains: Rome
+    # the plains: Rome (its dark stone is the volcano's "basalt")
     "meadow": dict(color="#7d9440", variation=0.16, surface=T("turf"), strands=G(0.2, 0.8, "#aeb45c")),
     "wheat_stem": dict(color="#dba83a", variation=0.18, liquid=True),
     "wheat_ear": dict(color="#ffd055", variation=0.16, liquid=True),
@@ -28,7 +28,6 @@ NEW = {
     "terracotta": dict(color="#bf6338", variation=0.1, surface=T("roof_tiles")),
     "tufa": dict(color="#8c7a5e", variation=0.12, surface=T("concrete", 2.0)),
     "tufa_dark": dict(color="#5f5343", variation=0.14, surface=T("stone_blocks", 2.0)),
-    "basalt": dict(color="#6a6862", roughness=0.8, variation=0.16, surface=T("stone_blocks")),
     "bronze": dict(color="#b5803a", roughness=0.4, variation=0.08),
     "cypress": dict(color="#2f5a30", variation=0.15, surface=T("foliage")),
     "olive_leaf": dict(color="#8a9a6a", variation=0.15, surface=T("foliage")),

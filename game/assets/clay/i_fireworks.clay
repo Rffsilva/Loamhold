@@ -1,0 +1,9 @@
+model i_fireworks "a bundle of rockets"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color a #c22a20
+color b #f0b63c
+color c #7b4f2e
+cyl at=0,0.42,-0.17+0.17*i r=0.085 height=0.46 copies=3 color=a
+cyl -0,0.65,-0.17+0.17*i 0,0.82,-0.17+0.17*i r=0.1,0 copies=3 color=b
+cyl at=0,0.4,-0.17+0.17*i r=0.09 height=0.08 copies=3 color=b
+cyl at=-0.08,0.2,-0.17+0.17*i r=0.02 height=0.5 copies=3 color=c

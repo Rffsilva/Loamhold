@@ -1,5 +1,5 @@
 format = 1
-model = "5c451d0cdeb633a1391aebce1755387f"
+model = "6934221f6db25d6e51f942b9b8339bfa"
 size = [
     9,
     15,
@@ -8,24 +8,24 @@ size = [
 solid = 133
 description = "a young olive tree in a clod of earth"
 source = "written in Clay (assets/clay/i_olive_sapling.clay)"
-created = "2026-12-30T14:55:08Z"
+created = "2026-12-30T15:16:42Z"
 materials = [
     [
     2267,
     75,
 ],
     [
-    1233,
+    1283,
     41,
 ],
     [
-    1234,
+    1284,
     17,
 ],
 ]
 
 [fine]
-model = "33b88833dade0dffb9b3762c58ed4266"
+model = "f4caf603569a0147d5fdf60eccb80178"
 size = [
     35,
     60,

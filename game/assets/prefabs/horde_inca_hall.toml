@@ -1,0 +1,37 @@
+format = 1
+model = "7ebe4517e84b5916ebec80d35d0b2bfe"
+size = [
+    112,
+    80,
+    104,
+]
+solid = 429600
+description = "the hall of a stronghold of the inca dead"
+source = "built from 19 shape(s)"
+created = "2026-12-30T14:22:08Z"
+materials = [
+    [
+    1993,
+    258552,
+],
+    [
+    268,
+    104192,
+],
+    [
+    1058,
+    50176,
+],
+    [
+    269,
+    13824,
+],
+    [
+    266,
+    1536,
+],
+    [
+    302,
+    1320,
+],
+]

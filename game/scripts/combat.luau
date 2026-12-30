@@ -132,8 +132,11 @@ local CHANCE, BY_AGILITY = 0.1, 0.02
 -- What armour gives (items.SETS), the pieces together: "sooner", "crit" or "threat". main.luau
 -- says what is worn.
 function C.armour(p, what)
-    local worn = C.of(p).armour
-    return worn and worn[what] or 0
+    local worn, n = C.of(p).armour, 0
+    for _, b in C.of(p).buffs do
+        n += if type(b[what]) == "number" then b[what] else 0 -- (a wonder's gift)
+    end
+    return (worn and worn[what] or 0) + n
 end
 
 -- How likely the first blow of the bag is.

@@ -1,8 +1,12 @@
--- A tamed wolf, and whatever a class skill calls: it follows its owner and
+-- An animal of a player's own (pets.luau), and whatever a class skill calls: it follows its owner and
 -- fights what threatens them. Props: owner, damage (9), every (0.9 s),
 -- range (1.9; further than 3 it shoots `shot`, with effect `fx`), ends (the
 -- game time it leaves), summoned (it goes for what its owner strikes first,
 -- and also works on the practice dummies).
+-- An animal of a player's own also has: pet (its kind), gap (how far behind it
+-- walks), big (it waits outside caves and houses), peaceful (it never fights),
+-- mode ("follow" or "stay"), post (where it stays; a wolf goes round the town
+-- there and fights what comes), busy (pets.luau moves it now).
 -- world: none
 local sound = require("sound")
 local kit = require("kit/core")
@@ -10,6 +14,7 @@ local moves = require("moves")
 local health = require("kit/health")
 local combat = require("combat")
 local walk = require("walk")
+local pets = require("pets")
 local Wolf = {}
 
 local FOES = combat.FOES -- all that a player can fight, so a new foe is never forgotten here
@@ -44,6 +49,26 @@ local function find_prey(self, owner, o)
         end
     end
     return if self.summoned then dummy else nil
+end
+
+-- In a cave, a house or the water: no place for a horse.
+local function shut_in(pos)
+    local y = walk.height(math.floor(pos.x), math.floor(pos.z))
+    return not y or y - pos.y > 2.5
+end
+
+-- A free place on the ground by someone, behind them if there is one.
+local function beside(o)
+    local yaw = math.rad(o.yaw or 0)
+    for k = 0, 7 do
+        local a = yaw + math.pi + (if k % 2 == 0 then k else -k - 1) * math.pi / 8
+        local x, z = o.pos.x + math.cos(a) * 5, o.pos.z + math.sin(a) * 5
+        local y = walk.height(math.floor(x), math.floor(z))
+        if y and math.abs(y - o.pos.y) < 3 then
+            return { x = x, y = y + 0.05, z = z }
+        end
+    end
+    return nil
 end
 
 local function halt(self)
@@ -93,6 +118,8 @@ local function go(self, e, to, near)
             self.after = nil
         end
         walk.go(self.walker, e, to.pos, near, 6.2, 1300)
+    elseif self.big then -- (once the engine has walked it, nobody could sit on it)
+        walk.halt(self.walker)
     elseif self.after ~= to.id or not game.walking(self.id) then
         walk.halt(self.walker)
         self.after = to.id -- (asked again each time, it would never get going)
@@ -100,11 +127,56 @@ local function go(self, e, to, near)
     end
 end
 
+-- On guard: the nearest foe about, those of a raid from further off; else the next round.
+local function guard(self, e, post)
+    local prey, best = nil, 1e9
+    if self.pet == "wolf" then
+        for _, id in game.near(e.pos, 45) do
+            local f = wanted(id)
+            if f and FOES[f.kind] and f.kind ~= "dummy" then
+                local d = kit.dist(f.pos, e.pos)
+                if d < best and (d < 16 or f.props.raid) and kit.dist(f.pos, post) < 90 then
+                    prey, best = f, d
+                end
+            end
+        end
+    end
+    if prey or self.pet ~= "wolf" then
+        self.beat = nil
+        if not prey and kit.dist(e.pos, post) > 3 then
+            go(self, e, { id = self.id, pos = post }, 1.5)
+        end
+        return prey
+    end
+    local now = game.time()
+    if not self.beat then
+        self.beat, self.beat_till = pets.beat(post), now + 40
+    end
+    if not self.rest_till and (now > self.beat_till or walk.go(self.walker, e, self.beat, 1.5, 2.6, 1300) == "there") then
+        self.rest_till = now + 1.5 + 3 * game.random()
+    elseif self.rest_till and now > self.rest_till then
+        self.rest_till, self.beat = nil, nil
+    end
+    return nil
+end
+
 local function think(self)
     local e = game.entity(self.id)
     local owner = game.prop(self.id, "owner")
     local o = owner and game.entity(owner)
-    if not e or not o or o.props.above then -- (above their town: wait here)
+    if not e or not o then
+        return
+    end
+    if e.props.busy then
+        if not self.busy then
+            self.busy = true
+            halt(self)
+        end
+        return
+    end
+    self.busy = nil
+    local post = e.props.mode == "stay" and kit.vec(e.props.post)
+    if o.props.above and not post then -- (above their town: wait here)
         return
     end
     if self.ends and game.time() > self.ends then
@@ -112,7 +184,12 @@ local function think(self)
         game.remove(self.id)
         return
     end
-    local prey = find_prey(self, owner, o)
+    local prey
+    if post then
+        prey = guard(self, e, post)
+    elseif not self.peaceful then
+        prey = find_prey(self, owner, o)
+    end
     if prey then
         local far = kit.dist(prey.pos, e.pos) - (WIDE[prey.kind] or 0)
         if far < self.range and (not self.shot or game.can_see(self.id, prey.id)) then
@@ -125,7 +202,7 @@ local function think(self)
                 game.shoot({ from = from, dir = { x = dx, y = prey.pos.y + 0.8 - from.y, z = dz }, speed = 22, owner = self.id, damage = 0, radius = 0.35, model = self.shot, effect = self.fx, sound = "" })
             end
             if game.random() < 0.3 then
-                sound.at(if self.shot then "impish" elseif e.rig == "skeleton" then "rattler_voice" else "wolf_growl", e.pos, 0.2)
+                sound.at(if self.pet == "salamander" then "salamander" elseif self.shot then "impish" elseif e.rig == "skeleton" then "rattler_voice" else "wolf_growl", e.pos, 0.2)
             end
             local id, harm = prey.id, self.damage
             game.after(0.25, function() -- when the bite or the bolt gets there
@@ -137,14 +214,25 @@ local function think(self)
             go(self, e, prey, math.min(self.range * 0.7, 1.3) + (WIDE[prey.kind] or 0))
         end
         self.hunting = true
+    elseif post then
+        self.hunting = false
+    elseif self.big and shut_in(o.pos) then
+        halt(self) -- it waits outside
     elseif kit.dist(o.pos, e.pos) > 28 then
+        local to = { x = o.pos.x, y = o.pos.y + 0.1, z = o.pos.z }
+        if self.pet then
+            to = beside(o) or (if self.big then nil else to)
+            if not to then
+                return
+            end
+        end
         halt(self)
-        game.move(self.id, { x = o.pos.x, y = o.pos.y + 0.1, z = o.pos.z })
+        game.move(self.id, to)
         self.hunting = true
     else
         self.near_id = nil
-        if kit.dist(o.pos, e.pos) > 3.5 then
-            go(self, e, o, 2.2)
+        if kit.dist(o.pos, e.pos) > self.gap + 1.3 then
+            go(self, e, o, self.gap)
         elseif self.hunting then
             halt(self)
         end
@@ -160,6 +248,10 @@ function Wolf.init(self)
     self.fx = kit.prop(self.id, "fx", "sparks")
     self.ends = game.prop(self.id, "ends")
     self.summoned = game.prop(self.id, "summoned")
+    self.pet = game.prop(self.id, "pet")
+    self.gap = kit.prop(self.id, "gap", 2.2)
+    self.big = game.prop(self.id, "big")
+    self.peaceful = game.prop(self.id, "peaceful")
     self.timer = game.every(kit.prop(self.id, "every", 0.9), function()
         think(self)
     end)

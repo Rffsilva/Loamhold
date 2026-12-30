@@ -341,6 +341,12 @@ P['kt_fish']=(fish(),'a fish'); P['kt_fish_up']=(fish().rot(90).line([(-.3,.98),
 def f():
     s=S().line([(-4.4,.12),(4.4,.12)],.11,'bark').line([(-4.3,.17),(4.3,.17)],.025,'barkl',5)
     return s
+# ---------- firework workshop
+def rocket(c,cd,cl):
+    return (S().line([(0,-.1),(0,.7)],.035,'bark').poly([(-.17,.35),(.17,.35),(.17,1.05),(-.17,1.05)],c,1).poly([(.05,.35),(.17,.35),(.17,1.05),(.05,1.05)],cd,2)
+        .line([(-.1,.42),(-.1,.98)],.025,cl,2).poly([(-.24,1.05),(.24,1.05),(0,1.4)],'gold',2).poly([(.04,1.05),(.24,1.05),(0,1.4)],'goldd',3).box(-.19,.62,.19,.74,'gold',3))
+P['kt_rocket_1']=(rocket('red','redd','redl'),'a red rocket'); P['kt_rocket_2']=(rocket('crustl','crust','goldl'),'a golden rocket')
+P['kt_rocket_3']=(rocket('green','greend','greenl'),'a green rocket'); P['kt_rocket_4']=(rocket('water','waterd','waterl'),'a blue rocket')
 @sp('kt_firewood','firewood')
 def f():
     s=S()

@@ -1,4 +1,4 @@
--- The five dead cities, one in each biome: what they are built of, how they
+-- The six dead cities, one in each biome: what they are built of, how they
 -- break, and what falls when too little is left to hold it up.
 -- world: none
 --
@@ -51,6 +51,12 @@ M.LIST = {
         mats = { "city_concrete", "city_steel", "city_concrete", "snow", "city_pane", "city_blocks", "city_rust", "city_lamp", "su_ice", "city_concrete", "planks" },
         hp = { 80, 140, 80, 14, 8, 120, 70, 5, 20, 26, 45 }, ground = "snow", street = "asphalt", under = "rock", zombie = "zombie_frost",
     },
+    {
+        id = "lanternfall", name = "Lanternfall", biome = "volcano", at = { 0, 0 }, about = "a walled town of pagodas and paper lanterns",
+        mats = { "city_plaster", "red_lacquer", "city_planks", "jade_tile", "glass", "city_blocks", "city_gold", "paper_lamp", "cloth_red", "city_plaster", "planks" },
+        hp = { 36, 55, 38, 30, 5, 105, 45, 5, 6, 16, 45 }, ground = "ash", street = "city_blocks", under = "basalt", zombie = "zombie_ember",
+        kinds = { { "ember", 0.58 }, { "monk", 0.34 }, { "horned", 0.08 } }, -- (zombies.luau)
+    },
 }
 M.BY = {}
 for _, c in M.LIST do
@@ -63,7 +69,7 @@ M.GROUND = {
     city_moss = "leaves", city_rope = "wool", city_brick = "brick", city_steel = "stone_brick", city_concrete = "stone_brick", city_slate = "stone",
     city_blocks = "stone_brick", city_rust = "stone_brick", city_gravel = "stone", city_adobe = "stone", city_adobe_d = "stone", city_teal = "brick",
     city_sandstone = "stone", city_gold = "gold_ore", city_awning = "wool", city_pane = "glass", city_lamp = "glow_ore", asphalt = "stone", cloth_red = "wool",
-    planks = "planks", glass = "glass",
+    planks = "planks", glass = "glass", red_lacquer = "planks", jade_tile = "brick", paper_lamp = "wool", ash = "ash", basalt = "basalt",
 }
 
 local function hash(a, b, c)
@@ -282,14 +288,18 @@ function M.place(at, ground)
     local mine = turn
     M.built = false
     for _, c in M.LIST do
-        c.at, c.ready = at[c.id], false
-        c.ox, c.oz = c.at[1] - S / 2, c.at[2] - S / 2
+        c.at, c.ready, c.ox, c.oz = at[c.id], false, nil, nil
+        if c.at then
+            c.ox, c.oz = c.at[1] - S / 2, c.at[2] - S / 2
+        end
     end
     local pieces = {}
     for _, c in M.LIST do
-        table.insert(pieces, function(breathe)
-            build(c, ground, breathe, at.found)
-        end)
+        if c.at then
+            table.insert(pieces, function(breathe)
+                build(c, ground, breathe, at.found)
+            end)
+        end
     end
     table.insert(pieces, function()
         M.built = true

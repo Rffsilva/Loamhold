@@ -1,0 +1,268 @@
+{
+  "description": "The Emberpaw suit bounds further each time it is asked in time",
+  "world": "main",
+  "bots": [
+    "ana"
+  ],
+  "steps": [
+    {
+      "ticks": 30
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "t_play"
+        }
+      ]
+    },
+    {
+      "ticks": 206
+    },
+    {
+      "ticks": 3,
+      "inputs": [
+        {
+          "bot": "ana",
+          "controls": {
+            "dev": true
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 3,
+      "inputs": [
+        {
+          "bot": "ana",
+          "controls": {
+            "dev": false
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 3,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "act_4"
+        }
+      ]
+    },
+    {
+      "ticks": 3,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "close"
+        }
+      ]
+    },
+    {
+      "ticks": 4
+    },
+    {
+      "ticks": 6,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "interact"
+        }
+      ]
+    },
+    {
+      "ticks": 6,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "u14"
+        }
+      ]
+    },
+    {
+      "ticks": 6,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "interact"
+        }
+      ]
+    },
+    {
+      "ticks": 20,
+      "inputs": [
+        {
+          "bot": "ana",
+          "cheat": {
+            "teleport": [
+              36,
+              7.1,
+              18
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 2,
+      "inputs": [
+        {
+          "bot": "ana",
+          "yaw": 0.0,
+          "controls": {
+            "suit": true
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 16,
+      "inputs": [
+        {
+          "bot": "ana",
+          "yaw": 0.0,
+          "controls": {
+            "suit": false
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 2,
+      "inputs": [
+        {
+          "bot": "ana",
+          "yaw": 0.0,
+          "controls": {
+            "suit": true
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 16,
+      "inputs": [
+        {
+          "bot": "ana",
+          "yaw": 0.0,
+          "controls": {
+            "suit": false
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 2,
+      "inputs": [
+        {
+          "bot": "ana",
+          "yaw": 0.0,
+          "controls": {
+            "suit": true
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 16,
+      "inputs": [
+        {
+          "bot": "ana",
+          "yaw": 0.0,
+          "controls": {
+            "suit": false
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 2,
+      "inputs": [
+        {
+          "bot": "ana",
+          "yaw": 0.0,
+          "controls": {
+            "suit": true
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 16,
+      "inputs": [
+        {
+          "bot": "ana",
+          "yaw": 0.0,
+          "controls": {
+            "suit": false
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 2,
+      "inputs": [
+        {
+          "bot": "ana",
+          "yaw": 0.0,
+          "controls": {
+            "suit": true
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 16,
+      "inputs": [
+        {
+          "bot": "ana",
+          "yaw": 0.0,
+          "controls": {
+            "suit": false
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 2,
+      "inputs": [
+        {
+          "bot": "ana",
+          "yaw": 0.0,
+          "controls": {
+            "suit": true
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 16,
+      "inputs": [
+        {
+          "bot": "ana",
+          "yaw": 0.0,
+          "controls": {
+            "suit": false
+          }
+        }
+      ]
+    }
+  ],
+  "expect": [
+    {
+      "expect": "no_errors"
+    },
+    {
+      "expect": "far",
+      "bot": "ana",
+      "at": [
+        36,
+        7.0,
+        18
+      ],
+      "beyond": 20.0
+    }
+  ]
+}

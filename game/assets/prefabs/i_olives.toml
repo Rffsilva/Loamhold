@@ -1,5 +1,5 @@
 format = 1
-model = "42e05eaf0ed18800798036fd87d28f4b"
+model = "4215b73c465721b494868bcde16f0464"
 size = [
     14,
     12,
@@ -8,24 +8,24 @@ size = [
 solid = 191
 description = "three olives on a twig"
 source = "written in Clay (assets/clay/i_olives.clay)"
-created = "2026-12-30T14:55:07Z"
+created = "2026-12-30T15:16:41Z"
 materials = [
     [
-    1231,
+    1282,
     106,
 ],
     [
-    1230,
+    1281,
     59,
 ],
     [
-    1233,
+    1283,
     26,
 ],
 ]
 
 [fine]
-model = "4a9720f3abbdaec8cc410012bf44d570"
+model = "6b6a814d51f83f9d329329d163c9b69f"
 size = [
     54,
     47,

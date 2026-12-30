@@ -1,5 +1,5 @@
 format = 1
-model = "a3d56dde326661a55136dd8eb33f6278"
+model = "8f1164855e2e8f942df1b077b69b43b7"
 size = [
     9,
     15,
@@ -8,24 +8,24 @@ size = [
 solid = 361
 description = "a jar of olive oil"
 source = "written in Clay (assets/clay/i_olive_oil.clay)"
-created = "2026-12-30T14:55:09Z"
+created = "2026-12-30T15:16:43Z"
 materials = [
     [
-    1236,
+    1287,
     306,
 ],
     [
-    1235,
+    1286,
     50,
 ],
     [
-    1237,
+    1291,
     5,
 ],
 ]
 
 [fine]
-model = "9e20f1d960a864bd6a658abbc4e66bd4"
+model = "08a6c615a73ac7a008c50186683c5887"
 size = [
     34,
     57,

@@ -1,0 +1,30 @@
+format = 1
+model = "bd485e92548fac2ae7b8897769a6198a"
+size = [
+    29,
+    7,
+    17,
+]
+solid = 1544
+description = "a small golden cloud to stand on"
+source = "written in Clay (assets/clay/su_cloud.clay)"
+created = "2026-12-30T14:05:03Z"
+materials = [
+    [
+    3964,
+    803,
+],
+    [
+    3963,
+    741,
+],
+]
+
+[fine]
+model = "9b67e8b87cac0d941a96dee87ec8b6ea"
+size = [
+    116,
+    27,
+    68,
+]
+detail = 4

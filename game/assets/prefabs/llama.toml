@@ -1,0 +1,38 @@
+format = 1
+model = "ae1f8650bc45f8f7f53397ab3d17f9d9"
+size = [
+    20,
+    29,
+    8,
+]
+solid = 580
+description = "a woolly cream llama with a tall neck"
+source = "written in Clay (assets/clay/llama.clay)"
+created = "2026-12-30T14:00:34Z"
+materials = [
+    [
+    1325,
+    244,
+],
+    [
+    1326,
+    213,
+],
+    [
+    1327,
+    121,
+],
+    [
+    1321,
+    2,
+],
+]
+
+[fine]
+model = "3226c82f7e2f11ec27a9734e5bd4fd9c"
+size = [
+    40,
+    57,
+    15,
+]
+detail = 2

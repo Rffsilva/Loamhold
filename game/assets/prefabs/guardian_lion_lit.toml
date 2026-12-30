@@ -1,0 +1,34 @@
+format = 1
+model = "3a4824f482c3e6de3e887b4065135802"
+size = [
+    27,
+    34,
+    16,
+]
+solid = 7113
+description = "the same lion awake: eyes and mouth on fire"
+source = "written in Clay (assets/clay/guardian_lion_lit.clay)"
+created = "2026-12-30T14:04:55Z"
+materials = [
+    [
+    3957,
+    4043,
+],
+    [
+    3958,
+    3056,
+],
+    [
+    3942,
+    14,
+],
+]
+
+[fine]
+model = "0b90292ca5a8966ecd44823b3c577ac9"
+size = [
+    108,
+    136,
+    64,
+]
+detail = 4

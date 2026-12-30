@@ -1,0 +1,181 @@
+{
+  "description": "A friend sits behind the owner on the camel, and both ride",
+  "world": "main",
+  "bots": [
+    "ana",
+    "ben"
+  ],
+  "steps": [
+    {
+      "ticks": 30
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "t_play"
+        }
+      ]
+    },
+    {
+      "ticks": 206
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ben",
+          "click": "t_play"
+        }
+      ]
+    },
+    {
+      "ticks": 100
+    },
+    {
+      "ticks": 2,
+      "inputs": [
+        {
+          "bot": "ana",
+          "controls": {
+            "dev": true
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 2,
+      "inputs": [
+        {
+          "bot": "ana",
+          "controls": {
+            "dev": false
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "tab_creatures"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "an_12"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "close"
+        }
+      ]
+    },
+    {
+      "ticks": 20
+    },
+    {
+      "ticks": 10,
+      "inputs": [
+        {
+          "bot": "ana",
+          "cheat": {
+            "teleport": [
+              39.3,
+              7.1,
+              21.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 3,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "interact",
+          "aim_at": [
+            39.3,
+            8.4,
+            18.5
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 6
+    },
+    {
+      "ticks": 3,
+      "inputs": [
+        {
+          "bot": "ben",
+          "act": "interact",
+          "aim_at": [
+            39.0,
+            8.4,
+            18.5
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 6
+    },
+    {
+      "ticks": 60,
+      "inputs": [
+        {
+          "bot": "ana",
+          "move": [
+            -1,
+            0
+          ],
+          "run": true
+        }
+      ]
+    }
+  ],
+  "expect": [
+    {
+      "expect": "no_errors"
+    },
+    {
+      "expect": "hud",
+      "bot": "ben",
+      "contains": "E: get off"
+    },
+    {
+      "expect": "far",
+      "bot": "ana",
+      "at": [
+        36.5,
+        7.0,
+        18.5
+      ],
+      "beyond": 7
+    },
+    {
+      "expect": "far",
+      "bot": "ben",
+      "at": [
+        36.5,
+        7.0,
+        18.5
+      ],
+      "beyond": 7
+    }
+  ]
+}

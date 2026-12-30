@@ -13,6 +13,7 @@ panel at=center w=1250 enter=grow,0.15 gap=16
       button close "Resume" icon=play .primary first key="Esc" text=left min_h=60
       button t_trees "Trees" icon=tree text=left min_h=56
       button t_map "Map" icon=map-trifold text=left min_h=56
+      button t_animals "Animals" icon=paw-print text=left min_h=56
       button t_pages "Pages" icon=book-open text=left min_h=56
       button t_settings "Settings" icon=gear-six text=left min_h=56
       button t_friends "Play with friends" icon=users text=left min_h=56
@@ -39,6 +40,9 @@ panel at=center w=1250 enter=grow,0.15 gap=16
       row gap=14 w=full across=start
         text "M" color=accent w=165
         text "The map of what you have seen" grow=1
+      row gap=14 w=full across=start
+        text "H" color=accent w=165
+        text "Your animals: call them, send them, see them" grow=1
       row gap=14 w=full across=start
         text "Tab" color=accent w=165
         text "Your tool and its skills, or building" grow=1

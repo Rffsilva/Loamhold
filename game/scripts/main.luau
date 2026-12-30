@@ -26,10 +26,7 @@ local spells = require("spells")
 local shaman = require("shaman")
 local suits = require("suits")
 local nodes = require("nodes")
-local fields = require("fields")
-local places = require("places")
-local dungeon = require("dungeon")
-local warbands = require("warbands")
+local wilds = { fields = require("fields"), places = require("places"), dungeon = require("dungeon"), warbands = require("warbands") } -- (one name for four: 200 is the limit)
 local town = require("town")
 local roads = require("roads")
 local tasks = require("tasks")
@@ -39,6 +36,7 @@ local events = require("events")
 local wonders = require("wonders")
 local trains = require("trains")
 local horses = require("horses")
+local pets = require("pets")
 local bosses = require("bosses")
 local arena = require("arena")
 local gear = require("gear")
@@ -47,6 +45,7 @@ local city = require("city")
 local zombies = require("zombies")
 local saves = require("saves")
 local lands = require("lands")
+local volcano = require("volcano")
 local worlds = require("worlds")
 local steps = require("steps")
 local heroes = require("heroes")
@@ -60,9 +59,11 @@ local guide = require("guide")
 local foes = require("foes")
 local shade = require("shade")
 local void = require("void")
+local horde = require("horde")
 local tales = require("tales")
 local map = require("map")
 local crafting = require("crafting")
+local explorer = require("explorer")
 local I, B = items.I, items.B
 
 game.set_digging(false) -- the engine's fine-voxel digging is replaced by blocks
@@ -81,7 +82,7 @@ local SLOTS = 41
 local BOOK = 60 -- recipes there is room for beside the bag; the stations show all
 crafting.slots(BAG, WORN, SLOTS)
 -- Tab takes the tool out and puts it away, and so does G, which the screens said while Cubiq 0.18 lost every key after Tab.
-local KEYS = { primary = "MouseLeft", key0 = { "R", "0" }, own_menu = true, controls = { dev = "F3", tool = { "Tab", "G" }, suit = "F", trees = "T", class = "V", map = "M" } }
+local KEYS = { primary = "MouseLeft", key0 = { "R", "0" }, own_menu = true, controls = { dev = "F3", tool = { "Tab", "G" }, suit = "F", trees = "T", class = "V", map = "M", animals = "H" } }
 -- On a controller LB takes the tool out, RB the thing on the bar, RS and Back are the suit's F and R.
 if game.set_pad then -- (engine 0.17 and newer)
     game.set_pad({ scroll_up = false, controls = { tool = "LB", suit = "RS" }, key0 = "Back" })
@@ -145,6 +146,11 @@ local function hand_slot(p)
     end
     local it = chosen(p)
     return if it and not I[it.id].equip then st(p).sel else nil
+end
+
+-- Is a tool with skills in the hand: a class weapon, or one of the explorer's?
+local function skilled(p)
+    return spells.class_of(p) ~= nil or explorer.tool_of(p) ~= nil
 end
 
 -- What is in the hand, for the left button.
@@ -224,6 +230,7 @@ local function show_hand(p)
     local id = if it then it.id else ""
     local load = tasks.carried(p) -- goods for a workplace fill both arms
     spells.wield(p, id)
+    explorer.wield(p, if load then nil else id)
     local shape = combat.shape(p)
     local paws = shape and shape.arm or nil
     local arm = paws or combat.of(p).arm or game.prop(p, "arm") or "arm_wayfarer"
@@ -281,7 +288,7 @@ local function refresh(p)
     for i = 1, if s.menu then BAG else 9 do
         game.ui_set(p, "s" .. i, bag.view(s.inv[i], i == s.sel and not s.menu))
     end
-    game.ui_set(p, "t1", bag.view(s.inv[TOOL], tool_out(p)) or { tip = "No tool equipped\nPut a weapon with skills here, and Tab takes it out" })
+    game.ui_set(p, "t1", bag.view(s.inv[TOOL], tool_out(p)) or { tip = "No tool equipped\nPut a weapon or an explorer's tool here, and Tab takes it out" })
     game.ui_set(p, "things", if tool_out(p) then nil else true)
     show_hand(p)
     game.ui_set(p, "armor", if s.menu ~= "bag" then (armour_cut(p) > 0 and math.round(armour_cut(p) * 100) or nil) else nil)
@@ -366,12 +373,19 @@ local function spill(stack, pos, wait, push)
     feel.glow(id, stack.id)
 end
 
--- What a player's look and click go past: themselves, their wolf, and what lies
+-- What a player's look and click go past: themselves, everyone's own animals (not with `touch`), and what lies
 -- about, so a dropped log never hides the block behind it.
-local function past(p, eye)
+local function past(p, eye, touch)
     local s, list = st(p), { p }
-    for _, id in { s.wolf or 0, s.satchel or 0 } do
-        if id ~= 0 and game.entity(id) then
+    if s.satchel and game.entity(s.satchel) then
+        table.insert(list, s.satchel)
+    end
+    local on = pets.riding(p)
+    if on then
+        table.insert(list, on)
+    end
+    if not touch then
+        for _, id in pets.all() do
             table.insert(list, id)
         end
     end
@@ -553,7 +567,7 @@ local function show_tree(p)
     local tree, t = trees.shown(p)
     if tree then
         local n = trees.points(p, tree.id)
-        game.ui_set(p, "xp", math.floor(100 * t.bar / trees.price(t.earned)))
+        game.ui_set(p, "xp", math.floor(100 * trees.full(t)))
         game.ui_set(p, "tree", tree.name .. (if n > 0 then " +" .. n else ""))
         game.ui_set(p, "tree_c", tree.color)
     end
@@ -636,11 +650,12 @@ end
 local LOOT = {
     { bread = 4, arrow = 12, coal = 8, bow = 1, iron_shovel = 1 }, { ingot = 5, lantern = 6, wool = 3, bone = 2, iron_sword = 1 },
     { starstone = 2, tonic = 2, gloom = 5, iron_plate = 1 }, { starstone = 3, ingot = 6, tonic = 3, star_boots = 1 },
+    { cinnabar = 8, fireworks = 6, starstone = 2, tonic = 2 }, { cinnabar = 6, fireworks = 4, crystal = 6, starstone = 3 }, -- the pagodas (volcano.luau)
 }
 
 -- A chest that stands in a lost place: what it holds jumps out, for each player once.
 -- (t.all: once for everybody together, as deep below.)
-local function open_hoard(p, t)
+function wilds.hoard(p, t)
     local had = "," .. (saves.data(p, "hoards") or "") .. ","
     if t.emptied or string.find(had, "," .. t.hoard .. ",", 1, true) then
         hint(p, "Empty. You have been here before.", 3)
@@ -657,7 +672,7 @@ local function open_hoard(p, t)
     saves.set_data(p, "hoards", table.concat(list, ","))
     t.emptied = t.all
     local at = middle(t.x, t.y + 1, t.z)
-    for i, l in places.LOOT[t.holds] do
+    for i, l in wilds.places.LOOT[t.holds] do
         if game.random() < l[4] then
             local a = i * 1.3
             spill(bag.new(l[1], game.random(l[2], l[3])), at, 0.6, { x = math.cos(a) * 1.6, z = math.sin(a) * 1.6 })
@@ -676,16 +691,17 @@ local function chest_of(p, t)
     end
     if t.loot and not saves.data(p, "loot" .. t.loot) then
         flag(p, "loot" .. t.loot)
-        local slots, k = {}, t.loot
+        local slots, k, lucky = {}, t.loot, explorer.lucky(p)
         for id, n in LOOT[t.loot] do
             repeat
                 k = (k * 7 + 5) % 27
             until not slots[k + 1]
-            slots[k + 1] = bag.new(id, n)
+            slots[k + 1] = bag.new(id, if lucky then math.min(2 * n, I[id].max) else n)
         end
         saves.set_data(p, chest_key(t), bag.encode(slots, 27))
         flag(p, "looted")
         trees.did(p, "explorer", "ruins", 1, 40)
+        explorer.opened(p, middle(t.x, t.y, t.z))
         kit.message(p, "Treasure!", 3)
         tales.find(p, true)
     end
@@ -719,7 +735,7 @@ game.every(0.25, function()
         local room = made and (not k[3] or (k[3].id == made and k[3].n + yield <= 64))
         local before = k.done
         if k.burn <= 0 and made and room and k[2] and items.FUEL[k[2].id] then
-            k.full = items.FUEL[k[2].id]
+            k.full = items.FUEL[k[2].id] * (1 + 0.08 * trees.rank(k.owner, "coals"))
             k.burn = k.full
             k[2].n -= 1
             if k[2].n == 0 then
@@ -733,7 +749,7 @@ game.every(0.25, function()
                 k.crackle = game.time() + 0.6 + 1.1 * game.random()
                 sound.at("kiln_fire", k.at, 0.35)
             end
-            k.done = if made and room then k.done + 0.25 else 0
+            k.done = if made and room then k.done + 0.25 * (1 + 0.06 * trees.rank(k.owner, "fires")) else 0
             if k.done >= items.SMELT_TIME then
                 k.done = 0
                 k[1].n -= 1
@@ -809,7 +825,7 @@ local function wither(p, x, y, z)
 end
 
 -- What a plant bears, for whoever picks it (who: whose world remembers it). It bears again after a while.
-local function pick_plant(who, t, p)
+function wilds.pick(who, t, p)
     local plant = items.PLANTS[B[t.name].plant]
     local at = middle(t.x, t.y, t.z)
     land.remove(nil, t.x, t.y, t.z)
@@ -857,7 +873,7 @@ local function break_block(p, x, y, z, how)
     end
     -- a crop, a lantern or a door does not hang in the air
     if b.plant and string.sub(name, -1) == "3" then
-        pick_plant(who, t, p) -- its fruit first; the plant stays
+        wilds.pick(who, t, p) -- its fruit first; the plant stays
         return
     end
     if name == "tilled" then
@@ -867,15 +883,21 @@ local function break_block(p, x, y, z, how)
         end
     end
     land.remove(who, x, y, z)
+    pets.dug(p, x, y, z)
     if how ~= "lost" then
         if b.drop then
             spill(bag.new(b.drop, 1), at)
+            if name == "log" and game.random() < 0.05 * trees.rank(p, "timber") then
+                spill(bag.new("log", 1), at)
+            elseif name == "stone" and game.random() < 0.01 * trees.rank(p, "eye") then
+                spill(bag.new("coal", 1), at)
+            end
         end
         if string.sub(name, 1, 4) == "crop" then
             local ripe = name == "crop4"
             spill(bag.new("seeds", if ripe then game.random(1, 3) else 1), at)
             if ripe then
-                spill(bag.new("wheat", game.random(1, 2)), at)
+                spill(bag.new("wheat", game.random(1, 2) + (if game.random() < 0.06 * trees.rank(p, "green") then 1 else 0)), at)
                 trees.did(p, "builder", "grown", 1, 4, at)
                 flag(p, "harvested")
             end
@@ -886,6 +908,12 @@ local function break_block(p, x, y, z, how)
         end
         if b.xp then
             trees.did(p, "crafter", "ore", 1, b.xp, at)
+            if who then
+                explorer.mined(p, x, y, z)
+            end
+            if name == "star_ore" then
+                trees.count(p, "crafter", "stars")
+            end
             if game.random() < 0.12 * trees.rank(p, "veins") then
                 spill(bag.new(b.drop, 1), at)
             end
@@ -932,7 +960,7 @@ end
 local maul_wall -- below
 local TILLED = { grass = true, dirt = true, tilled = true }
 local function mine(p, s, dt)
-    if s.menu or s.restoring or arena.on() or health.is_dead(p) or spells.class_of(p) or (held(p) and held(p).id == "bow") or not game.held(p, "primary") then
+    if s.menu or s.restoring or arena.on() or health.is_dead(p) or skilled(p) or (held(p) and held(p).id == "bow") or not game.held(p, "primary") then
         stop_mining(p)
         s.beat = 0.07
         return
@@ -955,10 +983,10 @@ local function mine(p, s, dt)
     end
     local x, y, z = cells_of(hit)
     local hoe = held(p) ~= nil and held(p).id == "hoe"
-    if fields.at(x, y + 1, z) then
+    if wilds.fields.at(x, y + 1, z) then
         if struck then
             moves.dig(p)
-            local got = fields.cut(x, y + 1, z, if hoe then 1 else 0)
+            local got = wilds.fields.cut(x, y + 1, z, if hoe then 1 else 0)
             local at = middle(x, y + 1, z)
             for _ = 1, got.wheat or 0 do
                 if game.random() < 0.4 then
@@ -1356,6 +1384,7 @@ end
 
 local open_trees, open_elements, open_map -- below
 
+packed = {} -- who has packed a llama (counted once)
 local function click_slot(p, id, right, shift)
     if overview.click(p, id) then
         return
@@ -1484,6 +1513,10 @@ local function click_slot(p, id, right, shift)
         end
         if s.chest then
             saves.set_data(p, s.chest_key, bag.encode(s.chest, 27))
+            if s.chest_key == "llama" and not packed[p] then
+                packed[p] = true
+                game.track("pet_packed", p)
+            end
         elseif s.kiln then
             save_kiln(s.kiln)
         end
@@ -1515,6 +1548,16 @@ tales.setup({
 function open_trees(p)
     trees.draw(p)
     open_menu(p, "trees")
+    sound.to(p, "bag_open", 0.3)
+end
+
+function open_animals(p)
+    if arena.on() then
+        hint(p, "No animals in the ring.", 2)
+        return
+    end
+    pets.draw(p)
+    open_menu(p, "animals")
     sound.to(p, "bag_open", 0.3)
 end
 
@@ -1556,6 +1599,8 @@ game.on("ui_click", function(p, id, screen, button, shift)
         click_market(p, id)
     elseif screen == "task" and id ~= "close" then
         tasks.click(p, id)
+    elseif screen == "animals" and id ~= "close" then
+        pets.click(p, id)
     elseif screen == "pages" and id ~= "close" then
         tales.click(p, id)
     elseif screen == "craft" and id == "grid" then
@@ -1631,6 +1676,7 @@ game.every(1, function()
         return
     elseif arena.on() then
         game.ui_set(nil, "clock", "Fighting simulator")
+        game.ui_set(nil, "threat", nil)
         for _, q in kit.players() do
             if worlds.inside(q.id) then
                 game.ui_set(q.id, "where", arena.line(q.id))
@@ -1643,14 +1689,17 @@ game.every(1, function()
         day += 1
         fade_night_things()
         void.dawn()
+        horde.dawn()
         events.dawn()
         kit.message(nil, "Dawn of day " .. day .. ".", 4)
     elseif night and not was_night and not first_clock then
-        kit.message(nil, if worlds.hard().calm then "Night falls." else "Night falls. The void may open a gate, but never near a lantern.", 5)
+        kit.message(nil, if worlds.hard().calm then "Night falls." else "Night falls. The dead walk, and the void may open a gate.", 5)
         raid.nightfall()
+        horde.nightfall()
     elseif part == "Midday" and was_part ~= "Midday" and not first_clock then
         events.midday()
     elseif part == "Dusk" and was_part ~= "Dusk" and not first_clock then
+        horde.dusk()
         raid.dusk((20 - game.time_of_day()) * DAY_MINUTES * 60 / 24)
     end
     was_part = part
@@ -1677,6 +1726,24 @@ game.every(1, function()
         if gate then
             text = (if tearing then "The air is tearing " elseif gate.rift then "Old rift " else "Void gate ") .. (heading(q.pos, gate.pos) or "right here") .. "   " .. text
         end
+        local here = horde.here(q.pos)
+        game.ui_set(q.id, "threat", if here then string.upper(string.sub(here.land, 1, 1)) .. string.sub(here.land, 2) .. ": " .. string.lower(here.word) .. (if town.lit(q.pos.x, q.pos.z) then ", safe behind lit walls" else "") else nil)
+        if here then
+            game.ui_set(q.id, "threat_n", here.threat)
+            game.ui_set(q.id, "threat_c", here.color)
+            if s and s.land ~= here.land then -- (told on the way into another land, not at its edge again and again)
+                s.land_for = if s.land_new == here.land then (s.land_for or 0) + 1 else 0
+                s.land_new = here.land
+                if s.land_for >= 3 then
+                    s.land = here.land
+                    kit.message(q.id, "The " .. here.land .. ". Threat: " .. string.lower(here.word) .. ". " .. here.about, 6)
+                end
+            end
+        end
+        local camp = horde.near(q.pos, 130)
+        if camp then
+            text = horde.NAMES[camp.size] .. " " .. (heading(q.pos, camp) or "right here") .. "   " .. text
+        end
         local oaths = hall and not saves.data(q.id, "oath") and heading(q.pos, hall.pos)
         if oaths then
             text ..= "   Hall of Oaths " .. oaths
@@ -1700,9 +1767,9 @@ game.every(1, function()
         if to_dead then
             text ..= "   " .. dead.name .. " " .. to_dead
         end
-        local here, how_many = zombies.report(q.pos)
-        if here and how_many then
-            text = here.name .. ": " .. how_many.nests .. (if how_many.nests == 1 then " nest" else " nests") .. " left, " .. how_many.near .. " dead about"
+        local city_here, how_many = zombies.report(q.pos)
+        if city_here and how_many then
+            text = city_here.name .. ": " .. how_many.nests .. (if how_many.nests == 1 then " nest" else " nests") .. " left, " .. how_many.near .. " dead about"
         end
         local mine = town.of(q.id)
         local way = mine and mine.builds[1] and heading(q.pos, town.middle_of(mine.builds[1]))
@@ -1748,11 +1815,12 @@ local VOICES = {
     gloomling = { "gloom_voice", 0.28 }, rattler = { "rattler_voice", 0.28 }, puffcap = { "puff_voice", 0.28 }, warden = { "warden_voice", 0.4 }, zombie = { "zombie_groan", 0.25 },
     void_thief = { "thief_voice", 0.3 }, void_fighter = { "void_growl", 0.3 }, void_shooter = { "shade_voice", 0.25 }, void_breaker = { "breaker_voice", 0.4 }, void_fallen = { "shade_voice", 0.3 },
     cow = { "cow", 0.28 }, pig = { "pig", 0.26 }, sheep = { "sheep_baa", 0.25 }, chicken = { "chicken_cluck", 0.25 }, wolf = { "wolf_growl", 0.18 }, horse = { "horse", 0.28 },
+    camel = { "camel", 0.28 }, llama = { "llama", 0.25 }, wildcat = { "cat_meow", 0.3 }, salamander = { "salamander", 0.25 },
 }
 -- And when they are struck.
 local CRIES = {
     gloomling = "gloom_hurt", rattler = "rattler_hurt", puffcap = "puff_voice", warden = "warden_voice", void_thief = "thief_hurt", void_fighter = "fighter_hurt", void_shooter = "thief_hurt", void_breaker = "breaker_hurt", void_fallen = "fighter_hurt",
-    cow = "cow_hurt", pig = "pig_hurt", sheep = "sheep_hurt", chicken = "chicken_hurt", wolf = "wolf_hurt", horse = "horse",
+    cow = "cow_hurt", pig = "pig_hurt", sheep = "sheep_hurt", chicken = "chicken_hurt", wolf = "wolf_hurt", horse = "horse", camel = "camel", llama = "llama", wildcat = "cat_meow", salamander = "salamander",
 }
 local cried = {} -- creature or player -> when it may cry out again
 
@@ -1828,7 +1896,7 @@ end
 
 -- The place itself, softly: drips below, birds by day, crickets by night, wind on bare ground, waves by a lake.
 -- Each is heard only by the one standing there.
-local BARE = { desert = true, mountains = true, tundra = true }
+local BARE = { desert = true, mountains = true, tundra = true, volcano = true }
 local hush = {} -- player -> when the next one may start
 
 -- A sound that goes on for one player. The engine has 32 such places in all,
@@ -1962,7 +2030,7 @@ game.every(10, function()
     end
 end)
 
-local function plant_seed(p, seed, x, y, z)
+function wilds.sow(p, seed, x, y, z)
     local plant = items.SEEDS[seed]
     if not plant.on[land.name(x, y, z)] or land.name(x, y + 1, z) ~= "air" then
         hint(p, plant.needs, 3)
@@ -2114,7 +2182,7 @@ local WORTH = { gloomling = 10, rattler = 15, puffcap = 12, warden = 150, void_t
 local function foe_down(id, p)
     p = if p and kit.is_player(p) then p else nil -- (a soldier of a town, a helper)
     local e = game.entity(id)
-    local dead = e and warbands.KINDS[string.match(e.kind, "^dead_(.+)$") or ""]
+    local dead = e and wilds.warbands.KINDS[string.match(e.kind, "^dead_(.+)$") or ""]
     if e and (dead or WORTH[e.kind]) then
         trees.fell(e.pos, if dead then dead.worth else WORTH[e.kind], p)
     end
@@ -2171,7 +2239,8 @@ local function foe_down(id, p)
     elseif e.kind == "void_gate" then
         give(p, "glowshard", 2)
     elseif e.kind == "animal" then
-        local drop = ({ cow = { raw_meat = 3, hide = 2 }, horse = { hide = 2 }, pig = { raw_meat = 2, hide = 1 }, sheep = { raw_meat = 1, wool = 2 }, chicken = { raw_meat = 1, feather = 3 }, wolf = { bone = 1 } })[e.props.species] or {}
+        local drop = ({ cow = { raw_meat = 3, hide = 2 }, horse = { hide = 2 }, pig = { raw_meat = 2, hide = 1 }, sheep = { raw_meat = 1, wool = 2 }, chicken = { raw_meat = 1, feather = 3 }, wolf = { bone = 1 },
+            camel = { raw_meat = 2, hide = 2 }, llama = { wool = 2, hide = 1 }, wildcat = { bone = 1 }, salamander = { coal = 2 } })[e.props.species] or {}
         for item, n in drop do
             give(p, item, n)
         end
@@ -2188,8 +2257,13 @@ kit.on("enemy_down", foe_down)
 kit.on("npc_down", foe_down)
 
 -- Animals
-local HERD = { "sheep", "pig", "cow", "chicken", "sheep", "pig", "cow", "wolf", "horse" }
-local FODDER = { sheep = "wheat", cow = "wheat", pig = "wheat", chicken = "seeds", wolf = "bone", horse = "wheat" }
+-- What lives in each land: its own kind (pets.luau), and something to eat everywhere.
+local HERDS = {
+    plains = { "horse", "horse", "cow", "sheep", "pig", "chicken", "cow" }, forest = { "wildcat", "wildcat", "pig", "chicken", "pig", "sheep" },
+    mountains = { "llama", "llama", "sheep", "sheep", "chicken" }, desert = { "camel", "camel", "camel", "chicken" },
+    tundra = { "wolf", "wolf", "sheep", "sheep", "cow" }, volcano = { "salamander" },
+}
+local FODDER = { sheep = "wheat", cow = "wheat", pig = "wheat", chicken = "seeds", wolf = "bone", horse = "wheat", camel = "wheat", llama = "wheat", wildcat = "raw_meat", salamander = "coal" }
 
 local function spawn_animal(species, at)
     local function near_by()
@@ -2206,7 +2280,7 @@ local function spawn_animal(species, at)
     return game.spawn({
         kind = "animal", pos = at, rig = species, script = "kit/npc",
         props = { hostile = false, attack = "none", patrol = { { at.x, at.y, at.z }, near_by(), near_by() }, wait = 5, run = true,
-            max_hp = if species == "chicken" then 10 elseif species == "cow" then 30 elseif species == "horse" then 40 else 20, points = 0, species = species },
+            max_hp = if species == "chicken" then 10 elseif species == "cow" then 30 elseif species == "horse" or species == "camel" or species == "llama" then 40 else 20, points = 0, species = species },
     })
 end
 
@@ -2215,24 +2289,21 @@ game.every(6, function()
         if worlds.inside(q.id) and not arena.on() and not under_ground(q.pos) and not city.at(q.pos.x, q.pos.z, 30) and #game.near(q.pos, 60, "animal") < 8 and #game.entities("animal") < 24 then
             local at = spot_near(q.pos, false, 18, 45)
             if at then
-                spawn_animal(HERD[game.random(#HERD)], at)
+                local herd = HERDS[game.biome(at.x, at.z) or ""] or HERDS.plains
+                spawn_animal(herd[game.random(#herd)], at)
             end
         end
     end
 end)
 
-local function call_wolf(p)
-    local e = game.entity(p)
-    if e and saves.data(p, "wolf") and not (st(p).wolf and game.entity(st(p).wolf)) then
-        local at = spot_near(e.pos, false, 2, 4) or e.pos
-        st(p).wolf = game.spawn({ kind = "companion", name = "Your wolf", pos = at, rig = "wolf", script = "companion", props = { owner = p } })
-    end
-end
-
 local function feed(p, id)
     local e = game.entity(id)
     if not e or e.kind ~= "animal" then
         return false
+    elseif not game.prop(id, "led") and pets.feed(p, id, e, chosen(p) and chosen(p).id, function()
+        use_up(p)
+    end) then
+        return true
     end
     local food = FODDER[e.props.species]
     if game.prop(id, "led") then
@@ -2250,19 +2321,6 @@ local function feed(p, id)
     use_up(p)
     moves.swing(p, "use")
     sound.at("eat", e.pos, 0.4)
-    if e.props.species == "wolf" then
-        sound.at("wolf_happy", e.pos, 0.35)
-        if game.random() < 0.5 then
-            require("flair").effect("heal_aura", e.pos)
-            game.remove(id)
-            flag(p, "wolf")
-            call_wolf(p)
-            kit.message(p, "The wolf is yours. It fights beside you.", 4)
-        else
-            hint(p, "It sniffs your hand. Try another bone.", 3)
-        end
-        return true
-    end
     if e.props.species == "horse" then
         require("flair").effect("heal_aura", e.pos)
         sound.at("horse", e.pos, 0.4)
@@ -2281,10 +2339,13 @@ local function feed(p, id)
     for _, other in game.near(e.pos, 10, "animal") do
         local o = game.entity(other)
         if other ~= id and o and o.props.fed and o.props.species == e.props.species then
-            local young = spawn_animal(e.props.species, { x = (e.pos.x + o.pos.x) / 2, y = e.pos.y + 0.2, z = (e.pos.z + o.pos.z) / 2 })
-            game.set_prop(young, "fed", true)
-            hint(p, "A new " .. e.props.species .. " joins the herd.", 3)
-            trees.did(p, "builder", "bred", 1, 10, e.pos)
+            local twins = game.random() < 0.06 * trees.rank(p, "herd")
+            for k = 0, if twins then 1 else 0 do
+                local young = spawn_animal(e.props.species, { x = (e.pos.x + o.pos.x) / 2 + k * 0.6, y = e.pos.y + 0.2, z = (e.pos.z + o.pos.z) / 2 })
+                game.set_prop(young, "fed", true)
+            end
+            hint(p, if twins then "Twins! Two more join the herd." else "A new " .. e.props.species .. " joins the herd.", 3)
+            trees.did(p, "builder", "bred", if twins then 2 else 1, 10, e.pos)
             break
         end
     end
@@ -2317,7 +2378,7 @@ do
                 end
             end
         end
-        return not city.at(at.x, at.z, 15) and not town.building_at(at.x, at.z)
+        return not city.at(at.x, at.z, 15) and not town.building_at(at.x, at.z) and not town.lit(at.x, at.z)
     end
     void.setup({
         playing = function(p)
@@ -2340,7 +2401,7 @@ do
         end,
         deep = function(q)
             local top = ground_at(q.pos.x, q.pos.z)
-            return top ~= nil and top - q.pos.y > 8 and not dungeon.at(q.pos) and not worlds.hard().calm and not city.at(q.pos.x, q.pos.z, 12)
+            return top ~= nil and top - q.pos.y > 8 and not wilds.dungeon.at(q.pos) and not worlds.hard().calm and not city.at(q.pos.x, q.pos.z, 12)
         end,
         -- On a cave's floor, round a corner if there is one: from a place near them on to another.
         cave_spot = function(pos)
@@ -2383,6 +2444,9 @@ do
             local mark = string.format("%d %d %d", math.floor(pos.x), math.floor(pos.y), math.floor(pos.z))
             for _, q in kit.players() do
                 if worlds.inside(q.id) then
+                    if kit.dist(q.pos, pos) < 40 then
+                        trees.count(q.id, "fighter", "rifts")
+                    end
                     local list = string.split(saves.data(q.id, "rifts") or "", ";")
                     if list[1] == "" then
                         list = {}
@@ -2524,7 +2588,7 @@ local function build_ruin(i, at)
     end
     local chest = land.set(nil, "chest", x + 4, y, z + 2, 2)
     chest.loot = i
-    table.insert(ruins, { key = "loot" .. i, pos = { x = x + 5, y = y, z = z + 5 } })
+    table.insert(ruins, { key = "loot" .. i, pos = { x = x + 5, y = y, z = z + 5 }, chest = middle(x + 4, y, z + 2) })
 end
 
 
@@ -2624,7 +2688,9 @@ function build_world(at)
     end
     local mine = build_turn
     local sx, sz = at.start[1], at.start[2]
-    local pieces = {}
+    local pieces = { function(breathe)
+        lands.fill(at, ground_at, breathe)
+    end }
     for i, spot in RUIN_SPOTS do
         table.insert(pieces, function(breathe)
             local place = at.found["ruin" .. i]
@@ -2650,9 +2716,12 @@ function build_world(at)
         bosses.place(at, breathe)
     end)
     table.insert(pieces, function()
-        nodes.on, places.on, fields.on, dungeon.on = true, true, true, true
+        nodes.on, wilds.places.on, wilds.fields.on, wilds.dungeon.on = true, true, true, true
         city.place(at, ground_at)
     end)
+    for _, piece in volcano.places(at) do
+        table.insert(pieces, piece)
+    end
     steps.run(function()
         return build_turn == mine -- (else the world was closed meanwhile)
     end, pieces, steps.QUICK)
@@ -2725,6 +2794,7 @@ game.every(0.5, function()
         if trial.wave == 3 then
             trial = nil
             trees.did(p, "fighter", "foes", 0, 60)
+            trees.count(p, "fighter", "trial")
             give(p, "glowshard", 4)
             give(p, "tonic", 1)
             flag(p, "trial_won")
@@ -2747,7 +2817,7 @@ function use_hall(p, id)
     local e = game.entity(id)
     if not e then
         return false
-    elseif arena.use(p, id) or dungeon.use(p, id) then
+    elseif arena.use(p, id) or wilds.dungeon.use(p, id) then
         return true
     end
     if e.kind == "war_table" then
@@ -2764,6 +2834,9 @@ function use_hall(p, id)
         return true
     elseif e.kind == "altar" then
         bosses.summon(p, e.props.boss)
+        return true
+    elseif e.kind == "wukong" then
+        volcano.talk(p)
         return true
     elseif e.kind == "bell" then
         if trial then
@@ -2798,14 +2871,14 @@ end
 game.every(0.3, function()
     for _, q in kit.players() do
         local s = st(q.id)
-        local deep = dungeon.at(q.pos)
+        local deep = wilds.dungeon.at(q.pos)
         if not s.menu and (deep or hall and kit.dist(q.pos, hall.pos) < 14) then
             local aim, eye = aiming.of(q.id)
             local hit = aim and game.hit_scan(eye, aim, REACH, past(q.id, eye))
             local e = hit and hit.id and game.entity(hit.id)
             if e and e.kind == "relic" then
-                if s.looking ~= hit.id and dungeon.about(hit.id) then
-                    hint(q.id, dungeon.about(hit.id) .. ".", 5)
+                if s.looking ~= hit.id and wilds.dungeon.about(hit.id) then
+                    hint(q.id, wilds.dungeon.about(hit.id) .. ".", 5)
                 end
                 s.looking = hit.id
             elseif e and (e.kind == "oath" or e.kind == "bell") then
@@ -2971,7 +3044,7 @@ local function use_thing(p, t)
         open_menu(p, "kiln")
     elseif t.name == "chest" and t.hoard then
         sound.at("chest_open", at, 0.35)
-        open_hoard(p, t)
+        wilds.hoard(p, t)
     elseif t.name == "chest" then
         s.chest, s.chest_key = chest_of(p, t), chest_key(t)
         sound.at("chest_open", at, 0.35)
@@ -2987,7 +3060,7 @@ local function use_thing(p, t)
     elseif t.name == "house_map" then
         map.open_house(p, t.x, t.y, t.z)
     elseif B[t.name].plant then
-        pick_plant(p, t, p)
+        wilds.pick(p, t, p)
     elseif t.name == "keg" then
         hint(p, "Run!", 2)
         light_keg(p, t)
@@ -3016,11 +3089,23 @@ local function strike(p, hit)
             combat.throw(id, game.entity(p).pos, 7, 4)
         end
     end
+    if it and it.id == "palm_fan" then -- a gust: whatever stands before it flies off
+        s.next_hit = game.time() + 0.55
+        local from = game.entity(p).pos
+        game.effect("jade_burst", hit.point)
+        sound.at("whoosh", hit.point, 0.35)
+        for _, id in combat.cone({ x = from.x, y = from.y + 1, z = from.z }, aiming.of(p) or { x = 1, y = 0, z = 0 }, 5, 0.6) do
+            if id ~= hit.id then
+                game.damage(id, 16 * combat.power(p), p)
+            end
+            combat.throw(id, from, 11, 5)
+        end
+    end
     s.back = not s.back
     moves.act(p, if not (d and d.tool) then "thrust" elseif s.back then "slash" else "slash_back")
     game.effect("hit", hit.point)
     feel.landed(p, hit.point, it and it.id == "maul" or d and d.tool == "sword")
-    if e.kind ~= "zombie" and e.kind ~= "warden" and e.kind ~= "boss" and combat.FOES[e.kind] and e.kind ~= "dummy" and not combat.FIXED[e.kind] and not (it and it.id == "maul") and not game.prop(e.id, "raid") then
+    if e.kind ~= "zombie" and e.kind ~= "warden" and e.kind ~= "boss" and combat.FOES[e.kind] and e.kind ~= "dummy" and not combat.FIXED[e.kind] and not (it and (it.id == "maul" or it.id == "palm_fan")) and not game.prop(e.id, "raid") then
         combat.throw(hit.id, game.entity(p).pos, 3, 3.2) -- knocked back a step
     end
     sound.at(if d and d.tool == "sword" then "sword_hit" else "tool_hit", hit.point, 0.4)
@@ -3061,10 +3146,52 @@ local function throw_charge(p, aim, eye)
         sound.at("throw", eye, 0.35)
     end
 end
+
+-- A firework climbs where one looks and opens in three colours. The dead of a city go to see what it was.
+local rockets = {} -- rocket -> what opens it
+local function light_firework(p, aim, eye)
+    local from = { x = eye.x + aim.x * 0.6, y = eye.y + aim.y * 0.6, z = eye.z + aim.z * 0.6 }
+    local dir = combat.unit(aim.x, math.max(aim.y, 0.15) + 0.35, aim.z)
+    local id = game.shoot({ from = from, dir = dir, speed = 24, gravity = 0, life = 1.6, owner = p, radius = 0.1, model = "p_rocket", effect = "sparks", sound = "" })
+    if not id then
+        return
+    end
+    sound.at("fire_cast", eye, 0.3)
+    local left = game.time()
+    rockets[id] = function()
+        rockets[id] = nil
+        local far = 24 * (game.time() - left)
+        local at = { x = from.x + dir.x * far, y = from.y + dir.y * far, z = from.z + dir.z * far }
+        if game.entity(id) then
+            game.remove(id)
+        end
+        local flair = require("flair")
+        for k, name in ({ { "fire_burst", "holy_burst", "jade_burst" }, { "blood_burst", "holy_burst", "storm_burst" }, { "arcane_burst", "fire_burst", "holy_burst" } })[game.random(1, 3)] do
+            local a = k * math.pi * 2 / 3
+            flair.effect(name, { x = at.x + math.cos(a) * 1.4, y = at.y + (k - 2), z = at.z + math.sin(a) * 1.4 })
+        end
+        game.effect("stars", at)
+        game.light(at, 22, { color = "#ffd08a", strength = 10, seconds = 0.8, to_radius = 6 })
+        sound.at("boom", at, 0.3)
+        local c = city.at(at.x, at.z, 20)
+        if c and c.ready then
+            city.on_noise(c, at, 80)
+        end
+    end
+    game.after(1.3, function()
+        if rockets[id] then
+            rockets[id]()
+        end
+    end)
+end
 game.on("projectile_hit", function(hit)
     if arrows[hit.id] then
         arrows[hit.id] = nil
         sound.at("arrow_hit", hit.pos, 0.8)
+        return
+    end
+    if rockets[hit.id] then
+        rockets[hit.id]()
         return
     end
     local p = charges[hit.id]
@@ -3102,7 +3229,7 @@ game.on("projectile_hit", function(hit)
 end)
 
 -- Roman concrete, on what a town built.
-local function pour_concrete(p, at)
+function wilds.pour(p, at)
     local need, why = town.firm(at.x, at.z, count(p, "concrete"))
     if not need then
         hint(p, why, 3)
@@ -3123,6 +3250,14 @@ local function use(p, aim, eye, again)
     if chosen(p) and chosen(p).id == "breach_charge" then
         if not again then
             throw_charge(p, aim, eye)
+            use_up(p)
+            moves.swing(p, "cast")
+        end
+        return
+    end
+    if chosen(p) and chosen(p).id == "fireworks" then
+        if not again then
+            light_firework(p, aim, eye)
             use_up(p)
             moves.swing(p, "cast")
         end
@@ -3169,7 +3304,7 @@ local function use(p, aim, eye, again)
         end
     elseif it.id == "concrete" and hit and town.building_at(hit.point.x, hit.point.z) or it.id == "concrete" and hit and roads.at(math.floor(hit.point.x), math.floor(hit.point.z)) then
         if not again then
-            pour_concrete(p, hit.point)
+            wilds.pour(p, hit.point)
         end
     elseif B[it.id] then
         if hit then
@@ -3206,7 +3341,7 @@ local function use(p, aim, eye, again)
     elseif it.id == "seeds" and hit then
         plant(p, x, y, z)
     elseif items.SEEDS[it.id] and hit then
-        plant_seed(p, it.id, x, y, z)
+        wilds.sow(p, it.id, x, y, z)
     elseif d.food and d.food > 0 and s.food > 96 and not d.keeps then
         hint(p, "You are full.", 2)
     end
@@ -3311,7 +3446,7 @@ local function behind(p, s)
     s.look = (s.look or 0) + 1
     if s.look % 3 == 0 then
         local hit
-        if not s.menu and not s.restoring and not health.is_dead(p) and not spells.class_of(p) then
+        if not s.menu and not s.restoring and not health.is_dead(p) and not skilled(p) then
             local dir, eye = game.aim(p)
             local skip = dir and past(p, eye)
             dir = aiming.fix(p, dir, eye, skip)
@@ -3403,11 +3538,15 @@ end
 
 game.on("control", function(p, name, down)
     local s = state[p]
-    if down and s and ((name == "trees" and s.menu == "trees") or (name == "class" and s.menu == "shaman") or (name == "map" and s.menu == "map")) then
+    if down and s and ((name == "trees" and s.menu == "trees") or (name == "class" and s.menu == "shaman") or (name == "map" and s.menu == "map") or (name == "animals" and s.menu == "animals")) then
         close_menu(p)
         return
     elseif not down or not s or s.menu or s.restoring or title.is_open(p) or dev.is_open(p) or health.is_dead(p) then
         return
+    elseif name == "animals" then
+        open_animals(p)
+    elseif name == "suit" and pets.riding(p) then
+        hint(p, "Get off first: E.", 2)
     elseif name == "suit" then
         if suits.of(p) then
             suits.down(p)
@@ -3422,7 +3561,7 @@ game.on("control", function(p, name, down)
             changed_tool(p)
         else
             s.out = nil
-            hint(p, "No tool equipped: press E and put a weapon with skills beside your armour.", 3)
+            hint(p, "No tool equipped: press E and put a weapon or an explorer's tool beside your armour.", 3)
         end
     elseif name == "trees" then
         open_trees(p)
@@ -3468,14 +3607,20 @@ game.on("action", function(p, which, aim, eye)
         return
     end
     if not s.menu then
-        aim, eye = aiming.fix(p, aim, eye, past(p, eye))
+        aim, eye = aiming.fix(p, aim, eye, past(p, eye, which == "interact"))
     end
     if which == "interact" or which == "inventory" then
         if s.menu then
             close_menu(p)
             return
         end
-        local hit = which == "interact" and game.hit_scan(eye, aim, REACH, past(p, eye))
+        if which == "interact" and pets.off(p) then
+            return
+        end
+        local hit = which == "interact" and game.hit_scan(eye, aim, REACH, past(p, eye, true))
+        if hit and hit.id and pets.use(p, hit.id) then
+            return
+        end
         local at = hit and hit.id and game.entity(hit.id)
         if at and at.kind == "war_table" then
             open_table(p, at.pos)
@@ -3535,7 +3680,10 @@ game.on("action", function(p, which, aim, eye)
                 guide.did(p, "oath_skills")
             end
         end
-    elseif class and (key or which == "scroll_up" or which == "scroll_down") then
+    elseif skilled(p) and (key or which == "scroll_up" or which == "scroll_down") then
+        if key and not class then
+            explorer.use(p, tonumber(key), aim, eye)
+        end
         return -- the bar is skills
     elseif key then
         local i = tonumber(key)
@@ -3560,6 +3708,8 @@ game.on("action", function(p, which, aim, eye)
         end
     elseif which == "primary" and class then
         spells.strike(p, aim, eye)
+    elseif which == "primary" and skilled(p) then
+        explorer.click(p, aim, eye)
     elseif which == "primary" and held(p) and held(p).id == "bow" then
         if count(p, "arrow") < 1 then
             hint(p, "No arrows: a stone, a stick and a feather make four.", 3)
@@ -3823,7 +3973,7 @@ kit.on("death", function(id)
         end
         return
     end
-    local lies = dungeon.grave(e.pos) or e.pos -- when the deep falls in: up on the land
+    local lies = wilds.dungeon.grave(e.pos) or e.pos -- when the deep falls in: up on the land
     keep_place(id, lies)
     local risen = leave_behind(id, lies, text, false)
     refresh(id)
@@ -3946,6 +4096,47 @@ trees.setup({
         sound.to(p, "level_up_chime", 0.35)
         kit.message(p, tree.name .. ": a point to spend (T)", 3)
     end,
+    later = function(p, text) -- (when nothing else is being read)
+        tip_later(p, 8, function()
+            if state[p] and worlds.inside(p) then
+                hint(p, text, 8)
+            end
+        end)
+    end,
+    -- An achievement: a big moment for whoever did it, and friends hear of it. It has a place of its own on
+    -- the screen, since it comes together with other messages; several wait for each other.
+    feat = function(p, name, points, tree)
+        local function show(q, first, second, mine)
+            local s = st(q)
+            local wait = math.max(0, (s.feat_till or 0) - game.time())
+            s.feat_till = game.time() + wait + 5
+            game.after(wait + 0.5, function()
+                if not state[q] or not worlds.inside(q) then
+                    return
+                end
+                game.ui_set(q, "feat", first)
+                game.ui_set(q, "feat2", second)
+                game.ui_set(q, "feat_c", tree.color)
+                local e = mine and game.entity(q)
+                if e then
+                    game.effect("level_up", e.pos)
+                    sound.to(q, "jingle_win", 0.3)
+                end
+                game.after(4.4, function()
+                    if state[q] then
+                        game.ui_set(q, "feat", nil)
+                    end
+                end)
+            end)
+        end
+        local way = string.lower(tree.name)
+        show(p, "Achievement: " .. name, "+" .. points .. (if points == 1 then " point" else " points") .. " for the " .. way .. " (T)", true)
+        for _, q in game.players() do
+            if q ~= p and state[q] and worlds.inside(q) then
+                show(q, kit.name(p) .. ": " .. name, "An achievement as " .. (if string.find(way, "^[aeiou]") then "an " else "a ") .. way, false)
+            end
+        end
+    end,
     changed = function(p)
         show_body(p)
         show_tree(p)
@@ -3998,10 +4189,16 @@ map.setup({
                 add(lair.pos, "crown", "#FF9A7A", d.name)
             end
         end
+        for _, t in volcano.pagodas do
+            add(t.pos, "columns", "#E0604A", "Pagoda")
+        end
         for _, c in city.LIST do
             if c.ready then
                 add({ x = c.at[1], z = c.at[2] }, "skull", "#C9D8B0", c.name)
             end
+        end
+        for _, c in horde.camps do
+            add(c, "campfire", "#A6E36A", horde.NAMES[c.size])
         end
         for _, t in town.towns do
             if t.builds[1] then
@@ -4009,6 +4206,10 @@ map.setup({
             end
         end
         return list
+    end,
+    sight = explorer.sight,
+    day = function()
+        return day
     end,
     fallen = function(p)
         local s = st(p)
@@ -4030,6 +4231,8 @@ game.every(1, function()
             show_tree(q.id)
             if s.menu ~= "town" and not arena.on() then
                 trees.see(q.id, q.pos, w.at.start)
+                trees.reach(q.id, "explorer", "map", map.squares(q.id))
+                trees.reach(q.id, "explorer", "pages", tales.count(q.id))
                 for _, d in bosses.LIST do
                     local lair = bosses.lair(d.id)
                     if lair and kit.dist(q.pos, lair.pos) < 30 and trees.found(q.id, "lairs", d.id, 20) then
@@ -4140,8 +4343,9 @@ function at_start(x, z)
     local w = worlds.current()
     return w ~= nil and math.abs(x - w.at.start[1]) + math.abs(z - w.at.start[2]) < 6
 end
-local function unused(x, z)
-    if bosses.near_lair(x, z, 0) or city.at(x, z, 11) then
+do
+local function unused(x, z) -- does nothing of ours stand here?
+    if bosses.near_lair(x, z, 0) or city.at(x, z, 11) or volcano.near_pagoda(x, z, 14) then
         return false
     end
     if town.building_at(x, z) or at_start(x, z) then
@@ -4158,11 +4362,11 @@ local function unused(x, z)
     return true
 end
 local function wild(x, z)
-    return unused(x, z) and not places.covers(x, z)
+    return unused(x, z) and not wilds.places.covers(x, z)
 end
 nodes.setup(wild)
-fields.setup(wild)
-places.setup({
+wilds.fields.setup(wild)
+wilds.places.setup({
     ground = ground_at, free = unused,
     day = function()
         return day
@@ -4177,9 +4381,9 @@ places.setup({
     end,
 })
 land.fleeting = function(x, y, z)
-    return dungeon.at({ x = x, y = y, z = z }) ~= nil or places.of_doors(x, z)
+    return wilds.dungeon.at({ x = x, y = y, z = z }) ~= nil or wilds.places.of_doors(x, z)
 end
-dungeon.setup({
+wilds.dungeon.setup({
     ground = ground_at, free = unused, hint = hint,
     day = function()
         return day
@@ -4227,12 +4431,47 @@ dungeon.setup({
         end
     end,
 })
-warbands.setup({
+wilds.warbands.setup({
     playing = function(q)
         return worlds.inside(q.id) and not title.is_open(q.id) and not game.hidden(q.id)
     end,
     hint = hint,
 })
+volcano.setup({
+    ground = ground_at, taken = on_site, give = give,
+    note = function(p, text, seconds)
+        hint(p, text, seconds or 4)
+    end,
+    free = function(x, z) -- (no lava where players start)
+        local w = worlds.current()
+        return w ~= nil and math.abs(x - w.at.start[1]) + math.abs(z - w.at.start[2]) > 20 and wild(x, z)
+    end,
+    playing = function(p)
+        local s = state[p]
+        return s ~= nil and worlds.inside(p) and not s.restoring and not title.is_open(p) and s.menu ~= "town" and not arena.on()
+    end,
+    cool = function(p) -- lava does not burn them
+        local suit, it = suits.of(p), held(p)
+        return suit ~= nil and suit.id == "emberpaw" or it ~= nil and it.id == "palm_fan"
+    end,
+})
+end
+-- What one of the dead leaves behind.
+local function dead_fell(p, kind, pos, n)
+    trees.fell(pos, n, p)
+    local at = { x = pos.x, y = pos.y + 0.5, z = pos.z }
+    local r = game.random()
+    if kind == "brute" then
+        spill(bag.new("raw_iron", game.random(2, 4)), at)
+        spill(bag.new("gold", 2), at)
+    elseif r < 0.12 then
+        spill(bag.new("gold", 1), at)
+    elseif r < 0.24 then
+        spill(bag.new("gloom", 1), at)
+    elseif r < 0.3 then
+        spill(bag.new("coal", 2), at)
+    end
+end
 zombies.setup({
     note = function(p, text, seconds)
         hint(p, text, seconds)
@@ -4242,21 +4481,7 @@ zombies.setup({
         land.remove(nil, x, y, z)
         sound.at("rock_break", { x = x + 0.5, y = y + 0.5, z = z + 0.5 }, 0.2)
     end,
-    fell = function(p, kind, pos, n)
-        trees.fell(pos, n, p)
-        local at = { x = pos.x, y = pos.y + 0.5, z = pos.z }
-        local r = game.random()
-        if kind == "brute" then
-            spill(bag.new("raw_iron", game.random(2, 4)), at)
-            spill(bag.new("gold", 2), at)
-        elseif r < 0.12 then
-            spill(bag.new("gold", 1), at)
-        elseif r < 0.24 then
-            spill(bag.new("gloom", 1), at)
-        elseif r < 0.3 then
-            spill(bag.new("coal", 2), at)
-        end
-    end,
+    fell = dead_fell,
     freed = function(p, c)
         local key = "city_" .. c.id
         guide.did(p, "oath_city")
@@ -4277,7 +4502,97 @@ zombies.setup({
         game.track("city_free", p)
     end,
 })
-land.on_cell = city.changed_cell
+land.on_cell = function(x, y, z, solid, p)
+    if solid then
+        explorer.laid(x, y, z)
+    else
+        explorer.dug(p, x, y, z)
+    end
+    city.changed_cell(x, y, z, solid, p)
+end
+
+-- The explorer's tools.
+spells.other = explorer.show
+explorer.setup({
+    hint = hint, ground = ground_at,
+    day = function()
+        return day
+    end,
+    spill = function(id, n, pos)
+        spill(bag.new(id, n), pos, 0.8)
+    end,
+    open_map = open_map,
+    busy = function(p)
+        local s = state[p]
+        return s == nil or s.menu ~= nil or s.restoring == true or not worlds.inside(p) or arena.on() or health.is_dead(p)
+    end,
+    avoid = function(x, z)
+        if bosses.near_lair(x, z, 6) or city.at(x, z, 12) or town.building_at(x, z) then
+            return true
+        end
+        for _, o in { hall and hall.pos or false, table.unpack(ruins) } do
+            local at = o and (o.pos or o)
+            if at and math.abs(x - at.x) < 16 and math.abs(z - at.z) < 16 then
+                return true
+            end
+        end
+        return false
+    end,
+    chests = function(p)
+        local list = {}
+        for _, r in ruins do
+            if not saves.data(p, r.key) then
+                table.insert(list, { key = r.key, pos = r.chest, name = "A chest" })
+            end
+        end
+        return list
+    end,
+})
+horde.setup({
+    day_seconds = DAY_MINUTES * 60,
+    playing = function(p)
+        local s = state[p]
+        return s ~= nil and worlds.inside(p) and not s.restoring and s.menu ~= "title" and not title.is_open(p)
+    end,
+    start = function()
+        local w = worlds.current()
+        return w and { x = w.at.start[1], z = w.at.start[2] }
+    end,
+    -- Nothing else stands or is meant to stand there, and nobody lives there.
+    free = function(x, z)
+        if bosses.near_lair(x, z, 14) or city.at(x, z, 24) or volcano.near_pagoda(x, z, 20) or (hall and math.abs(x - hall.pos.x) < 30 and math.abs(z - hall.pos.z) < 30) then
+            return false
+        end
+        for _, ruin in ruins do
+            if math.abs(x - ruin.pos.x) < 20 and math.abs(z - ruin.pos.z) < 20 then
+                return false
+            end
+        end
+        for _, q in kit.players() do
+            local home = worlds.inside(q.id) and home_of(q.id)
+            if home and math.abs(x - home.x) < 60 and math.abs(z - home.z) < 60 then
+                return false
+            end
+        end
+        return true
+    end,
+    fell = dead_fell,
+    cleared = function(c, by, word)
+        local at = { x = c.x, y = c.y + 0.6, z = c.z }
+        spill(bag.new("gold", 2 + 2 * c.size), at)
+        spill(bag.new("raw_iron", 1 + c.size), at)
+        if c.size >= 4 then
+            spill(bag.new("starstone", c.size - 3), at)
+        end
+        for _, q in kit.players() do
+            if state[q.id] and (q.id == by or kit.dist(q.pos, c) < 40) then
+                trees.did(q.id, "fighter", "foes", 0, 40 * c.size, at)
+                kit.message(q.id, "The " .. string.lower(horde.NAMES[c.size]) .. " is no more. Threat in the " .. c.land .. ": " .. string.lower(word), 6)
+                sound.to(q.id, "jingle_win", 0.4)
+            end
+        end
+    end,
+})
 horses.setup({
     note = function(p, text, seconds)
         hint(p, text .. ".", seconds)
@@ -4286,6 +4601,49 @@ horses.setup({
         trees.did(p, "builder", "bred", 1, 10, pos)
     end,
 })
+pets.setup({
+    hint = hint, under = under_ground, ground = ground_at,
+    packs = function(p)
+        local s = st(p)
+        s.chest, s.chest_key = bag.decode(saves.data(p, "llama")), "llama"
+        open_menu(p, "chest")
+    end,
+    spot = function(pos, least, most)
+        return spot_near(pos, false, least, most)
+    end,
+    spill = function(id, n, pos)
+        spill(bag.new(id, n), pos)
+    end,
+    ruins = function(p)
+        local out = {}
+        for _, r in ruins do
+            if not saves.data(p, r.key) then
+                table.insert(out, r)
+            end
+        end
+        return out
+    end,
+    did = function(p, pos)
+        trees.did(p, "explorer", "won", 1, 25, pos)
+    end,
+    found = function(p, pos)
+        trees.did(p, "explorer", "caches", 1, 12, pos)
+    end,
+    busy = function(p)
+        return state[p] == nil or state[p].menu ~= nil or state[p].restoring or health.is_dead(p) or title.is_open(p)
+    end,
+    fighting = function(p)
+        return bosses.fighting(p) or arena.on()
+    end,
+    avoid = function(pos)
+        return city.at(pos.x, pos.z, 6) ~= nil and city.at(pos.x, pos.z, 6) ~= false or town.building_at(pos.x, pos.z) ~= nil or kit.dist(pos, ruins[1] and ruins[1].pos or { x = 1e5, y = 0, z = 0 }) < 14
+    end,
+})
+local let_go = suits.let_go
+suits.let_go = function(p) -- (who goes far away by magic leaves the horse behind)
+    pets.off(p)
+    let_go(p)
+end
 trains.setup({
     note = function(p, text, seconds)
         hint(p, text .. ".", seconds)
@@ -4541,15 +4899,21 @@ function enter_world(p, hero, first)
     local function folk(breathe)
         town.wake(p, breathe)
     end
+    local function dead()
+        if first then
+            horde.enter(worlds.key(), worlds.hard().calm, saves.data(p, "horde"))
+        end
+    end
     local function charts(breathe)
         map.enter(p, breathe)
+        explorer.enter(p)
     end
     local function company()
         local sat = vec_of(saves.data(p, "satchel_at"))
         if sat and saves.data(p, "satchel") then
             leave_behind(p, sat, saves.data(p, "satchel"), true)
         end
-        call_wolf(p)
+        pets.enter(p)
     end
     local function dress()
         local suit = saves.data(p, "suit")
@@ -4594,7 +4958,7 @@ function enter_world(p, hero, first)
     end
     steps.run(function()
         return state[p] == s -- (else they are gone again)
-    end, { ready, stand, kit_in_bag, land_there, towns_lined, towns_there, blocks_there, charts, find_room, finish, folk, company, dress })
+    end, { ready, stand, kit_in_bag, land_there, towns_lined, towns_there, blocks_there, charts, find_room, finish, folk, dead, company, dress })
 end
 
 function save(p)
@@ -4626,6 +4990,10 @@ function save(p)
     saves.set_data(p, "day", day)
     saves.set_data(p, "hour", math.floor((game.time_of_day() or 7) * 100) / 100)
     town.save(p)
+    local camps = horde.text()
+    if camps then
+        saves.set_data(p, "horde", camps)
+    end
     saves.keep_log(p)
     if e and not health.is_dead(p) then
         local at = overview.from(p) or e.pos
@@ -4651,6 +5019,7 @@ end)
 -- Out of the world: to the main menu, or out of the game.
 function leave_world(p)
     local s = state[p]
+    pets.leave(p)
     if game.entity(p) then
         if health.is_dead(p) then
             health.respawn(p)
@@ -4673,10 +5042,8 @@ function leave_world(p)
         if s.shade then
             shade.drop(s.shade)
         end
-        for _, id in { s.satchel or 0, s.wolf or 0 } do
-            if id ~= 0 and game.entity(id) then
-                game.remove(id)
-            end
+        if s.satchel and game.entity(s.satchel) then
+            game.remove(s.satchel)
         end
     end
     for key, k in kilns do
@@ -4686,6 +5053,7 @@ function leave_world(p)
     end
     state[p] = nil
     map.leave(p)
+    explorer.forget(p)
     trees.forget(p)
     overview.forget(p)
     town.leave(p)
@@ -4697,6 +5065,7 @@ end
 
 game.on("leave", function(p)
     worlds.leave(p)
+    pets.leave(p)
     state[p] = nil
     title.close(p)
 end)
@@ -4710,15 +5079,18 @@ function clear_world()
         game.set_time_of_day(server_hour, 0)
     end
     nodes.on = false
-    fields.clear()
-    places.clear()
-    dungeon.clear()
-    warbands.clear()
+    wilds.fields.clear()
+    wilds.places.clear()
+    wilds.dungeon.clear()
+    wilds.warbands.clear()
     zombies.clear()
     void.clear()
+    pets.clear()
     raid.clear()
+    horde.clear()
     bosses.clear()
     city.clear()
+    volcano.clear()
     land.clear()
     for _, id in game.entities() do
         local e = game.entity(id)
@@ -4727,6 +5099,7 @@ function clear_world()
         end
     end
     map.clear()
+    explorer.clear()
     table.clear(ruins)
     table.clear(kilns)
     table.clear(drops)
@@ -4817,6 +5190,10 @@ title.setup({
     pages = function(p)
         close_menu(p)
         tales.open(p)
+    end,
+    animals = function(p)
+        close_menu(p)
+        open_animals(p)
     end,
     map = function(p)
         close_menu(p)

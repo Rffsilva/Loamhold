@@ -1,0 +1,46 @@
+format = 1
+model = "42f421714048e8c3763b98c278fbee88"
+size = [
+    43,
+    36,
+    45,
+]
+solid = 18561
+description = "a tent of torn hides"
+source = "built from 33 shape(s)"
+created = "2026-12-30T14:21:39Z"
+materials = [
+    [
+    1067,
+    13037,
+],
+    [
+    1643,
+    4426,
+],
+    [
+    263,
+    482,
+],
+    [
+    2104,
+    453,
+],
+    [
+    277,
+    161,
+],
+    [
+    2097,
+    2,
+],
+]
+
+[fine]
+model = "3a78dc67eea0eb9b9dd8e2b6feffeec0"
+size = [
+    85,
+    71,
+    90,
+]
+detail = 2

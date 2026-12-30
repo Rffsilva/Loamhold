@@ -1,0 +1,38 @@
+format = 1
+model = "2195575168160e28c50bd4b9a3ac18df"
+size = [
+    7,
+    29,
+    12,
+]
+solid = 982
+description = "a demon monk: a burnt body in an orange robe, embers for fists"
+source = "written in Clay (assets/clay/zombie_monk.clay)"
+created = "2026-12-30T14:17:01Z"
+materials = [
+    [
+    3965,
+    657,
+],
+    [
+    3947,
+    156,
+],
+    [
+    3948,
+    129,
+],
+    [
+    3944,
+    40,
+],
+]
+
+[fine]
+model = "ef9b92895ebb2c63141fbd2c7a61118b"
+size = [
+    54,
+    225,
+    92,
+]
+detail = 8

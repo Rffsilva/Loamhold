@@ -1,0 +1,38 @@
+format = 1
+model = "1fea89697ec33d340e68d9746509777c"
+size = [
+    11,
+    22,
+    2,
+]
+solid = 135
+description = "the palm-leaf fan that puts out mountains"
+source = "written in Clay (assets/clay/wp_palm_fan.clay)"
+created = "2026-12-30T14:04:56Z"
+materials = [
+    [
+    3959,
+    96,
+],
+    [
+    3960,
+    32,
+],
+    [
+    3953,
+    5,
+],
+    [
+    3945,
+    2,
+],
+]
+
+[fine]
+model = "506f8edcdb688a6e5e74fa0604851b0c"
+size = [
+    44,
+    87,
+    6,
+]
+detail = 4

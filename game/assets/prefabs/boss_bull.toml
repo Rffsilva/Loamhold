@@ -1,0 +1,50 @@
+format = 1
+model = "18236772bcb28bed1c3d6019bc6e98c4"
+size = [
+    62,
+    86,
+    45,
+]
+solid = 24466
+description = "the Bull Demon King: a horned giant in black iron scales, his mane on fire, a trident in his hand"
+source = "written in Clay (assets/clay/boss_bull.clay)"
+created = "2026-12-30T14:04:38Z"
+materials = [
+    [
+    3938,
+    9842,
+],
+    [
+    3540,
+    5293,
+],
+    [
+    3940,
+    4313,
+],
+    [
+    3939,
+    3344,
+],
+    [
+    3937,
+    862,
+],
+    [
+    3941,
+    584,
+],
+    [
+    3942,
+    228,
+],
+]
+
+[fine]
+model = "6225d69a037ec89bf25f9ec9dc59507d"
+size = [
+    246,
+    343,
+    180,
+]
+detail = 4

@@ -1,0 +1,12 @@
+meant a small wooden tick of a detector len=0.05-0.3
+gain 8
+voice v1
+  osc sine fm=2:0.8 fmdecay=0.03 hp=200
+  amp 0.001 0.13 0 0.05
+  level 0.0
+voice v2
+  noise 1 color=pink lp=1600 hp=300
+  amp 0.001 0.07 0 0.03
+  level -12.0
+at 0.000 v1 E5 0.12
+at 0.000 v2 x 0.07 1

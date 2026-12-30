@@ -1,0 +1,24 @@
+format = 1
+model = "8600f16b5e271d6b1d352a3a65157149"
+size = [
+    5,
+    5,
+    7,
+]
+solid = 112
+description = "part of the model suit_emberpaw"
+source = "part of assets/clay/suit_emberpaw.clay"
+created = "2026-12-30T14:04:49Z"
+materials = [[
+    3944,
+    112,
+]]
+
+[fine]
+model = "51156d262fc4c03b1caebb663826f33f"
+size = [
+    34,
+    33,
+    54,
+]
+detail = 8

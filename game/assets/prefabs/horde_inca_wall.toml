@@ -1,0 +1,42 @@
+format = 1
+model = "9f81bc9ecc84f76d59f6d1581c203b7c"
+size = [
+    17,
+    34,
+    64,
+]
+solid = 33280
+description = "four metres of wall round an outpost of the inca dead"
+source = "built from 18 shape(s)"
+created = "2026-12-30T14:22:00Z"
+materials = [
+    [
+    268,
+    16184,
+],
+    [
+    1993,
+    11668,
+],
+    [
+    269,
+    5080,
+],
+    [
+    277,
+    344,
+],
+    [
+    2097,
+    4,
+],
+]
+
+[fine]
+model = "91b4249883f58c946c1dabea5047a591"
+size = [
+    34,
+    67,
+    128,
+]
+detail = 2

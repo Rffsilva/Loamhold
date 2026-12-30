@@ -1,0 +1,34 @@
+format = 1
+model = "29245b3a0ce04e2640a073dcd701a3c7"
+size = [
+    10,
+    43,
+    18,
+]
+solid = 5462
+description = "what the celtic dead set up at the edge of a camp"
+source = "built from 9 shape(s)"
+created = "2026-12-30T14:21:58Z"
+materials = [
+    [
+    268,
+    4078,
+],
+    [
+    1996,
+    1248,
+],
+    [
+    772,
+    136,
+],
+]
+
+[fine]
+model = "20c611a823631ba94825e856db4c25f8"
+size = [
+    20,
+    86,
+    36,
+]
+detail = 2

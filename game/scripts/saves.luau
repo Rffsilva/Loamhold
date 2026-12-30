@@ -173,12 +173,13 @@ end
 -- used again, so what is left of them does no harm).
 local function keys(fn)
     for _, k in {
-        "started", "bag1", "bag2", "food", "day", "hour", "at", "home", "satchel", "satchel_at", "satchel_look", "opened_map", "rifts", "pages", "page_last", "cr_found", "cr_made", "xp", "suit", "wolf", "oath", "founded", "town", "ts", "ta", "town_kit",
-        "town_keys", "wore_suit", "trial_won", "ran_town", "opened_bag", "ate", "planted", "loot1", "loot2", "loot3", "loot4", "hoards",
-        "won_harrow", "won_bramble", "won_crag", "won_dune", "won_rime", "won_heart",
+        "started", "bag1", "bag2", "food", "day", "hour", "at", "home", "satchel", "satchel_at", "satchel_look", "opened_map", "rifts", "pages", "page_last", "cr_found", "cr_made", "xp", "suit", "wolf", "pets", "llama", "oath", "founded", "town", "ts", "ta", "town_kit",
+        "town_keys", "wore_suit", "trial_won", "ran_town", "opened_bag", "ate", "planted", "loot1", "loot2", "loot3", "loot4", "loot5", "loot6", "hoards", "met_king",
+        "won_harrow", "won_bramble", "won_crag", "won_dune", "won_rime", "won_heart", "won_bull",
         "sh_pick", "tr_start", "tr_suits", "tr_seen", "tr_fighter", "tr_crafter", "tr_builder", "tr_explorer",
-        "tl_plains", "tl_forest", "tl_mountains", "tl_desert", "tl_tundra", "tl_heart",
-        "gifts", "tg", "city_harrowgate", "city_rootholm", "city_cinderforge", "city_sunspire", "city_frostport",
+        "tr_fighter_2", "tr_crafter_2", "tr_builder_2", "tr_explorer_2", "tr_fighter_3", "tr_crafter_3", "tr_builder_3", "tr_explorer_3", "xc",
+        "tl_plains", "tl_forest", "tl_mountains", "tl_desert", "tl_tundra", "tl_heart", "tl_volcano",
+        "gifts", "tg", "horde", "city_harrowgate", "city_rootholm", "city_cinderforge", "city_sunspire", "city_frostport", "city_lanternfall",
     } do
         fn(k)
     end
@@ -206,7 +207,7 @@ local function keys(fn)
             fn("hq" .. slot .. "_" .. i)
         end
     end
-    for slot = 2, 5 do -- the second to fifth town
+    for slot = 2, 6 do -- the second to sixth town
         for name, n in { tv = 11, tb = 28, tu = 4, tf = 6, tx = 1, tr = 16, tk = 4 } do
             for i = 1, n do
                 fn("c" .. slot .. "_" .. name .. i)

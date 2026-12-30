@@ -1,0 +1,46 @@
+format = 1
+model = "fcba70711723c3578a1bc42278cb1295"
+size = [
+    9,
+    40,
+    64,
+]
+solid = 6396
+description = "four metres of wall round an outpost of the celtic dead"
+source = "built from 21 shape(s)"
+created = "2026-12-30T14:21:58Z"
+materials = [
+    [
+    1164,
+    1890,
+],
+    [
+    1995,
+    1764,
+],
+    [
+    263,
+    1697,
+],
+    [
+    1996,
+    881,
+],
+    [
+    277,
+    162,
+],
+    [
+    2097,
+    2,
+],
+]
+
+[fine]
+model = "6a1c2023ab9c60e727cb59bda3a4050a"
+size = [
+    18,
+    80,
+    128,
+]
+detail = 2

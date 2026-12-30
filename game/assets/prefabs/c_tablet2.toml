@@ -1,5 +1,5 @@
 format = 1
-model = "6aaa347af509dd17dc4f4a612519bb46"
+model = "16d0f9a1342829d7b2d874b29e7450f5"
 size = [
     16,
     32,
@@ -8,7 +8,7 @@ size = [
 solid = 2028
 description = "a piece of the catacombs, made in sources/lands/rome.py"
 source = "sources/lands"
-created = "2026-12-30T14:48:45Z"
+created = "2026-12-30T15:16:39Z"
 materials = [
     [
     2318,
@@ -23,7 +23,7 @@ materials = [
     32,
 ],
     [
-    2327,
+    3930,
     28,
 ],
 ]

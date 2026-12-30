@@ -1,0 +1,38 @@
+format = 1
+model = "d21a19ae36ccd8e68399929e59791b43"
+size = [
+    16,
+    33,
+    63,
+]
+solid = 2327
+description = "sharpened stakes that lean outward"
+source = "built from 33 shape(s)"
+created = "2026-12-30T14:21:39Z"
+materials = [
+    [
+    263,
+    1270,
+],
+    [
+    2097,
+    523,
+],
+    [
+    1997,
+    364,
+],
+    [
+    277,
+    170,
+],
+]
+
+[fine]
+model = "d7b52ff08b0487e1a9bc3259b3df0883"
+size = [
+    32,
+    66,
+    126,
+]
+detail = 2

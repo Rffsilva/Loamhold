@@ -66,6 +66,7 @@ return {
         oathcleaver = { r = { offset = { 0.378, -0.101, 0 }, turn = { 180, -75, -180 }, scale = 0.88 } },
         quiet_twins = { r = { offset = { 0.179, -0.048, 0 }, turn = { 180, -75, -180 }, scale = 1.00 }, l = { offset = { 0.179, -0.048, 0 }, turn = { 180, -75, -180 }, scale = 1.00 } },
         rimefang = { r = { offset = { 0.332, -0.089, 0 }, turn = { 180, -75, -180 }, scale = 0.88 } },
+        palm_fan = { r = { offset = { 0.332, -0.089, 0 }, turn = { 180, -75, -180 }, scale = 0.88 } },
         -- the shaman's mace, step by step; the one with glowshards is lit by the element in it
         wood_mace = { r = { offset = { 0.230, -0.062, 0 }, turn = { 180, -75, -180 }, scale = 0.88 } },
         stone_mace = { r = { offset = { 0.230, -0.062, 0 }, turn = { 180, -75, -180 }, scale = 0.88 } },

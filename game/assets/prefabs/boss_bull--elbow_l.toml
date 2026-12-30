@@ -1,0 +1,38 @@
+format = 1
+model = "3a797f17adc334f5bf3cc3626d46395f"
+size = [
+    10,
+    18,
+    10,
+]
+solid = 853
+description = "part of the model boss_bull"
+source = "part of assets/clay/boss_bull.clay"
+created = "2026-12-30T14:04:38Z"
+materials = [
+    [
+    3938,
+    394,
+],
+    [
+    3540,
+    334,
+],
+    [
+    3940,
+    108,
+],
+    [
+    3937,
+    17,
+],
+]
+
+[fine]
+model = "f004b3431635c64de6845a796eb943b1"
+size = [
+    39,
+    70,
+    39,
+]
+detail = 4

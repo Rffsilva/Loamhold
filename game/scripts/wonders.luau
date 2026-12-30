@@ -17,6 +17,7 @@ local GIFTS = {
     mountains = { label = "Sky Stair", says = "you take less harm", cut = 0.12 },
     desert = { label = "Sun", says = "you hit harder", might = 1.12 },
     tundra = { label = "Frost Star", says = "you jump higher", lift = 1.35 },
+    volcano = { label = "Jade Pagoda", says = "your skills are ready sooner", sooner = 0.12 },
 }
 W.GIFTS = GIFTS
 

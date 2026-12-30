@@ -1,0 +1,24 @@
+format = 1
+model = "f5fe0534d60ba0388662c29cde18ba3e"
+size = [
+    3,
+    6,
+    3,
+]
+solid = 26
+description = "part of the model suit_cloudstride"
+source = "part of assets/clay/suit_cloudstride.clay"
+created = "2026-12-30T14:04:46Z"
+materials = [[
+    3945,
+    26,
+]]
+
+[fine]
+model = "c2d0554d0450ea17516e5443f8b2981a"
+size = [
+    20,
+    46,
+    19,
+]
+detail = 8
