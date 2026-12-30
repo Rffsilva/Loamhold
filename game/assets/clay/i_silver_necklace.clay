@@ -1,0 +1,6 @@
+model i_silver_necklace "a silver chain with a crescent moon"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color s #dfe8f2 metal=0.6
+ring r=0.27 thick=0.04 at=0,0.42,0 aim=front color=s
+ball at=0,0.13,0 size=0.06,0.25,0.25 color=s
+cut ball at=0,0.2,0 size=0.2,0.2,0.2 color=s

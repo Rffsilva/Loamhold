@@ -1,0 +1,9 @@
+model i_sand_veil "a veil wound for the face, with a blue hem"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color a #efe6d2
+color b #2f6fb0
+lathe 0.27,0 0.31,0.14 0.29,0.32 0.25,0.32 0.27,0.14 0.23,0 color=a
+paint box at=0,0.05,0 size=1,0.05,1 color=b
+paint box at=0,0.28,0 size=1,0.05,1 color=b
+box at=-0.3,0.02,0.05 size=0.04,0.5,0.2 color=a
+box at=-0.3,-0.2,0.05 size=0.05,0.05,0.21 color=b

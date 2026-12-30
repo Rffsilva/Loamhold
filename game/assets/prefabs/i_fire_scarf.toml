@@ -1,0 +1,30 @@
+format = 1
+model = "bef841616ba7680c0fd7ebb52bf3c5fd"
+size = [
+    10,
+    9,
+    10,
+]
+solid = 140
+description = "a red scarf with a golden hem, washed in fire"
+source = "written in Clay (assets/clay/i_fire_scarf.clay)"
+created = "2026-12-30T15:10:22Z"
+materials = [
+    [
+    3962,
+    133,
+],
+    [
+    3945,
+    7,
+],
+]
+
+[fine]
+model = "ed4381e4265f14bc6ac732c32ad0653f"
+size = [
+    39,
+    36,
+    38,
+]
+detail = 4

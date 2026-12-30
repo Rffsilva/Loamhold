@@ -1,0 +1,30 @@
+format = 1
+model = "f04c8984c075af59301a62cf0d4511ee"
+size = [
+    7,
+    13,
+    7,
+]
+solid = 197
+description = "a small copper oil lantern"
+source = "written in Clay (assets/clay/i_belt_lantern.clay)"
+created = "2026-12-30T15:10:12Z"
+materials = [
+    [
+    1231,
+    126,
+],
+    [
+    1233,
+    71,
+],
+]
+
+[fine]
+model = "29703d2eacc2109d83f8144d9976b394"
+size = [
+    26,
+    52,
+    26,
+]
+detail = 4

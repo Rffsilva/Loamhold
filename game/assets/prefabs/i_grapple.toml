@@ -1,0 +1,30 @@
+format = 1
+model = "705484cfd059ffcd12708cce4480f6c0"
+size = [
+    9,
+    15,
+    8,
+]
+solid = 71
+description = "a grappling hook on a coil of rope"
+source = "written in Clay (assets/clay/i_grapple.clay)"
+created = "2026-12-30T15:10:11Z"
+materials = [
+    [
+    1230,
+    58,
+],
+    [
+    2046,
+    13,
+],
+]
+
+[fine]
+model = "db20e6d3314b792b435e6c91df1f22f1"
+size = [
+    34,
+    57,
+    30,
+]
+detail = 4

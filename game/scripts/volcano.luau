@@ -20,7 +20,7 @@ local bosses = require("bosses")
 local flames = require("flames")
 
 local M = {}
-local host = {} -- ground(x, z), free(x, z): nothing stands there, playing(p), cool(p), note, give: set by main
+local host = {} -- ground(x, z), free(x, z): nothing stands there, playing(p), heat(p): what is left of the harm, 0 to 1, note, give: set by main
 
 local CELL = 26 -- one pool at most in each square of this many metres
 local SEES = 5 -- squares around a player that are looked at
@@ -168,8 +168,9 @@ game.every(EVERY, function()
         for _, s in { { 0, 0 }, { 0.25, 0.25 }, { -0.25, -0.25 }, { 0.25, -0.25 }, { -0.25, 0.25 } } do
             on = on or game.voxel({ x = q.pos.x + s[1], y = q.pos.y - 0.12, z = q.pos.z + s[2] }) == "lava"
         end
-        if on and not host.cool(q.id) then
-            game.damage(q.id, BURN)
+        local heat = if on then host.heat(q.id) else 0
+        if heat > 0 then
+            game.damage(q.id, BURN * heat)
             game.effect("fire_hit", { x = q.pos.x, y = q.pos.y + 0.3, z = q.pos.z })
             sound.at("fire_hit", q.pos, 0.15)
             if game.time() > (told[q.id] or 0) then
@@ -264,7 +265,7 @@ game.every(0.25, function()
             sound.at("fire_cast", l.pos, 0.35)
             for _, q in kit.players() do
                 if math.abs(q.pos.y - at.y) < 3 and math.sqrt((q.pos.x - at.x) ^ 2 + (q.pos.z - at.z) ^ 2) < LION.wide and host.playing(q.id) and not health.is_dead(q.id) then
-                    game.damage(q.id, LION.harm)
+                    game.damage(q.id, LION.harm * math.max(0.34, host.heat(q.id))) -- (the fan and Emberpaw keep off as much as the scarf)
                 end
             end
             flames.put(at, 1.8, 3)
@@ -445,7 +446,7 @@ end)
 
 function M.setup(h)
     host = h
-    flames.cool = h.cool
+    flames.heat = h.heat
 end
 
 -- After the lairs and the cities (main, build_world). In pieces: what stands already is left alone.
