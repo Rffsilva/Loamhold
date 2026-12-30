@@ -1,0 +1,69 @@
+model boss_bull "the Bull Demon King: a horned giant in black iron scales, his mane on fire, a trident in his hand"
+style painted round=0.01 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color hide #4a1c18 rough=0.8
+color dark #1d1516 rough=0.7
+color iron #3a3a44 rough=0.45
+color gold #e0a63a rough=0.35
+color red #b0261c rough=0.7
+color fire #ff7a1f glow=1
+color bone #efe2c0 rough=0.5
+meant head=1 arm=2 leg=2
+part hips at=0,1.95,0
+  ball at=0,0.02,0 size=0.95,0.75,1.1 color=hide
+  box at=0,0.2,0 size=1.02,0.26,1.2 round=0.08 color=gold
+  ball at=0.5,0.18,0 size=0.22,0.4,0.42 color=gold
+  ball at=0.58,0.18,0 size=0.14,0.22,0.24 color=fire
+  hull 0.42,0.1,-0.24 0.42,0.1,0.24 0.5,-0.85,-0.2 0.5,-0.85,0.2 0.34,0.1,0 0.42,-0.95,0 color=red
+  hull 0.36,0.1,0.3 -0.36,0.1,0.3 0.42,-0.6,0.74 -0.42,-0.6,0.74 0.3,0.1,0.56 -0.3,0.1,0.56 pair color=iron
+  box at=0,-0.12-0.2*i,0.6+0.07*i size=0.84,0.05,0.14 turn=0,18,0 copies=3 pair color=gold
+  hull -0.4,0.1,-0.3 -0.4,0.1,0.3 -0.5,-0.7,-0.26 -0.5,-0.7,0.26 -0.3,0.1,0 color=red
+part spine on hips at=0,0.3,0
+  ball at=0,0.25,0 size=0.85,0.85,1.0 color=hide
+  box at=0.04,0.1+0.2*i,0 size=0.9,0.15,1.02 round=0.07 copies=3 color=iron
+part chest on spine at=0,0.5,0
+  ball at=0,0.5,0 size=1.25,1.3,1.8 color=hide
+  hull 0.55,0.0,-0.5 0.55,0.0,0.5 0.72,0.5,-0.55 0.72,0.5,0.55 0.4,0.95,-0.6 0.4,0.95,0.6 0.2,0.2,-0.7 0.2,0.2,0.7 round=0.05 color=iron
+  hull 0.62,0.86,-0.5 0.62,0.86,0.5 0.72,0.78,-0.5 0.72,0.78,0.5 0.78,0.3,0 0.7,0.22,0 0.6,0.5,0 color=gold
+  ball at=0.76,0.6,0 size=0.12,0.26,0.26 color=fire
+  hull -0.45,0.95,-0.6 -0.45,0.95,0.6 -0.72,0.5,-0.4 -0.72,0.5,0.4 -0.6,0,-0.4 -0.6,0,0.4 -0.2,0.4,0 color=iron
+  ball at=0,0.92,0.95 size=0.95,0.6,0.75 pair color=gold
+  ball at=0.05,0.86,1.02 size=0.8,0.5,0.74 pair color=iron
+  hull 0,1.05,1.0 0.16,0.95,1.05 -0.16,0.95,1.05 0,1.5,1.38 pair color=bone
+  hull -0.55,0.98,-0.42 -0.55,0.98,0.42 -0.85,-0.4,-0.6 -0.85,-0.4,0.6 -0.95,-1.5,-0.7 -0.95,-1.5,0.7 -0.66,0.9,0 -1.02,-1.7,0 color=red
+part neck on chest at=0.12,0.95,0
+  ball at=0,0.08,0 size=0.75,0.6,0.8 color=hide
+  hull -0.2+0.0*i,0.1,-0.2 -0.2,0.1,0.2 -0.55,0.55-0.35*i,0 -0.15,0.5-0.3*i,0 copies=3 color=fire
+part head on neck at=0.12,0.2,0
+  ball at=0.05,0.3,0 size=0.8,0.72,0.78 color=hide
+  hull 0.2,0.42,-0.26 0.2,0.42,0.26 0.72,0.18,-0.2 0.72,0.18,0.2 0.72,-0.08,-0.2 0.72,-0.08,0.2 0.1,-0.05,-0.26 0.1,-0.05,0.26 round=0.05 color=hide
+  box at=0.72,0.06,0 size=0.14,0.24,0.42 round=0.05 color=dark
+  ring at=0.8,-0.08,0 r=0.11 thick=0.045 turn=90,0,0 color=gold
+  ball at=0.4,0.36,0.24 size=0.1,0.1,0.12 pair color=fire
+  hull 0.46,0.5,0.1 0.46,0.42,0.12 0.3,0.56,0.36 0.3,0.46,0.38 0.2,0.5,0.2 pair color=dark
+  hull 0,0.4,0.34 0,0.28,0.36 -0.08,0.42,0.78 -0.1,0.3,0.74 0.1,0.34,0.5 pair color=hide
+  tube 0,0.55,0.26 0.02,0.68,0.66 0.12,1.0,0.92 0.3,1.42,0.8 r=0.15,0.14,0.09,0.015 pair color=bone
+  ball at=0.02,0.62,0.46 size=0.34,0.32,0.12 pair color=gold
+  box at=0.04,0.62,0 size=0.62,0.12,0.6 round=0.04 color=gold
+  hull 0.3-0.24*i,0.6,-0.12 0.3-0.24*i,0.6,0.12 0.1-0.24*i,0.6,0 0.12-0.34*i,1.18-0.14*i,0 copies=3 color=fire
+  hull 0.55,-0.06,-0.12 0.55,-0.06,0.12 0.35,-0.06,0 0.5,-0.42,0 color=fire
+part arm on chest at=0.02,0.72,0.98 pair
+  tube 0,0,0 0,-0.62,0 r=0.27,0.23 color=hide
+part elbow on arm at=0,-0.66,0
+  tube 0,0,0 0,-0.62,0 r=0.23,0.2 color=hide
+  cyl 0,-0.14,0 0,-0.56,0 r=0.27 color=iron
+  cyl 0,-0.5,0 0,-0.6,0 r=0.29 color=gold
+part hand on elbow at=0,-0.68,0
+  ball at=0,-0.14,0 size=0.46,0.42,0.4 color=dark
+part staff_r on hand_r at=0,-0.14,0
+  cyl -1.3,0,0 1.5,0,0 r=0.085 color=iron
+  cyl 1.3,0,0 1.75,0,0 r=0.15 color=gold
+  cyl -1.4,0,0 -1.05,0,0 r=0.13 color=gold
+  tube 1.7,0,0 1.85,0.28*i-0.28,0.0 2.4,0.34*i-0.34,0 r=0.08,0.07,0.012 copies=3 color=bone
+part leg on hips at=0,-0.05,0.36 pair
+  tube 0,0,0 0,-0.85,0 r=0.32,0.24 color=hide
+part knee on leg at=0,-0.9,0
+  ball at=0.06,0.02,0 size=0.5,0.46,0.5 color=gold
+  tube 0,0,0 0,-0.75,0 r=0.22,0.17 color=hide
+  cyl 0,-0.2,0 0,-0.6,0 r=0.24 color=iron
+part foot on knee at=0,-0.88,0
+  hull 0.36,-0.12,-0.2 0.36,-0.12,0.2 -0.22,-0.12,-0.2 -0.22,-0.12,0.2 0.2,0.16,-0.15 0.2,0.16,0.15 -0.16,0.18,-0.14 -0.16,0.18,0.14 color=dark

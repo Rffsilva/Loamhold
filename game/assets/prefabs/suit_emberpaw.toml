@@ -1,0 +1,42 @@
+format = 1
+model = "823f626d42da008d616523ea930201b3"
+size = [
+    13,
+    30,
+    12,
+]
+solid = 964
+description = "a festival lion's suit: red cloth, golden curls, ember eyes"
+source = "written in Clay (assets/clay/suit_emberpaw.clay)"
+created = "2026-12-30T14:04:49Z"
+materials = [
+    [
+    3945,
+    374,
+],
+    [
+    3944,
+    314,
+],
+    [
+    3955,
+    210,
+],
+    [
+    3368,
+    34,
+],
+    [
+    3954,
+    32,
+],
+]
+
+[fine]
+model = "f4e6e03f283ffe273644a349a05aace7"
+size = [
+    102,
+    237,
+    96,
+]
+detail = 8

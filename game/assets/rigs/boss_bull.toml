@@ -1,0 +1,128 @@
+description = "the Bull Demon King: a horned giant in black iron scales, his mane on fire, a trident in his hand"
+
+[[parts]]
+name = "hips"
+model = "boss_bull--hips"
+pivot = [0.0, 1.9656250476837158, 0.0]
+offset = [0.0703125, -0.23906254768371582, 0.0]
+
+[[parts]]
+name = "spine"
+model = "boss_bull--spine"
+parent = "hips"
+pivot = [0.0, 0.2999999523162842, 0.0]
+offset = [0.03125, 0.25, 0.0]
+
+[[parts]]
+name = "chest"
+model = "boss_bull--chest"
+parent = "spine"
+pivot = [0.0, 0.5, 0.0]
+offset = [-0.1015625, -0.1015625, 0.0]
+
+[[parts]]
+name = "neck"
+model = "boss_bull--neck"
+parent = "chest"
+pivot = [0.11999999731779099, 0.9500000476837158, 0.0]
+offset = [-0.08874999731779099, 0.16718745231628418, 0.0]
+
+[[parts]]
+name = "head"
+model = "boss_bull--head"
+parent = "neck"
+pivot = [0.11999999731779099, 0.20000004768371582, 0.0]
+offset = [0.12718750536441803, 0.5023436546325684, 0.0]
+
+[[parts]]
+name = "arm_r"
+model = "boss_bull--arm_r"
+parent = "chest"
+pivot = [0.019999999552965164, 0.7200000286102295, 0.9800000190734863]
+offset = [0.003437500447034836, -0.3059375286102295, -0.003437519073486328]
+
+[[parts]]
+name = "arm_l"
+model = "boss_bull--arm_l"
+parent = "chest"
+pivot = [0.019999999552965164, 0.7200000286102295, -0.9800000190734863]
+offset = [0.003437500447034836, -0.3059375286102295, 0.003437519073486328]
+
+[[parts]]
+name = "elbow_r"
+model = "boss_bull--elbow_r"
+parent = "arm_r"
+pivot = [0.0, -0.6600000858306885, 0.0]
+offset = [0.003437500447034836, -0.294374942779541, -0.003437519073486328]
+
+[[parts]]
+name = "elbow_l"
+model = "boss_bull--elbow_l"
+parent = "arm_l"
+pivot = [0.0, -0.6600000858306885, 0.0]
+offset = [0.003437500447034836, -0.294374942779541, 0.003437519073486328]
+
+[[parts]]
+name = "hand_r"
+model = "boss_bull--hand_r"
+parent = "elbow_r"
+pivot = [0.0, -0.6800000667572021, 0.0]
+offset = [-0.0004687495529651642, -0.10656237602233887, -0.003437519073486328]
+
+[[parts]]
+name = "hand_l"
+model = "boss_bull--hand_l"
+parent = "elbow_l"
+pivot = [0.0, -0.6800000667572021, 0.0]
+offset = [-0.0004687495529651642, -0.10656237602233887, 0.003437519073486328]
+
+[[parts]]
+name = "staff_r_r"
+model = "boss_bull--staff_r_r"
+parent = "hand_r"
+pivot = [0.0, -0.13999998569488525, 0.0]
+offset = [0.5034375004470348, 0.0021876096725463867, -0.003437519073486328]
+
+[[parts]]
+name = "leg_r"
+model = "boss_bull--leg_r"
+parent = "hips"
+pivot = [0.0, -0.04999995231628418, 0.36000001430511475]
+offset = [0.0, -0.40000009536743164, -0.0006250143051147461]
+
+[[parts]]
+name = "leg_l"
+model = "boss_bull--leg_l"
+parent = "hips"
+pivot = [0.0, -0.04999995231628418, -0.36000001430511475]
+offset = [0.0, -0.40000009536743164, 0.0006250143051147461]
+
+[[parts]]
+name = "knee_r"
+model = "boss_bull--knee_r"
+parent = "leg_r"
+pivot = [0.0, -0.8999999761581421, 0.0]
+offset = [0.03125, -0.37500011920928955, -0.0006250143051147461]
+
+[[parts]]
+name = "knee_l"
+model = "boss_bull--knee_l"
+parent = "leg_l"
+pivot = [0.0, -0.8999999761581421, 0.0]
+offset = [0.03125, -0.37500011920928955, 0.0006250143051147461]
+
+[[parts]]
+name = "foot_r"
+model = "boss_bull--foot_r"
+parent = "knee_r"
+pivot = [0.0, -0.8799999952316284, 0.0]
+offset = [0.0703125, 0.028437376022338867, -0.0006250143051147461]
+
+[[parts]]
+name = "foot_l"
+model = "boss_bull--foot_l"
+parent = "knee_l"
+pivot = [0.0, -0.8799999952316284, 0.0]
+offset = [0.0703125, 0.028437376022338867, 0.0006250143051147461]
+
+[clips]

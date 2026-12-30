@@ -1,0 +1,34 @@
+format = 1
+model = "f89b2c08e606dfdc28701237a7fe81b5"
+size = [
+    27,
+    34,
+    16,
+]
+solid = 7113
+description = "a stone guardian lion on its block, one paw on a ball"
+source = "written in Clay (assets/clay/guardian_lion.clay)"
+created = "2026-12-30T14:04:53Z"
+materials = [
+    [
+    3957,
+    4043,
+],
+    [
+    3958,
+    3056,
+],
+    [
+    2338,
+    14,
+],
+]
+
+[fine]
+model = "fc5efcd5e1a16e171dc46df34d59a08a"
+size = [
+    108,
+    136,
+    64,
+]
+detail = 4

@@ -1,0 +1,30 @@
+format = 1
+model = "216c7a99cf0568a3ee4282e735f03f6f"
+size = [
+    26,
+    2,
+    2,
+]
+solid = 25
+description = "part of the model wukong"
+source = "part of assets/clay/wukong.clay"
+created = "2026-12-30T14:04:41Z"
+materials = [
+    [
+    3945,
+    22,
+],
+    [
+    3946,
+    3,
+],
+]
+
+[fine]
+model = "a22807da6c52803a798ddf25b54eb812"
+size = [
+    412,
+    29,
+    30,
+]
+detail = 16

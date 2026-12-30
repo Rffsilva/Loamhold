@@ -42693,3 +42693,403 @@ variation = 0.06
 [material.surface]
 relief = 1.0
 round = 1.0
+
+[[material]]
+id = 3933
+name = "red_lacquer"
+description = ""
+color = "#a3271d"
+roughness = 0.35
+emission = 0.0
+variation = 0.06
+
+[[material]]
+id = 3934
+name = "jade_tile"
+description = ""
+color = "#2f7f66"
+roughness = 0.35
+emission = 0.0
+variation = 0.12
+
+[[material]]
+id = 3935
+name = "paper_lamp"
+description = ""
+color = "#ff6a2a"
+roughness = 0.7
+emission = 0.85
+variation = 0.06
+
+[[material]]
+id = 3936
+name = "cinnabar"
+description = ""
+color = "#d8301f"
+roughness = 0.3
+emission = 0.0
+variation = 0.2
+
+[[material]]
+id = 3937
+name = "boss_bull_0"
+description = "a colour of the model boss_bull"
+color = "#140a0a"
+roughness = 0.626995
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3938
+name = "boss_bull_1"
+description = "a colour of the model boss_bull"
+color = "#4b0f0a"
+roughness = 0.626995
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3939
+name = "boss_bull_2"
+description = "a colour of the model boss_bull"
+color = "#cd140a"
+roughness = 0.626995
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3940
+name = "boss_bull_3"
+description = "a colour of the model boss_bull"
+color = "#f5aa19"
+roughness = 0.626995
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3941
+name = "boss_bull_4"
+description = "a colour of the model boss_bull"
+color = "#ffebbe"
+roughness = 0.626995
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3942
+name = "boss_bull_5"
+description = "a glowing colour of the model boss_bull"
+color = "#ff7300"
+roughness = 0.75
+emission = 0.8
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3943
+name = "wukong_0"
+description = "a colour of the model wukong"
+color = "#cd7314"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3944
+name = "wukong_1"
+description = "a colour of the model wukong"
+color = "#e1190a"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3945
+name = "wukong_2"
+description = "a colour of the model wukong"
+color = "#ffbe19"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3946
+name = "wukong_3"
+description = "a colour of the model wukong"
+color = "#ffcd91"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3947
+name = "zombie_ember_0"
+description = "a colour of the model zombie_ember"
+color = "#1e0f14"
+roughness = 0.89100987
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3948
+name = "zombie_ember_1"
+description = "a colour of the model zombie_ember"
+color = "#5f140f"
+roughness = 0.89100987
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3949
+name = "zombie_ember_2"
+description = "a colour of the model zombie_ember"
+color = "#dc910f"
+roughness = 0.89100987
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3950
+name = "zombie_ember_3"
+description = "a colour of the model zombie_ember"
+color = "#f5e1af"
+roughness = 0.89100987
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3951
+name = "suit_cloudstride_0"
+description = "a colour of the model suit_cloudstride"
+color = "#64aff0"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3952
+name = "suit_cloudstride_1"
+description = "a colour of the model suit_cloudstride"
+color = "#b96414"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3953
+name = "suit_cloudstride_2"
+description = "a colour of the model suit_cloudstride"
+color = "#cd140a"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3954
+name = "suit_emberpaw_0"
+description = "a colour of the model suit_emberpaw"
+color = "#199b73"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3955
+name = "suit_emberpaw_1"
+description = "a colour of the model suit_emberpaw"
+color = "#7d0a0a"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3956
+name = "suit_emberpaw_2"
+description = "a glowing colour of the model suit_emberpaw"
+color = "#ffa505"
+roughness = 0.75
+emission = 0.8
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3957
+name = "guardian_lion_0"
+description = "a colour of the model guardian_lion"
+color = "#5a5f6e"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3958
+name = "guardian_lion_1"
+description = "a colour of the model guardian_lion"
+color = "#91919b"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3959
+name = "wp_palm_fan_0"
+description = "a colour of the model wp_palm_fan"
+color = "#2da53c"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3960
+name = "wp_palm_fan_1"
+description = "a colour of the model wp_palm_fan"
+color = "#d2f055"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3961
+name = "i_cinnabar_0"
+description = "a colour of the model i_cinnabar"
+color = "#a50a00"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3962
+name = "i_cinnabar_1"
+description = "a colour of the model i_cinnabar"
+color = "#ff3214"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3963
+name = "su_cloud_0"
+description = "a colour of the model su_cloud"
+color = "#ffd778"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3964
+name = "su_cloud_1"
+description = "a colour of the model su_cloud"
+color = "#ffffcd"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0

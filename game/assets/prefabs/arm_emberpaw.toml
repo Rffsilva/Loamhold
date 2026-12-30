@@ -1,0 +1,38 @@
+format = 1
+model = "fb460f0a918f69bacddce73a1563a60d"
+size = [
+    4,
+    4,
+    12,
+]
+solid = 192
+description = "emberpaw sleeve"
+source = "written in Clay (assets/clay/arm_emberpaw.clay)"
+created = "2026-12-30T14:04:51Z"
+materials = [
+    [
+    3944,
+    96,
+],
+    [
+    3945,
+    48,
+],
+    [
+    3368,
+    32,
+],
+    [
+    3954,
+    16,
+],
+]
+
+[fine]
+model = "c29d262d5cee31f4c424a103a1e39730"
+size = [
+    16,
+    16,
+    48,
+]
+detail = 4

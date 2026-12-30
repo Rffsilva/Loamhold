@@ -1,0 +1,7 @@
+model i_cinnabar "three splinters of cinnabar"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color a #e0402c
+color b #8e1a14
+box at=0,0.42,0 size=0.22,0.84,0.22 top=0.2 color=a
+box at=0.2,0.26,0.05 size=0.18,0.52,0.18 top=0.2 color=b
+box at=-0.2,0.2,0.06 size=0.18,0.4,0.18 top=0.2 color=b

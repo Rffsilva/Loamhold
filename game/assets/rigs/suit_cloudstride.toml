@@ -1,0 +1,121 @@
+description = "a golden monkey king's suit with clouds at the shoulders and feet"
+
+[[parts]]
+name = "hips"
+model = "suit_cloudstride--hips"
+pivot = [0.0, 0.8634374737739563, 0.0]
+offset = [0.0, -0.0353124737739563, 0.0]
+
+[[parts]]
+name = "spine"
+model = "suit_cloudstride--spine"
+parent = "hips"
+pivot = [0.0, 0.1600000262260437, 0.0]
+offset = [0.0, 0.08984375, 0.0]
+
+[[parts]]
+name = "chest"
+model = "suit_cloudstride--chest"
+parent = "spine"
+pivot = [0.0, 0.16999995708465576, 0.0]
+offset = [-0.0625, -0.013749957084655762, 0.0]
+
+[[parts]]
+name = "neck"
+model = "suit_cloudstride--neck"
+parent = "chest"
+pivot = [0.0, 0.25, 0.0]
+offset = [0.0, 0.01750004291534424, 0.0]
+
+[[parts]]
+name = "head"
+model = "suit_cloudstride--head"
+parent = "neck"
+pivot = [0.0, 0.019999980926513672, 0.0]
+offset = [-0.12109375, 0.34710943698883057, 0.0]
+
+[[parts]]
+name = "arm_r"
+model = "suit_cloudstride--arm_r"
+parent = "chest"
+pivot = [0.0, 0.2200000286102295, 0.2849999964237213]
+offset = [0.0, -0.11656248569488525, 0.00015625357627868652]
+
+[[parts]]
+name = "arm_l"
+model = "suit_cloudstride--arm_l"
+parent = "chest"
+pivot = [0.0, 0.2200000286102295, -0.2849999964237213]
+offset = [0.0, -0.11656248569488525, -0.00015625357627868652]
+
+[[parts]]
+name = "elbow_r"
+model = "suit_cloudstride--elbow_r"
+parent = "arm_r"
+pivot = [0.0, -0.25, 0.0]
+offset = [0.0, -0.08921873569488525, 0.00015625357627868652]
+
+[[parts]]
+name = "elbow_l"
+model = "suit_cloudstride--elbow_l"
+parent = "arm_l"
+pivot = [0.0, -0.25, 0.0]
+offset = [0.0, -0.08921873569488525, -0.00015625357627868652]
+
+[[parts]]
+name = "hand_r"
+model = "suit_cloudstride--hand_r"
+parent = "elbow_r"
+pivot = [0.0, -0.20200002193450928, 0.0]
+offset = [0.00390625, -0.05323433876037598, 0.00015625357627868652]
+
+[[parts]]
+name = "hand_l"
+model = "suit_cloudstride--hand_l"
+parent = "elbow_l"
+pivot = [0.0, -0.20200002193450928, 0.0]
+offset = [0.00390625, -0.05323433876037598, -0.00015625357627868652]
+
+[[parts]]
+name = "leg_r"
+model = "suit_cloudstride--leg_r"
+parent = "hips"
+pivot = [0.0, -0.009999990463256836, 0.10499999672174454]
+offset = [0.0, -0.16203123331069946, 0.00046875327825546265]
+
+[[parts]]
+name = "leg_l"
+model = "suit_cloudstride--leg_l"
+parent = "hips"
+pivot = [0.0, -0.009999990463256836, -0.10499999672174454]
+offset = [0.0, -0.16203123331069946, -0.00046875327825546265]
+
+[[parts]]
+name = "knee_r"
+model = "suit_cloudstride--knee_r"
+parent = "leg_r"
+pivot = [0.0, -0.39399999380111694, 0.0]
+offset = [0.0, -0.16646873950958252, 0.00046875327825546265]
+
+[[parts]]
+name = "knee_l"
+model = "suit_cloudstride--knee_l"
+parent = "leg_l"
+pivot = [0.0, -0.39399999380111694, 0.0]
+offset = [0.0, -0.16646873950958252, -0.00046875327825546265]
+
+[[parts]]
+name = "foot_r"
+model = "suit_cloudstride--foot_r"
+parent = "knee_r"
+pivot = [0.0, -0.335999995470047, 0.0]
+offset = [0.00390625, -0.04140624403953552, 0.020000003278255463]
+
+[[parts]]
+name = "foot_l"
+model = "suit_cloudstride--foot_l"
+parent = "knee_l"
+pivot = [0.0, -0.335999995470047, 0.0]
+offset = [0.00390625, -0.04140624403953552, -0.020000003278255463]
+
+[clips]

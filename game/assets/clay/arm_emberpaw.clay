@@ -1,0 +1,10 @@
+model arm_emberpaw "emberpaw sleeve"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color sleeve #c22a20
+color cuff #f6f1e6
+color trim #2f8f72
+color hand #f0b63c
+box at=0,0.125,-0.1875 size=0.25,0.25,0.375 round=0 color=sleeve
+box at=0,0.125,0.0625 size=0.25,0.25,0.125 round=0 color=cuff
+box at=0,0.125,0.15625 size=0.25,0.25,0.0625 round=0 color=trim
+box at=0,0.125,0.28125 size=0.25,0.25,0.1875 round=0 color=hand

@@ -1,0 +1,30 @@
+format = 1
+model = "6adc2bdacd282dcb0e9e86717c535830"
+size = [
+    13,
+    3,
+    3,
+]
+solid = 19
+description = "one rocket"
+source = "written in Clay (assets/clay/p_rocket.clay)"
+created = "2026-12-30T14:05:02Z"
+materials = [
+    [
+    3944,
+    15,
+],
+    [
+    3945,
+    4,
+],
+]
+
+[fine]
+model = "c93d65de44f30d8cdfd6798126c3fac1"
+size = [
+    50,
+    10,
+    10,
+]
+detail = 4
