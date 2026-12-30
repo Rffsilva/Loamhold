@@ -1,0 +1,42 @@
+format = 1
+model = "80afd953d80cc804766506db888e1aea"
+size = [
+    58,
+    39,
+    31,
+]
+solid = 3968
+description = "part of the model void_hurler"
+source = "part of assets/clay/void_hurler.clay"
+created = "2026-12-30T14:34:23Z"
+materials = [
+    [
+    3004,
+    1569,
+],
+    [
+    3867,
+    1028,
+],
+    [
+    2395,
+    767,
+],
+    [
+    3866,
+    600,
+],
+    [
+    3868,
+    4,
+],
+]
+
+[fine]
+model = "da593cb4ccd7fd3ad33506e4f208978a"
+size = [
+    232,
+    153,
+    122,
+]
+detail = 4

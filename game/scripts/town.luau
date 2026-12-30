@@ -25,6 +25,7 @@ local nodes = require("nodes")
 local combat = require("combat")
 local foes_of = require("foes")
 local walk = require("walk")
+local siege = require("siege")
 local trees = require("trees")
 local looks = require("looks")
 local T = {}
@@ -3305,7 +3306,7 @@ function T.manage(t, now)
         elseif job.type == "build" then
             sites[job.b] = (sites[job.b] or 0) + 1
         end
-        if u.kind == "villager" and u.job.type == "idle" and not u.hold and now >= (u.rest or 0) and now >= (u.scared or 0) and game.entity(u.id) then
+        if u.kind == "villager" and u.job.type == "idle" and not u.hold and not u.held and now >= (u.rest or 0) and now >= (u.scared or 0) and game.entity(u.id) then
             table.insert(free, u)
         end
     end
@@ -3552,36 +3553,60 @@ end
 
 ---------------------------------------------------------------- raids nobody sees
 
--- The void wants what a grown town has: until this age it leaves a town alone, and only the dead
--- (horde.luau) trouble it. Too big, and the void comes; too small, and the dead take the land.
-T.ENVIED = 3
+-- The void comes for what is worth taking: a town with goods in its stores. For a small one it rarely takes the
+-- trouble (EAGER: the share of nights by age), and what comes then is small too; the other nights belong to
+-- the dead (horde.luau). Too big, and the void comes; too small, and the dead take the land.
+local WORTHWHILE, EAGER = 1000, { 0.35, 0.6, 1, 1 }
 function T.envied(t)
-    return t.age >= T.ENVIED
+    local goods = 0
+    for _, k in KINDS do
+        goods += t.stock[k]
+    end
+    return t.age >= 3 or goods >= WORTHWHILE
+end
+-- Does it come tonight?
+function T.tempts(t)
+    return T.envied(t) and game.random() < (EAGER[t.age] or 1) * (1 - 0.12 * T.rank("quiet"))
 end
 
--- How many raiders a town draws: more for every night it stood, for its people, its buildings
--- and above all for what lies in its warehouses; and for every friend there to help.
-function T.raiders(t)
-    local goods, builds, friends = 0, 0, 0
+-- What there is to climb over (walls) and to break (forts): what the raiders bring depends on it.
+function T.forts(t)
+    local has = {}
+    for _, b in t.builds do
+        if b.done and B[b.kind].tiers then
+            has.forts = true
+            has.walls = has.walls or b.kind == "wall"
+        end
+    end
+    return has
+end
+
+-- The raid a town draws (siege.luau: gates, steps, n): bigger for every night it stood, for its people,
+-- its buildings, its walls, and above all for what lies in its warehouses; and for every friend there to help.
+function T.raid_plan(t)
+    local goods, builds, friends, stores, walls = 0, 0, 0, 0, 0
     for _, k in KINDS do
         goods += math.floor(t.stock[k])
     end
     for _, b in t.builds do
         builds += if b.done and not b.len then 1 else 0
+        stores += if b.done and b.kind == "store" then 1 else 0
+        walls += if b.done and b.kind == "wall" then b.len else 0
     end
     for _, p in host.inside() do
         local e = game.entity(p)
         friends += if e and kit.dist(e.pos, middle_of(t.builds[1])) < NEAR then 1 else 0
     end
-    local n = 2 + math.min(4, (t.nights or 0) // 2) + #t.units // 7 + builds // 6 + goods // 900
-    n = math.min(20, math.floor(n * (1 + 0.25 * math.max(0, friends - 1))))
-    return math.max(2, math.floor(n * treat(t, "fireworks", "scare", 1)))
+    local n = 2 + math.min(4, (t.nights or 0) // 2) + #t.units // 7 + builds // 6 + goods // 900 + math.min(4, stores) + math.min(3, walls // 40)
+    return siege.plan(t.age, n * (1 + 0.25 * math.max(0, friends - 1)) * treat(t, "fireworks", "scare", 1)) -- (rounded to whole squads)
+end
+function T.raiders(t)
+    return T.raid_plan(t).n
 end
 
 -- How strong each of them is, against the usual 1: whoever envies a city is no longer a poor neighbour.
-local MIGHT = { 1, 1.1, 1.9, 3.1 }
 function T.might(t)
-    return MIGHT[t.age] or 1
+    return siege.might(t.age)
 end
 
 -- Up to n of the good the town has most of, gone from a warehouse. Returns which, and how much.
@@ -3630,7 +3655,7 @@ function T.raid_unseen(t, n)
             wall += if b.kind == "wall" then b.len * (0.5 + 0.5 * b.level) else 0
         end
     end
-    power *= 1 + math.min(0.4, wall / 200)
+    power *= 1 + math.min(0.4, wall / 200) * (if t.age >= 3 then 0.6 else 1) -- (those who come then know how to break them)
     local through = math.ceil(n - power / T.might(t))
     out.held = through <= 0
     out.soldiers = math.min(#army, math.floor(#army * math.min(0.8, 0.4 * n * T.might(t) / math.max(power, 1)) + game.random()))
@@ -3644,7 +3669,7 @@ function T.raid_unseen(t, n)
                 out.took[res] = (out.took[res] or 0) + took
             end
         end
-        out.villagers = math.clamp(through // 4, 0, math.max(0, #folk - 3))
+        out.villagers = math.clamp(through // 4, 0, math.min(6, math.max(0, #folk - 3)))
         for i = 1, out.villagers do
             dismiss(t, folk[#folk + 1 - i])
         end
@@ -3713,7 +3738,7 @@ function T.raid_news(r)
         table.insert(lost, "they took " .. cost_text(r.took))
     end
     if r.villagers > 0 then
-        table.insert(lost, "killed " .. r.villagers .. (if r.villagers == 1 then " villager" else " villagers"))
+        table.insert(lost, "carried off " .. r.villagers .. (if r.villagers == 1 then " villager" else " villagers"))
     end
     if r.soldiers > 0 then
         table.insert(lost, r.soldiers .. (if r.soldiers == 1 then " soldier fell" else " soldiers fell"))
@@ -3735,7 +3760,7 @@ function T.while_away(t, seconds)
         T.produce(t, seconds / (parts + 1), got)
         T.recruit(t, true)
         t.nights = (t.nights or 0) + nights // parts
-        if t.nights > 1 and T.envied(t) and game.random() >= 0.12 * T.rank("quiet") then
+        if t.nights > 1 and T.tempts(t) then
             table.insert(raids, T.raid_unseen(t, T.raiders(t)))
         end
     end
@@ -3878,7 +3903,8 @@ local function intruder(t, u, e)
     local best, at
     for id, f in foes do
         local d = kit.dist(f.pos, e.pos)
-        if d < u.def.range + 2 or (t.inside and t.inside[id]) then
+        local far = f.kind == "void_hurler" and u.def.line == "horse" -- (riders go out to the engines)
+        if d < u.def.range + 2 or far or (t.inside and t.inside[id]) then
             d += 4 * math.max(0, (on[id] or 0) - 1) + (if f.kind == "void_gate" then 60 else 0) - (if u.mark == id then 5 else 0)
             if not best or d < best then
                 best, at = d, f
@@ -3990,6 +4016,11 @@ end
 
 -- A villager with a foe at their heels runs home.
 local function flee(t, u, e, now)
+    if (u.cower or 0) > now then -- (a thief has them by the arm)
+        walk.halt(u)
+        clip(u, nil)
+        return true
+    end
     if (u.scared or 0) < now then
         local near
         for _, f in foes do
@@ -4012,9 +4043,33 @@ local function flee(t, u, e, now)
     return true
 end
 
+-- Someone is carried off (by: the raider), let go again, or gone through a gate for good.
+function T.seize(u, by)
+    walk.halt(u)
+    u.held, u.carry, u.scared, u.beat = by, nil, 0, nil
+    if u.job.type ~= "idle" then
+        T.order(u.t, u, { type = "idle" })
+    end
+    clip(u, "run") -- (their legs kick in the air)
+end
+function T.free(u)
+    u.held, u.scared = nil, game.time() + 6 -- straight home
+    clip(u, nil)
+end
+function T.gone(t, u)
+    T.lost(u.id)
+    game.remove(u.id)
+end
+
 local function think(t, u, now)
     local e = game.entity(u.id)
     if not e then
+        return
+    end
+    if u.held then
+        if not game.entity(u.held) then
+            T.free(u)
+        end
         return
     end
     if u.def.soldier then
@@ -4092,7 +4147,7 @@ game.on("tick", function(dt)
     if tick % 8 == 0 and next(towns) then
         foes = {}
         for kind in combat.FOES do
-            if kind ~= "dummy" then
+            if kind ~= "dummy" and kind ~= "void_ladder" then
                 for _, id in game.entities(kind) do
                     foes[id] = game.entity(id)
                 end

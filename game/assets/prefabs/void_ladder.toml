@@ -1,0 +1,30 @@
+format = 1
+model = "566f664d909f0c584f5bc6ff89a206ab"
+size = [
+    8,
+    80,
+    14,
+]
+solid = 627
+description = "a ladder of bone and dark wood, hooked at the top"
+source = "written in Clay (assets/clay/void_ladder.clay)"
+created = "2026-12-30T14:34:25Z"
+materials = [
+    [
+    2395,
+    411,
+],
+    [
+    3867,
+    216,
+],
+]
+
+[fine]
+model = "2fcae3ab950edd1bbdde23874c7664cb"
+size = [
+    32,
+    318,
+    54,
+]
+detail = 4

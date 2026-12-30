@@ -350,17 +350,32 @@ place it there. Each land has one building that stands nowhere else (4 villagers
   What stands stays as it is: choose a piece to make it better, or press "Better walls everywhere".
   A wall costs 2 wood, or 1 wood and 2 stone, or 4 stone a metre. You may build as many as you like.
 - Soldiers live in their barracks and take no room in the houses.
-- From the Town age on the void envies you. Then raids come out of it: at dusk the air tears somewhere outside the town: you hear it, a line says on which
-  side and how many will come, and an arrow on the land points there. At nightfall the gate opens. Press T to look at it.
+- The void wants a town that is worth it. A small one is left alone until its warehouses hold about 1000 goods, and then only some
+  nights bring a raid, a small one; from the Town age on it may come any night. At dusk the air tears in one or more places around the town:
+  you hear it, a line says on which sides, how many will come and what they bring, and an arrow points to each place. At nightfall the gates open.
+  Press T to look at them.
+- The void lays siege the way people once did, and learns as you do. A raid comes in steps, and in every step each gate lets out five:
+
+| Your age | Gates | Steps |
+|---|---|---|
+| Settlement | 1 | Looters, then archers |
+| Village | up to 2 | Looters, then ladders over your walls |
+| Town | up to 3 | Ladders, then brutes that break walls and gates, then the storm |
+| City | up to 4 | Ladders and brutes, then siege engines that throw from afar, then a colossus |
+
 - While they are here your village is under attack: a red bar at the top says so and how many are left, a horn and then the bell sound,
   and a red light burns over the town center. Every soldier leaves their place and goes for whoever comes near a building; with nobody
   to fight they patrol from building to building. When it is over they go back. Soldiers who guard you stay with you, and those
   you send somewhere during the attack do as you say.
-- Thieves run for the warehouses, take up to 45 of one good and carry it back through the gate. Fighters go for your people,
-  from the Village age shooters shoot at them and at towers, and from the Town age breakers tear down walls. Bring a thief down before it is through and its load comes back; the last 100 of each good are safe.
-- Villagers and foot soldiers who fall while the gate is open get up after 10 seconds and fight for the void. Break the gate in time and they rest.
-- When no thief is left the fighters go home too. Break the gate and it gives back everything that went through it.
-- The bigger the town and the fuller its warehouses, the more of them come: up to 20, and stronger in every age.
+- Thieves run for the warehouses, take up to 45 of one good and carry it back through a gate. From the Village age on one in each squad
+  carries off a villager instead. Bring them down before they are through and what they hold comes back; the last 100 of each good are safe,
+  and they leave more than half of your villagers alone.
+- Fighters go for your people, shooters for people and towers, and only brutes and engines do real harm to walls. Throw a ladder down and
+  nobody comes over it. Towers and archers stop brutes on the way; riders reach the engines best.
+- From the Village age on villagers and foot soldiers who fall while a gate is open get up after 10 seconds and fight for the void. Break the gate in time and they rest.
+- Break a gate and it gives back all goods and people that went through it, and whoever had not come out of it yet stays away. Break them
+  all and the raid is over. They also go home once they have enough.
+- The bigger the town and the fuller its warehouses, the more of them come: up to 60, and stronger in every age.
   T says how many a raid would bring now. More friends at home bring more raiders too.
 - A town far from everyone is raided too, and you get word of it. While the world is closed
   at most 3 raids come, and at least 3 villagers are left to start again.

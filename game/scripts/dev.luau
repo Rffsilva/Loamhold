@@ -19,6 +19,7 @@ local spells = require("spells")
 local suits = require("suits")
 local town = require("town")
 local raid = require("raid")
+local siege = require("siege")
 local trains = require("trains")
 local events = require("events")
 local next_event = 0
@@ -876,7 +877,9 @@ local LISTS = {
                     note(p, "You have no town yet: place a Town center first.")
                     return
                 end
-                note(p, raid.raid(t, 8) .. " raiders are on their way to the town.")
+                -- (never less than the whole siege of this age, so there is something to see)
+                local plan = siege.plan(t.age, math.max(town.raiders(t), ({ 10, 20, 30, 45 })[t.age]))
+                note(p, raid.raid(t, { plan = plan }) .. " raiders are on their way to the town.")
             end },
             { name = "Next age of the town", run = function(p)
                 local t = town.of(p)
@@ -985,17 +988,20 @@ local LISTS = {
                 note(p, of(p).many .. " x " .. big(kind) .. " in front of you.")
             end })
         end
-        for _, kind in { "void_thief", "void_fighter", "void_shooter", "void_breaker" } do
-            table.insert(list, { name = "Raider, " .. string.sub(kind, 6), run = function(p)
-                local t = town.of(p)
-                for _, at in in_front(p, of(p).many) do
-                    if t and t.builds[1] then
-                        raid.one(t, kind, at)
+        local function raiders(kinds)
+            for _, kind in kinds do
+                table.insert(list, { name = "Raider, " .. string.sub(kind, 6), run = function(p)
+                    local t = town.of(p)
+                    for _, at in in_front(p, of(p).many) do
+                        if t and t.builds[1] then
+                            raid.one(t, kind, at)
+                        end
                     end
-                end
-                note(p, if t then "Raiders, on their way to your town." else "You have no town for them to raid.")
-            end })
+                    note(p, if t then "Raiders, on their way to your town." else "You have no town for them to raid.")
+                end })
+            end
         end
+        raiders({ "void_thief", "void_fighter", "void_shooter", "void_breaker" })
         table.insert(list, { name = "Void gate", run = function(p)
             local e = game.entity(p)
             local at = in_front(p, 1, 9)[1]
@@ -1010,6 +1016,7 @@ local LISTS = {
             void.rift(at, math.deg(math.atan2(e.pos.z - at.z, e.pos.x - at.x)))
             note(p, "An old rift, as they stand in deep caves.")
         end })
+        raiders({ "void_climber", "void_colossus", "void_hurler" })
         return list
     end,
     zo = function()
