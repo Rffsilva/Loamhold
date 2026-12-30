@@ -116,7 +116,7 @@ things follow these rules.
 - There is one bar: the tool's skills, or things. Never show two bars, or make the wheel the only way to something.
 - Left click uses what is in the hand (`held`, `hand_slot`), right click places, eats or plants the thing chosen (`chosen`).
 - A suit has two keys: F, its way of moving (`u.press`, `u.hold` in `scripts/suits.luau`),
-  and R, its big move. No suit or tool takes Space, Shift, W A S D or E, or changes what
+  and R, its big move. No suit or tool takes Space, Shift, C (dodge), W A S D or E, or changes what
   they do; a suit may jump higher or run faster. Armour works under every suit.
 
 ## Stamina: the rules
@@ -127,6 +127,8 @@ Ricardo (2026-12-30): running, dodging and jumping tire you. `scripts/stamina.lu
   jump no longer clears a block; `stamina-small-jump` tests it.
 - A drink, a wonder or something worn that helps gets `breath` (1 is twice as fast back) in its buff or among what armour does; they add up.
   Nothing may be needed for it: no upkeep.
+- `scripts/dodge.luau` is everybody's dodge (Ricardo, 2026-12-30): C, 20 stamina, nothing hits while it lasts, only from the ground. Its clips are
+  `dodge` and `own_dodge` on every hero and suit; a new body needs both.
 - A skill that is a dodge has `tires` (the fifth value in classes.luau). Any other effort: `stamina.ready(p)`, then `stamina.spend(p, n)`.
 - Riding, swimming, flying, a suit's F and R and dashes take none. Stamina does the tiring, so running costs no extra food.
 
