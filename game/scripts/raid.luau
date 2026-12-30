@@ -13,6 +13,7 @@ local kit = require("kit/core")
 local health = require("kit/health")
 local nodes = require("nodes")
 local combat = require("combat")
+local horde = require("horde")
 local town = require("town")
 local walk = require("walk")
 local foes = require("foes")
@@ -29,6 +30,7 @@ local ALIVE = 24 -- raiders about at once: the others wait in their gates
 local BAG, GRAB = 45, 15 -- what one thief carries off, and takes at a time
 local RISE = 10 -- seconds someone who fell lies there before they get up as one of theirs
 local CLEAR = 14 -- a gate stays this far from every building
+local LEAVE = 0.6 -- of the villagers are left alone, and never fewer than 3
 local PEOPLE = 45 -- what one of the people is worth to them, in goods
 local ENOUGH = 14 -- goods for each raider that came: with that much they go home
 local WEAK = 0.12 -- of a blow is left against walls, gates and towers, from all but those who are there to break them
@@ -525,7 +527,7 @@ local function victim_of(w, e, now)
             people -= if not o.captive then 1 else 0
         end
     end
-    if people <= 3 then
+    if people <= g.floor then
         return nil
     end
     local best = 32
@@ -566,6 +568,15 @@ local function tower_near(w, e)
     return nil
 end
 
+-- Enough of the villagers fell: they leave the rest alone, or there would be no town to come back to.
+local function spared(g)
+    local n = 0
+    for _, u in g.t.units do
+        n += if u.kind == "villager" then 1 else 0
+    end
+    return n <= g.floor
+end
+
 -- The nearest of the people within `far`.
 local function prey_of(w, e, far)
     local best, prey = far, nil
@@ -574,8 +585,9 @@ local function prey_of(w, e, far)
         prey = game.entity(taunted)
         return prey, kit.dist(prey.pos, e.pos)
     end
+    local spare = spared(w.group)
     for _, u in w.group.t.units do
-        local o = game.entity(u.id)
+        local o = not u.held and (u.def.soldier or not spare) and game.entity(u.id)
         local d = o and kit.dist(o.pos, e.pos)
         if d and d < best then
             best, prey = d, o
@@ -682,6 +694,7 @@ local function think(w, now)
         local o = u and game.entity(u.id)
         if o and kit.dist(o.pos, e.pos) < w.how.reach + 0.3 then
             if now >= w.next then
+                u.cower = now + 1.5 -- (frozen with fear)
                 strike(w, o.pos, function(at)
                     if g.t.by_id[u.id] and not u.held and foes.still(at, u.id, w.how.reach + 0.8) then
                         town.seize(u, w.id)
@@ -693,7 +706,7 @@ local function think(w, now)
             end
             return
         elseif o then
-            prey = o -- (after them)
+            prey, pace = o, pace * 1.35 -- (after them, faster than anyone runs)
         end
     end
     if not prey and w.store ~= store then -- (each its own place along the walls)
@@ -702,7 +715,7 @@ local function think(w, now)
     local goal = if prey then prey.pos else w.spot
     local how = walk.go(w, e, goal, if prey then w.how.reach * 0.7 elseif shoots then 7 else 0.8, w.how.speed * pace, 1300)
     clip(w, if how == "walking" then (if steals then "run" else "walk") else nil)
-    if how == "stuck" and not breaks then -- shut out: over a ladder, or it waits for the brutes and hacks away meanwhile
+    if how == "stuck" and not breaks and now >= (w.busy or 0) then -- shut out: over a ladder, or it waits for the brutes and hacks away meanwhile
         if w.folk and w.victim then
             w.victim, w.look = nil, now + 6
         end
@@ -715,7 +728,10 @@ local function think(w, now)
     end
     if not shoots and (how == "stuck" or not prey) then
         local b = beside(e, if prey then goal else town.middle_of(store))
-        if b and (how == "stuck" or b.kind ~= "wall" or not w.way) then
+        if b and (how == "stuck" or how == "there" or b == store) then -- (what they only pass by is left alone)
+            if b == store then
+                w.busy = now + 2.5 -- (it stands where it wants to be, not shut out)
+            end
             walk.halt(w)
             w.to = { x = goal.x, y = goal.y, z = goal.z }
             w.short, w.again = true, now + 2
@@ -745,15 +761,16 @@ local function come_out(g, gr)
     local k, a = void.KINDS[kind], math.rad(gate.yaw)
     local side = (game.random() - 0.5) * 0.9 * gate.scale
     local x, z = gate.pos.x + math.cos(a) * 0.9 - math.sin(a) * side, gate.pos.z + math.sin(a) * 0.9 + math.cos(a) * side
-    local id = void.body(kind, { x = x, y = math.max(gate.pos.y, nodes.ground(x, z) or 0) + 0.05, z = z }, gate.yaw, { hp = k.hp * g.might, props = { raid = true } })
+    local folk = kind == "void_thief" and g.t.age >= 2 and not gr.catcher -- one in each squad comes for the people, and takes more to stop
+    local id = void.body(kind, { x = x, y = math.max(gate.pos.y, nodes.ground(x, z) or 0) + 0.05, z = z }, gate.yaw, { hp = k.hp * g.might * (if folk then 2.5 else 1), props = { raid = true } })
     if id then
         local w = { id = id, kind = kind, how = k, group = g, gate = gr, next = 0, stay = game.time() + 0.5 }
         all[id] = w
         if kind == "void_climber" then
             w.ladder = true
             game.attach(id, "torso", "void_ladder", { offset = { x = -0.25, y = -1, z = 0.1 }, turn = { 14, 0, 0 }, scale = 0.62 })
-        elseif kind == "void_thief" and g.t.age >= 2 and not gr.catcher then
-            w.folk, gr.catcher = true, true -- one in each squad comes for the people
+        elseif folk then
+            w.folk, gr.catcher = true, true
         end
         game.effect("shadow_burst", { x = x, y = gate.pos.y + 0.8, z = z })
     else
@@ -844,7 +861,7 @@ local function lead(g, now)
     for _, w in all do
         if w.group == g then
             alive += 1
-            thieves += if (w.kind == "void_thief" or w.kind == "void_fallen" or w.kind == "void_climber") and not w.home then 1 else 0
+            thieves += if (w.kind == "void_thief" or w.kind == "void_climber") and not w.home then 1 else 0
         end
     end
     if g.home then
@@ -975,6 +992,14 @@ local function tear_all(t, plan, seconds)
     return out, taken
 end
 
+local function floor_of(t)
+    local n = 0
+    for _, u in t.units do
+        n += if u.kind == "villager" then 1 else 0
+    end
+    return math.max(3, math.ceil(n * LEAVE))
+end
+
 -- A raid comes. o: plan (siege.luau; nil: what the town draws), gates (those that tear open
 -- already), has, lean. Returns how many come.
 function R.raid(t, o)
@@ -989,7 +1014,7 @@ function R.raid(t, o)
     plan.gates = #gates
     plan.n = plan.gates * plan.steps * siege.SQUAD
     local m, now = town.middle_of(t.builds[1]), game.time()
-    local g = { t = t, m = m, gates = {}, ladders = {}, plan = plan, has = o.has or town.forts(t), lean = o.lean, far = 0, got = 0, left = plan.n, n = plan.n, fell = 0, might = siege.might(plan.age), step = 0, till = now + 999 }
+    local g = { t = t, m = m, gates = {}, ladders = {}, plan = plan, has = o.has or town.forts(t), lean = o.lean, far = 0, got = 0, left = plan.n, n = plan.n, fell = 0, might = siege.might(plan.age), step = 0, till = now + 999, floor = floor_of(t) }
     for i, q in gates do
         g.gates[i] = { gate = q.gate, side = q.side, out = {}, took = {}, folk = 0, next = 0 }
         g.far = math.max(g.far, kit.dist(q.gate.pos, m))
@@ -1012,7 +1037,7 @@ end
 -- Who falls while the gate is open gets up as one of theirs, unless it closes in time. (A horse just runs.)
 town.fallen = function(t, u, e)
     local g = t.raid and t.raid.group
-    local gr = g and not g.home and way_out(g, e.pos)
+    local gr = g and not g.home and g.plan.age >= 2 and way_out(g, e.pos) -- (looters raise nobody)
     if not gr or u.def.line == "horse" then
         return false
     end
@@ -1037,7 +1062,7 @@ end
 function R.one(t, kind, pos)
     local m = town.middle_of(t.builds[1])
     local gr = { gate = { pos = pos, state = "open", next = 0, scale = 1, yaw = 0 }, side = 0, out = { kind }, took = {}, folk = 0, next = 0 }
-    local g = { t = t, m = m, gates = { gr }, ladders = {}, plan = { age = t.age, gates = 1, steps = 1, n = 1 }, has = town.forts(t), far = 60, got = 0, left = 1, n = 1, fell = 0, might = town.might(t), step = 1, step_at = game.time(), till = game.time() + LONG }
+    local g = { t = t, m = m, gates = { gr }, ladders = {}, plan = { age = t.age, gates = 1, steps = 1, n = 1 }, has = town.forts(t), far = 60, got = 0, left = 1, n = 1, fell = 0, might = town.might(t), step = 1, floor = floor_of(t), step_at = game.time(), till = game.time() + LONG }
     table.insert(groups, g)
     come_out(g, gr)
 end
@@ -1046,7 +1071,7 @@ end
 function R.dusk(seconds)
     for _, t in town.towns do
         if not t.loading and t.builds[1].done and not t.raid then
-            if (t.nights or 0) >= 1 and game.random() >= 0.12 * town.rank("quiet") then
+            if (t.nights or 0) >= 1 and not horde.raiding(t) and town.tempts(t) then
                 local plan, has = town.raid_plan(t), town.forts(t)
                 local gates, sides = {}, {}
                 for _, q in kit.players() do
@@ -1221,7 +1246,7 @@ function R.nightfall()
             t.raid, t.calm = nil, nil
             if plan and not plan.at then
                 t.raid = plan -- the last one is still here
-            elseif plan or (not calm and t.nights > 1 and game.random() >= 0.12 * town.rank("quiet")) then -- the first night is quiet
+            elseif plan or (not calm and t.nights > 1 and not horde.raiding(t) and town.tempts(t)) then -- the first night is quiet
                 if near then
                     R.raid(t, plan)
                 else -- nobody is there to see it

@@ -1,0 +1,38 @@
+format = 1
+model = "d426b4412173104512403f7bd41ed04a"
+size = [
+    10,
+    39,
+    10,
+]
+solid = 786
+description = "a skull on a stake, at the edge of a camp of the dead"
+source = "built from 8 shape(s)"
+created = "2026-12-30T14:21:39Z"
+materials = [
+    [
+    2097,
+    393,
+],
+    [
+    277,
+    189,
+],
+    [
+    263,
+    138,
+],
+    [
+    2104,
+    66,
+],
+]
+
+[fine]
+model = "f2570ed7b90f94253dfab287de730f3f"
+size = [
+    19,
+    78,
+    20,
+]
+detail = 2

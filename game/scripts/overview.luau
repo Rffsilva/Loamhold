@@ -574,6 +574,8 @@ local function tag_of(t, b, now, crew)
     local name = def.name .. ROMAN[b.level]
     if b.hit and now - b.hit < 4 then
         return name .. "  under attack", RED
+    elseif town.overrun(b) then
+        return name .. "  overrun: mend it", RED
     elseif b.grow then
         return name .. "  level " .. b.level + 1 .. ": " .. math.floor(b.grow * 100) .. "%", BEGUN
     elseif b.ore == 0 then
@@ -896,14 +898,17 @@ local function next_step(t)
     elseif t.age >= 4 and not have.smithy then
         return "A smithy makes tools: for level 3, and iron at the market"
     elseif t.age >= 2 and not have.barracks and not have.range then
-        return "Raiders come at night: build an archery range"
+        return "The dead come at night: build an archery range"
     elseif t.age >= 3 and town.special(t) and not have[town.special(t)] then
         local def = B[town.special(t)]
         return "Only this land has a " .. string.lower(def.name) .. ". With " .. string.lower(town.TREATS[def.makes].name) .. ", " .. town.TREATS[def.makes].does
     elseif t.age >= 2 and soldiers == 0 then
         return "No soldiers yet: militia need wheat and wood, slingers wheat and stone"
-    elseif t.age >= 2 and not have.wall then
-        return "Walls keep raiders out. Put gates in them for your people"
+    elseif t.age >= 2 and not t.light then
+        return "Close a ring of walls, with gates in it: their lamps keep the dead off all that is inside"
+    elseif t.light and #town.exposed(t) > 0 then
+        local out = #town.exposed(t)
+        return out .. (if out == 1 then " building stands" else " buildings stand") .. " outside the lit walls, where the dead can get at " .. (if out == 1 then "it" else "them")
     elseif a then
         return "On the left: what your town needs to become a " .. a.name
     end
@@ -1950,7 +1955,7 @@ function O.look_raid(v)
     local r = v.t.raid
     if not r then
         local plan = town.raid_plan(v.t)
-        say(v.p, "No raid now. One tonight: " .. plan.n .. " raiders through " .. plan.gates .. (if plan.gates == 1 then " gate" else " gates") .. (if plan.steps > 1 then ", in " .. plan.steps .. " steps" else ""), 6)
+        say(v.p, if not town.envied(v.t) then "Nothing here is worth a gate to the void yet. The dead may still come" else "No raid now. One tonight: " .. plan.n .. " raiders through " .. plan.gates .. (if plan.gates == 1 then " gate" else " gates") .. (if plan.steps > 1 then ", in " .. plan.steps .. " steps" else ""), 6)
         return
     end
     local a = r.side * math.pi / 4

@@ -1,0 +1,42 @@
+format = 1
+model = "1300bed408b49dde23827fc93cd82255"
+size = [
+    16,
+    39,
+    64,
+]
+solid = 18548
+description = "four metres of wall round an outpost of the roman dead"
+source = "built from 22 shape(s)"
+created = "2026-12-30T14:21:41Z"
+materials = [
+    [
+    263,
+    7968,
+],
+    [
+    1994,
+    5024,
+],
+    [
+    2,
+    4416,
+],
+    [
+    273,
+    1060,
+],
+    [
+    302,
+    80,
+],
+]
+
+[fine]
+model = "f8678394ca47561915d0ab51abf8423c"
+size = [
+    32,
+    77,
+    128,
+]
+detail = 2

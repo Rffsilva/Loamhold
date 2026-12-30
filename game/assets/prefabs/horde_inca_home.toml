@@ -1,0 +1,42 @@
+format = 1
+model = "d9ab3762211ad9d33a14679744e70c7b"
+size = [
+    51,
+    48,
+    54,
+]
+solid = 91986
+description = "a home in a camp of the inca dead"
+source = "built from 11 shape(s)"
+created = "2026-12-30T14:21:59Z"
+materials = [
+    [
+    268,
+    31672,
+],
+    [
+    1058,
+    25056,
+],
+    [
+    1057,
+    17280,
+],
+    [
+    1993,
+    16192,
+],
+    [
+    266,
+    1786,
+],
+]
+
+[fine]
+model = "129fd4cf145a7c603e759696a10b51fe"
+size = [
+    102,
+    96,
+    108,
+]
+detail = 2

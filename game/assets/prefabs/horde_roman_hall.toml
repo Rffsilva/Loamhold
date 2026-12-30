@@ -1,0 +1,41 @@
+format = 1
+model = "82aa920d4853644c1a89575a59e4b0b2"
+size = [
+    65,
+    76,
+    102,
+]
+solid = 277440
+description = "the hall of a stronghold of the roman dead"
+source = "built from 20 shape(s)"
+created = "2026-12-30T14:21:41Z"
+materials = [
+    [
+    1992,
+    100032,
+],
+    [
+    1989,
+    99328,
+],
+    [
+    268,
+    43008,
+],
+    [
+    273,
+    27488,
+],
+    [
+    265,
+    5760,
+],
+    [
+    266,
+    1536,
+],
+    [
+    302,
+    288,
+],
+]

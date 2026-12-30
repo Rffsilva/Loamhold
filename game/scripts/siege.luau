@@ -24,12 +24,12 @@ S.AGES = {
         { name = "looters", say = "Looters come first", squads = { "ttfsf", "tftsf" } },
         { name = "ladders", tool = "c", say = "They carry ladders! Throw them down before they are over your walls", squads = { "cftst", "cfttf" } },
     } },
-    { name = "a siege", gates = 3, might = 1.6, steps = {
+    { name = "a siege", gates = 3, might = 1.8, steps = {
         { name = "ladders", tool = "c", say = "Ladders! Throw them down before they are over your walls", squads = { "cftst", "tsftf", "cfttf" } },
         { name = "brutes", tool = "b", say = "Brutes! They break walls and gates: stop them on the way", squads = { "bftst", "bfttf", "cstft" } },
         { name = "the storm", tool = "b", say = "Now all of them storm the town", squads = { "bftts", "cbftt", "bfsft" } },
     } },
-    { name = "a great siege", gates = 4, might = 2.4, steps = {
+    { name = "a great siege", gates = 4, might = 3, steps = {
         { name = "ladders", tool = "c", say = "Ladders! Throw them down before they are over your walls", squads = { "cftst", "bftsf", "cfttf", "bsftt" } },
         { name = "siege engines", tool = "h", say = "Siege engines! They throw over your walls from far off: ride out and break them", squads = { "hftst", "bfttf", "hsftf", "cbftt" } },
         { name = "the colossus", tool = "B", say = "A colossus walks with them! No gate holds it for long", squads = { "Bftts", "bftsf", "hbftt", "Bfstf" } },

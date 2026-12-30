@@ -1,0 +1,38 @@
+format = 1
+model = "a64b77d54c90d7736a3ac97aacb99a44"
+size = [
+    58,
+    48,
+    51,
+]
+solid = 65972
+description = "a home in a camp of the norse dead"
+source = "built from 16 shape(s)"
+created = "2026-12-30T14:22:01Z"
+materials = [
+    [
+    260,
+    46918,
+],
+    [
+    1994,
+    15778,
+],
+    [
+    4,
+    1976,
+],
+    [
+    266,
+    1300,
+],
+]
+
+[fine]
+model = "6711bc70dd57f7da255dc4c19dd826d9"
+size = [
+    116,
+    95,
+    102,
+]
+detail = 2

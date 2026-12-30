@@ -26,6 +26,7 @@ local trees = require("trees")
 local city = require("city")
 local zombies = require("zombies")
 local void = require("void")
+local horde = require("horde")
 
 local M = {}
 
@@ -126,6 +127,40 @@ local function put_up(t, kind)
         end
     end
     return nil
+end
+
+-- A closed ring of finished walls round the town, `r` metres from its middle, with a gate in the
+-- south: a piece at a time. done(why): why is nil when all went well.
+local function ring(t, r, done)
+    t.age = math.max(t.age, 2)
+    for _, res in town.KINDS do
+        t.stock[res] = math.max(t.stock[res], 2000)
+    end
+    local m, first, k = town.middle_of(t.builds[1]), #t.builds + 1, 0
+    local x0, z0, x1, z1 = m.x - r, m.z - r, m.x + r, m.z + r
+    local sides = { { x0, z0, x1, z0 }, { x1, z0 + 1, x1, z1 }, { x1 - 1, z1, x0, z1 }, { x0, z1 - 1, x0, z0 + 1 } }
+    local function go()
+        k += 1
+        local q = sides[k]
+        if q then
+            local why = select(2, town.wall(t, { x = q[1], z = q[2] }, { x = q[3], z = q[4] }))
+            if why then
+                return done(why)
+            end
+        elseif k == 5 then
+            town.gate(t, { x = m.x, y = m.y, z = z1 })
+        else
+            local b = t.builds[first]
+            if not b then
+                return done(nil)
+            elseif not b.done then
+                town.finish(t, b)
+            end
+            first += 1
+        end
+        game.after(0.05, go)
+    end
+    go()
 end
 
 -- A second town in the nearest other land, a station in both and a line between them: a little at a time.
@@ -829,6 +864,47 @@ local LISTS = {
                 local b = put_up(t, kind)
                 town.B[kind].people = people
                 note(p, if b then town.B[kind].name .. " stands." else "There is no place for it, or it stands already.")
+            end },
+            { name = "Lit walls round the town", run = function(p)
+                local t = town.of(p)
+                if not t or not t.builds[1] then
+                    note(p, "You have no town yet: place a Town center first.")
+                    return
+                end
+                ring(t, 12, function(why)
+                    note(p, why or "A ring of walls, with a gate in the south.")
+                end)
+            end },
+            { name = "Camp of the dead", run = function(p)
+                local at, c = in_front(p, 1, 26)[1], horde.near(game.entity(p).pos, 60)
+                if c then
+                    c.size = c.size % horde.BIGGEST + 1
+                    horde.redraw(c)
+                elseif at then
+                    c = horde.put(at, 1)
+                end
+                note(p, if c then horde.NAMES[c.size] .. ", size " .. c.size .. ". Press again: it grows." else "No room for a camp here.")
+            end },
+            { name = "Threat of this land +20", run = function(p)
+                local here = horde.here(game.entity(p).pos)
+                if not here then
+                    note(p, "A peaceful world: the dead have no camps here.")
+                    return
+                end
+                horde.set_threat(here.land, if here.threat >= 100 then 5 else here.threat + 20)
+                here = horde.here(game.entity(p).pos)
+                note(p, "Threat in the " .. here.land .. ": " .. here.threat .. ", " .. string.lower(here.word) .. ".")
+            end },
+            { name = "The dead come tonight", run = function(p)
+                local t = town.of(p)
+                if not t or not t.builds[1] then
+                    note(p, "You have no town yet: place a Town center first.")
+                    return
+                end
+                for _, c in horde.camps do
+                    c.raids = c.size == horde.BIGGEST
+                end
+                note(p, horde.siege(t, math.max(4, horde.strength(t))) .. " of the dead are on their way to the town.")
             end },
         }
     end,

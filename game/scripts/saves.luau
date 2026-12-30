@@ -178,7 +178,7 @@ local function keys(fn)
         "won_harrow", "won_bramble", "won_crag", "won_dune", "won_rime", "won_heart",
         "sh_pick", "tr_start", "tr_suits", "tr_seen", "tr_fighter", "tr_crafter", "tr_builder", "tr_explorer",
         "tl_plains", "tl_forest", "tl_mountains", "tl_desert", "tl_tundra", "tl_heart",
-        "gifts", "tg", "city_harrowgate", "city_rootholm", "city_cinderforge", "city_sunspire", "city_frostport",
+        "gifts", "tg", "horde", "city_harrowgate", "city_rootholm", "city_cinderforge", "city_sunspire", "city_frostport",
     } do
         fn(k)
     end

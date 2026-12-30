@@ -221,6 +221,10 @@ panel at=center w=1370 h=880 gap=14
       button we_6 "{dev_we_6}" if=dev_we_6 w=220
       button we_7 "{dev_we_7}" if=dev_we_7 w=220
       button we_8 "{dev_we_8}" if=dev_we_8 w=220
+      button we_9 "{dev_we_9}" if=dev_we_9 w=220
+      button we_10 "{dev_we_10}" if=dev_we_10 w=220
+      button we_11 "{dev_we_11}" if=dev_we_11 w=220
+      button we_12 "{dev_we_12}" if=dev_we_12 w=220
     label "Ruins: green is beaten, click to change"
     grid cols=6 gap=10
       button mr_1 "{dev_mr_1}" if=dev_mr_1 on=dev_mr_1_on
@@ -271,6 +275,10 @@ panel at=center w=1370 h=880 gap=14
       button fo_7 "{dev_fo_7}" if=dev_fo_7 grow=1
       button fo_8 "{dev_fo_8}" if=dev_fo_8 grow=1
       button fo_9 "{dev_fo_9}" if=dev_fo_9 grow=1
+    row gap=10
+      button fo_10 "{dev_fo_10}" if=dev_fo_10 grow=1
+      button fo_11 "{dev_fo_11}" if=dev_fo_11 grow=1
+      button fo_12 "{dev_fo_12}" if=dev_fo_12 grow=1
     row gap=10
       button zo_1 "{dev_zo_1}" if=dev_zo_1 grow=1
       button zo_2 "{dev_zo_2}" if=dev_zo_2 grow=1
