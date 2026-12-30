@@ -26,7 +26,7 @@ panel at=center w=1250 enter=grow,0.15 gap=16
         text "Walk, Shift runs, Space jumps" grow=1
       row gap=14 w=full across=start
         text "Left click" color=accent w=165
-        text "Use your tool: mine, hit, shoot, till" grow=1
+        text "What is in your hand: mine, hit, shoot, till" grow=1
       row gap=14 w=full across=start
         text "Right click" color=accent w=165
         text "Use the thing chosen: place, eat. Or open" grow=1
@@ -41,16 +41,13 @@ panel at=center w=1250 enter=grow,0.15 gap=16
         text "The map of what you have seen" grow=1
       row gap=14 w=full across=start
         text "Tab" color=accent w=165
-        text "Change between your two tools" grow=1
-      row gap=14 w=full across=start
-        text "X" color=accent w=165
-        text "Bare hands, and back" grow=1
+        text "Your tool and its skills, or building" grow=1
       row gap=14 w=full across=start
         text "1 to 9, wheel" color=accent w=165
-        text "Choose a thing; a tool goes to your hand" grow=1
+        text "Choose the thing in your hand" grow=1
       row gap=14 w=full across=start
         text "1 to 5" color=accent w=165
-        text "Skills, with a class weapon out" grow=1
+        text "Skills, with your tool out" grow=1
       row gap=14 w=full across=start
         text "F, R" color=accent w=165
         text "Your suit: its way to move, its big move" grow=1

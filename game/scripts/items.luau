@@ -136,11 +136,11 @@ for _, c in classes.LIST do
     item(c.weapon, c.label, c.name .. ". " .. c.about .. "\nIn the hand, the bar at the bottom is its skills: 1 to 5", { max = 1, class = c.id })
 end
 
--- What goes in the two tool slots, and works only from there.
+-- What goes in the tool slot, and works only from there: whatever has skills of its own.
+-- Picks, axes, swords, bows and hoes work from the bar.
 for _, d in I do
-    d.equip = d.tool ~= nil or d.class ~= nil or nil
+    d.equip = d.class ~= nil or nil
 end
-I.bow.equip, I.hoe.equip = true, true
 
 -- The tree each tool belongs to (trees.luau): every tool has one.
 local TREE = { pick = "crafter", axe = "crafter", shovel = "crafter", sword = "fighter" }
@@ -149,7 +149,7 @@ for _, d in I do
 end
 I.bow.tree, I.hoe.tree, I.maul.tree = "fighter", "builder", "explorer"
 for id, d in I do
-    assert(not d.equip or d.tree, id)
+    assert(d.tree or not (d.equip or d.tool), id)
 end
 
 M.NUMBER = {}

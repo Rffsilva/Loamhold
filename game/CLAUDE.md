@@ -110,11 +110,11 @@ and runs `../tools/cubiq play .`.
 A tool is a way to play: whoever has it out is a miner, a mage, a farmer. New
 things follow these rules.
 
-- Two tools at most are equipped (bag slots 41 and 42), and work only from there. Tab
-  changes them, X is bare hands. A new tool gets `equip = true` in `scripts/items.luau`.
-- There is one bar, and the tool that is out says what it is: things, or a class
-  weapon's skills. Never show two bars, or make the wheel the only way to something.
-- Left click is the tool (`held`), right click the thing chosen on the bar (`chosen`).
+- One tool is equipped, in its own slot beside the armour (bag slot 41), and works only from there: something with skills
+  of its own (`equip` in `scripts/items.luau`; today the class weapons). Tab takes it out (`s.out`) and puts it away.
+- With it away the player builds and crafts: the bar is things, and the one chosen is in the hand. Picks, axes, hoes, swords and bows are such things.
+- There is one bar: the tool's skills, or things. Never show two bars, or make the wheel the only way to something.
+- Left click uses what is in the hand (`held`, `hand_slot`), right click places, eats or plants the thing chosen (`chosen`).
 - A suit has two keys: F, its way of moving (`u.press`, `u.hold` in `scripts/suits.luau`),
   and R, its big move. No suit or tool takes Space, Shift, W A S D or E, or changes what
   they do; a suit may jump higher or run faster. Armour works under every suit.
@@ -150,7 +150,7 @@ things follow these rules.
 - `scripts/tasks.luau`: the job a player does by hand at a workplace. A new workplace needs a line in `ROUND`, `NOISE` and `SCENE` and a `START`
   function. Its pictures are clay models `kt_*`, drawn in `sources/task-art/sprites.py` and made by `build.py` there (one shared palette:
   each new colour is a material). `pic` places one by its foot, `strike` lets a tool hit, `burst` throws bits. `town-task` and `town-carry` test it.
-- What a player fetches for a workplace is in both arms (`tasks.carried`, models `carry_*`, held in `gear.load`); tools wait until it is put down (X or Tab).
+- What a player fetches for a workplace is in both arms (`tasks.carried`, models `carry_*`, held in `gear.load`); tools wait until it is put down (Tab).
 - Looks (`scripts/looks.luau`): `STYLE` is what each age builds with, `CENTER` the four town centers, `house` and `MORE` what levels add. A building's own
   plan is its shape; never draw ages there. A new age changes buildings one after another (`T.restyle`). Look at pictures of every age and level.
 - Every kind of soldier has a body of its own (`town_<kind>`), so it is known from above by its shape and colours.
@@ -247,7 +247,7 @@ things follow these rules.
 
 ## Dying: the after-image
 
-- What is equipped (two tools, armour) never drops. Who falls in the wild with things in the bag leaves an after-image
+- What is equipped (the tool, armour) never drops, nor a pick, sword or the like chosen on the bar. Who falls in the wild with things in the bag leaves an after-image
   (`scripts/shade.luau`): their own body in the colours of the void, holding what was in the bag. It is weak (always the
   same life and blow), stays within 24 m of where it rose, and beaten it gives the things back.
 - One at a time (the owner's rule, as in Dark Souls): falling again before that loses the first one and all it held, also with an

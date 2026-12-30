@@ -466,7 +466,7 @@ local function clear_bag(p)
     end
     d.sure = nil
     local s = host.st(p)
-    for i = 1, 42 do
+    for i = 1, 41 do
         s.inv[i] = nil
     end
     s.dirty = true
@@ -957,9 +957,9 @@ local LISTS = {
         local list = {}
         for _, arm in ARMS do
             local c, id = arm.c, arm.id
-            table.insert(list, { icon = "i_" .. id, on = bag.count(host.st(p).inv, 1, 42, id) > 0, tip = I[id].label .. "\n" .. c.name .. ". " .. c.about, run = function()
+            table.insert(list, { icon = "i_" .. id, on = bag.count(host.st(p).inv, 1, 41, id) > 0, tip = I[id].label .. "\n" .. c.name .. ". " .. c.about, run = function()
                 local s = host.st(p)
-                if bag.count(s.inv, 1, 42, id) == 0 and not give(p, id, 1) then
+                if bag.count(s.inv, 1, 41, id) == 0 and not give(p, id, 1) then
                     note(p, "The bag is full.")
                     return
                 end

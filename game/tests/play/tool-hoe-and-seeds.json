@@ -1,5 +1,5 @@
 {
-  "description": "Left click tills with the hoe while right click plants the seeds chosen on the bar",
+  "description": "Chosen on the bar, the hoe tills with left click; then the seeds are planted with right click",
   "world": "main",
   "bots": [
     "ana"
@@ -130,6 +130,15 @@
             -0.95,
             0.1
           ]
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "key5"
         }
       ]
     },
