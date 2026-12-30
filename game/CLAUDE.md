@@ -6,7 +6,7 @@ options with one recommended, never an open question.
 
 This folder is the whole game; the repository around it is described in `../CLAUDE.md`. Its name is
 Loamhold everywhere: files, commits, releases. Everything in it is our own:
-models in Clay, movement in Kata, sounds in Hum. No borrowed look-alikes.
+models in Clay, movement in Kata, sounds in Hum (many mix real recordings, credited in `CREDITS.md`). No borrowed look-alikes.
 
 ## Check the setup first
 
