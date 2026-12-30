@@ -118,7 +118,7 @@ end
 -- The slot of the tool that is out, or nil: bare hands.
 local function tool_slot(p)
     local s = st(p)
-    return if not s.away and s.inv[WORN + s.tool] then WORN + s.tool else nil
+    return if not s.away and not tasks.carried(p) and s.inv[WORN + s.tool] then WORN + s.tool else nil
 end
 
 local function has_class_out(p)
@@ -129,7 +129,7 @@ end
 -- The thing chosen on the bar, for the right button; none while the bar is skills.
 local function chosen(p)
     local s = st(p)
-    return if has_class_out(p) then nil else s.inv[s.sel]
+    return if has_class_out(p) or tasks.carried(p) then nil else s.inv[s.sel]
 end
 
 -- What is in the hand, for the left button: the tool that is out, else the thing
@@ -200,6 +200,7 @@ local function show_hand(p)
     local s = st(p)
     local it = held(p)
     local id = if it then it.id else ""
+    local load = tasks.carried(p) -- goods for a workplace fill both arms
     spells.wield(p, id)
     local shape = combat.shape(p)
     local paws = shape and shape.arm or nil
@@ -207,13 +208,14 @@ local function show_hand(p)
     local it2 = chosen(p)
     local pick = if it2 then it2.id else ""
     local look = shaman.look(p, id)
-    if s.hand_look ~= look and s.in_hand == id then -- the same weapon in another light
+    id = if load then "carry_" .. load else id
+    if s.hand_look ~= look and s.in_hand == id and not load then -- the same weapon in another light
         local model, how = gear.in_hand(if paws then nil else look)
         game.hold(p, model, arm, how)
     end
     s.hand_look = look
     if s.in_hand ~= id or s.arm ~= arm or s.picked ~= pick then
-        local new = if s.picked ~= pick and pick ~= "" then pick else id -- the name to show
+        local new = if load then "" elseif s.picked ~= pick and pick ~= "" then pick else id -- the name to show
         s.in_hand, s.arm, s.picked = id, arm, pick
         if s.lamp then
             game.unmark(s.lamp)
@@ -224,6 +226,9 @@ local function show_hand(p)
             s.lamp = game.light(p, glow[1], { color = glow[2], strength = glow[3], flicker = glow[4], height = 1.2, side = 0.4, ahead = 0.4 })
         end
         local model, how = gear.in_hand(if it and not paws then look else nil)
+        if load then
+            model, how = gear.load(load, true)
+        end
         game.hold(p, model, arm, how)
         s.name_turn = (s.name_turn or 0) + 1
         local turn = s.name_turn
@@ -243,7 +248,7 @@ local function show_hand(p)
     local function id_at(i)
         return if inv[i] then inv[i].id else nil
     end
-    gear.show(p, if it then look else nil, { id_at(BAG + 1), id_at(BAG + 2), id_at(BAG + 3), id_at(BAG + 4) }, animal, suits.of(p) ~= nil)
+    gear.show(p, if it then look else nil, { id_at(BAG + 1), id_at(BAG + 2), id_at(BAG + 3), id_at(BAG + 4) }, animal, suits.of(p) ~= nil, load)
 end
 
 -- Why this player can't make a thing: the better weapons take a crafter.
@@ -3249,6 +3254,8 @@ game.on("control", function(p, name, down)
         else
             hint(p, "F and R are for suits: press E and click one to wear it.", 3)
         end
+    elseif (name == "tool" or name == "away") and tasks.put_down(p) then
+        sound.to(p, "touch_wood", 0.3)
     elseif name == "tool" then
         -- from bare hands: the same tool again
         if s.away then
@@ -3917,6 +3924,12 @@ tasks.setup({
         close_menu(p)
     end,
     note = hint,
+    hands = function(p)
+        show_hand(p)
+    end,
+    free = function(p) -- can this player go on carrying something?
+        return state[p] ~= nil and game.entity(p) ~= nil and worlds.inside(p) and not health.is_dead(p) and not title.is_open(p)
+    end,
 })
 town.setup({
     give = give, take = take, count = count, spawn_foe = spawn_foe,

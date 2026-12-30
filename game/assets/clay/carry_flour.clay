@@ -1,0 +1,9 @@
+model carry_flour "a sack of flour, held in both arms"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color cloth #dcc394
+color seam #b0905c
+color flour #fbf6ea
+hull -0.15,-0.05,-0.3 0.15,-0.05,-0.3 -0.19,0.1,-0.3 0.19,0.1,-0.3 -0.13,0.26,-0.28 0.13,0.26,-0.28 -0.15,-0.05,0.24 0.15,-0.05,0.24 -0.19,0.1,0.24 0.19,0.1,0.24 -0.13,0.26,0.22 0.13,0.26,0.22 0,0.1,0.36 color=cloth
+cyl 0,0.1,0.3 0,0.1,0.34 r=0.1 color=seam
+cyl 0,0.1,0.34 0,0.1,0.46 r=0.07,0.15 color=cloth
+ball at=0,0.262,-0.03 size=0.2,0.03,0.26 color=flour

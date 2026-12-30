@@ -833,8 +833,27 @@ end
 
 ---------------------------------------------------------------- the way in
 
+-- The good a player has in both arms, or nil: seen in their hands (show_hand in main.luau), which do
+-- nothing else until it is put down.
+function M.carried(p)
+    local s = sacks[p]
+    return if s and not s.empty then s.res else nil
+end
+
+-- Both arms bent round the load, for everyone who looks.
+local function arms(p, on)
+    for _, side in { "l", "r" } do
+        local z = if side == "l" then 1 else -1
+        pcall(game.bend, p, "arm_" .. side, if on then { turn = { 0, 0, 38 }, fade = 0.2 } else nil)
+        pcall(game.bend, p, "elbow_" .. side, if on then { turn = { 0, z * 14, 58 }, fade = 0.2 } else nil)
+    end
+end
+
 local function sack_look(p, on)
-    pcall(if on then game.attach else game.detach, p, "torso", if on then "ld_coffee" else nil, if on then { offset = { x = -0.3, y = 0.1, z = 0 } } else nil)
+    if game.entity(p) then
+        arms(p, on)
+        host.hands(p)
+    end
 end
 
 function M.drop(p, back)
@@ -845,10 +864,31 @@ function M.drop(p, back)
             s.t.dirty = true
         end
         sacks[p] = nil
-        sack_look(p, false)
+        if not s.empty then
+            sack_look(p, false)
+        end
         game.ui_set(p, "sack", nil)
     end
 end
+
+-- Hands wanted for something else: the load goes back to the town. True if there was one.
+function M.put_down(p)
+    local s = sacks[p]
+    if not M.carried(p) then
+        return false
+    end
+    host.note(p, "You put the " .. town.good(s.res) .. " down: villagers bring it back", 3)
+    M.drop(p, true)
+    return true
+end
+
+game.every(0.5, function()
+    for p in table.clone(sacks) do
+        if not host.free(p) then
+            M.drop(p, true)
+        end
+    end
+end)
 
 -- What to fetch, and where from.
 function M.ask(p, t, b)
@@ -885,7 +925,7 @@ function M.fetch(p, t, b)
     sack_look(p, true)
     local e = game.entity(p)
     sound.at("pickup", e.pos, 0.4)
-    game.ui_set(p, "sack", "Carry the " .. town.good(s.res) .. " to the " .. string.lower(B[s.kind].name))
+    game.ui_set(p, "sack", "Carry the " .. town.good(s.res) .. " to the " .. string.lower(B[s.kind].name) .. " (X puts it down)")
     return true
 end
 

@@ -95,10 +95,13 @@ end)
 
 -- Show what p carries and wears. `hand`: the item id in the hand (or nil);
 -- `armour`: { head, chest, legs, boots } ids; `bare`: true while the body
--- is not a person (an animal shape) or a suit covers it.
-function M.show(p, hand, armour, bare, suited)
+-- is not a person (an animal shape) or a suit covers it; `load`: a good of the town in both arms.
+function M.show(p, hand, armour, bare, suited, load)
     local want = {}
     if not bare then
+        if load then
+            want.hips = { M.load(load) }
+        end
         if hand then
             wield(want, hand)
         end
@@ -140,6 +143,16 @@ function M.in_hand(id)
         return "wp_" .. id, { scale = h[1], offset = { x = h[2], y = h[3], z = 0 }, turn = { x = 0, y = 0, z = 0 } }
     end
     return "i_" .. id, nil
+end
+
+-- Goods of the town in both arms (`own`: as the one who carries them sees them): the model and how it is held.
+local LOADS = { wood = "carry_wood", food = "carry_food", flour = "carry_flour", coal = "carry_coal" }
+function M.load(res, own)
+    local model = LOADS[res] or "carry_flour"
+    if own then
+        return model, { scale = 1.4, offset = { -0.55, 0.24, 0 }, turn = { 0, -8, 0 } }
+    end
+    return model, { offset = { 0.36, 0.26, 0 } }
 end
 
 function M.forget(p)

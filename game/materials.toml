@@ -42061,3 +42061,107 @@ variation = 0.06
 [material.surface]
 relief = 1.0
 round = 1.0
+
+[[material]]
+id = 683
+name = "carry_wood_0"
+description = "a colour of the model carry_wood"
+color = "#f0b969"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 712
+name = "carry_food_0"
+description = "a colour of the model carry_food"
+color = "#82460a"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 741
+name = "carry_food_1"
+description = "a colour of the model carry_food"
+color = "#ffd22d"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 830
+name = "carry_flour_0"
+description = "a colour of the model carry_flour"
+color = "#be914b"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 841
+name = "carry_flour_1"
+description = "a colour of the model carry_flour"
+color = "#ebcd8c"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 853
+name = "carry_coal_0"
+description = "a colour of the model carry_coal"
+color = "#824b14"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 855
+name = "carry_wood_1"
+description = "a colour of the model carry_wood"
+color = "#6e5541"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 881
+name = "carry_wood_2"
+description = "a colour of the model carry_wood"
+color = "#d7b987"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0

@@ -1,0 +1,30 @@
+format = 1
+model = "5785c062e45ec1475a2aef6033371bea"
+size = [
+    6,
+    6,
+    12,
+]
+solid = 278
+description = "a sack of flour, held in both arms"
+source = "written in Clay (assets/clay/carry_flour.clay)"
+created = "2026-12-30T09:29:20Z"
+materials = [
+    [
+    841,
+    276,
+],
+    [
+    830,
+    2,
+],
+]
+
+[fine]
+model = "e2dc2af209e69e3524a5184e129ea1de"
+size = [
+    24,
+    21,
+    48,
+]
+detail = 4
