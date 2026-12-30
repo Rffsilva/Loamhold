@@ -509,7 +509,7 @@ bar shows every skill in the color of its element.
 | Avatar | A firestorm | A healing vortex | Skin of rock, foes go for you | Very fast, with lightning |
 
 - Left click is a quick blow, right click a slam that changes with the element in the mace.
-- An avatar lasts 15 seconds: you blaze from head to foot in the color of the element, the other
+- An avatar lasts 15 seconds: one big flame in the color of the element stands around you, the other
   four skills turn to it and are ready at once.
 - In first person you see your own arms and mace do what others see them do, with the effects on the mace.
 - **Critical blows.** The mace glows brighter with each blow that is not critical, and the next

@@ -549,7 +549,7 @@ for el, a in AVATARS do
             play("sk_evoker_3", c.pos, 0.35)
             play(if el == "air" then "thunder" elseif el == "water" then "splash" elseif el == "earth" then "quake" else "fire_hit", c.pos, 0.5)
             local loop = game.flare("sh_avatar_" .. el, c.p)
-            local light = game.light(c.p, 9, { color = M.LIGHT[el], strength = 2, flicker = if el == "fire" then 0.4 else 0.1 })
+            local light = game.light(c.p, 7, { color = M.LIGHT[el], strength = 0.9, flicker = if el == "fire" then 0.4 else 0.1 })
             local b = table.clone(a.buff)
             b.label, b.el, b.next, b.turn = "Avatar of " .. M.NAME[el], el, 0, 0
             b.on_end = function()

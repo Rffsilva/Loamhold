@@ -5,5 +5,5 @@ at 0-0.25 spark rate=120 on=body pos=0,1,0 dir=in area=3.6 within=shell speed=12
 at 0.25 ring on=ground pos=0,0.08,0 face=ground size=1>15:out width=0.8>0.05 life=0.6 eaten=0>0.1>1
 at 0.3 ring on=ground pos=0,0.08,0 face=ground size=0.6>10:out width=0.4>0.05 life=0.55 color=core eaten=0>0.1>1
 at 0.25 spark count=40 on=body pos=0,1,0 dir=out speed=6..13 rise=-4 size=0.1>0.02 life=0.4..0.7
-at 0.25 light on=body pos=0,1.4,0 size=14 amount=4>0 life=0.6
+at 0.25 light on=body pos=0,1.4,0 size=10 amount=2>0 life=0.6
 at 0.25 shake amount=0.025>0 life=0.35

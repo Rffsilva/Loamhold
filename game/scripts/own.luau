@@ -9,6 +9,7 @@ local M = {}
 local BACK, LEFT = -0.3, -0.08 -- the body, from its place: metres ahead and to the right
 local REACH = 0.1 -- the arms come this much forward at the shoulders
 local UPRIGHT = 9 -- degrees back while running
+local SHOULDER = { x = -0.2, y = -0.24 } -- from the eyes: metres ahead and up
 local STEEP = 70 -- degrees the arms follow the view up and down
 M.CLIPS = { slash = "own_slash", slam = "own_slam", cast = "own_cast", call = "own_call", palms = "own_palms", smash = "own_slam" }
 
@@ -37,8 +38,11 @@ function M.rest(p)
 end
 
 local function arms(p, pitch, fade)
+    -- looking up, the shoulders come along: turned only in place, the arms would rise before the eyes
+    local a = math.rad(math.clamp(pitch, 0, 50))
+    local x, y = SHOULDER.x * math.cos(a) - SHOULDER.y * math.sin(a) - SHOULDER.x, SHOULDER.x * math.sin(a) + SHOULDER.y * math.cos(a) - SHOULDER.y
     for _, part in { "arm_r", "arm_l" } do
-        game.bend(p, part, { shift = { REACH, 0, 0 }, turn = { 0, 0, pitch }, fade = fade })
+        game.bend(p, part, { shift = { REACH + x, y, 0 }, turn = { 0, 0, pitch }, fade = fade })
     end
 end
 
