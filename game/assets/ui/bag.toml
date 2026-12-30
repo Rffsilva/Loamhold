@@ -972,10 +972,47 @@ color = "#F0DDB8"
 max = "100"
 
 [[elements]]
+id = "w1"
+kind = "slot"
+anchor = "center"
+offset = [52.0, -130.0]
+size = [62.0, 62.0]
+font = 20.0
+color = "#FFFFFF"
+background = "#574231FF"
+value = "w1"
+max = "100"
+click = true
+
+[[elements]]
+id = "w2"
+kind = "slot"
+anchor = "center"
+offset = [118.0, -130.0]
+size = [62.0, 62.0]
+font = 20.0
+color = "#FFFFFF"
+background = "#574231FF"
+value = "w2"
+max = "100"
+click = true
+
+[[elements]]
+id = "wl"
+kind = "text"
+anchor = "center"
+offset = [85.0, -86.0]
+size = [140.0, 24.0]
+text = "Worn: X, Z"
+font = 18.0
+color = "#F0DDB8"
+max = "100"
+
+[[elements]]
 id = "gd"
 kind = "text"
 anchor = "center"
-offset = [-16.0, -76.0]
+offset = [-16.0, -52.0]
 size = [300.0, 32.0]
 text = "{guard}"
 font = 18.0

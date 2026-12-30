@@ -44153,3 +44153,69 @@ variation = 0.06
 [material.surface]
 relief = 1.0
 round = 1.0
+
+[[material]]
+id = 2016
+name = "i_grapple_0"
+description = "a colour of the model i_grapple"
+color = "#dca537"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 2019
+name = "i_belt_lantern_0"
+description = "a colour of the model i_belt_lantern"
+color = "#c86428"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 2020
+name = "i_belt_lantern_1"
+description = "a glowing colour of the model i_belt_lantern"
+color = "#ffd750"
+roughness = 0.75
+emission = 0.8
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 2021
+name = "i_silver_necklace_0"
+description = "a metal colour of the model i_silver_necklace"
+color = "#e6f5ff"
+roughness = 0.75
+emission = 0.0
+metal = true
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 2022
+name = "i_sand_veil_0"
+description = "a colour of the model i_sand_veil"
+color = "#1e73c8"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0

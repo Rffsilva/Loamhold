@@ -1,0 +1,151 @@
+{
+  "description": "Twenty seconds of running and you are out of breath: you go on, walking",
+  "world": "main",
+  "bots": [
+    "ana"
+  ],
+  "steps": [
+    {
+      "ticks": 30
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "t_play"
+        }
+      ]
+    },
+    {
+      "ticks": 206
+    },
+    {
+      "ticks": 75,
+      "inputs": [
+        {
+          "bot": "ana",
+          "move": [
+            0,
+            -1
+          ],
+          "run": true
+        }
+      ]
+    },
+    {
+      "ticks": 75,
+      "inputs": [
+        {
+          "bot": "ana",
+          "move": [
+            0,
+            1
+          ],
+          "run": true
+        }
+      ]
+    },
+    {
+      "ticks": 75,
+      "inputs": [
+        {
+          "bot": "ana",
+          "move": [
+            0,
+            -1
+          ],
+          "run": true
+        }
+      ]
+    },
+    {
+      "ticks": 75,
+      "inputs": [
+        {
+          "bot": "ana",
+          "move": [
+            0,
+            1
+          ],
+          "run": true
+        }
+      ]
+    },
+    {
+      "ticks": 75,
+      "inputs": [
+        {
+          "bot": "ana",
+          "move": [
+            0,
+            -1
+          ],
+          "run": true
+        }
+      ]
+    },
+    {
+      "ticks": 75,
+      "inputs": [
+        {
+          "bot": "ana",
+          "move": [
+            0,
+            1
+          ],
+          "run": true
+        }
+      ]
+    },
+    {
+      "ticks": 75,
+      "inputs": [
+        {
+          "bot": "ana",
+          "move": [
+            0,
+            -1
+          ],
+          "run": true
+        }
+      ]
+    },
+    {
+      "ticks": 75,
+      "inputs": [
+        {
+          "bot": "ana",
+          "move": [
+            0,
+            1
+          ],
+          "run": true
+        }
+      ]
+    },
+    {
+      "ticks": 24,
+      "inputs": [
+        {
+          "bot": "ana",
+          "move": [
+            0,
+            -1
+          ],
+          "run": true
+        }
+      ]
+    }
+  ],
+  "expect": [
+    {
+      "expect": "no_errors"
+    },
+    {
+      "expect": "hud",
+      "bot": "ana",
+      "contains": "Out of breath"
+    }
+  ]
+}

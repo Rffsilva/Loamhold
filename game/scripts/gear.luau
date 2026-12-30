@@ -51,6 +51,28 @@ local function wield(want, id)
     end
 end
 
+-- The things of the utility slots: where each hangs, on a part of the rig that slot i has for itself (`neck_1`, `belt_2`).
+-- What hangs on the belt is on the right for the first slot and on the left for the second.
+local HANGS = {
+    grapple = { "belt", { 0.02, -0.02, 0.21 }, 0.42 }, belt_lantern = { "belt", { 0.05, -0.05, 0.22 }, 0.34 }, smoke_pot = { "belt", { 0.0, -0.02, 0.22 }, 0.42 },
+    silver_necklace = { "neck", { 0.21, 0.13, 0 }, 0.45 }, fire_scarf = { "neck", { 0.02, 0.06, 0 }, 0.6 }, sand_veil = { "neck", { 0.02, 0.24, 0 }, 0.6 },
+    parachute = { "neck", { -0.22, 0.02, 0 }, 0.6 },
+}
+M.HANGS = HANGS
+local function hang(want, worn, open)
+    for i, id in worn do
+        local at = HANGS[id]
+        if at then
+            local o = at[2]
+            local model, scale, offset = "i_" .. id, at[3], { o[1], o[2], if i % 2 == 0 then -o[3] else o[3] }
+            if id == "parachute" and open then
+                model, scale, offset = "wu_parachute_open", 1, { -0.05, 1.45, 0 }
+            end
+            want[at[1] .. "_" .. i] = { model, { offset = offset, scale = scale } }
+        end
+    end
+end
+
 -- What each player has on (part = { model, how }) and what they should have.
 local shown, goal = {}, {}
 
@@ -95,8 +117,9 @@ end)
 
 -- Show what p carries and wears. `hand`: the item id in the hand (or nil);
 -- `armour`: { head, chest, legs, boots } ids; `bare`: true while the body
--- is not a person (an animal shape) or a suit covers it; `load`: a good of the town in both arms.
-function M.show(p, hand, armour, bare, suited, load)
+-- is not a person (an animal shape) or a suit covers it; `load`: a good of the town in both arms;
+-- `worn`: what is in the utility slots, `open`: the parachute is.
+function M.show(p, hand, armour, bare, suited, load, worn, open)
     local want = {}
     if not bare then
         if load then
@@ -109,6 +132,7 @@ function M.show(p, hand, armour, bare, suited, load)
             for slot = 1, 4 do
                 wear(want, slot, armour[slot])
             end
+            hang(want, worn or {}, open)
         end
     end
     shown[p] = shown[p] or {}

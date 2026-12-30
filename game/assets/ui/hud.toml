@@ -163,6 +163,80 @@ color = "#FFE9A8"
 max = "100"
 
 [[elements]]
+id = "wb1"
+kind = "panel"
+anchor = "bottom"
+offset = [-484.0, -14.0]
+size = [72.0, 72.0]
+font = 32.0
+color = "#FFFFFF"
+background = "#14141ACC"
+max = "100"
+show_if = "wk1"
+
+[[elements]]
+id = "w1"
+kind = "slot"
+anchor = "bottom"
+offset = [-484.0, -19.0]
+size = [62.0, 62.0]
+font = 24.0
+color = "#FFFFFF"
+background = "#3A3A44B0"
+value = "w1"
+max = "100"
+show_if = "wk1"
+
+[[elements]]
+id = "wt1"
+kind = "text"
+anchor = "bottom"
+offset = [-484.0, -88.0]
+size = [72.0, 24.0]
+text = "{wk1}"
+font = 18.0
+color = "#FFE9A8"
+max = "100"
+show_if = "wk1"
+
+[[elements]]
+id = "wb2"
+kind = "panel"
+anchor = "bottom"
+offset = [-560.0, -14.0]
+size = [72.0, 72.0]
+font = 32.0
+color = "#FFFFFF"
+background = "#14141ACC"
+max = "100"
+show_if = "wk2"
+
+[[elements]]
+id = "w2"
+kind = "slot"
+anchor = "bottom"
+offset = [-560.0, -19.0]
+size = [62.0, 62.0]
+font = 24.0
+color = "#FFFFFF"
+background = "#3A3A44B0"
+value = "w2"
+max = "100"
+show_if = "wk2"
+
+[[elements]]
+id = "wt2"
+kind = "text"
+anchor = "bottom"
+offset = [-560.0, -88.0]
+size = [72.0, 24.0]
+text = "{wk2}"
+font = 18.0
+color = "#FFE9A8"
+max = "100"
+show_if = "wk2"
+
+[[elements]]
 id = "xpbar"
 kind = "bar"
 anchor = "bottom"
@@ -261,7 +335,7 @@ show_if = "armor"
 id = "airb"
 kind = "bar"
 anchor = "bottom"
-offset = [203.0, -156.0]
+offset = [203.0, -158.0]
 size = [290.0, 12.0]
 font = 32.0
 color = "#58B6F0"
@@ -269,6 +343,19 @@ background = "#14141AA0"
 value = "air"
 max = "100"
 show_if = "air"
+
+[[elements]]
+id = "stamb"
+kind = "bar"
+anchor = "bottom"
+offset = [203.0, -146.0]
+size = [290.0, 9.0]
+font = 32.0
+color = "{stam_c}"
+background = "#14141AA0"
+value = "stam"
+max = "100"
+show_if = "stam"
 
 [[elements]]
 id = "name"

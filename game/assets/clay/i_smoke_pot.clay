@@ -1,0 +1,10 @@
+model i_smoke_pot "a clay pot with peat smouldering in it"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color p #7b4f2e
+color k #3a3a40
+color e #ff7a1f glow=0.8
+lathe 0,0 0.17,0 0.26,0.2 0.2,0.4 0.23,0.46 0.16,0.46 0.16,0.3 0,0.3 color=p
+cyl at=0,0.36,0 r=0.16 height=0.12 color=k
+ball at=0.05,0.42,0.04 size=0.14,0.08,0.12 color=e
+ball at=0.24*cos(i*60),0.24,0.24*sin(i*60) size=0.09 copies=6 color=e
+ring r=0.225 thick=0.03,0.05 at=0,0.44,0 color=k

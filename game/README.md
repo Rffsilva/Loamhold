@@ -16,6 +16,7 @@ down for ore, and get home before dark.
 | 1 to 5, with your tool out | Its five skills |
 | V, with a mace out | Choose an element for each skill |
 | F, R | The suit you wear: its way of moving, and its one big move |
+| X, Z | The two things of the lands you wear: hook, lantern, smoke ... |
 | E | Inventory and crafting (Shift+click moves a stack quickly) |
 | T | The trees: your points, and what each boss asks |
 | Q | Drop one |
@@ -37,6 +38,19 @@ skills of its own, or one of the explorer's tools. Tab takes it out and puts it 
 A new weapon goes to the empty slot by itself. To change it, put another in the
 slot, or press the number of one on the bar. In worlds from before, one weapon with
 skills stays equipped and whatever else was in the two tool slots is in your bag.
+
+## Stamina
+
+Running, jumping and dodging (Tumble, Leap Away) tire you. A thin green bar over your food shows how much you have
+left, and goes away when you are rested.
+
+- You can run for 20 seconds or jump ten times in a row. A dodge takes a fifth of the bar.
+- A second after the last effort it comes back: 5 seconds from empty to full when you stand still, 8 when you walk. Hungry
+  (less than a fifth of your food), it takes twice as long.
+- The bar turns red when you are out of breath: you walk, and jump just high enough for one block, with a
+  short pause after each jump, until a third is back.
+- Rock tea brings it back twice as fast. Running no longer makes you hungrier than walking.
+- Riding, swimming, flying and what a suit does with F and R take none.
 
 ## Worlds and characters
 
@@ -164,6 +178,24 @@ Yours or a friend's will do: they can make it for you.
 | Cloth: linen, crystalweave | 14%, 24% | Skills are ready 10%, 20% sooner |
 | Leather: leather, bonehide | 30%, 45% | 5%, 10% more critical blows (with a mace) |
 | Metal: iron, starstone | 60%, 80% | Your blows draw foes to you: three times the threat |
+
+## Worn things of the lands
+
+Beside your armour in the bag are two slots for what helps you where you are going. Each land has something for them.
+You choose two, and what you wear is seen on you. None of it is ever used up.
+
+| Thing | Made from | What it does |
+|---|---|---|
+| Grappling hook | Rope (forest), iron | Its key throws it at what you look at, up to 24 m away, and it pulls you there: onto a tree, a wall, a cliff. Hanging under an edge, Space jumps off and the key drops you |
+| Belt lantern | Olive oil (plains), copper, glass | Light around you with both hands free. Its key puts it out |
+| Sand veil | Papyrus (desert), cloth | In a sandstorm you see far, where others see a few steps |
+| Silver necklace | Silver (mountains) | Your blows do a quarter more to all that comes from the void, and theirs a fifth less to you |
+| Qompi parachute | Qompi cloth (mountains), leather | Space while you fall opens it; Space again folds it |
+| Smoke pot | Peat and barley (tundra), copper | Its key makes a cloud of smoke. Foes lose track of whoever is in it, friends too, until you strike. It smoulders again after 40 seconds |
+| Fire scarf | Fire-washed cloth (volcano) | Lava and flames do a third of the harm |
+
+A suit has its own way to move, so hook and parachute rest while you wear one.
+In the desert the wind now and then rises to a **sandstorm** that lasts one or two minutes. You hear it coming.
 
 ## The map
 
@@ -331,17 +363,32 @@ place it there. Each land has one building that stands nowhere else (4 villagers
   What stands stays as it is: choose a piece to make it better, or press "Better walls everywhere".
   A wall costs 2 wood, or 1 wood and 2 stone, or 4 stone a metre. You may build as many as you like.
 - Soldiers live in their barracks and take no room in the houses.
-- From the Town age on the void envies you. Then raids come out of it: at dusk the air tears somewhere outside the town: you hear it, a line says on which
-  side and how many will come, and an arrow on the land points there. At nightfall the gate opens. Press T to look at it.
+- The void wants a town that is worth it. A small one is left alone until its warehouses hold about 1000 goods, and then only some
+  nights bring a raid, a small one; from the Town age on it may come any night. At dusk the air tears in one or more places around the town:
+  you hear it, a line says on which sides, how many will come and what they bring, and an arrow points to each place. At nightfall the gates open.
+  Press T to look at them.
+- The void lays siege the way people once did, and learns as you do. A raid comes in steps, and in every step each gate lets out five:
+
+| Your age | Gates | Steps |
+|---|---|---|
+| Settlement | 1 | Looters, then archers |
+| Village | up to 2 | Looters, then ladders over your walls |
+| Town | up to 3 | Ladders, then brutes that break walls and gates, then the storm |
+| City | up to 4 | Ladders and brutes, then siege engines that throw from afar, then a colossus |
+
 - While they are here your village is under attack: a red bar at the top says so and how many are left, a horn and then the bell sound,
   and a red light burns over the town center. Every soldier leaves their place and goes for whoever comes near a building; with nobody
   to fight they patrol from building to building. When it is over they go back. Soldiers who guard you stay with you, and those
   you send somewhere during the attack do as you say.
-- Thieves run for the warehouses, take up to 45 of one good and carry it back through the gate. Fighters go for your people,
-  from the Village age shooters shoot at them and at towers, and from the Town age breakers tear down walls. Bring a thief down before it is through and its load comes back; the last 100 of each good are safe.
-- Villagers and foot soldiers who fall while the gate is open get up after 10 seconds and fight for the void. Break the gate in time and they rest.
-- When no thief is left the fighters go home too. Break the gate and it gives back everything that went through it.
-- The bigger the town and the fuller its warehouses, the more of them come: up to 20, and stronger in every age.
+- Thieves run for the warehouses, take up to 45 of one good and carry it back through a gate. From the Village age on one in each squad
+  carries off a villager instead. Bring them down before they are through and what they hold comes back; the last 100 of each good are safe,
+  and they leave more than half of your villagers alone.
+- Fighters go for your people, shooters for people and towers, and only brutes and engines do real harm to walls. Throw a ladder down and
+  nobody comes over it. Towers and archers stop brutes on the way; riders reach the engines best.
+- From the Village age on villagers and foot soldiers who fall while a gate is open get up after 10 seconds and fight for the void. Break the gate in time and they rest.
+- Break a gate and it gives back all goods and people that went through it, and whoever had not come out of it yet stays away. Break them
+  all and the raid is over. They also go home once they have enough.
+- The bigger the town and the fuller its warehouses, the more of them come: up to 60, and stronger in every age.
   T says how many a raid would bring now. More friends at home bring more raiders too.
 - A town far from everyone is raided too, and you get word of it. While the world is closed
   at most 3 raids come, and at least 3 villagers are left to start again.
@@ -555,7 +602,7 @@ it from burning you.
 - **Tea** is what you farm: wild bushes with white flowers stand on the ash. Each gives leaves and a seed.
   Plant the seed on tilled soil anywhere; once you have picked a grown bush it stays and grows again. Leaves
   roasted in a kiln make **rock tea**: for three minutes your skills are ready 15% sooner, you are 10%
-  faster, and running makes you no hungrier.
+  faster, and your stamina comes back twice as fast.
 - **Fire-washed cloth** is what you take: it hangs in small shrines with green roofs and lamps, and two
   more lie in the pagodas' chests. Press E on it. Each shrine has one.
 - **Fireworks** (cinnabar and sulfur, or a gift of the Monkey King): right click sends one up, and the dead of a

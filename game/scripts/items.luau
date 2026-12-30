@@ -29,6 +29,7 @@ M.ORDER = {
     "cinnabar", "red_planks", "palm_fan", "fireworks",
     "detector", "field_map",
     "sulfur", "tea_leaves", "tea_seeds", "rock_tea", "fire_cloth",
+    "grapple", "belt_lantern", "parachute", "silver_necklace", "sand_veil", "smoke_pot", "fire_scarf",
     "marble", "marble_statue", "concrete", "olives", "olive_sapling", "olive_oil", "oil_lamp",
 }
 
@@ -78,7 +79,7 @@ item("cinnabar", "Cinnabar", "Red stone from the volcano. Paints planks, or beco
 item("sulfur", "Sulfur", "Yellow crust from the volcano. Every explosive needs it:\nblast kegs, breach charges and fireworks")
 item("tea_leaves", "Rock tea leaves", "From the bushes on the volcano's slopes. Roast them in a kiln for rock tea")
 item("tea_seeds", "Tea seeds", "Plant them on tilled soil. The bush stays when you pick it")
-item("rock_tea", "Rock tea", "Three minutes of a clear head and light feet: skills ready 15% sooner,\n10% faster, and running makes you no hungrier. Hold right click to drink", { food = 5, max = 16, brew = true })
+item("rock_tea", "Rock tea", "Three minutes of a clear head and light feet: skills ready 15% sooner,\n10% faster, and stamina comes back twice as fast. Hold right click to drink", { food = 5, max = 16, brew = true })
 item("fire_cloth", "Fire-washed cloth", "From the shrines of the volcano. Fire does not burn it: it only makes it clean")
 item("forge", "Forge", "Right click it to work metal: tools, metal armour, the better weapons")
 item("loom", "Loom", "Right click it to weave cloth, and to make cloth and leather armour")
@@ -202,6 +203,15 @@ item("palm_fan", "Palm-leaf Fan", "It puts out any fire: in your hand, you walk 
 item("loamsong", "Loamsong", "Grown from the Loam Heart itself. Hits for 64 damage", { max = 1, uses = 6000, tool = "sword", tier = 4, damage = 64 })
 
 item("loam_core", "Core of the Loam", "The Loam Heart's own heart, still beating.\nA crafter can set it in a starstone mace", { max = 4 })
+
+-- What is worn for the place one goes to (utility.luau): one or two from each land, in slots of their own.
+item("grapple", "Grappling hook", "Worn on the belt. Its key throws it where you look, up to 24 m,\nand pulls you there: into a tree, up a cliff, onto a wall", { max = 1, utility = true })
+item("belt_lantern", "Oil lantern", "Worn on the belt. Light around you with both hands free.\nIts key puts it out and lights it again", { max = 1, utility = true })
+item("parachute", "Qompi parachute", "Worn on the back. Press Space while you fall: it opens, and you glide down.\nSpace again folds it", { max = 1, utility = true })
+item("silver_necklace", "Silver necklace", "Worn round the neck. Your blows hurt all that comes from the void\n25% more, and theirs hurt you 20% less", { max = 1, utility = true })
+item("sand_veil", "Sand veil", "Worn over the face. You see through sandstorms", { max = 1, utility = true })
+item("smoke_pot", "Peat smoke pot", "Worn on the belt. Its key fills the place with smoke for 8 seconds:\nfoes lose track of whoever stands in it, until they strike.\nNever used up; it rests 40 seconds", { max = 1, utility = true })
+item("fire_scarf", "Fire-washed scarf", "Worn round the neck. Lava and flames on the ground\ndo you only a third of their harm", { max = 1, utility = true })
 
 -- For the dead cities: what brings a wall down.
 item("fireworks", "Fireworks", "Right click: a rocket opens in the sky. In a dead city it draws the dead there.\nIn a town's warehouse: fewer raiders dare to come", { max = 32 })
@@ -491,6 +501,28 @@ for i, part in M.PARTS do
     at("loom", "bonehide_" .. part, 1, { ["hide_" .. part] = 1, bone = ({ 3, 5, 4, 2 })[i], gloom = ({ 1, 2, 2, 1 })[i] }, 3)
 end
 
+-- What is worn in the utility slots, each from the material of its land. A land's materials come with
+-- the land: until an item of that name is there, nothing can be made of it.
+local OF_LAND = {}
+for _, t in {
+    { "forge", "grapple", "rope", { rope = 4, ingot = 2 } },
+    { "forge", "belt_lantern", "olive_oil", { olive_oil = 2, copper = 2, glass = 1 } },
+    { "loom", "parachute", "qompi", { qompi = 6, hide = 2 } },
+    { "forge", "silver_necklace", "silver", { silver = 5 } },
+    { "loom", "sand_veil", "papyrus", { papyrus = 3, cloth = 3 } },
+    { "forge", "smoke_pot", "peat", { peat = 4, barley = 4, copper = 1 } },
+    { "loom", "fire_scarf", "fire_cloth", { fire_cloth = 2 } },
+} do
+    local there = true
+    for id in t[4] do
+        there = there and I[id] ~= nil
+    end
+    if there then
+        at(t[1], t[2], 1, t[4])
+        OF_LAND[t[2]] = { t[3] }
+    end
+end
+
 ---------------------------------------------------------------- the recipe book
 
 -- A recipe is in the book once the rarest thing it takes was found. From common to rare; what is
@@ -502,13 +534,16 @@ M.LEADS = {
     tar = { "carbon" }, amber = { "carbon" }, ice_crystal = { "crystal" }, obsidian = { "crystal" }, cinnabar = { "crystal" }, glowshard = { "crystal" },
 }
 local TAUGHT = { forge = { "raw_copper", "raw_iron", "copper", "ingot" }, loom = { "flax", "wool", "hide", "cloth" } } -- by any of these
+for id, by in OF_LAND do
+    TAUGHT[id] = by
+end
 for i, r in M.RECIPES do
     local rank = 0
     for id in r.cost do
         rank = math.max(rank, table.find(RARE, id) or 0)
     end
-    assert(rank > 0, r.out)
-    r.i, r.page = i, RARE[rank]
+    assert(rank > 0 or OF_LAND[r.out], r.out)
+    r.i, r.page = i, RARE[rank] or OF_LAND[r.out][1]
     r.taught = TAUGHT[r.out] or { r.page }
     r.crafter = r.crafter or I[r.out].crafter
 end

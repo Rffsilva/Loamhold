@@ -1,0 +1,14 @@
+description = "sand driven past by the wind, for a second"
+burst = 0
+rate = 90.0
+duration = 1.0
+life = [0.7, 1.1]
+speed = [11.0, 15.0]
+direction = [1.0, 0.0, 0.0]
+spread = 9.0
+radius = 5.0
+gravity = 0.3
+drag = 0.0
+size = [0.05, 0.02]
+materials = ["sand"]
+spin = true
