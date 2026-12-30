@@ -381,6 +381,76 @@ end
 
 ---------------------------------------------------------------- Rootholm: a town in giant trees
 
+-- A house round as a drum under a cone of thatch that comes down low, with a fire in its middle.
+local function round_house(c, mx, mz, r, turn, bare)
+    local wall = 3
+    for z = -r, r do
+        local a = math.floor(math.sqrt((r + 0.4) ^ 2 - z * z))
+        local b = if math.abs(z) < r then math.floor(math.sqrt((r - 0.6) ^ 2 - z * z)) else -1
+        c:put(mx - a, 0, mz + z, mx + a + 1, wall, mz + z + 1, WALL)
+        if b >= 0 then
+            c:put(mx - b, 0, mz + z, mx + b + 1, wall, mz + z + 1, AIR)
+        end
+    end
+    for k = 0, 7 do -- posts in the wall
+        local a = k * math.pi / 4 + 0.39
+        local x, z = math.round(math.cos(a) * r), math.round(math.sin(a) * r)
+        c:put(mx + x, 0, mz + z, mx + x + 1, wall, mz + z + 1, FRAME)
+    end
+    local top = r + 3
+    for y = 0, top - 1 do
+        local out = (r + 1.6) * (1 - y / top)
+        for z = -math.floor(out), math.floor(out) do
+            local a = math.floor(math.sqrt(math.max(0, out * out - z * z)))
+            local inner = out - 1.7
+            local b = if math.abs(z) <= inner then math.floor(math.sqrt(inner * inner - z * z)) else -1
+            if b < 0 then
+                c:put(mx - a, wall + y, mz + z, mx + a + 1, wall + y + 1, mz + z + 1, ROOF)
+            else
+                c:put(mx - a, wall + y, mz + z, mx - b, wall + y + 1, mz + z + 1, ROOF)
+                c:put(mx + b + 1, wall + y, mz + z, mx + a + 1, wall + y + 1, mz + z + 1, ROOF)
+            end
+        end
+    end
+    c:put(mx, wall + top - 1, mz, mx + 1, wall + top + 1, mz + 1, FRAME)
+    if bare then -- the rain has come in
+        ball(c, mx + 3, wall + 3, mz - 2, 2, AIR)
+    end
+    local w = ({ { 1, 0 }, { 0, 1 }, { -1, 0 }, { 0, -1 } })[turn + 1]
+    local dx, dz = w[1] * r, w[2] * r
+    c:put(mx + dx - math.abs(w[2]), 0, mz + dz - math.abs(w[1]), mx + dx + 1 + math.abs(w[2]), wall, mz + dz + 1 + math.abs(w[1]), AIR)
+    c:put(mx, 0, mz, mx + 1, 1, mz + 1, LIGHT)
+    return wall + top + 1
+end
+
+-- A man of willow, as high as a house. What burned in him nobody asks.
+local function willow_man(c, mx, mz)
+    c:put(mx - 4, 0, mz - 2, mx + 5, 1, mz + 3, STONE)
+    for _, x in { -3, 1 } do
+        c:put(mx + x, 1, mz - 1, mx + x + 2, 7, mz + 1, FRAME)
+    end
+    c:put(mx - 3, 7, mz - 2, mx + 3, 14, mz + 2, FRAME)
+    c:put(mx - 2, 8, mz - 1, mx + 2, 13, mz + 1, AIR)
+    for y = 8, 12, 2 do -- a cage: one sees through it
+        c:put(mx - 2, y, mz - 2, mx + 2, y + 1, mz + 2, AIR)
+        c:put(mx - 3, y, mz - 1, mx + 3, y + 1, mz + 1, AIR)
+        c:put(mx, y, mz - 2, mx + 1, y + 1, mz + 2, TRIM)
+    end
+    for _, s in { -1, 1 } do
+        local x = if s < 0 then mx - 7 else mx + 3
+        c:put(x, 12, mz - 1, x + 4, 14, mz + 1, FRAME)
+        c:put(if s < 0 then x else x + 2, 7, mz - 1, if s < 0 then x + 2 else x + 4, 12, mz + 1, FRAME)
+    end
+    c:put(mx - 2, 14, mz - 1, mx + 2, 18, mz + 2, FRAME)
+    c:put(mx - 2, 16, mz + 1, mx - 1, 17, mz + 2, LIGHT)
+    c:put(mx + 1, 16, mz + 1, mx + 2, 17, mz + 2, LIGHT)
+    for _, s in { -1, 1 } do
+        c:put(mx + (if s < 0 then -3 else 2), 17, mz, mx + (if s < 0 then -2 else 3), 21, mz + 1, FRAME)
+        c:put(mx + (if s < 0 then -5 else 2), 19, mz, mx + (if s < 0 then -2 else 5), 20, mz + 1, FRAME)
+    end
+    c:building(mx - 7, mz - 2, mx + 7, mz + 3, 21, "willow")
+end
+
 function M.rootholm(c, breathe)
     streets(c, c.street)
     local DECK = 11
@@ -434,17 +504,56 @@ function M.rootholm(c, breathe)
                 end
             end
         else
-            -- log cabins under a roof of moss
-            local f = 1 + math.floor(hash(seed, 2, 2) * 2)
-            local w = 11 + math.floor(hash(seed, 3, 2) * 4)
-            local top = house(c, x + 2, z + 3, w, 10, f, seed, { wall = WALL, glass = 0.5, bay = 4, no_roof_way = true })
-            top = gable(c, x + 1, z + 2, x + 3 + w, z + 14, top, ROOF, WALL)
-            c:building(x + 1, z + 2, x + 3 + w, z + 14, top, "cabin")
+            -- round houses: a big one, or three small ones round a yard
+            local turn = math.floor(hash(seed, 2, 2) * 4)
+            if hash(seed, 3, 2) < 0.55 then
+                local top = round_house(c, mx, mz, 6, turn, hash(seed, 4, 2) < 0.4)
+                c:building(x, z, x + LOT, z + LOT, top, "cabin")
+            else
+                for n, at in { { 4, 4 }, { 12, 5 }, { 7, 12 } } do
+                    local top = round_house(c, x + at[1], z + at[2], if n == 2 then 2 else 3, (turn + n) % 4)
+                    local r = if n == 2 then 4 else 5
+                    c:building(x + math.max(0, at[1] - r), z + math.max(0, at[2] - r), x + math.min(LOT, at[1] + r), z + math.min(LOT, at[2] + r), top, "cabin")
+                end
+            end
             if (i == 1 and k == 2) or (i == 4 and k == 3) or (i == 3 and k == 4) or (i == 2 and k == 1) then
                 c:nest(x + 8, 0, z + 8)
             end
         end
     end, breathe)
+    -- a ring of stones where the ways cross, and the man of willow in it
+    for k = 0, 11 do
+        local a = k * math.pi / 6 + 0.26
+        local x, z = math.round(48 + math.cos(a) * 9), math.round(48 + math.sin(a) * 9)
+        if c:get(x, 0, z) == AIR then
+            local tall = 3 + math.floor(hash(k, 1, 9) * 3)
+            c:put(x, 0, z, x + 1, tall, z + 1, STONE)
+            if k % 3 == 0 then
+                c:put(x, tall - 1, z, x + 1, tall, z + 1, LIGHT)
+            end
+        end
+    end
+    willow_man(c, 48, 48)
+    -- a fence of trunks round it all, broken here and there, open where the ways go out
+    for a = 0, S - 2, 2 do
+        if (a < 41 or a > 53) and hash(a, 3, 31) > 0.1 then
+            for side = 0, 3 do
+                local tall = 4 + math.floor(hash(a, side, 32) * 3)
+                if hash(a, side, 33) < 0.12 then
+                    tall = 1
+                end
+                if side == 0 then
+                    c:put(a, 0, 0, a + 2, tall, 1, FRAME)
+                elseif side == 1 then
+                    c:put(a, 0, S - 1, a + 2, tall, S, FRAME)
+                elseif side == 2 then
+                    c:put(0, 0, a, 1, tall, a + 2, FRAME)
+                else
+                    c:put(S - 1, 0, a, S, tall, a + 2, FRAME)
+                end
+            end
+        end
+    end
     for n = 1, 30 do
         -- roots, stumps and glowing caps between
         local x, z = math.floor(hash(n, 1, 21) * 92) + 2, math.floor(hash(n, 2, 21) * 92) + 2

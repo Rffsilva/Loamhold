@@ -44244,7 +44244,7 @@ tip_color = "#7f9a4a"
 id = 2335
 name = "fern"
 description = ""
-color = "#4c8a3c"
+color = "#6f9a2a"
 roughness = 0.9
 emission = 0.0
 variation = 0.2
@@ -44254,7 +44254,7 @@ liquid = true
 id = 2465
 name = "fern_tip"
 description = ""
-color = "#8fc25e"
+color = "#b2cc4a"
 roughness = 0.9
 emission = 0.0
 variation = 0.16
@@ -44323,7 +44323,7 @@ size = 2.0
 id = 2476
 name = "menhir_dark"
 description = ""
-color = "#565c5a"
+color = "#6e7571"
 roughness = 0.95
 emission = 0.0
 variation = 0.14
@@ -44356,7 +44356,7 @@ variation = 0.05
 id = 2479
 name = "barrow_earth"
 description = ""
-color = "#4b3a2a"
+color = "#7d6248"
 roughness = 0.9
 emission = 0.0
 variation = 0.18
@@ -44384,3 +44384,55 @@ color = "#a384ea"
 roughness = 0.9
 emission = 0.0
 variation = 0.14
+
+[[material]]
+id = 1235
+name = "i_vervain_0"
+description = "a colour of the model i_vervain"
+color = "#467d32"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1236
+name = "i_vervain_1"
+description = "a colour of the model i_vervain"
+color = "#8c78eb"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1237
+name = "i_vervain_2"
+description = "a colour of the model i_vervain"
+color = "#c8964b"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1238
+name = "i_healing_draught_0"
+description = "a colour of the model i_healing_draught"
+color = "#b95f28"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0

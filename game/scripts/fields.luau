@@ -8,6 +8,7 @@
 
 local kit = require("kit/core")
 local land = require("land")
+local nodes = require("nodes")
 local sound = require("sound")
 local M = {}
 
@@ -19,6 +20,7 @@ M.on = false
 M.KINDS = {
     wheat = { one = "f_wheat", four = { "f_wheat1", "f_wheat2", "f_wheat3" }, label = "wheat" },
     grass = { one = "f_grass", four = { "f_grass1", "f_grass2", "f_grass3" }, label = "high grass" },
+    fern = { one = "f_fern", four = { "f_fern1", "f_fern2", "f_fern3" }, label = "ferns", bare = "grass" },
 }
 local free = function(_x, _z)
     return true
@@ -52,7 +54,10 @@ end
 -- What grows at a place: "wheat", "grass" or nil. Fields have straight edges and
 -- a path between them, as sown long ago; the grass goes where it likes.
 function M.grows(x, z)
-    if game.biome(x, z) ~= "plains" then
+    local land_is = game.biome(x, z)
+    if land_is == "forest" then
+        return if smooth(x, z, 22, 23) > 0.5 then "fern" else nil
+    elseif land_is ~= "plains" then
         return nil
     end
     local i, k = math.floor(x / 52), math.floor(z / 40)
@@ -76,7 +81,7 @@ local function lay(px, pz)
         for dz = 0, SIDE - 1 do
             local x, z = x0 + dx, z0 + dz
             local y = game.ground(x + 0.5, z + 0.5)
-            y = y and math.round(y)
+            y = y and (if kind == "fern" then nodes.ground(x + 0.5, z + 0.5) else math.round(y)) -- (ferns grow under the trees)
             if not y or y < 1 or not free(x, z) or land.name(x, y - 1, z) ~= "grass" or land.name(x, y, z) ~= "air" or land.changed(x, y, z) then
                 y = false
             end
@@ -184,7 +189,7 @@ function M.cut(x, y, z, r)
                         pieces[px .. "," .. pz].y[(cx - px * SIDE) * SIDE + cz - pz * SIDE] = false
                         game.box({ x = cx, y = y + up, z = cz }, { x = cx + 1, y = y + up + 1, z = cz + 1 }, nil)
                         if land.name(cx, y + up - 1, cz) == "grass" then
-                            game.box({ x = cx, y = y + up - SKIN, z = cz }, { x = cx + 1, y = y + up, z = cz + 1 }, "meadow")
+                            game.box({ x = cx, y = y + up - SKIN, z = cz }, { x = cx + 1, y = y + up, z = cz + 1 }, M.KINDS[kind].bare or "meadow")
                         end
                         got[kind] = (got[kind] or 0) + 1
                     end

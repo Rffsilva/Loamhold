@@ -332,7 +332,7 @@ def hamlet():
     for x in (3, 5.6):
         limb(v, "bark", (x, G, 4), (x, G + 2.3, 4), 0.1)
     limb(v, "bark", (2.7, G + 2.2, 4), (5.9, G + 2.2, 4), 0.09)
-    v.box("cloth_red" if False else "leather" if "leather" in ids() else "bark", 3.4, G + 0.5, 3.96, 5.2, G + 1.9, 4.05)
+    v.box("su_leather", 3.4, G + 0.5, 3.96, 5.2, G + 1.9, 4.05)
     for x in (3.2, 4.2, 5.2):
         limb(v, "hemp_rope", (x, G + 1.9, 4), (x, G + 2.3, 4), 0.06)
     for k in range(4):
@@ -488,7 +488,7 @@ def lamp():
     """Mushrooms that shine, on a root."""
     v = Vox(1, 1, 1)
     limb(v, "bark", (0.1, 0.2, 0.05), (0.9, 0.35, 0.08), 0.08)
-    for x, y, s in ((0.3, 0.3, 0.8), (0.55, 0.36, 1.1), (0.78, 0.34, 0.7)):
+    for x, y, s in ((0.24, 0.26, 1.1), (0.56, 0.4, 1.6), (0.82, 0.3, 1)):
         v.cyl("cloth_white", x, 0.2, 0.04 * s, y, y + 0.18 * s).cyl("spiral_glow", x, 0.2, 0.17 * s, y + 0.18 * s, y + 0.3 * s, 0.07 * s)
     return v
 
@@ -503,7 +503,7 @@ def ring():
         a = k * np.pi / 4
         x, z = 1.5 + np.cos(a) * 1.05, 1.5 + np.sin(a) * 1.05
         limb(v, "bone_wood", (x, 0.5, z), (1.5 + np.cos(a) * 1.3, 0.8, 1.5 + np.sin(a) * 1.3), 0.05)
-        v.cyl("cloth_white", x, z, 0.06, 0.55, 0.8).cyl("spiral_glow", x, z, 0.05, 0.8, 0.95)
+        v.cyl("cloth_white", x, z, 0.13, 0.5, 0.7).cyl("lib_flame", x, z, 0.12, 0.7, 1.02, 0.04)
     for a in (0.4, 2.5, 4.6):
         limb(v, "hemp_rope", (1.5 + np.cos(a), 0.55, 1.5 + np.sin(a)), (1.5, 2, 1.5), 0.04)
     return v

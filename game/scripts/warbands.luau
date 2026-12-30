@@ -12,6 +12,7 @@ local combat = require("combat")
 local flair = require("flair")
 local foes = require("foes")
 local moves = require("moves")
+local nodes = require("nodes")
 local sound = require("sound")
 local stride = require("stride")
 local walk = require("walk")
@@ -22,6 +23,12 @@ M.KINDS = {
     legionary = { name = "Dead legionary", rig = "dead_legionary", hp = 62, damage = 11, speed = 2.5, run = 3.3, reach = 2, clip = "attack", long = 0.75, lands = 0.3, every = 1.9, shield = true, worth = 18, drops = { bone = 1, ingot = 0.25, gold = 0.3 } },
     sagittarius = { name = "Dead archer", rig = "dead_archer", hp = 34, damage = 9, speed = 2.5, run = 3.2, shoots = 17, every = 3.2, bow = "bonebow", worth = 15, drops = { arrow = 4, bone = 1, gold = 0.2 } },
     centurion = { name = "Dead centurion", rig = "dead_centurion", hp = 170, damage = 17, speed = 2.5, run = 3.4, reach = 2.2, clip = "strike", long = 1.2, lands = 0.68, every = 2.1, shield = true, worth = 60, scale = 1.12, drops = { gold = 4, ingot = 2, tonic = 0.5 } },
+    -- the forest: quick and light, deadly from behind
+    clansman = { name = "Dead clansman", rig = "dead_clansman", hp = 46, damage = 13, speed = 2.6, run = 4.7, reach = 2, clip = "attack", long = 0.75, lands = 0.3, every = 1.6, worth = 18, drops = { bone = 1, rope = 0.3, gold = 0.3 } },
+    hunter = { name = "Dead hunter", rig = "dead_hunter", hp = 34, damage = 9, speed = 2.6, run = 4, shoots = 16, every = 3, bow = "bonebow", worth = 15, drops = { arrow = 4, bone = 1, gold = 0.2 } },
+    druid = { name = "Dead druid", rig = "dead_druid", hp = 52, damage = 12, speed = 2, run = 2.8, shoots = 15, every = 4.2, worth = 26, drops = { vervain_seeds = 0.6, vervain = 1, gold = 0.6 } },
+    archdruid = { name = "Dead archdruid", rig = "dead_archdruid", hp = 190, damage = 17, speed = 2, run = 2.8, shoots = 17, every = 3, scale = 1.14, worth = 60, drops = { gold = 4, healing_draught = 1.5, amber = 3 } },
+    wicker = { name = "Man of willow", rig = "dead_wicker", hp = 210, damage = 22, speed = 1.8, run = 3, reach = 2.7, clip = "strike", long = 1.3, lands = 0.7, every = 2.6, scale = 1.5, worth = 60, drops = { rope = 3, carbon = 1.5, gold = 2 } },
 }
 for kind in M.KINDS do
     combat.FOES["dead_" .. kind] = true
@@ -150,7 +157,7 @@ function M.band(people, pos, o)
     local how = M.PEOPLES[people]
     local band = {
         people = people, how = how, home = pos, pos = pos, yaw = math.rad(o.yaw or game.random(360)), units = {}, state = "calm", next = 0,
-        guard = o.guard, far = o.far or 34, gone = o.gone, beaten = o.beaten, seen = game.time(), sees = o.sees or 20, name = o.name,
+        guard = o.guard, floor = o.floor, far = o.far or 34, gone = o.gone, beaten = o.beaten, seen = game.time(), sees = o.sees or 20, name = o.name,
     }
     local list = o.list or how.list(o.count or 4)
     band.first = #list
@@ -170,6 +177,16 @@ function M.join(band, kind, pos, o)
     if not (o and o.floor) then
         local top = game.raycast({ x = pos.x, y = pos.y + (if o and o.guard then 2.3 else 5), z = pos.z }, { x = 0, y = -1, z = 0 }, 12)
         y = if top then top.point.y else y
+        if not k.shoots then -- those with a bow may sit up in a tree, the others stand under it
+            for i = 0, 4 do
+                local x, z = pos.x + (band.home.x - pos.x) * i * 0.12, pos.z + (band.home.z - pos.z) * i * 0.12
+                local low = nodes.ground(x, z)
+                if low and combat.room({ x = x, y = low + 0.1, z = z }) then
+                    pos, y = { x = x, y = low, z = z }, low
+                    break
+                end
+            end
+        end
     end
     pos = { x = pos.x, y = y + 0.05, z = pos.z }
     local hp = k.hp
@@ -248,7 +265,7 @@ local function shoot(u, e, prey, now)
     foes.draw(u.id, prey.id, { speed = 15, gravity = 12, high = 2, damage = u.sort.damage, bow = u.sort.bow, arrow = u.sort.arrow })
     return true
 end
-M.strike, M.shoot, M.go, M.stand, M.face, M.say = strike, shoot, go, stand, face, say
+M.busy, M.strike, M.shoot, M.go, M.stand, M.face, M.say = busy, strike, shoot, go, stand, face, say
 
 -- Who the band is after: the nearest one it can see, for as long as they stay near its place.
 local function prey_of(band, now)
@@ -442,12 +459,13 @@ function M.each_alone(band, prey, now)
         u.look = nil
         local d = kit.dist(e.pos, prey.pos)
         if u.sort.shoots then
+            local fire = u.sort.cast or shoot
             if d < 6 and not u.cornered then
                 local a = math.atan2(e.pos.z - prey.pos.z, e.pos.x - prey.pos.x)
                 u.look = prey.pos
                 go(u, e, { x = e.pos.x + math.cos(a) * 4, y = e.pos.y, z = e.pos.z + math.sin(a) * 4 }, 0.4, u.sort.speed * u.slow, "walk")
                 u.cornered = u.astray ~= nil
-            elseif d > u.sort.shoots or not shoot(u, e, prey, now) then
+            elseif d > u.sort.shoots or not fire(u, e, prey, now) then
                 if d > u.sort.shoots * 0.8 or not game.can_see(u.id, prey.id) then
                     go(u, e, prey.pos, 5, u.sort.run * u.slow, "run")
                 else
@@ -470,7 +488,26 @@ function M.each_alone(band, prey, now)
     end
 end
 
+function M.playing(q)
+    return host.playing(q)
+end
+
+-- Who plays nearest to a place, and how far off, seen or not.
+function M.nearest(pos)
+    local best, who = 1e9, nil
+    for _, q in kit.players() do
+        if host.playing(q) and not health.is_dead(q.id) then
+            local d = math.sqrt((q.pos.x - pos.x) ^ 2 + (q.pos.z - pos.z) ^ 2)
+            if d < best then
+                best, who = d, q
+            end
+        end
+    end
+    return who, best
+end
+
 M.PEOPLES = { rome = Rome }
+require("clans")(M)
 
 ---------------------------------------------------------------- struck
 
@@ -483,6 +520,10 @@ health.filter(function(id, amount, by)
         return 0 -- their own arrows do them no harm
     end
     u.band.angry = game.time() + 8
+    if u.low then -- found while it hid
+        u.low = nil
+        return amount * 3
+    end
     local e, o = game.entity(id), by and game.entity(by)
     if not u.sort.shield or not o or not e or amount <= 0 or foes.stunned(id) or (u.open or 0) > game.time() then
         return nil

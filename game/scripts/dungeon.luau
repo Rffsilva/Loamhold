@@ -60,6 +60,29 @@ M.LANDS = {
             chest = "The last chest",
         },
     },
+    forest = {
+        name = "The Barrow", door = "The silent grove", people = "celt", foe = "clansman", soil = "dirt", top = "grass", bumps = 6,
+        wall = "barrow_earth", floor = "menhir_dark", deep_wall = "menhir_dark", deep_floor = "barrow_earth", shaft = "menhir",
+        niche = "k_niche", arch = "k_arch", lamp = "k_lamp", ring = "k_ring", pillar = "k_pillar", tomb = "k_tomb", idol = "k_idol", clutter = { "k_urns", "k_debris", "k_urns" },
+        brazier = "k_brazier", stair = "k_spiral", tablet = "k_tablet", ferry = "k_horned", coin = "k_torc",
+        ways = {
+            { site = "k_grove", name = "The silent grove", hole = { 15, 12 }, wide = 5, node = { 2, 1 }, big = true, guard = { "druids", 9, 17, 7 } },
+            { site = "k_spring_dry", name = "A spring without water", hole = { 3, 3 }, wide = 0, node = { 0, 3 } },
+            { site = "k_log_open", name = "A hollow oak, swept", hole = { 9, 3 }, wide = 3, node = { 4, 3 } },
+            { site = "k_stone_open", name = "A stone that was moved", hole = { 3, 6 }, wide = 3, node = { 1, 4 } },
+        },
+        champion = "The Archdruid and his circle", champions = { "archdruid", "druid", "druid", "clansman", "clansman", "hunter", "clansman", "wicker" }, circle = "druids",
+        words = {
+            enter = "Four cold fire bowls stand round the last chest. Each task down here lights one.",
+            guard = "The Archdruid is silent for good.",
+            names = { "Ogham stones: a stroke for each winter. Wake the oldest first.", "Ogham stones: a stroke for each winter. Wake the youngest first." },
+            name = "An ogham stone. Right click: say what it says", stone = "Ogham stone", wrong = "Out of turn. The roots above you creak.",
+            flame = "The need-fire. Right click: take it along, and be quick", bowl = "A cold fire bowl. It waits for the need-fire", fire = "Need-fire", cold = "Cold fire bowl",
+            coin = "A torc of gold. Right click: take it", token = "Torc", ferry = "The Horned One holds out his hand. He wants three torcs", keeper = "The Horned One",
+            tokens = "torcs for the Horned One", paid = "The Horned One nods.",
+            chest = "The last chest",
+        },
+    },
 }
 
 M.LOOT = { { "gold", 10, 18, 1 }, { "starstone", 5, 9, 1 }, { "ingot", 12, 20, 1 }, { "glowshard", 8, 14, 1 }, { "crystal", 4, 8, 1 }, { "tonic", 3, 5, 1 }, { "bread", 3, 6, 0.8 } }
@@ -158,7 +181,7 @@ local function look(L, id, x, z, breathe)
         local p = site_of(way, x, 0, z)
         local x0, z0, x1, z1 = places.bounds(p, 3)
         for _, c in { { x0, z0 }, { x1, z0 }, { x0, z1 }, { x1, z1 }, { p.x, p.z } } do
-            if of(c[1], c[2]) ~= id or not host.free(c[1], c[2]) then
+            if (way.big and of(c[1], c[2]) ~= id) or not host.free(c[1], c[2]) then
                 return nil
             end
         end
@@ -478,7 +501,7 @@ local function furnish(D, P, m, list, holes)
         if r() < 0.6 then
             local model = L.clutter[r(1, #L.clutter)]
             local x, z = if c[1] < 0 then m.x - h else m.x + h - 1, if c[2] < 0 then m.z - h else m.z + h
-            put(list, model, x, m.y, if c[2] < 0 then z else z - (if model == "c_debris" then 1 else 0), 2, if model == "c_debris" then 2 else 1, c[3])
+            put(list, model, x, m.y, if c[2] < 0 then z else z - (if string.sub(model, -7) == "_debris" then 1 else 0), 2, if string.sub(model, -7) == "_debris" then 2 else 1, c[3])
         end
     end
     local mid = { x = m.x + 0.5, y = m.y, z = m.z + 0.5 }
@@ -515,21 +538,21 @@ local function relics(D, P)
                     n[i], n[k] = n[k], n[i]
                 end
                 for i, k in n do
-                    relic(D, "name", "c_tablet" .. k, { x = mid.x + (i - 2.5) * 1.6, y = mid.y, z = mid.z }, { n = k, about = W.name, name = "Name stone", yaw = 0, room = m })
+                    relic(D, "name", (L.tablet or "c_tablet") .. k, { x = mid.x + (i - 2.5) * 1.6, y = mid.y, z = mid.z }, { n = k, about = W.name, name = W.stone or "Name stone", yaw = 0, room = m })
                 end
                 D.names = { next = if P.order == 1 then 4 else 1, by = if P.order == 1 then -1 else 1, room = m }
             elseif m.role == "flame" then
-                relic(D, "flame", L.brazier .. "_on", mid, { about = W.flame, name = "Undying flame", room = m })
+                relic(D, "flame", L.brazier .. "_on", mid, { about = W.flame, name = W.fire or "Undying flame", room = m })
             elseif m.role == "bowl" then
-                D.bowl = relic(D, "bowl", L.brazier, mid, { about = W.bowl, name = "Cold bowl", room = m })
+                D.bowl = relic(D, "bowl", L.brazier, mid, { about = W.bowl, name = W.cold or "Cold bowl", room = m })
             elseif m.role == "ferry" then
-                relic(D, "ferry", "c_ferryman", mid, { about = W.ferry, name = "The ferryman", size = { x = 1.6, y = 2.8, z = 1.6 }, room = m })
+                relic(D, "ferry", L.ferry or "c_ferryman", mid, { about = W.ferry, name = W.keeper or "The ferryman", size = { x = 1.6, y = 2.8, z = 1.6 }, room = m })
             elseif m.role == "chest" then
                 D.chest = relic(D, "chest", "i_chest", mid, { about = W.chest, name = W.chest, size = { x = 1.2, y = 1.1, z = 1.2 }, scale = 1.25, room = m })
             end
             if m.coin then
                 coins += 1
-                relic(D, "coin", "c_coin", { x = m.x + 0.5 + (if m.role == "tomb" then 2 else 0), y = m.y + 0.5, z = m.z + 2.5 }, { about = W.coin, name = "Coin", hover = true, size = { x = 0.8, y = 0.8, z = 0.8 }, room = m })
+                relic(D, "coin", L.coin or "c_coin", { x = m.x + 0.5 + (if m.role == "tomb" then 2 else 0), y = m.y + 0.5, z = m.z + 2.5 }, { about = W.coin, name = W.token or "Coin", hover = true, size = { x = 0.8, y = 0.8, z = 0.8 }, room = m })
             end
             if m.box then
                 host.chest(m.box[1], m.box[2], m.box[3], 0, "d" .. D.key .. D.day .. m.key .. f, "deep", true)
@@ -776,12 +799,12 @@ function M.use(p, id)
         game.remove(id)
         D.relics[id] = nil
         all_inside(D, function(q)
-            host.hint(q.id, D.coins .. " of 3 coins for the ferryman.", 4)
+            host.hint(q.id, D.coins .. " of 3 " .. (W.tokens or "coins for the ferryman") .. ".", 4)
         end)
     elseif it.what == "ferry" and not D.lit.coins then
         if D.coins >= 3 then
             sound.at("coin", e.pos, 0.6)
-            host.hint(p, "The ferryman closes his hand.", 4)
+            host.hint(p, W.paid or "The ferryman closes his hand.", 4)
             task_done(D, "coins", p)
         else
             host.hint(p, W.ferry .. " (" .. D.coins .. " found).", 5)
