@@ -1,0 +1,402 @@
+{
+  "description": "While the void is in the town its soldiers defend it wherever they stood, and the alarm is seen and heard",
+  "world": "main",
+  "bots": [
+    "ana"
+  ],
+  "steps": [
+    {
+      "ticks": 30
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "t_play"
+        }
+      ]
+    },
+    {
+      "ticks": 206
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "key9"
+        }
+      ]
+    },
+    {
+      "ticks": 8,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "secondary",
+          "aim_at": [
+            40,
+            4.5,
+            25
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 500
+    },
+    {
+      "ticks": 2,
+      "inputs": [
+        {
+          "bot": "ana",
+          "controls": {
+            "dev": true
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 2,
+      "inputs": [
+        {
+          "bot": "ana",
+          "controls": {
+            "dev": false
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "tab_world"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "we_5"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "we_5"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "close"
+        }
+      ]
+    },
+    {
+      "ticks": 10
+    },
+    {
+      "ticks": 6,
+      "inputs": [
+        {
+          "bot": "ana",
+          "cheat": {
+            "teleport": [
+              43,
+              4.1,
+              25.5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 20,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "interact",
+          "aim_at": [
+            40.5,
+            4.8,
+            25.5
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 1,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "t_ok"
+        }
+      ]
+    },
+    {
+      "ticks": 5,
+      "inputs": [
+        {
+          "bot": "ana"
+        }
+      ]
+    },
+    {
+      "ticks": 3,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "ta11"
+        }
+      ]
+    },
+    {
+      "ticks": 3,
+      "inputs": [
+        {
+          "bot": "ana",
+          "pointer": {
+            "phase": "move",
+            "at": [
+              59.5,
+              4.0,
+              57.5
+            ],
+            "screen": [
+              0.3,
+              0.45
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 1,
+      "inputs": [
+        {
+          "bot": "ana",
+          "pointer": {
+            "phase": "press",
+            "at": [
+              59.5,
+              4.0,
+              57.5
+            ],
+            "screen": [
+              0.3,
+              0.45
+            ],
+            "button": "left",
+            "start": [
+              0.3,
+              0.45
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 1,
+      "inputs": [
+        {
+          "bot": "ana",
+          "pointer": {
+            "phase": "release",
+            "at": [
+              59.5,
+              4.0,
+              57.5
+            ],
+            "screen": [
+              0.3,
+              0.45
+            ],
+            "button": "left",
+            "start": [
+              0.3,
+              0.45
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 3,
+      "inputs": [
+        {
+          "bot": "ana",
+          "pointer": {
+            "phase": "move",
+            "at": [
+              59.5,
+              4.0,
+              57.5
+            ],
+            "screen": [
+              0.3,
+              0.45
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 4300
+    },
+    {
+      "ticks": 10,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "close"
+        }
+      ]
+    },
+    {
+      "ticks": 2,
+      "inputs": [
+        {
+          "bot": "ana",
+          "controls": {
+            "dev": true
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 2,
+      "inputs": [
+        {
+          "bot": "ana",
+          "controls": {
+            "dev": false
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "tab_world"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "we_4"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "close"
+        }
+      ]
+    },
+    {
+      "ticks": 230
+    },
+    {
+      "ticks": 6,
+      "inputs": [
+        {
+          "bot": "ana",
+          "cheat": {
+            "teleport": [
+              43,
+              4.1,
+              25.5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 20,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "interact",
+          "aim_at": [
+            40.5,
+            4.8,
+            25.5
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 5
+    },
+    {
+      "ticks": 3,
+      "inputs": [
+        {
+          "bot": "ana",
+          "controls": {
+            "town_soldiers": true
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 3,
+      "inputs": [
+        {
+          "bot": "ana",
+          "controls": {
+            "town_soldiers": false
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 12
+    }
+  ],
+  "expect": [
+    {
+      "expect": "no_errors"
+    },
+    {
+      "expect": "hud",
+      "bot": "ana",
+      "contains": "Your village is under attack"
+    },
+    {
+      "expect": "heard",
+      "bot": "ana",
+      "sound": "horn"
+    },
+    {
+      "expect": "heard",
+      "bot": "ana",
+      "sound": "bell"
+    },
+    {
+      "expect": "hud",
+      "bot": "ana",
+      "contains": "defend the town"
+    }
+  ]
+}

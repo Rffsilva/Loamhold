@@ -1,5 +1,5 @@
 {
-  "description": "With the greatsword, break through a wall of the dead town Harrowgate",
+  "description": "The greatsword, its skills and its blows harm no wall of the dead town Harrowgate",
   "world": "main",
   "bots": [
     "ana"
@@ -170,7 +170,7 @@
       "expect": "no_errors"
     },
     {
-      "expect": "event",
+      "expect": "no_event",
       "event": "track",
       "trigger": "city_broke"
     }

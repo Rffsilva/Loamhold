@@ -118,6 +118,11 @@
       "contains": "Raid from the"
     },
     {
+      "expect": "hud",
+      "bot": "ana",
+      "contains": "Your village is under attack"
+    },
+    {
       "expect": "entity_count",
       "kind": "void_gate",
       "count": 1

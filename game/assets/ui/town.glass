@@ -19,6 +19,7 @@ preview t_groups="Groups  1: 6   2: 4"
 preview t_idle="Choose 2 idle (dot)"
 preview t_raid="Raid from the north: 6 left, 23 m from the hall"
 preview t_raidc="#FF6A5A"
+preview t_raidh="Your village is under attack"
 preview t_age="Next age: Village"
 preview t_g1="House 1/2"
 preview t_gc1="#E8E8EC"
@@ -130,7 +131,9 @@ col w=full h=full gap=8 across=middle pad=14
       text "{t_treats}" color=#FFE9A8 w=full text=middle if=t_treats
   plate if=t_raid w=1000
     row w=full gap=12 across=middle
-      text "{t_raid}" size=23 color={t_raidc} grow=1 text=middle
+      col grow=1 gap=1
+        text "{t_raidh}" size=25 color={t_raidc} w=full text=middle
+        text "{t_raid}" size=19 w=full text=middle
       button t_look "Look (T)" size=19 w=150 h=40 pad=4 .danger
   row w=full grow=1 along=apart across=start
     col gap=8 w=340

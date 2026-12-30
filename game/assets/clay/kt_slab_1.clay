@@ -1,0 +1,12 @@
+model kt_slab_1 "a quarter of a block"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color rock #8d959b
+color rockl #b0b7bc
+color rockd #6a7278
+plate 0,0 -0.05,1.5 0.1,3 2.21,3.02 2.09,2.3 2.29,1.5 2.11,0.8 2.13,0 plane=side thick=0.03 at=0,0,0 color=rock
+plate 0.12,2.75 2.07,2.72 2.21,3.02 0.1,3 plane=side thick=0.03 at=0,0,0.02 color=rockl
+plate 2.13,0 2.11,0.8 2.29,1.5 2.09,2.3 2.21,3.02 1.99,3.02 1.89,2.3 2.09,1.5 1.89,0.8 1.87,0 plane=side thick=0.03 at=0,0,0.04 color=rockd
+plate 0.905,1.784 1.405,1.834 1.355,2.004 1.005,1.984 plane=side thick=0.03 at=0,0,0.06 color=rockd
+plate 1.03,2.185 1.53,2.235 1.48,2.405 1.13,2.385 plane=side thick=0.03 at=0,0,0.06 color=rockl
+plate 0.99,2.145 1.49,2.195 1.44,2.365 1.09,2.345 plane=side thick=0.03 at=0,0,0.06 color=rockd
+plate 0.471,1.231 0.971,1.281 0.921,1.451 0.571,1.431 plane=side thick=0.03 at=0,0,0.06 color=rockl

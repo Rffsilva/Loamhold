@@ -191,7 +191,6 @@ local function slam(u, radius, harm, fx)
         C.hurt(u.p, id, harm)
         C.throw(id, u.at, 9, 7)
     end
-    city.hit(add(u.at, { x = 0, y = 1, z = 0 }, 0.8), radius * 0.6, harm * 5, u.p)
 end
 
 local function free(u)

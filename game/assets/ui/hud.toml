@@ -530,6 +530,7 @@ offset = [24.0, 18.0]
 size = [900.0, 34.0]
 text = "{goal}"
 font = 24.0
+align = "left"
 color = "#FFE9A8"
 max = "100"
 show_if = "goal"
@@ -612,23 +613,85 @@ show_if = "suit"
 align = "left"
 
 [[elements]]
+id = "raidp"
+kind = "panel"
+anchor = "top"
+offset = [0.0, 66.0]
+size = [820.0, 66.0]
+font = 32.0
+color = "#FFFFFF"
+background = "#4A0C0CE8"
+max = "100"
+show_if = "t_raid"
+
+[[elements]]
+id = "raidh"
+kind = "text"
+anchor = "top"
+offset = [0.0, 69.0]
+size = [800.0, 32.0]
+text = "{t_raidh}"
+font = 30.0
+color = "{t_raidc}"
+max = "100"
+show_if = "t_raid"
+
+[[elements]]
 id = "raidt"
 kind = "text"
 anchor = "top"
-offset = [0.0, 86.0]
-size = [1100.0, 34.0]
+offset = [0.0, 100.0]
+size = [800.0, 24.0]
 text = "{t_raid}"
-font = 23.0
-color = "{t_raidc}"
-show_if = "t_raid"
+font = 20.0
+color = "#FFFFFF"
 max = "100"
+show_if = "t_raid"
+
+[[elements]]
+id = "raidb"
+kind = "bar"
+anchor = "top"
+offset = [0.0, 126.0]
+size = [820.0, 6.0]
+font = 32.0
+color = "#FF5038"
+background = "#14141AC0"
+value = "t_raidn"
+max = "100"
+show_if = "t_raidn"
+
+[[elements]]
+id = "foen2"
+kind = "text"
+anchor = "top"
+offset = [0.0, 170.0]
+size = [560.0, 30.0]
+text = "{foe2}"
+font = 23.0
+color = "#FFFFFF"
+max = "100"
+show_if = "foe2"
+
+[[elements]]
+id = "foeb2"
+kind = "bar"
+anchor = "top"
+offset = [0.0, 202.0]
+size = [420.0, 16.0]
+font = 32.0
+color = "#D8432F"
+background = "#14141AC0"
+value = "foe2_hp"
+max = "100"
+show_if = "foe2"
 
 [[elements]]
 id = "hint"
 kind = "text"
 anchor = "top"
-offset = [0.0, 120.0]
-size = [1500.0, 40.0]
+offset = [0.0, 134.0]
+size = [1500.0, 34.0]
 text = "{hint}"
 font = 27.0
 color = "#FFFFFF"

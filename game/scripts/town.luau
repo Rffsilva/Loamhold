@@ -2395,14 +2395,15 @@ end
 
 -- (move with `now`: soldiers go without stopping to fight; with `rest`: they stay
 -- that many seconds before they look for work; `hold`: they wait there until told
--- otherwise. staff with `told`: a player sent them, so they are not moved to other work)
+-- otherwise; `by`: a player said so. staff with `told`: a player sent them, so they are not moved to other work)
 -- order: { type = "move" | "gather" | "staff" | "build" | "attack" | "follow" | "idle", ... }
-function T.order(t, u, job)
+function T.order(t, u, job, by)
     if u.job.type == "gather" or u.job.type == "staff" then
         u.before = u.job
     end
     u.hold = job.hold
     u.job, u.seek, u.back, u.lost = job, nil, nil, 0
+    u.told = if by then game.time() else u.told
     if job.type == "move" then
         u.post = job.pos
     elseif job.type == "idle" then
@@ -3429,15 +3430,102 @@ end
 
 local foes = {} -- everyone to fight, looked up a few times a second
 
+-- While the void is in a town (from the first one out of the gate to the last) every soldier of it
+-- defends all of it: they go for whoever is within GUARD of one of its buildings, wherever they
+-- stood, and walk from building to building, in troops, while there is nobody. Then they go back to
+-- their places. Not those who follow a player, nor those told something since the alarm. They leave
+-- the gate alone unless it is near them: before it they would fall one by one, and rise for the void.
+-- When there are far too few of them (t.few) they stay where they are: the barracks sends more.
+local GUARD, TROOP = 13, 5
+function T.besieged(t)
+    return t.raid ~= nil and t.raid.group ~= nil
+end
+function T.defends(t, u)
+    return T.besieged(t) and u.def.soldier and u.job.type == "idle" and (u.told or -1) < t.raid.since and not t.few
+end
+
+-- Who is in the town now (looked up with `foes`).
+local function look_out(t)
+    t.inside = {}
+    local n, all = 0, 0
+    for _, u in t.units do
+        n += if u.def.soldier then 1 else 0
+    end
+    for id, f in foes do
+        for _, b in t.builds do
+            local m = middle_of(b)
+            if (m.x - f.pos.x) ^ 2 + (m.z - f.pos.z) ^ 2 < GUARD * GUARD then
+                t.inside[id] = f
+                all += 1
+                break
+            end
+        end
+    end
+    t.few = n * 3 < all
+end
+
+-- Whom a soldier who defends the town goes for: the nearest, but not all for the same one.
+local function intruder(t, u, e)
+    local on = {}
+    for _, o in t.units do
+        if o ~= u and o.mark then
+            on[o.mark] = (on[o.mark] or 0) + 1
+        end
+    end
+    local best, at
+    for id, f in foes do
+        local d = kit.dist(f.pos, e.pos)
+        if d < u.def.range + 2 or (t.inside and t.inside[id]) then
+            d += 4 * math.max(0, (on[id] or 0) - 1) + (if f.kind == "void_gate" then 60 else 0) - (if u.mark == id then 5 else 0)
+            if not best or d < best then
+                best, at = d, f
+            end
+        end
+    end
+    return at
+end
+
+-- From building to building, each troop on a way of its own.
+local function patrol(t, u, e, now)
+    local i = 0
+    for _, o in t.units do
+        if o == u then
+            break
+        end
+        i += if o.def.soldier then 1 else 0
+    end
+    t.rounds = t.rounds or {}
+    local r = t.rounds[i // TROOP]
+    if not r or now > r.till or r.b.gone then
+        r = { b = t.builds[game.random(1, #t.builds)], till = now + 14 }
+        t.rounds[i // TROOP] = r
+    end
+    if u.round ~= r then
+        u.round, u.beside = r, edge_of(r.b, e.pos, u.n)
+    end
+    if go(u, e, u.beside, 1.5) then
+        clip(u, nil)
+        r.till = math.min(r.till, now + 3)
+    end
+end
+
 local function fight(t, u, e, now)
     local def = u.def
     local target
+    u.post = u.post or e.pos
     if u.job.type == "attack" then
         target = foes[u.job.id]
         if not target then
             return false
         end
+    elseif T.defends(t, u) then
+        target = intruder(t, u, e)
+        u.mark = target and target.id
+        if not target then
+            return false
+        end
     else
+        u.mark = nil
         local post = if u.job.type == "idle" and u.post then u.post else e.pos
         local best
         for id, f in foes do
@@ -3487,7 +3575,8 @@ local function fight(t, u, e, now)
             end
         end
     else
-        go(u, e, target.pos, math.max(1.2, def.range - 1), true)
+        -- (something in the way of a shot: closer, until it is not)
+        go(u, e, target.pos, if d <= def.range then 1.5 else math.max(1.2, def.range - 1), true)
     end
     return true
 end
@@ -3525,6 +3614,12 @@ local function think(t, u, now)
         if not (u.job.type == "move" and u.job.now) and fight(t, u, e, now) then
             return
         end
+        if T.defends(t, u) then
+            patrol(t, u, e, now)
+            carry_gear(u)
+            return
+        end
+        u.round = nil
         if u.job.type == "idle" and u.post and kit.dist(u.post, e.pos) > 4 then
             go(u, e, u.post, 1.5) -- back to where they stood
             return
@@ -3594,6 +3689,11 @@ game.on("tick", function(dt)
                 for _, id in game.entities(kind) do
                     foes[id] = game.entity(id)
                 end
+            end
+        end
+        for _, t in towns do
+            if T.besieged(t) and not t.asleep then
+                look_out(t)
             end
         end
     end

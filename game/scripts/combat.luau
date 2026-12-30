@@ -40,6 +40,20 @@ local function foe(id)
 end
 C.foe = foe
 
+-- The name and health (0 to 100) at the top of a player's screen; no name: nothing there. Further
+-- down while the bar of a raid is in that place (C.low, set by raid.luau).
+C.low = {}
+function C.show_foe(p, name, hp)
+    local at, other = "foe", "foe2"
+    if C.low[p] then
+        at, other = other, at
+    end
+    game.ui_set(p, at, name)
+    game.ui_set(p, at .. "_hp", if name then hp else nil)
+    game.ui_set(p, other, nil)
+    game.ui_set(p, other .. "_hp", nil)
+end
+
 ---------------------------------------------------------------- pictures
 
 local function cubes(name, pos, radius, n)
@@ -727,9 +741,6 @@ game.on("projectile_hit", function(hit)
         again.from = { x = hit.pos.x + d.x * 1.3, y = hit.pos.y + d.y * 1.3, z = hit.pos.z + d.z * 1.3 }
         C.shoot(s.p, again, s.on_hit, s.hops + 1)
         return
-    end
-    if not e and C.on_wall then
-        C.on_wall(s.p, hit.pos) -- a wall of a dead city takes it too
     end
     s.on_hit(if e and (FOES[e.kind] or e.kind == "animal") then hit.target else nil, hit.pos)
 end)

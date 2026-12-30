@@ -4498,7 +4498,7 @@ game.every(1, function()
         local s = state[p]
         if not s or s.restoring or title.is_open(p) then
             play_till[p], play_next[p] = nil, now + 25
-        elseif bosses.fighting(p) then
+        elseif bosses.fighting(p) or raid.alarm(p) then
             sound.music(p, "music_fight")
             play_till[p] = now + 3
         elseif play_till[p] then
