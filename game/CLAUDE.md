@@ -191,6 +191,10 @@ things follow these rules.
 - Raids: `T.might` is how strong each raider is by age; `T.raiders` says how many come (nights, people, buildings, goods, friends near). With someone near,
   raid.luau plays it: a tame gate of void.luau stands outside the town, thieves steal with `T.steal` and go home through it; who falls rises for them (`T.fallen`, `void.fall`). Otherwise `T.raid_unseen` works it out, also in
   `T.while_away`. Keep the floors (`SAFE`, 3 villagers, no building falls): a town must be able to come back.
+- The alarm (end of raid.luau) runs while `t.raid.group` is there: the bar at the top (`t_raidh`, `t_raid`, `t_raidn`; it stands where a foe's
+  name does, so show that only through `combat.show_foe`), horn, bell, fight music (`raid.alarm(p)`) and the red light over the hall.
+  Meanwhile every soldier defends the whole town (`T.defends`, `intruder`, `patrol` in town.luau), however far from where they stood, except those who
+  follow a player or were told something since it began: what a player tells them goes through `T.order(t, u, job, true)`.
 - Each land has a treat (`TREATS`, `LANDS`) and one building with `land` in `B`. A treat does its work while
   the town has 1 or more: read it with `treat(t, res, what, or_else)`.
 - With nobody within `AWAKE` metres a town is asleep: nobody thinks or walks, `doze` runs `T.produce` each minute.

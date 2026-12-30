@@ -492,38 +492,41 @@ end
 function START.quarry(S)
     S.of = 12
     S.say = "Drive the wedges in, a little each: never the same one twice"
-    ready(S, "sledge", -330, -190)
-    local depth, last = { 0, 0, 0, 0 }, 0
+    ready(S, "sledge", -212, -190)
+    local depth, last = { 0, 0, 0 }, 0 -- (three lines: four pieces)
     local function lay()
         S.art = { pic("slab", 0, 250) }
         S.bits = {}
-        for i = 1, 4 do
-            local x, d = -330 + (i - 1) * 220, depth[i]
+        for i = 1, 3 do
+            local x, d = (i - 2) * 212, depth[i]
             if d > 0 then -- the crack below it
-                table.insert(S.art, piece(x, -40 + d * 34, 10, d * 76, CRACK))
-                table.insert(S.art, piece(x + 7, -30 + d * 64, 6, d * 40, CRACK))
+                table.insert(S.art, piece(x, -40 + d * 27, 10, d * 58, CRACK))
+                table.insert(S.art, piece(x + 7, -30 + d * 48, 6, d * 30, CRACK))
             end
-            table.insert(S.bits, pic("wedge", x, -44 + d * 24, 100, { fn = function()
-                if d == 3 then
+            table.insert(S.bits, pic("wedge", x, -44 + d * 18, 100, { fn = function()
+                if d == 4 then
                     bad(S, "That one is in: strike the others")
                 elseif i == last then
                     bad(S, "The stone would break there: strike another one first")
                 else
                     good(S)
-                    strike(S, "sledge", x, -186 + (d + 1) * 24, function()
+                    strike(S, "sledge", x, -186 + (d + 1) * 18, function()
                         burst(S, x, -50, STONE)
                     end)
                     depth[i] += 1
                     last = i
                     local open, one = 0, 0
                     for k, n in depth do
-                        if n < 3 then
+                        if n < 4 then
                             open += 1
                             one = k
                         end
                     end
                     if open == 0 then
-                        S.art = { pic("slab_l", -26, 250), pic("slab_r", 26, 250) }
+                        S.art = {}
+                        for k = 1, 4 do -- (a quarter between one wedge and the next, all moved apart)
+                            table.insert(S.art, pic("slab_" .. k, (k - 3) * 212 + (k - 2.5) * 30, 250))
+                        end
                         burst(S, 0, 60, { STONE[1], n = 20, v = 14, size = 18 })
                         done(S)
                         return

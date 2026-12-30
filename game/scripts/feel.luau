@@ -96,12 +96,11 @@ local function show_foe(p, e, left)
     end
     foe_turn[p] = (foe_turn[p] or 0) + 1
     local mine = foe_turn[p]
-    game.ui_set(p, "foe", if e.name ~= "" then e.name elseif e.kind == "animal" then string.gsub(e.props.species or "animal", "^%l", string.upper) else NAMES[e.kind] or e.kind)
-    game.ui_set(p, "foe_hp", if left <= 0 then 0 else math.max(1, math.ceil(100 * left / health.max(e.id))))
+    local name = if e.name ~= "" then e.name elseif e.kind == "animal" then string.gsub(e.props.species or "animal", "^%l", string.upper) else NAMES[e.kind] or e.kind
+    combat.show_foe(p, name, if left <= 0 then 0 else math.max(1, math.ceil(100 * left / health.max(e.id))))
     game.after(if left <= 0 then 1 else 3.5, function()
         if foe_turn[p] == mine and game.entity(p) and not host.has_class(p) then
-            game.ui_set(p, "foe", nil)
-            game.ui_set(p, "foe_hp", nil)
+            combat.show_foe(p, nil)
         end
     end)
 end
@@ -231,10 +230,12 @@ function M.forget(p)
         list[p] = nil
     end
     if game.entity(p) then
-        for _, key in { "hurt_t", "hurt_r", "hurt_b", "hurt_l", "got_1", "got_2", "got_3", "got_4", "foe", "foe_hp", "goal" } do
+        for _, key in { "hurt_t", "hurt_r", "hurt_b", "hurt_l", "got_1", "got_2", "got_3", "got_4", "goal" } do
             game.ui_set(p, key, nil)
         end
+        combat.show_foe(p, nil)
     end
+    combat.low[p] = nil
 end
 
 return M

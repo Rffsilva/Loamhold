@@ -186,11 +186,15 @@ def f():
     s=S().poly([(-4.5,0),(4.5,0),(4.55,1.5),(4.4,3.0),(-4.4,3.05),(-4.55,1.4)],'rock').poly([(-4.4,2.75),(4.4,2.72),(4.4,3.0),(-4.4,3.05)],'rockl',1).poly([(-4.5,0),(4.5,0),(4.53,.3),(-4.52,.25)],'rockd',1); r=random.Random(2)
     for i in range(16): x,y=r.uniform(-4,3.6),r.uniform(.5,2.5); s.poly([(x,y),(x+r.uniform(.3,.7),y+.05),(x+.5,y+.22),(x+.1,y+.2)],'rockl' if i%2 else 'rockd',2)
     return s
-def slabhalf(sd):
-    s=S().poly([(0,0),(sd*4.2,0),(sd*4.25,1.5),(sd*4.1,3.0),(sd*.12,3.02),(sd*.0,2.3),(sd*.2,1.5),(sd*.02,.8)],'rock').poly([(sd*.1,2.75),(sd*4.1,2.72),(sd*4.1,3.0),(sd*.12,3.02)],'rockl',1).poly([(0,0),(sd*.25,0),(sd*.3,.8),(sd*.42,1.5),(sd*.25,2.3),(sd*.35,3.0),(sd*.12,3.02),(0,2.3),(sd*.2,1.5),(sd*.02,.8)],'rockd',2); r=random.Random(5)
-    for i in range(7): x,y=r.uniform(.6,3.4)*sd,r.uniform(.4,2.4); s.poly([(x,y),(x+.5,y+.05),(x+.45,y+.22),(x+.1,y+.2)],'rockl' if i%2 else 'rockd',2)
+SLAB=(-4.25,-2.12,0,2.12,4.25) # where the block breaks: at the three wedges
+def slabpart(k): # one of the four pieces of a block, its left edge at 0
+    w=SLAB[k+1]-SLAB[k]; e=[(.02,.8),(.2,1.5),(0,2.3),(.12,3.02)]; l=[(0,0)]+(e if k>0 else [(-.05,1.5),(.1,3.0)]); g=[(w,0)]+([(w+x-.04,y) for x,y in e] if k<3 else [(w+.05,1.5),(w-.1,3.0)])
+    s=S().poly(l+g[::-1],'rock').poly([(.12,2.75),(w-.06,2.72),(g[-1][0],g[-1][1]),(l[-1][0],l[-1][1])],'rockl',1); r=random.Random(5+k)
+    if k>0: s.poly(l+[(l[-1][0]+.2,3.02),(.2,2.3),(.42,1.5),(.24,.8),(.2,0)],'rockl',2)
+    if k<3: s.poly(g+[(g[-1][0]-.22,3.02),(w-.24,2.3),(w-.04,1.5),(w-.24,.8),(w-.26,0)],'rockd',2)
+    for i in range(4): x,y=r.uniform(.45,w-.95),r.uniform(.3,2.3); s.poly([(x,y),(x+.5,y+.05),(x+.45,y+.22),(x+.1,y+.2)],'rockl' if i%2 else 'rockd',3)
     return s
-P['kt_slab_l']=(slabhalf(-1),'half a block'); P['kt_slab_r']=(slabhalf(1),'half a block')
+for k in range(4): P[f'kt_slab_{k+1}']=(slabpart(k),'a quarter of a block')
 @sp('kt_wedge','an iron wedge')
 def f(): return S().poly([(-.26,1.3),(.26,1.3),(.07,0),(-.07,0)],'steel').poly([(.05,1.3),(.26,1.3),(.07,0),(0,0)],'steeld',1).box(-.33,1.22,.33,1.42,'ironl',2).box(-.33,1.36,.33,1.42,'steell',3)
 def sledge():

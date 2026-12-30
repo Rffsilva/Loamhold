@@ -927,11 +927,9 @@ local function show_target(p)
     if e then
         local ail = C.ailing(id)
         local name = if e.name ~= "" then e.name else NAMES[e.kind] or e.kind
-        game.ui_set(p, "foe", name .. (if ail then "  (" .. ail .. ")" else ""))
-        game.ui_set(p, "foe_hp", math.max(1, math.ceil(100 * health.get(id) / health.max(id))))
+        C.show_foe(p, name .. (if ail then "  (" .. ail .. ")" else ""), math.max(1, math.ceil(100 * health.get(id) / health.max(id))))
     else
-        game.ui_set(p, "foe", nil)
-        game.ui_set(p, "foe_hp", nil)
+        C.show_foe(p, nil)
     end
 end
 
@@ -940,9 +938,10 @@ function M.show(p)
     local c = b.class
     if not c then
         shaman.glow(p, false)
-        for _, key in { "k1", "k2", "k3", "k4", "k5", "k1_c", "k2_c", "k3_c", "k4_c", "k5_c", "elements", "cls", "pow", "pow_c", "pow_t", "foe", "foe_hp" } do
+        for _, key in { "k1", "k2", "k3", "k4", "k5", "k1_c", "k2_c", "k3_c", "k4_c", "k5_c", "elements", "cls", "pow", "pow_c", "pow_t" } do
             game.ui_set(p, key, nil)
         end
+        C.show_foe(p, nil)
         game.ui_set(p, "buffs", text_of(p))
         return
     end

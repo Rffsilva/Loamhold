@@ -51,7 +51,16 @@ local function lean_of(t)
     return if game.random() < 0.75 then list[game.random(1, #list)] else nil -- (now and then a bit of everything)
 end
 
+-- The light over the hall goes out.
+local function dark(g)
+    for _, id in g.lights or {} do
+        pcall(game.unmark, id)
+    end
+    g.lights = nil
+end
+
 local function over(g)
+    dark(g)
     local t = g.t
     local i = table.find(groups, g)
     if i then
@@ -61,7 +70,7 @@ local function over(g)
     if t.builds[1] and town.towns[t.name] == t then
         local lost = t.raid and t.raid.lost or 0
         town.tell(t, "The raid is over: " .. g.fell .. " of " .. g.n .. " fell. " .. (if next(g.took) then "They got away with " .. town.cost_text(g.took) else "They got nothing") .. (if lost > 0 then ", and you lost " .. lost .. " people" else ""), 9)
-        t.raid = nil
+        t.raid, t.alarmed = nil, 0
         sound.at("bell", town.middle_of(t.builds[1]), 0.3)
     end
 end
@@ -491,11 +500,16 @@ function R.raid(t, n, side, gate, lean)
         had[kind] = (had[kind] or 0) + 1
         table.insert(g.out, kind)
     end
+    g.ring = now + 4 -- (the horn first)
     table.insert(groups, g)
-    t.alarmed = now + 8
-    t.raid = { side = side, from = COMPASS[side + 1], n = n, group = g, lost = 0 }
+    t.alarmed = now + LONG * 2 -- (the bell is rung below until it is over)
+    t.raid = { side = side, from = COMPASS[side + 1], n = n, group = g, lost = 0, since = now }
     town.tell(t, "The void comes from the " .. COMPASS[side + 1] .. ": " .. n .. " of them", 6)
-    sound.at("horn", m, 0.6)
+    for _, q in kit.players() do
+        if t.p == q.id or kit.dist(q.pos, m) < FAR then
+            sound.to(q.id, "horn", 0.7)
+        end
+    end
     return n
 end
 
@@ -607,22 +621,79 @@ function R.news(t)
             end
         end
     end
-    what = what or (if g.home then "they go home" elseif near < 1e6 then math.floor(near) .. " m from the hall" else "far off")
+    what = what or (if g.home then "they go home" elseif g.out[1] then "more come out of the gate" elseif near < 1e6 then math.floor(near) .. " m from the hall" else "far off")
     return "Raid from the " .. r.from .. ": " .. g.left .. " left, " .. what, "#FF6A5A"
 end
 
--- Whoever is near a town that is raided, or founded it, sees it at the top of the screen.
+-- The alarm. Whoever is near a town that is raided, or founded it, sees it in a bar at the top of the
+-- screen: before nightfall that a gate opens, and from then on that the town is under attack and how
+-- many are left. They hear the horn, then the bell again and again, and the fight music
+-- (main.luau asks R.alarm). A red light burns over the hall, seen from far off.
+local RING = 11 -- seconds from bell to bell
+local alarmed = {} -- player -> their town is under attack
+
+function R.alarm(p)
+    return alarmed[p] == true
+end
+
+local function beacon(g)
+    if not g.lights then
+        local m = town.middle_of(g.t.builds[1])
+        local top = { x = m.x, y = m.y + 11, z = m.z } -- (over the roof of every age)
+        g.lights = {
+            game.light(top, 34, { color = "#ff3a24", strength = 4, flicker = 0.5 }),
+            game.beam({ x = m.x, y = m.y + 17, z = m.z }, { x = m.x, y = m.y + 70, z = m.z }, { color = "#ff4a30", size = 14, seconds = 0 }),
+        }
+    end
+end
+
+local blink = false
 game.every(0.5, function()
+    blink = not blink
+    local now = game.time()
+    for _, g in groups do
+        if g.t.raid and g.t.raid.group == g and g.t.builds[1] then
+            beacon(g)
+        end
+    end
     for _, q in kit.players() do
-        local text, color
+        local at -- (one under attack before one that only waits for the night)
         for _, t in town.towns do
-            if t.raid and t.builds[1] and (t.p == q.id or kit.dist(q.pos, town.middle_of(t.builds[1])) < FAR) then
-                text, color = R.news(t)
+            if t.raid and t.builds[1] and (t.p == q.id or kit.dist(q.pos, town.middle_of(t.builds[1])) < FAR) and (not at or t.raid.group) then
+                at = t
             end
         end
+        local text, color, title, left
+        local g = at and at.raid.group
+        if at then
+            text, color = R.news(at)
+            title = if g then (if at.p == q.id then "Your village" else town.title(at)) .. " is under attack" else "A void gate opens"
+            left = g and math.clamp(math.ceil(100 * g.left / g.n), 1, 100)
+            if g then
+                color = if blink then "#FFD2C8" else "#FF6A5A"
+            end
+        end
+        if g and now >= (g.ring or 0) then
+            sound.to(q.id, "bell", 0.5)
+            game.after(0.9, function()
+                sound.to(q.id, "bell", 0.5)
+            end)
+        end
+        alarmed[q.id] = g ~= nil
+        combat.low[q.id] = at ~= nil
         game.ui_set(q.id, "t_raid", text)
         game.ui_set(q.id, "t_raidc", color)
+        game.ui_set(q.id, "t_raidh", title)
+        game.ui_set(q.id, "t_raidn", left)
     end
+    for _, g in groups do
+        if now >= (g.ring or 0) then
+            g.ring = now + RING
+        end
+    end
+end)
+game.on("leave", function(p)
+    alarmed[p], combat.low[p] = nil, nil
 end)
 
 -- Called when night falls.
@@ -658,9 +729,16 @@ function R.nightfall()
 end
 
 function R.clear()
+    for _, g in groups do
+        dark(g)
+    end
     table.clear(all)
     table.clear(groups)
-    game.ui_set(nil, "t_raid", nil)
+    table.clear(alarmed)
+    table.clear(combat.low)
+    for _, key in { "t_raid", "t_raidc", "t_raidh", "t_raidn" } do
+        game.ui_set(nil, key, nil)
+    end
 end
 
 return R

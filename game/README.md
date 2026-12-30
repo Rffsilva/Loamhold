@@ -266,6 +266,10 @@ place it there. Each land has one building that stands nowhere else (4 villagers
 - Soldiers live in their barracks and take no room in the houses.
 - Raids come out of the void. At dusk the air tears somewhere outside the town: you hear it, a line says on which
   side and how many will come, and an arrow on the land points there. At nightfall the gate opens. Press T to look at it.
+- While they are here your village is under attack: a red bar at the top says so and how many are left, a horn and then the bell sound,
+  and a red light burns over the town center. Every soldier leaves their place and goes for whoever comes near a building; with nobody
+  to fight they patrol from building to building. When it is over they go back. Soldiers who guard you stay with you, and those
+  you send somewhere during the attack do as you say.
 - Thieves run for the warehouses, take up to 45 of one good and carry it back through the gate. Fighters go for your people,
   from the Village age shooters shoot at them and at towers, and from the Town age breakers tear down walls. Bring a thief down before it is through and its load comes back; the last 100 of each good are safe.
 - Villagers and foot soldiers who fall while the gate is open get up after 10 seconds and fight for the void. Break the gate in time and they rest.

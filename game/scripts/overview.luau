@@ -731,7 +731,7 @@ local DOING = { idle = "waiting", move = "walking", build = "building", attack =
 
 local function doing(u)
     local job = u.job
-    return if job.type == "gather" then "gathering " .. town.good(job.res) elseif job.type == "staff" then WORKING[B[job.b.kind].makes] elseif u.hold then "waiting where you told them" else DOING[job.type]
+    return if job.type == "gather" then "gathering " .. town.good(job.res) elseif job.type == "staff" then WORKING[B[job.b.kind].makes] elseif u.t and town.defends(u.t, u) then "defending the town" elseif u.hold then "waiting where you told them" else DOING[job.type]
 end
 
 ---------------------------------------------------------------- the panel
@@ -956,9 +956,10 @@ local function info(v)
         local u = v.units[1]
         return u.def.name .. "   " .. math.ceil(health.get(u.id)) .. " / " .. u.def.hp, "Is " .. doing(u) .. (if u.carry and u.carry.n > 0 then ", carries " .. u.carry.n .. " " .. town.good(u.carry.res) else "")
     elseif #v.units > 1 then
-        local n = {}
+        local n, defend = {}, 0
         for _, u in v.units do
             n[u.kind] = (n[u.kind] or 0) + 1
+            defend += if town.defends(t, u) then 1 else 0
         end
         local parts = {}
         for _, kind in { "villager", "militia", "warrior", "knight", "slinger", "archer", "crossbow", "horseman", "lancer" } do
@@ -966,7 +967,7 @@ local function info(v)
                 table.insert(parts, n[kind] .. " " .. (if n[kind] == 1 then string.lower(U[kind].name) else U[kind].plural))
             end
         end
-        return table.concat(parts, ", "), "Right click: send them there, to work, to build or to fight"
+        return table.concat(parts, ", "), (if defend > 0 then defend .. " defend the town. " else "") .. "Right click: send them there, to work, to build or to fight"
     end
     return town.title(t) .. ", a " .. town.AGES[t.age].name, next_step(t)
 end
@@ -1577,7 +1578,7 @@ local function march(v, who, pos)
             return a.z * dx - a.x * dz < b.z * dx - b.x * dz
         end)
         for i, q in row do
-            town.order(v.t, q.u, { type = "move", pos = slots[from + i - 1], now = true, rest = 15 })
+            town.order(v.t, q.u, { type = "move", pos = slots[from + i - 1], now = true, rest = 15 }, true)
         end
     end
 end
@@ -1717,7 +1718,7 @@ local function use(v, a, sure)
         say(p, "They will come with you")
     elseif a.do_ == "stop" then
         for _, u in v.units do
-            town.order(v.t, u, { type = "idle", hold = true })
+            town.order(v.t, u, { type = "idle", hold = true }, true)
         end
     elseif a.do_ == "free" then
         for _, u in v.units do

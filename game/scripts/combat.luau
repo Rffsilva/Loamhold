@@ -40,6 +40,20 @@ local function foe(id)
 end
 C.foe = foe
 
+-- The name and health (0 to 100) at the top of a player's screen; no name: nothing there. Further
+-- down while the bar of a raid is in that place (C.low, set by raid.luau).
+C.low = {}
+function C.show_foe(p, name, hp)
+    local at, other = "foe", "foe2"
+    if C.low[p] then
+        at, other = other, at
+    end
+    game.ui_set(p, at, name)
+    game.ui_set(p, at .. "_hp", if name then hp else nil)
+    game.ui_set(p, other, nil)
+    game.ui_set(p, other .. "_hp", nil)
+end
+
 ---------------------------------------------------------------- pictures
 
 local function cubes(name, pos, radius, n)
