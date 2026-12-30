@@ -80,7 +80,7 @@ function M.draw(id, prey, how)
         if not o or (type(prey) ~= "table" and health.is_dead(prey)) then
             return
         end
-        local from = { x = now.pos.x, y = now.pos.y + 1.4, z = now.pos.z }
+        local from = { x = now.pos.x, y = now.pos.y + (how.high or 1.4), z = now.pos.z }
         local dx, dz = o.pos.x - from.x, o.pos.z - from.z
         local d = math.sqrt(dx * dx + dz * dz)
         local t = d / how.speed

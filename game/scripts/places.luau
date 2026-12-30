@@ -235,6 +235,19 @@ function M.covers(x, z, more)
     return nil
 end
 
+-- Does one of the deep's ways in stand here? It moves on one day, and takes all built on it along.
+function M.of_doors(x, z)
+    for _, b in M.blocked do
+        for _, p in b.sites or {} do
+            local x0, z0, x1, z1 = bounds(p, 0)
+            if x >= x0 and z >= z0 and x < x1 and z < z1 then
+                return true
+            end
+        end
+    end
+    return false
+end
+
 local function furnish(p)
     local kind = p.kind
     if p.site then

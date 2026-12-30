@@ -396,6 +396,35 @@ function M.open(x, y, z)
     return n == "air" or n == "water", n
 end
 
+-- Has a player here changed anything in this piece of land?
+function M.touched(x0, z0, x1, z1)
+    for _, b in books do
+        for rx = x0 // 16, (x1 - 1) // 16 do
+            for rz = z0 // 16, (z1 - 1) // 16 do
+                local cells = b.regions[rx .. "," .. rz]
+                for at in if cells then cells.at else {} do
+                    local x, z = rx * 16 + at // 16 % 16, rz * 16 + at % 16
+                    if x >= x0 and x < x1 and z >= z0 and z < z1 then
+                        return true
+                    end
+                end
+            end
+        end
+    end
+    return false
+end
+
+-- The things in this box are gone, without a trace (their voxels are somebody else's work).
+function M.wipe(x0, y0, z0, x1, y1, z1)
+    for k, t in table.clone(things) do
+        if t.x >= x0 and t.x < x1 and t.y >= y0 and t.y < y1 and t.z >= z0 and t.z < z1 then
+            things[k] = nil
+            M.lanterns[t], M.crops[t] = nil, nil
+            t.gone = true
+        end
+    end
+end
+
 -- Something was laid over this land: what players changed here is put back on top.
 function M.again(x0, z0, x1, z1)
     for _, b in books do

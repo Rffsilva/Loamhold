@@ -84,8 +84,7 @@ def rubble(v, n, x0, z0, x1, z1, seed, mats=("terracotta", "stucco", "travertine
 
 def ivy(v, seed, share=0.06):
     """Green over what is broken."""
-    for m in ("stucco", "travertine"):
-        v.swap(m, "leaves_dark", share, seed, 5)
+    v.grow(("stucco", "travertine"), "leaves_dark", share, seed)
 
 
 # ---------------------------------------------------------------- the sites
@@ -292,19 +291,166 @@ def olive():
     return v
 
 
-def broken_tree():
-    """A dead olive split by lightning, beside a stone somebody has cut."""
-    v = Vox(8, 9, 7)
+def broken_tree(open=False):
+    """A dead olive split by lightning, beside a stone somebody has cut (open: and dragged aside)."""
+    v = Vox(8, 9, 9 if open else 7)
     G = DEEP
     v.box("bark", 1.2, 0, 3, 2.4, G + 1.8, 4.2).box("bark", 1.2, G + 1.8, 3, 1.9, G + 3.4, 3.8).box("bark", 2.2, G + 0.8, 3.3, 5.6, G + 1.3, 3.8).box("bark", 5, G + 0.4, 3.1, 6.6, G + 0.8, 3.5).box("bark", 0.6, G + 2.6, 3.2, 1.3, G + 2.9, 3.6)
-    v.box("travertine", 3, G - 1, 5, 6, G + 0.25, 7).box("basalt", 3.4, G + 0.25, 5.4, 5.6, G + 0.3125, 6.6)
+    if open:
+        v.box("basalt", 5.2, G, 0.6, 7.8, G + 0.25, 2.8).box("travertine", 5.5, G + 0.25, 0.9, 7.5, G + 0.3125, 2.5)
+        v.box("travertine", 3, G - 1, 4, 8, G + 0.125, 9).box(None, 4, 0, 5, 7, G + 1, 8)
+    else:
+        v.box("travertine", 3, G - 1, 5, 6, G + 0.25, 7).box("basalt", 3.4, G + 0.25, 5.4, 5.6, G + 0.3125, 6.6)
     return v
 
+
+# ---------------------------------------------------------------- the catacombs (scripts/dungeon.luau puts them together)
+# A piece's back is at z = 0, it faces +z. Its size is whole metres, so that it stands on whole blocks.
+def skull(v, x, y, z, s=0.3):
+    v.box("marble", x, y, z, x + s, y + s * 0.8, z + s).box("basalt", x + s * 0.15, y + s * 0.35, z + s - 0.0625, x + s * 0.4, y + s * 0.6, z + s).box("basalt", x + s * 0.6, y + s * 0.35, z + s - 0.0625, x + s * 0.85, y + s * 0.6, z + s)
+
+
+def niche():
+    """Three shelves in a wall, somebody on each. Goes into a hole of its size."""
+    v = Vox(3, 3, 1)
+    v.box("tufa_dark", 0, 0, 0, 3, 3, 1)
+    r = np.random.default_rng(4)
+    for k in range(3):
+        y = 0.2 + k * 0.95
+        v.box(None, 0.25, y, 0.25, 2.75, y + 0.65, 1).box("travertine", 0.25, y - 0.12, 0.25, 2.75, y, 1)
+        if k == 1:
+            skull(v, 0.4, y, 0.55), skull(v, 0.8, y, 0.5, 0.35), skull(v, 1.3, y, 0.6), skull(v, 1.75, y, 0.5), skull(v, 2.2, y, 0.55, 0.35)
+        else:
+            skull(v, 0.4, y, 0.5)
+            v.box("cloth_red" if k == 0 else "cloth_white", 0.8, y, 0.45, 2.55, y + 0.22, 0.85)
+            for _ in range(5):
+                x = r.uniform(0.9, 2.3)
+                v.box("marble", x, y + 0.2, 0.5, x + 0.1, y + 0.32, 0.9)
+    return v
+
+
+def arch():
+    v = Vox(5, 5, 1)
+    v.where("travertine", lambda X, Y, Z: (abs(X - 2.5) > 1.4) & (Y < 3) | (Y >= 3) & (Y < 4.6) & (np.hypot(X - 2.5, Y - 2.8) > 1.45))
+    v.where("roman_red", lambda X, Y, Z: (Y >= 3) & (abs(np.hypot(X - 2.5, Y - 2.8) - 1.65) < 0.1) & (Z > 0.9))
+    v.box("marble", 2.2, 4.1, 0.2, 2.8, 4.8, 1)
+    v.box(None, 0, 0, 0, 1, 5, 1).box(None, 4, 0, 0, 5, 5, 1)
+    return v
+
+
+def sarcophagus():
+    v = Vox(2, 2, 3)
+    v.box("marble", 0.3, 0, 0.2, 1.7, 0.15, 2.8).box("marble", 0.4, 0.15, 0.3, 1.6, 0.95, 2.7).box("roman_red", 0.4, 0.4, 0.5, 1.6, 0.7, 2.5).box("marble", 0.45, 0.4, 0.55, 1.55, 0.7, 2.45)
+    v.box("marble", 0.25, 0.95, 0.15, 1.75, 1.15, 2.85).box("marble", 0.45, 1.15, 0.35, 1.55, 1.3, 2.65).box("bronze", 0.8, 1.3, 1, 1.2, 1.36, 2.2).box("bronze", 0.6, 1.3, 1.5, 1.4, 1.36, 1.7)
+    return v
+
+
+def brazier(on):
+    v = Vox(1, 2, 1)
+    v.box("bronze", 0.15, 0, 0.15, 0.85, 0.1, 0.85).cyl("bronze", 0.5, 0.5, 0.1, 0.1, 0.8).cyl("bronze", 0.5, 0.5, 0.2, 0.75, 1.1, 0.46).cyl("basalt", 0.5, 0.5, 0.38, 1.04, 1.1)
+    if on:
+        v.cyl("lib_ember", 0.5, 0.5, 0.36, 1.06, 1.2).cyl("lib_flame", 0.5, 0.5, 0.28, 1.2, 1.55, 0.16).cyl("lib_flame", 0.45, 0.5, 0.14, 1.55, 1.85, 0.03)
+    return v
+
+
+def lamp():
+    """An oil lamp on a bracket, for a wall behind it."""
+    v = Vox(1, 1, 1)
+    v.box("bronze", 0.42, 0.1, 0, 0.58, 0.5, 0.08).box("bronze", 0.46, 0.2, 0, 0.54, 0.28, 0.4).cyl("terracotta", 0.5, 0.45, 0.15, 0.28, 0.42, 0.2).cyl("lib_flame", 0.5, 0.45, 0.09, 0.42, 0.68, 0.03)
+    return v
+
+
+def statue(m="marble", y=0.6):
+    """A soldier of better days, in marble."""
+    v = Vox(1, 4, 1)
+    v.box("travertine", 0.05, 0, 0.05, 0.95, y, 0.95).box("bronze", 0.25, 0.2, 0.94, 0.75, 0.4, 0.95)
+    v.box(m, 0.3, y, 0.35, 0.46, y + 0.9, 0.6).box(m, 0.54, y, 0.4, 0.7, y + 0.9, 0.65).box(m, 0.25, y + 0.75, 0.32, 0.75, y + 1.05, 0.68).box(m, 0.25, y + 1.05, 0.33, 0.75, y + 1.65, 0.67)
+    v.box(m, 0.36, y + 1.7, 0.36, 0.64, y + 2, 0.64).box(m, 0.33, y + 1.9, 0.33, 0.67, y + 2.1, 0.67).box(m, 0.45, y + 2.1, 0.3, 0.55, y + 2.35, 0.7)
+    v.box(m, 0.1, y + 1, 0.4, 0.25, y + 1.6, 0.6).box(m, 0.75, y + 1.4, 0.4, 0.9, y + 1.6, 0.95).box(m, 0.8, y + 0.3, 0.84, 0.88, y + 2.7, 0.92).box(m, 0.1, y + 0.1, 0.66, 0.5, y + 1.1, 0.78)
+    return v
+
+
+def tablet(n):
+    """A name stone: so many years of service, so many strokes."""
+    v = Vox(1, 2, 1)
+    v.box("travertine", 0, 0, 0.2, 1, 0.3, 0.9).box("marble", 0.1, 0.3, 0.35, 0.9, 1.6, 0.65).box("marble", 0.2, 1.6, 0.35, 0.8, 1.75, 0.65)
+    for k in range(n):
+        x = 0.5 + (k - (n - 1) / 2) * 0.16
+        v.box("roman_red", x - 0.0625, 0.85, 0.65, x + 0.0625, 1.4, 0.72)
+    v.box("basalt", 0.25, 0.6, 0.65, 0.75, 0.67, 0.72).box("basalt", 0.3, 0.45, 0.65, 0.7, 0.52, 0.72)
+    return v
+
+
+def ferryman():
+    """The ferryman of the dead: a hood, an oar, a hand held out."""
+    v = Vox(2, 3, 2)
+    v.box("basalt", 0.3, 0, 0.3, 1.7, 0.4, 1.7)
+    v.where("tufa_dark", lambda X, Y, Z: (Y > 0.4) & (Y < 2.1) & (np.maximum(abs(X - 1), abs(Z - 1)) < np.floor((0.52 - (Y - 0.4) * 0.14) * 8) / 8))
+    v.box("tufa_dark", 0.72, 2.05, 0.72, 1.28, 2.65, 1.28).box("basalt", 0.8, 2.12, 1.1, 1.2, 2.5, 1.28).box("lib_ember", 0.88, 2.3, 1.09, 0.96, 2.36, 1.12).box("lib_ember", 1.04, 2.3, 1.09, 1.12, 2.36, 1.12)
+    v.box("tufa_dark", 1.3, 1.4, 0.9, 1.55, 1.7, 1.6).box("marble", 1.32, 1.42, 1.6, 1.53, 1.5, 1.85)
+    v.box("bark", 0.38, 0.4, 1.2, 0.48, 2.9, 1.3).box("bark", 0.28, 0.4, 1.22, 0.58, 1.1, 1.28)
+    return v
+
+
+def coin():
+    v = Vox(1, 1, 1)
+    v.cyl("gold_ore", 0.5, 0.5, 0.0, 0, 0.1)
+    v.where("bronze", lambda X, Y, Z: (np.hypot(X - 0.5, Y - 0.5) < 0.24) & (abs(Z - 0.5) < 0.05)).where("lib_flame", lambda X, Y, Z: (np.hypot(X - 0.5, Y - 0.5) < 0.1) & (abs(Z - 0.5) < 0.07))
+    return v
+
+
+def urns():
+    v = Vox(2, 1, 1)
+    for x, z, s in ((0.4, 0.4, 1), (1, 0.55, 0.8), (1.55, 0.35, 1.05)):
+        v.cyl("terracotta", x, z, 0.14 * s, 0, 0.45 * s, 0.28 * s).cyl("terracotta", x, z, 0.28 * s, 0.45 * s, 0.72 * s, 0.12 * s).cyl("terracotta", x, z, 0.16 * s, 0.72 * s, 0.82 * s)
+    return v
+
+
+def debris():
+    v = Vox(2, 1, 2)
+    r = np.random.default_rng(12)
+    for _ in range(16):
+        x, z, s = r.uniform(0, 1.5), r.uniform(0, 1.5), r.uniform(0.15, 0.45)
+        v.box(("tufa", "tufa_dark", "travertine")[r.integers(3)], x, 0, z, x + s, s * r.uniform(0.4, 0.9), z + s)
+    skull(v, 0.9, 0.1, 1.2)
+    return v
+
+
+def pillar():
+    v = Vox(1, 5, 1)
+    column(v, 0.5, 0.5, 0, 5, 0.36, "travertine")
+    return v
+
+
+def spiral(wide, k, m="travertine"):
+    """One metre of a winding stair in a shaft of wide x wide metres: a quarter of the way round, four steps."""
+    v = Vox(wide, 1, wide)
+    c = wide / 2
+    X, Z = np.ogrid[: v.a.shape[0], : v.a.shape[2]]
+    turn = (np.arctan2(Z + 0.5 - c * 16, X + 0.5 - c * 16) / (2 * np.pi)) % 1
+    from vox import ids
+    for y in range(16):
+        # a step is as thick as it is high, and a little more
+        for s in range(16):
+            on = (turn >= s / 16) & (turn < (s + 1) / 16)
+            top = (s + 1) * 4 - 1
+            if (top - (k * 16 + y)) % 64 < 6:
+                v.a[:, y, :][on] = ids()[m]
+    v.cyl(m, c, c, 0.5 if wide > 3 else 0.25, 0, 1)
+    return v
+
+
+PARTS = {
+    "c_niche": niche, "c_arch": arch, "c_sarcophagus": sarcophagus, "c_brazier": lambda: brazier(False), "c_brazier_on": lambda: brazier(True), "c_lamp": lamp,
+    "c_statue": statue, "c_ferryman": ferryman, "c_coin": coin, "c_urns": urns, "c_debris": debris, "c_pillar": pillar,
+    **{f"c_tablet{n}": lambda n=n: tablet(n) for n in (1, 2, 3, 4)},
+    **{f"c_spiral{w}_{k}": lambda w=w, k=k: spiral(w, k) for w in (3, 5) for k in range(4)},
+}
 
 SITES = {
     "r_villa": villa, "r_villa_cellar": lambda: villa(True), "r_farm": farm, "r_well": well, "r_well_dry": lambda: well(True),
     "r_aqueduct1": lambda: aqueduct(0), "r_aqueduct2": lambda: aqueduct(1), "r_aqueduct3": lambda: aqueduct(3), "r_shrine": shrine, "r_camp": camp,
-    "r_cypress": cypress, "r_olive": olive, "r_broken_tree": broken_tree,
+    "r_cypress": cypress, "r_olive": olive, "r_broken_tree": broken_tree, "r_broken_tree_open": lambda: broken_tree(True),
 }
 
 if __name__ == "__main__":
@@ -312,3 +458,6 @@ if __name__ == "__main__":
     for name, make in SITES.items():
         if not want or name in want:
             make().save_site(name, "a site of the plains, made in sources/lands/rome.py", DEEP)
+    for name, make in PARTS.items():
+        if not want or name in want:
+            make().save(name, "a piece of the catacombs, made in sources/lands/rome.py")

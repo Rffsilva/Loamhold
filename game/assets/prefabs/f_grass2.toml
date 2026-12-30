@@ -1,18 +1,18 @@
 format = 1
-model = "86743374bdc1f6f1b9de6f108bd588b4"
+model = "49953521711b253e8a9309be95238237"
 size = [
     64,
-    17,
+    16,
     64,
 ]
-solid = 4594
+solid = 4553
 description = "Loamhold's own high grass, 4 x 4 m"
 source = "sources/lands"
-created = "2026-12-30T14:14:07Z"
+created = "2026-12-30T14:36:13Z"
 materials = [
     [
     2315,
-    402,
+    361,
 ],
     [
     2316,

@@ -1,5 +1,5 @@
 format = 1
-model = "352f0339857fb69ab57420009c82af53"
+model = "0285a9accdb7459ac1988552809043c3"
 size = [
     256,
     128,
@@ -8,11 +8,11 @@ size = [
 solid = 4116964
 description = "a site of the plains, made in sources/lands/rome.py"
 source = "sources/lands"
-created = "2026-12-30T14:23:18Z"
+created = "2026-12-30T14:29:02Z"
 materials = [
     [
     8,
-    92458,
+    85405,
 ],
     [
     19,
@@ -20,7 +20,7 @@ materials = [
 ],
     [
     2318,
-    925040,
+    918579,
 ],
     [
     2319,
@@ -28,7 +28,7 @@ materials = [
 ],
     [
     2320,
-    635314,
+    648828,
 ],
     [
     2321,

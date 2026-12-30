@@ -174,7 +174,7 @@ end
 local function keys(fn)
     for _, k in {
         "started", "bag1", "bag2", "food", "day", "hour", "at", "home", "satchel", "satchel_at", "satchel_look", "opened_map", "rifts", "pages", "page_last", "cr_found", "cr_made", "xp", "suit", "wolf", "oath", "founded", "town", "ts", "ta", "town_kit",
-        "town_keys", "wore_suit", "trial_won", "ran_town", "opened_bag", "ate", "planted", "loot1", "loot2", "loot3", "loot4",
+        "town_keys", "wore_suit", "trial_won", "ran_town", "opened_bag", "ate", "planted", "loot1", "loot2", "loot3", "loot4", "hoards",
         "won_harrow", "won_bramble", "won_crag", "won_dune", "won_rime", "won_heart",
         "sh_pick", "tr_start", "tr_suits", "tr_seen", "tr_fighter", "tr_crafter", "tr_builder", "tr_explorer",
         "tl_plains", "tl_forest", "tl_mountains", "tl_desert", "tl_tundra", "tl_heart",

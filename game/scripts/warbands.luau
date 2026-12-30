@@ -77,15 +77,15 @@ local function go(u, e, pos, near, speed, clip)
         stride.halt(u)
         u.astray = nil
     end
-    u.goal, u.pace, u.near = pos, speed, near
+    u.goal, u.pace, u.within = pos, speed, near
     stride.clip(u, clip)
     return "walking"
 end
 
 local function face(u, e, pos)
     local yaw = math.deg(math.atan2(pos.z - e.pos.z, pos.x - e.pos.x))
-    if not u.yaw or math.abs((yaw - u.yaw + 180) % 360 - 180) > 4 then
-        u.yaw = yaw
+    if not u.facing or math.abs((yaw - u.facing + 180) % 360 - 180) > 4 then
+        u.facing = yaw
         game.move(u.id, e.pos, yaw)
     end
 end
@@ -107,10 +107,10 @@ game.on("tick", function(dt)
         if not goal then
             continue
         end
-        local at = u.at
+        local at = u.spot
         local dx, dz = goal.x - at.x, goal.z - at.z
         local d = math.sqrt(dx * dx + dz * dz)
-        if d <= u.near then
+        if d <= u.within then
             u.goal = nil
             continue
         end
@@ -132,10 +132,10 @@ game.on("tick", function(dt)
             at.y += math.clamp(u.floor + 0.02 - at.y, -9 * dt, 7 * dt)
         end
         local wish = if u.look then math.deg(math.atan2(u.look.z - at.z, u.look.x - at.x)) else math.deg(math.atan2(dz, dx))
-        local turn = (wish - (u.yaw or wish) + 180) % 360 - 180
-        u.yaw = (u.yaw or wish) + math.clamp(turn, -240 * dt, 240 * dt)
+        local turn = (wish - (u.facing or wish) + 180) % 360 - 180
+        u.facing = (u.facing or wish) + math.clamp(turn, -240 * dt, 240 * dt)
         if (tick + id) % 2 == 0 then
-            game.move(id, at, u.yaw)
+            game.move(id, at, u.facing)
         end
     end
 end)
@@ -168,7 +168,7 @@ function M.join(band, kind, pos, o)
     local k = M.KINDS[kind]
     local y = pos.y
     if not (o and o.floor) then
-        local top = game.raycast({ x = pos.x, y = pos.y + 5, z = pos.z }, { x = 0, y = -1, z = 0 }, 12)
+        local top = game.raycast({ x = pos.x, y = pos.y + (if o and o.guard then 2.3 else 5), z = pos.z }, { x = 0, y = -1, z = 0 }, 12)
         y = if top then top.point.y else y
     end
     pos = { x = pos.x, y = y + 0.05, z = pos.z }
@@ -181,7 +181,7 @@ function M.join(band, kind, pos, o)
     if k.bow then
         foes.arm(id, k.bow)
     end
-    local u = { id = id, kind = kind, k = k, band = band, at = { x = pos.x, y = pos.y, z = pos.z }, yaw = math.deg(band.yaw), next = game.time() + 1 + game.random(), stay = 0, i = #band.units + 1 }
+    local u = { id = id, kind = kind, sort = k, band = band, spot = { x = pos.x, y = pos.y, z = pos.z }, facing = math.deg(band.yaw), next = game.time() + 1 + game.random(), stay = 0, i = #band.units + 1 }
     table.insert(band.units, u)
     unit_of[id] = u
     return u
@@ -220,7 +220,7 @@ end
 
 -- One blow at someone in reach. Returns whether it was begun.
 local function strike(u, e, prey, now)
-    local k = u.k
+    local k = u.sort
     if now < u.next or not k.reach then
         return false
     end
@@ -244,8 +244,8 @@ local function shoot(u, e, prey, now)
     end
     stand(u, nil)
     face(u, e, prey.pos)
-    u.next, u.stay, u.clip = now + u.k.every * (0.9 + 0.4 * game.random()), now + foes.SHOT, nil
-    foes.draw(u.id, prey.id, { speed = 22, gravity = 4, damage = u.k.damage, bow = u.k.bow })
+    u.next, u.stay, u.clip = now + u.sort.every * (0.9 + 0.4 * game.random()), now + foes.SHOT, nil
+    foes.draw(u.id, prey.id, { speed = 15, gravity = 12, high = 2, damage = u.sort.damage, bow = u.sort.bow, arrow = u.sort.arrow })
     return true
 end
 M.strike, M.shoot, M.go, M.stand, M.face, M.say = strike, shoot, go, stand, face, say
@@ -285,7 +285,7 @@ local ACROSS, BEHIND = 1.02, 5.5
 local function count(band)
     local front, back = {}, {}
     for _, u in band.units do
-        table.insert(if u.k.shoots then back else front, u)
+        table.insert(if u.sort.shoots then back else front, u)
     end
     return front, back
 end
@@ -326,8 +326,8 @@ local function march(band, now)
             local e = game.entity(u.id)
             if e and not busy(u, now) then
                 local to = band.how.slot(band, i, #band.units, band.home, band.yaw)
-                if go(u, e, to, 0.4, u.k.speed, "walk") == "there" then
-                    stand(u, if u.k.shield then "guard" else nil)
+                if go(u, e, to, 0.4, u.sort.speed, "walk") == "there" then
+                    stand(u, if u.sort.shield then "guard" else nil)
                     face(u, e, rank(to, band.yaw, 0, 5))
                 end
             end
@@ -405,7 +405,7 @@ function Rome.think(band, prey, d, now)
                 continue
             end
             local close = kit.dist(e.pos, prey.pos)
-            if close < u.k.reach and strike(u, e, prey, now) then
+            if close < u.sort.reach and strike(u, e, prey, now) then
                 continue
             end
             u.look = rank(e.pos, band.yaw, 0, 6)
@@ -418,7 +418,7 @@ function Rome.think(band, prey, d, now)
             local e = game.entity(u.id)
             if not busy(u, now) then
                 u.look = prey.pos
-                if d < u.k.shoots and shoot(u, e, prey, now) then
+                if d < u.sort.shoots and shoot(u, e, prey, now) then
                     continue
                 end
                 if go(u, e, rank(band.pos, band.yaw, (i - (#back + 1) / 2) * 1.7, -BEHIND), 0.5, 2.8 * u.slow, "walk") == "there" then
@@ -441,27 +441,27 @@ function M.each_alone(band, prey, now)
         end
         u.look = nil
         local d = kit.dist(e.pos, prey.pos)
-        if u.k.shoots then
+        if u.sort.shoots then
             if d < 6 and not u.cornered then
                 local a = math.atan2(e.pos.z - prey.pos.z, e.pos.x - prey.pos.x)
                 u.look = prey.pos
-                go(u, e, { x = e.pos.x + math.cos(a) * 4, y = e.pos.y, z = e.pos.z + math.sin(a) * 4 }, 0.4, u.k.speed * u.slow, "walk")
+                go(u, e, { x = e.pos.x + math.cos(a) * 4, y = e.pos.y, z = e.pos.z + math.sin(a) * 4 }, 0.4, u.sort.speed * u.slow, "walk")
                 u.cornered = u.astray ~= nil
-            elseif d > u.k.shoots or not shoot(u, e, prey, now) then
-                if d > u.k.shoots * 0.8 or not game.can_see(u.id, prey.id) then
-                    go(u, e, prey.pos, 5, u.k.run * u.slow, "run")
+            elseif d > u.sort.shoots or not shoot(u, e, prey, now) then
+                if d > u.sort.shoots * 0.8 or not game.can_see(u.id, prey.id) then
+                    go(u, e, prey.pos, 5, u.sort.run * u.slow, "run")
                 else
                     stand(u, nil)
                     face(u, e, prey.pos)
                 end
             end
-        elseif d < u.k.reach and math.abs(e.pos.y - prey.pos.y) < 1.8 then
+        elseif d < u.sort.reach and math.abs(e.pos.y - prey.pos.y) < 1.8 then
             if not strike(u, e, prey, now) then
-                stand(u, if u.k.shield then "guard" else nil)
+                stand(u, if u.sort.shield then "guard" else nil)
                 face(u, e, prey.pos)
             end
         else
-            go(u, e, prey.pos, u.k.reach * 0.75, u.k.run * u.slow, "run")
+            go(u, e, prey.pos, u.sort.reach * 0.75, u.sort.run * u.slow, "run")
         end
     end
     local e = band.units[1] and game.entity(band.units[1].id)
@@ -479,10 +479,12 @@ health.filter(function(id, amount, by)
     local u = unit_of[id]
     if not u then
         return nil
+    elseif by and unit_of[by] then
+        return 0 -- their own arrows do them no harm
     end
     u.band.angry = game.time() + 8
     local e, o = game.entity(id), by and game.entity(by)
-    if not u.k.shield or not o or not e or amount <= 0 or foes.stunned(id) or (u.open or 0) > game.time() then
+    if not u.sort.shield or not o or not e or amount <= 0 or foes.stunned(id) or (u.open or 0) > game.time() then
         return nil
     end
     local a = math.deg(math.atan2(o.pos.z - e.pos.z, o.pos.x - e.pos.x))
@@ -552,7 +554,7 @@ game.every(M.EVERY / 3, function()
                 unit_of[u.id] = nil
                 table.remove(band.units, k)
             elseif not u.goal then
-                u.at = { x = e.pos.x, y = e.pos.y, z = e.pos.z }
+                u.spot = { x = e.pos.x, y = e.pos.y, z = e.pos.z }
                 u.floor = e.pos.y
             end
         end

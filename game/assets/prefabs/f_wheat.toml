@@ -1,18 +1,18 @@
 format = 1
-model = "6c1a560865e4e24e8d21ebeed8decca7"
+model = "b7c4d6f8427a5a538726efa7d73ec47b"
 size = [
     16,
-    17,
+    16,
     16,
 ]
-solid = 378
+solid = 366
 description = "Loamhold's own wheat, 1 x 1 m"
 source = "sources/lands"
-created = "2026-12-30T14:13:05Z"
+created = "2026-12-30T14:36:13Z"
 materials = [
     [
     2313,
-    77,
+    65,
 ],
     [
     2314,

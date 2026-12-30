@@ -34,18 +34,18 @@ def patch(seed, wide, per, low, high, stem, tip, ear, ground, flowers=None):
             cut = min(b, max(a, h - (1 if red else ear)))
             v.a[x, a:cut, z] = ids()["tall_blade" if red else stem]
             v.a[x, cut:b, z] = ids()["poppy" if red else tip]
-    out = Vox(wide * 16, 17, wide * 16, 1)
+    out = Vox(wide * 16, 16, wide * 16, 1)
     out.a[:, 0, :] = ids()[ground]  # the blades near by grow from it, and far off it has the field's colour
-    out.a[:, 1:, :] = v.a
+    out.a[:, 1:, :] = v.a[:, :15, :]
     return out
 
 
 def main():
     for k in range(3):
-        patch(10 + k, 4, 10, 0.75, 1.0, "wheat_stem", "wheat_ear", 5, "wheat_ground", 0.02 if k else 0.12).save(f"f_wheat{k + 1}", "Loamhold's own wheat, 4 x 4 m")
-        patch(20 + k, 4, 3, 0.4, 0.95, "tall_blade", "tall_tip", 2, "grass_ground", 0.0 if k else 0.1).save(f"f_grass{k + 1}", "Loamhold's own high grass, 4 x 4 m")
-    patch(30, 1, 9, 0.75, 1.0, "wheat_stem", "wheat_ear", 5, "wheat_ground").save("f_wheat", "Loamhold's own wheat, 1 x 1 m")
-    patch(31, 1, 3, 0.4, 0.95, "tall_blade", "tall_tip", 2, "grass_ground").save("f_grass", "Loamhold's own high grass, 1 x 1 m")
+        patch(10 + k, 4, 10, 0.7, 0.93, "wheat_stem", "wheat_ear", 5, "wheat_ground", 0.02 if k else 0.12).save(f"f_wheat{k + 1}", "Loamhold's own wheat, 4 x 4 m")
+        patch(20 + k, 4, 3, 0.4, 0.93, "tall_blade", "tall_tip", 2, "grass_ground", 0.0 if k else 0.1).save(f"f_grass{k + 1}", "Loamhold's own high grass, 4 x 4 m")
+    patch(30, 1, 9, 0.7, 0.93, "wheat_stem", "wheat_ear", 5, "wheat_ground").save("f_wheat", "Loamhold's own wheat, 1 x 1 m")
+    patch(31, 1, 3, 0.4, 0.93, "tall_blade", "tall_tip", 2, "grass_ground").save("f_grass", "Loamhold's own high grass, 1 x 1 m")
 
 
 if __name__ == "__main__":

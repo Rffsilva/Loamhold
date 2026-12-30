@@ -82,6 +82,27 @@ class Vox:
         self.a[(self.a == ids()[a]) & p] = ids()[b] if b else 0
         return self
 
+    def grow(self, mats, b, share, seed=0, patch=1.6, leaf=2):
+        """b creeps over some of mats in patches about patch metres wide, ragged at the edge: ivy, moss, sand."""
+        r = np.random.default_rng(seed)
+        g = r.random([int(s / 16 / patch) + 3 for s in self.a.shape])
+        for ax, s in enumerate(self.a.shape):
+            at = np.arange(s) / 16 / patch
+            i, f = at.astype(int), at % 1
+            f = f * f * (3 - 2 * f)
+            shape = [1, 1, 1]
+            shape[ax] = s
+            f = f.reshape(shape).astype(np.float32)
+            g = np.take(g, i, ax) * (1 - f) + np.take(g, i + 1, ax) * f
+        fine = r.random([s // leaf + 1 for s in self.a.shape]).astype(np.float32)
+        for ax in range(3):
+            fine = np.repeat(fine, leaf, axis=ax)
+        g = g + 0.3 * fine[tuple(slice(0, s) for s in self.a.shape)]
+        m = np.isin(self.a, [ids()[k] for k in mats])
+        if m.any():
+            self.a[m & (g > np.quantile(g[m], 1 - share))] = ids()[b]
+        return self
+
     def ruin(self, seed, low, high, step=1.0, keep=None):
         """Broken off along the top: each step x step column ends somewhere between low and high metres."""
         r = np.random.default_rng(seed)

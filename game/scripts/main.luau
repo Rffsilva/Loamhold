@@ -28,6 +28,7 @@ local suits = require("suits")
 local nodes = require("nodes")
 local fields = require("fields")
 local places = require("places")
+local dungeon = require("dungeon")
 local warbands = require("warbands")
 local town = require("town")
 local tasks = require("tasks")
@@ -2289,7 +2290,7 @@ do
         end,
         deep = function(q)
             local top = ground_at(q.pos.x, q.pos.z)
-            return top ~= nil and top - q.pos.y > 8 and not worlds.hard().calm and not city.at(q.pos.x, q.pos.z, 12)
+            return top ~= nil and top - q.pos.y > 8 and not dungeon.at(q.pos) and not worlds.hard().calm and not city.at(q.pos.x, q.pos.z, 12)
         end,
         -- On a cave's floor, round a corner if there is one: from a place near them on to another.
         cave_spot = function(pos)
@@ -2599,7 +2600,7 @@ function build_world(at)
         bosses.place(at, breathe)
     end)
     table.insert(pieces, function()
-        nodes.on, places.on, fields.on = true, true, true
+        nodes.on, places.on, fields.on, dungeon.on = true, true, true, true
         city.place(at, ground_at)
     end)
     steps.run(function()
@@ -2696,7 +2697,7 @@ function use_hall(p, id)
     local e = game.entity(id)
     if not e then
         return false
-    elseif arena.use(p, id) then
+    elseif arena.use(p, id) or dungeon.use(p, id) then
         return true
     end
     if e.kind == "war_table" then
@@ -2747,11 +2748,17 @@ end
 game.every(0.3, function()
     for _, q in kit.players() do
         local s = st(q.id)
-        if hall and kit.dist(q.pos, hall.pos) < 14 and not s.menu then
+        local deep = dungeon.at(q.pos)
+        if not s.menu and (deep or hall and kit.dist(q.pos, hall.pos) < 14) then
             local aim, eye = aiming.of(q.id)
             local hit = aim and game.hit_scan(eye, aim, REACH, past(q.id, eye))
             local e = hit and hit.id and game.entity(hit.id)
-            if e and (e.kind == "oath" or e.kind == "bell") then
+            if e and e.kind == "relic" then
+                if s.looking ~= hit.id and dungeon.about(hit.id) then
+                    hint(q.id, dungeon.about(hit.id) .. ".", 5)
+                end
+                s.looking = hit.id
+            elseif e and (e.kind == "oath" or e.kind == "bell") then
                 if s.looking ~= hit.id then
                     s.looking = hit.id
                     local c = classes.BY_ID[e.props.class]
@@ -3738,10 +3745,11 @@ kit.on("death", function(id)
         end
         return
     end
-    keep_place(id, e.pos)
-    local risen = leave_behind(id, e.pos, text, false)
+    local lies = dungeon.grave(e.pos) or e.pos -- when the deep falls in: up on the land
+    keep_place(id, lies)
+    local risen = leave_behind(id, lies, text, false)
     refresh(id)
-    if risen then -- they see themselves get up
+    if risen and lies == e.pos then -- they see themselves get up
         game.hide(id)
         for k = 0, 7 do
             local a = math.rad(e.yaw + 180 + 45 * k)
@@ -4088,6 +4096,57 @@ places.setup({
         local t = land.set(nil, "chest", x, y, z, turn)
         t.hoard, t.holds, t.all = key, holds, all
         return t
+    end,
+})
+land.fleeting = function(x, y, z)
+    return dungeon.at({ x = x, y = y, z = z }) ~= nil or places.of_doors(x, z)
+end
+dungeon.setup({
+    ground = ground_at, free = unused, hint = hint,
+    day = function()
+        return day
+    end,
+    start = function()
+        local at = worlds.current().at.start
+        return at[1], at[2]
+    end,
+    calm = function()
+        return worlds.hard().calm == true
+    end,
+    playing = function(q)
+        return worlds.inside(q.id) and not title.is_open(q.id)
+    end,
+    chest = function(x, y, z, turn, key, holds, all)
+        local t = land.set(nil, "chest", x, y, z, turn)
+        t.hoard, t.holds, t.all = key, holds, all
+    end,
+    spill = function(item, n, pos, k)
+        spill(bag.new(item, n), pos, 0.6, { x = math.cos(k * 1.3) * 1.8, z = math.sin(k * 1.3) * 1.8 })
+    end,
+    found = function(p)
+        trees.did(p, "explorer", "ruins", 1, 60)
+    end,
+    reward = function(p)
+        trees.did(p, "explorer", "ruins", 1, 200)
+        flag(p, "looted")
+        tales.find(p, true)
+        kit.message(p, "The treasure of the deep!", 4)
+    end,
+    -- What the fallen left where the deep fell in stands up on the land now.
+    lift = function(inside, to)
+        for p, s in state do
+            local at = s.satchel_pos
+            if at and inside(at) then
+                local up = { x = to.x + game.random() * 3 - 1.5, y = to.y, z = to.z + game.random() * 3 - 1.5 }
+                s.satchel_pos = up
+                keep_place(p, up)
+                for _, id in { s.shade or 0, s.satchel or 0 } do
+                    if game.entity(id) then
+                        game.move(id, up)
+                    end
+                end
+            end
+        end
     end,
 })
 warbands.setup({
@@ -4575,6 +4634,7 @@ function clear_world()
     nodes.on = false
     fields.clear()
     places.clear()
+    dungeon.clear()
     warbands.clear()
     zombies.clear()
     void.clear()
