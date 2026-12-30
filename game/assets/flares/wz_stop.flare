@@ -1,0 +1,6 @@
+flare wz_stop "a shot is stopped in the air"
+color main #ffd45a
+color core #ffffff
+at 0 star size=0.5>1:out width=0.2 points=4 life=0.12
+at 0 ring size=0.9>0.2 width=0.08 life=0.25
+at 0 spark count=8 dir=down spread=50 speed=1..3 rise=-6 size=0.05>0.02 life=0.3

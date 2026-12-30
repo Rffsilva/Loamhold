@@ -1,0 +1,33 @@
+format = 1
+model = "1fd2db6beda32f435d267449a5ae8926"
+size = [
+    16,
+    16,
+    1,
+]
+solid = 89
+description = ""
+source = "imported from i_stone_wand.vox"
+created = "2026-12-30T16:07:02Z"
+materials = [
+    [
+    3892,
+    37,
+],
+    [
+    3896,
+    17,
+],
+    [
+    3913,
+    16,
+],
+    [
+    3895,
+    15,
+],
+    [
+    3897,
+    4,
+],
+]

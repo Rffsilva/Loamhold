@@ -1,0 +1,33 @@
+format = 1
+model = "bda4960f2340a2a7b4fe2a2c45c7eea4"
+size = [
+    16,
+    16,
+    1,
+]
+solid = 89
+description = ""
+source = "imported from i_star_wand.vox"
+created = "2026-12-30T16:07:02Z"
+materials = [
+    [
+    3892,
+    37,
+],
+    [
+    3909,
+    17,
+],
+    [
+    3905,
+    16,
+],
+    [
+    3898,
+    15,
+],
+    [
+    447,
+    4,
+],
+]

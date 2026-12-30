@@ -1,0 +1,30 @@
+format = 1
+model = "a533f0417d052ca7dacfe26adbf7ea49"
+size = [
+    2,
+    14,
+    2,
+]
+solid = 3
+description = "a glowshard wand: a shard held by iron prongs"
+source = "written in Clay (assets/clay/wp_glow_wand.clay)"
+created = "2026-12-30T16:14:34Z"
+materials = [
+    [
+    3848,
+    2,
+],
+    [
+    2023,
+    1,
+],
+]
+
+[fine]
+model = "4c01a8c1ae9354c1d6aa6078969fcece"
+size = [
+    6,
+    54,
+    6,
+]
+detail = 4

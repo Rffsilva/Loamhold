@@ -85,6 +85,7 @@ M.LIST = {
             { "wood_mace", "Wooden mace", 1, 0 }, { "stone_mace", "Stone mace", 1.2, 0 }, { "iron_mace", "Iron mace", 1.4, 0 },
             { "glow_mace", "Glowshard mace", 1.7, 3 }, { "star_mace", "Starstone mace", 2, 6 }, { "heart_mace", "Heart mace", 2.4, 9 },
         },
+        held = "a mace", right = "a slam", -- (in what the player is told)
         power = GLOW, colour = "#3F8CFF", strike = { damage = 12, every = 0.5, reach = 3.6, fx = "steel" },
         skills = {
             { "Hurl Element", 0, 6, "Throw an element at what you look at" },
@@ -95,14 +96,20 @@ M.LIST = {
         },
     },
     {
-        id = "mage", name = "Mage", weapon = "everprism", label = "Everprism", about = "A staff that splits magic into fire, frost and a way out",
-        power = MANA, colour = "#5FD4F5", strike = { damage = 14, every = 0.6, speed = 32, model = "p_arcane", fx = "arcane" },
+        -- The second new class. Its skills have a version for each force, and live in wizard.luau.
+        id = "wizard", name = "Wizard", new = true, weapon = "wood_wand", label = "Wooden wand", about = "Reality bends for whoever understands it: gravity, space, time and matter",
+        tiers = {
+            { "wood_wand", "Wooden wand", 1, 0 }, { "stone_wand", "Stone wand", 1.2, 0 }, { "iron_wand", "Iron wand", 1.4, 0 },
+            { "glow_wand", "Glowshard wand", 1.7, 3 }, { "star_wand", "Starstone wand", 2, 6 }, { "heart_wand", "Heart wand", 2.4, 9 },
+        },
+        held = "a wand", right = "a wand blast",
+        power = GLOW, colour = "#A07CFF", strike = { damage = 8, every = 0.5, reach = 3.2, fx = "steel" },
         skills = {
-            { "Fireball", 18, 3, "40 damage, and half of it to what stands close" },
-            { "Frost Ring", 20, 14, "Freeze everything within 7 m to the spot for 4 seconds" },
-            { "Blink", 12, 8, "Be 9 m further on, at once" },
-            { "Frost Barrier", 20, 16, "Ice takes 40 damage for you and slows who strikes it" },
-            { "Falling Star", 40, 18, "Call a star down where you look: 80 damage" },
+            { "Lance", 0, 5, "Throw a force at what you look at" },
+            { "Reality Augment", 0, 14, "Change what is real in the place you look at" },
+            { "Reality Denial", 0, 15, "One force no longer holds you" },
+            { "Aura", 0, 30, "A force stands around you for 12 seconds" },
+            { "Singularity", 0, 120, "A black hole; the force decides how it ends" },
         },
     },
     {
@@ -183,7 +190,7 @@ for i, c in M.LIST do
         M.TIER[t[1]] = { n = n, label = t[2], strength = t[3], crafter = t[4], class = c }
     end
     for k, s in c.skills do
-        c.skills[k] = { name = s[1], cost = s[2], cd = s[3], tip = s[4], tires = s[5], icon = if c.new then "i_sh_" .. k .. "_" .. ({ "fire", "water", "earth", "air", "fire" })[k] else "i_k_" .. c.id .. "_" .. k }
+        c.skills[k] = { name = s[1], cost = s[2], cd = s[3], tip = s[4], tires = s[5], icon = if c.id == "shaman" then "i_sh_" .. k .. "_" .. ({ "fire", "water", "earth", "air", "fire" })[k] elseif c.id == "wizard" then "i_wz_" .. k .. "_gravity" else "i_k_" .. c.id .. "_" .. k }
     end
 end
 

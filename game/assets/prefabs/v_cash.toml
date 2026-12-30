@@ -1,0 +1,21 @@
+format = 1
+model = "0f3ae49c84950e2b1b118694a09b0973"
+size = [
+    16,
+    16,
+    16,
+]
+solid = 144
+description = "of the fire caves: cash"
+source = "sources/lands"
+created = "2026-12-30T16:13:32Z"
+materials = [
+    [
+    270,
+    64,
+],
+    [
+    2328,
+    80,
+],
+]

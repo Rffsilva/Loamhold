@@ -1,0 +1,10 @@
+flare wz_rend "space tears open in a cone, 8 m ahead"
+color main #5cf0f0
+color core #ffffff
+color edge #0e4a58
+at 0 spark count=46 dir=ahead spread=30 speed=18..30 drag=1.4 size=0.1>0.02 stretch=9 life=0.22..0.36 color=core>main
+at 0 ring pos=1.2,0,0 face=dir size=0.8>1.5:out width=0.25>0.05 life=0.22 eaten=0>0.1>1
+at 0.05 ring pos=3.6,0,0 face=dir size=2.2>4:out width=0.3>0.05 life=0.25 eaten=0>0.1>1
+at 0.1 ring pos=6.4,0,0 face=dir size=4>7:out width=0.4>0.05 life=0.3 eaten=0>0.1>1
+at 0.03 shard count=20 pos=3.5,0,0 area=1.8 dir=ahead spread=30 speed=3..9 rise=0 size=0.12..0.4 stretch=2.5 life=0.3..0.5 eaten=0>0.2>1 core=#ffffff color=main edge=edge
+at 0 light pos=3,0,0 size=9 amount=1.6>0 life=0.35

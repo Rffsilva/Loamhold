@@ -10,6 +10,7 @@ local kit = require("kit/core")
 local health = require("kit/health")
 local combat = require("combat")
 local flair = require("flair")
+local flames = require("flames")
 local foes = require("foes")
 local moves = require("moves")
 local nodes = require("nodes")
@@ -23,6 +24,10 @@ M.KINDS = {
     legionary = { name = "Dead legionary", rig = "dead_legionary", hp = 62, damage = 11, speed = 2.5, run = 3.3, reach = 2, clip = "attack", long = 0.75, lands = 0.3, every = 1.9, shield = true, worth = 18, drops = { bone = 1, ingot = 0.25, gold = 0.3 } },
     sagittarius = { name = "Dead archer", rig = "dead_archer", hp = 34, damage = 9, speed = 2.5, run = 3.2, shoots = 17, every = 3.2, bow = "bonebow", worth = 15, drops = { arrow = 4, bone = 1, gold = 0.2 } },
     centurion = { name = "Dead centurion", rig = "dead_centurion", hp = 170, damage = 17, speed = 2.5, run = 3.4, reach = 2.2, clip = "strike", long = 1.2, lands = 0.68, every = 2.1, shield = true, worth = 60, scale = 1.12, drops = { gold = 4, ingot = 2, tonic = 0.5 } },
+    -- the Bull Demon King's court (dodges: seconds between two blows he steps out of; throws: seconds the fire is seen coming)
+    monk = { name = "Demon monk", rig = "zombie_monk", hp = 78, damage = 14, speed = 2.6, run = 3.6, reach = 2.1, clip = "attack", long = 0.8, lands = 0.42, every = 1.7, dodges = 3.2, worth = 22, drops = { bone = 1, gold = 0.4, tea_leaves = 0.3 } },
+    ember = { name = "Fire demon", rig = "zombie_ember", hp = 46, damage = 9, speed = 2.2, run = 3, throws = 1.1, shoots = 12, clip = "attack", every = 4.5, worth = 18, drops = { coal = 1, sulfur = 0.6 } },
+    horned = { name = "Horned lieutenant", rig = "zombie_horned", hp = 300, damage = 21, speed = 2.6, run = 3.2, reach = 2.5, clip = "attack", long = 1.1, lands = 0.6, every = 2.2, rushes = 7, worth = 80, scale = 1.5, drops = { gold = 4, ingot = 2, sulfur = 2, tonic = 0.5 } },
     -- the forest: quick and light, deadly from behind
     clansman = { name = "Dead clansman", rig = "dead_clansman", hp = 46, damage = 13, speed = 2.6, run = 4.7, reach = 2, clip = "attack", long = 0.75, lands = 0.3, every = 1.6, worth = 18, drops = { bone = 1, rope = 0.3, gold = 0.3 } },
     hunter = { name = "Dead hunter", rig = "dead_hunter", hp = 34, damage = 9, speed = 2.6, run = 4, shoots = 16, every = 3, bow = "bonebow", worth = 15, drops = { arrow = 4, bone = 1, gold = 0.2 } },
@@ -140,8 +145,15 @@ game.on("tick", function(dt)
         if (tick + id) % 3 == 0 then
             local ahead = game.raycast({ x = at.x, y = at.y + 1.25, z = at.z }, { x = dx / d, y = 0, z = dz / d }, 0.45)
             local floor = not ahead and game.raycast({ x = at.x, y = at.y + 1.3, z = at.z }, { x = 0, y = -1, z = 0 }, 2.6)
+            if floor and u.band.how.wary and game.voxel({ x = at.x, y = floor.point.y - 0.1, z = at.z }) == "lava" then
+                floor = nil
+            end
             if floor then
                 u.floor = floor.point.y
+            elseif u.band.how.wary then -- (finds its own way round: see Court)
+                u.goal, u.blocked = nil, true
+                at.x -= dx / d * 0.4
+                at.z -= dz / d * 0.4
             else -- a wall or a hole: by the long way for a while
                 u.goal, u.astray = nil, game.time() + 2.5
                 at.x -= dx / d * 0.3
@@ -504,6 +516,240 @@ function M.each_alone(band, prey, now, some)
     end
 end
 
+---------------------------------------------------------------- the Bull King's court: duels, fire on the floor, horns
+
+local Court = { wary = true } -- (they know where the lava is)
+
+-- Round lava and corners, metre by metre: the cells from one place to within a metre of another, or nil.
+local MOST = 420 -- cells looked at
+local AROUND = { { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } }
+local function open(x, y, z)
+    local under = game.voxel({ x = x + 0.5, y = y - 0.5, z = z + 0.5 })
+    return under ~= nil and under ~= "lava" and not game.voxel({ x = x + 0.5, y = y + 0.4, z = z + 0.5 }) and not game.voxel({ x = x + 0.5, y = y + 1.4, z = z + 0.5 })
+end
+local function round(from, to, band)
+    local x, y, z = math.floor(from.x), math.floor(from.y + 0.3), math.floor(from.z)
+    local tx, tz = math.floor(to.x), math.floor(to.z)
+    local list, seen, at = { { x = x, y = y, z = z } }, {}, 1
+    for _, u in band.units do -- (not where another of them stands)
+        seen[math.floor(u.spot.x) .. "," .. math.floor(u.spot.z)] = true
+    end
+    seen[x .. "," .. z] = true
+    while at <= #list and at <= MOST do
+        local c = list[at]
+        if math.abs(c.x - tx) + math.abs(c.z - tz) <= 1 then
+            local way = {}
+            while c.from do
+                table.insert(way, 1, { x = c.x + 0.5, y = c.y, z = c.z + 0.5 })
+                c = c.from
+            end
+            return way
+        end
+        for _, w in AROUND do
+            local nx, nz = c.x + w[1], c.z + w[2]
+            if not seen[nx .. "," .. nz] then
+                seen[nx .. "," .. nz] = true
+                for _, dy in { 0, 1, -1 } do
+                    if open(nx, c.y + dy, nz) then
+                        table.insert(list, { x = nx, y = c.y + dy, z = nz, from = c })
+                        break
+                    end
+                end
+            end
+        end
+        at += 1
+    end
+    return nil
+end
+
+local searched = 0 -- when somebody last looked for a way: one at a time
+local function step(u, e, pos, near, speed, clip)
+    local now = game.time()
+    if u.blocked then
+        u.blocked = nil
+        if now > searched + 0.25 and now > (u.lost or 0) then
+            searched = now
+            u.way, u.till = round(e.pos, pos, u.band), now + 2.5
+            u.lost = if u.way then nil else now + 2
+        end
+        if not u.way then
+            stand(u, nil)
+            face(u, e, pos)
+            u.blocked = now < (u.lost or 0) or nil
+            return
+        end
+    end
+    local way = u.way
+    if way then
+        while way[1] and (way[1].x - e.pos.x) ^ 2 + (way[1].z - e.pos.z) ^ 2 < 0.3 do
+            table.remove(way, 1)
+        end
+        if way[1] and now < u.till then
+            go(u, e, way[1], 0.1, speed, clip)
+            return
+        end
+        u.way = nil
+    end
+    go(u, e, pos, near, speed, clip)
+end
+
+function Court.list(n)
+    local l = {}
+    for i = 1, n do
+        l[i] = if i % 3 == 0 then "ember" else "monk"
+    end
+    if n > 5 then
+        l[1] = "horned"
+    end
+    return l
+end
+
+-- In a ring round the middle, close enough that all stand on the island of a room.
+function Court.slot(_band, i, n, pos, yaw)
+    local a = yaw + (i - 1) / n * math.pi * 2
+    local r = if n > 3 then 2.4 else 1.2
+    return { x = pos.x + math.cos(a) * r, y = pos.y, z = pos.z + math.sin(a) * r }
+end
+
+local RUN = { wait = 1, speed = 14, far = 13, throw = 16 }
+
+-- The horns go down, a line on the ground shows where to, and then nothing holds it.
+local function rush(u, e, prey, now)
+    local dx, dz = prey.pos.x - e.pos.x, prey.pos.z - e.pos.z
+    local d = math.max(0.1, math.sqrt(dx * dx + dz * dz))
+    dx, dz = dx / d, dz / d
+    stand(u, nil)
+    face(u, e, prey.pos)
+    u.rested, u.stay, u.open = now + u.sort.rushes, now + RUN.wait, nil
+    for s = 1, RUN.far, 2.6 do
+        game.ring({ x = e.pos.x + dx * s, y = e.pos.y + 0.05, z = e.pos.z + dz * s }, 1.3, { color = "#FF5A24", seconds = RUN.wait, size = 4 })
+    end
+    sound.at("roar_bull", up(e.pos, 1.8), 0.22)
+    u.run = { x = dx, z = dz, from = now + RUN.wait, ends = now + RUN.wait + RUN.far / RUN.speed, hit = {} }
+end
+
+-- While it runs. Returns whether it still does.
+local function running(u, e, now)
+    local r = u.run
+    if not r then
+        return false
+    elseif foes.stunned(u.id) then
+        u.run = nil
+        stand(u, nil)
+        return false
+    elseif now < r.from then
+        return true
+    elseif now > r.ends or (r.off and not u.goal) then -- run out, or a wall or the lava stopped it: out of breath
+        u.run, u.blocked, u.way = nil, nil, nil
+        stand(u, nil)
+        u.stay, u.next = now + 1.4, now + 1.6
+        return true
+    end
+    if not r.off then
+        r.off, u.look = true, nil
+        go(u, e, { x = e.pos.x + r.x * RUN.far, y = e.pos.y, z = e.pos.z + r.z * RUN.far }, 0.5, RUN.speed, "run")
+    end
+    for _, q in kit.players() do
+        if not r.hit[q.id] and host.playing(q) and not health.is_dead(q.id) and (q.pos.x - u.spot.x) ^ 2 + (q.pos.z - u.spot.z) ^ 2 < 4 and math.abs(q.pos.y - u.spot.y) < 2 then
+            r.hit[q.id] = true
+            game.damage(q.id, u.sort.damage, u.id)
+            game.launch(q.id, { x = r.x * RUN.throw, y = 6.5, z = r.z * RUN.throw })
+            sound.at("thump", q.pos, 0.4)
+        end
+    end
+    return true
+end
+
+-- Fire where the prey stands, seen a moment before it falls: the floor gets smaller.
+local function throw(u, e, prey, now)
+    if now < u.next or not game.can_see(u.id, prey.id) then
+        return false
+    end
+    stand(u, nil)
+    face(u, e, prey.pos)
+    local at, k = { x = prey.pos.x, y = prey.pos.y, z = prey.pos.z }, u.sort
+    u.next, u.stay, u.clip = now + k.every * (0.85 + 0.4 * game.random()), now + 0.9, nil
+    game.ring(up(at, 0.05), 1.5, { color = "#FF5A24", seconds = k.throws, size = 4 })
+    sound.at("fire_cast", e.pos, 0.3)
+    foes.blow(u.id, k.clip, 0.9, 0.5, function() end)
+    game.after(k.throws, function()
+        if game.entity(u.id) and not health.is_dead(u.id) then
+            game.effect("fire_burst", up(at, 0.3))
+            sound.at("fire_hit", at, 0.35)
+            flames.put(at, 1.6, 5, k.damage * 0.5)
+        end
+    end)
+    return true
+end
+
+function Court.think(band, prey, d, now)
+    if not prey then
+        band.state, band.duel = "calm", nil
+        march(band, now)
+        return
+    end
+    if band.state == "calm" then
+        band.state = "duel"
+        sound.at("zombie_groan", band.pos, 0.5)
+        say(band, if #band.units > 1 then "They bow, and step up one at a time. Mind where you stand." else "It bows to you.", 5)
+    end
+    -- whose turn it is: the nearest, until it has fallen or had its time
+    local duel = nil
+    for _, u in band.units do
+        duel = if u.id == band.duel and now < band.until_ then u else duel
+    end
+    if not duel then
+        local best = 1e9
+        for _, u in band.units do
+            local e = game.entity(u.id)
+            local far = e and kit.dist(e.pos, prey.pos) + (if u.id == band.duel then 6 else 0) + (if u.sort.throws then 100 else 0)
+            if far and far < best then
+                best, duel = far, u
+            end
+        end
+        band.duel, band.until_ = duel and duel.id, now + 7
+    end
+    for _, u in band.units do
+        local e = game.entity(u.id)
+        if not e or running(u, e, now) or busy(u, now) then
+            continue
+        end
+        local far = kit.dist(e.pos, prey.pos)
+        u.look = prey.pos
+        if u.sort.rushes and now > (u.rested or 0) and far > 3 and far < 11 and math.abs(e.pos.y - prey.pos.y) < 1.5 and game.can_see(u.id, prey.id) then
+            rush(u, e, prey, now)
+        elseif u.sort.throws then
+            if far > u.sort.shoots or not throw(u, e, prey, now) then
+                if far > u.sort.shoots * 0.8 or not game.can_see(u.id, prey.id) then
+                    u.look = nil
+                    step(u, e, prey.pos, 6, u.sort.run * u.slow, "run")
+                else
+                    stand(u, nil)
+                    face(u, e, prey.pos)
+                end
+            end
+        elseif far < u.sort.reach and math.abs(e.pos.y - prey.pos.y) < 1.8 then
+            -- (whoever comes too close to one that waits is struck as well)
+            if not strike(u, e, prey, now) then
+                stand(u, nil)
+                face(u, e, prey.pos)
+            end
+        elseif u == duel then
+            u.look = nil
+            step(u, e, prey.pos, u.sort.reach * 0.75, u.sort.run * u.slow, "run")
+        elseif far > 6.5 then
+            step(u, e, prey.pos, 5.5, u.sort.speed * u.slow, "walk")
+        else
+            stand(u, nil)
+            face(u, e, prey.pos)
+        end
+    end
+    local e = band.units[1] and game.entity(band.units[1].id)
+    if e then
+        band.pos = { x = e.pos.x, y = e.pos.y, z = e.pos.z }
+    end
+end
+
 function M.playing(q)
     return host.playing(q)
 end
@@ -522,7 +768,7 @@ function M.nearest(pos)
     return who, best
 end
 
-M.PEOPLES = { rome = Rome }
+M.PEOPLES = { rome = Rome, court = Court }
 require("clans")(M)
 require("incas")(M)
 require("egypt")(M)
@@ -530,6 +776,7 @@ require("egypt")(M)
 ---------------------------------------------------------------- struck
 
 -- A great shield stops what comes from in front, until its bearer strikes or is stunned.
+local told = {}
 health.filter(function(id, amount, by)
     local u = unit_of[id]
     if not u then
@@ -543,6 +790,28 @@ health.filter(function(id, amount, by)
         return amount * 3
     end
     local e, o = game.entity(id), by and game.entity(by)
+    if u.sort.dodges and e and o and amount > 0 and kit.is_player(by) then
+        -- a monk is not where the blow lands, unless he is striking himself or has only just stepped aside
+        local now, ill = game.time(), combat.status(id)
+        if now < (u.tired or 0) or now < (u.open or 0) or foes.stunned(id) or ill and ill.root > now then
+            return nil
+        end
+        u.tired = now + u.sort.dodges
+        local dx, dz = o.pos.x - e.pos.x, o.pos.z - e.pos.z
+        local d = math.max(0.1, math.sqrt(dx * dx + dz * dz))
+        local s = if (id + math.floor(now)) % 2 == 0 then 1.8 else -1.8
+        stand(u, nil)
+        u.look = o.pos
+        go(u, e, { x = e.pos.x - dz / d * s + dx / d * 0.4, y = e.pos.y, z = e.pos.z + dx / d * s + dz / d * 0.4 }, 0.1, 8, nil)
+        u.next, u.stay = now + 0.4, now + 0.35 -- and he strikes back
+        flair.effect("holy_hit", up(e.pos, 1.2))
+        sound.at("whoosh", e.pos, 0.25)
+        if not told[by] then
+            told[by] = true
+            host.hint(by, "He steps aside and strikes back. Dodge that, then hit him while he is open.", 5)
+        end
+        return 0
+    end
     if not u.sort.shield or not o or not e or amount <= 0 or foes.stunned(id) or (u.open or 0) > game.time() then
         return nil
     end

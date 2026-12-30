@@ -1,0 +1,8 @@
+flare wz_aura_gravity "rocks go round the body"
+loop 1.8
+color main #a884ff
+color core #e8dcff
+at 0 shard count=7 on=body pos=0,1,0 area=2.1..2.3 within=rim speed=0 rise=0 orbit=200 seed=3 size=0.55..0.8 stretch=1.15 life=1.8 follow eaten=0 core=#c8d0d8 color=#8b97a4 edge=#4c5866
+at 0 shard count=6 on=body pos=0,0.55,0 area=1.5..2.8 within=rim speed=0 rise=0 orbit=-200 seed=5 size=0.18..0.28 life=1.8 follow eaten=0 core=#f0dcb8 color=#a8794a edge=#5e3e22
+at 0-1.8 ring on=body pos=0,0.08,0 face=ground size=6.4 width=0.05 fade=0.6 follow
+at 0-1.8 spark rate=26 on=body pos=0,1,0 area=2.2 within=rim speed=0 orbit=200 size=0.06>0.02 stretch=8 life=0.4 color=core>main follow
