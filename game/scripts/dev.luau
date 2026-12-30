@@ -910,7 +910,8 @@ local LISTS = {
         local list = {}
         for _, kind in { "sheep", "pig", "cow", "chicken", "horse", "camel", "llama", "wolf", "wildcat", "salamander" } do
             table.insert(list, { name = big(kind), run = function(p)
-                for _, at in if of(p).many == 1 then { close_by(p) } else in_front(p, of(p).many) do
+                local places = if of(p).many == 1 then { close_by(p) } else in_front(p, of(p).many)
+                for _, at in places do
                     local id = host.spawn_animal(kind, at)
                     game.set_prop(id, "busy_until", game.time() + 8) -- it stands a while, to be looked at
                 end
