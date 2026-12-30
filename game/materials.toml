@@ -44219,3 +44219,168 @@ variation = 0.06
 [material.surface]
 relief = 1.0
 round = 1.0
+
+[[material]]
+id = 2327
+name = "moss_ground"
+description = ""
+color = "#4f6e33"
+roughness = 0.9
+emission = 0.0
+variation = 0.2
+
+[material.surface]
+texture = "turf"
+relief = 1.0
+round = 0.0
+
+[material.strands]
+kind = "grass"
+length = 0.1
+density = 0.9
+tip_color = "#7f9a4a"
+
+[[material]]
+id = 2335
+name = "fern"
+description = ""
+color = "#4c8a3c"
+roughness = 0.9
+emission = 0.0
+variation = 0.2
+liquid = true
+
+[[material]]
+id = 2465
+name = "fern_tip"
+description = ""
+color = "#8fc25e"
+roughness = 0.9
+emission = 0.0
+variation = 0.16
+liquid = true
+
+[[material]]
+id = 2469
+name = "bone_wood"
+description = ""
+color = "#d9d2bf"
+roughness = 0.85
+emission = 0.0
+variation = 0.1
+
+[material.surface]
+texture = "concrete"
+relief = 1.0
+round = 0.0
+size = 1.0
+
+[[material]]
+id = 2472
+name = "bone_wood_dark"
+description = ""
+color = "#a79f8a"
+roughness = 0.9
+emission = 0.0
+variation = 0.12
+
+[material.surface]
+texture = "concrete"
+relief = 1.0
+round = 0.0
+size = 1.0
+
+[[material]]
+id = 2473
+name = "oak_moss"
+description = ""
+color = "#6a7a3c"
+roughness = 0.9
+emission = 0.0
+variation = 0.2
+
+[material.surface]
+texture = "foliage"
+relief = 1.0
+round = 0.0
+
+[[material]]
+id = 2475
+name = "menhir"
+description = ""
+color = "#868b86"
+roughness = 0.95
+emission = 0.0
+variation = 0.14
+
+[material.surface]
+texture = "concrete"
+relief = 1.0
+round = 0.0
+size = 2.0
+
+[[material]]
+id = 2476
+name = "menhir_dark"
+description = ""
+color = "#565c5a"
+roughness = 0.95
+emission = 0.0
+variation = 0.14
+
+[material.surface]
+texture = "concrete"
+relief = 1.0
+round = 0.0
+size = 2.0
+
+[[material]]
+id = 2477
+name = "woad"
+description = ""
+color = "#2f5596"
+roughness = 0.9
+emission = 0.0
+variation = 0.1
+
+[[material]]
+id = 2478
+name = "spiral_glow"
+description = ""
+color = "#9ff2c4"
+roughness = 0.9
+emission = 0.9
+variation = 0.05
+
+[[material]]
+id = 2479
+name = "barrow_earth"
+description = ""
+color = "#4b3a2a"
+roughness = 0.9
+emission = 0.0
+variation = 0.18
+
+[material.surface]
+texture = "concrete"
+relief = 1.0
+round = 0.0
+size = 2.0
+
+[[material]]
+id = 2481
+name = "hemp_rope"
+description = ""
+color = "#c2a26a"
+roughness = 0.9
+emission = 0.0
+variation = 0.16
+
+[[material]]
+id = 2484
+name = "vervain_bloom"
+description = ""
+color = "#a384ea"
+roughness = 0.9
+emission = 0.0
+variation = 0.14

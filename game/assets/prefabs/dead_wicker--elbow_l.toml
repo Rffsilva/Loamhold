@@ -1,0 +1,30 @@
+format = 1
+model = "ba84d17485ab6515e223c0de78d09b00"
+size = [
+    4,
+    5,
+    4,
+]
+solid = 52
+description = "part of the figure dead_wicker"
+source = "sources/lands"
+created = "2026-12-30T16:09:33Z"
+materials = [
+    [
+    449,
+    12,
+],
+    [
+    1272,
+    40,
+],
+]
+
+[fine]
+model = "e23904cbe2a2f654b11a04fdbeb1b360"
+size = [
+    16,
+    20,
+    16,
+]
+detail = 4

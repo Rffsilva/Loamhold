@@ -33,6 +33,20 @@ NEW = {
     "olive_leaf": dict(color="#8a9a6a", variation=0.15, surface=T("foliage")),
     "roman_concrete": dict(color="#a89f92", roughness=0.95, variation=0.14, surface=T("concrete", 1.0)),
     "olive_fruit": dict(color="#4a2f52", roughness=0.35, variation=0.12),
+    # the forest: the Celts
+    "moss_ground": dict(color="#4f6e33", variation=0.2, surface=T("turf"), strands=G(0.1, 0.9, "#7f9a4a")),
+    "fern": dict(color="#4c8a3c", variation=0.2, liquid=True),
+    "fern_tip": dict(color="#8fc25e", variation=0.16, liquid=True),
+    "bone_wood": dict(color="#d9d2bf", roughness=0.85, variation=0.1, surface=T("concrete", 1.0)),
+    "bone_wood_dark": dict(color="#a79f8a", roughness=0.9, variation=0.12, surface=T("concrete", 1.0)),
+    "oak_moss": dict(color="#6a7a3c", variation=0.2, surface=T("foliage")),
+    "menhir": dict(color="#868b86", roughness=0.95, variation=0.14, surface=T("concrete", 2.0)),
+    "menhir_dark": dict(color="#565c5a", roughness=0.95, variation=0.14, surface=T("concrete", 2.0)),
+    "woad": dict(color="#2f5596", variation=0.1),
+    "spiral_glow": dict(color="#9ff2c4", emission=0.9, variation=0.05),
+    "barrow_earth": dict(color="#4b3a2a", variation=0.18, surface=T("concrete", 2.0)),
+    "hemp_rope": dict(color="#c2a26a", variation=0.16),
+    "vervain_bloom": dict(color="#a384ea", variation=0.14),
 }
 FIRST, LAST = 2300, 2599
 

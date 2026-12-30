@@ -140,13 +140,14 @@ class Vox:
         rows, k = [], 0
         for x in range(0, a.shape[0], 256):
             for z in range(0, a.shape[2], 256):
-                p = a[x : x + 256, :top, z : z + 256]
-                ys = np.flatnonzero(p.any(axis=(0, 2)))
-                if not ys.size:
-                    continue
-                k += 1
-                _save(f"{name}-{k}", about, p[:, ys[0] : ys[-1] + 1, :], quiet=True)
-                rows.append(f'{{ "{name}-{k}", {(x + p.shape[0] / 2) / 16:g}, {ys[0] / 16:g}, {(z + p.shape[2] / 2) / 16:g} }}')
+                for low in range(0, top, 256):  # (a model holds 16 x 16 x 16 m at most)
+                    p = a[x : x + 256, low : min(top, low + 256), z : z + 256]
+                    ys = np.flatnonzero(p.any(axis=(0, 2)))
+                    if not ys.size:
+                        continue
+                    k += 1
+                    _save(f"{name}-{k}", about, p[:, ys[0] : ys[-1] + 1, :], quiet=True)
+                    rows.append(f'{{ "{name}-{k}", {(x + p.shape[0] / 2) / 16:g}, {(low + ys[0]) / 16:g}, {(z + p.shape[2] / 2) / 16:g} }}')
         d = os.path.join(GAME, "assets/prefabs")
         while os.path.exists(os.path.join(d, f"{name}-{k + 1}.toml")):
             k += 1
