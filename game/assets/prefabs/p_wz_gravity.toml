@@ -1,0 +1,30 @@
+format = 1
+model = "a93d4627dce2493646c41b897e0d11db"
+size = [
+    9,
+    9,
+    9,
+]
+solid = 95
+description = "a gravity lance: a heavy ball that drags a ring along"
+source = "written in Clay (assets/clay/p_wz_gravity.clay)"
+created = "2026-12-30T16:06:59Z"
+materials = [
+    [
+    3004,
+    92,
+],
+    [
+    3925,
+    3,
+],
+]
+
+[fine]
+model = "7f4b81965ea2ea391c59f36445d79e0e"
+size = [
+    34,
+    34,
+    34,
+]
+detail = 4

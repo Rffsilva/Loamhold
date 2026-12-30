@@ -1,0 +1,16 @@
+meant black hole opens: deep pull that grows, and a dark hum len=1-2.4
+gain 1.6
+voice pull
+  osc pink lp=2600
+  filter bp cut=900 res=0.3 env=1.6 a=0.9 d=0.5
+  amp 0.8 0.3 0.6 0.4
+  level 2.0
+voice hum
+  osc sine fm=1.5:3 fmdecay=0.9
+  osc sine oct=-1 level=0.8
+  amp 0.05 0.2 0.8 0.5
+  level 0.0
+  reverb 0.25 0.6
+at 0 pull x 1.4
+at 0 hum E3 1.2 0.9
+at 0.05 hum B3 1.1 0.6

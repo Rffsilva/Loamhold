@@ -24,7 +24,7 @@ local land = require("land")
 local classes = require("classes")
 local combat = require("combat")
 local spells = require("spells")
-local shaman = require("shaman")
+local school = require("school")
 local suits = require("suits")
 local nodes = require("nodes")
 local wilds = { fields = require("fields"), places = require("places"), dungeon = require("dungeon"), warbands = require("warbands"), merchants = require("merchants") } -- (one name for five: 200 is the limit)
@@ -255,7 +255,7 @@ local function show_hand(p)
     local arm = paws or combat.of(p).arm or game.prop(p, "arm") or "arm_wayfarer"
     local it2 = chosen(p)
     local pick = if it2 then it2.id else ""
-    local look = shaman.look(p, id)
+    local look = school.look(p, id)
     id = if load then "carry_" .. load else id
     if s.hand_look ~= look and s.in_hand == id and not load then -- the same weapon in another light
         local model, how = gear.in_hand(if paws then nil else look)
@@ -1644,23 +1644,21 @@ function open_map(p)
     end
 end
 
--- Which element each skill of the shaman is in (shaman.luau).
+-- Which version each skill of a new class is in (school.luau).
 function open_elements(p)
-    local class = spells.class_of(p)
-    if class and class.new then
-        shaman.draw(p)
+    if school.draw(p) then
         open_menu(p, "shaman")
         sound.to(p, "bag_open", 0.3)
     else
-        hint(p, "V is for a mace: take one in your hand to choose its elements.", 3)
+        hint(p, "V is for a mace or a wand: take one out to choose what its skills do.", 3)
     end
 end
 
 local save
 game.on("ui_click", function(p, id, screen, button, shift)
     if screen == "shaman" and id ~= "close" then
-        shaman.click(p, id)
-        shaman.draw(p)
+        school.click(p, id)
+        school.draw(p)
         sound.to(p, "ui_click", 0.25)
         return
     end
@@ -2949,7 +2947,7 @@ function use_hall(p, id)
         local c = classes.BY_ID[e.props.class]
         for _, id in classes.tiers(c.id) do
             if count(p, id) > 0 then
-                hint(p, "You carry " .. (if c.new then "a mace" else c.label) .. " already.", 2)
+                hint(p, "You carry " .. (c.held or c.label) .. " already.", 2)
                 return true
             end
         end
@@ -2959,7 +2957,7 @@ function use_hall(p, id)
         sound.to(p, "sk_paladin_5", 0.3)
         require("flair").effect("holy_aura", game.entity(p).pos)
         kit.message(p, c.name .. ": " .. c.label, 3)
-        hint(p, "1 to 5: skills     Left click: strike" .. (if c.new then "     Right click: slam     V: choose the elements" else "") .. "     Tab: back to building     Point at the skills in the inventory (E) to read them", 9)
+        hint(p, "1 to 5: skills     Left click: strike" .. (if c.new then "     Right click: " .. c.right .. "     V: choose what each skill does" else "") .. "     Tab: back to building     Point at the skills in the inventory (E) to read them", 9)
         return true
     end
     return false

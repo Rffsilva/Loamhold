@@ -1,0 +1,33 @@
+format = 1
+model = "a2a44fbc3d2062109e61d806c1280cbc"
+size = [
+    16,
+    16,
+    1,
+]
+solid = 89
+description = ""
+source = "imported from i_glow_wand.vox"
+created = "2026-12-30T16:07:02Z"
+materials = [
+    [
+    3892,
+    37,
+],
+    [
+    3900,
+    17,
+],
+    [
+    3897,
+    16,
+],
+    [
+    3895,
+    15,
+],
+    [
+    447,
+    4,
+],
+]

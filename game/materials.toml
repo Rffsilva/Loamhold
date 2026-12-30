@@ -44436,3 +44436,29 @@ variation = 0.06
 [material.surface]
 relief = 1.0
 round = 1.0
+
+[[material]]
+id = 2023
+name = "wp_glow_wand_0"
+description = "a glowing colour of the model wp_glow_wand"
+color = "#82faff"
+roughness = 0.75
+emission = 0.8
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 2025
+name = "p_wz_matter_0"
+description = "a glowing colour of the model p_wz_matter"
+color = "#ff5faf"
+roughness = 0.75
+emission = 0.8
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0

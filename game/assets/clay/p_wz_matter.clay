@@ -1,0 +1,8 @@
+model p_wz_matter "a matter lance: plasma with splinters in it"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color a #ff6aa8 glow=0.8
+color b #5c6876
+ball at=0,0.25,0 size=0.42,0.32,0.32 color=a
+hull 0.45,0.25,0 0.05,0.33,0.02 0.05,0.18,0.02 0.05,0.25,-0.1 color=b
+box at=-0.08,0.38,0.08 size=0.16,0.08,0.08 turn=20,0,30 color=b
+box at=-0.05,0.14,-0.08 size=0.16,0.08,0.08 turn=-20,20,0 color=b

@@ -1,0 +1,8 @@
+flare wz_rewind "time runs back round somebody: rings close and sparks spin the wrong way"
+color main #ffd45a
+color core #fffbe6
+at 0 ring pos=0,0.08,0 face=ground size=4>0.6:in width=0.08>0.3 life=0.35
+at 0.08 ring pos=0,1,0 face=ground size=3>0.8:in width=0.06>0.2 life=0.35
+at 0 spark count=34 pos=0,1,0 area=1.4 within=shell dir=in speed=2 orbit=-420 size=0.08>0.02 stretch=5 life=0.3..0.5 color=core>main
+at 0.1 star pos=0,1,0 size=1.2>2:out width=0.2 life=0.12 points=4
+at 0 light pos=0,1,0 size=7 amount=1.6>0 life=0.45

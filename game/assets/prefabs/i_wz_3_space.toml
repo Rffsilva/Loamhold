@@ -1,0 +1,29 @@
+format = 1
+model = "cde90d7521f58238a3439ff277543803"
+size = [
+    16,
+    16,
+    1,
+]
+solid = 197
+description = ""
+source = "imported from i_wz_3_space.vox"
+created = "2026-12-30T16:07:03Z"
+materials = [
+    [
+    3892,
+    80,
+],
+    [
+    3894,
+    56,
+],
+    [
+    3901,
+    48,
+],
+    [
+    447,
+    13,
+],
+]
