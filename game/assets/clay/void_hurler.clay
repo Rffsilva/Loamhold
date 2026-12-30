@@ -1,0 +1,55 @@
+model void_hurler "a siege engine of the void: a crooked frame of dark bone on wheels, its long arm hung with a glowing heart"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color v0 #0e0b16
+color v1 #1b1529
+color v2 #2c2340
+color v3 #443660
+color bone #8d7fa8
+color rift #b45cff glow=1.2
+color stare #f0c8ff glow=1.6
+part root at=0,0.45,0
+  tube -1.5,0.1,-0.75 0,0.16,-0.8 1.5,0.1,-0.7 r=0.13,0.16,0.11 color=v2
+  tube -1.5,0.1,0.75 0,0.16,0.8 1.5,0.1,0.7 r=0.13,0.16,0.11 color=v2
+  box at=-1.25,0.1,0 size=0.2,0.2,1.6 color=v3
+  box at=1.25,0.1,0 size=0.2,0.2,1.5 color=v3
+  box at=0,0.12,0 size=0.9,0.1,1.5 color=v1
+  tube 0.95,0.1,-0.75 0.45,0.95,-0.72 0,1.85,-0.62 r=0.12,0.1,0.1 color=bone
+  tube -0.95,0.1,-0.75 -0.45,0.95,-0.72 0,1.85,-0.62 r=0.12,0.1,0.1 color=bone
+  tube 0.95,0.1,0.75 0.45,0.95,0.72 0,1.85,0.62 r=0.12,0.1,0.1 color=bone
+  tube -0.95,0.1,0.75 -0.45,0.95,0.72 0,1.85,0.62 r=0.12,0.1,0.1 color=bone
+  tube 0,1.85,-0.85 0,1.85,0.85 r=0.11 color=v3
+  tube 0.5,0.9,-0.72 0.62,0.55,-0.72 0.55,0.25,-0.78 r=0.03 color=rift
+  tube -0.5,0.9,0.72 -0.62,0.55,0.72 -0.55,0.25,0.78 r=0.03 color=rift
+  hull 1.5,0.05,-0.8 1.5,0.05,-0.6 1.5,0.3,-0.7 2.05,0.35,-0.7 color=v3
+  hull 1.5,0.05,0.8 1.5,0.05,0.6 1.5,0.3,0.7 2.05,0.35,0.7 color=v3
+  hull 0,1.95,-0.75 0.15,1.85,-0.7 -0.15,1.85,-0.7 0,2.45,-0.95 color=v3
+  hull 0,1.95,0.75 0.15,1.85,0.7 -0.15,1.85,0.7 0,2.45,0.95 color=v3
+part wheel_f on root at=1.05,0,0
+  cyl 0,0,-1.06 0,0,-0.9 r=0.45 color=v1
+  cyl 0,0,0.9 0,0,1.06 r=0.45 color=v1
+  box at=0,0,0 size=0.12,0.12,2.1 color=bone
+  box at=0,0,1.06 size=0.74,0.12,0.12 color=v3
+  box at=0,0,1.06 size=0.12,0.74,0.12 color=v3
+  box at=0,0,-1.06 size=0.74,0.12,0.12 color=v3
+  box at=0,0,-1.06 size=0.12,0.74,0.12 color=v3
+part wheel_b on root at=-1.05,0,0
+  cyl 0,0,-1.06 0,0,-0.9 r=0.45 color=v1
+  cyl 0,0,0.9 0,0,1.06 r=0.45 color=v1
+  box at=0,0,0 size=0.12,0.12,2.1 color=bone
+  box at=0,0,1.06 size=0.74,0.12,0.12 color=v3
+  box at=0,0,1.06 size=0.12,0.74,0.12 color=v3
+  box at=0,0,-1.06 size=0.74,0.12,0.12 color=v3
+  box at=0,0,-1.06 size=0.12,0.74,0.12 color=v3
+part arm on root at=0,1.85,0
+  tube 0.75,0.1,0 0,0,0 -1.2,-0.05,0 -2.3,0.12,0 r=0.15,0.15,0.1,0.07 color=bone
+  tube 0.4,0.17,0 -0.4,0.14,0 -1.2,0.07,0 -2,0.14,0 r=0.03 color=rift
+  hull -2.2,0.05,-0.3 -2.2,0.05,0.3 -2.75,0.1,-0.3 -2.75,0.1,0.3 -2.48,-0.06,0 color=v2
+  hull -2.75,0.1,-0.35 -2.85,0.45,-0.2 -2.7,0.1,-0.15 -2.8,0.1,-0.2 color=v3
+  hull -2.75,0.1,0.35 -2.85,0.45,0.2 -2.7,0.1,0.15 -2.8,0.1,0.2 color=v3
+part heart on arm at=0.72,0.05,0
+  box at=0,-0.25,0 size=0.09,0.5,0.09 color=v3
+  ball at=0,-0.7,0 size=0.72,0.68,0.8 color=v1
+  tube 0.3,-0.5,0.2 0.37,-0.7,0 0.3,-0.9,0.15 r=0.05 color=rift
+  tube 0.3,-0.55,-0.25 0.37,-0.72,-0.05 0.25,-0.95,-0.2 r=0.04 color=rift
+  tube -0.3,-0.5,-0.2 -0.37,-0.7,0 -0.3,-0.9,-0.15 r=0.05 color=rift
+  ball at=0.32,-0.7,0 size=0.16,0.24,0.2 color=stare

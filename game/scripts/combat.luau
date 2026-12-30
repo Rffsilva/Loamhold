@@ -11,7 +11,7 @@ local C = {}
 
 local FOES = { gloomling = true, rattler = true, puffcap = true, warden = true, dummy = true }
 C.FOES = FOES
-C.FIXED = { nest = true, void_gate = true } -- foes that stand in one place whatever strikes them
+C.FIXED = { nest = true, void_gate = true, void_ladder = true, void_hurler = true } -- foes that stand in one place whatever strikes them
 
 local function at(e, up)
     return { x = e.pos.x, y = e.pos.y + (up or 1), z = e.pos.z }
@@ -674,6 +674,23 @@ end
 -- The player this foe has to go after now (called out, or drawn by metal armour), or nil.
 function C.taunted(id)
     return C.called(id) or drawn_to(id)
+end
+
+-- Foes lose track of p: nobody is after them any more, until they are seen or strike again.
+function C.lose(p)
+    for _, d in drawn do
+        d.by[p], d.last[p] = nil, nil
+    end
+    for _, s in ill do
+        if s.taunt == p then
+            s.taunt, s.taunt_till = nil, 0
+        end
+    end
+end
+
+-- Can foes not see p now (a rogue unseen, someone in smoke)? For all that picks whom to go after.
+function C.hidden(p)
+    return game.prop(p, "hidden") == true or game.hidden(p) == true
 end
 
 -- The walkers of the kit turn to whoever strikes them: tell them who it is instead.

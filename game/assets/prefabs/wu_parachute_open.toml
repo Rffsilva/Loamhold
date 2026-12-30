@@ -1,0 +1,30 @@
+format = 1
+model = "04b03b33e5ab8a2d5b8905b7d04de4d3"
+size = [
+    40,
+    35,
+    40,
+]
+solid = 1388
+description = "a parachute of qompi cloth, open, with its cords"
+source = "written in Clay (assets/clay/wu_parachute_open.clay)"
+created = "2026-12-30T15:18:21Z"
+materials = [
+    [
+    3944,
+    780,
+],
+    [
+    3945,
+    608,
+],
+]
+
+[fine]
+model = "1f72bc1a23fa9081dffc8e8c78131698"
+size = [
+    160,
+    139,
+    160,
+]
+detail = 4
