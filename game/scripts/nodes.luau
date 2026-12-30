@@ -12,10 +12,10 @@ local kit = require("kit/core")
 local land = require("land")
 local M = {}
 
-local EACH = { wood = 12, stone = 25, gold = 20, food = 40, flax = 1, amber = 1, obsidian = 1, tar = 1, ice = 1, cinnabar = 1, sulfur = 1, tea = 1 }
+local EACH = { wood = 12, stone = 25, gold = 20, food = 40, flax = 1, amber = 1, obsidian = 1, tar = 1, ice = 1, cinnabar = 1, sulfur = 1, tea = 1, olive = 1 }
 M.EACH = EACH
 local CELL = 28
-local PLANTS = { wild_flax = true, amber_stump = true, ice_cluster = true, cinnabar_rock = true, sulfur_rock = true, wild_tea = true }
+local PLANTS = { wild_flax = true, amber_stump = true, ice_cluster = true, cinnabar_rock = true, sulfur_rock = true, wild_tea = true, olive1 = true, olive2 = true, olive3 = true }
 local GROUNDS = { grass = true, dirt = true, sand = true, snow = true, stone = true, ash = true, basalt = true }
 
 M.on = false -- true while a world is open
@@ -66,13 +66,14 @@ SHAPES.amber = { { 0, 0 }, { 2, 1 }, { -1, 2 } }
 SHAPES.obsidian = { { 0, 0, 2 }, { 1, 0 }, { 0, 1 }, { 1, 1, 2 } }
 SHAPES.tar = { { 0, 0 }, { 1, 0 }, { 0, 1 }, { 1, 1 }, { -1, 0 }, { 0, -1 } }
 SHAPES.ice = { { 0, 0 }, { 1, 1 }, { -1, 1 }, { 1, -1 } }
+SHAPES.olive = { { 0, 0 } }
 SHAPES.cinnabar = { { 0, 0 }, { 1, 0 }, { -1, 1 }, { 0, -1 } }
 SHAPES.sulfur = { { 0, 0 }, { 1, 0 }, { 0, 1 }, { -1, 0 }, { 1, -1 } }
 SHAPES.tea = { { 0, 0 }, { 1, 0 }, { 2, 1 }, { 0, 2 }, { -1, 2 } }
-local BLOCK = { food = "bush", stone = "stone", gold = "gold_ore", flax = "wild_flax", amber = "amber_stump", obsidian = "obsidian", tar = "tar", ice = "ice_cluster", cinnabar = "cinnabar_rock", sulfur = "sulfur_rock", tea = "wild_tea" }
+local BLOCK = { olive = "olive3", food = "bush", stone = "stone", gold = "gold_ore", flax = "wild_flax", amber = "amber_stump", obsidian = "obsidian", tar = "tar", ice = "ice_cluster", cinnabar = "cinnabar_rock", sulfur = "sulfur_rock", tea = "wild_tea" }
 local SUNK = { tar = true } -- a pool, in the ground and not on it
 -- What only one kind of land has. (What each becomes is in items.luau.) A list: several, found more often.
-M.OWN = { plains = "flax", forest = "amber", mountains = "obsidian", desert = "tar", tundra = "ice", volcano = { "sulfur", "tea", "sulfur", "cinnabar" } }
+M.OWN = { plains = { "flax", "olive" }, forest = "amber", mountains = "obsidian", desert = "tar", tundra = "ice", volcano = { "sulfur", "tea", "sulfur", "cinnabar" } }
 
 local function lay(res, x, z)
     local base = ground(x + 0.5, z + 0.5)
@@ -93,7 +94,7 @@ local function lay(res, x, z)
             for up = 0, (c[3] or 1) - 1 do
                 if land.name(cx, y + up, cz) == BLOCK[res] then
                     table.insert(node.cells, { cx, y + up, cz }) -- (there already: put back by M.heap)
-                elseif (if SUNK[res] then GROUNDS[land.name(cx, y, cz)] else land.name(cx, y + up, cz) == "air") and not land.changed(cx, y + up, cz) then
+                elseif (if SUNK[res] then GROUNDS[land.name(cx, y, cz)] else land.name(cx, y + up, cz) == "air") and not land.changed(cx, y + up, cz) and land.room(BLOCK[res], cx, y + up, cz) then
                     land.set(nil, BLOCK[res], cx, y + up, cz, 0, true)
                     table.insert(node.cells, { cx, y + up, cz })
                 end

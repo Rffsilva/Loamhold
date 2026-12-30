@@ -43631,6 +43631,391 @@ relief = 1.0
 round = 1.0
 
 [[material]]
+id = 2312
+name = "meadow"
+description = ""
+color = "#7d9440"
+roughness = 0.9
+emission = 0.0
+variation = 0.16
+
+[material.surface]
+texture = "turf"
+relief = 1.0
+round = 0.0
+
+[material.strands]
+kind = "grass"
+length = 0.2
+density = 0.8
+tip_color = "#aeb45c"
+
+[[material]]
+id = 2313
+name = "wheat_stem"
+description = ""
+color = "#dba83a"
+roughness = 0.9
+emission = 0.0
+variation = 0.18
+liquid = true
+
+[[material]]
+id = 2314
+name = "wheat_ear"
+description = ""
+color = "#ffd055"
+roughness = 0.9
+emission = 0.0
+variation = 0.16
+liquid = true
+
+[[material]]
+id = 2315
+name = "tall_blade"
+description = ""
+color = "#b4c25c"
+roughness = 0.9
+emission = 0.0
+variation = 0.2
+liquid = true
+
+[[material]]
+id = 2316
+name = "tall_tip"
+description = ""
+color = "#e6dc96"
+roughness = 0.9
+emission = 0.0
+variation = 0.16
+liquid = true
+
+[[material]]
+id = 2317
+name = "poppy"
+description = ""
+color = "#d9361f"
+roughness = 0.9
+emission = 0.0
+variation = 0.12
+liquid = true
+
+[[material]]
+id = 2318
+name = "travertine"
+description = ""
+color = "#e4d8bd"
+roughness = 0.8
+emission = 0.0
+variation = 0.07
+
+[material.surface]
+texture = "stone_blocks"
+relief = 1.0
+round = 0.0
+size = 2.0
+
+[[material]]
+id = 2319
+name = "marble"
+description = ""
+color = "#ece5d6"
+roughness = 0.5
+emission = 0.0
+variation = 0.1
+
+[material.surface]
+texture = "concrete"
+relief = 1.0
+round = 0.0
+size = 2.0
+
+[[material]]
+id = 2320
+name = "stucco"
+description = ""
+color = "#e9dcc0"
+roughness = 0.9
+emission = 0.0
+variation = 0.05
+
+[material.surface]
+texture = "concrete"
+relief = 1.0
+round = 0.0
+size = 2.0
+
+[[material]]
+id = 2321
+name = "roman_red"
+description = ""
+color = "#94321f"
+roughness = 0.9
+emission = 0.0
+variation = 0.07
+
+[material.surface]
+texture = "concrete"
+relief = 1.0
+round = 0.0
+size = 2.0
+
+[[material]]
+id = 2322
+name = "roman_ochre"
+description = ""
+color = "#d59a3a"
+roughness = 0.9
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+texture = "concrete"
+relief = 1.0
+round = 0.0
+size = 2.0
+
+[[material]]
+id = 2323
+name = "terracotta"
+description = ""
+color = "#bf6338"
+roughness = 0.9
+emission = 0.0
+variation = 0.1
+
+[material.surface]
+texture = "roof_tiles"
+relief = 1.0
+round = 0.0
+
+[[material]]
+id = 2324
+name = "tufa"
+description = ""
+color = "#8c7a5e"
+roughness = 0.9
+emission = 0.0
+variation = 0.12
+
+[material.surface]
+texture = "concrete"
+relief = 1.0
+round = 0.0
+size = 2.0
+
+[[material]]
+id = 2326
+name = "tufa_dark"
+description = ""
+color = "#5f5343"
+roughness = 0.9
+emission = 0.0
+variation = 0.14
+
+[material.surface]
+texture = "stone_blocks"
+relief = 1.0
+round = 0.0
+size = 2.0
+
+[[material]]
+id = 2328
+name = "bronze"
+description = ""
+color = "#b5803a"
+roughness = 0.4
+emission = 0.0
+variation = 0.08
+
+[[material]]
+id = 2329
+name = "cypress"
+description = ""
+color = "#2f5a30"
+roughness = 0.9
+emission = 0.0
+variation = 0.15
+
+[material.surface]
+texture = "foliage"
+relief = 1.0
+round = 0.0
+
+[[material]]
+id = 2330
+name = "olive_leaf"
+description = ""
+color = "#8a9a6a"
+roughness = 0.9
+emission = 0.0
+variation = 0.15
+
+[material.surface]
+texture = "foliage"
+relief = 1.0
+round = 0.0
+
+[[material]]
+id = 2331
+name = "wheat_ground"
+description = ""
+color = "#b79a4c"
+roughness = 0.9
+emission = 0.0
+variation = 0.16
+
+[material.surface]
+texture = "turf"
+relief = 1.0
+round = 0.0
+
+[material.strands]
+kind = "grass"
+length = 0.75
+width = 0.012
+density = 0.9
+bend = 0.35
+tip_color = "#f0d680"
+
+[[material]]
+id = 2332
+name = "grass_ground"
+description = ""
+color = "#7f9440"
+roughness = 0.9
+emission = 0.0
+variation = 0.16
+
+[material.surface]
+texture = "turf"
+relief = 1.0
+round = 0.0
+
+[material.strands]
+kind = "grass"
+length = 0.75
+width = 0.012
+density = 0.9
+bend = 0.6
+tip_color = "#d8cc84"
+
+[[material]]
+id = 2333
+name = "roman_concrete"
+description = ""
+color = "#a89f92"
+roughness = 0.95
+emission = 0.0
+variation = 0.14
+
+[material.surface]
+texture = "concrete"
+relief = 1.0
+round = 0.0
+size = 1.0
+
+[[material]]
+id = 2334
+name = "olive_fruit"
+description = ""
+color = "#4a2f52"
+roughness = 0.35
+emission = 0.0
+variation = 0.12
+
+[[material]]
+id = 1281
+name = "i_olives_0"
+description = "a colour of the model i_olives"
+color = "#50782d"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1282
+name = "i_olives_1"
+description = "a colour of the model i_olives"
+color = "#6e417d"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1283
+name = "i_olives_2"
+description = "a colour of the model i_olives"
+color = "#8ca05f"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1284
+name = "i_olive_sapling_0"
+description = "a colour of the model i_olive_sapling"
+color = "#5a6e32"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1286
+name = "i_olive_oil_0"
+description = "a colour of the model i_olive_oil"
+color = "#9b370f"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1287
+name = "i_olive_oil_1"
+description = "a colour of the model i_olive_oil"
+color = "#d75a23"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1291
+name = "i_olive_oil_2"
+description = "a colour of the model i_olive_oil"
+color = "#d7b919"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
 id = 3967
 name = "sulfur"
 description = ""

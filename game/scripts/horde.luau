@@ -77,7 +77,7 @@ H.LOOK = {
     other = { walker = "zombie_farmer", runner = "zombie_farmer", spitter = "zombie_spitter", brute = "zombie_brute" },
 }
 for _, c in city.LIST do
-    H.LOOK[c.biome] = { walker = c.zombie, runner = c.zombie }
+    H.LOOK[c.biome] = c.look or { walker = c.zombie, runner = c.zombie }
 end
 
 ---------------------------------------------------------------- what is known

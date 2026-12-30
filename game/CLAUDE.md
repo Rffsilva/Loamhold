@@ -116,7 +116,7 @@ things follow these rules.
 - There is one bar: the tool's skills, or things. Never show two bars, or make the wheel the only way to something.
 - Left click uses what is in the hand (`held`, `hand_slot`), right click places, eats or plants the thing chosen (`chosen`).
 - A suit has two keys: F, its way of moving (`u.press`, `u.hold` in `scripts/suits.luau`),
-  and R, its big move. No suit or tool takes Space, Shift, W A S D or E, or changes what
+  and R, its big move. No suit or tool takes Space, Shift, C (dodge), W A S D or E, or changes what
   they do; a suit may jump higher or run faster. Armour works under every suit.
 
 ## Stamina: the rules
@@ -127,6 +127,8 @@ Ricardo (2026-12-30): running, dodging and jumping tire you. `scripts/stamina.lu
   jump no longer clears a block; `stamina-small-jump` tests it.
 - A drink, a wonder or something worn that helps gets `breath` (1 is twice as fast back) in its buff or among what armour does; they add up.
   Nothing may be needed for it: no upkeep.
+- `scripts/dodge.luau` is everybody's dodge (Ricardo, 2026-12-30): C, 20 stamina, nothing hits while it lasts, only from the ground. Its clips are
+  `dodge` and `own_dodge` on every hero and suit; a new body needs both.
 - A skill that is a dodge has `tires` (the fifth value in classes.luau). Any other effort: `stamina.ready(p)`, then `stamina.spend(p, n)`.
 - Riding, swimming, flying, a suit's F and R and dashes take none. Stamina does the tiring, so running costs no extra food.
 
@@ -150,6 +152,29 @@ Ricardo (2026-12-30): running, dodging and jumping tire you. `scripts/stamina.lu
   suits to everyone in the world (`trees.LANDS`).
 - Nothing assumes a group size. The arena shuts when a boss wakes, and its strength is set then
   from who is inside (`M.SHARE` and `hard` in `scripts/bosses.luau`).
+
+## Lands with a people, and the deep: the rules
+
+The plains are Rome (the first land done like this). Each land gets the same six things, as data:
+
+- **Ground cover**: `scripts/fields.luau` (wheat, high grass). Its plants are of `liquid` materials, in columns of at most 6 voxels:
+  one walks through, and `land.name` says "air" there. A field is never saved.
+- **Places**: `places.LANDS[land]`, the models in `scripts/sites.luau`. A piece of 92 m has the same place in every session, worked out
+  from where it is; its chest holds something for each player once ("hoards" in saves.luau).
+- **People**: `warbands.KINDS` (one of them) and `warbands.PEOPLES` (how they fight together). Romans march in fours or eights and close their shields.
+- **The deep**: `dungeon.LANDS[land]`: ways in, look, dead, words. Every square of 2 km has one great door for each land in it.
+  A small way in must look a little wrong, as if somebody made it: never just a hole.
+- **Materials**, three for each land: one to mine, one to take from buildings, one to farm. They give utility, never better gear.
+  Trees that bear are in `items.PLANTS` and `items.SEEDS`, crops on tilled soil in `items.CROPS`.
+- **The city**: `scripts/city.luau`, and the look of the dead in it by `look`.
+
+The deep is new once a week, the same for everybody: `dungeon.week()`. On the always-on server that is seven real days of it running (kept
+over restarts, key "deep"), in any other game seven days of the game, since scripts have no real clock (engine issue 275). Three minutes
+of warning, then whoever is inside dies and what they carried lies on the land above. The last chest opens once a week, for all together.
+The great door moves every second week, once nobody is near. Nothing in the deep can be built in or saved.
+
+The models are made by `sources/lands/*.py` (art/models are never changed by hand). Material ids 1281 to 1629 are kept for lands.
+To see it: developer menu, Go: "Great door", "The last chest", "Light the braziers", "The deep: a week on". Goods: Items, "Goods of the plains".
 
 ## The explorer: the rules
 

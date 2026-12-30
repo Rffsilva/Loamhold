@@ -1,0 +1,12 @@
+model i_olive_oil "a jar of olive oil"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color a #bf6338
+color b #8a3f22
+color c #c9b13a
+cyl at=0,0.12,0 r=0.12 height=0.24 color=b
+ball at=0,0.42,0 size=0.5,0.56,0.5 color=a
+cyl at=0,0.74,0 r=0.1 height=0.2 color=a
+cyl at=0,0.86,0 r=0.14 height=0.06 color=b
+ball at=0,0.44,0.2 size=0.24,0.26,0.16 color=c
+box at=0.24,0.68,0 size=0.05,0.28,0.07 color=b
+box at=-0.24,0.68,0 size=0.05,0.28,0.07 color=b

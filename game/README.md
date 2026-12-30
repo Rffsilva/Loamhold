@@ -8,6 +8,7 @@ down for ore, and get home before dark.
 | Key | What it does |
 |---|---|
 | W A S D, Space, Shift | Walk, jump, run |
+| C | Dodge the way you walk, or back when you stand still (B on a controller). In water: swim down |
 | Left click (hold) | With what is in your hand: mine, hit, draw the bow, till |
 | Right click (hold) | The thing chosen on the bar: place, eat, throw, put on armour. Also opens things |
 | Tab (or G) | Your tool and its skills, or building and crafting |
@@ -41,10 +42,11 @@ skills stays equipped and whatever else was in the two tool slots is in your bag
 
 ## Stamina
 
-Running, jumping and dodging (Tumble, Leap Away) tire you. A thin green bar over your food shows how much you have
+Running, jumping and dodging (C, and the skills Tumble and Leap Away) tire you. A thin green bar over your food shows how much you have
 left, and goes away when you are rested.
 
 - You can run for 20 seconds or jump ten times in a row. A dodge takes a fifth of the bar.
+- A dodge is a quick step of 3 to 4 metres, and for that moment nothing hits you. You need ground under your feet.
 - A second after the last effort it comes back: 5 seconds from empty to full when you stand still, 8 when you walk. Hungry
   (less than a fifth of your food), it takes twice as long.
 - The bar turns red when you are out of breath: you walk, and jump just high enough for one block, with a
@@ -480,6 +482,22 @@ it, and that cave is safe for good.
 Where the void comes from is told by the pages of an old diary. One lies in the chest of each ruin, one in each dead
 city, and the last somewhere you will know when you get there. Esc, then "Pages", to read them again.
 
+## The plains, and what lies under them
+
+Flat land to the horizon: wheat, high grass, few trees. Rome lived here, and its dead still march.
+
+- **Lost places** stand among the fields: villas, farms, wells, shrines, aqueducts, camps. Some keep a chest, with something for each of you once.
+- **The dead legion** walks in patrols of four, near big places eight, with archers behind. They close their shields: break them up, or go round.
+- **The Catacombs** lie under the plains. The great door is an old farmhouse, and it is guarded. Three smaller ways in are hidden: look for
+  what seems a little off. Down there four tasks light the four braziers round the last chest.
+- **Every week the deep is new**, and its chests are full again. When the ground trembles you have three minutes to get out. A week is
+  seven days of your world, or seven real days on the online server. The great door moves to another place every second week.
+- **Marble** is mined in old quarries. A town with marble in it is fairer, and people work up to a quarter faster.
+- **Roman concrete** is taken from temples and arches. Right click a town's wall, gate or tower with it: it holds half as much again.
+  On a road, people run faster.
+- **Olives** grow on trees that bear again and again; saplings can be planted at home. Four press into oil: for the oil lamp, which shines
+  twice as far as a lantern, or poured on your food, so that you don't get hungry for 4 minutes.
+
 ## The dead, and lit walls
 
 Every kind of land has its own force of the dead, with a threat level: calm, uneasy, dangerous or deadly.
@@ -554,7 +572,7 @@ The top right of the screen points to the nearest one you have not freed.
 
 | City | Where | What it is |
 |---|---|---|
-| Harrowgate | plains | a timber-framed market town with a church |
+| Harrowgate | plains | a Roman town with a forum, temples and an arena |
 | Rootholm | forest | cabins and platforms in giant trees, joined by bridges |
 | Cinderforge | mountains | a foundry town of brick, iron and chimneys |
 | Sunspire | desert | a walled town of clay, domes and spires |

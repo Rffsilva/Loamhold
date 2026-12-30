@@ -10,12 +10,12 @@ local M = {}
 -- Seconds each clip lasts.
 local LENGTH = {
     slash = 0.55, slash_back = 0.55, thrust = 0.5, twin = 0.55, smash = 0.75, staff = 0.5, spin = 1, cast = 0.6, call = 0.95,
-    slam = 0.85, shoot = 0.6, palms = 0.8, use = 0.4, eat = 0.3, attack = 0.6, dig = 0.42,
+    slam = 0.85, shoot = 0.6, palms = 0.8, use = 0.4, dodge = 0.45, eat = 0.3, attack = 0.6, dig = 0.42,
 }
 local BOSS = { attack = 0.95, slam = 0.95, doom = 3, throw = 1, roar = 1.7 }
-local STILL = { slam = true, spin = true } -- no version on running legs
+local STILL = { slam = true, spin = true, dodge = true } -- no version on running legs
 -- What a suit does for a move it has no clip of its own for.
-local SUIT = { slash = "slash", use = "use", cast = "cast", smash = "smash", slam = "slam", thrust = "slash", twin = "slash", call = "cast" }
+local SUIT = { slash = "slash", use = "use", cast = "cast", smash = "smash", slam = "slam", thrust = "slash", twin = "slash", call = "cast", dodge = "dodge" }
 
 local turn, last, flinched = {}, {}, {}
 
@@ -115,11 +115,13 @@ function M.act(p, name)
     elseif heroes.is_person(e.rig or "player") then
         once(p, if moving and not STILL[name] then name .. "_go" else name, LENGTH[name])
     elseif string.sub(e.rig, 1, 5) == "suit_" then
-        if SUIT[name] and moving then
+        if SUIT[name] and moving and name ~= "dodge" then
             pcall(game.play, p, SUIT[name], { over = "torso", once = true, fade = 0.05 })
         elseif SUIT[name] then
             once(p, SUIT[name], LENGTH[SUIT[name]])
         end
+    elseif name == "dodge" then
+        return -- (an animal's shape only runs)
     elseif BEASTS[e.rig] then
         paw(p, e.rig, moving)
     elseif not moving then

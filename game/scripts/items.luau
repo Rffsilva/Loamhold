@@ -30,6 +30,7 @@ M.ORDER = {
     "detector", "field_map",
     "sulfur", "tea_leaves", "tea_seeds", "rock_tea", "fire_cloth",
     "grapple", "belt_lantern", "parachute", "silver_necklace", "sand_veil", "smoke_pot", "fire_scarf",
+    "marble", "marble_statue", "concrete", "olives", "olive_sapling", "olive_oil", "oil_lamp",
     "stone_wand", "iron_wand", "glow_wand", "star_wand", "heart_wand",
 }
 
@@ -83,6 +84,15 @@ item("rock_tea", "Rock tea", "Three minutes of a clear head and light feet: skil
 item("fire_cloth", "Fire-washed cloth", "From the shrines of the volcano. Fire does not burn it: it only makes it clean")
 item("forge", "Forge", "Right click it to work metal: tools, metal armour, the better weapons")
 item("loom", "Loom", "Right click it to weave cloth, and to make cloth and leather armour")
+-- The three goods of each land: one to mine, one to take from its people, one to farm.
+-- They are for use, not for better gear.
+item("marble", "Marble", "From the quarries of the plains, or a broken statue. Put up in a town\nit makes the place fair, and people work faster")
+item("marble_statue", "Marble statue", "Makes a town as fair as twelve blocks of marble", { max = 16 })
+item("concrete", "Roman concrete", "From the great buildings of the plains. Kegs don't break it.\nRight click a town's wall, gate or tower: half as strong again. A road: faster still")
+item("olives", "Olives", "Pick them from the olive trees of the plains. Four press into oil.\nHold right click to eat", { food = 10 })
+item("olive_sapling", "Olive sapling", "Plant it on grass or dirt with room above. It bears olives again and again")
+item("olive_oil", "Olive oil", "Burns in lamps. Hold right click to pour it on your food:\nyou don't get hungry for 4 minutes", { food = 6, keeps = 240 })
+item("oil_lamp", "Oil lamp", "Shines twice as far as a lantern, in the hand too.\nKeeps creatures of the night away over twice the distance")
 item("thatch", "Thatch", "Roofs of the plains")
 item("amber_lamp", "Amber lamp", "A block of light. Keeps creatures of the night away")
 item("obsidian_brick", "Obsidian brick", "Kegs don't break it")
@@ -184,7 +194,7 @@ for name, set in SETS do
 end
 
 -- Trophies: what the biome bosses leave behind.
-item("harrow_crown", "Harrow Crown", "The Harrow King's rusted crown.\nTurns away 15% of every blow", { max = 1, uses = 4000, part = 1, cut = 0.15 })
+item("harrow_crown", "Harrow Crown", "The laurels of the last legate, gone to rust.\nTurns away 15% of every blow", { max = 1, uses = 4000, part = 1, cut = 0.15 })
 item("bramble_mantle", "Bramble Mantle", "Mother Bramblehart's living bark.\nTurns away 33% of every blow", { max = 1, uses = 4000, part = 2, cut = 0.33 })
 item("crag_greaves", "Crag Greaves", "Stone from Cragmaw's knees.\nTurns away 26% of every blow", { max = 1, uses = 4000, part = 3, cut = 0.26 })
 item("dune_treads", "Dune Treads", "The Sand Tyrant's shell, made into boots.\nTurns away 13% of every blow", { max = 1, uses = 4000, part = 4, cut = 0.13 })
@@ -315,6 +325,15 @@ M.BLOCKS = {
     { "tea1", model = "b_tea1", hard = 0.05 }, { "tea2", model = "b_tea2", hard = 1.5 },
     { "tea3", model = "b_tea3", hard = 1.5 }, { "tea4", model = "b_tea4", hard = 0.2 },
     { "hung_cloth", model = "b_hung_cloth", hard = 0.3, use = true, drop = "fire_cloth", xp = 6 },
+    -- the goods of the lands. tall: two blocks high; crown: how far it reaches out above its trunk, two
+    -- blocks high; plant: which of M.PLANTS it is
+    { "marble", model = "i_marble", hard = 2.6, tool = "pick", tier = 1, fair = 1 },
+    { "marble_statue", model = "i_marble_statue", hard = 2.6, tool = "pick", tier = 1, tall = true, faces = true, fair = 12 },
+    { "concrete", model = "i_concrete", hard = 5, tool = "pick", tier = 2, proof = true },
+    { "olive1", model = "b_olive1", hard = 0.2, plant = "olive", drop = "olive_sapling" },
+    { "olive2", model = "b_olive2", hard = 1.6, tool = "axe", plant = "olive", crown = 1, drop = "olive_sapling" },
+    { "olive3", model = "b_olive3", hard = 0.4, plant = "olive", crown = 1, use = true },
+    { "oil_lamp", model = "i_oil_lamp", hard = 0.2 },
 }
 M.B = {}
 for i, b in M.BLOCKS do
@@ -336,13 +355,34 @@ for seed, c in M.CROPS do
     end
 end
 
+-- Trees that bear again after they are picked, planted without a hoe: its blocks are name1 (young), name2 (nothing on it) and name3
+-- (ripe). seed: what plants it; on: what it grows on; ripens: seconds from one to the next, about.
+M.PLANTS = {
+    olive = { seed = "olive_sapling", on = { grass = true, dirt = true, tilled = true }, needs = "Plant it on grass or dirt.", gives = "olives", least = 2, most = 4, again = 0.4, ripens = 240 },
+}
+M.SEEDS = {}
+for name, plant in M.PLANTS do
+    plant.name = name
+    M.SEEDS[plant.seed] = plant
+end
+
 -- The world's own ground, told by its material.
 M.GROUND = {
-    grass = "grass", undergrowth = "grass", dirt = "dirt", sand = "sand", snow = "snow", water = "water",
+    meadow = "grass", wheat_ground = "grass", grass_ground = "grass", wheat_stem = "air", wheat_ear = "air", tall_blade = "air", tall_tip = "air", poppy = "air", grass = "grass", undergrowth = "grass", dirt = "dirt", sand = "sand", snow = "snow", water = "water",
     rock = "stone", moss_rock = "stone", lib_stone = "stone", lib_stone_dark = "stone", ruin_stone = "stone",
     bark = "log", lib_bark = "log", ash = "ash", basalt = "basalt", lava = "lava", leaf_red = "leaves", leaves = "leaves", leaves_dark = "leaves", lib_leaf = "leaves", lib_leaf_dark = "leaves", lib_leaf_light = "leaves",
     coal_ore = "coal_ore", iron_ore = "iron_ore", glowshard = "glow_ore", starstone = "star_ore", gold_ore = "gold_ore", copper_ore = "copper_ore", obsidian = "obsidian", tar = "tar", thatch = "thatch", lib_black = "bedrock", cloth_white = "wool",
 }
+
+-- What the lands' own places are built of (sources/lands).
+for block, list in {
+    stone = { "travertine", "tufa", "tufa_dark", "basalt" }, marble = { "marble" }, concrete = { "roman_concrete" }, stone_brick = { "stucco", "roman_red", "roman_ochre", "bronze" }, brick = { "terracotta" },
+    leaves = { "cypress", "olive_leaf" }, wool = { "cloth_red" },
+} do
+    for _, material in list do
+        M.GROUND[material] = block
+    end
+end
 
 for material, block in require("city").GROUND do
     M.GROUND[material] = M.GROUND[material] or block
@@ -355,7 +395,7 @@ end
 -- and what its maker needs to have earned in the crafter's tree.
 local L = { p = "planks", s = "stone", o = "log", t = "stick", c = "coal", i = "ingot", m = "starstone", h = "hide", w = "wool", g = "glowshard",
     f = "feather", d = "gloom", a = "sand", e = "wheat", b = "berries",
-    v = "wood_mace", x = "wood_wand", k = "copper", l = "flax", r = "amber", n = "obsidian", q = "tar", j = "ice_crystal", u = "cinnabar", y = "sulfur" }
+    v = "wood_mace", W = "wood_wand", k = "copper", l = "flax", r = "amber", n = "obsidian", q = "tar", j = "ice_crystal", u = "cinnabar", x = "brick", y = "sulfur", M = "marble", z = "olives", O = "olive_oil" }
 M.RECIPES = {}
 local function recipe(out, n, ...)
     local rows, cost, cells, wide = { ... }, {}, {}, 0
@@ -414,12 +454,15 @@ recipe("tar_planks", 8, "ppp", "pqp", "ppp")
 recipe("ice_brick", 4, "jj", "jj")
 recipe("red_planks", 8, "ppp", "pup", "ppp")
 recipe("fireworks", 3, "u", "y", "t")
+recipe("marble_statue", 1, "MM", "MM", "MM")
+recipe("olive_oil", 2, "zz", "zz")
+recipe("oil_lamp", 2, "O", "x")
 -- the same mace, made better and better
 recipe("wood_mace", 1, "ppp", "ppp", " t ")
 recipe("stone_mace", 1, "sss", "svs", "sss")
 -- and the wand
 recipe("wood_wand", 1, "  p", " t ", "t  ")
-recipe("stone_wand", 1, " ss", " xs", "s  ")
+recipe("stone_wand", 1, " ss", " Ws", "s  ")
 
 at("forge", "carbon", 1, { coal = 2 })
 at("forge", "steel", 1, { ingot = 1, carbon = 1 }, 3)
@@ -492,10 +535,10 @@ end
 
 -- A recipe is in the book once the rarest thing it takes was found. From common to rare; what is
 -- not here (a piece made better) never counts. Finding raw copper shows what the bar makes too.
-local RARE = { "planks", "stick", "log", "sand", "stone", "wheat", "berries", "coal", "wool", "feather", "flax", "cloth", "hide", "carbon",
+local RARE = { "planks", "stick", "log", "sand", "stone", "wheat", "berries", "coal", "wool", "feather", "flax", "cloth", "hide", "brick", "marble", "olives", "olive_oil", "carbon",
     "raw_copper", "copper", "raw_iron", "ingot", "bone", "amber", "tar", "ice_crystal", "obsidian", "cinnabar", "crystal", "glowshard", "gloom", "sulfur", "steel", "starstone", "loam_core" }
 M.LEADS = {
-    log = { "planks", "stick" }, planks = { "stick" }, flax = { "cloth" }, wool = { "cloth" }, raw_copper = { "copper" }, raw_iron = { "ingot" },
+    log = { "planks", "stick" }, planks = { "stick" }, flax = { "cloth" }, olives = { "olive_oil" }, wool = { "cloth" }, raw_copper = { "copper" }, raw_iron = { "ingot" },
     tar = { "carbon" }, amber = { "carbon" }, ice_crystal = { "crystal" }, obsidian = { "crystal" }, cinnabar = { "crystal" }, glowshard = { "crystal" },
 }
 local TAUGHT = { forge = { "raw_copper", "raw_iron", "copper", "ingot" }, loom = { "flax", "wool", "hide", "cloth" } } -- by any of these
