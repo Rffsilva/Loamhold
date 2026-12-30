@@ -535,9 +535,10 @@
       "bot": "ana"
     },
     {
-      "expect": "hud",
-      "bot": "ana",
-      "contains": "This cave is safe now"
+      "expect": "event",
+      "event": "track",
+      "trigger": "cave_safe",
+      "bot": "ana"
     }
   ]
 }
