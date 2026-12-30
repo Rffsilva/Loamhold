@@ -284,7 +284,10 @@ replaced. Build nothing for a class before its design is settled.
 - `scripts/arena.luau`: a ring opened from the main menu (`title_sim.glass`) to try classes in. To the rest of the game it
   is a world with `arena = true`; ask `arena.on()`. Nothing done there is saved (`saves.practise`), dug or won for good.
 - Every class of `classes.LIST` is on the menu and on a stand by itself, those with `new = true` first. For an ally to
-  play it, add a line to `PLAYS`: skills that need no player to steer them.
+  play it, add a line to `PLAYS` under a role: skills that need no player to steer them.
+- Players have a role (`arena.role`, kept per class as `me_role_<class>`; `MADE_FOR` is what a class starts with). `gather`
+  brings a tank and a healer unless a player plays that, and damage for the rest. The tank taunts (`combat.taunt`), but
+  never takes a foe from a player who taunted it.
 - Allies have the kind `ally` and are in `combat.allies()`; `combat.friends` returns them and the hurt dummies too, so a
   heal for friends must go over `combat.friends`, never `kit.players`.
 - The bosses are the real ones (`bosses.spar`), without trophies. `kit.players()` is a list all scripts share: clone it

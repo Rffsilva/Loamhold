@@ -4520,7 +4520,7 @@ worlds.setup({
 })
 title.setup({
     worlds = worlds.list, lands = lands.LIST, hards = lands.HARDS, heroes = heroes.LIST,
-    classes = arena.classes, practising = arena.on, can_practise = worlds.can_practise,
+    classes = arena.classes, roles = arena.ROLES, role = arena.role, set_role = arena.set_role, practising = arena.on, can_practise = worlds.can_practise,
     practise = function(p)
         return worlds.practise(p, arena.AT)
     end,

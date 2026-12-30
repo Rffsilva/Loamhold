@@ -455,8 +455,10 @@ and Shift always runs; in some suits you jump higher or run faster.
 "Fighting simulator" on the main menu: pick a class and step into a ring made for trying it. Nothing there is saved or lost.
 
 - Bells (right click): **Enemies** calls two void fighters and a shooter, again and again if you like. **Boss** calls one of
-  the six bosses, another each time. **Allies** calls three who play other classes; only you can heal them. **Quiet**
+  the six bosses, another each time. **Allies** calls three who play other classes. **Quiet**
   sends everyone away and makes you as good as new.
+- Your role: damage, healer or tank, on the menu or with the bell **Your role**. The allies fill the others: play damage and
+  a tank holds the boss while a healer mends you; play healer and nobody heals but you. Each class remembers its role.
 - Practice dummies on the right, hurt dummies to heal on the left. The top right says how much damage you do a second.
 - Behind the bells floats the weapon of every class: right click changes class. You carry two, Tab changes between them.
 - 60 points for the fighter's tree (T) are yours to try.
