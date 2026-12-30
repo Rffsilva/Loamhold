@@ -466,6 +466,7 @@ local function found_way(q)
     q.a.lines = q.a.lines or {}
     table.insert(q.a.lines, l)
     q.a.dirty = true
+    town.credit(q.a, "line", 1)
     l.cargo = load_up(q.a, q.b)
     note(q.p, l.long .. " m of rails to the " .. string.lower(town.title(q.b)) .. ". The first train leaves soon")
     sound.at("jingle_win", town.middle_of(q.s), 0.3)

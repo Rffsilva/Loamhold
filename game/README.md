@@ -108,7 +108,9 @@ switch on goes off when you leave the world. What you take stays.
 
 There is no level. Each way of playing has a tree: **fighter**, **crafter**, **builder**
 and **explorer**. What you do fills the bar of the tree it belongs to, and a full bar
-is a point for that tree's choices (T). Being near a creature when it falls counts as
+is a point for that tree's choices (T). Doing things gives up to 20 points in each tree;
+**achievements** give more: being there when a boss falls, taking a town to the City age,
+filling your map, making starstone armour. Being near a creature when it falls counts as
 much as striking it. Every tool belongs to a tree, and the bar at the bottom shows the
 tree of the tool that is out.
 

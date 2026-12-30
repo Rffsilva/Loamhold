@@ -177,6 +177,7 @@ local function keys(fn)
         "town_keys", "wore_suit", "trial_won", "ran_town", "opened_bag", "ate", "planted", "loot1", "loot2", "loot3", "loot4", "loot5", "loot6", "met_king",
         "won_harrow", "won_bramble", "won_crag", "won_dune", "won_rime", "won_heart", "won_bull",
         "sh_pick", "tr_start", "tr_suits", "tr_seen", "tr_fighter", "tr_crafter", "tr_builder", "tr_explorer",
+        "tr_fighter_2", "tr_crafter_2", "tr_builder_2", "tr_explorer_2", "tr_fighter_3", "tr_crafter_3", "tr_builder_3", "tr_explorer_3", "xc",
         "tl_plains", "tl_forest", "tl_mountains", "tl_desert", "tl_tundra", "tl_heart", "tl_volcano",
         "gifts", "tg", "city_harrowgate", "city_rootholm", "city_cinderforge", "city_sunspire", "city_frostport", "city_lanternfall",
     } do

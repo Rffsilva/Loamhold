@@ -194,8 +194,24 @@ function T.rank(id)
     return n
 end
 
--- Tell the founder, and whoever is near.
 local NEAR = 150
+-- A town came this far: an achievement (feats.luau) for its founder and whoever is there.
+-- `n`: as far as this, nil: once more.
+function T.credit(t, deed, n)
+    local c = t.builds[1]
+    for _, p in host.inside() do
+        local e = game.entity(p)
+        if p == t.p or (c and e and kit.dist(e.pos, { x = c.x, y = c.y, z = c.z }) < NEAR) then
+            if n then
+                trees.reach(p, "builder", deed, n)
+            else
+                trees.count(p, "builder", deed)
+            end
+        end
+    end
+end
+
+-- Tell the founder, and whoever is near.
 function T.tell(t, text, seconds)
     local b = t.builds[1]
     for _, p in host.inside() do
@@ -1185,6 +1201,7 @@ local function age_up(t)
     end
     T.tell(t, "Your town is a " .. AGES[t.age].name .. " now. New: " .. AGES[t.age].opens, 10)
     game.track("town_age_" .. t.age, hand(t))
+    T.credit(t, "age", t.age)
 end
 
 T.age_up = age_up
@@ -1365,7 +1382,7 @@ function T.faster(t, b)
     if b.rich == nil then
         b.rich = T.is_rich(b.kind, b.x, b.z)
     end
-    return (1 + T.nearby(t, b.x, b.z, B[b.kind].size)) * (if b.rich then RICH.faster else 1) * (if b.way ~= 2 then 1 elseif MASTERS[b.kind] then MASTERS.with_side else MASTERS.faster)
+    return (1 + T.nearby(t, b.x, b.z, B[b.kind].size)) * (if b.rich then RICH.faster else 1) * (if b.way ~= 2 then 1 elseif MASTERS[b.kind] then MASTERS.with_side else MASTERS.faster) * (1 + 0.02 * T.rank("foreman"))
 end
 
 -- How much of each good the stores hold, and what still fits of one.
@@ -1374,7 +1391,7 @@ function T.cap(t)
     for _, b in t.builds do
         n += if b.done then amount(b, "holds") or 0 else 0
     end
-    return n
+    return math.floor(n * (1 + 0.04 * T.rank("shelves")))
 end
 function T.room(t, res)
     return math.max(0, T.cap(t) - t.stock[res])
@@ -1707,6 +1724,9 @@ local function finish(t, b)
     end
     furnish(t, b)
     t.dirty = true
+    if B[b.kind].wonder and not t.loading then
+        T.credit(t, "wonder", 1)
+    end
 end
 
 -- The builders are done with the next level.
@@ -4169,6 +4189,14 @@ function T.save(p)
     for _, t in T.own(p) do
         if t.p == p and not t.loading and (t.dirty or game.time() >= (t.saved or 0) + 20) then
             t.dirty, t.saved = false, game.time()
+            -- (what the town became while its founder was away, or before there were achievements)
+            trees.reach(p, "builder", "age", t.age)
+            trees.reach(p, "builder", "line", if t.lines and #t.lines > 0 then 1 else 0)
+            for _, b in t.builds do
+                if b.done and B[b.kind].wonder then
+                    trees.reach(p, "builder", "wonder", 1)
+                end
+            end
             write(t, function(key, text)
                 saves.set_data(p, key_of(t.slot, key), text)
             end)

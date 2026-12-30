@@ -674,6 +674,10 @@ local LISTS = {
                 host.close(p)
                 health.kill(p)
             end },
+            { name = "Next achievement", run = function()
+                local name = trees.finish_next(p)
+                note(p, if name then "Done: " .. name else "This tree has none left.")
+            end },
         }
     end,
     bag = function(p)
