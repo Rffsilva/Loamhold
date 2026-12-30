@@ -1,0 +1,29 @@
+format = 1
+model = "79149047f3e268d091b2414118ab70e2"
+size = [
+    14,
+    15,
+    16,
+]
+solid = 2034
+description = "Loamhold's own tea"
+source = "built from 12 shape(s)"
+created = "2026-12-30T15:07:37Z"
+materials = [
+    [
+    262,
+    1950,
+],
+    [
+    264,
+    40,
+],
+    [
+    294,
+    32,
+],
+    [
+    263,
+    12,
+],
+]
