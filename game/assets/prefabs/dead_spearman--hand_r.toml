@@ -1,0 +1,26 @@
+format = 1
+model = "38ee46ae367d0d29fbe2c4d3bc69858c"
+size = [
+    28,
+    3,
+    2,
+]
+solid = 8
+description = "part of the figure dead_spearman"
+source = "sources/lands"
+created = "2026-12-30T16:58:23Z"
+materials = [
+    [
+    1532,
+    8,
+],
+]
+
+[fine]
+model = "916fb877d84f5e684c7ab0aca4fcb20b"
+size = [
+    112,
+    12,
+    8,
+]
+detail = 4

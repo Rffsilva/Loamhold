@@ -1,0 +1,8 @@
+model i_silver "a lump of silver"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color a #d3dae0
+color b #9aa6b2
+ball at=0,0.2,0 size=0.5,0.36,0.42 color=a
+ball at=0.16,0.16,0.12 size=0.3,0.26,0.28 color=b
+ball at=-0.18,0.14,0.08 size=0.28,0.24,0.26 color=a
+ball at=0.02,0.36,-0.04 size=0.26,0.2,0.24 color=a

@@ -47,6 +47,13 @@ NEW = {
     "barrow_earth": dict(color="#7d6248", variation=0.18, surface=T("concrete", 2.0)),
     "hemp_rope": dict(color="#c2a26a", variation=0.16),
     "vervain_bloom": dict(color="#a384ea", variation=0.14),
+    # the mountains: the Inca (their gold is "sun_gold", their cloth the qompi)
+    "inca_stone": dict(color="#9b9484", roughness=0.9, variation=0.1, surface=T("stone_blocks", 1.0)),
+    "inca_dark": dict(color="#6f6a60", roughness=0.92, variation=0.12, surface=T("concrete", 2.0)),
+    "sun_gold": dict(color="#f0b93a", roughness=0.3, emission=0.12, variation=0.06),
+    "qompi_red": dict(color="#b5282c", variation=0.08),
+    "qompi_gold": dict(color="#e8a92c", variation=0.08),
+    "silver": dict(color="#d3dae0", roughness=0.25, variation=0.08),
 }
 FIRST, LAST = 2300, 2599
 

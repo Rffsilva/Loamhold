@@ -1,0 +1,26 @@
+format = 1
+model = "bd7bc292fc91b63e4e50726e6e5ac694"
+size = [
+    4,
+    8,
+    4,
+]
+solid = 80
+description = "part of the figure dead_sunpriest"
+source = "sources/lands"
+created = "2026-12-30T16:58:25Z"
+materials = [
+    [
+    2488,
+    80,
+],
+]
+
+[fine]
+model = "c65d588dd814184ff80dd045eb88c1ba"
+size = [
+    16,
+    32,
+    16,
+]
+detail = 4

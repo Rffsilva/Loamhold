@@ -53,6 +53,20 @@ M.LANDS = {
         { share = 0.12, sites = { "k_oak" } },
         { share = 0.12, band = { "celt", 5, 0, 0 } }, -- nothing to see there. That is the point.
     },
+    mountains = {
+        ground = "grass", bumps = 7, tries = 7,
+        { share = 0.09, sites = { "i_terraces" }, name = "Terraces", band = { "inca", 4, 12, 0 } },
+        { share = 0.08, sites = { "i_tambo" }, name = "Messengers' house", chest = { 5, 0, 11 }, loot = "tambo", band = { "inca", 4, 11, 4 } },
+        { share = 0.1, sites = { "i_camp" }, name = "Camp of the sun", chest = { 12, 0, 20 }, loot = "sun", band = { "inca", 8, 11, 6 }, guard = true },
+        { share = 0.09, sites = { "i_watch" }, name = "Watchtowers", band = { "inca", 5, 13, 6 }, guard = true },
+        { share = 0.06, sites = { "i_hitching" }, name = "Post of the sun", chest = { 5, 2, 2 }, loot = "gift" },
+        { share = 0.06, sites = { "i_kings" }, name = "Kings of old" },
+        { share = 0.06, sites = { "i_fall" }, name = "Waterfall" },
+        { share = 0.06, sites = { "i_mine" }, name = "Old mine" },
+        { share = 0.05, sites = { "i_huaca" }, name = "Holy stone" },
+        { share = 0.08, sites = { "i_cairn" } },
+        { share = 0.1, band = { "inca", 4, 0, 0 } }, -- up on some rock
+    },
 }
 
 -- What a chest may hold: { item, at least, at most, how often }.
@@ -60,6 +74,8 @@ M.LOOT = {
     house = { { "bread", 1, 3, 1 }, { "gold", 2, 6, 1 }, { "olives", 2, 5, 0.6 }, { "olive_oil", 1, 2, 0.4 }, { "flax", 2, 5, 0.6 }, { "ingot", 1, 3, 0.5 }, { "tonic", 1, 1, 0.35 }, { "lantern", 1, 2, 0.4 } },
     hut = { { "bread", 1, 3, 1 }, { "rope", 2, 5, 1 }, { "vervain", 1, 3, 0.7 }, { "vervain_seeds", 1, 3, 0.6 }, { "gold", 1, 4, 0.8 }, { "hide", 2, 4, 0.6 }, { "healing_draught", 1, 1, 0.35 } },
     clans = { { "arrow", 8, 16, 1 }, { "rope", 4, 8, 1 }, { "amber", 3, 6, 0.9 }, { "healing_draught", 1, 2, 0.6 }, { "gold", 3, 7, 1 }, { "ingot", 1, 4, 0.7 }, { "starstone", 1, 1, 0.3 } },
+    tambo = { { "nuts", 4, 10, 1 }, { "bread", 1, 3, 0.6 }, { "qompi", 1, 3, 0.8 }, { "rope", 1, 3, 0.6 }, { "gold", 1, 4, 0.8 }, { "tonic", 1, 1, 0.35 } },
+    sun = { { "arrow", 8, 16, 1 }, { "qompi", 3, 6, 1 }, { "silver", 2, 5, 0.9 }, { "nuts", 4, 8, 0.8 }, { "gold", 3, 7, 1 }, { "copper", 2, 6, 0.7 }, { "starstone", 1, 1, 0.3 } },
     gift = { { "gold", 3, 7, 1 }, { "tonic", 1, 2, 0.7 }, { "glowshard", 1, 3, 0.6 } },
     camp = { { "arrow", 8, 16, 1 }, { "ingot", 2, 5, 1 }, { "gold", 4, 9, 1 }, { "bread", 2, 4, 0.8 }, { "tonic", 1, 2, 0.6 }, { "starstone", 1, 1, 0.3 } },
 }

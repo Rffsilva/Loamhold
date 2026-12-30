@@ -33,6 +33,7 @@ M.ORDER = {
     "marble", "marble_statue", "concrete", "olives", "olive_sapling", "olive_oil", "oil_lamp",
     "gold_bar",
     "rope", "vervain", "vervain_seeds", "healing_draught",
+    "silver", "qompi", "nuts",
 }
 
 local I = {}
@@ -97,6 +98,9 @@ item("oil_lamp", "Oil lamp", "Shines twice as far as a lantern, in the hand too.
 item("rope", "Rope", "Hemp, twisted by the clans of the forest. Cut it from their tents and nets")
 item("vervain", "Vervain", "The druids' herb. It heals: brew it with berries")
 item("vervain_seeds", "Vervain seeds", "Plant them on tilled soil. Two or three herbs from each")
+item("silver", "Silver", "From the veins of the mountains. Whatever comes from the void fears it.\nTakes a stone pick")
+item("qompi", "Qompi", "The finest cloth there is, light as air. Cut it from the tents of the\nmountains, or from the bales beside them")
+item("nuts", "Nuts", "Food for a long way: they never go bad, and you don't get hungry\nfor 3 minutes. Hold right click to eat, or plant them on tilled soil", { food = 14, keeps = 180 })
 item("healing_draught", "Healing draught", "Vervain and berries. Hold right click to drink: heals you", { heals = 60, food = 0, max = 16 })
 item("thatch", "Thatch", "Roofs of the plains")
 item("amber_lamp", "Amber lamp", "A block of still light that never burns down. Keeps creatures of\nthe night away, and makes a town as fair as six blocks of marble")
@@ -344,6 +348,11 @@ M.BLOCKS = {
     { "wild_vervain", model = "b_wild_vervain", hard = 0.15, drop = "vervain", also = "vervain_seeds", xp = 3 },
     { "vervain1", model = "b_vervain1", hard = 0.05 }, { "vervain2", model = "b_vervain2", hard = 0.05 },
     { "vervain3", model = "b_vervain3", hard = 0.05 }, { "vervain4", model = "b_vervain4", hard = 0.05 },
+    { "silver_ore", model = "b_silver_ore", hard = 3, tool = "pick", tier = 2, drop = "silver", xp = 6 },
+    { "qompi", model = "i_qompi", hard = 0.3 },
+    { "wild_nuts", model = "b_wild_nuts", hard = 0.15, drop = "nuts", also = "nuts", xp = 3 },
+    { "nuts1", model = "b_nuts1", hard = 0.05 }, { "nuts2", model = "b_nuts2", hard = 0.05 },
+    { "nuts3", model = "b_nuts3", hard = 0.05 }, { "nuts4", model = "b_nuts4", hard = 0.05 },
 }
 M.B = {}
 for i, b in M.BLOCKS do
@@ -358,6 +367,7 @@ M.CROPS = {
     seeds = { name = "crop", gives = "wheat", least = 1, most = 2 },
     tea_seeds = { name = "tea", gives = "tea_leaves", least = 2, most = 3, stays = 2 },
     vervain_seeds = { name = "vervain", gives = "vervain", least = 2, most = 3 },
+    nuts = { name = "nuts", gives = "nuts", least = 2, most = 4 },
 }
 M.CROP = {} -- block -> { seed, stage, ripe, of }
 for seed, c in M.CROPS do
@@ -387,7 +397,7 @@ M.GROUND = {
 
 -- What the lands' own places are built of (sources/lands).
 for block, list in {
-    stone = { "travertine", "tufa", "tufa_dark", "basalt", "menhir", "menhir_dark", "spiral_glow" }, dirt = { "barrow_earth" }, log = { "bone_wood", "bone_wood_dark" }, rope = { "hemp_rope" }, marble = { "marble" }, concrete = { "roman_concrete" }, stone_brick = { "stucco", "roman_red", "roman_ochre", "bronze" }, brick = { "terracotta" },
+    stone = { "travertine", "tufa", "tufa_dark", "basalt", "menhir", "menhir_dark", "spiral_glow", "inca_stone", "inca_dark" }, silver_ore = { "silver" }, qompi = { "qompi_red", "qompi_gold" }, dirt = { "barrow_earth" }, log = { "bone_wood", "bone_wood_dark" }, rope = { "hemp_rope" }, marble = { "marble" }, concrete = { "roman_concrete" }, stone_brick = { "stucco", "roman_red", "roman_ochre", "bronze", "sun_gold" }, brick = { "terracotta" },
     leaves = { "cypress", "olive_leaf", "oak_moss" }, wool = { "cloth_red", "woad", "su_leather" },
 } do
     for _, material in list do

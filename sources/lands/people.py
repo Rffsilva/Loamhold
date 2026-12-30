@@ -1,5 +1,6 @@
 """The dead of the lands. Run: python3 sources/lands/people.py [names]"""
 import sys
+import numpy as np
 from figure import ball, body, box, clips, near, pair, rig, still
 
 
@@ -180,12 +181,96 @@ CELT = dict(skin=near("#93a08c"), plaid=near("#4a5a34"), plaid_line=near("#8a3a2
             leaf=near("#5f8a3a"), leaf_dark=near("#35582c"), moss=near("#7d8a3e"), robe=near("#d9d4c2"), robe_dark=near("#8d8468"), bone=near("#e4dcc4"), glow=near("#8ff0b8", True), gore=near("#6d2424"),
             willow=near("#a5814c"), willow_dark=near("#70522e"), fire=near("#ff9a30", True))
 
+# ---------------------------------------------------------------- the mountains: the Inca
+# the arm goes far back, and whips over
+HURL = still("hurl", 1.1, [
+    (0.0, {"chest": (0, 0, 0), "arm_r": (0, 0, 10), "elbow_r": (0, 0, 30)}, {"hips": (0, 0, 0)}),
+    (0.5, {"spine": (0, 0, 10), "chest": (0, -34, 12), "arm_r": (-20, 0, 168), "elbow_r": (0, 0, 70), "arm_l": (0, 0, 70), "leg_r": (0, 0, -20), "knee_r": (0, 0, -18), "leg_l": (0, 0, 22)}, {"hips": (0, -0.03, 0)}),
+    (0.62, {"spine": (0, 0, -16), "chest": (0, 26, -14), "arm_r": (0, 0, 74), "elbow_r": (0, 0, 8), "arm_l": (0, 0, -20), "leg_r": (0, 0, -24), "leg_l": (0, 0, 28), "knee_l": (0, 0, -20)}, {"hips": (0.06, -0.05, 0)}),
+    (1.1, {"chest": (0, 0, 0), "arm_r": (0, 0, 10), "elbow_r": (0, 0, 30)}, {"hips": (0, 0, 0)}),
+], loop=False)
+# a sling round and round over the head, let go at 0.95
+WHIRL = still("whirl", 1.3, [
+    (0.0, {"arm_r": (0, 0, 60), "elbow_r": (0, 0, 40)}, {"hips": (0, 0, 0)}),
+    (0.2, {"arm_r": (20, 0, 165), "elbow_r": (0, 0, 20), "arm_l": (0, 0, 50)}, {"hips": (0, 0, 0)}),
+    (0.38, {"arm_r": (-24, 0, 150), "elbow_r": (0, 0, 44), "arm_l": (0, 0, 60)}, {"hips": (0, -0.01, 0)}),
+    (0.56, {"arm_r": (22, 0, 166), "elbow_r": (0, 0, 18), "arm_l": (0, 0, 66)}, {"hips": (0, 0, 0)}),
+    (0.74, {"arm_r": (-26, 0, 150), "elbow_r": (0, 0, 46), "arm_l": (0, 0, 72), "chest": (0, -20, 6)}, {"hips": (0, -0.01, 0)}),
+    (0.95, {"arm_r": (0, 0, 80), "elbow_r": (0, 0, 6), "arm_l": (0, 0, -10), "chest": (0, 22, -14)}, {"hips": (0.04, -0.03, 0)}),
+    (1.3, {"arm_r": (0, 0, 10), "elbow_r": (0, 0, 30)}, {"hips": (0, 0, 0)}),
+], loop=False)
+
+
+def inca(crown="band"):
+    """A tunic of small squares to the knee, a band round the head, gold in the ears."""
+    s = body("skin", "red", "red", "dark", "sandal", hair="hair", sleeve="red", eyes="glow")
+    s += [box("hips", (0, -0.12, 0), (0.29, 0.26, 0.45), "red"), box("hips", (0, -0.235, 0), (0.3, 0.05, 0.46), "gold")]
+    for part, y0, rows, w, x in (("chest", 0.02, 3, 0.45, 0.137), ("hips", -0.17, 2, 0.45, 0.147)):
+        for j in range(rows):  # tocapu: small squares
+            for k in range(5):
+                c = ("gold", "white", "black", "gold", "blue")[(k * 2 + j * 3) % 5]
+                if (k + j) % 2 == 0:
+                    s += [box(part, (q * x, y0 + j * 0.085, -0.17 + k * 0.085), (0.012, 0.07, 0.07), c) for q in (-1, 1)]
+    s += [box("spine", (0, 0.1, 0), (0.262, 0.07, 0.43), "gold"), box("spine", (0, 0.1, 0), (0.268, 0.025, 0.436), "black")]
+    s += pair(box("arm_r", (0, -0.2, 0), (0.155, 0.05, 0.145), "gold")) + pair(box("elbow_r", (0, -0.17, 0), (0.142, 0.05, 0.137), "metal")) + pair(box("knee_r", (0, -0.03, 0), (0.18, 0.05, 0.18), "white"))
+    s += pair(ball("head", (0, 0.09, 0.18), (0.11, 0.11, 0.05), "metal"))
+    s += [box("head", (0, 0.26, 0), (0.335, 0.055, 0.335), "red"), box("head", (0, 0.285, 0), (0.33, 0.02, 0.33), "gold")]
+    if crown == "helmet":
+        s += [box("head", (0, 0.33, 0), (0.35, 0.1, 0.35), "wood"), box("head", (0, 0.4, 0), (0.27, 0.06, 0.27), "wood"), box("head", (0.17, 0.33, 0), (0.03, 0.07, 0.12), "metal"), box("head", (-0.02, 0.47, 0), (0.28, 0.12, 0.05), "red")]
+    elif crown == "feather":
+        s += [box("head", (0.13, 0.4, 0.05), (0.03, 0.26, 0.05), "white", -8), box("head", (0.13, 0.36, -0.03), (0.03, 0.18, 0.05), "red", -8)]
+    elif crown == "sun":  # a wreath of rays behind the head
+        s += [ball("head", (-0.18, 0.24, 0), (0.05, 0.6, 0.6), "metal"), ball("head", (-0.15, 0.24, 0), (0.04, 0.46, 0.46), "gold")]
+        for k in range(12):
+            a = k * np.pi / 6
+            s += [box("head", (-0.18, 0.24 + 0.36 * np.cos(a), 0.36 * np.sin(a)), (0.03, 0.12, 0.05) if abs(np.cos(a)) > 0.6 else (0.03, 0.05, 0.12), "metal")]
+        s += [box("head", (0.17, 0.33, 0), (0.03, 0.12, 0.1), "metal"), box("head", (0.17, 0.2, 0), (0.02, 0.07, 0.3), "red")]
+        s += [ball("chest", (0.16, 0.13, 0), (0.05, 0.26, 0.26), "metal"), box("chest", (-0.17, -0.05, 0), (0.05, 0.62, 0.5), "gold"), box("chest", (-0.19, -0.33, 0), (0.05, 0.12, 0.52), "red")]
+    return s
+
+
+def sling():
+    return [box("hand_r", (0.1, -0.09, 0), (0.05, 0.04, 0.04), "white"), box("hand_r", (0.02, -0.28, 0.02), (0.022, 0.36, 0.022), "rope"), box("hand_r", (-0.03, -0.28, -0.02), (0.022, 0.36, 0.022), "rope"), box("hand_r", (0, -0.47, 0), (0.1, 0.04, 0.09), "dark"), ball("hand_r", (0, -0.43, 0), (0.08, 0.08, 0.08), "stone"),
+            box("hips", (0.03, -0.05, 0.24), (0.17, 0.2, 0.08), "dark"), box("hips", (0.03, 0.05, 0.24), (0.18, 0.03, 0.09), "gold")]
+
+
+def spears():
+    s = [box("hand_r", (0.05, -0.06, 0), (1.5, 0.035, 0.035), "wood"), box("hand_r", (0.86, -0.06, 0), (0.18, 0.02, 0.07), "metal"), box("hand_r", (0.72, -0.06, 0), (0.06, 0.06, 0.06), "red")]
+    for k, z in enumerate((-0.12, 0, 0.12)):  # more on the back
+        s += [box("chest", (-0.19, 0.12, z), (0.035, 1.0, 0.035), "wood", 8 - k * 8), box("chest", (-0.19 - 0.07 * (1 - k), 0.66, z), (0.03, 0.14, 0.06), "metal", 8 - k * 8)]
+    return s
+
+
+def starclub():
+    """A stick with a star of bronze at its end, and a square shield of quilted cloth."""
+    s = [box("hand_r", (0.3, -0.06, 0), (0.75, 0.045, 0.045), "wood")]
+    s += [box("hand_r", (0.65, -0.06, 0), (0.09, 0.26, 0.07), "bronze"), box("hand_r", (0.65, -0.06, 0), (0.09, 0.07, 0.26), "bronze"), box("hand_r", (0.65, -0.06, 0), (0.11, 0.15, 0.15), "bronze")]
+    s += [box("elbow_l", (0.09, -0.1, -0.05), (0.05, 0.42, 0.42), "gold"), box("elbow_l", (0.12, -0.1, -0.05), (0.03, 0.34, 0.34), "red"), box("elbow_l", (0.14, -0.1, -0.05), (0.02, 0.18, 0.18), "white"), box("elbow_l", (0.15, -0.1, -0.05), (0.02, 0.09, 0.09), "black")]
+    return s
+
+
+def sunstaff():
+    s = [box("hand_r", (0, 0.2, 0), (0.05, 1.7, 0.05), "metal"), ball("hand_r", (0, 1.16, 0), (0.08, 0.34, 0.34), "metal"), ball("hand_r", (0.03, 1.16, 0), (0.07, 0.17, 0.17), "fire")]
+    for k in range(8):
+        a = k * np.pi / 4
+        s += [box("hand_r", (0, 1.16 + 0.21 * np.cos(a), 0.21 * np.sin(a)), (0.04, 0.08, 0.05), "metal")]
+    return s
+
+
+INCA = dict(skin=near("#8f8468"), red="qompi_red", gold="qompi_gold", white=near("#e8e0c8"), black=near("#26221f"), blue="woad", dark=near("#5a3c26"), sandal=near("#8a6a40"), hair=near("#1f1a18"), metal="sun_gold", bronze=near("#b5803a"),
+            wood=near("#6a4a2c"), rope="hemp_rope", stone=near("#8a8a86"), glow=near("#ffcf5a", True), fire=near("#ffb030", True), gore=near("#6d2424"), bone=near("#ddd3b4"))
+
 FIGURES = {
     "dead_clansman": lambda n: rig(n, "a dead warrior of the forest, painted blue, leaves on his back", celt() + axe(), CELT, usual(kneel=KNEEL)),
     "dead_hunter": lambda n: rig(n, "a dead hunter of the forest under a hood of leaves", celt(hood=True), CELT, usual(kneel=KNEEL)),
     "dead_druid": lambda n: rig(n, "a dead druid behind a stag's skull", robed(), CELT, usual(kneel=KNEEL, pray=PRAY)),
     "dead_archdruid": lambda n: rig(n, "the first of the druids: gold, leaves, antlers as wide as his arms", robed(True), CELT, usual(kneel=KNEEL, pray=PRAY)),
     "dead_wicker": lambda n: rig(n, "a man of woven willow with fire inside", wicker(), CELT, usual()),
+    "dead_slinger": lambda n: rig(n, "a dead slinger of the mountains in a tunic of small squares", inca("feather") + sling(), INCA, usual(whirl=WHIRL)),
+    "dead_spearman": lambda n: rig(n, "a dead spear thrower of the mountains, more spears on the back", inca() + spears(), INCA, usual(hurl=HURL)),
+    "dead_clubman": lambda n: rig(n, "a dead warrior of the mountains with a star of bronze on a stick", inca("helmet") + starclub(), INCA, usual(guard=GUARD)),
+    "dead_sunpriest": lambda n: rig(n, "a dead priest of the sun with a sun on a staff", inca("feather") + sunstaff(), INCA, usual(pray=PRAY)),
+    "dead_sapa": lambda n: rig(n, "the lord of the mountains, the sun behind his head", inca("sun") + sunstaff(), INCA, usual(pray=PRAY, hurl=HURL)),
     "boss_harrow": lambda n: rig(n, "Harrow, the last legate of the plains: gold plates, a red cloak, the eagle on his back", legate(), ROME, of_harrow()),
     "dead_legionary": lambda n: rig(n, "a dead soldier of the plains behind his great shield", roman() + sword(), ROME, usual(guard=GUARD)),
     "dead_archer": lambda n: rig(n, "a dead archer of the plains", archer(), ROME, usual()),

@@ -1,0 +1,49 @@
+format = 1
+model = "a063fee7313b9eb0606811502bb37667"
+size = [
+    176,
+    141,
+    176,
+]
+solid = 1975535
+description = "a site of the mountains, made in sources/lands/inca.py"
+source = "sources/lands"
+created = "2026-12-30T16:55:25Z"
+materials = [
+    [
+    2,
+    1340175,
+],
+    [
+    3,
+    499371,
+],
+    [
+    6,
+    15059,
+],
+    [
+    260,
+    5918,
+],
+    [
+    2327,
+    45902,
+],
+    [
+    2335,
+    297,
+],
+    [
+    2465,
+    74,
+],
+    [
+    2486,
+    68269,
+],
+    [
+    2490,
+    470,
+],
+]

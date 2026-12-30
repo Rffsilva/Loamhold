@@ -1,0 +1,38 @@
+format = 1
+model = "904c65a7ee58a0fc814aed6eea7af7c2"
+size = [
+    7,
+    14,
+    14,
+]
+solid = 200
+description = "part of the figure dead_sapa"
+source = "sources/lands"
+created = "2026-12-30T16:58:25Z"
+materials = [
+    [
+    1532,
+    110,
+],
+    [
+    2487,
+    34,
+],
+    [
+    2488,
+    36,
+],
+    [
+    2489,
+    20,
+],
+]
+
+[fine]
+model = "8d4db8ff7ce0aeb68ac696d39afd893b"
+size = [
+    28,
+    56,
+    56,
+]
+detail = 4

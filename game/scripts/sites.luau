@@ -2,6 +2,20 @@
 -- name = { size along x, along z, tall, deep (metres of it below the ground), { model, middle x, bottom y, middle z }, ... }
 -- world: none
 return {
+    i_cairn = { 4, 4, tall = 7, deep = 3, { "i_cairn-1", 2, 0, 2 } },
+    i_camp = { 24, 24, tall = 8, deep = 3, { "i_camp-1", 8, 0, 8 }, { "i_camp-2", 8, 0, 20 }, { "i_camp-3", 20, 0, 8 }, { "i_camp-4", 20, 0, 20 } },
+    i_fall = { 13, 12, tall = 11, deep = 3, { "i_fall-1", 6.5, 0, 6 } },
+    i_fall_open = { 13, 12, tall = 11, deep = 3, { "i_fall_open-1", 6.5, 0, 6 } },
+    i_gate = { 34, 34, tall = 10, deep = 3, { "i_gate-1", 8, 0, 8 }, { "i_gate-2", 8, 0, 24 }, { "i_gate-3", 8, 0, 33 }, { "i_gate-4", 24, 0, 8 }, { "i_gate-5", 24, 0, 24 }, { "i_gate-6", 24, 0, 33 }, { "i_gate-7", 33, 0, 8 }, { "i_gate-8", 33, 0, 24 }, { "i_gate-9", 33, 0, 33 } },
+    i_hitching = { 11, 11, tall = 8, deep = 3, { "i_hitching-1", 5.5, 0, 5.5 } },
+    i_huaca = { 8, 8, tall = 5, deep = 3, { "i_huaca-1", 4, 0, 4 } },
+    i_huaca_open = { 8, 8, tall = 5, deep = 3, { "i_huaca_open-1", 4, 0, 4 } },
+    i_kings = { 6, 11, tall = 7, deep = 3, { "i_kings-1", 3, 0, 5.5 } },
+    i_mine = { 11, 11, tall = 9, deep = 3, { "i_mine-1", 5.5, 0, 5.5 } },
+    i_mine_open = { 11, 11, tall = 9, deep = 3, { "i_mine_open-1", 5.5, 0, 5.5 } },
+    i_tambo = { 22, 16, tall = 10, deep = 3, { "i_tambo-1", 8, 0, 8 }, { "i_tambo-2", 19, 0, 8 } },
+    i_terraces = { 24, 17, tall = 10, deep = 3, { "i_terraces-1", 8, 0, 8 }, { "i_terraces-2", 8, 0, 16.5 }, { "i_terraces-3", 20, 0, 8 }, { "i_terraces-4", 20, 0, 16.5 } },
+    i_watch = { 26, 13, tall = 10, deep = 3, { "i_watch-1", 8, 0, 6.5 }, { "i_watch-2", 21, 0, 6.5 } },
     k_camp = { 22, 22, tall = 8, deep = 3, { "k_camp-1", 8, 0, 8 }, { "k_camp-2", 8, 0, 19 }, { "k_camp-3", 19, 0, 8 }, { "k_camp-4", 19, 0, 19 } },
     k_dolmen = { 9, 8, tall = 7, deep = 3, { "k_dolmen-1", 4.5, 0, 4 } },
     k_grove = { 34, 34, tall = 29, deep = 3, { "k_grove-1", 8, 0, 8 }, { "k_grove-2", 8, 16.5, 8 }, { "k_grove-3", 8, 0, 24 }, { "k_grove-4", 8, 16, 24 }, { "k_grove-5", 8, 0, 33 }, { "k_grove-6", 24, 0, 8 }, { "k_grove-7", 24, 16, 8 }, { "k_grove-8", 24, 0, 24 }, { "k_grove-9", 24, 16, 24 }, { "k_grove-10", 24, 0, 33 }, { "k_grove-11", 33, 0, 8 }, { "k_grove-12", 33, 0, 24 } },
