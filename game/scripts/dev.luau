@@ -791,7 +791,7 @@ local LISTS = {
                     note(p, "You have no town yet: place a Town center first.")
                     return
                 end
-                note(p, raid.raid(t, 8) .. " raiders are on their way to the town.")
+                note(p, raid.raid(t) .. " raiders are on their way to the town.")
             end },
             { name = "Next age of the town", run = function(p)
                 local t = town.of(p)
@@ -855,7 +855,7 @@ local LISTS = {
                 note(p, of(p).many .. " x " .. big(kind) .. " in front of you.")
             end })
         end
-        for _, kind in { "void_thief", "void_fighter", "void_shooter", "void_breaker" } do
+        for _, kind in { "void_thief", "void_fighter", "void_shooter", "void_breaker", "void_climber", "void_colossus", "void_hurler" } do
             table.insert(list, { name = "Raider, " .. string.sub(kind, 6), run = function(p)
                 local t = town.of(p)
                 for _, at in in_front(p, of(p).many) do

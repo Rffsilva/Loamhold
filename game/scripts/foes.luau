@@ -190,7 +190,7 @@ end)
 
 ---------------------------------------------------------------- struck, and beaten
 
-local FALLS = { rattler = true, gloomling = true, warden = true, void_thief = true, void_fighter = true, void_shooter = true, void_breaker = true, void_fallen = true }
+local FALLS = { rattler = true, gloomling = true, warden = true, void_thief = true, void_fighter = true, void_shooter = true, void_breaker = true, void_fallen = true, void_climber = true, void_colossus = true, void_hurler = true }
 local lying = 0
 
 kit.on("damage", function(id, _, by, left)

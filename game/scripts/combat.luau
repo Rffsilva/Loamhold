@@ -11,7 +11,7 @@ local C = {}
 
 local FOES = { gloomling = true, rattler = true, puffcap = true, warden = true, dummy = true }
 C.FOES = FOES
-C.FIXED = { nest = true, void_gate = true } -- foes that stand in one place whatever strikes them
+C.FIXED = { nest = true, void_gate = true, void_ladder = true, void_hurler = true } -- foes that stand in one place whatever strikes them
 
 local function at(e, up)
     return { x = e.pos.x, y = e.pos.y + (up or 1), z = e.pos.z }

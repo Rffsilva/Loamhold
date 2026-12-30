@@ -32,9 +32,12 @@ local SHADES = { villager = "villager", militia = "villager", slinger = "village
 M.KINDS = {
     void_thief = { name = "Void thief", rig = "void_thief", hp = 22, damage = 3, speed = 4.3, laden = 3.3, reach = 1.5, long = 0.85, lands = 0.46, every = 1.6 },
     void_fighter = { name = "Void fighter", rig = "void_fighter", hp = 48, damage = 8, speed = 3.5, reach = 2.1, long = 1.25, lands = 0.68, every = 2 },
-    -- these two come only to towns, led by raid.luau
+    -- these come only to towns, led by raid.luau. breaks: times this against walls, gates and towers
     void_shooter = { name = "Void shooter", rig = "void_shooter", hp = 34, damage = 9, speed = 3.4, reach = 15, long = foes.SHOT, lands = foes.DRAW, every = 3 },
-    void_breaker = { name = "Void breaker", rig = "void_breaker", hp = 170, damage = 22, speed = 2.1, reach = 2.7, long = 1.9, lands = 1.08, every = 2.8 },
+    void_breaker = { name = "Void breaker", rig = "void_breaker", hp = 170, damage = 22, speed = 2.1, reach = 2.7, long = 1.9, lands = 1.08, every = 2.8, breaks = 1.6 },
+    void_climber = { name = "Void climber", rig = "void_fighter", hp = 44, damage = 7, speed = 3.3, reach = 2.1, long = 1.25, lands = 0.68, every = 2 },
+    void_colossus = { name = "Void colossus", rig = "void_breaker", scale = 1.6, hp = 420, damage = 34, speed = 1.9, reach = 3.7, long = 1.9, lands = 1.08, every = 3, breaks = 2 },
+    void_hurler = { name = "Void siege engine", rig = "void_hurler", hp = 240, damage = 60, speed = 1.5, reach = 36, long = 3.2, lands = 1.28, every = 7, size = { x = 2, y = 2.6, z = 2 } },
     -- one of a town who fell with a gate open (M.fall); its body is that of who it was
     void_fallen = { name = "Risen villager", rig = "shade_villager", hp = 40, damage = 7, speed = 2.7, reach = 2, long = 1.2, lands = 0.68, every = 2.1 },
 }
@@ -42,6 +45,7 @@ for kind in M.KINDS do
     combat.FOES[kind] = true
 end
 combat.FOES.void_gate = true
+combat.FOES.void_ladder = true -- (what raiders lean on a wall, raid.luau)
 
 -- playing(p); fell(id, by): a creature or a gate was beaten; loose(pos, r): things that lie
 -- about, { id, pos }; pick(id): takes one up, its stack; ripe(pos, r): ripe crops, { key, pos };
@@ -123,7 +127,7 @@ function M.body(kind, pos, yaw, o)
     for key, v in o.props or {} do
         props[key] = v
     end
-    local id = game.spawn({ kind = kind, name = k.name, pos = pos, yaw = yaw, rig = o.rig or k.rig, props = props })
+    local id = game.spawn({ kind = kind, name = k.name, pos = pos, yaw = yaw, rig = o.rig or k.rig, scale = k.scale, size = k.size, props = props })
     if id then
         game.set_movement({ walk = k.speed, run = k.speed, jump = 1.235 }, id)
         if kind == "void_shooter" then
