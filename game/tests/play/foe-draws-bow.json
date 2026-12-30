@@ -21,6 +21,21 @@
       "ticks": 56
     },
     {
+      "ticks": 6,
+      "inputs": [
+        {
+          "bot": "ana",
+          "cheat": {
+            "teleport": [
+              35.8,
+              7.1,
+              26.5
+            ]
+          }
+        }
+      ]
+    },
+    {
       "ticks": 2,
       "inputs": [
         {
