@@ -1,0 +1,53 @@
+format = 1
+model = "bf84a701910916b8351c3a2d792474b2"
+size = [
+    144,
+    126,
+    176,
+]
+solid = 1316355
+description = "A shrine as there are many, but somebody lit the incense, and behind it a slab was pushed aside"
+source = "sources/lands"
+created = "2026-12-30T16:13:31Z"
+materials = [
+    [
+    271,
+    2,
+],
+    [
+    1989,
+    17344,
+],
+    [
+    2002,
+    138737,
+],
+    [
+    2009,
+    1444,
+],
+    [
+    2328,
+    218,
+],
+    [
+    3929,
+    84016,
+],
+    [
+    3930,
+    906266,
+],
+    [
+    3933,
+    19858,
+],
+    [
+    3934,
+    148164,
+],
+    [
+    3935,
+    306,
+],
+]

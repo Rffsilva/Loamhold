@@ -1,0 +1,29 @@
+format = 1
+model = "bd1ab3a7dac0b8ff6f0fff5244ac638f"
+size = [
+    16,
+    80,
+    16,
+]
+solid = 8392
+description = "of the fire caves: pillar"
+source = "sources/lands"
+created = "2026-12-30T16:13:32Z"
+materials = [
+    [
+    271,
+    4,
+],
+    [
+    2002,
+    1176,
+],
+    [
+    2009,
+    1902,
+],
+    [
+    3933,
+    5310,
+],
+]

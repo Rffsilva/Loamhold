@@ -18,6 +18,8 @@ local land = require("land")
 local city = require("city")
 local bosses = require("bosses")
 local flames = require("flames")
+local dungeon = require("dungeon")
+local places = require("places")
 
 local M = {}
 local host = {} -- ground(x, z), free(x, z): nothing stands there, playing(p), heat(p): what is left of the harm, 0 to 1, note, give: set by main
@@ -138,7 +140,7 @@ game.every(0.4, function()
                 for dk = -ring, ring do
                     if math.max(math.abs(di), math.abs(dk)) == ring then
                         local key = (ci + di) .. "," .. (ck + dk)
-                        if not laid[key] then
+                        if not laid[key] and dungeon.settled("volcano", (ci + di + 0.5) * CELL, (ck + dk + 0.5) * CELL) then
                             laid[key] = true
                             if hash(ci + di, ck + dk, 1) < 0.55 and game.biome((ci + di + 0.5) * CELL, (ck + dk + 0.5) * CELL) == "volcano" then
                                 pool(ci + di, ck + dk)
@@ -305,6 +307,7 @@ local function lion(x, y, z, yaw, key)
     if id then
         table.insert(lions, { id = id, pos = pos, yaw = yaw, key = key, next = 0 })
     end
+    return id
 end
 
 local function look(l, lit)
@@ -602,7 +605,58 @@ function M.near_pagoda(x, z, r)
     return false
 end
 
+---------------------------------------------------------------- the ways into the fire caves
+
+local smokes = {} -- where incense burns
+
+dungeon.LIFE.gate = {
+    -- two lions on the far bank, one on each side of the end of the bridge
+    wake = function(p)
+        p.lions = {}
+        for _, x in { 8.5, 16.5 } do
+            local lx, lz = places.out(p, x, 14.5)
+            table.insert(p.lions, lion(lx, p.y, lz, 270, "won_bull"))
+        end
+    end,
+    sleep = function(p)
+        for i = #lions, 1, -1 do
+            if table.find(p.lions or {}, lions[i].id) then
+                if game.entity(lions[i].id) then
+                    game.remove(lions[i].id)
+                end
+                table.remove(lions, i)
+            end
+        end
+        p.lions = nil
+    end,
+}
+dungeon.LIFE.incense = {
+    wake = function(p)
+        local x, z = places.out(p, 4.5, 3.7)
+        p.smoke = { x = x, y = p.y + 2.1, z = z }
+        table.insert(smokes, p.smoke)
+    end,
+    sleep = function(p)
+        local i = table.find(smokes, p.smoke)
+        if i then
+            table.remove(smokes, i)
+        end
+    end,
+}
+
+game.every(0.9, function()
+    for _, s in smokes do
+        for _, q in kit.players() do
+            if kit.dist(q.pos, s) < 60 then
+                game.effect("incense", s)
+                break
+            end
+        end
+    end
+end)
+
 function M.clear()
+    table.clear(smokes)
     M.on, M.gated, M.guarded, M.king = false, false, false, nil
     table.clear(M.pagodas)
     table.clear(lions)
