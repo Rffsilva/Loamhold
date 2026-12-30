@@ -10,8 +10,8 @@ local MOST = 24 -- places that burn at once; the oldest goes out first
 local EVERY = 0.5
 local list = {} -- { x, y, z, r, ends, harm }
 
-M.cool = function(_p) -- who does not burn (main.luau)
-    return false
+M.heat = function(_p) -- what is left of the harm for them, 0 to 1 (main.luau)
+    return 1
 end
 
 -- harm: for each half second in it.
@@ -38,8 +38,8 @@ game.every(EVERY, function()
     end
     for _, q in kit.players() do
         for _, f in list do
-            if (q.pos.x - f.x) ^ 2 + (q.pos.z - f.z) ^ 2 < f.r * f.r and math.abs(q.pos.y - f.y) < 1.2 and not health.is_dead(q.id) and not M.cool(q.id) then
-                game.damage(q.id, f.harm)
+            if (q.pos.x - f.x) ^ 2 + (q.pos.z - f.z) ^ 2 < f.r * f.r and math.abs(q.pos.y - f.y) < 1.2 and not health.is_dead(q.id) and M.heat(q.id) > 0 then
+                game.damage(q.id, f.harm * M.heat(q.id))
                 break -- (standing in two fires is no worse than in one)
             end
         end

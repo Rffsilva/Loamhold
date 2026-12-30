@@ -1,0 +1,79 @@
+{
+  "description": "Out of breath from jumping, a step of one block is still climbed",
+  "world": "main",
+  "bots": [
+    "ana"
+  ],
+  "steps": [
+    {
+      "ticks": 30
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "t_play"
+        }
+      ]
+    },
+    {
+      "ticks": 206
+    },
+    {
+      "ticks": 230,
+      "inputs": [
+        {
+          "bot": "ana",
+          "jump": true
+        }
+      ]
+    },
+    {
+      "ticks": 8,
+      "inputs": [
+        {
+          "bot": "ana",
+          "cheat": {
+            "teleport": [
+              20.8,
+              14.1,
+              11.5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 40,
+      "inputs": [
+        {
+          "bot": "ana",
+          "move": [
+            1,
+            0
+          ],
+          "jump": true
+        }
+      ]
+    },
+    {
+      "ticks": 20,
+      "inputs": [
+        {
+          "bot": "ana"
+        }
+      ]
+    }
+  ],
+  "expect": [
+    {
+      "expect": "no_errors"
+    },
+    {
+      "expect": "above",
+      "bot": "ana",
+      "y": 13.9
+    }
+  ]
+}

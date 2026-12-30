@@ -1,5 +1,5 @@
 {
-  "description": "A raid comes out of a void gate beside the town",
+  "description": "A raid comes out of two void gates beside a village",
   "world": "main",
   "bots": [
     "ana"
@@ -125,7 +125,7 @@
     {
       "expect": "entity_count",
       "kind": "void_gate",
-      "count": 1
+      "count": 2
     }
   ]
 }

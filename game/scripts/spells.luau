@@ -13,6 +13,7 @@ local moves = require("moves")
 local aiming = require("aim")
 local flair = require("flair")
 local shaman = require("shaman")
+local stamina = require("stamina")
 
 local M = {}
 local S = {}
@@ -1051,6 +1052,9 @@ function M.cast(p, k, aim, eye)
     if pool < s.cost then
         return nil, "Not enough " .. string.lower(c.power.name) .. " for " .. s.name
     end
+    if s.tires and not stamina.ready(p) then
+        return nil, "Out of breath: rest a moment"
+    end
     local me = C.of(p)
     me.channel = nil
     local act = if c.new then shaman.SKILLS[k][shaman.element(p, k)].act else ACTS[c.id][k + 1]
@@ -1059,6 +1063,9 @@ function M.cast(p, k, aim, eye)
         return nil, why
     end
     b.pools[c.id] = math.max(0, (b.pools[c.id] or 0) - s.cost)
+    if s.tires then
+        stamina.spend(p, s.tires)
+    end
     cd = cd or (if c.new then shaman.cooldown(p, s.cd) else s.cd)
     cd *= 1 - C.armour(p, "sooner") -- (cloth armour)
     b.ready[key], b.full[key] = now + cd, cd

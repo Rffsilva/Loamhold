@@ -662,7 +662,10 @@ end
 -- Where raiders come from: an arrow on the land into the town, amber while they gather.
 local function draw_raid(v)
     local r = v.t.raid
-    local key = r and (r.side .. (if r.at then "a" else "b"))
+    local key = r and (r.from .. (if r.at then "a" else "b"))
+    for _, gr in r and r.group and r.group.gates or {} do
+        key ..= if gr.broken then "x" else "o"
+    end
     if key == v.raided then
         return
     end
@@ -672,18 +675,23 @@ local function draw_raid(v)
         return
     end
     local color = if r.at then "#FFC23D" else "#FF4A3A"
-    local a = r.side * math.pi / 4
-    local dx, dz = math.cos(a), math.sin(a)
-    local function at(out, side)
-        local x, z = v.home.x + dx * out - dz * side, v.home.z + dz * out + dx * side
-        return { x = x, y = math.max(v.home.y, nodes.ground(x, z) or 0) + 1, z = z }
+    for i, side_at in r.sides do
+        if r.group and r.group.gates[i].broken then
+            continue
+        end
+        local a = side_at * math.pi / 4
+        local dx, dz = math.cos(a), math.sin(a)
+        local function at(out, side)
+            local x, z = v.home.x + dx * out - dz * side, v.home.z + dz * out + dx * side
+            return { x = x, y = math.max(v.home.y, nodes.ground(x, z) or 0) + 1, z = z }
+        end
+        for _, side in { -1, 1 } do
+            draw(v.arrow, game.beam, at(34, side), at(17, side), { color = color, size = 9, seconds = 0, player = v.p })
+            draw(v.arrow, game.beam, at(17, side), at(17, side * 3.5), { color = color, size = 9, seconds = 0, player = v.p })
+            draw(v.arrow, game.beam, at(17, side * 3.5), at(12, 0), { color = color, size = 9, seconds = 0, player = v.p })
+        end
+        draw(v.arrow, game.beam, at(34, -1), at(34, 1), { color = color, size = 9, seconds = 0, player = v.p })
     end
-    for _, side in { -1, 1 } do
-        draw(v.arrow, game.beam, at(34, side), at(17, side), { color = color, size = 9, seconds = 0, player = v.p })
-        draw(v.arrow, game.beam, at(17, side), at(17, side * 3.5), { color = color, size = 9, seconds = 0, player = v.p })
-        draw(v.arrow, game.beam, at(17, side * 3.5), at(12, 0), { color = color, size = 9, seconds = 0, player = v.p })
-    end
-    draw(v.arrow, game.beam, at(34, -1), at(34, 1), { color = color, size = 9, seconds = 0, player = v.p })
 end
 
 local function choose(v, units, build)
@@ -1946,7 +1954,8 @@ KEY.idle = O.idle
 function O.look_raid(v)
     local r = v.t.raid
     if not r then
-        say(v.p, if town.envied(v.t) then "No raid now. One tonight would bring " .. town.raiders(v.t) .. " raiders" else "The void leaves small towns alone. It comes from the " .. town.AGES[town.ENVIED].name .. " age on", 5)
+        local plan = town.raid_plan(v.t)
+        say(v.p, if not town.envied(v.t) then "Nothing here is worth a gate to the void yet. The dead may still come" else "No raid now. One tonight: " .. plan.n .. " raiders through " .. plan.gates .. (if plan.gates == 1 then " gate" else " gates") .. (if plan.steps > 1 then ", in " .. plan.steps .. " steps" else ""), 6)
         return
     end
     local a = r.side * math.pi / 4

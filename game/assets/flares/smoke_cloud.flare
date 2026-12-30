@@ -1,0 +1,7 @@
+flare smoke_cloud "thick peat smoke that hides who stands in it: it wells up from the pot, lies ten metres wide and thins out after eight seconds. Start it at the feet"
+look real
+color main #a39a8c
+color core #d8d0c2
+color edge #6e665b
+at 0 smoke count=22 pos=0,0.5,0 area=0.6 dir=out spread=60 speed=2.5..6 drag=2.2 rise=0.05 size=0.8>2.4..3.2:out life=2.6..3.6 rough=0.7 soft=0.6 color=main core=core edge=edge flow=0.5
+at 0.4-5.2 smoke rate=10 pos=-3..3,0.7,-3..3 area=1.6 dir=up spread=80 speed=0.1..0.5 drag=0.5 rise=0.05 size=1.4>2.6..3.4:out life=2.2..3 rough=0.7 soft=0.7 color=main core=core edge=edge flow=0.5

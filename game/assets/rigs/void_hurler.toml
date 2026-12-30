@@ -1,0 +1,524 @@
+description = "a siege engine of the void: a crooked frame of dark bone on wheels, its long arm hung with a glowing heart"
+
+[[parts]]
+name = "root"
+model = "void_hurler--root"
+pivot = [0.0, 0.44999998807907104, 0.0]
+offset = [0.1875, 1.135937511920929, 0.0]
+
+[[parts]]
+name = "wheel_f"
+model = "void_hurler--wheel_f"
+parent = "root"
+pivot = [1.0499999523162842, 0.0, 0.0]
+offset = [-0.0031249523162841797, 0.003125011920928955, 0.0]
+
+[[parts]]
+name = "wheel_b"
+model = "void_hurler--wheel_b"
+parent = "root"
+pivot = [-1.0499999523162842, 0.0, 0.0]
+offset = [0.0031249523162841797, 0.003125011920928955, 0.0]
+
+[[parts]]
+name = "arm"
+model = "void_hurler--arm"
+parent = "root"
+pivot = [0.0, 1.8499999046325684, 0.0]
+offset = [-0.96875, 0.11406254768371582, 0.0]
+
+[[parts]]
+name = "heart"
+model = "void_hurler--heart"
+parent = "arm"
+pivot = [0.7200000286102295, 0.04999995231628418, 0.0]
+offset = [-0.0012500286102294922, -0.46718740463256836, 0.0]
+
+[clips.die]
+length = 1.2
+looping = false
+
+[[clips.die.tracks.arm]]
+t = 0.0
+rot = [0.0, 0.0, 34.0]
+ease = "smooth"
+
+[[clips.die.tracks.arm]]
+t = 0.35
+rot = [8.0, 0.0, -20.0]
+ease = "smooth"
+
+[[clips.die.tracks.arm]]
+t = 0.9
+rot = [30.0, 0.0, 42.0]
+pos = [0.1, -1.45, 0.0]
+ease = "smooth"
+
+[[clips.die.tracks.arm]]
+t = 1.2
+rot = [30.0, 0.0, 40.0]
+pos = [0.1, -1.5, 0.0]
+ease = "smooth"
+
+[[clips.die.tracks.heart]]
+t = 0.0
+rot = [0.0, 0.0, -34.0]
+ease = "smooth"
+
+[[clips.die.tracks.heart]]
+t = 0.5
+rot = [0.0, 0.0, 0.0]
+ease = "smooth"
+
+[[clips.die.tracks.heart]]
+t = 1.2
+rot = [0.0, 0.0, -20.0]
+pos = [0.0, 0.35, 0.0]
+ease = "smooth"
+
+[[clips.die.tracks.root]]
+t = 0.0
+rot = [0.0, 0.0, 0.0]
+ease = "smooth"
+
+[[clips.die.tracks.root]]
+t = 0.5
+rot = [6.0, 0.0, -4.0]
+pos = [0.0, -0.1, 0.0]
+ease = "smooth"
+
+[[clips.die.tracks.root]]
+t = 0.9
+rot = [11.0, 0.0, 3.0]
+pos = [0.0, -0.3, 0.0]
+ease = "smooth"
+
+[[clips.die.tracks.root]]
+t = 1.2
+rot = [11.0, 0.0, 3.0]
+pos = [0.0, -0.3, 0.0]
+ease = "smooth"
+
+[[clips.die.tracks.wheel_f]]
+t = 0.0
+rot = [0.0, 0.0, 0.0]
+ease = "smooth"
+
+[[clips.die.tracks.wheel_f]]
+t = 0.8
+rot = [18.0, 0.0, -20.0]
+pos = [0.3, 0.1, 0.0]
+ease = "smooth"
+
+[[clips.die.tracks.wheel_f]]
+t = 1.2
+rot = [18.0, 0.0, -20.0]
+pos = [0.3, 0.1, 0.0]
+ease = "smooth"
+
+[clips.idle]
+length = 2.4
+looping = true
+
+[[clips.idle.tracks.arm]]
+t = 0.0
+rot = [0.0, 0.0, 34.0]
+ease = "smooth"
+
+[[clips.idle.tracks.arm]]
+t = 1.2
+rot = [0.0, 0.0, 36.0]
+ease = "smooth"
+
+[[clips.idle.tracks.arm]]
+t = 2.4
+rot = [0.0, 0.0, 34.0]
+ease = "smooth"
+
+[[clips.idle.tracks.heart]]
+t = 0.0
+rot = [0.0, 0.0, -31.28]
+ease = "smooth"
+
+[[clips.idle.tracks.heart]]
+t = 1.2
+rot = [0.0, 0.0, -33.120000000000005]
+ease = "smooth"
+
+[[clips.idle.tracks.heart]]
+t = 2.4
+rot = [0.0, 0.0, -31.28]
+ease = "smooth"
+
+[clips.run]
+length = 2.4
+looping = true
+speed = 1.2
+
+[[clips.run.tracks.arm]]
+t = 0.0
+rot = [0.0, 0.0, 34.0]
+ease = "smooth"
+
+[[clips.run.tracks.arm]]
+t = 0.6
+rot = [0.0, 0.0, 37.0]
+ease = "smooth"
+
+[[clips.run.tracks.arm]]
+t = 1.2
+rot = [0.0, 0.0, 33.0]
+ease = "smooth"
+
+[[clips.run.tracks.arm]]
+t = 1.8
+rot = [0.0, 0.0, 37.0]
+ease = "smooth"
+
+[[clips.run.tracks.arm]]
+t = 2.4
+rot = [0.0, 0.0, 34.0]
+ease = "smooth"
+
+[[clips.run.tracks.heart]]
+t = 0.0
+rot = [0.0, 0.0, -31.28]
+ease = "smooth"
+
+[[clips.run.tracks.heart]]
+t = 0.6
+rot = [0.0, 0.0, -34.04]
+ease = "smooth"
+
+[[clips.run.tracks.heart]]
+t = 1.2
+rot = [0.0, 0.0, -30.360000000000003]
+ease = "smooth"
+
+[[clips.run.tracks.heart]]
+t = 1.8
+rot = [0.0, 0.0, -34.04]
+ease = "smooth"
+
+[[clips.run.tracks.heart]]
+t = 2.4
+rot = [0.0, 0.0, -31.28]
+ease = "smooth"
+
+[[clips.run.tracks.root]]
+t = 0.0
+rot = [0.0, 0.0, 0.0]
+ease = "smooth"
+
+[[clips.run.tracks.root]]
+t = 0.6
+rot = [1.5, 0.0, 0.8]
+pos = [0.0, 0.03, 0.0]
+ease = "smooth"
+
+[[clips.run.tracks.root]]
+t = 1.2
+rot = [0.0, 0.0, 0.0]
+ease = "smooth"
+
+[[clips.run.tracks.root]]
+t = 1.8
+rot = [-1.5, 0.0, -0.8]
+pos = [0.0, 0.03, 0.0]
+ease = "smooth"
+
+[[clips.run.tracks.root]]
+t = 2.4
+rot = [0.0, 0.0, 0.0]
+ease = "smooth"
+
+[[clips.run.tracks.wheel_b]]
+t = 0.0
+rot = [0.0, 0.0, 0.0]
+ease = "linear"
+
+[[clips.run.tracks.wheel_b]]
+t = 0.6
+rot = [0.0, 0.0, -90.0]
+ease = "linear"
+
+[[clips.run.tracks.wheel_b]]
+t = 1.2
+rot = [0.0, 0.0, -180.0]
+ease = "linear"
+
+[[clips.run.tracks.wheel_b]]
+t = 1.7999999999999998
+rot = [0.0, 0.0, -270.0]
+ease = "linear"
+
+[[clips.run.tracks.wheel_b]]
+t = 2.4
+rot = [0.0, 0.0, -360.0]
+ease = "linear"
+
+[[clips.run.tracks.wheel_f]]
+t = 0.0
+rot = [0.0, 0.0, 0.0]
+ease = "linear"
+
+[[clips.run.tracks.wheel_f]]
+t = 0.6
+rot = [0.0, 0.0, -90.0]
+ease = "linear"
+
+[[clips.run.tracks.wheel_f]]
+t = 1.2
+rot = [0.0, 0.0, -180.0]
+ease = "linear"
+
+[[clips.run.tracks.wheel_f]]
+t = 1.7999999999999998
+rot = [0.0, 0.0, -270.0]
+ease = "linear"
+
+[[clips.run.tracks.wheel_f]]
+t = 2.4
+rot = [0.0, 0.0, -360.0]
+ease = "linear"
+
+[clips.shoot]
+length = 3.2
+looping = false
+
+[[clips.shoot.tracks.arm]]
+t = 0.0
+rot = [0.0, 0.0, 34.0]
+ease = "smooth"
+
+[[clips.shoot.tracks.arm]]
+t = 0.9
+rot = [0.0, 0.0, 41.0]
+ease = "smooth"
+
+[[clips.shoot.tracks.arm]]
+t = 1.05
+rot = [0.0, 0.0, 41.0]
+ease = "linear"
+
+[[clips.shoot.tracks.arm]]
+t = 1.3
+rot = [0.0, 0.0, -62.0]
+ease = "linear"
+
+[[clips.shoot.tracks.arm]]
+t = 1.5
+rot = [0.0, 0.0, -88.0]
+ease = "smooth"
+
+[[clips.shoot.tracks.arm]]
+t = 1.8
+rot = [0.0, 0.0, -70.0]
+ease = "smooth"
+
+[[clips.shoot.tracks.arm]]
+t = 3.2
+rot = [0.0, 0.0, 34.0]
+ease = "smooth"
+
+[[clips.shoot.tracks.heart]]
+t = 0.0
+rot = [0.0, 0.0, -31.28]
+ease = "smooth"
+
+[[clips.shoot.tracks.heart]]
+t = 0.9
+rot = [0.0, 0.0, -37.72]
+ease = "smooth"
+
+[[clips.shoot.tracks.heart]]
+t = 1.05
+rot = [0.0, 0.0, -37.72]
+ease = "linear"
+
+[[clips.shoot.tracks.heart]]
+t = 1.3
+rot = [0.0, 0.0, 57.04]
+ease = "linear"
+
+[[clips.shoot.tracks.heart]]
+t = 1.5
+rot = [0.0, 0.0, 80.96000000000001]
+ease = "smooth"
+
+[[clips.shoot.tracks.heart]]
+t = 1.8
+rot = [0.0, 0.0, 64.4]
+ease = "smooth"
+
+[[clips.shoot.tracks.heart]]
+t = 3.2
+rot = [0.0, 0.0, -31.28]
+ease = "smooth"
+
+[[clips.shoot.tracks.root]]
+t = 0.0
+rot = [0.0, 0.0, 0.0]
+ease = "smooth"
+
+[[clips.shoot.tracks.root]]
+t = 1.05
+rot = [0.0, 0.0, 2.0]
+ease = "smooth"
+
+[[clips.shoot.tracks.root]]
+t = 1.35
+rot = [0.0, 0.0, -5.0]
+pos = [0.05, 0.04, 0.0]
+ease = "smooth"
+
+[[clips.shoot.tracks.root]]
+t = 1.7
+rot = [0.0, 0.0, 1.5]
+ease = "smooth"
+
+[[clips.shoot.tracks.root]]
+t = 2.1
+rot = [0.0, 0.0, 0.0]
+ease = "smooth"
+
+[[clips.shoot.tracks.root]]
+t = 3.2
+rot = [0.0, 0.0, 0.0]
+ease = "smooth"
+
+[[clips.shoot.events]]
+t = 1.28
+name = "hit"
+
+[clips.walk]
+length = 2.4
+looping = true
+speed = 1.2
+
+[[clips.walk.tracks.arm]]
+t = 0.0
+rot = [0.0, 0.0, 34.0]
+ease = "smooth"
+
+[[clips.walk.tracks.arm]]
+t = 0.6
+rot = [0.0, 0.0, 37.0]
+ease = "smooth"
+
+[[clips.walk.tracks.arm]]
+t = 1.2
+rot = [0.0, 0.0, 33.0]
+ease = "smooth"
+
+[[clips.walk.tracks.arm]]
+t = 1.8
+rot = [0.0, 0.0, 37.0]
+ease = "smooth"
+
+[[clips.walk.tracks.arm]]
+t = 2.4
+rot = [0.0, 0.0, 34.0]
+ease = "smooth"
+
+[[clips.walk.tracks.heart]]
+t = 0.0
+rot = [0.0, 0.0, -31.28]
+ease = "smooth"
+
+[[clips.walk.tracks.heart]]
+t = 0.6
+rot = [0.0, 0.0, -34.04]
+ease = "smooth"
+
+[[clips.walk.tracks.heart]]
+t = 1.2
+rot = [0.0, 0.0, -30.360000000000003]
+ease = "smooth"
+
+[[clips.walk.tracks.heart]]
+t = 1.8
+rot = [0.0, 0.0, -34.04]
+ease = "smooth"
+
+[[clips.walk.tracks.heart]]
+t = 2.4
+rot = [0.0, 0.0, -31.28]
+ease = "smooth"
+
+[[clips.walk.tracks.root]]
+t = 0.0
+rot = [0.0, 0.0, 0.0]
+ease = "smooth"
+
+[[clips.walk.tracks.root]]
+t = 0.6
+rot = [1.5, 0.0, 0.8]
+pos = [0.0, 0.03, 0.0]
+ease = "smooth"
+
+[[clips.walk.tracks.root]]
+t = 1.2
+rot = [0.0, 0.0, 0.0]
+ease = "smooth"
+
+[[clips.walk.tracks.root]]
+t = 1.8
+rot = [-1.5, 0.0, -0.8]
+pos = [0.0, 0.03, 0.0]
+ease = "smooth"
+
+[[clips.walk.tracks.root]]
+t = 2.4
+rot = [0.0, 0.0, 0.0]
+ease = "smooth"
+
+[[clips.walk.tracks.wheel_b]]
+t = 0.0
+rot = [0.0, 0.0, 0.0]
+ease = "linear"
+
+[[clips.walk.tracks.wheel_b]]
+t = 0.6
+rot = [0.0, 0.0, -90.0]
+ease = "linear"
+
+[[clips.walk.tracks.wheel_b]]
+t = 1.2
+rot = [0.0, 0.0, -180.0]
+ease = "linear"
+
+[[clips.walk.tracks.wheel_b]]
+t = 1.7999999999999998
+rot = [0.0, 0.0, -270.0]
+ease = "linear"
+
+[[clips.walk.tracks.wheel_b]]
+t = 2.4
+rot = [0.0, 0.0, -360.0]
+ease = "linear"
+
+[[clips.walk.tracks.wheel_f]]
+t = 0.0
+rot = [0.0, 0.0, 0.0]
+ease = "linear"
+
+[[clips.walk.tracks.wheel_f]]
+t = 0.6
+rot = [0.0, 0.0, -90.0]
+ease = "linear"
+
+[[clips.walk.tracks.wheel_f]]
+t = 1.2
+rot = [0.0, 0.0, -180.0]
+ease = "linear"
+
+[[clips.walk.tracks.wheel_f]]
+t = 1.7999999999999998
+rot = [0.0, 0.0, -270.0]
+ease = "linear"
+
+[[clips.walk.tracks.wheel_f]]
+t = 2.4
+rot = [0.0, 0.0, -360.0]
+ease = "linear"

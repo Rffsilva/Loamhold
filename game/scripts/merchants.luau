@@ -47,7 +47,7 @@ local ORDER = { "plains", "forest", "mountains", "desert", "tundra", "volcano" }
 -- { chance, how many at most }. Kinds not named here are one of the dead.
 local PURSE = {
     dead = { 0.3, 1 }, brute = { 1, 3 }, void_thief = { 0.6, 2 }, void_fighter = { 0.5, 1 }, void_shooter = { 0.5, 1 }, void_fallen = { 0.3, 1 },
-    void_breaker = { 1, 4 }, void_gate = { 1, 5 }, rattler = { 0.3, 1 }, gloomling = { 0.2, 1 }, puffcap = { 0.2, 1 }, warden = { 1, 20 },
+    void_climber = { 0.5, 1 }, void_breaker = { 1, 4 }, void_colossus = { 1, 8 }, void_hurler = { 1, 4 }, void_ladder = { 0, 1 }, void_gate = { 1, 5 }, rattler = { 0.3, 1 }, gloomling = { 0.2, 1 }, puffcap = { 0.2, 1 }, warden = { 1, 20 },
 }
 function M.purse(kind)
     local q = PURSE[kind] or PURSE.dead

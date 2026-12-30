@@ -119,6 +119,17 @@ things follow these rules.
   and R, its big move. No suit or tool takes Space, Shift, W A S D or E, or changes what
   they do; a suit may jump higher or run faster. Armour works under every suit.
 
+## Stamina: the rules
+
+Ricardo (2026-12-30): running, dodging and jumping tire you. `scripts/stamina.luau` has it all, with its numbers at the top.
+
+- Out of breath nobody is stuck: they walk, and jump one block high with a pause after it (`PANT`). `WEARY` in combat.luau must stay above 1.13, or the
+  jump no longer clears a block; `stamina-small-jump` tests it.
+- A drink, a wonder or something worn that helps gets `breath` (1 is twice as fast back) in its buff or among what armour does; they add up.
+  Nothing may be needed for it: no upkeep.
+- A skill that is a dodge has `tires` (the fifth value in classes.luau). Any other effort: `stamina.ready(p)`, then `stamina.spend(p, n)`.
+- Riding, swimming, flying, a suit's F and R and dashes take none. Stamina does the tiring, so running costs no extra food.
+
 ## Trees, lands and bosses: the rules
 
 `scripts/trees.luau` holds it all as data; the screen (`assets/ui/trees.glass`), saves and lands follow.
@@ -174,6 +185,24 @@ guessing; crafting is a loop of its own, not tied to the town's ages; one refini
   read `combat.armour(p, what)`; `combat.taunted(id)` includes who metal armour draws, `combat.called(id)` only a real taunt.
 - Models, colours and the worn pieces are made by `sources/crafting/build.py` (names as arguments make only those).
 
+## Utility slots: the rules
+
+What one wears for the place one goes to, beside the four pieces of armour (Ricardo, 2026-12-30): one thing from each land,
+and none of them only good for one land. `scripts/utility.luau` has the slots, the keys and what each thing does;
+`scripts/sandstorm.luau` the desert's storms.
+
+- **The number of slots is `utility.SLOTS`** (2, which is our choice: one picks what to bring). The bag keeps them behind the 41 other
+  places, so changing it also needs `w3`, `wk3` in `bag.toml` and `hud.toml`, a third key in `KEYS` (B is there) and `neck_3`, `belt_3` in the rigs.
+- X and Z are theirs. No suit, tool or skill takes them, and a worn thing never takes a key everyone has: the parachute opens on
+  Space only while one falls, so a jump stays a jump. Hook and parachute rest while a suit is on: that has its own way to move.
+- Nothing worn is used up, rests longer than a minute, or makes blows stronger in general.
+- A new one: `utility = true, max = 1` in `items.luau`, a line in its recipe list (it appears by itself once all it is made from exists),
+  its work in `utility.luau`, where it hangs in `HANGS` (gear.luau), a model in `sources/utility/build.py`, the kit in dev.luau.
+- **Whoever picks somebody to chase asks `combat.hidden(p)`** (smoke, a rogue unseen); `combat.lose(p)` makes all foes forget someone.
+- Heat: `volcano.setup` gets `heat(p)`, the share of the harm that is left (0 for Emberpaw and the fan, a third with the scarf).
+- Sandstorms: only in the desert, about every six minutes. `utility.storm.blowing(pos)` and `.blind(p)` are there for foes that use them.
+- `main.luau` is at the limit of 200 names of its own: put new functions into a module's table (`utility.worn`), not into a new `local`.
+
 ## Towns: the rules
 
 - Players plan, villagers do the work: a new way to make a good is one building in `B` of
@@ -227,9 +256,15 @@ guessing; crafting is a loop of its own, not tied to the town's ages; one refini
 - A town comes back in steps (`t.steps`, T.build_on): a big one takes longer than one tick may. Put new restoring work in a step.
 - Walls, gates and towers have `tiers` in `B` instead of a cost: `b.level` is 1 wood, 2 half stone, 3 stone, `T.tier(t)` what the age builds,
   `T.up_all` raises them all. `T.BROUGHT` goods (iron, starstone, horses) only come from players.
-- Raids: `T.might` is how strong each raider is by age; `T.raiders` says how many come (nights, people, buildings, goods, friends near). With someone near,
-  raid.luau plays it: a tame gate of void.luau stands outside the town, thieves steal with `T.steal` and go home through it; who falls rises for them (`T.fallen`, `void.fall`). Otherwise `T.raid_unseen` works it out, also in
-  `T.while_away`. Keep the floors (`SAFE`, 3 villagers, no building falls): a town must be able to come back.
+- Raids are sieges (siege.luau: only data and sums). `S.AGES` says for each age of the town which steps come, what they bring and how many gates at
+  most. Every gate lets out one squad of `SQUAD` in every step, so **the number of raiders alone sets the size of a raid** (Ricardo): change `T.raiders`,
+  not the squads. **What they bring follows what the town can build** (Ricardo): no ladders in the first age, nothing that breaks walls before the third.
+  A new tool is a kind in void.luau, a letter in `KIND`, a `TIPS` line, a case in `think` of raid.luau, and a line in `FALLS`, `WORTH` and the voices.
+- With someone near, raid.luau plays the raid: tame gates of void.luau stand around the town (`g.gates`), thieves steal with `T.steal` or carry off a villager
+  (`T.seize`, `T.free`, `T.gone`; `u.held` is who holds them) and go home through a gate, which gives all of it back when broken. Who falls rises for them from the second age on
+  (`T.fallen`, `void.fall`). Otherwise `T.raid_unseen` works it out, also in `T.while_away`.
+  Keep the floors (`SAFE`, 3 villagers, `LEAVE`, no building falls unseen): **no town is ever gone because nobody played** (Ricardo).
+- Nobody climbs by walking: `cross` moves a raider over a ladder by hand. Only who is really shut out (`how == "stuck"`, not `w.busy`) looks for one.
 - The alarm (end of raid.luau) runs while `t.raid.group` is there: the bar at the top (`t_raidh`, `t_raid`, `t_raidn`; it stands where a foe's
   name does, so show that only through `combat.show_foe`), horn, bell, fight music (`raid.alarm(p)`) and the red light over the hall.
   Meanwhile every soldier defends the whole town (`T.defends`, `intruder`, `patrol` in town.luau), however far from where they stood, except those who
@@ -308,7 +343,8 @@ guessing; crafting is a loop of its own, not tied to the town's ages; one refini
 - The threat (5 to 100, one for each `game.biome`) rises every dawn (`H.day`) unless enough fell there, and falls for a cleared camp. It says how big camps get
   (`most_size`: 1-2 a camp, 3-4 an outpost, 5 a stronghold) and how many there are around a place (`allowed`). `H.here(pos)` is what the screen shows.
 - A stronghold raids on some nights, settled at dawn (`c.raids`). Never the void and the dead in one night: raid.luau asks `horde.raiding(t)`, `H.nightfall` looks at `t.raid`.
-- The void only wants towns from the Town age on (`T.envied`): too big and the void comes, too small and the dead take the land.
+- The void only wants towns worth it (`T.envied`: 1000 goods, or the Town age) and small ones not every night (`T.tempts`): too big and the void comes,
+  too small and the dead take the land.
 - How a land's dead look: `H.LOOK[biome]` (rigs) and `H.STYLE[biome]` (home, mark, wall, high, hall), made by `sources/horde/build.py`.
 - To try it: developer menu, World: "Lit walls round the town", "Camp of the dead" (again: it grows), "Threat of this land +20", "The dead come tonight".
 - At most 16 lights show at once: only the lamps nearest to players light the ground, after dark.

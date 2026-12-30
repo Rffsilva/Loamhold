@@ -55,12 +55,14 @@ local feel = require("feel")
 local on_server = require("on_server")
 local guide = require("guide")
 local foes = require("foes")
+local stamina = require("stamina")
 local shade = require("shade")
 local void = require("void")
 local horde = require("horde")
 local tales = require("tales")
 local map = require("map")
 local crafting = require("crafting")
+local utility = require("utility")
 local explorer = require("explorer")
 local merchants = require("merchants")
 local I, B = items.I, items.B
@@ -78,10 +80,15 @@ local BAG = 36 -- slots 1 to 9 are the hotbar
 local WORN = 40 -- 37 to 40: helmet, chestplate, leggings, boots
 local TOOL = 41 -- the tool equipped: a weapon with skills
 local SLOTS = 41
+-- After those come the things worn for the place one goes to (utility.luau). They are saved by themselves.
 local BOOK = 60 -- recipes there is room for beside the bag; the stations show all
 crafting.slots(BAG, WORN, SLOTS)
 -- Tab takes the tool out and puts it away, and so does G, which the screens said while Cubiq 0.18 lost every key after Tab.
+-- X and Z are the things worn in the utility slots.
 local KEYS = { primary = "MouseLeft", key0 = { "R", "0" }, own_menu = true, controls = { dev = "F3", tool = { "Tab", "G" }, suit = "F", trees = "T", class = "V", map = "M", animals = "H" } }
+for i = 1, utility.SLOTS do
+    KEYS.controls["wear" .. i] = utility.KEYS[i]
+end
 -- On a controller LB takes the tool out, RB the thing on the bar, RS and Back are the suit's F and R.
 if game.set_pad then -- (engine 0.17 and newer)
     game.set_pad({ scroll_up = false, controls = { tool = "LB", suit = "RS" }, key0 = "Back" })
@@ -156,6 +163,15 @@ end
 local function held(p)
     local i = hand_slot(p)
     return i and st(p).inv[i]
+end
+
+-- What is worn in the utility slots: { slot -> item id }.
+function utility.worn(p)
+    local out, inv = {}, st(p).inv
+    for i = 1, utility.SLOTS do
+        out[i] = inv[SLOTS + i] and inv[SLOTS + i].id
+    end
+    return out
 end
 
 local function lower(id)
@@ -276,7 +292,7 @@ local function show_hand(p)
     local function id_at(i)
         return if inv[i] then inv[i].id else nil
     end
-    gear.show(p, if it then look else nil, { id_at(BAG + 1), id_at(BAG + 2), id_at(BAG + 3), id_at(BAG + 4) }, animal, suits.of(p) ~= nil, load)
+    gear.show(p, if it then look else nil, { id_at(BAG + 1), id_at(BAG + 2), id_at(BAG + 3), id_at(BAG + 4) }, animal, suits.of(p) ~= nil, load, utility.worn(p), utility.gliding(p))
 end
 
 local affords, equip, take_out -- below
@@ -288,6 +304,16 @@ local function refresh(p)
         game.ui_set(p, "s" .. i, bag.view(s.inv[i], i == s.sel and not s.menu))
     end
     game.ui_set(p, "t1", bag.view(s.inv[TOOL], tool_out(p)) or { tip = "No tool equipped\nPut a weapon or an explorer's tool here, and Tab takes it out" })
+    for i = 1, utility.SLOTS do
+        local worn = s.inv[SLOTS + i]
+        local view = worn and bag.view(worn)
+        if view then
+            view.tip ..= "\nKey: " .. utility.KEYS[i]
+            view.cooldown_until, view.cooldown_for = utility.rest(p, worn.id)
+        end
+        game.ui_set(p, "w" .. i, view or { tip = "Nothing worn here\nPut on something from one of the lands: a hook, a lantern, a parachute ..." })
+        game.ui_set(p, "wk" .. i, view and utility.KEYS[i] or nil)
+    end
     game.ui_set(p, "things", if tool_out(p) then nil else true)
     show_hand(p)
     game.ui_set(p, "armor", if s.menu ~= "bag" then (armour_cut(p) > 0 and math.round(armour_cut(p) * 100) or nil) else nil)
@@ -409,6 +435,14 @@ local function give(p, id, n, left)
             s.tab_told = s.hint_turn
         end
     end
+    if I[id].utility and n == 1 and not table.find(utility.worn(p), id) then
+        for i = 1, utility.SLOTS do
+            if rest and not s.inv[SLOTS + i] then
+                s.inv[SLOTS + i], rest = rest, nil
+                hint(p, I[id].label .. " put on. Its key is " .. utility.KEYS[i] .. ".", 4)
+            end
+        end
+    end
     rest = rest and bag.put(s.inv, 1, BAG, rest)
     s.dirty = true
     if rest then
@@ -418,6 +452,21 @@ local function give(p, id, n, left)
         end
     end
     refresh(p)
+end
+
+-- Put a utility thing in a free slot of its own. False when there is none, or one like it is worn.
+function utility.put_on(p, stack)
+    local s = st(p)
+    if table.find(utility.worn(p), stack.id) then
+        return false
+    end
+    for i = 1, utility.SLOTS do
+        if not s.inv[SLOTS + i] then
+            s.inv[SLOTS + i] = stack
+            return true
+        end
+    end
+    return false
 end
 
 local function count(p, id)
@@ -1400,6 +1449,15 @@ local function click_slot(p, id, right, shift)
             accepts = function(item)
                 return I[item].equip == true
             end
+        elseif kind == "w" then
+            if n < 1 or n > utility.SLOTS then
+                return
+            end
+            i = SLOTS + n
+            accepts = function(item) -- (never the same thing twice)
+                local at = table.find(utility.worn(p), item)
+                return I[item].utility == true and (at == nil or at == n)
+            end
         elseif kind == "g" then
             slots = s.grid
         elseif kind == "c" and s.chest then
@@ -1418,7 +1476,7 @@ local function click_slot(p, id, right, shift)
             slots[i] = nil
             local rest
             local part = I[stack.id].part
-            if slots ~= s.inv or kind == "a" or kind == "t" then
+            if slots ~= s.inv or kind == "a" or kind == "t" or kind == "w" then
                 rest = bag.put(s.inv, 1, BAG, stack)
             elseif s.chest then
                 rest = bag.put(s.chest, 1, 27, stack)
@@ -1430,6 +1488,8 @@ local function click_slot(p, id, right, shift)
                 s.inv[BAG + part] = stack
             elseif I[stack.id].equip and not s.inv[TOOL] then
                 s.inv[TOOL] = stack
+            elseif I[stack.id].utility and utility.put_on(p, stack) then
+                rest = nil
             elseif i <= 9 then
                 rest = bag.put(s.inv, 10, BAG, stack)
             else
@@ -1446,6 +1506,7 @@ local function click_slot(p, id, right, shift)
         else
             s.cur = bag.click(slots, i, s.cur, right, accepts)
         end
+        utility.changed(p)
         if kind == "kout" then
             flag(p, "smelted")
         end
@@ -1753,13 +1814,13 @@ end)
 -- What creatures say now and then, and how loud.
 local VOICES = {
     gloomling = { "gloom_voice", 0.28 }, rattler = { "rattler_voice", 0.28 }, puffcap = { "puff_voice", 0.28 }, warden = { "warden_voice", 0.4 }, zombie = { "zombie_groan", 0.25 },
-    void_thief = { "thief_voice", 0.3 }, void_fighter = { "void_growl", 0.3 }, void_shooter = { "shade_voice", 0.25 }, void_breaker = { "breaker_voice", 0.4 }, void_fallen = { "shade_voice", 0.3 },
+    void_thief = { "thief_voice", 0.3 }, void_fighter = { "void_growl", 0.3 }, void_shooter = { "shade_voice", 0.25 }, void_breaker = { "breaker_voice", 0.4 }, void_climber = { "void_growl", 0.3 }, void_colossus = { "breaker_voice", 0.7 }, void_fallen = { "shade_voice", 0.3 },
     cow = { "cow", 0.28 }, pig = { "pig", 0.26 }, sheep = { "sheep_baa", 0.25 }, chicken = { "chicken_cluck", 0.25 }, wolf = { "wolf_growl", 0.18 }, horse = { "horse", 0.28 },
     camel = { "camel", 0.28 }, llama = { "llama", 0.25 }, wildcat = { "cat_meow", 0.3 }, salamander = { "salamander", 0.25 },
 }
 -- And when they are struck.
 local CRIES = {
-    gloomling = "gloom_hurt", rattler = "rattler_hurt", puffcap = "puff_voice", warden = "warden_voice", void_thief = "thief_hurt", void_fighter = "fighter_hurt", void_shooter = "thief_hurt", void_breaker = "breaker_hurt", void_fallen = "fighter_hurt",
+    gloomling = "gloom_hurt", rattler = "rattler_hurt", puffcap = "puff_voice", warden = "warden_voice", void_thief = "thief_hurt", void_fighter = "fighter_hurt", void_shooter = "thief_hurt", void_breaker = "breaker_hurt", void_fallen = "fighter_hurt", void_climber = "fighter_hurt", void_colossus = "breaker_hurt",
     cow = "cow_hurt", pig = "pig_hurt", sheep = "sheep_hurt", chicken = "chicken_hurt", wolf = "wolf_hurt", horse = "horse", camel = "camel", llama = "llama", wildcat = "cat_meow", salamander = "salamander",
 }
 local cried = {} -- creature or player -> when it may cry out again
@@ -1803,7 +1864,7 @@ game.every(3.5, function()
     for _, q in kit.players() do
         if game.random() < 0.55 then
             local near = {}
-            for kind in { gloomling = 1, rattler = 1, puffcap = 1, warden = 1, zombie = 1, animal = 1, void_thief = 1, void_fighter = 1, void_shooter = 1, void_breaker = 1, void_fallen = 1 } do
+            for kind in { gloomling = 1, rattler = 1, puffcap = 1, warden = 1, zombie = 1, animal = 1, void_thief = 1, void_fighter = 1, void_shooter = 1, void_breaker = 1, void_fallen = 1, void_climber = 1, void_colossus = 1 } do
                 for _, id in game.near(q.pos, 22, kind) do
                     if game.time() >= (spoke[id] or 0) then
                         table.insert(near, id)
@@ -1871,7 +1932,8 @@ game.every(1.5, function()
     for _, q in kit.players() do
         -- what goes on without end: the rain, and the place's own air
         local below = under_ground(q.pos)
-        keep_on(q.id, "weather", if raining > 0 and not below then "rain_loop" else nil, 0.12)
+        local stormy = not below and utility.storm.blowing(q.pos)
+        keep_on(q.id, "weather", if stormy then "loop_wind" elseif raining > 0 and not below then "rain_loop" else nil, if stormy then 0.6 else 0.12)
         local air, loud = nil, 0
         if below then
             air = nil
@@ -2088,7 +2150,7 @@ kit.on("enemy_hit", function(id)
     end)
 end)
 
-local WORTH = { gloomling = 10, rattler = 15, puffcap = 12, warden = 150, void_thief = 10, void_fighter = 18, void_shooter = 18, void_breaker = 45, void_fallen = 12, void_gate = 40 }
+local WORTH = { gloomling = 10, rattler = 15, puffcap = 12, warden = 150, void_thief = 10, void_fighter = 18, void_shooter = 18, void_breaker = 45, void_climber = 20, void_colossus = 120, void_hurler = 60, void_ladder = 8, void_fallen = 12, void_gate = 40 }
 local function foe_down(id, p)
     p = if p and kit.is_player(p) then p else nil -- (a soldier of a town, a helper)
     local e = game.entity(id)
@@ -2101,7 +2163,7 @@ local function foe_down(id, p)
     local function give(_, item, n)
         spill(bag.new(item, n), { x = e.pos.x, y = e.pos.y + 0.5, z = e.pos.z })
     end
-    local dies = ({ rattler = "rattler_die", gloomling = "gloom_die", void_thief = "thief_die", void_fighter = "fighter_die", void_shooter = "thief_die", void_breaker = "breaker_die", void_fallen = "shade_die", void_gate = "void_crack" })[e.kind]
+    local dies = ({ rattler = "rattler_die", gloomling = "gloom_die", void_thief = "thief_die", void_fighter = "fighter_die", void_shooter = "thief_die", void_breaker = "breaker_die", void_climber = "fighter_die", void_colossus = "breaker_die", void_hurler = "rock_break", void_ladder = "break", void_fallen = "shade_die", void_gate = "void_crack" })[e.kind]
     if dies then
         sound.at(dies, e.pos, 0.35)
     else
@@ -2138,9 +2200,15 @@ local function foe_down(id, p)
     elseif e.kind == "void_shooter" then
         give(p, "arrow", game.random(2, 4))
         give(p, "gloom", 1)
-    elseif e.kind == "void_breaker" then
+    elseif e.kind == "void_breaker" or e.kind == "void_hurler" then
         give(p, "bone", 3)
         give(p, "glowshard", 1)
+    elseif e.kind == "void_climber" then
+        give(p, "bone", 1)
+        give(p, "gloom", 1)
+    elseif e.kind == "void_colossus" then
+        give(p, "bone", 6)
+        give(p, "glowshard", 4)
     elseif e.kind == "void_gate" then
         give(p, "glowshard", 2)
     elseif e.kind == "animal" then
@@ -3218,6 +3286,21 @@ local function use(p, aim, eye, again)
         sound.to(p, "equip", 0.4)
         hint(p, d.label .. " on.", 2)
         refresh(p)
+    elseif d.utility then
+        -- worn, in place of the first when all slots are full
+        s.inv[s.sel] = nil
+        if table.find(utility.worn(p), it.id) then
+            s.inv[s.sel] = it
+            hint(p, "You wear one already.", 2)
+            return
+        elseif not utility.put_on(p, it) then
+            s.inv[SLOTS + 1], s.inv[s.sel] = it, s.inv[SLOTS + 1]
+        end
+        s.dirty = true
+        utility.changed(p)
+        sound.to(p, "equip", 0.4)
+        hint(p, d.label .. " put on. Its key is " .. utility.KEYS[table.find(utility.worn(p), it.id)] .. ".", 3)
+        refresh(p)
     elseif items.CROPS[it.id] and hit then
         plant(p, x, y, z)
     elseif d.food and d.food > 0 and s.food > 96 and not d.brew then
@@ -3254,7 +3337,7 @@ local function hold_use(p, s, dt)
                 require("flair").effect("heal_aura", game.entity(p).pos)
             end
             if d.brew then -- rock tea: focus and stamina
-                combat.buff(p, "tea", 180, { label = "Rock tea", sooner = 0.15, speed = 1.1, steady = 1 })
+                combat.buff(p, "tea", 180, { label = "Rock tea", sooner = 0.15, speed = 1.1, breath = 1 })
             end
             use_up(p)
             flag(p, "ate")
@@ -3444,6 +3527,9 @@ game.on("control", function(p, name, down)
             s.out = nil
             hint(p, "No tool equipped: press E and put a weapon or an explorer's tool beside your armour.", 3)
         end
+    elseif string.match(name, "^wear%d$") then
+        utility.press(p, tonumber(string.sub(name, 5)))
+        refresh(p)
     elseif name == "trees" then
         open_trees(p)
     elseif name == "map" then
@@ -3695,7 +3781,7 @@ game.every(1, function()
             local moved = if s.walk_from then kit.dist(s.walk_from, q.pos) else 0
             s.walk_from = q.pos
             local least = if worlds.hard().calm then 20 else 0
-            s.food = math.max(math.min(s.food, least), s.food - (0.05 + (if moved > 2 and combat.armour(p, "steady") > 0 then 0 elseif moved > 5.5 then 0.12 elseif moved > 2 then 0.04 else 0)) * (worlds.hard().hunger or 1) * (1 - 0.1 * trees.rank(p, "belly")))
+            s.food = math.max(math.min(s.food, least), s.food - (0.05 + (if moved > 2 then 0.04 else 0)) * (worlds.hard().hunger or 1) * (1 - 0.1 * trees.rank(p, "belly")))
             local hp, max = health.get(p), health.max(p)
             if s.food <= 0 then
                 game.damage(p, 2)
@@ -4148,6 +4234,13 @@ feel.setup({
         return spells.class_of(p) ~= nil
     end,
 })
+stamina.setup({
+    food = function(p)
+        return st(p).food
+    end,
+    hint = hint,
+})
+
 guide.setup({
     playing = function(p)
         local s = state[p]
@@ -4259,9 +4352,28 @@ volcano.setup({
         local s = state[p]
         return s ~= nil and worlds.inside(p) and not s.restoring and not title.is_open(p) and s.menu ~= "town" and not arena.on()
     end,
-    cool = function(p) -- lava does not burn them
+    heat = function(p) -- what is left of the harm lava and flames do: 1 is all of it
         local suit, it = suits.of(p), held(p)
-        return suit ~= nil and suit.id == "emberpaw" or it ~= nil and it.id == "palm_fan"
+        local cool = suit ~= nil and suit.id == "emberpaw" or it ~= nil and it.id == "palm_fan"
+        return if cool then 0 else utility.heat(p)
+    end,
+})
+-- In the world, and not at a menu (menu: that does not matter).
+function utility.free(p, menu)
+    local s = state[p]
+    return s ~= nil and not s.restoring and game.entity(p) ~= nil and s.menu ~= "title" and s.menu ~= "town" and not title.is_open(p) and (menu or s.menu == nil)
+end
+utility.setup({
+    worn = utility.worn, note = hint, past = past, aim = aiming.of, free = utility.free, changed = refresh,
+})
+utility.storm.setup({
+    note = hint, light = title.light,
+    veil = function(p)
+        return utility.has(p, "sand_veil")
+    end,
+    out = function(p)
+        local e = game.entity(p)
+        return e ~= nil and utility.free(p, true) and not arena.on() and not bosses.fighting(p) and not under_ground(e.pos)
     end,
 })
 -- What one of the dead leaves behind.
@@ -4507,7 +4619,7 @@ dev.setup({
         show_body(p)
         show_tree(p)
     end,
-    rain = set_rain, close = close_menu, wear_suit = wear_suit, take_out = take_out, day_minutes = DAY_MINUTES,
+    rain = set_rain, storm = utility.storm, close = close_menu, wear_suit = wear_suit, take_out = take_out, day_minutes = DAY_MINUTES,
     day = function()
         return day
     end,
@@ -4643,6 +4755,14 @@ function enter_world(p, hero, first)
                     end
                 end
                 s.dirty = true
+            end
+            for i, stack in bag.decode(saves.data(p, "worn")) do
+                if i <= utility.SLOTS then
+                    s.inv[SLOTS + i] = stack
+                else -- (worn when there were more slots)
+                    s.no_room = s.no_room or {}
+                    table.insert(s.no_room, bag.put(s.inv, 1, BAG, stack))
+                end
             end
         else
             bag.put(s.inv, 1, BAG, bag.new("berries", 3))
@@ -4816,6 +4936,11 @@ function save(p)
         local text = bag.encode(all, SLOTS) or string.rep("0", 5 * SLOTS)
         saves.set_data(p, "bag1", string.sub(text, 1, 100))
         saves.set_data(p, "bag2", string.sub(text, 101))
+        local worn = {}
+        for i = 1, utility.SLOTS do
+            worn[i] = all[SLOTS + i]
+        end
+        saves.set_data(p, "worn", bag.encode(worn, utility.SLOTS))
     end
     trees.save(p)
     map.save(p)
@@ -4892,6 +5017,8 @@ function leave_world(p)
     overview.forget(p)
     town.leave(p)
     suits.forget(p)
+    utility.forget(p)
+    utility.storm.forget(p)
     spells.forget(p)
     wonders.forget(p)
     land.forget_player(p)
