@@ -21,7 +21,7 @@ NEW = {
     "grass_ground": dict(color="#7f9440", variation=0.16, surface=T("turf"), strands=dict(kind="grass", length=0.75, width=0.012, density=0.9, bend=0.6, tip_color="#d8cc84")),
     "poppy": dict(color="#d9361f", variation=0.12, liquid=True),
     "travertine": dict(color="#e4d8bd", roughness=0.8, variation=0.07, surface=T("stone_blocks", 2.0)),
-    "marble": dict(color="#f2ede2", roughness=0.4, variation=0.04),
+    "marble": dict(color="#ece5d6", roughness=0.5, variation=0.1, surface=T("concrete", 2.0)),
     "stucco": dict(color="#e9dcc0", variation=0.05, surface=T("concrete", 2.0)),
     "roman_red": dict(color="#94321f", variation=0.07, surface=T("concrete", 2.0)),
     "roman_ochre": dict(color="#d59a3a", variation=0.06, surface=T("concrete", 2.0)),
@@ -32,6 +32,8 @@ NEW = {
     "bronze": dict(color="#b5803a", roughness=0.4, variation=0.08),
     "cypress": dict(color="#2f5a30", variation=0.15, surface=T("foliage")),
     "olive_leaf": dict(color="#8a9a6a", variation=0.15, surface=T("foliage")),
+    "roman_concrete": dict(color="#a89f92", roughness=0.95, variation=0.14, surface=T("concrete", 1.0)),
+    "olive_fruit": dict(color="#4a2f52", roughness=0.35, variation=0.12),
 }
 FIRST, LAST = 2300, 2599
 

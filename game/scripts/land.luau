@@ -85,7 +85,7 @@ end
 
 -- Blocks that are more than a cube of one material, by each cell they fill.
 local things = {}
-M.lanterns, M.crops = {}, {}
+M.lanterns, M.crops, M.plants, M.fair = {}, {}, {}, {} -- (fair: what makes a town a better place)
 
 function M.thing(x, y, z)
     return things[key(x, y, z)]
@@ -95,7 +95,7 @@ local STEP = { [0] = { 0, 1 }, { -1, 0 }, { 0, -1 }, { 1, 0 } } -- away from the
 
 -- The second cell of things two blocks long.
 local function second(name, x, y, z, turn)
-    if name == "door" then
+    if name == "door" or B[name].tall then
         return x, y + 1, z
     elseif name == "bed" then
         return x + STEP[turn][1], y, z + STEP[turn][2]
@@ -103,6 +103,42 @@ local function second(name, x, y, z, turn)
     return nil
 end
 M.second = second
+
+-- The box of cells a little tree reaches out into above its trunk, or nil.
+local function crown(name, x, y, z)
+    local r = B[name].crown
+    if r then
+        return x - r, y + 1, z - r, x + r, y + 2, z + r
+    end
+    return nil
+end
+
+local function fill_crown(t, what)
+    local x0, y0, z0, x1, y1, z1 = crown(t.name, t.x, t.y, t.z)
+    for x = x0 or 1, x1 or 0 do
+        for y = y0, y1 do
+            for z = z0, z1 do
+                things[key(x, y, z)] = what
+            end
+        end
+    end
+end
+
+-- Has the crown of a tree room there? (mine: the thing that stands there now)
+function M.room(name, x, y, z, mine)
+    local x0, y0, z0, x1, y1, z1 = crown(name, x, y, z)
+    for cx = x0 or 1, x1 or 0 do
+        for cy = y0, y1 do
+            for cz = z0, z1 do
+                local what, t = M.name(cx, cy, cz)
+                if what ~= "air" and (not t or t ~= mine) then
+                    return false
+                end
+            end
+        end
+    end
+    return true
+end
 
 local function draw(t)
     local b = B[t.name]
@@ -263,6 +299,8 @@ end
 function M.clear()
     table.clear(M.lanterns)
     table.clear(M.crops)
+    table.clear(M.plants)
+    table.clear(M.fair)
 end
 
 ---------------------------------------------------------------- changing blocks
@@ -279,10 +317,14 @@ function M.remove(p, x, y, z, into)
         if x2 then
             things[key(x2, y2, z2)] = nil
         end
-        M.lanterns[t], M.crops[t] = nil, nil
+        M.lanterns[t], M.crops[t], M.plants[t], M.fair[t] = nil, nil, nil, nil
         t.gone = true
         M.on_gone(t)
         clear(t.x, t.y, t.z, x2, y2, z2)
+        if B[t.name].crown then
+            fill_crown(t, nil)
+            clear(crown(t.name, t.x, t.y, t.z))
+        end
         remember(p, t.x, t.y, t.z, "air")
         M.on_cell(t.x, t.y, t.z, false, p)
         if x2 then
@@ -316,14 +358,18 @@ function M.set(p, name, x, y, z, turn, quiet)
         if x2 then
             things[key(x2, y2, z2)] = t
         end
-        if name == "lantern" or name == "wall_lantern" or name == "amber_lamp" then
+        if name == "lantern" or name == "wall_lantern" or name == "amber_lamp" or name == "oil_lamp" then
             M.lanterns[t] = true
         elseif string.sub(name, 1, 4) == "crop" then
             M.crops[t] = true
+        elseif b.plant then
+            M.plants[t] = true
+            fill_crown(t, t)
         end
+        M.fair[t] = b.fair
         draw(t)
         remember(p, x, y, z, name, turn)
-        if name ~= "lantern" and name ~= "wall_lantern" and name ~= "slab" then
+        if name ~= "lantern" and name ~= "wall_lantern" and name ~= "oil_lamp" and name ~= "slab" then
             M.on_cell(x, y, z, true, p)
             if x2 then
                 M.on_cell(x2, y2, z2, true, p)
@@ -419,7 +465,7 @@ function M.wipe(x0, y0, z0, x1, y1, z1)
     for k, t in table.clone(things) do
         if t.x >= x0 and t.x < x1 and t.y >= y0 and t.y < y1 and t.z >= z0 and t.z < z1 then
             things[k] = nil
-            M.lanterns[t], M.crops[t] = nil, nil
+            M.lanterns[t], M.crops[t], M.plants[t], M.fair[t] = nil, nil, nil, nil
             t.gone = true
         end
     end

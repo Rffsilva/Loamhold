@@ -31,6 +31,7 @@ local places = require("places")
 local dungeon = require("dungeon")
 local warbands = require("warbands")
 local town = require("town")
+local roads = require("roads")
 local tasks = require("tasks")
 local overview = require("overview")
 local raid = require("raid")
@@ -214,7 +215,7 @@ end
 -- What is in the hand, seen by the player.
 -- What gives light in the hand: { metres, colour, strength, flicker }.
 local LAMPS = {
-    lantern = { 11, "#ffc680", 2.2, 0.15 }, wall_lantern = { 11, "#ffc680", 2.2, 0.15 }, glowshard = { 8, "#8fe8ff", 1.6, 0 }, hollow_lantern = { 7, "#8dff6a", 1.2, 0.3 },
+    lantern = { 11, "#ffc680", 2.2, 0.15 }, oil_lamp = { 22, "#ffb860", 3, 0.2 }, wall_lantern = { 11, "#ffc680", 2.2, 0.15 }, glowshard = { 8, "#8fe8ff", 1.6, 0 }, hollow_lantern = { 7, "#8dff6a", 1.2, 0.3 },
 }
 
 local function show_hand(p)
@@ -807,6 +808,20 @@ local function wither(p, x, y, z)
     end)
 end
 
+-- What a plant bears, for whoever picks it (who: whose world remembers it). It bears again after a while.
+local function pick_plant(who, t, p)
+    local plant = items.PLANTS[B[t.name].plant]
+    local at = middle(t.x, t.y, t.z)
+    land.remove(nil, t.x, t.y, t.z)
+    land.set(who, plant.name .. "2", t.x, t.y, t.z, 0, true)
+    spill(bag.new(plant.gives, game.random(plant.least, plant.most)), at)
+    if game.random() < plant.again then
+        spill(bag.new(plant.seed, 1), at)
+    end
+    sound.at("dig", at, 0.4, "leaves")
+    trees.did(p, "builder", "grown", 1, 4, at)
+end
+
 -- Break the block in a cell: gone from the world, its item on the ground.
 local function break_block(p, x, y, z, how)
     if arena.on() then
@@ -841,6 +856,10 @@ local function break_block(p, x, y, z, how)
         saves.set_data(p, k.key, nil)
     end
     -- a crop, a lantern or a door does not hang in the air
+    if b.plant and string.sub(name, -1) == "3" then
+        pick_plant(who, t, p) -- its fruit first; the plant stays
+        return
+    end
     if name == "tilled" then
         local up, crop = land.name(x, y + 1, z)
         if crop and string.sub(up, 1, 4) == "crop" then
@@ -1928,6 +1947,37 @@ game.every(10, function()
     end
 end)
 
+-- Olive trees and their like. Those nobody ever touched stand ripe already.
+game.every(10, function()
+    for t in table.clone(land.plants) do
+        local plant, stage = items.PLANTS[B[t.name].plant], tonumber(string.sub(t.name, -1))
+        if not t.gone and stage < 3 and game.random() < 10 / plant.ripens * (if raining > 0 then 1.5 else 1) then
+            local next = plant.name .. stage + 1
+            if land.room(next, t.x, t.y, t.z, t) then
+                local who = t.owner
+                land.remove(nil, t.x, t.y, t.z)
+                land.set(who, next, t.x, t.y, t.z, 0, true)
+            end
+        end
+    end
+end)
+
+local function plant_seed(p, seed, x, y, z)
+    local plant = items.SEEDS[seed]
+    if not plant.on[land.name(x, y, z)] or land.name(x, y + 1, z) ~= "air" then
+        hint(p, plant.needs, 3)
+        return
+    elseif not land.room(plant.name .. "2", x, y + 1, z) then
+        hint(p, "It needs more room to grow.", 3)
+        return
+    end
+    use_up(p)
+    moves.swing(p, "use")
+    land.set(p, plant.name .. "1", x, y + 1, z)
+    sound.at("build", middle(x, y, z), 0.35, "leaves")
+    flag(p, "planted")
+end
+
 local function till(p, x, y, z)
     local name = land.name(x, y, z)
     if (name ~= "grass" and name ~= "dirt") or land.name(x, y + 1, z) ~= "air" then
@@ -1956,7 +2006,7 @@ end
 
 local function near_lantern(pos)
     for t in land.lanterns do
-        if kit.dist(t, pos) < 11 then
+        if kit.dist(t, pos) < (if t.name == "oil_lamp" then 24 else 11) then
             return true
         end
     end
@@ -2936,6 +2986,8 @@ local function use_thing(p, t)
         sleep(p)
     elseif t.name == "house_map" then
         map.open_house(p, t.x, t.y, t.z)
+    elseif B[t.name].plant then
+        pick_plant(p, t, p)
     elseif t.name == "keg" then
         hint(p, "Run!", 2)
         light_keg(p, t)
@@ -3049,6 +3101,22 @@ game.on("projectile_hit", function(hit)
     end)
 end)
 
+-- Roman concrete, on what a town built.
+local function pour_concrete(p, at)
+    local need, why = town.firm(at.x, at.z, count(p, "concrete"))
+    if not need then
+        hint(p, why, 3)
+        sound.to(p, "ui_error", 0.2)
+        return
+    end
+    take(p, "concrete", need)
+    refresh(p)
+    moves.swing(p, "use")
+    sound.at("build", at, 0.6, "stone")
+    game.effect("dust", at, { x = 0, y = 1, z = 0 }, "roman_concrete")
+    hint(p, why, 4)
+end
+
 -- Right click: what is looked at first, then the thing chosen on the bar.
 local function use(p, aim, eye, again)
     local s = st(p)
@@ -3099,6 +3167,10 @@ local function use(p, aim, eye, again)
         if not again then
             equip(p, s.sel)
         end
+    elseif it.id == "concrete" and hit and town.building_at(hit.point.x, hit.point.z) or it.id == "concrete" and hit and roads.at(math.floor(hit.point.x), math.floor(hit.point.z)) then
+        if not again then
+            pour_concrete(p, hit.point)
+        end
     elseif B[it.id] then
         if hit then
             place(p, hit, aim)
@@ -3133,7 +3205,9 @@ local function use(p, aim, eye, again)
         refresh(p)
     elseif it.id == "seeds" and hit then
         plant(p, x, y, z)
-    elseif d.food and d.food > 0 and s.food > 96 then
+    elseif items.SEEDS[it.id] and hit then
+        plant_seed(p, it.id, x, y, z)
+    elseif d.food and d.food > 0 and s.food > 96 and not d.keeps then
         hint(p, "You are full.", 2)
     end
 end
@@ -3144,7 +3218,7 @@ local function hold_use(p, s, dt)
     local down = free and game.held(p, "secondary")
     local it = chosen(p)
     local d = it and I[it.id]
-    if d and d.food and down and (d.heals or s.food <= 96) then
+    if d and d.food and down and (d.heals or d.keeps or s.food <= 96) then
         if s.eating ~= s.sel then
             s.eating, s.chew = s.sel, 0
         end
@@ -3157,6 +3231,10 @@ local function hold_use(p, s, dt)
         if s.chew >= 1.2 then
             s.eating = nil
             s.food = math.min(100, s.food + d.food)
+            if d.keeps then
+                s.kept = game.time() + d.keeps
+                hint(p, "No hunger for " .. d.keeps // 60 .. " minutes.", 3)
+            end
             if d.heals then
                 health.heal(p, d.heals)
                 sound.to(p, "heal", 0.3)
@@ -3584,7 +3662,7 @@ game.every(1, function()
             local moved = if s.walk_from then kit.dist(s.walk_from, q.pos) else 0
             s.walk_from = q.pos
             local least = if worlds.hard().calm then 20 else 0
-            s.food = math.max(math.min(s.food, least), s.food - (0.05 + (if moved > 5.5 then 0.12 elseif moved > 2 then 0.04 else 0)) * (worlds.hard().hunger or 1) * (1 - 0.1 * trees.rank(p, "belly")))
+            s.food = math.max(math.min(s.food, least), s.food - (0.05 + (if moved > 5.5 then 0.12 elseif moved > 2 then 0.04 else 0)) * (if (s.kept or 0) > game.time() then 0 else worlds.hard().hunger or 1) * (1 - 0.1 * trees.rank(p, "belly")))
             local hp, max = health.get(p), health.max(p)
             if s.food <= 0 then
                 game.damage(p, 2)

@@ -1,0 +1,11 @@
+model i_olives "three olives on a twig"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color a #6a4a78
+color b #55733a
+color c #8a9a6a
+cyl at=0,0.5,0 r=0.03 height=0.5 color=b
+ball at=-0.16,0.24,0.04 size=0.28,0.36,0.28 color=a
+ball at=0.18,0.2,0.02 size=0.28,0.36,0.28 color=b
+ball at=0.02,0.42,0.12 size=0.26,0.34,0.26 color=a
+ball at=0.22,0.7,0 size=0.42,0.1,0.16 color=c
+ball at=-0.22,0.66,0 size=0.4,0.1,0.16 color=c

@@ -199,7 +199,7 @@ local function spawn(a, kind, x, y, z, how)
     local scale = (k.scale or 1) * (0.94 + 0.12 * game.random())
     local pos = { x = c.ox + x + 0.5, y = c.oy + y, z = c.oz + z + 0.5 }
     local id = game.spawn({
-        kind = "zombie", name = k.name, pos = pos, yaw = game.random(360), rig = k.rig or c.zombie, scale = if scale > 1.2 then scale else nil,
+        kind = "zombie", name = k.name, pos = pos, yaw = game.random(360), rig = c.look and c.look[kind] or k.rig or c.zombie, scale = if scale > 1.2 then scale else nil,
         props = { hp = k.hp, max_hp = k.hp, type = kind },
     })
     if not id then

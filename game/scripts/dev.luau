@@ -488,6 +488,7 @@ local KITS = {
     { "Class weapons", {} },
     { "Boss trophies", {} },
     { "Stations and materials", { { "workbench", 1 }, { "forge", 1 }, { "loom", 1 }, { "kiln", 1 }, { "coal", 64 }, { "planks", 64 }, { "copper", 32 }, { "ingot", 32 }, { "carbon", 32 }, { "crystal", 32 }, { "cloth", 32 }, { "steel", 16 }, { "hide", 32 }, { "bone", 32 }, { "tar", 16 }, { "amber", 16 }, { "obsidian", 16 }, { "ice_crystal", 16 }, { "flax", 16 } } },
+    { "Goods of the plains", { { "marble", 64 }, { "marble_statue", 4 }, { "concrete", 64 }, { "olives", 16 }, { "olive_sapling", 8 }, { "olive_oil", 8 }, { "oil_lamp", 8 } } },
     { "Cloth, leather and metal armour", {} },
 }
 for _, set in { "linen", "weave", "hide", "bonehide", "iron", "star" } do

@@ -1,0 +1,10 @@
+model i_olive_sapling "a young olive tree in a clod of earth"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color a #7b4f2e
+color b #8a9a6a
+color c #5c6b3e
+ball at=0,0.14,0 size=0.44,0.28,0.4 sides=6 color=a
+cyl at=0,0.42,0 r=0.035 height=0.5 color=a
+ball at=0.12,0.66,0 size=0.36,0.2,0.24 sides=6 color=b
+ball at=-0.14,0.56,0.02 size=0.32,0.18,0.24 sides=6 color=c
+ball at=0,0.82,0 size=0.26,0.24,0.22 sides=6 color=b

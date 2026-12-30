@@ -1,288 +1,122 @@
-description = "the Harrow King: a gaunt scarecrow king in a ragged coat, sickle in hand"
+description = "Harrow, the last legate of the plains: gold plates, a red cloak, the eagle on his back"
 
 [[parts]]
 name = "hips"
 model = "boss_harrow--hips"
-pivot = [
-    0.0,
-    2.231250047683716,
-    0.0,
-]
-offset = [
-    -0.03125,
-    -0.6218750476837158,
-    0.0,
-]
+pivot = [0.0, 0.84, 0.0]
+offset = [0.0, 0.0, 0.0]
 
 [[parts]]
 name = "spine"
 model = "boss_harrow--spine"
 parent = "hips"
-pivot = [
-    0.0,
-    0.2999999523162842,
-    0.0,
-]
-offset = [
-    0.03125,
-    0.25,
-    0.0,
-]
+pivot = [0.0, 0.16, 0.0]
+offset = [0.0, 0.09375, 0.0]
 
 [[parts]]
 name = "chest"
 model = "boss_harrow--chest"
 parent = "spine"
-pivot = [
-    0.0,
-    0.48000001907348633,
-    0.0,
-]
-offset = [
-    -0.078125,
-    0.5199999809265137,
-    0.0,
-]
+pivot = [0.0, 0.17, 0.0]
+offset = [-0.0625, 0.1875, -0.0625]
 
 [[parts]]
 name = "neck"
 model = "boss_harrow--neck"
 parent = "chest"
-pivot = [
-    0.0,
-    0.9000000953674316,
-    0.0,
-]
-offset = [
-    0.0,
-    0.10437488555908203,
-    0.0,
-]
+pivot = [0.0, 0.25, 0.0]
+offset = [0.0, 0.0, 0.0]
 
 [[parts]]
 name = "head"
 model = "boss_harrow--head"
 parent = "neck"
-pivot = [
-    0.0,
-    0.19999980926513672,
-    0.0,
-]
-offset = [
-    0.046875,
-    0.4043750762939453,
-    0.0,
-]
-
-[[parts]]
-name = "crown"
-model = "boss_harrow--crown"
-parent = "head"
-pivot = [
-    0.0,
-    0.7799997329711914,
-    0.0,
-]
-offset = [
-    0.0,
-    0.2337503433227539,
-    0.0,
-]
+pivot = [0.0, 0.02, 0.0]
+offset = [0.03125, 0.28125, 0.0]
 
 [[parts]]
 name = "arm_r"
 model = "boss_harrow--arm_r"
 parent = "chest"
-pivot = [
-    0.0,
-    0.7400000095367432,
-    0.7400000095367432,
-]
-offset = [
-    0.0,
-    -0.3450000286102295,
-    -0.005625009536743164,
-]
+pivot = [0.0, 0.22, 0.285]
+offset = [0.0, -0.0625, 0.03125]
 
 [[parts]]
 name = "arm_l"
 model = "boss_harrow--arm_l"
 parent = "chest"
-pivot = [
-    0.0,
-    0.7400000095367432,
-    -0.7400000095367432,
-]
-offset = [
-    0.0,
-    -0.3450000286102295,
-    0.005625009536743164,
-]
+pivot = [0.0, 0.22, -0.285]
+offset = [0.0, -0.0625, -0.03125]
 
 [[parts]]
 name = "elbow_r"
 model = "boss_harrow--elbow_r"
 parent = "arm_r"
-pivot = [
-    0.0,
-    -0.7400000095367432,
-    0.0,
-]
-offset = [
-    0.0,
-    -0.29250001907348633,
-    -0.005625009536743164,
-]
+pivot = [0.0, -0.25, 0.0]
+offset = [0.0, -0.09375, 0.0]
 
 [[parts]]
 name = "elbow_l"
 model = "boss_harrow--elbow_l"
 parent = "arm_l"
-pivot = [
-    0.0,
-    -0.7400000095367432,
-    0.0,
-]
-offset = [
-    0.0,
-    -0.29250001907348633,
-    0.005625009536743164,
-]
+pivot = [0.0, -0.25, 0.0]
+offset = [0.0, -0.09375, 0.0]
 
 [[parts]]
 name = "hand_r"
 model = "boss_harrow--hand_r"
 parent = "elbow_r"
-pivot = [
-    0.0,
-    -0.6800000667572021,
-    0.0,
-]
-offset = [
-    0.03125,
-    -0.19062495231628418,
-    0.009999990463256836,
-]
+pivot = [0.0, -0.202, 0.0]
+offset = [0.59375, -0.03125, 0.0]
 
 [[parts]]
 name = "hand_l"
 model = "boss_harrow--hand_l"
 parent = "elbow_l"
-pivot = [
-    0.0,
-    -0.6800000667572021,
-    0.0,
-]
-offset = [
-    0.03125,
-    -0.19062495231628418,
-    -0.009999990463256836,
-]
-
-[[parts]]
-name = "sickle_r"
-model = "boss_harrow--sickle_r"
-parent = "hand_r"
-pivot = [
-    0.05000000074505806,
-    -0.20000004768371582,
-    0.0,
-]
-offset = [
-    0.6687499992549419,
-    0.6656250953674316,
-    -0.005625009536743164,
-]
+pivot = [0.0, -0.202, 0.0]
+offset = [0.03125, -0.03125, 0.0]
 
 [[parts]]
 name = "leg_r"
 model = "boss_harrow--leg_r"
 parent = "hips"
-pivot = [
-    0.0,
-    -0.019999980926513672,
-    0.27000001072883606,
-]
-offset = [
-    0.0,
-    -0.47687506675720215,
-    -0.00437501072883606,
-]
+pivot = [0.0, -0.01, 0.105]
+offset = [0.0, -0.1875, 0.0]
 
 [[parts]]
 name = "leg_l"
 model = "boss_harrow--leg_l"
 parent = "hips"
-pivot = [
-    0.0,
-    -0.019999980926513672,
-    -0.27000001072883606,
-]
-offset = [
-    0.0,
-    -0.47687506675720215,
-    0.00437501072883606,
-]
+pivot = [0.0, -0.01, -0.105]
+offset = [0.0, -0.1875, 0.0]
 
 [[parts]]
 name = "knee_r"
 model = "boss_harrow--knee_r"
 parent = "leg_r"
-pivot = [
-    0.0,
-    -1.0,
-    0.0,
-]
-offset = [
-    0.0,
-    -0.46125006675720215,
-    -0.00437501072883606,
-]
+pivot = [0.0, -0.394, 0.0]
+offset = [0.0, -0.15625, 0.0]
 
 [[parts]]
 name = "knee_l"
 model = "boss_harrow--knee_l"
 parent = "leg_l"
-pivot = [
-    0.0,
-    -1.0,
-    0.0,
-]
-offset = [
-    0.0,
-    -0.46125006675720215,
-    0.00437501072883606,
-]
+pivot = [0.0, -0.394, 0.0]
+offset = [0.0, -0.15625, 0.0]
 
 [[parts]]
 name = "foot_r"
 model = "boss_harrow--foot_r"
 parent = "knee_r"
-pivot = [
-    0.0,
-    -1.0,
-    0.0,
-]
-offset = [
-    0.125,
-    -0.08625006675720215,
-    -0.00437501072883606,
-]
+pivot = [0.0, -0.336, 0.0]
+offset = [0.03125, -0.03125, 0.0]
 
 [[parts]]
 name = "foot_l"
 model = "boss_harrow--foot_l"
 parent = "knee_l"
-pivot = [
-    0.0,
-    -1.0,
-    0.0,
-]
-offset = [
-    0.125,
-    -0.08625006675720215,
-    0.00437501072883606,
-]
+pivot = [0.0, -0.336, 0.0]
+offset = [0.03125, -0.03125, 0.0]
 
 [clips.attack]
 length = 0.95

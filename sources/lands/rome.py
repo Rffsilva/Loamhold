@@ -3,7 +3,7 @@ Run: python3 sources/lands/rome.py [names]
 Every site's model begins DEEP metres below the ground it stands on (its footing), see scripts/places.luau."""
 import sys
 import numpy as np
-from vox import Vox
+from vox import Vox, ids
 
 DEEP = 3
 
@@ -451,7 +451,153 @@ def spiral(wide, k, m="travertine"):
     return v
 
 
+def temple():
+    """A temple of the state: steps, a podium cast in concrete, six columns in front, the roof half gone."""
+    v = Vox(18, 17, 26)
+    G = DEEP
+    footing(v, 0, 0, 18, 26)
+    v.box("roman_concrete", 1, G, 5, 17, G + 2, 25).box("travertine", 0.75, G + 1.75, 4.75, 17.25, G + 2, 25.25)
+    for k in range(4):
+        v.box("travertine", 4, G, 1 + k, 14, G + 0.5 * (k + 1), 5)
+    v.box("roman_concrete", 3, G, 1, 4, G + 2, 5).box("roman_concrete", 14, G, 1, 15, G + 2, 5)
+    F = G + 2
+    v.box("marble", 2, F - 0.125, 6, 16, F, 24)
+    # the room of the god: concrete behind painted plaster
+    for a in ((3, 12, 15, 13), (3, 23, 15, 24), (3, 12, 4, 24), (14, 12, 15, 24)):
+        v.box("roman_concrete", a[0], F, a[1], a[2], F + 6, a[3])
+    v.box("roman_red", 4, F, 13, 14, F + 2, 13.1).box("roman_red", 4, F, 22.9, 14, F + 2, 23).box("roman_red", 4, F, 13, 4.1, F + 2, 23).box("roman_red", 13.9, F, 13, 14, F + 2, 23)
+    v.box(None, 8, F, 12, 10, F + 4, 13.2)
+    v.ruin(21, F + 2.5, F + 8.5, 1.0)
+    for i, x in enumerate((2.5, 5.1, 7.7, 10.3, 12.9, 15.5)):
+        column(v, x, 6.5, F, 6, 0.5, broken=(0, 0, 0, 0, 2.2, 3.6)[i])
+    for i, x in enumerate((2.5, 15.5)):
+        column(v, x, 9.5, F, 6, 0.5, broken=(0, 1.5)[i])
+    v.box("marble", 1.7, F + 6, 5.8, 11.2, F + 7, 7.2).box("roman_red", 2, F + 6.3, 5.75, 11, F + 6.7, 5.8)
+    for k in range(6):
+        v.box("marble", 1.7 + k * 1.1, F + 7 + k * 0.5, 5.8, 11.2 - max(0, k - 3) * 1.2, F + 7.5 + k * 0.5, 7)
+    # the statue inside, on its block
+    v.box("travertine", 8, F, 20, 10, F + 1, 22).put(statue(y=0.0), 8.5, F + 1, 20.5, 2)
+    rubble(v, 26, 1, 1, 17, 25, 22, ("roman_concrete", "marble", "travertine"))
+    ivy(v, 23)
+    return v
+
+
+def triumph():
+    """An arch for a victory nobody remembers: concrete, faced with travertine, marble panels."""
+    v = Vox(14, 16, 5)
+    G = DEEP
+    footing(v, 0, 0, 14, 5)
+    v.box("roman_concrete", 1, G, 1, 13, G + 11, 4).box("travertine", 1, G, 1, 5, G + 8, 4).box("travertine", 9, G, 1, 13, G + 8, 4).grow(("travertine",), "roman_concrete", 0.4, 33, 2.5)
+    v.where(None, lambda X, Y, Z: (abs(X - 7) < 2.5) & (Y >= G) & ((Y < G + 5) | (np.hypot(X - 7, Y - G - 5) < 2.5)))
+    v.where("roman_ochre", lambda X, Y, Z: (Y >= G + 5) & (abs(np.hypot(X - 7, Y - G - 5) - 2.75) < 0.25) & ((abs(Z - 1) < 0.1) | (abs(Z - 4) < 0.1)))
+    for z0, z1 in ((0.75, 1), (4, 4.25)):
+        v.box("travertine", 0.75, G + 8, z0, 13.25, G + 8.5, z1).box("travertine", 0.75, G, z0, 4.5, G + 1, z1).box("travertine", 9.5, G, z0, 13.25, G + 1, z1).box("marble", 2, G + 9, z0 + 0.1, 12, G + 10.4, z1)
+        v.box("marble", 1.75, G + 3, z0 + 0.1, 3.75, G + 5, z1).box("marble", 10.25, G + 3, z0 + 0.1, 12.25, G + 5, z1)
+        for k in range(8):
+            v.box("bronze", 2.8 + k * 1.1, G + 9.3, z0, 3.4 + k * 1.1, G + 10, z1)
+    v.box("travertine", 0.75, G + 11, 0.75, 13.25, G + 11.5, 4.25)
+    v.ruin(31, G + 8, G + 14, 1.5)
+    ivy(v, 32, 0.08)
+    return v
+
+
+def monument():
+    """A soldier on a block, alone in the wheat."""
+    v = Vox(5, 11, 5)
+    footing(v, 0, 0, 5, 5)
+    v.box("travertine", 0.5, DEEP, 0.5, 4.5, DEEP + 0.5, 4.5).box("roman_concrete", 1, DEEP + 0.5, 1, 4, DEEP + 2, 4).box("marble", 1.5, DEEP + 1, 3.95, 3.5, DEEP + 1.7, 4.05)
+    m, y = "marble", DEEP + 2
+    v.cyl(m, 2.15, 2.4, 0.22, y, y + 1.5, 0.27).cyl(m, 2.85, 2.65, 0.22, y, y + 1.5, 0.27)  # legs
+    v.cyl(m, 2.5, 2.5, 0.62, y + 1.2, y + 1.9, 0.48).cyl(m, 2.5, 2.5, 0.46, y + 1.9, y + 3, 0.62)  # skirt, chest
+    v.ball(m, 1.9, y + 2.9, 2.5, 0.28).ball(m, 3.1, y + 2.9, 2.5, 0.28).cyl(m, 2.5, 2.5, 0.16, y + 2.95, y + 3.25)
+    v.ball(m, 2.5, y + 3.5, 2.5, 0.32, 0.38, 0.32).box(m, 2.44, y + 3.7, 2.05, 2.56, y + 4.1, 2.95)  # head, crest
+    v.box(m, 1.65, y + 1.8, 2.35, 1.95, y + 2.9, 2.65).box(m, 3.0, y + 2.6, 2.4, 3.3, y + 2.9, 3.4)  # arms
+    v.box(m, 3.05, y, 3.2, 3.2, y + 4.6, 3.35).box("bronze", 3.02, y + 4.6, 3.17, 3.23, y + 5, 3.38)  # spear
+    v.where(m, lambda X, Y, Z: (np.hypot((X - 1.7) / 0.6, (Y - y - 1.0) / 1.0) < 1) & (abs(Z - 2.95) < 0.09))  # shield
+    v.ball("bronze", 1.7, y + 1.0, 3.05, 0.16)
+    return v
+
+
+def quarry():
+    """A cut in the plain, three steps down into white marble; a column half freed from the rock, a crane."""
+    v = Vox(20, 11, 18)
+    G = DEEP
+    v.box("marble", 0, 0, 0, 20, G, 18)
+    v.box("meadow", 0, G - 0.125, 0, 20, G, 18)
+    for k, (a, b) in enumerate(((2, 16), (4, 14), (7, 12))):
+        v.box(None, a, G - 1 - k, 2 + k * 2, 18 - k * 2, G + 1, b)
+    # what still stands of the hill, with the seams where blocks were split off
+    for x, z, w, d, h in ((0, 0, 7, 2, 4), (7, 0, 6, 2, 3), (0, 2, 2, 9, 3), (0, 11, 2, 5, 2), (13, 0, 5, 2, 2), (2, 2, 3, 1, 2), (2, 3, 1, 4, 1), (9, 2, 2, 1, 1)):
+        v.box("marble", x, G, z, x + w, G + h, z + d)
+    full = v.a == ids()["marble"]
+    X, Y, Z = np.ogrid[: v.a.shape[0], : v.a.shape[1], : v.a.shape[2]]
+    row = Y // 16
+    v.a[full & ((Y % 16 == 0) | ((X + row * 8) % 32 == 0) | ((Z + row * 8) % 32 == 0)) & (Y < (G + 4) * 16 - 1)] = ids()["travertine"]
+    r = np.random.default_rng(40)
+    for _ in range(9):
+        x, z = r.integers(0, 13), r.integers(0, 2)
+        v.box(None, x, G + 2, z, x + 1, G + 5, z + 1)
+    for k in range(9):
+        v.box("basalt", 0.7 + k * 1.3, G + 1.2, 1.94, 0.8 + k * 1.3, G + 1.9, 2)
+    # a column lying in its bed, blocks ready to go, ropes, the crane
+    v.where("marble", lambda X, Y, Z: (np.hypot(Y - G + 0.4, Z - 13.5) < 0.6) & (X > 8) & (X < 14))
+    for x, z in ((14.5, 6), (16, 8.4), (3, 8), (17, 14.6)):
+        v.box("marble", x, G - 1, z, x + 1, G, z + 1)
+    v.box("marble", 14.5, G, 6, 15.5, G + 1, 7).box("bark", 17.2, 0.5, 4, 17.6, G + 6, 4.4).box("bark", 13, G + 5.4, 4.05, 17.6, G + 5.7, 4.35).box("bark", 13.2, G + 3, 4.15, 13.3, G + 5.4, 4.25).box("marble", 12.8, G + 2.2, 3.7, 13.8, G + 3, 4.7)
+    rubble(v, 12, 2, 2, 17, 15, 41, ("marble", "travertine"))
+    return v
+
+
+# what players plant, and what they make (one block each, or a little tree)
+def olive_tree(kind):
+    if kind == 1:
+        v = Vox(1, 1, 1)
+        v.box("bark", 0.44, 0, 0.44, 0.56, 0.5, 0.56)
+        for x, y, z in ((0.3, 0.4, 0.4), (0.5, 0.55, 0.5), (0.45, 0.45, 0.62), (0.6, 0.38, 0.3)):
+            v.box("olive_leaf", x - 0.12, y, z - 0.12, x + 0.18, y + 0.25, z + 0.18)
+        return v
+    v = Vox(3, 3, 3)
+    v.box("bark", 1.3, 0, 1.3, 1.7, 0.6, 1.7).box("bark", 1.2, 0.5, 1.35, 1.55, 1.3, 1.65).box("bark", 1.5, 0.45, 1.3, 1.85, 1.35, 1.6)
+    for x, y, z, s in ((0.95, 1.75, 1.3, 0.85), (2.0, 1.8, 1.5, 0.85), (1.5, 2.2, 1.2, 0.8), (1.45, 2.05, 2.0, 0.8)):
+        v.where("olive_leaf", lambda X, Y, Z: (Y > 1) & (np.floor(abs(X - x) * 4) / 4 + np.floor(abs(Y - y) * 4) / 3 + np.floor(abs(Z - z) * 4) / 4 < s), over=False)
+    if kind == 3:
+        r = np.random.default_rng(5)
+        leaf, fruit = ids()["olive_leaf"], ids()["olive_fruit"]
+        full = np.pad(v.a > 0, 1)
+        air = np.zeros_like(full)
+        for ax in range(3):
+            for d in (1, -1):
+                air |= ~np.roll(full, d, ax)
+        out = np.argwhere((v.a == leaf) & air[1:-1, 1:-1, 1:-1])
+        for x, y, z in out[r.choice(len(out), 90, replace=False)]:
+            v.a[x : x + 2, max(0, y - 1) : y + 1, z : z + 2] = fruit
+    return v
+
+
+def cube(m):
+    return Vox(1, 1, 1).box(m, 0, 0, 0, 1, 1, 1)
+
+
+def small_statue():
+    v = Vox(1, 2, 1)
+    s = statue(y=0.0).a[:, :44, :]
+    small = s[::2, ::2, ::2]
+    v.box("travertine", 0.1, 0, 0.1, 0.9, 0.4, 0.9).box("bronze", 0.3, 0.12, 0.88, 0.7, 0.28, 0.92)
+    b = Vox(1, 2, 1)
+    b.a = small
+    return v.put(b, 0.25, 0.4, 0.25)
+
+
+def oil_lamp():
+    v = Vox(1, 1, 1)
+    v.cyl("terracotta", 0.5, 0.5, 0.22, 0, 0.08).cyl("terracotta", 0.5, 0.5, 0.12, 0.08, 0.2).cyl("terracotta", 0.5, 0.5, 0.2, 0.2, 0.45, 0.32).cyl("olive_fruit", 0.5, 0.5, 0.24, 0.42, 0.45)
+    v.cyl("lib_flame", 0.5, 0.5, 0.16, 0.45, 0.9, 0.04)
+    return v
+
+
 PARTS = {
+    "b_olive1": lambda: olive_tree(1), "b_olive2": lambda: olive_tree(2), "b_olive3": lambda: olive_tree(3),
+    "i_marble": lambda: cube("marble"), "i_concrete": lambda: cube("roman_concrete"), "i_marble_statue": small_statue, "i_oil_lamp": oil_lamp,
     "c_niche": niche, "c_arch": arch, "c_sarcophagus": sarcophagus, "c_brazier": lambda: brazier(False), "c_brazier_on": lambda: brazier(True), "c_lamp": lamp, "c_ring": ring,
     "c_statue": statue, "c_ferryman": ferryman, "c_coin": coin, "c_urns": urns, "c_debris": debris, "c_pillar": pillar,
     **{f"c_tablet{n}": lambda n=n: tablet(n) for n in (1, 2, 3, 4)},
@@ -459,6 +605,7 @@ PARTS = {
 }
 
 SITES = {
+    "r_temple": temple, "r_triumph": triumph, "r_monument": monument, "r_quarry": quarry,
     "r_villa": villa, "r_villa_cellar": lambda: villa(True), "r_farm": farm, "r_well": well, "r_well_dry": lambda: well(True),
     "r_aqueduct1": lambda: aqueduct(0), "r_aqueduct2": lambda: aqueduct(1), "r_aqueduct3": lambda: aqueduct(3), "r_shrine": shrine, "r_camp": camp,
     "r_cypress": cypress, "r_olive": olive, "r_broken_tree": broken_tree, "r_broken_tree_open": lambda: broken_tree(True),

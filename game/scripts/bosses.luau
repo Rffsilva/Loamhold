@@ -33,11 +33,11 @@ local FIGHT_RANGE = 38 -- players this close to the middle are in the fight
 -- makes every move come sooner.
 M.LIST = {
     {
-        id = "harrow", name = "The Harrow King", biome = "plains", rig = "boss_harrow", scale = 2.6, hp = 20000,
-        hit = 40, every = 2.0, reach = 3.4, speed = 4.5, floor = "grass", edge = "ruin_stone", pillar = "lib_stone", trophy = "harrow_crown",
+        id = "harrow", name = "Harrow, Last of the Legion", biome = "plains", rig = "boss_harrow", scale = 2.6, hp = 20000,
+        hit = 40, every = 2.0, reach = 3.4, speed = 4.5, floor = "sand", edge = "travertine", pillar = "marble", trophy = "harrow_crown",
         moves = { { "furrow", 6, 13 }, { "crows", 11, 17 } },
-        phase2 = { at = 0.5, say = "The Harrow King calls his scarecrows!", moves = { { "scarecrows", 0, 40 } } },
-        about = "Burning furrows run from him in lines; step aside. Crows circle one of you: that one moves away from the others.",
+        phase2 = { at = 0.5, say = "Harrow calls up his guard!", moves = { { "scarecrows", 0, 40 } } },
+        about = "Fire runs from him in lines; step aside. Archers mark one of you: that one moves away from the others.",
     },
     {
         id = "bramble", name = "Mother Bramblehart", biome = "forest", rig = "boss_bramble", scale = 2.8, hp = 22000,
@@ -224,7 +224,7 @@ function MOVES.furrow(f)
         end
     end
     moves.foe(f.boss, "doom")
-    tell_all(f, "Burning furrows: step out of the lines!", 2.5)
+    tell_all(f, "Fire runs along the ground: step out of the lines!", 2.5)
     game.after(2.2, function()
         if fights[f.id] ~= f then
             return
@@ -283,7 +283,7 @@ function MOVES.scarecrows(f)
         local at = spot_in(f, 9)
         game.effect("poof", at)
         sound.at("whoosh", at, 0.3)
-        enemy(f, "scarecrow", at, "boss_harrow", nil, 10, 300, { run = true, reach = 0 }) -- (foes.luau strikes)
+        enemy(f, "scarecrow", at, "dead_legionary", nil, 10, 300, { run = true, reach = 0 }) -- (foes.luau strikes)
     end
     return 1
 end

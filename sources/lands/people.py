@@ -70,7 +70,28 @@ def archer():
     return s
 
 
+def legate():
+    """Harrow: gold plates, a red cloak, a torn laurel, a sword as long as a man, the eagle on his back."""
+    s = [q for q in roman(shield=False, crest="across", officer=True) if q[4] != "iron_dark"]
+    s += [box("chest", (-0.17, -0.1, 0), (0.04, 0.72, 0.5), "red"), box("chest", (-0.2, -0.45, 0.05), (0.04, 0.4, 0.44), "red"), box("chest", (-0.19, -0.7, -0.12), (0.04, 0.2, 0.16), "red")]
+    s += [box("chest", (0.15, 0.1, 0), (0.03, 0.2, 0.2), "gold"), box("chest", (0.165, 0.1, 0), (0.03, 0.08, 0.08), "glow"), box("spine", (0.15, 0.03, 0), (0.03, 0.06, 0.46), "gold")]
+    s += pair(box("arm_r", (0, 0.09, 0.03), (0.25, 0.08, 0.25), "gold")) + pair(box("elbow_r", (0, -0.12, 0), (0.15, 0.16, 0.145), "gold"))
+    s += [box("chest", (-0.24, 0.35, -0.16), (0.04, 1.3, 0.04), "leather"), box("chest", (-0.24, 1.02, -0.16), (0.07, 0.14, 0.12), "gold"), box("chest", (-0.24, 1.1, -0.02), (0.05, 0.1, 0.2), "gold"), box("chest", (-0.24, 1.1, -0.3), (0.05, 0.1, 0.2), "gold"),
+          box("chest", (-0.24, 0.85, -0.16), (0.04, 0.05, 0.34), "bronze"), box("chest", (-0.24, 0.66, -0.16), (0.03, 0.32, 0.28), "red")]
+    s += [box("hand_r", (0.1, -0.06, 0), (0.2, 0.045, 0.045), "leather"), box("hand_r", (0.21, -0.06, 0), (0.04, 0.07, 0.24), "gold"), box("hand_r", (0.7, -0.06, 0), (0.95, 0.09, 0.03), "iron"), box("hand_r", (0.68, -0.06, 0), (0.85, 0.03, 0.04), "glow"), box("hand_r", (1.2, -0.06, 0), (0.08, 0.05, 0.03), "iron")]
+    return s
+
+
+def of_harrow():
+    """The moves of the boss before him, without the tracks of the parts he no longer has."""
+    import re
+    c = clips("boss_harrow", ["attack", "doom", "fall", "idle", "jump", "roar", "run", "slam", "sprint", "throw", "walk"])
+    keep = lambda t: "".join(b for b in re.split(r"(?=^\[)", t, flags=re.M) if not re.match(r"\[\[clips\.\w+\.tracks\.(crown|sickle_r)\]\]", b))
+    return {k: keep(t) for k, t in c.items()}
+
+
 FIGURES = {
+    "boss_harrow": lambda n: rig(n, "Harrow, the last legate of the plains: gold plates, a red cloak, the eagle on his back", legate(), ROME, of_harrow()),
     "dead_legionary": lambda n: rig(n, "a dead soldier of the plains behind his great shield", roman() + sword(), ROME, usual(guard=GUARD)),
     "dead_archer": lambda n: rig(n, "a dead archer of the plains", archer(), ROME, usual()),
     "dead_centurion": lambda n: rig(n, "a dead officer: his crest stands across the helmet", roman(crest="across", officer=True) + sword(), ROME, usual(guard=GUARD)),

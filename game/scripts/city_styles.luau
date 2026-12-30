@@ -3,7 +3,7 @@
 -- the street, building() names something that can fall, nest() a nest.
 -- world: none
 
-local AIR, WALL, FRAME, FLOOR, ROOF, GLASS, STONE, TRIM, LIGHT, CLOTH = 0, 1, 2, 3, 4, 5, 6, 7, 8, 9
+local AIR, WALL, FRAME, FLOOR, ROOF, GLASS, STONE, TRIM, LIGHT, CLOTH, OTHER = 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11
 local S = 96
 local M = {}
 
@@ -163,81 +163,220 @@ local function lamps(c, tall)
     end
 end
 
----------------------------------------------------------------- Harrowgate: timber and plaster
+---------------------------------------------------------------- Harrowgate: a Roman city
+
+-- A column of marble on a stone foot, with a head as wide.
+local function column(c, x, y, z, tall, broken)
+    c:put(x, y, z, x + 1, y + tall - (broken or 0), z + 1, TRIM)
+end
+
+-- A round arch over a way of `wide` metres along x (or z), `deep` thick: only its curve, put over an opening.
+local function vault(c, x, y, z, wide, deep, along_x, code)
+    for k = 0, wide // 2 - 1 do
+        local r = wide / 2
+        local up = math.floor(math.sqrt(math.max(0, r * r - (r - k - 0.5) ^ 2)))
+        for _, at in { k, wide - 1 - k } do
+            if along_x then
+                c:put(x + at, y + up, z, x + at + 1, y + wide // 2 + 1, z + deep, code)
+            else
+                c:put(x, y + up, z + at, x + deep, y + wide // 2 + 1, z + at + 1, code)
+            end
+        end
+    end
+end
 
 function M.harrowgate(c, breathe)
-    streets(c, c.street)
-    lots(function(x, z, i, k)
-        local seed = i * 10 + k
-        if i == 3 and k == 2 then
-            -- the church: a long nave and a steeple
-            c:put(x + 5, 0, z, x + 17, 9, z + 17, STONE)
-            c:put(x + 6, 0, z + 1, x + 16, 9, z + 16, AIR)
-            for w = z + 2, z + 13, 4 do
-                c:put(x + 5, 3, w, x + 6, 7, w + 2, GLASS)
-                c:put(x + 16, 3, w, x + 17, 7, w + 2, GLASS)
+    -- two great roads crossing, lanes between the houses
+    c:pave(43, 0, 53, S, c.street)
+    c:pave(0, 43, S, 53, c.street)
+    for _, a in { 3, 21 } do
+        c:pave(a - 3, 3, a, 43, c.street)
+        c:pave(3, a - 3, 43, a, c.street)
+        c:pave(a - 3, 53, a, 93, c.street)
+        c:pave(3, a + 50, 43, a + 53, c.street)
+    end
+    local shop = { wall = WALL, low = GLASS, bay = 3, glass = 0, tall = 3 }
+    -- north west: tenements, four and five floors high, with shops under awnings
+    for i, x in { 3, 24 } do
+        for k, z in { 3, 24 } do
+            local seed = i * 10 + k
+            local top = house(c, x + 1, z + 1, 16, 16, 3 + math.floor(hash(seed, 1, 0) * 3), seed, shop)
+            c:put(x, 4, z, x + 18, 5, z + 18, FRAME)
+            c:put(x + 1, 4, z + 1, x + 17, 5, z + 17, FLOOR)
+            c:put(x + 2, 4, z + 2, x + 7, 8, z + 3, AIR) -- (the steps go up here)
+            for a = 2, 13, 5 do
+                c:put(x + a, 0, z + 16, x + a + 3, 3, z + 17, AIR)
+                c:put(x + a, 3, z + 17, x + a + 3, 4, z + 19, CLOTH)
             end
-            gable(c, x + 5, z, x + 17, z + 17, 9, ROOF, STONE)
-            c:put(x, 0, z + 5, x + 7, 24, z + 12, STONE)
-            c:put(x + 1, 0, z + 6, x + 6, 24, z + 11, AIR)
-            for f = 6, 18, 6 do
-                c:put(x, f, z + 5, x + 7, f + 1, z + 12, FLOOR)
+            -- roofs of tile round an open court
+            for r = 0, 2 do
+                c:put(x + r, top + r, z + r, x + 18 - r, top + r + 1, z + 18 - r, ROOF)
+                c:put(x + r + 2, top + r, z + r + 2, x + 16 - r, top + r + 1, z + 16 - r, AIR)
             end
-            c:put(x, 19, z + 7, x + 7, 22, z + 10, AIR)
-            c:put(x + 2, 19, z + 5, x + 5, 22, z + 12, AIR)
-            for s = 0, 3 do
-                c:put(x + s, 24 + s * 3, z + 5 + s, x + 7 - s, 27 + s * 3, z + 12 - s, ROOF)
+            c:building(x, z, x + 18, z + 18, top + 3, "tenement")
+            if seed ~= 22 then
+                c:nest(x + 9, 0, z + 9)
             end
-            c:put(x, 0, z + 7, x + 7, 4, z + 10, AIR)
-            c:building(x, z + 5, x + 7, z + 12, 37, "steeple")
-            c:building(x + 5, z, x + 17, z + 17, 17, "church")
-            c:nest(x + 11, 0, z + 8)
-        elseif hash(seed, 2, 0) < 0.68 then
-            -- two houses side by side
-            for n = 0, 1 do
-                local hx, w = x + 1 + n * 9, 7
-                local f = 2 + math.floor(hash(seed, n, 3) * 2)
-                local deep = 11 + math.floor(hash(seed, n, 4) * 5)
-                w = 8
-                hx = x + n * 9
-                local top = house(c, hx, z + 1, w, deep - 1, f, seed + n, { wall = WALL, low = if hash(seed, n, 9) < 0.6 then STONE else WALL, beams = true, glass = 0.5 })
-                top = gable(c, hx, z + 1, hx + w, z + deep, top, ROOF, WALL)
-                c:building(hx, z + 1, hx + w, z + deep, top, "house")
-            end
-        else
-            -- a big inn whose upper storeys reach out
-            local top = house(c, x + 2, z + 2, 13, 13, 3, seed, { wall = WALL, low = STONE, beams = true, over = true, glass = 0.5 })
-            top = gable(c, x + 1, z + 1, x + 16, z + 16, top, ROOF, WALL)
-            c:building(x + 1, z + 1, x + 16, z + 16, top, "inn")
+            breathe()
         end
-        if (i == 1 and k == 1) or (i == 4 and k == 1) or (i == 1 and k == 4) then
-            c:nest(x + 4, 0, z + 5)
-        end
-    end, breathe)
-    -- the market in the middle: stalls and a well
+    end
+    -- north east: the forum. A temple at its head, columns down both sides, a rider's block in the middle
+    c:pave(53, 3, 93, 43, "travertine")
+    c:put(61, 0, 5, 85, 3, 25, STONE)
+    for n = 0, 5 do
+        c:put(65, 0, 25 + n, 81, 3 - n // 2, 26 + n, FRAME)
+    end
+    c:put(64, 3, 6, 82, 12, 18, WALL)
+    c:put(65, 3, 7, 81, 12, 17, AIR)
+    c:put(64, 3, 6, 82, 5, 18, GLASS)
+    c:put(65, 3, 7, 81, 5, 17, AIR)
+    c:put(70, 3, 17, 76, 9, 18, AIR)
+    c:put(72, 3, 9, 74, 5, 11, FRAME) -- the god is gone, somebody else sits here
+    c:put(71, 3, 8, 75, 4, 12, FRAME)
     for n = 0, 7 do
-        local x, z = 43 + (n % 2) * 7, 26 + n * 6
-        if z < 44 or z > 52 then
-            for _, q in { { 0, 0 }, { 3, 0 }, { 0, 3 }, { 3, 3 } } do
-                c:put(x + q[1], 0, z + q[2], x + q[1] + 1, 3, z + q[2] + 1, FRAME)
-            end
-            c:put(x, 3, z, x + 4, 4, z + 4, CLOTH)
-            c:put(x + 1, 0, z, x + 3, 1, z + 1, FLOOR)
+        column(c, 62 + n * 3 + (if n > 3 then 1 else 0), 3, 23, 9, if n == 6 then 4 else 0)
+        if n < 6 then
+            column(c, 62, 3, 6 + n * 3, 9)
+            column(c, 84, 3, 6 + n * 3, 9, if n == 4 then 3 else 0)
         end
     end
-    c:put(46, 0, 46, 50, 1, 50, STONE)
-    c:put(47, 0, 47, 49, 1, 49, AIR)
-    -- a palisade with four gates
+    c:put(61, 12, 5, 85, 13, 25, TRIM)
+    c:put(65, 12, 7, 81, 13, 17, AIR)
+    gable(c, 61, 5, 85, 25, 13, ROOF, TRIM)
+    c:put(76, 11, 18, 86, 26, 26, AIR) -- a corner of the roof came down
+    c:building(61, 5, 85, 25, 25, "temple")
+    breathe()
+    for _, x in { 54, 90 } do
+        for z = 8, 41, 3 do
+            column(c, x, 0, z, 6, if hash(x, z, 2) < 0.2 then 3 else 0)
+        end
+        c:put(if x == 54 then 53 else 92, 0, 7, if x == 54 then 54 else 93, 7, 42, WALL)
+        c:put(if x == 54 then 53 else 90, 6, 7, if x == 54 then 56 else 93, 7, 42, ROOF)
+        c:building(if x == 54 then 53 else 90, 7, if x == 54 then 56 else 93, 42, 7, "colonnade")
+    end
+    c:put(71, 0, 34, 76, 2, 39, STONE)
+    c:put(72, 2, 35, 75, 4, 38, FRAME)
+    c:put(72, 4, 36, 73, 6, 37, TRIM) -- of the statue only the legs are left
+    c:put(74, 4, 36, 75, 5, 37, TRIM)
+    c:nest(66, 0, 33)
+    breathe()
+    -- south east: the arena, rows of seats round the sand, arches outside
+    local mx, mz = 73, 73
+    c:pave(54, 54, 92, 92, "sand")
+    for z = -20, 20 do
+        for x = -20, 20 do
+            local r = math.sqrt(x * x + z * z)
+            if r >= 11 and r < 20 then
+                local row = math.floor((r - 11) / 1.5)
+                local gate = math.abs(x) < 2 or math.abs(z) < 2
+                local high = 3 + row
+                c:put(mx + x, 0, mz + z, mx + x + 1, high, mz + z + 1, if r < 12 then GLASS else STONE)
+                if r >= 18.4 then
+                    local a = math.floor((math.atan2(z, x) + math.pi) * 19 / 3)
+                    local fallen = math.sin(math.atan2(z, x) * 2 + 0.6) > 0.55
+                    local top = if fallen then 7 + a % 3 else 14
+                    c:put(mx + x, 0, mz + z, mx + x + 1, top, mz + z + 1, FRAME)
+                    if a % 3 ~= 0 then -- the arches, one row over the other
+                        for floor = 1, if fallen then 0 else 2 do
+                            c:put(mx + x, floor * 5 - 1, mz + z, mx + x + 1, floor * 5 + 2, mz + z + 1, AIR)
+                        end
+                    end
+                end
+                if gate then
+                    c:put(mx + x, 0, mz + z, mx + x + 1, 4, mz + z + 1, AIR)
+                end
+            end
+        end
+        breathe()
+    end
+    c:building(53, 53, 94, 94, 15, "arena")
+    c:nest(mx, 0, mz)
+    -- south west: the baths under their dome, two houses round a court, a market
+    c:put(3, 0, 55, 21, 8, 72, WALL)
+    c:put(4, 0, 56, 20, 8, 71, AIR)
+    c:put(3, 0, 55, 21, 2, 72, GLASS)
+    c:put(4, 0, 56, 20, 2, 71, AIR)
+    c:put(10, 0, 55, 14, 5, 56, AIR)
+    c:put(20, 0, 62, 21, 4, 65, AIR)
+    ball(c, 12, 8, 63, 8, STONE, 0)
+    ball(c, 12, 8, 63, 7, AIR, 0)
+    c:put(11, 14, 62, 14, 18, 65, AIR)
+    c:put(3, 7, 55, 21, 8, 56, FRAME)
+    c:put(3, 7, 71, 21, 8, 72, FRAME)
+    c:put(7, 0, 58, 17, 1, 69, TRIM)
+    c:put(8, 0, 59, 16, 1, 68, AIR)
+    c:building(3, 55, 21, 72, 18, "baths")
+    for k, q in { { 24, 55 }, { 3, 75 } } do
+        local x, z = q[1], q[2]
+        c:put(x, 0, z, x + 18, 5, z + 17, WALL)
+        c:put(x + 1, 0, z + 1, x + 17, 5, z + 16, AIR)
+        c:put(x, 0, z, x + 18, 1, z + 17, GLASS)
+        c:put(x + 1, 0, z + 1, x + 17, 1, z + 16, AIR)
+        for r = 0, 1 do
+            c:put(x - r + 1, 6 - r, z - r + 1, x + 17 + r, 7 - r, z + 16 + r, ROOF)
+            c:put(x + 6 - r, 6 - r, z + 5 - r, x + 12 + r, 7 - r, z + 12 + r, AIR)
+        end
+        for _, o in { { 5, 4 }, { 12, 4 }, { 5, 12 }, { 12, 12 }, { 5, 8 }, { 12, 8 } } do
+            column(c, x + o[1], 0, z + o[2], 5)
+        end
+        c:put(x + 7, 0, z + 6, x + 11, 1, z + 11, TRIM)
+        c:put(x + 8, 0, z + 7, x + 10, 1, z + 10, AIR)
+        c:put(x + 8, 0, z, x + 10, 3, z + 1, AIR)
+        c:put(x + 17, 0, z + 8, x + 18, 3, z + 10, AIR)
+        c:building(x, z, x + 18, z + 17, 7, "house")
+        if k == 2 then
+            c:nest(x + 3, 0, z + 8)
+        end
+        breathe()
+    end
+    for n = 0, 5 do
+        local x, z = 25 + (n % 3) * 6, 78 + (n // 3) * 8
+        for _, o in { { 0, 0 }, { 3, 0 }, { 0, 3 }, { 3, 3 } } do
+            c:put(x + o[1], 0, z + o[2], x + o[1] + 1, 3, z + o[2] + 1, OTHER)
+        end
+        c:put(x, 3, z, x + 4, 4, z + 4, CLOTH)
+        c:put(x + 1, 0, z + 1, x + 3, 1, z + 2, OTHER)
+    end
+    -- the water comes in on arches along the lane, over the wall, as far as the baths
+    for z = 0, 54, 6 do
+        c:put(21, 0, z, 23, 15, math.min(z + 2, 55), FRAME)
+        if z < 48 then
+            vault(c, 21, 11, z + 2, 4, 2, false, FRAME)
+        end
+    end
+    c:put(21, 14, 0, 23, 15, 31, FRAME)
+    c:put(21, 14, 38, 23, 15, 55, FRAME)
+    breathe()
+    -- the wall: four gates between towers, and here and there a gap
     for n = 0, S - 1 do
-        if (n < 42 or n >= 54) and hash(n, 1, 7) < 0.93 then
-            local h = 4 + math.floor(hash(n, 2, 7) * 2)
-            for _, e in { 0, S - 1 } do
-                c:put(n, 0, e, n + 1, h, e + 1, FRAME)
-                c:put(e, 0, n, e + 1, h, n + 1, FRAME)
+        if n < 43 or n >= 53 then
+            local h = 6 + n % 2 - (if hash(n // 7, 2, 7) < 0.2 then 4 else 0)
+            for _, e in { 0, S - 2 } do
+                c:put(n, 0, e, n + 1, h, e + 2, STONE)
+                c:put(e, 0, n, e + 2, h, n + 1, STONE)
             end
         end
     end
-    lamps(c, 4)
+    for _, e in { 0, S - 3 } do
+        for _, n in { 40, 53 } do
+            c:put(n, 0, e, n + 3, 10, e + 3, STONE)
+            c:put(e, 0, n, e + 3, 10, n + 3, STONE)
+        end
+        c:put(43, 7, e, 53, 10, e + 3, FRAME)
+        vault(c, 43, 2, e, 10, 3, true, FRAME)
+        c:put(e, 7, 43, e + 3, 10, 53, FRAME)
+        vault(c, e, 2, 43, 10, 3, false, FRAME)
+        c:building(40, e, 56, e + 3, 10, "gate")
+        c:building(e, 40, e + 3, 56, 10, "gate")
+    end
+    -- the crossing: a round basin, and braziers that still burn
+    for _, q in { { 41, 41 }, { 54, 41 }, { 41, 54 }, { 54, 54 }, { 46, 20 }, { 50, 30 }, { 46, 74 }, { 50, 64 }, { 20, 46 }, { 30, 50 }, { 64, 46 }, { 76, 50 } } do
+        c:put(q[1], 0, q[2], q[1] + 1, 1, q[2] + 1, FRAME)
+        c:put(q[1], 1, q[2], q[1] + 1, 2, q[2] + 1, LIGHT)
+    end
+    c:put(45, 0, 45, 51, 1, 51, TRIM)
+    c:put(46, 0, 46, 50, 1, 50, AIR)
+    column(c, 48, 0, 48, 4)
 end
 
 ---------------------------------------------------------------- Rootholm: a town in giant trees

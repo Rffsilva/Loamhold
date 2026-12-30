@@ -1,62 +1,30 @@
 format = 1
-model = "12ad64aecaa9a51f7c83632c0e0149b4"
+model = "f24dcb70d31572d11fa2826a2e450ffe"
 size = [
-    7,
-    15,
-    8,
+    4,
+    5,
+    4,
 ]
-solid = 406
-description = "part of the model boss_harrow"
-source = "part of assets/clay/boss_harrow.clay"
-created = "2026-12-23T14:27:58Z"
+solid = 20
+description = "part of the figure boss_harrow"
+source = "sources/lands"
+created = "2026-12-30T14:59:27Z"
 materials = [
     [
-    3229,
-    122,
+    780,
+    12,
 ],
     [
-    3228,
-    79,
-],
-    [
-    3231,
-    78,
-],
-    [
-    3232,
-    38,
-],
-    [
-    3230,
-    28,
-],
-    [
-    3233,
-    27,
-],
-    [
-    3234,
-    25,
-],
-    [
-    3248,
-    4,
-],
-    [
-    3236,
-    3,
-],
-    [
-    3249,
-    2,
+    1816,
+    8,
 ],
 ]
 
 [fine]
-model = "7b5b5932c268d1845e523f50430d9a40"
+model = "6e7f750e50e230513b1e77de97347eb3"
 size = [
-    14,
-    30,
-    15,
+    16,
+    20,
+    16,
 ]
-detail = 2
+detail = 4

@@ -24,20 +24,25 @@ M.on = false
 M.LANDS = {
     plains = {
         ground = "meadow",
-        { share = 0.10, sites = { "r_villa" }, name = "Lost villa", chest = { 4, 0, 20 }, loot = "house", around = { "r_cypress", 5 } },
+        { share = 0.08, sites = { "r_villa" }, name = "Lost villa", chest = { 4, 0, 20 }, loot = "house", around = { "r_cypress", 5 } },
         { share = 0.05, sites = { "r_villa" }, name = "Lost villa", chest = { 24, 0, 21 }, loot = "house", band = { "rome", 4, 14, -8 }, around = { "r_cypress", 6 } },
         { share = 0.08, sites = { "r_well" }, around = { "r_olive", 2 } },
         { share = 0.07, sites = { "r_shrine" }, name = "Shrine", chest = { 6, 0.5, 3 }, loot = "gift", around = { "r_cypress", 4 } },
-        { share = 0.08, sites = { "r_aqueduct1", "r_aqueduct2", "r_aqueduct3" }, name = "Aqueduct" },
+        { share = 0.06, sites = { "r_aqueduct1", "r_aqueduct2", "r_aqueduct3" }, name = "Aqueduct" },
         { share = 0.06, sites = { "r_camp" }, name = "Camp of the dead", chest = { 18, 0, 7 }, loot = "camp", band = { "rome", 8, 11, 11 }, guard = true },
+        -- marble to mine, concrete to take: a statue, a quarry, the great buildings
+        { share = 0.05, sites = { "r_monument" }, name = "Statue" },
+        { share = 0.07, sites = { "r_quarry" }, name = "Marble quarry", pits = { { 2, -1, 2, 18, 0, 16 }, { 4, -2, 4, 16, -1, 14 }, { 7, -3, 6, 14, -2, 12 } } },
+        { share = 0.05, sites = { "r_temple" }, name = "Temple", chest = { 5, 2, 21 }, loot = "gift", band = { "rome", 8, 9, -3 }, guard = true, around = { "r_cypress", 4 } },
+        { share = 0.04, sites = { "r_triumph" }, name = "Triumphal arch", band = { "rome", 4, 7, -5 } },
         { share = 0.07, band = { "rome", 4, 0, 0 } }, -- a patrol on its way
-        { share = 0.10, sites = { "r_olive", "r_cypress" }, around = { "r_olive", 3 } },
+        { share = 0.06, sites = { "r_olive", "r_cypress" }, around = { "r_olive", 3 } },
     },
 }
 
 -- What a chest may hold: { item, at least, at most, how often }.
 M.LOOT = {
-    house = { { "bread", 1, 3, 1 }, { "gold", 2, 6, 1 }, { "flax", 2, 5, 0.6 }, { "ingot", 1, 3, 0.5 }, { "tonic", 1, 1, 0.35 }, { "lantern", 1, 2, 0.4 } },
+    house = { { "bread", 1, 3, 1 }, { "gold", 2, 6, 1 }, { "olives", 2, 5, 0.6 }, { "olive_oil", 1, 2, 0.4 }, { "flax", 2, 5, 0.6 }, { "ingot", 1, 3, 0.5 }, { "tonic", 1, 1, 0.35 }, { "lantern", 1, 2, 0.4 } },
     gift = { { "gold", 3, 7, 1 }, { "tonic", 1, 2, 0.7 }, { "glowshard", 1, 3, 0.6 } },
     camp = { { "arrow", 8, 16, 1 }, { "ingot", 2, 5, 1 }, { "gold", 4, 9, 1 }, { "bread", 2, 4, 0.8 }, { "tonic", 1, 2, 0.6 }, { "starstone", 1, 1, 0.3 } },
 }
@@ -99,6 +104,11 @@ function M.lay(p, bare)
     if not bare then
         local x0, z0, x1, z1 = bounds(p, 1)
         land.box({ x = x0, y = p.y, z = z0 }, { x = x1, y = p.y + s.tall - s.deep + 2, z = z1 }, nil)
+    end
+    for _, q in p.kind and p.kind.pits or {} do -- what is dug out of the ground there
+        local ax, az = out(p, q[1], q[3])
+        local bx, bz = out(p, q[4], q[6])
+        land.box({ x = math.min(ax, bx), y = p.y + q[2], z = math.min(az, bz) }, { x = math.max(ax, bx), y = p.y + q[5], z = math.max(az, bz) }, nil)
     end
     for _, m in s do
         if type(m) == "table" then
