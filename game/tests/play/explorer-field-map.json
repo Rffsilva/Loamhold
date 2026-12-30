@@ -110,9 +110,9 @@
           "bot": "ana",
           "cheat": {
             "teleport": [
-              -27,
-              42,
-              196
+              2733,
+              100.0,
+              5912
             ]
           }
         }
@@ -197,7 +197,7 @@
     {
       "expect": "hud",
       "bot": "ana",
-      "contains": "km\u00b2 seen"
+      "contains": "km² seen"
     }
   ]
 }

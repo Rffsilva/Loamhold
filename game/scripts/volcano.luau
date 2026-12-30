@@ -236,7 +236,7 @@ local function shrine(si, sk)
         local y, fits = open(x, z), true
         for dx = -2, 2 do
             for dz = -2, 2 do
-                local h = y and open(x + dx, z + dz)
+                local h = y and fits and open(x + dx, z + dz) or nil -- (each look costs: none once it is clear)
                 fits = fits and h ~= nil and math.abs(h - y) <= 1
             end
         end

@@ -1754,7 +1754,7 @@ game.every(1, function()
         end
         for _, r in ruins do
             if not saves.data(q.id, r.key) then
-                local there = heading(q.pos, r.pos)
+                local there = kit.dist(q.pos, r.pos) < 1500 and heading(q.pos, r.pos)
                 if there then
                     text ..= "   Ruin " .. there
                 end
