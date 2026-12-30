@@ -1,0 +1,9 @@
+model i_gold_bar "a lump of gold"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color gold #e8bc48
+color goldd #c0902c
+color goldl #f8dc7c
+ball at=0,0.24,0 size=0.64,0.46,0.5 sides=6 color=gold
+ball at=0.17,0.4,0.1 size=0.34,0.3,0.3 sides=5 color=goldl
+ball at=-0.2,0.18,0.18 size=0.3,0.28,0.26 sides=5 color=goldd
+ball at=0.22,0.14,0.16 size=0.22,0.2,0.2 sides=5 color=goldd

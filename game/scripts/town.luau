@@ -43,7 +43,7 @@ local KINDS = { "food", "wood", "stone", "gold", "coal", "jam", "coffee", "tea",
 T.KINDS = KINDS
 T.RAW = { "food", "wood", "stone", "gold", "coal" } -- comes from the land
 T.MADE = { "flour", "planks", "bread", "tools" } -- made of other goods
-T.BROUGHT = { "iron", "starstone", "horses" } -- nobody in a town makes these: players dig them and put them in a warehouse, or lead them to a stable (horses.luau)
+T.BROUGHT = { "starstone", "horses" } -- nobody in a town makes these: players dig them and put them in a warehouse, or lead them to a stable (horses.luau)
 local HERD, FOAL = 12, 240 -- two horses or more have a foal every so many seconds, up to so many
 -- What players read: the farm's good is wheat, "food" is only its name in here.
 local NAMES = { food = "wheat", fish = "smoked fish" }
@@ -69,7 +69,7 @@ local LANDS = {
 }
 local MOST_TOWNS = 6 -- of one founder: one for each land
 local AWAKE = 180 -- with nobody this near, a town is asleep
-local TINT = { food = "#ff9a8a", wood = "#e0b070", stone = "#d0d6dc", gold = "#ffd95e", coal = "#8f95a8", jam = "#e8607a", coffee = "#b98a62", tea = "#9fce7a", dates = "#d98a4a", fish = "#9fc4d8", fireworks = "#ff7a5a", flour = "#f4ead0", planks = "#d9a860", bread = "#e0944a", tools = "#a8bccc" }
+local TINT = { food = "#ff9a8a", wood = "#e0b070", stone = "#d0d6dc", gold = "#ffd95e", coal = "#8f95a8", iron = "#c9a08a", jam = "#e8607a", coffee = "#b98a62", tea = "#9fce7a", dates = "#d98a4a", fish = "#9fc4d8", fireworks = "#ff7a5a", flour = "#f4ead0", planks = "#d9a860", bread = "#e0944a", tools = "#a8bccc" }
 T.TINT = TINT
 local MOST = 80 -- villagers in one town: a limit of the computer, not of the rules
 local MOST_SOLDIERS = 30
@@ -82,8 +82,8 @@ local NIGHT = 840 -- seconds from one night to the next (DAY_MINUTES in main.lua
 local AGES = {
     { name = "Settlement" },
     { name = "Village", cost = { food = 300, wood = 250 }, needs = { house = 2, farm = 1, camp = 1 }, people = 8, seconds = 45, opens = "mill, sawmill, quarry, gold mine, archery range, barracks, walls, watchtower, and level 2" },
-    { name = "Town", cost = { food = 300, flour = 100, planks = 120, stone = 250 }, needs = { mill = 1, sawmill = 1, quarry = 1 }, people = 16, seconds = 60, opens = "swordsmen, archers, a stable for riders, bakery, coal pit, walls half of stone and what only this land has" },
-    { name = "City", cost = { bread = 150, planks = 250, stone = 500, gold = 300 }, needs = { bakery = 1, coalpit = 1, barracks = 1 }, people = 26, seconds = 90, opens = "knights, crossbowmen, lancers, smithy, stone walls, and level 3 of every building" },
+    { name = "Town", cost = { food = 300, flour = 100, planks = 120, stone = 250 }, needs = { mill = 1, sawmill = 1, quarry = 1 }, people = 16, seconds = 60, opens = "swordsmen, archers, a stable for riders, bakery, coal pit, iron mine, walls half of stone and what only this land has" },
+    { name = "City", cost = { bread = 150, planks = 250, stone = 500, iron = 120 }, needs = { bakery = 1, coalpit = 1, barracks = 1 }, people = 26, seconds = 90, opens = "knights, crossbowmen, lancers, smithy, stone walls, and level 3 of every building" },
 }
 T.AGES = AGES
 -- What a building's levels multiply; what the next one costs (times its price, and more); its age.
@@ -95,7 +95,7 @@ T.NEARBY = NEARBY
 -- What a house wants before it grows, and who it likes to live next to (metres between the walls). A house by a market
 -- helps the workplaces near it more, one in the dust and noise of the others less.
 local WELL, STALLS = 14, 20
-local SOOT = { quarry = true, coalpit = true, goldmine = true, smithy = true }
+local SOOT = { quarry = true, coalpit = true, goldmine = true, ironmine = true, smithy = true }
 local MOOD = { bad = 5, good = 10, less = 0.5, more = 1.5 }
 -- At level 3 a workplace becomes one of two things: a larger crew (12), or masters: still 8, but faster, and some
 -- find a second good in their work, one for every so many.
@@ -105,7 +105,7 @@ T.MASTERS = MASTERS
 -- Rich ground: here and there, always in the same places, the land gives more of one good.
 local RICH = { cell = 36, radius = 8, faster = 1.25, kinds = { "farm", "camp", "quarry", "coalpit" }, names = { farm = "Deep black soil", camp = "Old straight trees", quarry = "Good clean rock", coalpit = "A thick seam of coal" } }
 T.RICH = RICH
-local ORE = 140 -- gold for a mine in each block of gold rock (a whole patch has 5)
+local ORE = 60 -- gold for a mine in each block of gold rock (a whole patch has 5): all a town ever finds near it
 local PUSH = { food = 40, seconds = 180, faster = 1.5 } -- what "Work harder" costs, how long it lasts, what it does
 T.PUSH = PUSH
 
@@ -238,7 +238,7 @@ end
 local function wonder(name, home, about, draw)
     return {
         one = true, wonder = home, name = name, about = about .. ". Nobody else builds one: only the " .. home .. " have it", icon = "t_wonder", age = 4, people = 40, size = 11, tall = 26, hp = 2500, work = 900,
-        cost = { planks = 600, stone = 900, gold = 500, tools = 200, bread = 200 },
+        cost = { planks = 600, stone = 900, iron = 250, tools = 200, bread = 200 },
         plan = function()
             local l = { { 0, -1, 0, 11, 0, 11, "lib_stone_dark" } }
             draw(function(...)
@@ -355,7 +355,7 @@ local B = {
         end,
     },
     goldmine = {
-        one = true, name = "Gold mine", about = "Stands on gold rocks and digs until they are empty. Villagers come to work here by themselves", icon = "t_goldmine", age = 2, grows = "staff", size = 7, tall = 7, hp = 260, work = 30, cost = { wood = 120 }, staff = 4, makes = "gold", every = 4.2, act = "mine", who = "gold miners", on = "gold",
+        one = true, name = "Gold mine", about = "Stands on gold rocks and slowly digs until they are empty. The market makes nuggets of its gold, which merchants take", icon = "t_goldmine", age = 2, grows = "staff", size = 7, tall = 7, hp = 260, work = 30, cost = { wood = 120 }, staff = 4, makes = "gold", every = 16, act = "mine", who = "gold miners", on = "gold",
         plan = function()
             local l = { { 0, -1, 0, 7, 0, 7, "lib_stone_dark" } }
             local function box(...)
@@ -382,6 +382,38 @@ local B = {
             box(2.875, 1.125, 4.5, 4.125, 1.5, 5.5, "gold_ore")
             box(0.25, 0, 4.5, 1.5, 0.625, 6, "gold_ore")
             box(0.5, 0.625, 4.875, 1.125, 1, 5.5, "gold_ore")
+            return l
+        end,
+    },
+    ironmine = {
+        one = true, name = "Iron mine", about = "Digs iron, for the later ages and for players' weapons and armour. Villagers come to work here by themselves", icon = "t_ironmine", age = 3, grows = "staff", size = 7, tall = 7, hp = 280, work = 40, cost = { planks = 80, stone = 80 }, staff = 4, makes = "iron", every = 10, act = "mine", who = "iron miners",
+        plan = function()
+            local l = { { 0, -1, 0, 7, 0, 7, "lib_stone_dark" } }
+            local function box(...)
+                table.insert(l, { ... })
+            end
+            -- a red-veined rock with two ways in it, and a beam over each
+            box(0, 0, 0, 7, 3, 2.5, "rock")
+            box(0.5, 3, 0, 5, 4, 2, "rock")
+            box(1.5, 4, 0.25, 3.5, 4.75, 1.5, "lib_stone_dark")
+            for _, o in { { 0.5, 1.25, 1.25 }, { 3, 2, 0.75 }, { 5.75, 1.5, 1 }, { 3.25, 0.5, 0.5 } } do
+                box(o[1], o[2], 2.5, o[1] + o[3], o[2] + 0.5, 2.625, "iron_ore")
+            end
+            box(1.5, 3.25, 2, 2.75, 3.75, 2.125, "iron_ore")
+            for _, x in { 1, 4.25 } do
+                box(x, 0, 2, x + 1.75, 2, 2.5625, "lib_black")
+                box(x - 0.375, 0, 2.5, x, 2.25, 3, "lib_bark")
+                box(x + 1.75, 0, 2.5, x + 2.125, 2.25, 3, "lib_bark")
+                box(x - 0.5, 2.25, 2.5, x + 2.25, 2.625, 3, "lib_wood_dark")
+            end
+            -- ore in a trough, bars on a pallet
+            box(0.25, 0, 4.25, 2.5, 0.75, 6, "lib_wood_dark")
+            box(0.5, 0.75, 4.5, 2.25, 1.125, 5.75, "iron_ore")
+            box(4.25, 0, 4.5, 6.5, 0.25, 6.25, "lib_wood_dark")
+            for k = 0, 2 do
+                box(4.5 + k * 0.625, 0.25, 4.625, 5 + k * 0.625, 0.625, 6.125, "city_steel")
+            end
+            box(4.8125, 0.625, 4.875, 5.9375, 1, 5.875, "city_steel")
             return l
         end,
     },
@@ -509,7 +541,7 @@ local B = {
     },
     -- one for each kind of land: what grows nowhere else
     kitchen = {
-        one = true, name = "Jam kitchen", land = "plains", about = "Makes jam, only in the plains", icon = "jam", age = 3, grows = "staff", size = 7, tall = 6, hp = 220, work = 30, cost = { planks = 60, gold = 40 }, staff = 4, makes = "jam", every = 14, act = "gather", who = "jam makers",
+        one = true, name = "Jam kitchen", land = "plains", about = "Makes jam, only in the plains", icon = "jam", age = 3, grows = "staff", size = 7, tall = 6, hp = 220, work = 30, cost = { planks = 60, iron = 15 }, staff = 4, makes = "jam", every = 14, act = "gather", who = "jam makers",
         plan = function()
             local l = { { 0, -1, 0, 7, 0, 7, "lib_stone" } }
             local function box(...)
@@ -543,7 +575,7 @@ local B = {
         end,
     },
     coffee = {
-        one = true, name = "Coffee garden", land = "forest", about = "Grows coffee, only in the forest", icon = "coffee", age = 3, grows = "staff", size = 7, tall = 5, hp = 160, work = 30, cost = { planks = 60, gold = 40 }, staff = 4, makes = "coffee", every = 14, act = "gather", who = "coffee growers",
+        one = true, name = "Coffee garden", land = "forest", about = "Grows coffee, only in the forest", icon = "coffee", age = 3, grows = "staff", size = 7, tall = 5, hp = 160, work = 30, cost = { planks = 60, iron = 15 }, staff = 4, makes = "coffee", every = 14, act = "gather", who = "coffee growers",
         plan = function()
             local l = { { 0, -1, 0, 7, 0, 7, "tilled" } }
             local function box(...)
@@ -568,7 +600,7 @@ local B = {
         end,
     },
     tea = {
-        one = true, name = "Tea terraces", land = "mountains", about = "Grow tea, only in the mountains", icon = "tea", age = 3, grows = "staff", size = 7, tall = 6, hp = 240, work = 30, cost = { planks = 40, stone = 40, gold = 40 }, staff = 4, makes = "tea", every = 14, act = "gather", who = "tea pickers",
+        one = true, name = "Tea terraces", land = "mountains", about = "Grow tea, only in the mountains", icon = "tea", age = 3, grows = "staff", size = 7, tall = 6, hp = 240, work = 30, cost = { planks = 40, stone = 40, iron = 15 }, staff = 4, makes = "tea", every = 14, act = "gather", who = "tea pickers",
         plan = function()
             local l = { { 0, -1, 0, 7, 0, 7, "lib_stone_dark" } }
             local function box(...)
@@ -588,7 +620,7 @@ local B = {
         end,
     },
     dates = {
-        one = true, name = "Date grove", land = "desert", about = "Grows dates, only in the desert", icon = "dates", age = 3, grows = "staff", size = 7, tall = 7, hp = 160, work = 30, cost = { planks = 50, stone = 20, gold = 40 }, staff = 4, makes = "dates", every = 14, act = "gather", who = "date pickers",
+        one = true, name = "Date grove", land = "desert", about = "Grows dates, only in the desert", icon = "dates", age = 3, grows = "staff", size = 7, tall = 7, hp = 160, work = 30, cost = { planks = 50, stone = 20, iron = 15 }, staff = 4, makes = "dates", every = 14, act = "gather", who = "date pickers",
         plan = function()
             local l = { { 0, -1, 0, 7, 0, 7, "sand" } }
             local function box(...)
@@ -610,7 +642,7 @@ local B = {
         end,
     },
     smokehouse = {
-        one = true, name = "Smokehouse", land = "tundra", about = "Smokes fish, only in the snow", icon = "fish", age = 3, grows = "staff", size = 7, tall = 7, hp = 220, work = 30, cost = { planks = 60, gold = 40 }, staff = 4, makes = "fish", every = 14, act = "chop", who = "fish smokers",
+        one = true, name = "Smokehouse", land = "tundra", about = "Smokes fish, only in the snow", icon = "fish", age = 3, grows = "staff", size = 7, tall = 7, hp = 220, work = 30, cost = { planks = 60, iron = 15 }, staff = 4, makes = "fish", every = 14, act = "chop", who = "fish smokers",
         plan = function()
             local l = { { 0, -1, 0, 7, 0, 7, "lib_stone_dark" } }
             local function box(...)
@@ -635,7 +667,7 @@ local B = {
     },
     -- what makes one good out of others: `uses` for each, never below KEEP of it
     firework_shop = {
-        one = true, name = "Firework workshop", land = "volcano", about = "Makes fireworks, only by the volcano", icon = "fireworks", age = 3, grows = "staff", size = 7, tall = 7, hp = 200, work = 30, cost = { planks = 60, gold = 40 }, staff = 4, makes = "fireworks", every = 14, act = "hammer", who = "firework makers",
+        one = true, name = "Firework workshop", land = "volcano", about = "Makes fireworks, only by the volcano", icon = "fireworks", age = 3, grows = "staff", size = 7, tall = 7, hp = 200, work = 30, cost = { planks = 60, iron = 15 }, staff = 4, makes = "fireworks", every = 14, act = "hammer", who = "firework makers",
         plan = function()
             local l = { { 0, -1, 0, 7, 0, 7, "lib_stone_dark" } }
             local function box(...)
@@ -982,8 +1014,8 @@ local B = {
     } },
 }
 T.B = B
-T.BUILD = { "house", "farm", "camp", "store", "market", "mill", "sawmill", "quarry", "goldmine", "range", "barracks", "wall", "gate", "tower", "bakery", "coalpit", "stable", "smithy", "road", "well", "station" } -- by age
-local NUMBERED = { "center", "house", "store", "farm", "barracks", "range", "tower", "wall", "gate", "camp", "quarry", "coalpit", "kitchen", "coffee", "tea", "dates", "smokehouse", "goldmine", "mill", "sawmill", "bakery", "smithy", "market", "stable", "well", "crown", "worldtree", "skystair", "sunstep", "froststar", "station", "firework_shop", "jadepagoda" } -- only add at the end
+T.BUILD = { "house", "farm", "camp", "store", "market", "mill", "sawmill", "quarry", "goldmine", "range", "barracks", "wall", "gate", "tower", "bakery", "coalpit", "ironmine", "stable", "smithy", "road", "well", "station" } -- by age
+local NUMBERED = { "center", "house", "store", "farm", "barracks", "range", "tower", "wall", "gate", "camp", "quarry", "coalpit", "kitchen", "coffee", "tea", "dates", "smokehouse", "goldmine", "mill", "sawmill", "bakery", "smithy", "market", "stable", "well", "crown", "worldtree", "skystair", "sunstep", "froststar", "station", "firework_shop", "jadepagoda", "ironmine" } -- only add at the end
 local NUMBER = {}
 for i, k in NUMBERED do
     NUMBER[k] = i
@@ -3154,7 +3186,7 @@ function work.staff(t, u, e, now)
                 b.ore -= 1
                 if b.ore <= 0 then
                     b.ore = 0
-                    T.tell(t, "A gold mine is empty. Tear it down, and build one on other gold rocks", 8)
+                    T.tell(t, "The gold mine is empty: there is no more gold near here. Tear it down for its place", 8)
                 end
             end
             if def.uses and T.craft(t, b.kind, 1) < 1 then
@@ -4497,7 +4529,7 @@ end
 ---------------------------------------------------------------- what the player carries, and the stores
 
 T.WORTH = {
-    log = { "wood", 5 }, planks = { "wood", 1 }, stone = { "stone", 5 }, gold = { "gold", 10 }, berries = { "food", 4 }, wheat = { "food", 4 }, bread = { "bread", 3 }, porridge = { "food", 8 }, flatbread = { "flour", 4 }, pie = { "bread", 5 },
+    log = { "wood", 5 }, planks = { "wood", 1 }, stone = { "stone", 5 }, gold = { "gold", 10 }, gold_bar = { "gold", 50 }, berries = { "food", 4 }, wheat = { "food", 4 }, bread = { "bread", 3 }, porridge = { "food", 8 }, flatbread = { "flour", 4 }, pie = { "bread", 5 },
     raw_meat = { "food", 8 }, cooked_meat = { "food", 12 }, coal = { "coal", 5 }, raw_iron = { "iron", 1 }, ingot = { "iron", 1 }, starstone = { "starstone", 1 },
     jam = { "jam", 1 }, coffee = { "coffee", 1 }, tea = { "tea", 1 }, dates = { "dates", 1 }, smoked_fish = { "fish", 1 }, fireworks = { "fireworks", 1 },
 }
@@ -4506,8 +4538,8 @@ T.WORTH = {
 T.TRADES = {
     { 1, "porridge", 2, { food = 20 } }, { 1, "log", 8, { wood = 40 } }, { 1, "stone", 8, { stone = 40 } }, { 1, "arrow", 12, { wood = 20, stone = 5 } },
     { 2, "flatbread", 2, { flour = 10 } }, { 2, "planks", 24, { planks = 12 } }, { 2, "brick", 12, { stone = 30, wood = 10 } }, { 2, "gold", 4, { gold = 40 } },
-    { 3, "bread", 4, { bread = 12 } }, { 3, "coal", 8, { coal = 40 } }, { 3, "glass", 12, { stone = 20, coal = 10 } },
-    { 4, "pie", 2, { bread = 12, flour = 8 } }, { 4, "ingot", 4, { tools = 8, coal = 10 } }, { 4, "tonic", 2, { bread = 10, gold = 30 } },
+    { 3, "bread", 4, { bread = 12 } }, { 3, "coal", 8, { coal = 40 } }, { 3, "glass", 12, { stone = 20, coal = 10 } }, { 3, "raw_iron", 4, { iron = 16 } },
+    { 4, "pie", 2, { bread = 12, flour = 8 } }, { 4, "ingot", 4, { iron = 16, coal = 10 } }, { 4, "tonic", 2, { bread = 15, coal = 20 } },
     { 1, "jam", 20, { jam = 20 } }, { 1, "coffee", 20, { coffee = 20 } }, { 1, "tea", 20, { tea = 20 } }, { 1, "dates", 20, { dates = 20 } }, { 1, "smoked_fish", 20, { fish = 20 } }, { 1, "fireworks", 20, { fireworks = 20 } },
 }
 

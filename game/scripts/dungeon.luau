@@ -62,7 +62,7 @@ M.LANDS = {
     },
 }
 
-M.LOOT = { { "gold", 10, 18, 1 }, { "starstone", 5, 9, 1 }, { "ingot", 12, 20, 1 }, { "glowshard", 8, 14, 1 }, { "crystal", 4, 8, 1 }, { "tonic", 3, 5, 1 }, { "bread", 3, 6, 0.8 } }
+M.LOOT = { { "gold", 10, 18, 1 }, { "gold_bar", 1, 2, 1 }, { "starstone", 5, 9, 1 }, { "ingot", 12, 20, 1 }, { "glowshard", 8, 14, 1 }, { "crystal", 4, 8, 1 }, { "tonic", 3, 5, 1 }, { "bread", 3, 6, 0.8 } }
 places.LOOT.deep = { { "gold", 3, 7, 1 }, { "ingot", 2, 4, 0.8 }, { "tonic", 1, 2, 0.7 }, { "glowshard", 2, 4, 0.6 }, { "starstone", 1, 1, 0.25 } }
 
 -- day(); start(): x, z where this world begins; ground, free: as for places; hint(p, text, s);

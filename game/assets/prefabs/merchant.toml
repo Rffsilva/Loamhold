@@ -1,0 +1,66 @@
+format = 1
+model = "73ee1d3149e3cfa2877fad9612591578"
+size = [
+    13,
+    34,
+    12,
+]
+solid = 1541
+description = "a wandering merchant with a full pack, a broad hat and a red scarf"
+source = "written in Clay (assets/clay/merchant.clay)"
+created = "2026-12-30T15:41:07Z"
+materials = [
+    [
+    492,
+    460,
+],
+    [
+    4079,
+    412,
+],
+    [
+    417,
+    221,
+],
+    [
+    446,
+    138,
+],
+    [
+    443,
+    109,
+],
+    [
+    4033,
+    85,
+],
+    [
+    429,
+    50,
+],
+    [
+    442,
+    30,
+],
+    [
+    3849,
+    24,
+],
+    [
+    483,
+    10,
+],
+    [
+    493,
+    2,
+],
+]
+
+[fine]
+model = "c782b15fd4c4e7b851808f203983a2fc"
+size = [
+    100,
+    266,
+    94,
+]
+detail = 8

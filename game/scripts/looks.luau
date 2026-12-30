@@ -22,7 +22,7 @@ local STYLE = {
 local ROOFS = { su_hood = true, lib_cloth_red = true, straw = true }
 local FLOORS = { dirt = true, lib_stone = true, lib_stone_dark = true }
 local PLAIN = { farm = true, dates = true, coffee = true, tea = true, firework_shop = true } -- gardens (and the red workshop): they keep what they are made of
-local ROCKS = { quarry = true, goldmine = true, coalpit = true }
+local ROCKS = { quarry = true, goldmine = true, coalpit = true, ironmine = true }
 
 ---------------------------------------------------------------- pieces
 
@@ -403,6 +403,16 @@ local MORE = {
             storey(box, S, 0.25, 0.25, 1.75, 1.75, 2, 2, S.roof or "su_hood")
             box(5, 2, 0.25, 6.75, 3.75, 1.75, "lib_wood_dark")
             box(5.125, 3.75, 0.375, 6.625, 4.25, 1.625, "gold_ore")
+        end
+    end,
+    ironmine = function(box, S, _, level)
+        if level == 2 then
+            headframe(box, S, 4.5, 3, 0.75)
+        else
+            headframe(box, S, 4.5, 5, 1.25)
+            box(5.375, 3, 0.375, 6.75, 7.5, 1.75, "brick") -- a furnace beside it, never cold
+            box(5.25, 7.5, 0.25, 6.875, 8, 1.875, "lib_stone_dark")
+            box(5.6875, 3.25, 1.75, 6.4375, 4.25, 1.8125, "lib_flame")
         end
     end,
     coalpit = function(box, S, _, level)
