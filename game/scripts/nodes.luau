@@ -13,10 +13,10 @@ local kit = require("kit/core")
 local land = require("land")
 local M = {}
 
-local EACH = { wood = 12, stone = 25, gold = 20, food = 40, flax = 1, amber = 1, obsidian = 1, tar = 1, ice = 1, cinnabar = 1 }
+local EACH = { wood = 12, stone = 25, gold = 20, food = 40, flax = 1, amber = 1, obsidian = 1, tar = 1, ice = 1, cinnabar = 1, sulfur = 1, tea = 1 }
 M.EACH = EACH
 local CELL = 28
-local PLANTS = { wild_flax = true, amber_stump = true, ice_cluster = true, cinnabar_rock = true }
+local PLANTS = { wild_flax = true, amber_stump = true, ice_cluster = true, cinnabar_rock = true, sulfur_rock = true, wild_tea = true }
 local GROUNDS = { grass = true, dirt = true, sand = true, snow = true, stone = true, ash = true, basalt = true }
 
 M.on = false -- true while a world is open
@@ -68,10 +68,12 @@ SHAPES.obsidian = { { 0, 0, 2 }, { 1, 0 }, { 0, 1 }, { 1, 1, 2 } }
 SHAPES.tar = { { 0, 0 }, { 1, 0 }, { 0, 1 }, { 1, 1 }, { -1, 0 }, { 0, -1 } }
 SHAPES.ice = { { 0, 0 }, { 1, 1 }, { -1, 1 }, { 1, -1 } }
 SHAPES.cinnabar = { { 0, 0 }, { 1, 0 }, { -1, 1 }, { 0, -1 } }
-local BLOCK = { food = "bush", stone = "stone", gold = "gold_ore", flax = "wild_flax", amber = "amber_stump", obsidian = "obsidian", tar = "tar", ice = "ice_cluster", cinnabar = "cinnabar_rock" }
+SHAPES.sulfur = { { 0, 0 }, { 1, 0 }, { 0, 1 }, { -1, 0 }, { 1, -1 } }
+SHAPES.tea = { { 0, 0 }, { 1, 0 }, { 2, 1 }, { 0, 2 }, { -1, 2 } }
+local BLOCK = { food = "bush", stone = "stone", gold = "gold_ore", flax = "wild_flax", amber = "amber_stump", obsidian = "obsidian", tar = "tar", ice = "ice_cluster", cinnabar = "cinnabar_rock", sulfur = "sulfur_rock", tea = "wild_tea" }
 local SUNK = { tar = true } -- a pool, in the ground and not on it
--- What only one kind of land has. (What each becomes is in items.luau.)
-M.OWN = { plains = "flax", forest = "amber", mountains = "obsidian", desert = "tar", tundra = "ice", volcano = "cinnabar" }
+-- What only one kind of land has. (What each becomes is in items.luau.) A list: several, found more often.
+M.OWN = { plains = "flax", forest = "amber", mountains = "obsidian", desert = "tar", tundra = "ice", volcano = { "sulfur", "tea", "sulfur", "cinnabar" } }
 
 local function lay(res, x, z)
     local base = ground(x + 0.5, z + 0.5)
@@ -173,13 +175,19 @@ end
 
 -- What the land has of its own, about every second piece of it.
 local function own(cx, cz)
-    if hash(cx, cz, 7) > 0.5 then
+    local h = hash(cx, cz, 7)
+    if h > 0.85 then
         return
     end
-    for k = 1, 3 do
+    for k = 1, 8 do
         local x = math.floor((cx + 0.15 + 0.7 * hash(cx, cz, 30 + k)) * CELL)
         local z = math.floor((cz + 0.15 + 0.7 * hash(cx, cz, 40 + k)) * CELL)
         local res = M.OWN[lands.of(x, z) or ""]
+        if type(res) == "table" then
+            res = res[1 + math.floor(hash(cx, cz, 8) * #res)]
+        elseif h > 0.5 or k > 3 then
+            return
+        end
         if res and fair(x, z) then
             local node = lay(res, x, z)
             if node then

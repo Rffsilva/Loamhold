@@ -43629,3 +43629,208 @@ variation = 0.06
 [material.surface]
 relief = 1.0
 round = 1.0
+
+[[material]]
+id = 3967
+name = "sulfur"
+description = ""
+color = "#dfe02c"
+roughness = 0.6
+emission = 0.0
+variation = 0.25
+
+[[material]]
+id = 3968
+name = "i_sulfur_0"
+description = "a colour of the model i_sulfur"
+color = "#beb900"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3969
+name = "i_sulfur_1"
+description = "a colour of the model i_sulfur"
+color = "#f0f000"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3970
+name = "i_tea_leaves_0"
+description = "a colour of the model i_tea_leaves"
+color = "#1e6928"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3971
+name = "i_tea_leaves_1"
+description = "a colour of the model i_tea_leaves"
+color = "#2d9b3c"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3972
+name = "i_tea_leaves_2"
+description = "a colour of the model i_tea_leaves"
+color = "#8cd746"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3973
+name = "i_tea_seeds_0"
+description = "a colour of the model i_tea_seeds"
+color = "#824119"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3974
+name = "i_rock_tea_0"
+description = "a colour of the model i_rock_tea"
+color = "#1e73be"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3975
+name = "i_rock_tea_1"
+description = "a colour of the model i_rock_tea"
+color = "#be3705"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3976
+name = "i_fire_cloth_0"
+description = "a colour of the model i_fire_cloth"
+color = "#b9190a"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3977
+name = "i_fire_cloth_1"
+description = "a glowing colour of the model i_fire_cloth"
+color = "#ff730a"
+roughness = 0.75
+emission = 0.8
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 2016
+name = "i_grapple_0"
+description = "a colour of the model i_grapple"
+color = "#dca537"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 2019
+name = "i_belt_lantern_0"
+description = "a colour of the model i_belt_lantern"
+color = "#c86428"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 2020
+name = "i_belt_lantern_1"
+description = "a glowing colour of the model i_belt_lantern"
+color = "#ffd750"
+roughness = 0.75
+emission = 0.8
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 2021
+name = "i_silver_necklace_0"
+description = "a metal colour of the model i_silver_necklace"
+color = "#e6f5ff"
+roughness = 0.75
+emission = 0.0
+metal = true
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 2022
+name = "i_sand_veil_0"
+description = "a colour of the model i_sand_veil"
+color = "#1e73c8"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0

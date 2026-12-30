@@ -127,6 +127,34 @@ pivot = [0.0, -0.32600000500679016, 0.0]
 offset = [0.0390625, -0.021874994039535522, -0.0015624985098838806]
 carry = [0.046875, -0.014062494039535522, -0.0015624985098838806]
 
+[[parts]]
+name = "neck_1"
+model = ""
+parent = "torso"
+pivot = [0.0, 0.0, 0.0]
+offset = [0.0, 0.0, 0.0]
+
+[[parts]]
+name = "neck_2"
+model = ""
+parent = "torso"
+pivot = [0.0, 0.0, 0.0]
+offset = [0.0, 0.0, 0.0]
+
+[[parts]]
+name = "belt_1"
+model = ""
+parent = "hips"
+pivot = [0.0, 0.0, 0.0]
+offset = [0.0, 0.0, 0.0]
+
+[[parts]]
+name = "belt_2"
+model = ""
+parent = "hips"
+pivot = [0.0, 0.0, 0.0]
+offset = [0.0, 0.0, 0.0]
+
 [clips.call]
 length = 0.95
 looping = false

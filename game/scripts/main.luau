@@ -61,6 +61,7 @@ local horde = require("horde")
 local tales = require("tales")
 local map = require("map")
 local crafting = require("crafting")
+local utility = require("utility")
 local explorer = require("explorer")
 local I, B = items.I, items.B
 
@@ -77,10 +78,15 @@ local BAG = 36 -- slots 1 to 9 are the hotbar
 local WORN = 40 -- 37 to 40: helmet, chestplate, leggings, boots
 local TOOL = 41 -- the tool equipped: a weapon with skills
 local SLOTS = 41
+-- After those come the things worn for the place one goes to (utility.luau). They are saved by themselves.
 local BOOK = 60 -- recipes there is room for beside the bag; the stations show all
 crafting.slots(BAG, WORN, SLOTS)
 -- Tab takes the tool out and puts it away, and so does G, which the screens said while Cubiq 0.18 lost every key after Tab.
+-- X and Z are the things worn in the utility slots.
 local KEYS = { primary = "MouseLeft", key0 = { "R", "0" }, own_menu = true, controls = { dev = "F3", tool = { "Tab", "G" }, suit = "F", trees = "T", class = "V", map = "M", animals = "H" } }
+for i = 1, utility.SLOTS do
+    KEYS.controls["wear" .. i] = utility.KEYS[i]
+end
 -- On a controller LB takes the tool out, RB the thing on the bar, RS and Back are the suit's F and R.
 if game.set_pad then -- (engine 0.17 and newer)
     game.set_pad({ scroll_up = false, controls = { tool = "LB", suit = "RS" }, key0 = "Back" })
@@ -155,6 +161,15 @@ end
 local function held(p)
     local i = hand_slot(p)
     return i and st(p).inv[i]
+end
+
+-- What is worn in the utility slots: { slot -> item id }.
+function utility.worn(p)
+    local out, inv = {}, st(p).inv
+    for i = 1, utility.SLOTS do
+        out[i] = inv[SLOTS + i] and inv[SLOTS + i].id
+    end
+    return out
 end
 
 local function lower(id)
@@ -275,7 +290,7 @@ local function show_hand(p)
     local function id_at(i)
         return if inv[i] then inv[i].id else nil
     end
-    gear.show(p, if it then look else nil, { id_at(BAG + 1), id_at(BAG + 2), id_at(BAG + 3), id_at(BAG + 4) }, animal, suits.of(p) ~= nil, load)
+    gear.show(p, if it then look else nil, { id_at(BAG + 1), id_at(BAG + 2), id_at(BAG + 3), id_at(BAG + 4) }, animal, suits.of(p) ~= nil, load, utility.worn(p), utility.gliding(p))
 end
 
 local affords, equip, take_out -- below
@@ -287,6 +302,16 @@ local function refresh(p)
         game.ui_set(p, "s" .. i, bag.view(s.inv[i], i == s.sel and not s.menu))
     end
     game.ui_set(p, "t1", bag.view(s.inv[TOOL], tool_out(p)) or { tip = "No tool equipped\nPut a weapon or an explorer's tool here, and Tab takes it out" })
+    for i = 1, utility.SLOTS do
+        local worn = s.inv[SLOTS + i]
+        local view = worn and bag.view(worn)
+        if view then
+            view.tip ..= "\nKey: " .. utility.KEYS[i]
+            view.cooldown_until, view.cooldown_for = utility.rest(p, worn.id)
+        end
+        game.ui_set(p, "w" .. i, view or { tip = "Nothing worn here\nPut on something from one of the lands: a hook, a lantern, a parachute ..." })
+        game.ui_set(p, "wk" .. i, view and utility.KEYS[i] or nil)
+    end
     game.ui_set(p, "things", if tool_out(p) then nil else true)
     show_hand(p)
     game.ui_set(p, "armor", if s.menu ~= "bag" then (armour_cut(p) > 0 and math.round(armour_cut(p) * 100) or nil) else nil)
@@ -408,6 +433,14 @@ local function give(p, id, n, left)
             s.tab_told = s.hint_turn
         end
     end
+    if I[id].utility and n == 1 and not table.find(utility.worn(p), id) then
+        for i = 1, utility.SLOTS do
+            if rest and not s.inv[SLOTS + i] then
+                s.inv[SLOTS + i], rest = rest, nil
+                hint(p, I[id].label .. " put on. Its key is " .. utility.KEYS[i] .. ".", 4)
+            end
+        end
+    end
     rest = rest and bag.put(s.inv, 1, BAG, rest)
     s.dirty = true
     if rest then
@@ -417,6 +450,21 @@ local function give(p, id, n, left)
         end
     end
     refresh(p)
+end
+
+-- Put a utility thing in a free slot of its own. False when there is none, or one like it is worn.
+function utility.put_on(p, stack)
+    local s = st(p)
+    if table.find(utility.worn(p), stack.id) then
+        return false
+    end
+    for i = 1, utility.SLOTS do
+        if not s.inv[SLOTS + i] then
+            s.inv[SLOTS + i] = stack
+            return true
+        end
+    end
+    return false
 end
 
 local function count(p, id)
@@ -648,7 +696,7 @@ end
 local LOOT = {
     { bread = 4, arrow = 12, coal = 8, bow = 1, iron_shovel = 1 }, { ingot = 5, lantern = 6, wool = 3, bone = 2, iron_sword = 1 },
     { starstone = 2, tonic = 2, gloom = 5, iron_plate = 1 }, { starstone = 3, ingot = 6, tonic = 3, star_boots = 1 },
-    { cinnabar = 8, fireworks = 6, starstone = 2, tonic = 2 }, { cinnabar = 6, fireworks = 4, crystal = 6, starstone = 3 }, -- the pagodas (volcano.luau)
+    { cinnabar = 8, fireworks = 6, starstone = 2, tonic = 2, fire_cloth = 1 }, { cinnabar = 6, fireworks = 4, rock_tea = 4, starstone = 3, fire_cloth = 1 }, -- the pagodas (volcano.luau)
 }
 
 -- What is in a chest, as slots. A ruin's chest starts with its treasure.
@@ -824,8 +872,8 @@ local function break_block(p, x, y, z, how)
     -- a crop, a lantern or a door does not hang in the air
     if name == "tilled" then
         local up, crop = land.name(x, y + 1, z)
-        if crop and string.sub(up, 1, 4) == "crop" then
-            break_block(p, x, y + 1, z, how)
+        if crop and items.CROP[up] then
+            break_block(p, x, y + 1, z, how or "uprooted")
         end
     end
     land.remove(who, x, y, z)
@@ -839,18 +887,28 @@ local function break_block(p, x, y, z, how)
                 spill(bag.new("coal", 1), at)
             end
         end
-        if string.sub(name, 1, 4) == "crop" then
-            local ripe = name == "crop4"
-            spill(bag.new("seeds", if ripe then game.random(1, 3) else 1), at)
+        local crop = items.CROP[name]
+        if crop then
+            local of, ripe = crop.of, crop.ripe
+            local seeds = if not ripe then 1 elseif of.stays then game.random(0, 1) else game.random(1, 3)
+            if seeds > 0 then
+                spill(bag.new(crop.seed, seeds), at)
+            end
             if ripe then
-                spill(bag.new("wheat", game.random(1, 2) + (if game.random() < 0.06 * trees.rank(p, "green") then 1 else 0)), at)
+                spill(bag.new(of.gives, game.random(of.least, of.most) + (if game.random() < 0.06 * trees.rank(p, "green") then 1 else 0)), at)
                 trees.did(p, "builder", "grown", 1, 4, at)
                 flag(p, "harvested")
+                if of.stays and how ~= "uprooted" then
+                    land.set(who, of.name .. of.stays, x, y, z) -- the bush stays
+                end
             end
         elseif name == "grass" and game.random() < 0.2 then
             spill(bag.new("seeds", 1), at)
         elseif name == "leaves" and game.random() < 0.15 then
             spill(bag.new("berries", 1), at)
+        end
+        if b.also then
+            spill(bag.new(b.also, 1), at)
         end
         if b.xp then
             trees.did(p, "crafter", "ore", 1, b.xp, at)
@@ -1388,6 +1446,15 @@ local function click_slot(p, id, right, shift)
             accepts = function(item)
                 return I[item].equip == true
             end
+        elseif kind == "w" then
+            if n < 1 or n > utility.SLOTS then
+                return
+            end
+            i = SLOTS + n
+            accepts = function(item) -- (never the same thing twice)
+                local at = table.find(utility.worn(p), item)
+                return I[item].utility == true and (at == nil or at == n)
+            end
         elseif kind == "g" then
             slots = s.grid
         elseif kind == "c" and s.chest then
@@ -1406,7 +1473,7 @@ local function click_slot(p, id, right, shift)
             slots[i] = nil
             local rest
             local part = I[stack.id].part
-            if slots ~= s.inv or kind == "a" or kind == "t" then
+            if slots ~= s.inv or kind == "a" or kind == "t" or kind == "w" then
                 rest = bag.put(s.inv, 1, BAG, stack)
             elseif s.chest then
                 rest = bag.put(s.chest, 1, 27, stack)
@@ -1418,6 +1485,8 @@ local function click_slot(p, id, right, shift)
                 s.inv[BAG + part] = stack
             elseif I[stack.id].equip and not s.inv[TOOL] then
                 s.inv[TOOL] = stack
+            elseif I[stack.id].utility and utility.put_on(p, stack) then
+                rest = nil
             elseif i <= 9 then
                 rest = bag.put(s.inv, 10, BAG, stack)
             else
@@ -1434,6 +1503,7 @@ local function click_slot(p, id, right, shift)
         else
             s.cur = bag.click(slots, i, s.cur, right, accepts)
         end
+        utility.changed(p)
         if kind == "kout" then
             flag(p, "smelted")
         end
@@ -1865,7 +1935,8 @@ game.every(1.5, function()
     for _, q in kit.players() do
         -- what goes on without end: the rain, and the place's own air
         local below = under_ground(q.pos)
-        keep_on(q.id, "weather", if raining > 0 and not below then "rain_loop" else nil, 0.12)
+        local stormy = not below and utility.storm.blowing(q.pos)
+        keep_on(q.id, "weather", if stormy then "loop_wind" elseif raining > 0 and not below then "rain_loop" else nil, if stormy then 0.6 else 0.12)
         local air, loud = nil, 0
         if below then
             air = nil
@@ -1942,17 +2013,17 @@ end)
 
 game.every(10, function()
     for t in land.crops do
-        local stage = tonumber(string.sub(t.name, 5))
-        if stage < 4 and game.random() < (if raining > 0 then 0.6 else 0.3) then
-            land.set(t.owner, "crop" .. stage + 1, t.x, t.y, t.z)
+        local crop = items.CROP[t.name]
+        if not crop.ripe and game.random() < (if raining > 0 then 0.6 else 0.3) then
+            land.set(t.owner, crop.of.name .. crop.stage + 1, t.x, t.y, t.z)
         end
     end
 end)
 
 local function till(p, x, y, z)
     local name = land.name(x, y, z)
-    if (name ~= "grass" and name ~= "dirt") or land.name(x, y + 1, z) ~= "air" then
-        hint(p, "Till the top of grass or dirt.", 2)
+    if (name ~= "grass" and name ~= "dirt" and name ~= "ash") or land.name(x, y + 1, z) ~= "air" then
+        hint(p, "Till the top of grass, dirt or ash.", 2)
         return
     end
     land.set(p, "tilled", x, y, z)
@@ -1966,9 +2037,10 @@ local function plant(p, x, y, z)
         hint(p, "Plant seeds on tilled soil (use a hoe on grass).", 3)
         return
     end
+    local crop = items.CROPS[chosen(p).id]
     use_up(p)
     moves.swing(p, "use")
-    land.set(p, "crop1", x, y + 1, z)
+    land.set(p, crop.name .. 1, x, y + 1, z)
     sound.at("build", middle(x, y, z), 0.35, "leaves")
     flag(p, "planted")
 end
@@ -2260,7 +2332,8 @@ do
     local function ripe_at(key)
         local x, y, z = string.match(key, "^crop (%S+) (%S+) (%S+)$")
         x, y, z = tonumber(x), tonumber(y), tonumber(z)
-        return if land.name(x, y, z) == "crop4" then { x = x, y = y, z = z } else nil
+        local crop = items.CROP[land.name(x, y, z)]
+        return if crop and crop.ripe then { x = x, y = y, z = z } else nil
     end
     -- Level ground all round it, and no building on it.
     local function open_ground(at)
@@ -2375,7 +2448,7 @@ do
         ripe = function(pos, r)
             local list = {}
             for t in land.crops do
-                if t.name == "crop4" and math.abs(t.x - pos.x) < r and math.abs(t.z - pos.z) < r then
+                if items.CROP[t.name].ripe and math.abs(t.x - pos.x) < r and math.abs(t.z - pos.z) < r then
                     table.insert(list, { key = key_of(t), pos = middle(t.x, t.y, t.z) })
                 end
             end
@@ -2384,9 +2457,10 @@ do
         ripe_at = ripe_at,
         reap = function(key)
             for t in land.crops do
-                if t.name == "crop4" and key_of(t) == key then
-                    land.set(t.owner, "crop1", t.x, t.y, t.z) -- the roots stay
-                    return bag.new("wheat", 2)
+                if items.CROP[t.name].ripe and key_of(t) == key then
+                    local of = items.CROP[t.name].of
+                    land.set(t.owner, of.name .. 1, t.x, t.y, t.z) -- the roots stay
+                    return bag.new(of.gives, 2)
                 end
             end
             return nil
@@ -2945,6 +3019,10 @@ local function use_thing(p, t)
     elseif t.name == "keg" then
         hint(p, "Run!", 2)
         light_keg(p, t)
+    elseif t.name == "hung_cloth" then
+        break_block(p, t.x, t.y, t.z)
+        sound.at("equip", at, 0.4)
+        hint(p, "Fire-washed cloth: no flame burns it.", 4)
     else
         return false
     end
@@ -3199,9 +3277,24 @@ local function use(p, aim, eye, again)
         sound.to(p, "equip", 0.4)
         hint(p, d.label .. " on.", 2)
         refresh(p)
-    elseif it.id == "seeds" and hit then
+    elseif d.utility then
+        -- worn, in place of the first when all slots are full
+        s.inv[s.sel] = nil
+        if table.find(utility.worn(p), it.id) then
+            s.inv[s.sel] = it
+            hint(p, "You wear one already.", 2)
+            return
+        elseif not utility.put_on(p, it) then
+            s.inv[SLOTS + 1], s.inv[s.sel] = it, s.inv[SLOTS + 1]
+        end
+        s.dirty = true
+        utility.changed(p)
+        sound.to(p, "equip", 0.4)
+        hint(p, d.label .. " put on. Its key is " .. utility.KEYS[table.find(utility.worn(p), it.id)] .. ".", 3)
+        refresh(p)
+    elseif items.CROPS[it.id] and hit then
         plant(p, x, y, z)
-    elseif d.food and d.food > 0 and s.food > 96 then
+    elseif d.food and d.food > 0 and s.food > 96 and not d.brew then
         hint(p, "You are full.", 2)
     end
 end
@@ -3212,14 +3305,18 @@ local function hold_use(p, s, dt)
     local down = free and game.held(p, "secondary")
     local it = chosen(p)
     local d = it and I[it.id]
-    if d and d.food and down and (d.heals or s.food <= 96) then
+    local tea = d and d.brew and combat.of(p).buffs.tea
+    if tea and tea.ends - game.time() > 30 then
+        d = nil -- one bowl at a time
+    end
+    if d and d.food and down and (d.heals or d.brew or s.food <= 96) then
         if s.eating ~= s.sel then
             s.eating, s.chew = s.sel, 0
         end
         s.chew += dt
         if s.chew % 0.3 < dt then
             moves.swing(p, "eat")
-            sound.to(p, if d.heals then "gulp" else "eat", 0.4)
+            sound.to(p, if d.heals or d.brew then "gulp" else "eat", 0.4)
         end
         game.ui_set(p, "draw", math.floor(100 * s.chew / 1.2))
         if s.chew >= 1.2 then
@@ -3229,6 +3326,9 @@ local function hold_use(p, s, dt)
                 health.heal(p, d.heals)
                 sound.to(p, "heal", 0.3)
                 require("flair").effect("heal_aura", game.entity(p).pos)
+            end
+            if d.brew then -- rock tea: focus and stamina
+                combat.buff(p, "tea", 180, { label = "Rock tea", sooner = 0.15, speed = 1.1, steady = 1 })
             end
             use_up(p)
             flag(p, "ate")
@@ -3418,6 +3518,9 @@ game.on("control", function(p, name, down)
             s.out = nil
             hint(p, "No tool equipped: press E and put a weapon or an explorer's tool beside your armour.", 3)
         end
+    elseif string.match(name, "^wear%d$") then
+        utility.press(p, tonumber(string.sub(name, 5)))
+        refresh(p)
     elseif name == "trees" then
         open_trees(p)
     elseif name == "map" then
@@ -3575,7 +3678,7 @@ game.on("action", function(p, which, aim, eye)
             if ground and not ground.id then
                 local x, y, z = cells_of(ground)
                 local name = land.name(x, y, z)
-                if name == "grass" or name == "dirt" then
+                if name == "grass" or name == "dirt" or name == "ash" then
                     till(p, x, y, z)
                     return
                 end
@@ -3667,7 +3770,7 @@ game.every(1, function()
             local moved = if s.walk_from then kit.dist(s.walk_from, q.pos) else 0
             s.walk_from = q.pos
             local least = if worlds.hard().calm then 20 else 0
-            s.food = math.max(math.min(s.food, least), s.food - (0.05 + (if moved > 5.5 then 0.12 elseif moved > 2 then 0.04 else 0)) * (worlds.hard().hunger or 1) * (1 - 0.1 * trees.rank(p, "belly")))
+            s.food = math.max(math.min(s.food, least), s.food - (0.05 + (if moved > 2 and combat.armour(p, "steady") > 0 then 0 elseif moved > 5.5 then 0.12 elseif moved > 2 then 0.04 else 0)) * (worlds.hard().hunger or 1) * (1 - 0.1 * trees.rank(p, "belly")))
             local hp, max = health.get(p), health.max(p)
             if s.food <= 0 then
                 game.damage(p, 2)
@@ -4232,9 +4335,28 @@ volcano.setup({
         local s = state[p]
         return s ~= nil and worlds.inside(p) and not s.restoring and not title.is_open(p) and s.menu ~= "town" and not arena.on()
     end,
-    cool = function(p) -- lava does not burn them
+    heat = function(p) -- what is left of the harm lava and flames do: 1 is all of it
         local suit, it = suits.of(p), held(p)
-        return suit ~= nil and suit.id == "emberpaw" or it ~= nil and it.id == "palm_fan"
+        local cool = suit ~= nil and suit.id == "emberpaw" or it ~= nil and it.id == "palm_fan"
+        return if cool then 0 else utility.heat(p)
+    end,
+})
+-- In the world, and not at a menu (menu: that does not matter).
+function utility.free(p, menu)
+    local s = state[p]
+    return s ~= nil and not s.restoring and game.entity(p) ~= nil and s.menu ~= "title" and s.menu ~= "town" and not title.is_open(p) and (menu or s.menu == nil)
+end
+utility.setup({
+    worn = utility.worn, note = hint, past = past, aim = aiming.of, free = utility.free, changed = refresh,
+})
+utility.storm.setup({
+    note = hint, light = title.light,
+    veil = function(p)
+        return utility.has(p, "sand_veil")
+    end,
+    out = function(p)
+        local e = game.entity(p)
+        return e ~= nil and utility.free(p, true) and not arena.on() and not bosses.fighting(p) and not under_ground(e.pos)
     end,
 })
 -- What one of the dead leaves behind.
@@ -4455,7 +4577,7 @@ dev.setup({
         show_body(p)
         show_tree(p)
     end,
-    rain = set_rain, close = close_menu, wear_suit = wear_suit, take_out = take_out, day_minutes = DAY_MINUTES,
+    rain = set_rain, storm = utility.storm, close = close_menu, wear_suit = wear_suit, take_out = take_out, day_minutes = DAY_MINUTES,
     day = function()
         return day
     end,
@@ -4591,6 +4713,14 @@ function enter_world(p, hero, first)
                     end
                 end
                 s.dirty = true
+            end
+            for i, stack in bag.decode(saves.data(p, "worn")) do
+                if i <= utility.SLOTS then
+                    s.inv[SLOTS + i] = stack
+                else -- (worn when there were more slots)
+                    s.no_room = s.no_room or {}
+                    table.insert(s.no_room, bag.put(s.inv, 1, BAG, stack))
+                end
             end
         else
             bag.put(s.inv, 1, BAG, bag.new("berries", 3))
@@ -4763,6 +4893,11 @@ function save(p)
         local text = bag.encode(all, SLOTS) or string.rep("0", 5 * SLOTS)
         saves.set_data(p, "bag1", string.sub(text, 1, 100))
         saves.set_data(p, "bag2", string.sub(text, 101))
+        local worn = {}
+        for i = 1, utility.SLOTS do
+            worn[i] = all[SLOTS + i]
+        end
+        saves.set_data(p, "worn", bag.encode(worn, utility.SLOTS))
     end
     trees.save(p)
     map.save(p)
@@ -4839,6 +4974,8 @@ function leave_world(p)
     overview.forget(p)
     town.leave(p)
     suits.forget(p)
+    utility.forget(p)
+    utility.storm.forget(p)
     spells.forget(p)
     wonders.forget(p)
     land.forget_player(p)

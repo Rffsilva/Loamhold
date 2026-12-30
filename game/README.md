@@ -16,6 +16,7 @@ down for ore, and get home before dark.
 | 1 to 5, with your tool out | Its five skills |
 | V, with a mace out | Choose an element for each skill |
 | F, R | The suit you wear: its way of moving, and its one big move |
+| X, Z | The two things of the lands you wear: hook, lantern, smoke ... |
 | E | Inventory and crafting (Shift+click moves a stack quickly) |
 | T | The trees: your points, and what each boss asks |
 | Q | Drop one |
@@ -147,6 +148,9 @@ refined into one that everything uses:
 | Desert | Tar | Tarred planks | Carbon (kiln) |
 | Snow | Ice crystal | Ice bricks | Crystal (kiln) |
 | Volcano | Cinnabar | Red planks, fireworks | Crystal (kiln) |
+| Volcano | Sulfur | Every explosive: blast kegs, breach charges, fireworks | |
+| Volcano | Tea | Seeds for your own field | Rock tea (kiln) |
+| Volcano | Fire-washed cloth | Fire does not burn it | |
 
 Copper lies in the rock under every land and is the first metal. Iron and carbon make steel, for the best things.
 
@@ -161,6 +165,24 @@ Yours or a friend's will do: they can make it for you.
 | Cloth: linen, crystalweave | 14%, 24% | Skills are ready 10%, 20% sooner |
 | Leather: leather, bonehide | 30%, 45% | 5%, 10% more critical blows (with a mace) |
 | Metal: iron, starstone | 60%, 80% | Your blows draw foes to you: three times the threat |
+
+## Worn things of the lands
+
+Beside your armour in the bag are two slots for what helps you where you are going. Each land has something for them.
+You choose two, and what you wear is seen on you. None of it is ever used up.
+
+| Thing | Made from | What it does |
+|---|---|---|
+| Grappling hook | Rope (forest), iron | Its key throws it at what you look at, up to 24 m away, and it pulls you there: onto a tree, a wall, a cliff. Hanging under an edge, Space jumps off and the key drops you |
+| Belt lantern | Olive oil (plains), copper, glass | Light around you with both hands free. Its key puts it out |
+| Sand veil | Papyrus (desert), cloth | In a sandstorm you see far, where others see a few steps |
+| Silver necklace | Silver (mountains) | Your blows do a quarter more to all that comes from the void, and theirs a fifth less to you |
+| Qompi parachute | Qompi cloth (mountains), leather | Space while you fall opens it; Space again folds it |
+| Smoke pot | Peat and barley (tundra), copper | Its key makes a cloud of smoke. Foes lose track of whoever is in it, friends too, until you strike. It smoulders again after 40 seconds |
+| Fire scarf | Fire-washed cloth (volcano) | Lava and flames do a third of the harm |
+
+A suit has its own way to move, so hook and parachute rest while you wear one.
+In the desert the wind now and then rises to a **sandstorm** that lasts one or two minutes. You hear it coming.
 
 ## The map
 
@@ -532,7 +554,8 @@ The top right of the screen points to the nearest one you have not freed.
 | New thing | Made of |
 |---|---|
 | Wrecker's maul | 5 ingots, 2 sticks |
-| Breach charge (2) | 4 coal, 3 gloom, 1 sand, 1 ingot |
+| Breach charge (2) | 4 coal, 3 sulfur, 1 gloom, 1 ingot |
+| Blast keg | 4 sulfur, 4 sand, 1 coal |
 
 ## The volcano
 
@@ -546,7 +569,15 @@ it from burning you.
 - **Stone lions** guard the pagodas, the lair and the gates of Lanternfall. They open their eyes, a
   circle shows on the ground, and then they spit fire at it. Step out, or get past: they only look ahead.
   They let you by once you beat the boss, and those of Lanternfall once you freed it.
-- **Fireworks** (cinnabar, or a gift of the Monkey King): right click sends one up, and the dead of a
+- **Sulfur** is what you mine here: a yellow crust on black rock. No keg, breach charge or firework is
+  made without it, in any land.
+- **Tea** is what you farm: wild bushes with white flowers stand on the ash. Each gives leaves and a seed.
+  Plant the seed on tilled soil anywhere; once you have picked a grown bush it stays and grows again. Leaves
+  roasted in a kiln make **rock tea**: for three minutes your skills are ready 15% sooner, you are 10%
+  faster, and running makes you no hungrier.
+- **Fire-washed cloth** is what you take: it hangs in small shrines with green roofs and lamps, and two
+  more lie in the pagodas' chests. Press E on it. Each shrine has one.
+- **Fireworks** (cinnabar and sulfur, or a gift of the Monkey King): right click sends one up, and the dead of a
   city go and look where it bursts.
 - The **Palm-leaf Fan**, his trophy, blows back whatever stands before you.
 

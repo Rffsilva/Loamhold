@@ -1,0 +1,9 @@
+model i_parachute "a bundle of patterned qompi cloth with straps"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color a #c22a20
+color b #f0b63c
+color c #5e3a20
+box at=0,0.3,0 size=0.3,0.52,0.52 round=0.08 color=a
+box at=0,0.42,0 size=0.31,0.07,0.53 round=0.03 color=b
+box at=0,0.18,0 size=0.31,0.07,0.53 round=0.03 color=b
+box at=0,0.3,0.15 size=0.33,0.55,0.05 pair color=c

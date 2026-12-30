@@ -69,6 +69,7 @@ local function light(p)
         game.set_time_of_day(HOUR, 0, p)
     end
 end
+M.light = light -- (after something else changed it, as a sandstorm does)
 
 -- Their camera while they play. Call it too when something else has given the camera back.
 function M.view(p)

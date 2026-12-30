@@ -1,0 +1,9 @@
+model i_belt_lantern "a small copper oil lantern"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color c #b5673a
+color g #ffcf6a glow=0.9
+cyl at=0,0.05,0 r=0.2 height=0.1 color=c
+cyl at=0,0.29,0 r=0.15 height=0.38 color=g
+box at=0.15*cos(i*90+45),0.29,0.15*sin(i*90+45) size=0.05,0.4,0.05 copies=4 color=c
+cyl 0,0.48,0 0,0.64,0 r=0.21,0.06 color=c
+ring r=0.09 thick=0.035 at=0,0.7,0 aim=front color=c
