@@ -1,0 +1,56 @@
+model town_knight "a knight in full plate with a closed helm, a red plume and a cape"
+style painted round=0.012 grain=0 patina=0
+color main #c3cad3 rough=0.35 metal=0.6
+color dark #7f8792 rough=0.45 metal=0.6
+color belt #d8a92c rough=0.35 metal=0.8
+color skin #d9a27c
+color pupil #1c1614
+color coat #f2efe6 rough=0.9
+color gold #d8a92c rough=0.35 metal=0.8
+color cape #b01e2c rough=0.95
+color slit #14161c
+color plume #d3202f rough=1
+part hips at=0,0.84,0
+  box at=0,0.05,0 size=0.255,0.24,0.42 round=0.03 color=dark
+  box at=0,0.135,0 size=0.27,0.06,0.435 round=0.015 color=belt
+  box at=0.02,-0.1,0 size=0.3,0.26,0.3 round=0.02 color=coat
+  box at=0.165,-0.1,0 size=0.02,0.26,0.06 color=gold
+  box at=0,-0.03,0.17 size=0.29,0.17,0.13 round=0.03 pair color=main
+part spine on hips at=0,0.16,0
+  box at=0,0.09,0 size=0.245,0.24,0.41 round=0.03 color=main
+  box at=0.02,0.09,0 size=0.25,0.24,0.3 round=0.02 color=coat
+part chest on spine at=0,0.17,0
+  box at=0,0.13,0 size=0.27,0.3,0.45 round=0.04 color=main
+  box at=0.02,0.13,0 size=0.28,0.3,0.32 round=0.03 color=coat
+  box at=0.155,0.13,0 size=0.02,0.24,0.06 color=gold
+  box at=0.155,0.15,0 size=0.02,0.06,0.2 color=gold
+  box at=-0.17,-0.17,0 size=0.05,0.86,0.44 round=0.02 color=cape
+  box at=-0.12,0.26,0 size=0.14,0.08,0.48 round=0.03 color=cape
+part neck on chest at=0,0.25,0
+  cyl at=0,0.02,0 r=0.075 height=0.08 color=skin
+part head on neck at=0,0.02,0
+  box at=0,0.15,0 size=0.31,0.31,0.31 round=0.045 color=skin
+  paint box at=0.16,0.17,0.07 size=0.06,0.05,0.045 pair color=pupil
+  box at=0,0.17,0 size=0.36,0.38,0.36 round=0.05 color=main
+  box at=0.178,0.19,0 size=0.02,0.035,0.27 color=slit
+  box at=0.18,0.13,0 size=0.03,0.3,0.035 color=gold
+  box at=0.178,0.07,0.08 size=0.02,0.09,0.03 pair color=slit
+  box at=0,0.35,0 size=0.3,0.05,0.05 color=gold
+  tube 0.1,0.38,0 0,0.5,0 -0.16,0.47,0 -0.26,0.28,0 r=0.04,0.075,0.07,0.03 color=plume
+part arm on chest at=0,0.22,0.285 pair
+  box at=0,-0.1,0 size=0.145,0.31,0.135 round=0.03 color=dark
+  ball at=0,0.02,0.01 size=0.24,0.2,0.22 color=main
+  box at=0,-0.05,0.01 size=0.2,0.04,0.19 round=0.01 color=gold
+part elbow on arm at=0,-0.25,0
+  box at=0,-0.09,0 size=0.13,0.25,0.125 round=0.025 color=main
+  ball at=0,0,0 size=0.18 color=main
+part hand on elbow at=0,-0.202,0
+  box at=0.005,-0.055,0 size=0.13,0.13,0.12 round=0.03 color=dark
+part leg on hips at=0,-0.01,0.105 pair
+  box at=0,-0.19,0 size=0.19,0.43,0.185 round=0.03 color=dark
+part knee on leg at=0,-0.394,0
+  box at=0,-0.14,0 size=0.175,0.35,0.175 round=0.025 color=dark
+  ball at=0.03,-0.01,0 size=0.21 color=main
+  box at=0,-0.18,0 size=0.195,0.25,0.195 round=0.025 color=main
+part foot on knee at=0,-0.336,0
+  box at=0.04,-0.035,0 size=0.28,0.13,0.19 round=0.03 color=main

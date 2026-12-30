@@ -204,15 +204,6 @@ emission = 0.0
 variation = 0.15
 
 [[material]]
-id = 274
-name = "lib_pink"
-description = "pink (starter library)"
-color = "#e89aa8"
-roughness = 0.85
-emission = 0.0
-variation = 0.15
-
-[[material]]
 id = 275
 name = "lib_red"
 description = "bright red: mushroom caps, apples (starter library)"
@@ -240,15 +231,6 @@ emission = 0.0
 variation = 0.15
 
 [[material]]
-id = 278
-name = "lib_slime"
-description = "shiny green slime (starter library)"
-color = "#6fd34f"
-roughness = 0.25
-emission = 0.1
-variation = 0.15
-
-[[material]]
 id = 279
 name = "lib_smoke"
 description = "smoke (starter library)"
@@ -267,15 +249,6 @@ emission = 1.0
 variation = 0.15
 
 [[material]]
-id = 281
-name = "workbench_top"
-description = ""
-color = "#d3a566"
-roughness = 0.8
-emission = 0.0
-variation = 0.2
-
-[[material]]
 id = 282
 name = "workbench_side"
 description = ""
@@ -283,15 +256,6 @@ color = "#8c6537"
 roughness = 0.8
 emission = 0.0
 variation = 0.2
-
-[[material]]
-id = 283
-name = "kiln_stone"
-description = ""
-color = "#77736f"
-roughness = 0.8
-emission = 0.0
-variation = 0.3
 
 [[material]]
 id = 284
@@ -546,24 +510,6 @@ emission = 0.5
 variation = 0.15
 
 [[material]]
-id = 310
-name = "i_0"
-description = "colour from assets/import/items.vox"
-color = "#000000"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 311
-name = "i_1"
-description = "colour from assets/import/items.vox"
-color = "#0c0c0e"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
 id = 312
 name = "i_2"
 description = "colour from assets/import/items.vox"
@@ -573,64 +519,10 @@ emission = 0.0
 variation = 0.2
 
 [[material]]
-id = 313
-name = "i_3"
-description = "colour from assets/import/items.vox"
-color = "#161619"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 314
-name = "i_4"
-description = "colour from assets/import/items.vox"
-color = "#16594b"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 315
-name = "i_5"
-description = "colour from assets/import/items.vox"
-color = "#181323"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 316
-name = "i_6"
-description = "colour from assets/import/items.vox"
-color = "#1d1d22"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
 id = 317
 name = "i_7"
 description = "colour from assets/import/items.vox"
 color = "#1f9c86"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 318
-name = "i_8"
-description = "colour from assets/import/items.vox"
-color = "#203a16"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 319
-name = "i_9"
-description = "colour from assets/import/items.vox"
-color = "#215f51"
 roughness = 0.85
 emission = 0.0
 variation = 0.2
@@ -663,55 +555,10 @@ emission = 0.0
 variation = 0.2
 
 [[material]]
-id = 323
-name = "i_13"
-description = "colour from assets/import/items.vox"
-color = "#2c1609"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 324
-name = "i_14"
-description = "colour from assets/import/items.vox"
-color = "#2c1a57"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 325
-name = "i_15"
-description = "colour from assets/import/items.vox"
-color = "#2c2b29"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 326
-name = "i_16"
-description = "colour from assets/import/items.vox"
-color = "#2e1c0f"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
 id = 327
 name = "i_17"
 description = "colour from assets/import/items.vox"
 color = "#2e2012"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 328
-name = "i_18"
-description = "colour from assets/import/items.vox"
-color = "#311e11"
 roughness = 0.85
 emission = 0.0
 variation = 0.2
@@ -753,100 +600,10 @@ emission = 0.0
 variation = 0.2
 
 [[material]]
-id = 333
-name = "i_23"
-description = "colour from assets/import/items.vox"
-color = "#392419"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 334
-name = "i_24"
-description = "colour from assets/import/items.vox"
-color = "#392c18"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 335
-name = "i_25"
-description = "colour from assets/import/items.vox"
-color = "#3a2a17"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 336
-name = "i_26"
-description = "colour from assets/import/items.vox"
-color = "#3b2f55"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 337
-name = "i_27"
-description = "colour from assets/import/items.vox"
-color = "#3c0d09"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 338
-name = "i_28"
-description = "colour from assets/import/items.vox"
-color = "#3c250e"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 339
-name = "i_29"
-description = "colour from assets/import/items.vox"
-color = "#3c3a38"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
 id = 340
 name = "i_30"
 description = "colour from assets/import/items.vox"
 color = "#3d2716"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 341
-name = "i_31"
-description = "colour from assets/import/items.vox"
-color = "#3f4348"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 342
-name = "i_32"
-description = "colour from assets/import/items.vox"
-color = "#402311"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 343
-name = "i_33"
-description = "colour from assets/import/items.vox"
-color = "#402f1a"
 roughness = 0.85
 emission = 0.0
 variation = 0.2
@@ -861,82 +618,10 @@ emission = 0.0
 variation = 0.2
 
 [[material]]
-id = 345
-name = "i_35"
-description = "colour from assets/import/items.vox"
-color = "#412e66"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 346
-name = "i_36"
-description = "colour from assets/import/items.vox"
-color = "#441411"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 347
-name = "i_37"
-description = "colour from assets/import/items.vox"
-color = "#442e1a"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 348
-name = "i_38"
-description = "colour from assets/import/items.vox"
-color = "#44331e"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 349
-name = "i_39"
-description = "colour from assets/import/items.vox"
-color = "#456b61"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
 id = 350
 name = "i_40"
 description = "colour from assets/import/items.vox"
 color = "#4c1f23"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 351
-name = "i_41"
-description = "colour from assets/import/items.vox"
-color = "#4d351f"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 352
-name = "i_42"
-description = "colour from assets/import/items.vox"
-color = "#4d390b"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 353
-name = "i_43"
-description = "colour from assets/import/items.vox"
-color = "#4d3a22"
 roughness = 0.85
 emission = 0.0
 variation = 0.2
@@ -969,24 +654,6 @@ emission = 0.0
 variation = 0.2
 
 [[material]]
-id = 357
-name = "i_47"
-description = "colour from assets/import/items.vox"
-color = "#51392b"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 358
-name = "i_48"
-description = "colour from assets/import/items.vox"
-color = "#534027"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
 id = 359
 name = "i_49"
 description = "colour from assets/import/items.vox"
@@ -1005,73 +672,10 @@ emission = 0.0
 variation = 0.2
 
 [[material]]
-id = 361
-name = "i_51"
-description = "colour from assets/import/items.vox"
-color = "#56585b"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 362
-name = "i_52"
-description = "colour from assets/import/items.vox"
-color = "#566361"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
 id = 363
 name = "i_53"
 description = "colour from assets/import/items.vox"
 color = "#581712"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 364
-name = "i_54"
-description = "colour from assets/import/items.vox"
-color = "#5a526b"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 365
-name = "i_55"
-description = "colour from assets/import/items.vox"
-color = "#5a5a64"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 366
-name = "i_56"
-description = "colour from assets/import/items.vox"
-color = "#5b4a7a"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 367
-name = "i_57"
-description = "colour from assets/import/items.vox"
-color = "#5b5c5f"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 368
-name = "i_58"
-description = "colour from assets/import/items.vox"
-color = "#5c584e"
 roughness = 0.85
 emission = 0.0
 variation = 0.2
@@ -1095,55 +699,10 @@ emission = 0.0
 variation = 0.2
 
 [[material]]
-id = 371
-name = "i_61"
-description = "colour from assets/import/items.vox"
-color = "#5e4524"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 372
-name = "i_62"
-description = "colour from assets/import/items.vox"
-color = "#605045"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 373
-name = "i_63"
-description = "colour from assets/import/items.vox"
-color = "#615e54"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
 id = 374
 name = "i_64"
 description = "colour from assets/import/items.vox"
 color = "#616b68"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 375
-name = "i_65"
-description = "colour from assets/import/items.vox"
-color = "#645425"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 376
-name = "i_66"
-description = "colour from assets/import/items.vox"
-color = "#655114"
 roughness = 0.85
 emission = 0.0
 variation = 0.2
@@ -1158,82 +717,10 @@ emission = 0.0
 variation = 0.2
 
 [[material]]
-id = 378
-name = "i_68"
-description = "colour from assets/import/items.vox"
-color = "#65635e"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 379
-name = "i_69"
-description = "colour from assets/import/items.vox"
-color = "#666664"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
 id = 380
 name = "i_70"
 description = "colour from assets/import/items.vox"
 color = "#666768"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 381
-name = "i_71"
-description = "colour from assets/import/items.vox"
-color = "#6a3fd0"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 382
-name = "i_72"
-description = "colour from assets/import/items.vox"
-color = "#6a6763"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 383
-name = "i_73"
-description = "colour from assets/import/items.vox"
-color = "#6b3616"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 384
-name = "i_74"
-description = "colour from assets/import/items.vox"
-color = "#6b6b6b"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 385
-name = "i_75"
-description = "colour from assets/import/items.vox"
-color = "#6b6b76"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 386
-name = "i_76"
-description = "colour from assets/import/items.vox"
-color = "#6f4525"
 roughness = 0.85
 emission = 0.0
 variation = 0.2
@@ -1248,82 +735,10 @@ emission = 0.0
 variation = 0.2
 
 [[material]]
-id = 388
-name = "i_78"
-description = "colour from assets/import/items.vox"
-color = "#71757a"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 389
-name = "i_79"
-description = "colour from assets/import/items.vox"
-color = "#75492a"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
 id = 390
 name = "i_80"
 description = "colour from assets/import/items.vox"
 color = "#75522d"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 391
-name = "i_81"
-description = "colour from assets/import/items.vox"
-color = "#7c4420"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 392
-name = "i_82"
-description = "colour from assets/import/items.vox"
-color = "#7f9140"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 393
-name = "i_83"
-description = "colour from assets/import/items.vox"
-color = "#8a583d"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 394
-name = "i_84"
-description = "colour from assets/import/items.vox"
-color = "#8a6a3a"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 395
-name = "i_85"
-description = "colour from assets/import/items.vox"
-color = "#8b5a31"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 396
-name = "i_86"
-description = "colour from assets/import/items.vox"
-color = "#8c8c8c"
 roughness = 0.85
 emission = 0.0
 variation = 0.2
@@ -1347,15 +762,6 @@ emission = 0.0
 variation = 0.2
 
 [[material]]
-id = 399
-name = "i_89"
-description = "colour from assets/import/items.vox"
-color = "#8f8b87"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
 id = 400
 name = "i_90"
 description = "colour from assets/import/items.vox"
@@ -1365,64 +771,10 @@ emission = 0.0
 variation = 0.2
 
 [[material]]
-id = 401
-name = "i_91"
-description = "colour from assets/import/items.vox"
-color = "#98a0ac"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 402
-name = "i_92"
-description = "colour from assets/import/items.vox"
-color = "#9a5529"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 403
-name = "i_93"
-description = "colour from assets/import/items.vox"
-color = "#9a7040"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 404
-name = "i_94"
-description = "colour from assets/import/items.vox"
-color = "#9aa1ab"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 405
-name = "i_95"
-description = "colour from assets/import/items.vox"
-color = "#9d6ff5"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
 id = 406
 name = "i_96"
 description = "colour from assets/import/items.vox"
 color = "#a01a18"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 407
-name = "i_97"
-description = "colour from assets/import/items.vox"
-color = "#a0684a"
 roughness = 0.85
 emission = 0.0
 variation = 0.2
@@ -1455,87 +807,6 @@ emission = 0.0
 variation = 0.2
 
 [[material]]
-id = 411
-name = "i_101"
-description = "colour from assets/import/items.vox"
-color = "#a6ffe8"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 412
-name = "i_102"
-description = "colour from assets/import/items.vox"
-color = "#a8a08e"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 413
-name = "i_103"
-description = "colour from assets/import/items.vox"
-color = "#b54a55"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 414
-name = "i_104"
-description = "colour from assets/import/items.vox"
-color = "#b5703a"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 415
-name = "i_105"
-description = "colour from assets/import/items.vox"
-color = "#b97f4c"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 416
-name = "i_106"
-description = "colour from assets/import/items.vox"
-color = "#b98a1c"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 417
-name = "i_107"
-description = "colour from assets/import/items.vox"
-color = "#b9b5b0"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 418
-name = "i_108"
-description = "colour from assets/import/items.vox"
-color = "#b9c46a"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 419
-name = "i_109"
-description = "colour from assets/import/items.vox"
-color = "#c18a67"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
 id = 420
 name = "i_110"
 description = "colour from assets/import/items.vox"
@@ -1554,73 +825,10 @@ emission = 0.0
 variation = 0.2
 
 [[material]]
-id = 422
-name = "i_112"
-description = "colour from assets/import/items.vox"
-color = "#c79b35"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 423
-name = "i_113"
-description = "colour from assets/import/items.vox"
-color = "#c8803f"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 424
-name = "i_114"
-description = "colour from assets/import/items.vox"
-color = "#c98f58"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 425
-name = "i_115"
-description = "colour from assets/import/items.vox"
-color = "#cdd2da"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 426
-name = "i_116"
-description = "colour from assets/import/items.vox"
-color = "#cfc6ac"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
 id = 427
 name = "i_117"
 description = "colour from assets/import/items.vox"
 color = "#cfd6de"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 428
-name = "i_118"
-description = "colour from assets/import/items.vox"
-color = "#cfeee8"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 429
-name = "i_119"
-description = "colour from assets/import/items.vox"
-color = "#d2382b"
 roughness = 0.85
 emission = 0.0
 variation = 0.2
@@ -1635,82 +843,10 @@ emission = 0.0
 variation = 0.2
 
 [[material]]
-id = 431
-name = "i_121"
-description = "colour from assets/import/items.vox"
-color = "#d8d0b8"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 432
-name = "i_122"
-description = "colour from assets/import/items.vox"
-color = "#d9dde3"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 433
-name = "i_123"
-description = "colour from assets/import/items.vox"
-color = "#e0302a"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
 id = 434
 name = "i_124"
 description = "colour from assets/import/items.vox"
 color = "#e0a656"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 435
-name = "i_125"
-description = "colour from assets/import/items.vox"
-color = "#e2727a"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 436
-name = "i_126"
-description = "colour from assets/import/items.vox"
-color = "#e6c0a6"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 437
-name = "i_127"
-description = "colour from assets/import/items.vox"
-color = "#e8fff8"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 438
-name = "i_128"
-description = "colour from assets/import/items.vox"
-color = "#eab27a"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 439
-name = "i_129"
-description = "colour from assets/import/items.vox"
-color = "#f1ead6"
 roughness = 0.85
 emission = 0.0
 variation = 0.2
@@ -1729,51 +865,6 @@ id = 441
 name = "i_131"
 description = "colour from assets/import/items.vox"
 color = "#f4f4f0"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 442
-name = "i_132"
-description = "colour from assets/import/items.vox"
-color = "#f4f6f8"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 443
-name = "i_133"
-description = "colour from assets/import/items.vox"
-color = "#f5d9a0"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 444
-name = "i_134"
-description = "colour from assets/import/items.vox"
-color = "#f7b0b4"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 445
-name = "i_135"
-description = "colour from assets/import/items.vox"
-color = "#ff9a8c"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 446
-name = "i_136"
-description = "colour from assets/import/items.vox"
-color = "#ffb0a8"
 roughness = 0.85
 emission = 0.0
 variation = 0.2
@@ -2103,55 +1194,10 @@ emission = 0.0
 variation = 0.15
 
 [[material]]
-id = 483
-name = "fur_bear"
-description = ""
-color = "#6a4426"
-roughness = 0.8
-emission = 0.0
-variation = 0.15
-
-[[material]]
-id = 484
-name = "fur_bear_dark"
-description = ""
-color = "#452b17"
-roughness = 0.8
-emission = 0.0
-variation = 0.15
-
-[[material]]
-id = 485
-name = "fur_bear_snout"
-description = ""
-color = "#a67c50"
-roughness = 0.8
-emission = 0.0
-variation = 0.15
-
-[[material]]
-id = 486
-name = "fur_cat"
-description = ""
-color = "#d8782c"
-roughness = 0.8
-emission = 0.0
-variation = 0.15
-
-[[material]]
 id = 487
 name = "fur_cat_dark"
 description = ""
 color = "#4a2a18"
-roughness = 0.8
-emission = 0.0
-variation = 0.15
-
-[[material]]
-id = 488
-name = "fur_cat_light"
-description = ""
-color = "#f4d8a8"
 roughness = 0.8
 emission = 0.0
 variation = 0.15
@@ -2172,33 +1218,6 @@ description = ""
 color = "#c83a24"
 roughness = 0.8
 emission = 0.0
-variation = 0.15
-
-[[material]]
-id = 491
-name = "imp_dark"
-description = ""
-color = "#7a1c14"
-roughness = 0.8
-emission = 0.0
-variation = 0.15
-
-[[material]]
-id = 492
-name = "imp_horn"
-description = ""
-color = "#f0c878"
-roughness = 0.8
-emission = 0.0
-variation = 0.15
-
-[[material]]
-id = 493
-name = "imp_eye"
-description = ""
-color = "#fff08a"
-roughness = 0.8
-emission = 0.9
 variation = 0.15
 
 [[material]]
@@ -2395,15 +1414,6 @@ id = 515
 name = "i_157"
 description = "colour from assets/import/weapons.vox"
 color = "#191f30"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 516
-name = "i_158"
-description = "colour from assets/import/weapons.vox"
-color = "#1a3e59"
 roughness = 0.85
 emission = 0.0
 variation = 0.2
@@ -2940,15 +1950,6 @@ emission = 0.0
 variation = 0.2
 
 [[material]]
-id = 576
-name = "i_218"
-description = "colour from assets/import/weapons.vox"
-color = "#4db4ff"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
 id = 577
 name = "i_219"
 description = "colour from assets/import/weapons.vox"
@@ -3291,15 +2292,6 @@ emission = 0.0
 variation = 0.2
 
 [[material]]
-id = 615
-name = "i_257"
-description = "colour from assets/import/weapons.vox"
-color = "#6d7a8c"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
 id = 616
 name = "i_258"
 description = "colour from assets/import/weapons.vox"
@@ -3448,15 +2440,6 @@ id = 632
 name = "i_274"
 description = "colour from assets/import/weapons.vox"
 color = "#8fcf4a"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 633
-name = "i_275"
-description = "colour from assets/import/weapons.vox"
-color = "#8fd4ff"
 roughness = 0.85
 emission = 0.0
 variation = 0.2
@@ -3732,15 +2715,6 @@ emission = 0.0
 variation = 0.2
 
 [[material]]
-id = 664
-name = "i_306"
-description = "colour from assets/import/weapons.vox"
-color = "#e8fbff"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
 id = 665
 name = "i_307"
 description = "colour from assets/import/weapons.vox"
@@ -3889,24 +2863,6 @@ id = 681
 name = "i_323"
 description = "colour from assets/import/skills.vox"
 color = "#071e18"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 682
-name = "i_324"
-description = "colour from assets/import/skills.vox"
-color = "#081329"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 683
-name = "i_325"
-description = "colour from assets/import/skills.vox"
-color = "#09162e"
 roughness = 0.85
 emission = 0.0
 variation = 0.2
@@ -4164,15 +3120,6 @@ emission = 0.0
 variation = 0.2
 
 [[material]]
-id = 712
-name = "i_354"
-description = "colour from assets/import/skills.vox"
-color = "#2253ae"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
 id = 713
 name = "i_355"
 description = "colour from assets/import/skills.vox"
@@ -4420,15 +3367,6 @@ id = 740
 name = "i_382"
 description = "colour from assets/import/skills.vox"
 color = "#6fbf3c"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 741
-name = "i_383"
-description = "colour from assets/import/skills.vox"
-color = "#6fc0ff"
 roughness = 0.85
 emission = 0.0
 variation = 0.2
@@ -5226,15 +4164,6 @@ emission = 0.0
 variation = 0.2
 
 [[material]]
-id = 830
-name = "i_420"
-description = "colour from assets/import/suits1.vox"
-color = "#0a2a2c"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
 id = 831
 name = "i_421"
 description = "colour from assets/import/suits1.vox"
@@ -5320,15 +4249,6 @@ id = 840
 name = "i_430"
 description = "colour from assets/import/suits1.vox"
 color = "#161614"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 841
-name = "i_431"
-description = "colour from assets/import/suits1.vox"
-color = "#170814"
 roughness = 0.85
 emission = 0.0
 variation = 0.2
@@ -5433,28 +4353,10 @@ emission = 0.0
 variation = 0.2
 
 [[material]]
-id = 853
-name = "i_443"
-description = "colour from assets/import/suits1.vox"
-color = "#20170d"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
 id = 854
 name = "i_444"
 description = "colour from assets/import/suits1.vox"
 color = "#20233c"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 855
-name = "i_445"
-description = "colour from assets/import/suits1.vox"
-color = "#212a16"
 roughness = 0.85
 emission = 0.0
 variation = 0.2
@@ -5685,15 +4587,6 @@ emission = 0.0
 variation = 0.2
 
 [[material]]
-id = 881
-name = "i_471"
-description = "colour from assets/import/suits1.vox"
-color = "#3d301e"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
 id = 882
 name = "i_472"
 description = "colour from assets/import/suits1.vox"
@@ -5838,24 +4731,6 @@ emission = 0.0
 variation = 0.2
 
 [[material]]
-id = 898
-name = "i_488"
-description = "colour from assets/import/suits1.vox"
-color = "#514d2a"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 899
-name = "i_489"
-description = "colour from assets/import/suits1.vox"
-color = "#514e43"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
 id = 900
 name = "i_490"
 description = "colour from assets/import/suits1.vox"
@@ -5910,15 +4785,6 @@ emission = 0.0
 variation = 0.2
 
 [[material]]
-id = 906
-name = "i_496"
-description = "colour from assets/import/suits1.vox"
-color = "#592a0c"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
 id = 907
 name = "i_497"
 description = "colour from assets/import/suits1.vox"
@@ -5932,15 +4798,6 @@ id = 908
 name = "i_498"
 description = "colour from assets/import/suits1.vox"
 color = "#593d19"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 909
-name = "i_499"
-description = "colour from assets/import/suits1.vox"
-color = "#59421b"
 roughness = 0.85
 emission = 0.0
 variation = 0.2
@@ -6225,15 +5082,6 @@ emission = 0.0
 variation = 0.2
 
 [[material]]
-id = 941
-name = "i_531"
-description = "colour from assets/import/suits2.vox"
-color = "#070911"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
 id = 942
 name = "i_532"
 description = "colour from assets/import/suits2.vox"
@@ -6495,15 +5343,6 @@ emission = 0.0
 variation = 0.2
 
 [[material]]
-id = 971
-name = "i_561"
-description = "colour from assets/import/suits2.vox"
-color = "#2b0a1e"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
 id = 972
 name = "i_562"
 description = "colour from assets/import/suits2.vox"
@@ -6540,15 +5379,6 @@ emission = 0.0
 variation = 0.2
 
 [[material]]
-id = 976
-name = "i_566"
-description = "colour from assets/import/suits2.vox"
-color = "#311019"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
 id = 977
 name = "i_567"
 description = "colour from assets/import/suits2.vox"
@@ -6580,15 +5410,6 @@ id = 980
 name = "i_570"
 description = "colour from assets/import/suits2.vox"
 color = "#372a08"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 981
-name = "i_571"
-description = "colour from assets/import/suits2.vox"
-color = "#37393c"
 roughness = 0.85
 emission = 0.0
 variation = 0.2
@@ -6648,15 +5469,6 @@ emission = 0.0
 variation = 0.2
 
 [[material]]
-id = 988
-name = "i_578"
-description = "colour from assets/import/suits2.vox"
-color = "#403109"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
 id = 989
 name = "i_579"
 description = "colour from assets/import/suits2.vox"
@@ -6679,15 +5491,6 @@ id = 991
 name = "i_581"
 description = "colour from assets/import/suits2.vox"
 color = "#44142e"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 992
-name = "i_582"
-description = "colour from assets/import/suits2.vox"
-color = "#444748"
 roughness = 0.85
 emission = 0.0
 variation = 0.2
@@ -6805,24 +5608,6 @@ id = 1005
 name = "i_595"
 description = "colour from assets/import/suits2.vox"
 color = "#4f3c33"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 1006
-name = "i_596"
-description = "colour from assets/import/suits2.vox"
-color = "#505354"
-roughness = 0.85
-emission = 0.0
-variation = 0.2
-
-[[material]]
-id = 1007
-name = "i_597"
-description = "colour from assets/import/suits2.vox"
-color = "#513535"
 roughness = 0.85
 emission = 0.0
 variation = 0.2
@@ -7260,15 +6045,6 @@ emission = 0.0
 variation = 0.08
 
 [[material]]
-id = 1056
-name = "su_trous_d"
-description = ""
-color = "#4a321f"
-roughness = 0.85
-emission = 0.0
-variation = 0.08
-
-[[material]]
 id = 1057
 name = "su_straw"
 description = ""
@@ -7296,28 +6072,10 @@ emission = 0.0
 variation = 0.08
 
 [[material]]
-id = 1060
-name = "su_hair"
-description = ""
-color = "#4a2f1e"
-roughness = 0.85
-emission = 0.0
-variation = 0.08
-
-[[material]]
 id = 1061
 name = "su_tab"
 description = ""
 color = "#a83232"
-roughness = 0.85
-emission = 0.0
-variation = 0.08
-
-[[material]]
-id = 1062
-name = "su_tab_d"
-description = ""
-color = "#6e1f22"
 roughness = 0.85
 emission = 0.0
 variation = 0.08
@@ -7368,24 +6126,6 @@ emission = 0.0
 variation = 0.08
 
 [[material]]
-id = 1068
-name = "su_wood"
-description = ""
-color = "#8a5f38"
-roughness = 0.85
-emission = 0.0
-variation = 0.08
-
-[[material]]
-id = 1069
-name = "su_steel"
-description = ""
-color = "#d5dbe3"
-roughness = 0.85
-emission = 0.0
-variation = 0.08
-
-[[material]]
 id = 1070
 name = "su_string"
 description = ""
@@ -7395,28 +6135,10 @@ emission = 0.0
 variation = 0.08
 
 [[material]]
-id = 1071
-name = "su_fletch"
-description = ""
-color = "#f4f4f0"
-roughness = 0.85
-emission = 0.0
-variation = 0.08
-
-[[material]]
 id = 1072
 name = "su_blue"
 description = ""
 color = "#2f5fa8"
-roughness = 0.85
-emission = 0.0
-variation = 0.08
-
-[[material]]
-id = 1073
-name = "su_blue_d"
-description = ""
-color = "#1f3f74"
 roughness = 0.85
 emission = 0.0
 variation = 0.08
@@ -8205,28 +6927,10 @@ emission = 0.0
 variation = 0.08
 
 [[material]]
-id = 1161
-name = "su_coat_d"
-description = ""
-color = "#241c2b"
-roughness = 0.85
-emission = 0.0
-variation = 0.08
-
-[[material]]
 id = 1162
 name = "su_rust"
 description = ""
 color = "#a4532b"
-roughness = 0.85
-emission = 0.0
-variation = 0.08
-
-[[material]]
-id = 1163
-name = "su_straw2"
-description = ""
-color = "#e6c45c"
 roughness = 0.85
 emission = 0.0
 variation = 0.08
@@ -8425,24 +7129,6 @@ id = 1185
 name = "su_altar_d"
 description = ""
 color = "#3e4148"
-roughness = 0.85
-emission = 0.0
-variation = 0.08
-
-[[material]]
-id = 1186
-name = "su_wood2"
-description = ""
-color = "#8a5f38"
-roughness = 0.85
-emission = 0.0
-variation = 0.08
-
-[[material]]
-id = 1187
-name = "su_steel2"
-description = ""
-color = "#d5dbe3"
 roughness = 0.85
 emission = 0.0
 variation = 0.08
@@ -8655,195 +7341,10 @@ emission = 0.0
 variation = 0.2
 
 [[material]]
-id = 1211
-name = "gear_hide"
-description = ""
-color = "#8a5a32"
-roughness = 0.85
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1212
-name = "gear_hide_d"
-description = ""
-color = "#5a3820"
-roughness = 0.85
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1213
-name = "gear_hide_l"
-description = ""
-color = "#b07a46"
-roughness = 0.85
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1214
-name = "gear_iron"
-description = ""
-color = "#c4cad3"
-roughness = 0.45
-emission = 0.0
-metal = true
-variation = 0.06
-
-[[material]]
-id = 1215
-name = "gear_iron_d"
-description = ""
-color = "#7d848f"
-roughness = 0.45
-emission = 0.0
-metal = true
-variation = 0.06
-
-[[material]]
-id = 1216
-name = "gear_iron_l"
-description = ""
-color = "#eef2f6"
-roughness = 0.45
-emission = 0.0
-metal = true
-variation = 0.06
-
-[[material]]
-id = 1217
-name = "gear_star"
-description = ""
-color = "#6fa8dc"
-roughness = 0.45
-emission = 0.0
-metal = true
-variation = 0.06
-
-[[material]]
-id = 1218
-name = "gear_star_d"
-description = ""
-color = "#2f4f86"
-roughness = 0.85
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1219
-name = "gear_star_g"
-description = ""
-color = "#9fe8ff"
-roughness = 0.85
-emission = 0.8
-variation = 0.06
-
-[[material]]
-id = 1220
-name = "gear_gold"
-description = ""
-color = "#c8962e"
-roughness = 0.45
-emission = 0.0
-metal = true
-variation = 0.06
-
-[[material]]
-id = 1221
-name = "gear_rust"
-description = ""
-color = "#8c4a24"
-roughness = 0.85
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1222
-name = "gear_gem"
-description = ""
-color = "#ff5a4a"
-roughness = 0.85
-emission = 0.6
-variation = 0.06
-
-[[material]]
-id = 1223
-name = "gear_bark"
-description = ""
-color = "#5a3d26"
-roughness = 0.85
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1224
-name = "gear_leaf"
-description = ""
-color = "#3f8a3a"
-roughness = 0.85
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1225
-name = "gear_bloom"
-description = ""
-color = "#e05a8a"
-roughness = 0.85
-emission = 0.0
-variation = 0.06
-
-[[material]]
 id = 1226
 name = "gear_crag"
 description = ""
 color = "#7d7f86"
-roughness = 0.85
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1227
-name = "gear_crag_d"
-description = ""
-color = "#4f5157"
-roughness = 0.85
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1228
-name = "gear_lichen"
-description = ""
-color = "#8faa4a"
-roughness = 0.85
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1229
-name = "gear_carap"
-description = ""
-color = "#d9a54a"
-roughness = 0.85
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1230
-name = "gear_carap_d"
-description = ""
-color = "#9a6a2a"
-roughness = 0.85
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1231
-name = "gear_obsid"
-description = ""
-color = "#2a2024"
 roughness = 0.85
 emission = 0.0
 variation = 0.06
@@ -8858,156 +7359,11 @@ emission = 0.0
 variation = 0.06
 
 [[material]]
-id = 1233
-name = "boss_harrow_1"
-description = "a colour of the model boss_harrow"
-color = "#1b1024"
-roughness = 0.89747405
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1234
-name = "boss_harrow_2"
-description = "a colour of the model boss_harrow"
-color = "#23152f"
-roughness = 0.89747405
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1235
-name = "boss_harrow_3"
-description = "a colour of the model boss_harrow"
-color = "#2c1c3c"
-roughness = 0.89747405
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1236
-name = "boss_harrow_4"
-description = "a colour of the model boss_harrow"
-color = "#553319"
-roughness = 0.89747405
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1237
-name = "boss_harrow_5"
-description = "a colour of the model boss_harrow"
-color = "#462c57"
-roughness = 0.89747405
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1238
-name = "boss_harrow_6"
-description = "a colour of the model boss_harrow"
-color = "#724121"
-roughness = 0.89747405
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1239
-name = "boss_harrow_7"
-description = "a colour of the model boss_harrow"
-color = "#835e36"
-roughness = 0.89747405
-emission = 0.0
-variation = 0.06
-
-[[material]]
 id = 1240
 name = "boss_harrow_8"
 description = "a colour of the model boss_harrow"
 color = "#9f4017"
 roughness = 0.89747405
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1241
-name = "boss_harrow_9"
-description = "a colour of the model boss_harrow"
-color = "#ae642f"
-roughness = 0.89747405
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1242
-name = "boss_harrow_10"
-description = "a colour of the model boss_harrow"
-color = "#bf9744"
-roughness = 0.89747405
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1243
-name = "boss_harrow_11"
-description = "a colour of the model boss_harrow"
-color = "#b3b8c9"
-roughness = 0.35
-emission = 0.0
-metal = true
-variation = 0.06
-
-[[material]]
-id = 1244
-name = "boss_harrow_12"
-description = "a colour of the model boss_harrow"
-color = "#e47a09"
-roughness = 0.75
-emission = 0.8
-variation = 0.06
-
-[[material]]
-id = 1245
-name = "boss_bramble_0"
-description = "a colour of the model boss_bramble"
-color = "#140903"
-roughness = 0.9360554
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1246
-name = "boss_bramble_1"
-description = "a colour of the model boss_bramble"
-color = "#1c0f06"
-roughness = 0.9360554
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1247
-name = "boss_bramble_2"
-description = "a colour of the model boss_bramble"
-color = "#2d3316"
-roughness = 0.9360554
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1248
-name = "boss_bramble_3"
-description = "a colour of the model boss_bramble"
-color = "#285e1d"
-roughness = 0.9360554
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1249
-name = "boss_bramble_4"
-description = "a colour of the model boss_bramble"
-color = "#25130a"
-roughness = 0.9360554
 emission = 0.0
 variation = 0.06
 
@@ -9030,75 +7386,12 @@ emission = 0.0
 variation = 0.06
 
 [[material]]
-id = 1252
-name = "boss_bramble_7"
-description = "a colour of the model boss_bramble"
-color = "#52311c"
-roughness = 0.9360554
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1253
-name = "boss_bramble_8"
-description = "a colour of the model boss_bramble"
-color = "#635d25"
-roughness = 0.9360554
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1254
-name = "boss_bramble_9"
-description = "a colour of the model boss_bramble"
-color = "#82ba49"
-roughness = 0.9360554
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1255
-name = "boss_bramble_10"
-description = "a colour of the model boss_bramble"
-color = "#ad5863"
-roughness = 0.9360554
-emission = 0.0
-variation = 0.06
-
-[[material]]
 id = 1256
 name = "boss_bramble_11"
 description = "a colour of the model boss_bramble"
 color = "#83bb3c"
 roughness = 0.75
 emission = 0.8
-variation = 0.06
-
-[[material]]
-id = 1257
-name = "boss_crag_0"
-description = "a colour of the model boss_crag"
-color = "#1d1b26"
-roughness = 0.94988424
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1258
-name = "boss_crag_1"
-description = "a colour of the model boss_crag"
-color = "#262330"
-roughness = 0.94988424
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1259
-name = "boss_crag_2"
-description = "a colour of the model boss_crag"
-color = "#2a2935"
-roughness = 0.94988424
-emission = 0.0
 variation = 0.06
 
 [[material]]
@@ -9120,46 +7413,10 @@ emission = 0.0
 variation = 0.06
 
 [[material]]
-id = 1262
-name = "boss_crag_5"
-description = "a colour of the model boss_crag"
-color = "#494458"
-roughness = 0.94988424
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1263
-name = "boss_crag_6"
-description = "a colour of the model boss_crag"
-color = "#4f4d55"
-roughness = 0.94988424
-emission = 0.0
-variation = 0.06
-
-[[material]]
 id = 1264
 name = "boss_crag_7"
 description = "a colour of the model boss_crag"
 color = "#5f5a6d"
-roughness = 0.94988424
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1265
-name = "boss_crag_8"
-description = "a colour of the model boss_crag"
-color = "#809d30"
-roughness = 0.94988424
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1266
-name = "boss_crag_9"
-description = "a colour of the model boss_crag"
-color = "#736d81"
 roughness = 0.94988424
 emission = 0.0
 variation = 0.06
@@ -9171,15 +7428,6 @@ description = "a colour of the model boss_crag"
 color = "#9292a0"
 roughness = 0.94988424
 emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1268
-name = "boss_crag_11"
-description = "a colour of the model boss_crag"
-color = "#a24102"
-roughness = 0.75
-emission = 0.8
 variation = 0.06
 
 [[material]]
@@ -9291,64 +7539,10 @@ emission = 0.8
 variation = 0.06
 
 [[material]]
-id = 1281
-name = "boss_rime_0"
-description = "a colour of the model boss_rime"
-color = "#291b18"
-roughness = 0.8211005
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1282
-name = "boss_rime_1"
-description = "a colour of the model boss_rime"
-color = "#112147"
-roughness = 0.8211005
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1283
-name = "boss_rime_2"
-description = "a colour of the model boss_rime"
-color = "#2b446f"
-roughness = 0.8211005
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1284
-name = "boss_rime_3"
-description = "a colour of the model boss_rime"
-color = "#3b5787"
-roughness = 0.8211005
-emission = 0.0
-variation = 0.06
-
-[[material]]
 id = 1285
 name = "boss_rime_4"
 description = "a colour of the model boss_rime"
 color = "#436395"
-roughness = 0.8211005
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1286
-name = "boss_rime_5"
-description = "a colour of the model boss_rime"
-color = "#6a595c"
-roughness = 0.8211005
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1287
-name = "boss_rime_6"
-description = "a colour of the model boss_rime"
-color = "#5d637e"
 roughness = 0.8211005
 emission = 0.0
 variation = 0.06
@@ -9381,56 +7575,10 @@ emission = 0.0
 variation = 0.06
 
 [[material]]
-id = 1291
-name = "boss_rime_10"
-description = "a colour of the model boss_rime"
-color = "#bbaead"
-roughness = 0.8211005
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1292
-name = "boss_rime_11"
-description = "a colour of the model boss_rime"
-color = "#373b4f"
-roughness = 0.4
-emission = 0.0
-metal = true
-variation = 0.06
-
-[[material]]
-id = 1293
-name = "boss_rime_12"
-description = "a colour of the model boss_rime"
-color = "#7eb4d5"
-roughness = 0.15061621
-emission = 0.8
-variation = 0.06
-
-[[material]]
 id = 1294
 name = "boss_heart_0"
 description = "a colour of the model boss_heart"
 color = "#1b0d08"
-roughness = 0.9895519
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1295
-name = "boss_heart_1"
-description = "a colour of the model boss_heart"
-color = "#25130c"
-roughness = 0.9895519
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1296
-name = "boss_heart_2"
-description = "a colour of the model boss_heart"
-color = "#472b1c"
 roughness = 0.9895519
 emission = 0.0
 variation = 0.06
@@ -9445,24 +7593,6 @@ emission = 0.0
 variation = 0.06
 
 [[material]]
-id = 1298
-name = "boss_heart_4"
-description = "a colour of the model boss_heart"
-color = "#351d13"
-roughness = 0.9895519
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1299
-name = "boss_heart_5"
-description = "a colour of the model boss_heart"
-color = "#493635"
-roughness = 0.9895519
-emission = 0.0
-variation = 0.06
-
-[[material]]
 id = 1300
 name = "boss_heart_6"
 description = "a colour of the model boss_heart"
@@ -9472,37 +7602,10 @@ emission = 0.0
 variation = 0.06
 
 [[material]]
-id = 1301
-name = "boss_heart_7"
-description = "a colour of the model boss_heart"
-color = "#5c3826"
-roughness = 0.9895519
-emission = 0.0
-variation = 0.06
-
-[[material]]
 id = 1302
 name = "boss_heart_8"
 description = "a colour of the model boss_heart"
 color = "#6a6b74"
-roughness = 0.9895519
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1303
-name = "boss_heart_9"
-description = "a colour of the model boss_heart"
-color = "#6b592e"
-roughness = 0.9895519
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1304
-name = "boss_heart_10"
-description = "a colour of the model boss_heart"
-color = "#835a35"
 roughness = 0.9895519
 emission = 0.0
 variation = 0.06
@@ -9526,73 +7629,10 @@ emission = 0.0
 variation = 0.06
 
 [[material]]
-id = 1307
-name = "treant_1"
-description = "a colour of the model treant"
-color = "#204918"
-roughness = 0.93583745
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1308
-name = "treant_2"
-description = "a colour of the model treant"
-color = "#1e0f07"
-roughness = 0.93583745
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1309
-name = "treant_3"
-description = "a colour of the model treant"
-color = "#2c6820"
-roughness = 0.93583745
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1310
-name = "treant_4"
-description = "a colour of the model treant"
-color = "#2d180c"
-roughness = 0.93583745
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1311
-name = "treant_5"
-description = "a colour of the model treant"
-color = "#368c28"
-roughness = 0.93583745
-emission = 0.0
-variation = 0.06
-
-[[material]]
 id = 1312
 name = "treant_6"
 description = "a colour of the model treant"
 color = "#3e2313"
-roughness = 0.93583745
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1313
-name = "treant_7"
-description = "a colour of the model treant"
-color = "#55331d"
-roughness = 0.93583745
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1314
-name = "treant_8"
-description = "a colour of the model treant"
-color = "#675825"
 roughness = 0.93583745
 emission = 0.0
 variation = 0.06
@@ -9607,42 +7647,6 @@ emission = 0.0
 variation = 0.06
 
 [[material]]
-id = 1316
-name = "treant_10"
-description = "a colour of the model treant"
-color = "#a15852"
-roughness = 0.93583745
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1317
-name = "treant_11"
-description = "a colour of the model treant"
-color = "#8aba40"
-roughness = 0.75
-emission = 0.8
-variation = 0.06
-
-[[material]]
-id = 1318
-name = "imp_0"
-description = "a colour of the model imp"
-color = "#350805"
-roughness = 0.81477815
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1319
-name = "imp_1"
-description = "a colour of the model imp"
-color = "#76190f"
-roughness = 0.81477815
-emission = 0.0
-variation = 0.06
-
-[[material]]
 id = 1320
 name = "imp_2"
 description = "a colour of the model imp"
@@ -9652,64 +7656,10 @@ emission = 0.0
 variation = 0.06
 
 [[material]]
-id = 1321
-name = "imp_3"
-description = "a colour of the model imp"
-color = "#5c0f0b"
-roughness = 0.81477815
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1322
-name = "imp_4"
-description = "a colour of the model imp"
-color = "#741310"
-roughness = 0.81477815
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1323
-name = "imp_5"
-description = "a colour of the model imp"
-color = "#7d190f"
-roughness = 0.81477815
-emission = 0.0
-variation = 0.06
-
-[[material]]
 id = 1324
 name = "imp_6"
 description = "a colour of the model imp"
 color = "#84190f"
-roughness = 0.81477815
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1325
-name = "imp_7"
-description = "a colour of the model imp"
-color = "#941d13"
-roughness = 0.81477815
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1326
-name = "imp_8"
-description = "a colour of the model imp"
-color = "#b6261f"
-roughness = 0.81477815
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1327
-name = "imp_9"
-description = "a colour of the model imp"
-color = "#f56d4a"
 roughness = 0.81477815
 emission = 0.0
 variation = 0.06
@@ -9778,82 +7728,10 @@ emission = 0.0
 variation = 0.06
 
 [[material]]
-id = 1335
-name = "town_villager_5"
-description = "a colour of the model town_villager"
-color = "#6d4531"
-roughness = 0.84515923
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1336
-name = "town_villager_6"
-description = "a colour of the model town_villager"
-color = "#797b3a"
-roughness = 0.84515923
-emission = 0.0
-variation = 0.06
-
-[[material]]
 id = 1337
 name = "town_villager_7"
 description = "a colour of the model town_villager"
 color = "#8c5944"
-roughness = 0.84515923
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1338
-name = "town_villager_8"
-description = "a colour of the model town_villager"
-color = "#876658"
-roughness = 0.84515923
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1339
-name = "town_villager_9"
-description = "a colour of the model town_villager"
-color = "#947665"
-roughness = 0.84515923
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1340
-name = "town_villager_10"
-description = "a colour of the model town_villager"
-color = "#aa7644"
-roughness = 0.84515923
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1341
-name = "town_villager_11"
-description = "a colour of the model town_villager"
-color = "#ab8a70"
-roughness = 0.84515923
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1342
-name = "town_villager_12"
-description = "a colour of the model town_villager"
-color = "#cfb691"
-roughness = 0.84515923
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1343
-name = "town_villager_13"
-description = "a colour of the model town_villager"
-color = "#eac848"
 roughness = 0.84515923
 emission = 0.0
 variation = 0.06
@@ -9977,15 +7855,6 @@ emission = 0.0
 variation = 0.06
 
 [[material]]
-id = 1357
-name = "town_archer_1"
-description = "a colour of the model town_archer"
-color = "#1f391b"
-roughness = 0.8459729
-emission = 0.0
-variation = 0.06
-
-[[material]]
 id = 1358
 name = "town_archer_2"
 description = "a colour of the model town_archer"
@@ -10013,24 +7882,6 @@ emission = 0.0
 variation = 0.06
 
 [[material]]
-id = 1361
-name = "town_archer_5"
-description = "a colour of the model town_archer"
-color = "#444a2f"
-roughness = 0.8459729
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1362
-name = "town_archer_6"
-description = "a colour of the model town_archer"
-color = "#351d10"
-roughness = 0.8459729
-emission = 0.0
-variation = 0.06
-
-[[material]]
 id = 1363
 name = "town_archer_7"
 description = "a colour of the model town_archer"
@@ -10044,51 +7895,6 @@ id = 1364
 name = "town_archer_8"
 description = "a colour of the model town_archer"
 color = "#4b2a15"
-roughness = 0.8459729
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1365
-name = "town_archer_9"
-description = "a colour of the model town_archer"
-color = "#693c1a"
-roughness = 0.8459729
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1366
-name = "town_archer_10"
-description = "a colour of the model town_archer"
-color = "#745546"
-roughness = 0.8459729
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1367
-name = "town_archer_11"
-description = "a colour of the model town_archer"
-color = "#bf9e78"
-roughness = 0.8459729
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1368
-name = "town_archer_12"
-description = "a colour of the model town_archer"
-color = "#95745a"
-roughness = 0.8459729
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1369
-name = "town_archer_13"
-description = "a colour of the model town_archer"
-color = "#8f5847"
 roughness = 0.8459729
 emission = 0.0
 variation = 0.06
@@ -11710,100 +9516,10 @@ metal = true
 variation = 0.06
 
 [[material]]
-id = 1549
-name = "wolf_0"
-description = "a colour of the model wolf"
-color = "#23242f"
-roughness = 0.9404786
-emission = 0.0
-variation = 0.06
-
-[[material]]
 id = 1550
 name = "wolf_1"
 description = "a colour of the model wolf"
 color = "#343240"
-roughness = 0.9404786
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1551
-name = "wolf_2"
-description = "a colour of the model wolf"
-color = "#3c3a4a"
-roughness = 0.9404786
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1552
-name = "wolf_3"
-description = "a colour of the model wolf"
-color = "#464156"
-roughness = 0.9404786
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1553
-name = "wolf_4"
-description = "a colour of the model wolf"
-color = "#4a475b"
-roughness = 0.9404786
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1554
-name = "wolf_5"
-description = "a colour of the model wolf"
-color = "#524f62"
-roughness = 0.9404786
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1555
-name = "wolf_6"
-description = "a colour of the model wolf"
-color = "#59576c"
-roughness = 0.9404786
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1556
-name = "wolf_7"
-description = "a colour of the model wolf"
-color = "#606171"
-roughness = 0.9404786
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1557
-name = "wolf_8"
-description = "a colour of the model wolf"
-color = "#66677b"
-roughness = 0.9404786
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1558
-name = "wolf_9"
-description = "a colour of the model wolf"
-color = "#707183"
-roughness = 0.9404786
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1559
-name = "wolf_10"
-description = "a colour of the model wolf"
-color = "#7a7d8f"
 roughness = 0.9404786
 emission = 0.0
 variation = 0.06
@@ -11836,82 +9552,10 @@ emission = 0.0
 variation = 0.06
 
 [[material]]
-id = 1563
-name = "cat_0"
-description = "a colour of the model cat"
-color = "#0f0b15"
-roughness = 0.93655235
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1564
-name = "cat_1"
-description = "a colour of the model cat"
-color = "#150f1e"
-roughness = 0.93655235
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1565
-name = "cat_2"
-description = "a colour of the model cat"
-color = "#191423"
-roughness = 0.93655235
-emission = 0.0
-variation = 0.06
-
-[[material]]
 id = 1566
 name = "cat_3"
 description = "a colour of the model cat"
 color = "#1e1428"
-roughness = 0.93655235
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1567
-name = "cat_4"
-description = "a colour of the model cat"
-color = "#21192c"
-roughness = 0.93655235
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1568
-name = "cat_5"
-description = "a colour of the model cat"
-color = "#231d32"
-roughness = 0.93655235
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1569
-name = "cat_6"
-description = "a colour of the model cat"
-color = "#292035"
-roughness = 0.93655235
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1570
-name = "cat_7"
-description = "a colour of the model cat"
-color = "#2d233c"
-roughness = 0.93655235
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1571
-name = "cat_8"
-description = "a colour of the model cat"
-color = "#312840"
 roughness = 0.93655235
 emission = 0.0
 variation = 0.06
@@ -11926,64 +9570,10 @@ emission = 0.0
 variation = 0.06
 
 [[material]]
-id = 1573
-name = "cat_10"
-description = "a colour of the model cat"
-color = "#473c5b"
-roughness = 0.93655235
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1574
-name = "cat_11"
-description = "a colour of the model cat"
-color = "#6e56ca"
-roughness = 0.75
-emission = 0.8
-variation = 0.06
-
-[[material]]
 id = 1575
 name = "bear_0"
 description = "a colour of the model bear"
 color = "#1c0d05"
-roughness = 0.9374144
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1576
-name = "bear_1"
-description = "a colour of the model bear"
-color = "#271408"
-roughness = 0.9374144
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1577
-name = "bear_2"
-description = "a colour of the model bear"
-color = "#331a0f"
-roughness = 0.9374144
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1578
-name = "bear_3"
-description = "a colour of the model bear"
-color = "#3c1e12"
-roughness = 0.9374144
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1579
-name = "bear_4"
-description = "a colour of the model bear"
-color = "#412314"
 roughness = 0.9374144
 emission = 0.0
 variation = 0.06
@@ -11998,64 +9588,10 @@ emission = 0.0
 variation = 0.06
 
 [[material]]
-id = 1581
-name = "bear_6"
-description = "a colour of the model bear"
-color = "#4c2817"
-roughness = 0.9374144
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1582
-name = "bear_7"
-description = "a colour of the model bear"
-color = "#502d19"
-roughness = 0.9374144
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1583
-name = "bear_8"
-description = "a colour of the model bear"
-color = "#572f19"
-roughness = 0.9374144
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1584
-name = "bear_9"
-description = "a colour of the model bear"
-color = "#62361e"
-roughness = 0.9374144
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1585
-name = "bear_10"
-description = "a colour of the model bear"
-color = "#6b3e20"
-roughness = 0.9374144
-emission = 0.0
-variation = 0.06
-
-[[material]]
 id = 1586
 name = "bear_11"
 description = "a colour of the model bear"
 color = "#774524"
-roughness = 0.9374144
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1587
-name = "bear_12"
-description = "a colour of the model bear"
-color = "#9c5d2f"
 roughness = 0.9374144
 emission = 0.0
 variation = 0.06
@@ -12079,37 +9615,10 @@ emission = 0.0
 variation = 0.06
 
 [[material]]
-id = 1590
-name = "cow_2"
-description = "a colour of the model cow"
-color = "#594242"
-roughness = 0.9391725
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1591
-name = "cow_3"
-description = "a colour of the model cow"
-color = "#655762"
-roughness = 0.9391725
-emission = 0.0
-variation = 0.06
-
-[[material]]
 id = 1592
 name = "cow_4"
 description = "a colour of the model cow"
 color = "#7b6470"
-roughness = 0.9391725
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1593
-name = "cow_5"
-description = "a colour of the model cow"
-color = "#806f7c"
 roughness = 0.9391725
 emission = 0.0
 variation = 0.06
@@ -12142,15 +9651,6 @@ emission = 0.0
 variation = 0.06
 
 [[material]]
-id = 1597
-name = "cow_9"
-description = "a colour of the model cow"
-color = "#a5919e"
-roughness = 0.9391725
-emission = 0.0
-variation = 0.06
-
-[[material]]
 id = 1598
 name = "cow_10"
 description = "a colour of the model cow"
@@ -12178,100 +9678,10 @@ emission = 0.0
 variation = 0.06
 
 [[material]]
-id = 1601
-name = "cow_13"
-description = "a colour of the model cow"
-color = "#f6eeec"
-roughness = 0.9391725
-emission = 0.0
-variation = 0.06
-
-[[material]]
 id = 1602
 name = "pig_0"
 description = "a colour of the model pig"
 color = "#5a2d36"
-roughness = 0.9391613
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1603
-name = "pig_1"
-description = "a colour of the model pig"
-color = "#663841"
-roughness = 0.9391613
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1604
-name = "pig_2"
-description = "a colour of the model pig"
-color = "#78434d"
-roughness = 0.9391613
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1605
-name = "pig_3"
-description = "a colour of the model pig"
-color = "#844954"
-roughness = 0.9391613
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1606
-name = "pig_4"
-description = "a colour of the model pig"
-color = "#8f525d"
-roughness = 0.9391613
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1607
-name = "pig_5"
-description = "a colour of the model pig"
-color = "#884b5a"
-roughness = 0.9391613
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1608
-name = "pig_6"
-description = "a colour of the model pig"
-color = "#9f5867"
-roughness = 0.9391613
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1609
-name = "pig_7"
-description = "a colour of the model pig"
-color = "#a7606c"
-roughness = 0.9391613
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1610
-name = "pig_8"
-description = "a colour of the model pig"
-color = "#bf777c"
-roughness = 0.9391613
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1611
-name = "pig_9"
-description = "a colour of the model pig"
-color = "#b16772"
 roughness = 0.9391613
 emission = 0.0
 variation = 0.06
@@ -12286,38 +9696,11 @@ emission = 0.0
 variation = 0.06
 
 [[material]]
-id = 1613
-name = "pig_11"
-description = "a colour of the model pig"
-color = "#d68087"
-roughness = 0.9391613
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1614
-name = "pig_12"
-description = "a colour of the model pig"
-color = "#ee9196"
-roughness = 0.9391613
-emission = 0.0
-variation = 0.06
-
-[[material]]
 id = 1615
 name = "pig_13"
 description = "a colour of the model pig"
 color = "#ffacae"
 roughness = 0.9391613
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1616
-name = "sheep_0"
-description = "a colour of the model sheep"
-color = "#181212"
-roughness = 0.9388621
 emission = 0.0
 variation = 0.06
 
@@ -12340,15 +9723,6 @@ emission = 0.0
 variation = 0.06
 
 [[material]]
-id = 1619
-name = "sheep_3"
-description = "a colour of the model sheep"
-color = "#6c5f6a"
-roughness = 0.9388621
-emission = 0.0
-variation = 0.06
-
-[[material]]
 id = 1620
 name = "sheep_4"
 description = "a colour of the model sheep"
@@ -12358,82 +9732,10 @@ emission = 0.0
 variation = 0.06
 
 [[material]]
-id = 1621
-name = "sheep_5"
-description = "a colour of the model sheep"
-color = "#827381"
-roughness = 0.9388621
-emission = 0.0
-variation = 0.06
-
-[[material]]
 id = 1622
 name = "sheep_6"
 description = "a colour of the model sheep"
 color = "#887686"
-roughness = 0.9388621
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1623
-name = "sheep_7"
-description = "a colour of the model sheep"
-color = "#9a8a97"
-roughness = 0.9388621
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1624
-name = "sheep_8"
-description = "a colour of the model sheep"
-color = "#8e7b8d"
-roughness = 0.9388621
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1625
-name = "sheep_9"
-description = "a colour of the model sheep"
-color = "#a795a3"
-roughness = 0.9388621
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1626
-name = "sheep_10"
-description = "a colour of the model sheep"
-color = "#af9cad"
-roughness = 0.9388621
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1627
-name = "sheep_11"
-description = "a colour of the model sheep"
-color = "#c0b2b9"
-roughness = 0.9388621
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1628
-name = "sheep_12"
-description = "a colour of the model sheep"
-color = "#d5c9cb"
-roughness = 0.9388621
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1629
-name = "sheep_13"
-description = "a colour of the model sheep"
-color = "#f2ebeb"
 roughness = 0.9388621
 emission = 0.0
 variation = 0.06
@@ -14773,55 +12075,10 @@ emission = 0.8
 variation = 0.06
 
 [[material]]
-id = 1886
-name = "wp_skybreaker_0"
-description = "a colour of the model wp_skybreaker"
-color = "#3e2e2f"
-roughness = 0.75
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1887
-name = "wp_skybreaker_1"
-description = "a colour of the model wp_skybreaker"
-color = "#3d3d51"
-roughness = 0.75
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1888
-name = "wp_skybreaker_2"
-description = "a colour of the model wp_skybreaker"
-color = "#4c4b63"
-roughness = 0.75
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1889
-name = "wp_skybreaker_3"
-description = "a colour of the model wp_skybreaker"
-color = "#5a5c74"
-roughness = 0.75
-emission = 0.0
-variation = 0.06
-
-[[material]]
 id = 1890
 name = "wp_skybreaker_4"
 description = "a colour of the model wp_skybreaker"
 color = "#5a403e"
-roughness = 0.75
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1891
-name = "wp_skybreaker_5"
-description = "a colour of the model wp_skybreaker"
-color = "#676d83"
 roughness = 0.75
 emission = 0.0
 variation = 0.06
@@ -14833,33 +12090,6 @@ description = "a colour of the model wp_skybreaker"
 color = "#71788b"
 roughness = 0.75
 emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1893
-name = "wp_skybreaker_7"
-description = "a colour of the model wp_skybreaker"
-color = "#883b19"
-roughness = 0.75
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1894
-name = "wp_skybreaker_8"
-description = "a colour of the model wp_skybreaker"
-color = "#9fa0a7"
-roughness = 0.75
-emission = 0.0
-variation = 0.06
-
-[[material]]
-id = 1895
-name = "wp_skybreaker_9"
-description = "a colour of the model wp_skybreaker"
-color = "#5dbbe2"
-roughness = 0.75
-emission = 0.8
 variation = 0.06
 
 [[material]]
@@ -16078,19 +13308,6 @@ relief = 1.0
 round = 1.0
 
 [[material]]
-id = 2016
-name = "zombie_farmer_3"
-description = "a colour of the model zombie_farmer"
-color = "#382a1e"
-roughness = 0.82780164
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
 id = 2017
 name = "zombie_farmer_4"
 description = "a colour of the model zombie_farmer"
@@ -16117,231 +13334,10 @@ relief = 1.0
 round = 1.0
 
 [[material]]
-id = 2019
-name = "zombie_farmer_6"
-description = "a colour of the model zombie_farmer"
-color = "#766342"
-roughness = 0.82780164
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2020
-name = "zombie_farmer_7"
-description = "a colour of the model zombie_farmer"
-color = "#6e7a4b"
-roughness = 0.82780164
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2021
-name = "zombie_farmer_8"
-description = "a colour of the model zombie_farmer"
-color = "#68513a"
-roughness = 0.82780164
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2022
-name = "zombie_farmer_9"
-description = "a colour of the model zombie_farmer"
-color = "#85704a"
-roughness = 0.82780164
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2023
-name = "zombie_farmer_10"
-description = "a colour of the model zombie_farmer"
-color = "#889559"
-roughness = 0.82780164
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
 id = 2024
 name = "zombie_farmer_11"
 description = "a glowing colour of the model zombie_farmer"
 color = "#c7ec47"
-roughness = 0.75
-emission = 0.8
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2025
-name = "zombie_moss_0"
-description = "a colour of the model zombie_moss"
-color = "#1a140d"
-roughness = 0.8406712
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2026
-name = "zombie_moss_1"
-description = "a colour of the model zombie_moss"
-color = "#261d12"
-roughness = 0.8406712
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2027
-name = "zombie_moss_2"
-description = "a colour of the model zombie_moss"
-color = "#2f2e18"
-roughness = 0.8406712
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2028
-name = "zombie_moss_3"
-description = "a colour of the model zombie_moss"
-color = "#404921"
-roughness = 0.8406712
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2029
-name = "zombie_moss_4"
-description = "a colour of the model zombie_moss"
-color = "#495921"
-roughness = 0.8406712
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2030
-name = "zombie_moss_5"
-description = "a colour of the model zombie_moss"
-color = "#4d5c2c"
-roughness = 0.8406712
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2031
-name = "zombie_moss_6"
-description = "a colour of the model zombie_moss"
-color = "#5b7243"
-roughness = 0.8406712
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2032
-name = "zombie_moss_7"
-description = "a colour of the model zombie_moss"
-color = "#64951b"
-roughness = 0.8406712
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2033
-name = "zombie_moss_8"
-description = "a colour of the model zombie_moss"
-color = "#688557"
-roughness = 0.8406712
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2034
-name = "zombie_moss_9"
-description = "a colour of the model zombie_moss"
-color = "#b04229"
-roughness = 0.8406712
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2035
-name = "zombie_moss_10"
-description = "a colour of the model zombie_moss"
-color = "#748e5f"
-roughness = 0.8406712
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2036
-name = "zombie_moss_11"
-description = "a glowing colour of the model zombie_moss"
-color = "#c3e946"
 roughness = 0.75
 emission = 0.8
 variation = 0.06
@@ -16677,36 +13673,10 @@ relief = 1.0
 round = 1.0
 
 [[material]]
-id = 2062
-name = "zombie_frost_0"
-description = "a colour of the model zombie_frost"
-color = "#121e2d"
-roughness = 0.83126664
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
 id = 2063
 name = "zombie_frost_1"
 description = "a colour of the model zombie_frost"
 color = "#19293c"
-roughness = 0.83126664
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2064
-name = "zombie_frost_2"
-description = "a colour of the model zombie_frost"
-color = "#2b2c37"
 roughness = 0.83126664
 emission = 0.0
 variation = 0.06
@@ -16755,19 +13725,6 @@ relief = 1.0
 round = 1.0
 
 [[material]]
-id = 2068
-name = "zombie_frost_6"
-description = "a colour of the model zombie_frost"
-color = "#a98a74"
-roughness = 0.83126664
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
 id = 2069
 name = "zombie_frost_7"
 description = "a colour of the model zombie_frost"
@@ -16798,19 +13755,6 @@ id = 2071
 name = "zombie_frost_9"
 description = "a colour of the model zombie_frost"
 color = "#c2500f"
-roughness = 0.83126664
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2072
-name = "zombie_frost_10"
-description = "a colour of the model zombie_frost"
-color = "#d75a13"
 roughness = 0.83126664
 emission = 0.0
 variation = 0.06
@@ -18614,128 +15558,11 @@ relief = 1.0
 round = 1.0
 
 [[material]]
-id = 2211
-name = "i_star_pick_1"
-description = "a colour of the model i_star_pick"
-color = "#4c2d90"
-roughness = 0.7590498
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2212
-name = "i_star_pick_2"
-description = "a colour of the model i_star_pick"
-color = "#663fbc"
-roughness = 0.7590498
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2213
-name = "i_star_pick_3"
-description = "a colour of the model i_star_pick"
-color = "#a2742d"
-roughness = 0.7590498
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2214
-name = "i_star_pick_4"
-description = "a colour of the model i_star_pick"
-color = "#9062e2"
-roughness = 0.7590498
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
 id = 2215
 name = "i_star_pick_5"
 description = "a colour of the model i_star_pick"
 color = "#b580fd"
 roughness = 0.7590498
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2216
-name = "i_star_axe_0"
-description = "a colour of the model i_star_axe"
-color = "#42222d"
-roughness = 0.75735635
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2217
-name = "i_star_axe_1"
-description = "a colour of the model i_star_axe"
-color = "#6841b6"
-roughness = 0.75735635
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2218
-name = "i_star_axe_2"
-description = "a colour of the model i_star_axe"
-color = "#6c3fe0"
-roughness = 0.75735635
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2219
-name = "i_star_axe_3"
-description = "a colour of the model i_star_axe"
-color = "#865b35"
-roughness = 0.75735635
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2220
-name = "i_star_axe_4"
-description = "a colour of the model i_star_axe"
-color = "#8d5fdc"
-roughness = 0.75735635
 emission = 0.0
 variation = 0.06
 
@@ -18783,49 +15610,10 @@ relief = 1.0
 round = 1.0
 
 [[material]]
-id = 2224
-name = "i_star_shovel_2"
-description = "a colour of the model i_star_shovel"
-color = "#8257cc"
-roughness = 0.7626744
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
 id = 2225
 name = "i_star_shovel_3"
 description = "a colour of the model i_star_shovel"
 color = "#9e702b"
-roughness = 0.7626744
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2226
-name = "i_star_shovel_4"
-description = "a colour of the model i_star_shovel"
-color = "#a170f8"
-roughness = 0.7626744
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2227
-name = "i_star_shovel_5"
-description = "a colour of the model i_star_shovel"
-color = "#b27dff"
 roughness = 0.7626744
 emission = 0.0
 variation = 0.06
@@ -18848,62 +15636,10 @@ relief = 1.0
 round = 1.0
 
 [[material]]
-id = 2229
-name = "i_star_sword_1"
-description = "a colour of the model i_star_sword"
-color = "#3d2286"
-roughness = 0.7789701
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2230
-name = "i_star_sword_2"
-description = "a colour of the model i_star_sword"
-color = "#754dc0"
-roughness = 0.7789701
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2231
-name = "i_star_sword_3"
-description = "a colour of the model i_star_sword"
-color = "#ac8436"
-roughness = 0.7789701
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
 id = 2232
 name = "i_star_sword_4"
 description = "a colour of the model i_star_sword"
 color = "#9669e8"
-roughness = 0.7789701
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2233
-name = "i_star_sword_5"
-description = "a colour of the model i_star_sword"
-color = "#ad7afe"
 roughness = 0.7789701
 emission = 0.0
 variation = 0.06
@@ -19927,309 +16663,10 @@ relief = 1.0
 round = 1.0
 
 [[material]]
-id = 2312
-name = "i_star_helmet_0"
-description = "a colour of the model i_star_helmet"
-color = "#40257e"
-roughness = 0.75
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2313
-name = "i_star_helmet_1"
-description = "a colour of the model i_star_helmet"
-color = "#58359c"
-roughness = 0.75
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2314
-name = "i_star_helmet_2"
-description = "a colour of the model i_star_helmet"
-color = "#673ebb"
-roughness = 0.75
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2315
-name = "i_star_helmet_3"
-description = "a colour of the model i_star_helmet"
-color = "#c89a48"
-roughness = 0.75
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2316
-name = "i_star_helmet_4"
-description = "a colour of the model i_star_helmet"
-color = "#7a4dd1"
-roughness = 0.75
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2317
-name = "i_star_helmet_5"
-description = "a colour of the model i_star_helmet"
-color = "#8957e4"
-roughness = 0.75
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2318
-name = "i_star_plate_0"
-description = "a colour of the model i_star_plate"
-color = "#391e82"
-roughness = 0.75
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2319
-name = "i_star_plate_1"
-description = "a colour of the model i_star_plate"
-color = "#532eb3"
-roughness = 0.75
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2320
-name = "i_star_plate_2"
-description = "a colour of the model i_star_plate"
-color = "#7146c8"
-roughness = 0.75
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2321
-name = "i_star_plate_3"
-description = "a colour of the model i_star_plate"
-color = "#663eb0"
-roughness = 0.75
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2322
-name = "i_star_plate_4"
-description = "a colour of the model i_star_plate"
-color = "#8151da"
-roughness = 0.75
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2323
-name = "i_star_plate_5"
-description = "a colour of the model i_star_plate"
-color = "#ca9d3d"
-roughness = 0.75
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2324
-name = "i_star_legs_0"
-description = "a colour of the model i_star_legs"
-color = "#3d2277"
-roughness = 0.75
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
 id = 2325
 name = "i_star_legs_1"
 description = "a colour of the model i_star_legs"
 color = "#5b36a1"
-roughness = 0.75
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2326
-name = "i_star_legs_2"
-description = "a colour of the model i_star_legs"
-color = "#5c37ae"
-roughness = 0.75
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2327
-name = "i_star_legs_3"
-description = "a colour of the model i_star_legs"
-color = "#552ccd"
-roughness = 0.75
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2328
-name = "i_star_legs_4"
-description = "a colour of the model i_star_legs"
-color = "#7d4fd6"
-roughness = 0.75
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2329
-name = "i_star_legs_5"
-description = "a colour of the model i_star_legs"
-color = "#ae8435"
-roughness = 0.75
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2330
-name = "i_star_boots_0"
-description = "a colour of the model i_star_boots"
-color = "#3f2381"
-roughness = 0.75
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2331
-name = "i_star_boots_1"
-description = "a colour of the model i_star_boots"
-color = "#633dab"
-roughness = 0.75
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2332
-name = "i_star_boots_2"
-description = "a colour of the model i_star_boots"
-color = "#6f44bf"
-roughness = 0.75
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2333
-name = "i_star_boots_3"
-description = "a colour of the model i_star_boots"
-color = "#7c4fd3"
-roughness = 0.75
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2334
-name = "i_star_boots_4"
-description = "a colour of the model i_star_boots"
-color = "#a77a34"
-roughness = 0.75
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2335
-name = "i_star_boots_5"
-description = "a colour of the model i_star_boots"
-color = "#deac43"
 roughness = 0.75
 emission = 0.0
 variation = 0.06
@@ -21916,19 +18353,6 @@ relief = 1.0
 round = 1.0
 
 [[material]]
-id = 2465
-name = "cow_15"
-description = "a colour of the model cow"
-color = "#8d3e14"
-roughness = 0.9439086
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
 id = 2466
 name = "cow_16"
 description = "a colour of the model cow"
@@ -21968,19 +18392,6 @@ relief = 1.0
 round = 1.0
 
 [[material]]
-id = 2469
-name = "cow_19"
-description = "a colour of the model cow"
-color = "#c76e37"
-roughness = 0.9439086
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
 id = 2470
 name = "cow_20"
 description = "a colour of the model cow"
@@ -22007,32 +18418,6 @@ relief = 1.0
 round = 1.0
 
 [[material]]
-id = 2472
-name = "pig_14"
-description = "a colour of the model pig"
-color = "#42261f"
-roughness = 0.9482935
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2473
-name = "pig_15"
-description = "a colour of the model pig"
-color = "#62372d"
-roughness = 0.9482935
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
 id = 2474
 name = "pig_16"
 description = "a colour of the model pig"
@@ -22046,88 +18431,10 @@ relief = 1.0
 round = 1.0
 
 [[material]]
-id = 2475
-name = "pig_17"
-description = "a colour of the model pig"
-color = "#8e533f"
-roughness = 0.9482935
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2476
-name = "pig_18"
-description = "a colour of the model pig"
-color = "#82493b"
-roughness = 0.9482935
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2477
-name = "pig_19"
-description = "a colour of the model pig"
-color = "#ba7054"
-roughness = 0.9482935
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2478
-name = "pig_20"
-description = "a colour of the model pig"
-color = "#dd8f6b"
-roughness = 0.9482935
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2479
-name = "pig_21"
-description = "a colour of the model pig"
-color = "#a46148"
-roughness = 0.9482935
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
 id = 2480
 name = "sheep_14"
 description = "a colour of the model sheep"
 color = "#413330"
-roughness = 0.9425829
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2481
-name = "sheep_15"
-description = "a colour of the model sheep"
-color = "#67585b"
 roughness = 0.9425829
 emission = 0.0
 variation = 0.06
@@ -22156,149 +18463,6 @@ description = "a colour of the model sheep"
 color = "#837077"
 roughness = 0.9425829
 emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2484
-name = "sheep_18"
-description = "a colour of the model sheep"
-color = "#8c7b7d"
-roughness = 0.9425829
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2485
-name = "sheep_19"
-description = "a colour of the model sheep"
-color = "#9c8883"
-roughness = 0.9425829
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2486
-name = "sheep_20"
-description = "a colour of the model sheep"
-color = "#ad9c9a"
-roughness = 0.9425829
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2487
-name = "sheep_21"
-description = "a colour of the model sheep"
-color = "#dccfc2"
-roughness = 0.9425829
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2488
-name = "wolf_14"
-description = "a colour of the model wolf"
-color = "#2d2d3b"
-roughness = 0.9481323
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2489
-name = "wolf_15"
-description = "a colour of the model wolf"
-color = "#383849"
-roughness = 0.9481323
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2490
-name = "wolf_16"
-description = "a colour of the model wolf"
-color = "#414355"
-roughness = 0.9481323
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2491
-name = "wolf_17"
-description = "a colour of the model wolf"
-color = "#535769"
-roughness = 0.9481323
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2492
-name = "wolf_18"
-description = "a colour of the model wolf"
-color = "#6e7381"
-roughness = 0.9481323
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2493
-name = "wolf_19"
-description = "a colour of the model wolf"
-color = "#a1a0a0"
-roughness = 0.9481323
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2494
-name = "wolf_20"
-description = "a glowing colour of the model wolf"
-color = "#eec516"
-roughness = 0.75
-emission = 0.8
 variation = 0.06
 
 [material.surface]
@@ -22345,155 +18509,12 @@ relief = 1.0
 round = 1.0
 
 [[material]]
-id = 2498
-name = "chicken_3"
-description = "a colour of the model chicken"
-color = "#5d3119"
-roughness = 0.9424239
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2499
-name = "chicken_4"
-description = "a colour of the model chicken"
-color = "#865f3f"
-roughness = 0.9424239
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
 id = 2500
 name = "chicken_5"
 description = "a colour of the model chicken"
 color = "#6e3b1c"
 roughness = 0.9424239
 emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2501
-name = "chicken_6"
-description = "a colour of the model chicken"
-color = "#a8371b"
-roughness = 0.9424239
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2502
-name = "chicken_7"
-description = "a colour of the model chicken"
-color = "#b1865d"
-roughness = 0.9424239
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2503
-name = "gloomling_0"
-description = "a colour of the model gloomling"
-color = "#271a41"
-roughness = 0.8537603
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2504
-name = "gloomling_1"
-description = "a colour of the model gloomling"
-color = "#382656"
-roughness = 0.8537603
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2505
-name = "gloomling_2"
-description = "a colour of the model gloomling"
-color = "#432f68"
-roughness = 0.8537603
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2506
-name = "gloomling_3"
-description = "a colour of the model gloomling"
-color = "#645182"
-roughness = 0.8537603
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2507
-name = "gloomling_4"
-description = "a colour of the model gloomling"
-color = "#5c4c74"
-roughness = 0.8537603
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2508
-name = "gloomling_5"
-description = "a colour of the model gloomling"
-color = "#73628f"
-roughness = 0.8537603
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2509
-name = "gloomling_6"
-description = "a glowing colour of the model gloomling"
-color = "#8f6eab"
-roughness = 0.75
-emission = 0.8
 variation = 0.06
 
 [material.surface]
@@ -44533,6 +40554,988 @@ description = "a glowing colour of the model volcano"
 color = "#ffd71e"
 roughness = 0.75
 emission = 0.8
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 274
+name = "town_slinger_0"
+description = "a colour of the model town_slinger"
+color = "#1c0d05"
+roughness = 0.8459204
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 278
+name = "town_slinger_1"
+description = "a colour of the model town_slinger"
+color = "#3e1b0d"
+roughness = 0.8459204
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 281
+name = "town_slinger_2"
+description = "a colour of the model town_slinger"
+color = "#6f250f"
+roughness = 0.8459204
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 283
+name = "town_slinger_3"
+description = "a colour of the model town_slinger"
+color = "#693b26"
+roughness = 0.8459204
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 310
+name = "town_slinger_4"
+description = "a colour of the model town_slinger"
+color = "#824a2e"
+roughness = 0.8459204
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 311
+name = "town_slinger_5"
+description = "a colour of the model town_slinger"
+color = "#911811"
+roughness = 0.8459204
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 313
+name = "town_slinger_6"
+description = "a colour of the model town_slinger"
+color = "#9f6038"
+roughness = 0.8459204
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 314
+name = "town_slinger_7"
+description = "a colour of the model town_slinger"
+color = "#b5a2a4"
+roughness = 0.8459204
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 315
+name = "town_slinger_8"
+description = "a colour of the model town_slinger"
+color = "#a74014"
+roughness = 0.8459204
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 316
+name = "town_slinger_9"
+description = "a colour of the model town_slinger"
+color = "#af6c3d"
+roughness = 0.8459204
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 318
+name = "town_slinger_10"
+description = "a colour of the model town_slinger"
+color = "#bd2216"
+roughness = 0.8459204
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 319
+name = "town_slinger_11"
+description = "a colour of the model town_slinger"
+color = "#c4b4ab"
+roughness = 0.8459204
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 323
+name = "town_slinger_12"
+description = "a colour of the model town_slinger"
+color = "#ba4615"
+roughness = 0.8459204
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 324
+name = "town_slinger_13"
+description = "a colour of the model town_slinger"
+color = "#c67b45"
+roughness = 0.8459204
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 325
+name = "town_slinger_14"
+description = "a colour of the model town_slinger"
+color = "#dbcec2"
+roughness = 0.8459204
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 326
+name = "town_slinger_15"
+description = "a colour of the model town_slinger"
+color = "#da884c"
+roughness = 0.8459204
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 328
+name = "town_slinger_16"
+description = "a colour of the model town_slinger"
+color = "#fc301f"
+roughness = 0.8459204
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 333
+name = "town_slinger_17"
+description = "a colour of the model town_slinger"
+color = "#fefcec"
+roughness = 0.8459204
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 334
+name = "town_militia_0"
+description = "a colour of the model town_militia"
+color = "#3f0a0a"
+roughness = 0.8485241
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 335
+name = "town_militia_1"
+description = "a colour of the model town_militia"
+color = "#54402b"
+roughness = 0.8485241
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 336
+name = "town_militia_2"
+description = "a colour of the model town_militia"
+color = "#717385"
+roughness = 0.8485241
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 337
+name = "town_militia_3"
+description = "a colour of the model town_militia"
+color = "#743410"
+roughness = 0.8485241
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 338
+name = "town_militia_4"
+description = "a colour of the model town_militia"
+color = "#771913"
+roughness = 0.8485241
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 339
+name = "town_militia_5"
+description = "a colour of the model town_militia"
+color = "#816e3f"
+roughness = 0.8485241
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 341
+name = "town_militia_6"
+description = "a colour of the model town_militia"
+color = "#914514"
+roughness = 0.8485241
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 342
+name = "town_militia_7"
+description = "a colour of the model town_militia"
+color = "#a45017"
+roughness = 0.8485241
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 343
+name = "town_militia_8"
+description = "a colour of the model town_militia"
+color = "#a3acbb"
+roughness = 0.8485241
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 345
+name = "town_militia_9"
+description = "a colour of the model town_militia"
+color = "#ae291e"
+roughness = 0.8485241
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 346
+name = "town_militia_10"
+description = "a colour of the model town_militia"
+color = "#b3beca"
+roughness = 0.8485241
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 347
+name = "town_militia_11"
+description = "a colour of the model town_militia"
+color = "#b15719"
+roughness = 0.8485241
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 348
+name = "town_militia_12"
+description = "a colour of the model town_militia"
+color = "#b98063"
+roughness = 0.8485241
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 349
+name = "town_militia_13"
+description = "a colour of the model town_militia"
+color = "#c02d21"
+roughness = 0.8485241
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 351
+name = "town_militia_14"
+description = "a colour of the model town_militia"
+color = "#ce906d"
+roughness = 0.8485241
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 352
+name = "town_militia_15"
+description = "a colour of the model town_militia"
+color = "#e5a479"
+roughness = 0.8485241
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 353
+name = "town_knight_0"
+description = "a colour of the model town_knight"
+color = "#0d0c0d"
+roughness = 0.89575493
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 357
+name = "town_knight_1"
+description = "a colour of the model town_knight"
+color = "#5a050f"
+roughness = 0.89575493
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 358
+name = "town_knight_2"
+description = "a colour of the model town_knight"
+color = "#64050f"
+roughness = 0.89575493
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 361
+name = "town_knight_3"
+description = "a colour of the model town_knight"
+color = "#770513"
+roughness = 0.89575493
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 362
+name = "town_knight_4"
+description = "a colour of the model town_knight"
+color = "#766c73"
+roughness = 0.89575493
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 364
+name = "town_knight_5"
+description = "a colour of the model town_knight"
+color = "#7e6f7a"
+roughness = 0.89575493
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 365
+name = "town_knight_6"
+description = "a colour of the model town_knight"
+color = "#860612"
+roughness = 0.89575493
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 366
+name = "town_knight_7"
+description = "a colour of the model town_knight"
+color = "#8a7d88"
+roughness = 0.89575493
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 367
+name = "town_knight_8"
+description = "a colour of the model town_knight"
+color = "#9c9197"
+roughness = 0.89575493
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 368
+name = "town_knight_9"
+description = "a colour of the model town_knight"
+color = "#a10918"
+roughness = 0.89575493
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 371
+name = "town_knight_10"
+description = "a colour of the model town_knight"
+color = "#a86d54"
+roughness = 0.89575493
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 372
+name = "town_knight_11"
+description = "a colour of the model town_knight"
+color = "#b1a9a9"
+roughness = 0.89575493
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 373
+name = "town_knight_12"
+description = "a colour of the model town_knight"
+color = "#ba0a1b"
+roughness = 0.89575493
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 375
+name = "town_knight_13"
+description = "a colour of the model town_knight"
+color = "#cdc6c2"
+roughness = 0.89575493
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 376
+name = "town_knight_14"
+description = "a colour of the model town_knight"
+color = "#c80a1e"
+roughness = 0.89575493
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 378
+name = "town_knight_15"
+description = "a colour of the model town_knight"
+color = "#d60b1f"
+roughness = 0.89575493
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 379
+name = "town_knight_16"
+description = "a colour of the model town_knight"
+color = "#d59e0a"
+roughness = 0.89575493
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 381
+name = "town_knight_17"
+description = "a colour of the model town_knight"
+color = "#e6e2d9"
+roughness = 0.89575493
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 382
+name = "town_knight_18"
+description = "a colour of the model town_knight"
+color = "#ff0e24"
+roughness = 0.89575493
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 383
+name = "town_knight_19"
+description = "a colour of the model town_knight"
+color = "#fbf7ec"
+roughness = 0.89575493
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 384
+name = "town_knight_20"
+description = "a metal colour of the model town_knight"
+color = "#69667b"
+roughness = 0.3713821
+emission = 0.0
+metal = true
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 385
+name = "town_knight_21"
+description = "a metal colour of the model town_knight"
+color = "#835805"
+roughness = 0.3713821
+emission = 0.0
+metal = true
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 386
+name = "town_knight_22"
+description = "a metal colour of the model town_knight"
+color = "#b4bac7"
+roughness = 0.3713821
+emission = 0.0
+metal = true
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 388
+name = "town_knight_23"
+description = "a metal colour of the model town_knight"
+color = "#dba40b"
+roughness = 0.3713821
+emission = 0.0
+metal = true
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 389
+name = "town_crossbow_0"
+description = "a colour of the model town_crossbow"
+color = "#0e275a"
+roughness = 0.82898194
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 391
+name = "town_crossbow_1"
+description = "a colour of the model town_crossbow"
+color = "#102e6d"
+roughness = 0.82898194
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 392
+name = "town_crossbow_2"
+description = "a colour of the model town_crossbow"
+color = "#14367e"
+roughness = 0.82898194
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 393
+name = "town_crossbow_3"
+description = "a colour of the model town_crossbow"
+color = "#1b51a5"
+roughness = 0.82898194
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 394
+name = "town_crossbow_4"
+description = "a colour of the model town_crossbow"
+color = "#2061c5"
+roughness = 0.82898194
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 395
+name = "town_crossbow_5"
+description = "a colour of the model town_crossbow"
+color = "#2e3240"
+roughness = 0.82898194
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 396
+name = "town_crossbow_6"
+description = "a colour of the model town_crossbow"
+color = "#7f8897"
+roughness = 0.82898194
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 399
+name = "town_crossbow_7"
+description = "a colour of the model town_crossbow"
+color = "#a27611"
+roughness = 0.82898194
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 401
+name = "town_crossbow_8"
+description = "a colour of the model town_crossbow"
+color = "#b5755a"
+roughness = 0.82898194
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 402
+name = "town_crossbow_9"
+description = "a colour of the model town_crossbow"
+color = "#c29314"
+roughness = 0.82898194
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 403
+name = "town_crossbow_10"
+description = "a colour of the model town_crossbow"
+color = "#daa917"
+roughness = 0.82898194
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 404
+name = "town_crossbow_11"
+description = "a colour of the model town_crossbow"
+color = "#f0a674"
+roughness = 0.82898194
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 405
+name = "town_crossbow_12"
+description = "a colour of the model town_crossbow"
+color = "#f7c119"
+roughness = 0.82898194
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 407
+name = "town_crossbow_13"
+description = "a colour of the model town_crossbow"
+color = "#e6dccd"
+roughness = 0.82898194
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 411
+name = "town_crossbow_14"
+description = "a metal colour of the model town_crossbow"
+color = "#5b566f"
+roughness = 0.4
+emission = 0.0
+metal = true
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 412
+name = "town_crossbow_15"
+description = "a metal colour of the model town_crossbow"
+color = "#767288"
+roughness = 0.4
+emission = 0.0
+metal = true
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 413
+name = "town_crossbow_16"
+description = "a metal colour of the model town_crossbow"
+color = "#e1ecf9"
+roughness = 0.4
+emission = 0.0
+metal = true
 variation = 0.06
 
 [material.surface]

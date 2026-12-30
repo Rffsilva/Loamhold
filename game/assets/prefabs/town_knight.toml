@@ -1,0 +1,90 @@
+format = 1
+model = "48ad264b3448b1aa4113bd51898e6022"
+size = [
+    8,
+    33,
+    14,
+]
+solid = 1202
+description = "a knight in full plate with a closed helm, a red plume and a cape"
+source = "written in Clay (assets/clay/town_knight.clay)"
+created = "2026-12-30T08:56:13Z"
+materials = [
+    [
+    384,
+    450,
+],
+    [
+    386,
+    295,
+],
+    [
+    366,
+    92,
+],
+    [
+    376,
+    58,
+],
+    [
+    371,
+    53,
+],
+    [
+    378,
+    52,
+],
+    [
+    373,
+    44,
+],
+    [
+    385,
+    41,
+],
+    [
+    358,
+    36,
+],
+    [
+    382,
+    32,
+],
+    [
+    3111,
+    23,
+],
+    [
+    383,
+    12,
+],
+    [
+    3104,
+    5,
+],
+    [
+    381,
+    3,
+],
+    [
+    388,
+    3,
+],
+    [
+    365,
+    2,
+],
+    [
+    361,
+    1,
+],
+]
+
+[fine]
+model = "1c8093de8a20d63ca807b746dea31bbb"
+size = [
+    63,
+    261,
+    106,
+]
+detail = 8

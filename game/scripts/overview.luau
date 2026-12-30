@@ -599,6 +599,7 @@ local function tag_of(t, b, now, crew)
     return nil
 end
 
+local TAG_LINE = 30 -- how high one is, on a screen 1080 high
 local function draw_tags(v)
     local now, crew, seen = game.time(), {}, {}
     for _, u in v.t.units do
@@ -606,20 +607,45 @@ local function draw_tags(v)
             crew[u.job.b] = (crew[u.job.b] or 0) + 1
         end
     end
+    -- Where they stand on the screen, seen from over the town center (so they keep still while the view moves).
+    local eye, list, free = eye_over(v, v.home), {}, {}
     for _, b in v.t.builds do
         local text, color = tag_of(v.t, b, now, crew)
         if text then
+            local m = town.middle_of(b)
+            local at = { x = m.x, y = b.y + math.min(b.top or B[b.kind].tall, 24) + 0.5, z = m.z }
+            local d = { x = at.x - eye.x, y = at.y - eye.y, z = at.z - eye.z }
+            local far = math.max(2, d.x * v.f.x + d.y * v.f.y + d.z * v.f.z)
+            local k = 540 / v.tv / far
+            table.insert(list, { b = b, text = text, color = color, at = at, k = k, x = (d.x * v.r.x + d.z * v.r.z) * k, y = (d.x * v.u.x + d.y * v.u.y + d.z * v.u.z) * k, half = #text * 6.5 })
+        end
+    end
+    table.sort(list, function(a, b)
+        return a.y < b.y
+    end)
+    for _, q in list do
+        -- never over another one: up to the first free place, at most four lines higher
+        local lift, clash = -1, true
+        while clash and lift < 4 do
+            lift += 1
+            clash = false
+            for _, o in free do
+                clash = clash or (math.abs(o.x - q.x) < o.half + q.half + 8 and math.abs(o.y - q.y - lift * TAG_LINE) < TAG_LINE)
+            end
+        end
+        if not clash or q.color == RED then
+            q.y += lift * TAG_LINE
+            table.insert(free, q)
+            local b, key = q.b, q.text .. q.color .. lift .. "," .. v.up
             seen[b] = true
             local tag = v.tags[b]
-            if not tag or tag.key ~= text .. color or now > tag.till then
+            if not tag or tag.key ~= key or now > tag.till then
                 if tag then
                     wipe(tag.ids)
                 end
-                tag = { ids = {}, key = text .. color, till = now + 600 }
+                tag = { ids = {}, key = key, till = now + 600 }
                 v.tags[b] = tag
-                local m = town.middle_of(b)
-                local up = if b.kind == "house" then 3 + 3 * b.level else math.min(B[b.kind].tall, 7)
-                draw(tag.ids, game.float_text, { x = m.x, y = b.y + up, z = m.z }, text, { color = color, size = 19, seconds = 3600, rise = 0, height = 0, player = v.p })
+                draw(tag.ids, game.float_text, { x = q.at.x, y = q.at.y + lift * TAG_LINE / q.k / v.u.y, z = q.at.z }, q.text, { color = q.color, size = 19, seconds = 3600, rise = 0, height = 0, player = v.p })
             end
         end
     end
@@ -811,17 +837,6 @@ local function actions(v)
 end
 
 -- The panel's two lines, broken between words (a text on the screen has no line breaks of its own).
-local function fold(text)
-    if #text <= 62 then
-        return text, ""
-    end
-    local at = 62
-    while at > 20 and string.sub(text, at, at) ~= " " do
-        at -= 1
-    end
-    return string.sub(text, 1, at - 1), string.sub(text, at + 1)
-end
-
 -- What would help the town most now.
 local function next_step(t)
     local have, soldiers, busy, idle, posts = {}, 0, 0, 0, 0
@@ -1015,18 +1030,7 @@ function O.show(v)
     game.ui_set(p, "t_night", host.clock())
     local card = t.event
     game.ui_set(p, "t_ev", if card then card.title else nil)
-    local rows = {}
-    for word in string.gmatch(if card then card.text .. "." else "", "%S+") do
-        local n = #rows
-        if n > 0 and #rows[n] + #word < 40 then
-            rows[n] ..= " " .. word
-        else
-            rows[n + 1] = word
-        end
-    end
-    for i = 1, 4 do
-        game.ui_set(p, "t_evt" .. i, rows[i])
-    end
+    game.ui_set(p, "t_evtext", if card then card.text .. "." else nil)
     game.ui_set(p, "t_evt5", if card then math.max(0, math.ceil(card.till - game.time())) .. " s to decide" else nil)
     game.ui_set(p, "t_evy", if card then card.yes else nil)
     game.ui_set(p, "t_evn", if card then card.no else nil)
@@ -1044,9 +1048,7 @@ function O.show(v)
     game.ui_set(p, "t_groups", if #groups > 0 then "Groups  " .. table.concat(groups, "   ") else nil)
     local title, line = info(v)
     game.ui_set(p, "t_title", title)
-    local one, two = fold(line)
-    game.ui_set(p, "t_line", one)
-    game.ui_set(p, "t_line2", two)
+    game.ui_set(p, "t_line", line)
     v.acts = actions(v)
     for i = 1, SLOTS do
         local a = v.acts[i]

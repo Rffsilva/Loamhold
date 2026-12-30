@@ -25,7 +25,7 @@ local combat = require("combat")
 local foes_of = require("foes")
 local walk = require("walk")
 local trees = require("trees")
-local gear = require("gear")
+local looks = require("looks")
 local T = {}
 
 local host = {} -- main.luau's functions, see T.setup
@@ -207,39 +207,7 @@ end
 
 ---------------------------------------------------------------- buildings
 
-local function shell(s, h, wall, post, floor, door)
-    -- a room s x s with corner posts and a way in on the side of +z
-    local m, l = s // 2, {}
-    local function box(...)
-        table.insert(l, { ... })
-    end
-    box(0, -1, 0, s, 0, s, floor)
-    if s > 7 then
-        box(1, -1, 1, s - 1, 0, s - 1, "planks")
-    end
-    for _, c in { { 0, 0 }, { s - 1, 0 }, { 0, s - 1 }, { s - 1, s - 1 } } do
-        box(c[1], 0, c[2], c[1] + 1, h, c[2] + 1, post)
-    end
-    local w = door // 2
-    for y = 0, h - 1 do
-        box(1, y, 0, s - 1, y + 1, 1, wall)
-        box(0, y, 1, 1, y + 1, s - 1, wall)
-        box(s - 1, y, 1, s, y + 1, s - 1, wall)
-        if y < 3 then
-            box(1, y, s - 1, m - w, y + 1, s, wall)
-            box(m + w + 1, y, s - 1, s - 1, y + 1, s, wall)
-        else
-            box(1, y, s - 1, s - 1, y + 1, s, wall)
-        end
-    end
-    return l, box
-end
-
-local function roof(box, s, h, mat, trim, steps)
-    for i = 0, steps - 1 do
-        box(i - 1, h + i, i - 1, s + 1 - i, h + i + 1, s + 1 - i, if i == 0 then trim else mat)
-    end
-end
+local shell = looks.shell -- a room with a way in; what an age and a level change is in looks.luau
 
 -- A flight of low steps to stand on: { from the edge, what of }, half a metre each and 1 m for the first.
 local function steps(box, list)
@@ -272,31 +240,13 @@ local B = {
         name = "Town center", about = "Villagers are hired here and bring here what they gather", icon = "town_center", size = 11, tall = 14, hp = 900, work = 14, homes = 8, cost = {}, store = true, holds = 500,
         trains = { "villager" },
         plan = function()
-            local l, box = shell(11, 5, "planks", "lib_bark", "lib_stone", 3)
-            for _, w in { { 3, 0 }, { 7, 0 } } do
-                box(w[1], 2, 0, w[1] + 1, 4, 1, "glass")
-                box(0, 2, w[1], 1, 4, w[1] + 1, "glass")
-                box(10, 2, w[1], 11, 4, w[1] + 1, "glass")
-            end
-            for _, c in { { 1, 1 }, { 9, 1 }, { 1, 9 }, { 9, 9 } } do
-                box(c[1] + 0.25, 3.5, c[2] + 0.25, c[1] + 0.75, 4, c[2] + 0.75, "lantern_light")
-            end
-            -- a lamp over the map table
-            box(5.375, 3.75, 5.375, 5.625, 5, 5.625, "lib_wood_dark")
-            box(5, 3, 5, 6, 3.75, 6, "lantern_light")
-            roof(box, 11, 5, "su_blue", "lib_wood_dark", 5)
-            box(5, 10, 5, 6, 11, 6, "lib_wood_dark")
-            return l
+            return {} -- one for each age, in looks.luau
         end,
     },
     house = {
         name = "House", about = "Room for 5 more people. Workplaces close to it work 10% faster", icon = "t_house", age = 1, grows = "homes", size = 5, tall = 14, hp = 250, work = 22, homes = 5, cost = { wood = 40 },
         plan = function()
-            local l, box = shell(5, 3, "planks", "lib_bark", "lib_wood_dark", 1)
-            box(0, 1, 2, 1, 2, 3, "glass")
-            box(4, 1, 2, 5, 2, 3, "glass")
-            roof(box, 5, 3, "lib_cloth_red", "lib_wood_dark", 3)
-            return l
+            return {} -- in looks.luau
         end,
     },
     store = {
@@ -965,13 +915,13 @@ end
 local U = {
     villager = { name = "Villager", plural = "villagers", icon = "t_villager", cost = { food = 50 }, hp = 35, time = 18, damage = 4, range = 1.9, every = 1.2 },
     -- Soldiers. line: who they are the better or lesser kind of; age: the one that opens them; power: what
-    -- one counts for in a raid nobody sees; rig, tool, wear: what they look like (pieces from gear_fit.luau).
-    militia = { line = "foot", age = 2, power = 1, name = "Militia", plural = "militia", icon = "iron_axe", cost = { food = 40, wood = 20 }, hp = 60, time = 14, damage = 8, range = 2.1, every = 1, sight = 13, rig = "villager", tool = "tl_axe", band = true, shield = "tl_buckler" },
+    -- one counts for in a raid nobody sees; tool, shield: what they hold. Each has a body of its own, the rig town_<kind>.
+    militia = { line = "foot", age = 2, power = 1, name = "Militia", plural = "militia", icon = "iron_axe", cost = { food = 40, wood = 20 }, hp = 60, time = 14, damage = 8, range = 2.1, every = 1, sight = 13, tool = "tl_axe", shield = "tl_buckler" },
     warrior = { line = "foot", age = 3, power = 1.7, name = "Swordsman", plural = "swordsmen", icon = "t_warrior", cost = { bread = 15, iron = 2 }, hp = 100, time = 20, damage = 13, range = 2.1, every = 0.9, sight = 13, tool = "tl_sword" },
-    knight = { line = "foot", age = 4, power = 3, name = "Knight", plural = "knights", icon = "iron_helmet", cost = { bread = 25, iron = 4, starstone = 1 }, hp = 190, time = 28, damage = 22, range = 2.2, every = 0.9, sight = 14, rig = "warrior", tool = "tl_sword", wear = { "a_iron_helmet", "a_iron_chest", "a_iron_arm" }, shield = "tl_shield" },
-    slinger = { line = "far", age = 2, power = 0.8, name = "Slinger", plural = "slingers", icon = "t_sling", cost = { food = 30, stone = 10 }, hp = 35, time = 12, damage = 6, range = 11, every = 1.5, sight = 14, rig = "villager", tool = "tl_sling", shot = "p_stone", band = true },
+    knight = { line = "foot", age = 4, power = 3, name = "Knight", plural = "knights", icon = "iron_helmet", cost = { bread = 25, iron = 4, starstone = 1 }, hp = 190, time = 28, damage = 22, range = 2.2, every = 0.9, sight = 14, tool = "tl_sword", shield = "tl_shield" },
+    slinger = { line = "far", age = 2, power = 0.8, name = "Slinger", plural = "slingers", icon = "t_sling", cost = { food = 30, stone = 10 }, hp = 35, time = 12, damage = 6, range = 11, every = 1.5, sight = 14, tool = "tl_sling", shot = "p_stone" },
     archer = { line = "far", age = 3, power = 1.3, name = "Archer", plural = "archers", icon = "t_archer", cost = { bread = 10, planks = 15 }, hp = 50, time = 16, damage = 10, range = 14, every = 1.4, sight = 16, tool = "tl_bow" },
-    crossbow = { line = "far", age = 4, power = 2.1, name = "Crossbowman", plural = "crossbowmen", icon = "t_crossbow", cost = { bread = 20, planks = 20, iron = 3 }, hp = 75, time = 22, damage = 26, range = 17, every = 2.4, sight = 19, rig = "archer", tool = "tl_crossbow", wear = { "a_iron_helmet" } },
+    crossbow = { line = "far", age = 4, power = 2.1, name = "Crossbowman", plural = "crossbowmen", icon = "t_crossbow", cost = { bread = 20, planks = 20, iron = 3 }, hp = 75, time = 22, damage = 26, range = 17, every = 2.4, sight = 19, tool = "tl_crossbow" },
     horseman = { line = "horse", age = 3, power = 2, name = "Horseman", plural = "horsemen", icon = "horses", cost = { bread = 15, planks = 10, horses = 1 }, hp = 120, time = 20, damage = 16, range = 2.8, every = 1.1, sight = 22, body = "horse", rider = "tl_horseman", pace = 1.45 },
     lancer = { line = "horse", age = 4, power = 3.6, name = "Lancer", plural = "lancers", icon = "t_lancer", cost = { bread = 25, iron = 4, horses = 1 }, hp = 210, time = 28, damage = 30, range = 2.9, every = 1.2, sight = 24, body = "horse", rider = "tl_lancer", pace = 1.45 },
 }
@@ -993,41 +943,6 @@ local function amount(b, what)
     return n and math.floor(n * (GROWS[what] and GROWS[what][level] or 1) + 0.001)
 end
 T.amount = amount
-
--- More for each level: a higher house, and banners at the corners of the others.
-local function grown(kind, level, l)
-    local def = B[kind]
-    local s = def.size
-    local function box(...)
-        table.insert(l, { ... })
-    end
-    if level < 2 or not s then
-        return
-    elseif kind == "house" then
-        for k = 1, level - 1 do
-            local y = 3 * k
-            table.insert(l, { -1, y, -1, 6, y + 3, 6 }) -- off with the old roof
-            box(0, y, 0, 5, y + 3, 5, if k == 1 then "planks" else "lib_stone")
-            box(1, y, 1, 4, y + 3, 4, "lib_wood_dark")
-            for _, c in { { 0, 0 }, { 4, 0 }, { 0, 4 }, { 4, 4 } } do
-                box(c[1], y, c[2], c[1] + 1, y + 3, c[2] + 1, "lib_bark")
-            end
-            box(0, y + 1, 2, 1, y + 2, 3, "glass")
-            box(4, y + 1, 2, 5, y + 2, 3, "glass")
-            box(2, y + 1, 4, 3, y + 2, 5, "glass")
-            roof(box, 5, y + 3, "lib_cloth_red", "lib_wood_dark", 3)
-        end
-        return
-    end
-    for k, c in { { -0.25, s }, { s, s }, { -0.25, -0.25 }, { s, -0.25 } } do
-        if k <= 2 or level > 2 then
-            local x, z = c[1], c[2]
-            box(x, 0, z, x + 0.25, 4.5, z + 0.25, "lib_wood_dark")
-            box(x + (if x < 1 then 0.25 else -0.75), 3, z, x + (if x < 1 then 1 else 0), 4.375, z + 0.125, if level > 2 then "su_tab" else "su_blue")
-            box(x - 0.125, 4.5, z - 0.125, x + 0.375, 4.875, z + 0.375, if level > 2 then "lib_gold" else "lib_stone")
-        end
-    end
-end
 
 -- A plan turned so that its front (+z) looks another way: 0 +z, 1 -x, 2 -z, 3 +x.
 local function turned(b, s, turn)
@@ -1202,6 +1117,7 @@ end
 local function age_up(t)
     t.age, t.aging, t.dirty = math.min(#AGES, t.age + 1), nil, true
     local m = T.middle_of(t.builds[1])
+    T.restyle(t)
     sound.at("horn", m, 0.5)
     for k = 0, 5 do
         local a = k * math.pi / 3
@@ -1487,7 +1403,7 @@ end
 -- The building whose block this is (nil: not a town's, or something the player put there).
 function T.owns(x, y, z)
     local b = used[x .. "," .. z]
-    if b and y >= b.y - 1 and y < b.y + (B[b.kind].tall or 6) and not land.thing(x, y, z) and not land.changed(x, y, z) then
+    if b and y >= b.y - 1 and y < b.y + math.max(B[b.kind].tall or 6, b.top or 0) and not land.thing(x, y, z) and not land.changed(x, y, z) then
         return b
     end
     return nil
@@ -1574,10 +1490,14 @@ local function boxes_of(b)
     else
         local def, l = B[b.kind], {}
         local plan = def.plan(b.level)
-        grown(b.kind, b.level, plan)
+        if not (def.tiers or def.wonder) then
+            plan = looks.plan(b.kind, plan, b.level, b.look, def.size)
+        end
+        b.top = 0 -- how high it is
         for _, q in plan do
             local x0, z0, x1, z1 = turned(q, def.size, b.turn)
             table.insert(l, { b.x + x0, b.y + q[2], b.z + z0, b.x + x1, b.y + q[5], b.z + z1, q[7] })
+            b.top = math.max(b.top, q[5])
         end
         b.boxes = l
     end
@@ -1618,7 +1538,7 @@ local function furnish(t, b)
             game.remove(b.table_id)
         end
         b.table_id = game.spawn({ kind = "war_table", name = "Map table", pos = m, yaw = if b.turn % 2 == 0 then 0 else 90, model = "war_table", size = { x = 2, y = 1.1, z = 2 } })
-        b.flag = game.spawn({ kind = "flag", pos = { x = m.x, y = b.y + 11, z = m.z }, yaw = 45, model = "town_flag" })
+        b.flag = game.spawn({ kind = "flag", pos = { x = m.x, y = b.y + b.top, z = m.z }, yaw = 45, model = "town_flag" })
     elseif b.kind == "store" then
         if b.table_id and game.entity(b.table_id) then
             game.remove(b.table_id)
@@ -1660,9 +1580,71 @@ local function site(b)
     walk.changed(b.x - 2, b.z - 2, b.x + s + 1, b.z + s + 1)
 end
 
+-- Draws a building again: at its new level, in the look of the town's age (looks.luau).
+local function redraw(t, b)
+    local s = if b.len then 0 else B[b.kind].size
+    for _, q in boxes_of(b) do -- (what stands over its edge; the rest goes at once below)
+        if q[5] > b.y and (b.len or q[1] < b.x or q[3] < b.z or q[4] > b.x + s or q[6] > b.z + s) then
+            land.box({ x = q[1], y = math.max(q[2], b.y), z = q[3] }, { x = q[4], y = q[5], z = q[6] }, nil)
+        end
+    end
+    local top = b.top or 0
+    b.look, b.boxes, b.up = t.age, nil, 0
+    boxes_of(b)
+    if not b.len then
+        land.box({ x = b.x, y = b.y, z = b.z }, { x = b.x + s, y = b.y + math.max(top, b.top), z = b.z + s }, nil)
+        walk.changed(b.x - 2, b.z - 2, b.x + s + 1, b.z + s + 1)
+    end
+    raise(b)
+    if b.flag and game.entity(b.flag) then
+        local m = middle_of(b)
+        game.move(b.flag, { x = m.x, y = b.y + b.top, z = m.z })
+    end
+end
+
+-- The town came into a new age: its buildings change one after another, the nearest to the
+-- town center first. (Walls, gates and towers are built better one by one, by the player.)
+local function restyle(t)
+    local list, m = {}, middle_of(t.builds[1])
+    for _, b in t.builds do
+        local def = B[b.kind]
+        if b.look ~= t.age and not def.tiers and not def.wonder and not b.gone then
+            local at = middle_of(b)
+            table.insert(list, { b = b, far = (at.x - m.x) ^ 2 + (at.z - m.z) ^ 2 })
+        end
+    end
+    table.sort(list, function(a, b)
+        return a.far > b.far
+    end)
+    t.restyle, t.restyle_at = list, 0
+end
+
+-- One of them. Those still being built change when they are done.
+local function restyle_next(t, quiet)
+    local q = table.remove(t.restyle)
+    local b = q and q.b
+    if #t.restyle == 0 then
+        t.restyle = nil
+    end
+    if not b or b.gone or not b.done or b.look == t.age then
+        return
+    end
+    redraw(t, b)
+    if not quiet then
+        local at = middle_of(b)
+        game.effect("poof", { x = at.x, y = b.y + math.min(b.top, 6), z = at.z })
+        sound.at("build", at, 0.35)
+    end
+end
+
+T.restyle = restyle
+
 local function finish(t, b)
     b.done, b.prog = true, 1
     raise(b)
+    if b.look ~= t.age and not B[b.kind].tiers and not B[b.kind].wonder then
+        redraw(t, b)
+    end
     furnish(t, b)
     t.dirty = true
 end
@@ -1677,8 +1659,7 @@ local function level_up(t, b)
     b.hp = b.max
     b.want = if full then amount(b, "staff") else b.want
     b.army = if army then amount(b, "army") else b.army
-    b.boxes, b.up = nil, if B[b.kind].tiers then 0 else #B[b.kind].plan()
-    raise(b)
+    redraw(t, b)
     t.dirty = true
 end
 
@@ -1702,7 +1683,7 @@ local function wreck(t, b)
         end
     else
         local s = B[b.kind].size
-        land.box({ x = b.x - 1, y = b.y, z = b.z - 1 }, { x = b.x + s + 1, y = b.y + B[b.kind].tall, z = b.z + s + 1 }, nil)
+        land.box({ x = b.x - 1, y = b.y, z = b.z - 1 }, { x = b.x + s + 1, y = b.y + math.max(B[b.kind].tall, b.top or 0), z = b.z + s + 1 }, nil)
         land.box({ x = b.x, y = b.y - 1, z = b.z }, { x = b.x + s, y = b.y, z = b.z + s }, "dirt")
     end
     for _, id in { b.table_id or 0, b.flag or 0 } do
@@ -1716,7 +1697,7 @@ end
 ---------------------------------------------------------------- putting buildings down
 
 local function new_build(t, kind, x, y, z, turn, len)
-    local b = { kind = kind, x = x, y = y, z = z, turn = turn, len = len, level = if B[kind].tiers then T.tier(t) else 1, prog = 0, up = 0, queue = {}, left = 0, t = t, want = B[kind].staff, army = B[kind].army }
+    local b = { kind = kind, x = x, y = y, z = z, turn = turn, len = len, level = if B[kind].tiers then T.tier(t) else 1, prog = 0, up = 0, queue = {}, left = 0, t = t, look = t.age, want = B[kind].staff, army = B[kind].army }
     b.max = amount(b, "hp")
     b.hp = b.max
     if kind == "wall" then
@@ -2377,8 +2358,7 @@ end)
 
 ---------------------------------------------------------------- people
 
--- What a soldier holds and wears.
-local PART = { torso = "chest", belly = "spine" } -- gear is made for the players' bodies
+-- What a soldier holds.
 local HOLD = { tl_axe = { 0.079, -0.038 }, tl_sling = { 0.05, -0.02 }, tl_crossbow = { 0.05, -0.02 } }
 local function dress(id, def)
     if def.rider then
@@ -2391,20 +2371,18 @@ local function dress(id, def)
     else
         foes_of.arm(id, string.sub(def.tool, 4))
     end
-    for _, name in def.wear or {} do
-        gear.wear(id, name, PART)
-    end
     if def.shield then
         game.attach(id, "elbow_l", def.shield, { offset = { x = 0.02, y = -0.12, z = -0.09 }, turn = { 0, 180, 0 } })
     end
-    if def.band then
-        game.attach(id, "chest", "tl_sash", { offset = { x = 0, y = 0.1, z = 0 } })
-    end
 end
 
-local function add_unit(t, kind, pos, hp)
+local add_unit
+function T.add_unit(...)
+    return add_unit(...)
+end
+function add_unit(t, kind, pos, hp)
     local def = U[kind]
-    local id = game.spawn({ kind = "town", name = def.name, pos = { x = pos.x, y = pos.y + 0.05, z = pos.z }, rig = def.body or "town_" .. (def.rig or kind), script = "townsman", props = { role = kind, owner = hand(t), max_hp = def.hp, hp = hp or def.hp } })
+    local id = game.spawn({ kind = "town", name = def.name, pos = { x = pos.x, y = pos.y + 0.05, z = pos.z }, rig = def.body or "town_" .. kind, script = "townsman", props = { role = kind, owner = hand(t), max_hp = def.hp, hp = hp or def.hp } })
     t.count = (t.count or 0) + 1
     local u = { id = id, n = t.count, kind = kind, def = def, t = t, job = { type = "idle" }, carry = nil, wait = 0, next_hit = 0, lost = 0 }
     table.insert(t.units, u)
@@ -3641,6 +3619,10 @@ game.on("tick", function(dt)
                     age_up(t)
                 end
             end
+            if t.restyle and now >= t.restyle_at and land.waiting() < 20 then
+                t.restyle_at = now + 0.2
+                restyle_next(t)
+            end
             for _, b in t.builds do
                 if b.kind == "center" and not b.done then
                     -- the first building goes up by itself, with everybody helping
@@ -4071,6 +4053,9 @@ local function restore(founder, slot, p, get, away)
         t.stock[KINDS[i]] = n[i + 1] or 0
     end
     t.nights = n[5] or 0
+    local age, aging = string.match(get("ta") or "", "^(%d+),(%d+)$") -- (first: buildings look like their age)
+    t.age = tonumber(age) or 1
+    t.aging = if tonumber(aging or 0) > 0 then tonumber(aging) else nil
     local more = read_list(get, "tv", 5, 11)
     local all = {}
     -- fn(item, i) for a list, so many in one step. Cut short, a step goes on where it was.
@@ -4132,16 +4117,14 @@ local function restore(founder, slot, p, get, away)
     by(4, roads.pieces(get), function(q)
         roads.read(t, q)
     end)
-    table.insert(all, function()
-        local age, aging = string.match(get("ta") or "", "^(%d+),(%d+)$")
-        t.age = tonumber(age) or 1
-        t.aging = if tonumber(aging or 0) > 0 then tonumber(aging) else nil
-        if not age then -- a town from before the ages: as far as what it has
+    if not age then -- a town from before the ages: as far as what it has
+        table.insert(all, function()
             for _, b in t.builds do
                 t.age = math.max(t.age, B[b.kind].age or 1)
             end
-        end
-    end)
+            restyle(t)
+        end)
+    end
     table.insert(all, function()
         T.trains.read(t, get)
     end)

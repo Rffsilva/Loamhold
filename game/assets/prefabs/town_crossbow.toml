@@ -1,0 +1,102 @@
+format = 1
+model = "114de4945b69a9e26d970a603185698a"
+size = [
+    8,
+    31,
+    12,
+]
+solid = 1103
+description = "a crossbowman in blue and yellow with a steel cap and a tall shield on the back"
+source = "written in Clay (assets/clay/town_crossbow.clay)"
+created = "2026-12-30T08:56:17Z"
+materials = [
+    [
+    3774,
+    158,
+],
+    [
+    391,
+    136,
+],
+    [
+    395,
+    130,
+],
+    [
+    2139,
+    123,
+],
+    [
+    394,
+    96,
+],
+    [
+    396,
+    88,
+],
+    [
+    413,
+    70,
+],
+    [
+    2222,
+    47,
+],
+    [
+    405,
+    40,
+],
+    [
+    393,
+    39,
+],
+    [
+    3576,
+    39,
+],
+    [
+    3815,
+    37,
+],
+    [
+    402,
+    36,
+],
+    [
+    403,
+    24,
+],
+    [
+    392,
+    15,
+],
+    [
+    3125,
+    13,
+],
+    [
+    2460,
+    4,
+],
+    [
+    3773,
+    4,
+],
+    [
+    399,
+    2,
+],
+    [
+    3245,
+    2,
+],
+]
+
+[fine]
+model = "cb8ac286580d298de5ddc47a132de0da"
+size = [
+    58,
+    243,
+    92,
+]
+detail = 8

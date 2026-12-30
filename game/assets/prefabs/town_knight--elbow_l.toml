@@ -1,0 +1,30 @@
+format = 1
+model = "2a498ccd835f50e54dc539ec1bf2275f"
+size = [
+    4,
+    6,
+    4,
+]
+solid = 29
+description = "part of the model town_knight"
+source = "part of assets/clay/town_knight.clay"
+created = "2026-12-30T08:56:13Z"
+materials = [
+    [
+    386,
+    18,
+],
+    [
+    384,
+    11,
+],
+]
+
+[fine]
+model = "14b8f11615ce88390c401c0f31dc8e4d"
+size = [
+    26,
+    42,
+    25,
+]
+detail = 8
