@@ -21,6 +21,11 @@ Windows may warn about an unknown publisher: choose More info, then Run anyway.
 
 ![Harrowgate, one of the dead cities](media/harrowgate.jpg)
 
+| | |
+|---|---|
+| ![Rootholm, in the forest](media/rootholm.jpg) | ![Cinderforge, in the mountains](media/cinderforge.jpg) |
+| ![Sunspire, in the desert](media/sunspire.jpg) | ![Frostport, in the snow](media/frostport.jpg) |
+
 ![Lanternfall, the dead city of the volcano](media/lanternfall.jpg)
 
 ## Working on the game
