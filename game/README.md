@@ -39,6 +39,19 @@ A new weapon goes to the empty slot by itself. To change it, put another in the
 slot, or press the number of one on the bar. In worlds from before, one weapon with
 skills stays equipped and whatever else was in the two tool slots is in your bag.
 
+## Stamina
+
+Running, jumping and dodging (Tumble, Leap Away) tire you. A thin green bar over your food shows how much you have
+left, and goes away when you are rested.
+
+- You can run for 20 seconds or jump ten times in a row. A dodge takes a fifth of the bar.
+- A second after the last effort it comes back: 5 seconds from empty to full when you stand still, 8 when you walk. Hungry
+  (less than a fifth of your food), it takes twice as long.
+- The bar turns red when you are out of breath: you walk, and jump just high enough for one block, with a
+  short pause after each jump, until a third is back.
+- Rock tea brings it back twice as fast. Running no longer makes you hungrier than walking.
+- Riding, swimming, flying and what a suit does with F and R take none.
+
 ## Worlds and characters
 
 The game opens on its main menu. **Play** goes on with your last world, or
@@ -589,7 +602,7 @@ it from burning you.
 - **Tea** is what you farm: wild bushes with white flowers stand on the ash. Each gives leaves and a seed.
   Plant the seed on tilled soil anywhere; once you have picked a grown bush it stays and grows again. Leaves
   roasted in a kiln make **rock tea**: for three minutes your skills are ready 15% sooner, you are 10%
-  faster, and running makes you no hungrier.
+  faster, and your stamina comes back twice as fast.
 - **Fire-washed cloth** is what you take: it hangs in small shrines with green roofs and lamps, and two
   more lie in the pagodas' chests. Press E on it. Each shrine has one.
 - **Fireworks** (cinnabar and sulfur, or a gift of the Monkey King): right click sends one up, and the dead of a

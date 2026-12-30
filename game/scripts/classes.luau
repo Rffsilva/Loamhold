@@ -49,7 +49,7 @@ M.LIST = {
             { "Deadeye Shot", 30, 6, "A long, hard shot: 55 damage" },
             { "Fan of Arrows", 25, 6, "Five arrows at once" },
             { "Frost Snare", 15, 14, "Lay a trap: it freezes whatever walks in" },
-            { "Leap Away", 10, 10, "Spring backwards and slow what is close" },
+            { "Leap Away", 10, 10, "Spring backwards and slow what is close. Takes stamina", 20 },
             { "Call of the Wild", 30, 35, "A great wolf hunts at your side for 25 seconds" },
         },
     },
@@ -121,7 +121,7 @@ M.LIST = {
         power = CHI, colour = "#2FE8A0", strike = { damage = 12, every = 0.36, reach = 3.7, fx = "jade" },
         skills = {
             { "Hundred Palms", 25, 5, "Five quick blows at what is in front of you" },
-            { "Tumble", 10, 5, "Roll the way you walk; nothing hits you as you do" },
+            { "Tumble", 10, 5, "Roll the way you walk; nothing hits you as you do. Takes stamina", 20 },
             { "Low Sweep", 20, 12, "Knock everything around you off its feet for 3 seconds" },
             { "Mountain Tea", 25, 16, "Heal 45 over 6 seconds and take 30% less damage" },
             { "Skyward Kick", 30, 9, "Kick a foe into the air: 42 damage, and the landing hurts too" },
@@ -183,7 +183,7 @@ for i, c in M.LIST do
         M.TIER[t[1]] = { n = n, label = t[2], strength = t[3], crafter = t[4], class = c }
     end
     for k, s in c.skills do
-        c.skills[k] = { name = s[1], cost = s[2], cd = s[3], tip = s[4], icon = if c.new then "i_sh_" .. k .. "_" .. ({ "fire", "water", "earth", "air", "fire" })[k] else "i_k_" .. c.id .. "_" .. k }
+        c.skills[k] = { name = s[1], cost = s[2], cd = s[3], tip = s[4], tires = s[5], icon = if c.new then "i_sh_" .. k .. "_" .. ({ "fire", "water", "earth", "air", "fire" })[k] else "i_k_" .. c.id .. "_" .. k }
     end
 end
 

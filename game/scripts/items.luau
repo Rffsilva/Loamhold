@@ -78,7 +78,7 @@ item("cinnabar", "Cinnabar", "Red stone from the volcano. Paints planks, or beco
 item("sulfur", "Sulfur", "Yellow crust from the volcano. Every explosive needs it:\nblast kegs, breach charges and fireworks")
 item("tea_leaves", "Rock tea leaves", "From the bushes on the volcano's slopes. Roast them in a kiln for rock tea")
 item("tea_seeds", "Tea seeds", "Plant them on tilled soil. The bush stays when you pick it")
-item("rock_tea", "Rock tea", "Three minutes of a clear head and light feet: skills ready 15% sooner,\n10% faster, and running makes you no hungrier. Hold right click to drink", { food = 5, max = 16, brew = true })
+item("rock_tea", "Rock tea", "Three minutes of a clear head and light feet: skills ready 15% sooner,\n10% faster, and stamina comes back twice as fast. Hold right click to drink", { food = 5, max = 16, brew = true })
 item("fire_cloth", "Fire-washed cloth", "From the shrines of the volcano. Fire does not burn it: it only makes it clean")
 item("forge", "Forge", "Right click it to work metal: tools, metal armour, the better weapons")
 item("loom", "Loom", "Right click it to weave cloth, and to make cloth and leather armour")

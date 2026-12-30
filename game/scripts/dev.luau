@@ -29,6 +29,7 @@ local zombies = require("zombies")
 local void = require("void")
 local pets = require("pets")
 local horde = require("horde")
+local stamina = require("stamina")
 
 local M = {}
 
@@ -500,7 +501,7 @@ end
 
 local SWITCHES = {
     switch("god", "Cannot be hurt", "No blow, fall or drowning"),
-    switch("fed", "No hunger", "Food and breath stay full"),
+    switch("fed", "No hunger", "Food, breath and stamina stay full"),
     switch("fly", "Fly", "Look and walk; Space climbs", fly),
     switch("free", "Free crafting", "Any recipe, for nothing"),
     switch("quick", "Mine at once", "One touch, and it drops"),
@@ -1261,6 +1262,7 @@ game.every(0.25, function()
         if s and not s.restoring then
             if d.fed then
                 s.food, s.air = 100, 100
+                stamina.fill(p)
             end
             if d.fly and s.menu ~= "town" then
                 combat.soften(p, 1)
