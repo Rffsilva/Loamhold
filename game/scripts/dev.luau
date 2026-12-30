@@ -569,7 +569,7 @@ local KITS = {
     { "Clothes of the lands", { { "o_roman", 1 }, { "o_celtic", 1 }, { "o_inca", 1 }, { "o_egyptian", 1 }, { "o_norse", 1 }, { "o_chinese", 1 } } },
     { "Goods of the mountains", { { "silver", 16 }, { "qompi", 16 }, { "nuts", 16 }, { "obsidian", 32 } } },
     { "Goods of the desert", { { "salt", 16 }, { "papyrus", 32 }, { "papyrus_map", 4 }, { "sugar_cane", 16 } } },
-    { "Goods of the snowfields", { { "peat", 32 }, { "hearth", 4 }, { "sailcloth", 32 }, { "boat", 1 }, { "barley", 16 }, { "beer", 4 } } },
+    { "Goods of the snowfields", { { "barley", 16 }, { "hearth", 4 }, { "sailcloth", 32 }, { "boat", 1 }, { "peat", 32 }, { "beer", 4 } } },
 }
 for _, set in { "linen", "weave", "hide", "bonehide", "iron", "star" } do
     for _, part in { "helmet", "plate", "legs", "boots" } do
