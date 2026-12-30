@@ -98,6 +98,7 @@ def sleeve(s, c, to=-0.24, wide=0.0):
 
 def short(s, c, hem, to=-0.13):
     """A bare arm in a short, wide sleeve."""
+    s = Shape("m", s.b)  # as wide as a bare arm, which is the same for all
     z = s.off * (1 + to * 4)
     return [f"ball at=0,0.016,{s.off:.3f} size={s.arm*2.25+0.03:.3f},{s.arm*2+0.03:.3f},{s.arm*2.25+0.03:.3f} color={c}",
                                 f"tube 0,0.02,{s.off:.3f} 0,{to},{z:.3f} r={s.arm+0.016:.3f},{s.arm+0.024:.3f} flat color={c}", f"cyl at=0,{to+0.008},{z:.3f} r={s.arm+0.028:.3f} height=0.022 color={hem}"]

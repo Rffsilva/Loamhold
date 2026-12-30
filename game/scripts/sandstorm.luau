@@ -6,6 +6,7 @@
 -- it blows at a place, for foes that use it (`M.blind(p)`: and that player has no veil).
 
 local kit = require("kit/core")
+local lands = require("lands")
 local sound = require("sound")
 
 local M = {}
@@ -29,7 +30,7 @@ local seen = {} -- player -> the look they have now
 local told = {}
 
 local function desert(pos)
-    return game.biome(pos.x, pos.z) == "desert"
+    return lands.of(pos.x, pos.z) == "desert"
 end
 
 function M.start(seconds, soon)

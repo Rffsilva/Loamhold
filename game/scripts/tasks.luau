@@ -30,17 +30,17 @@ local B = town.B
 
 -- What a round brings, and the sack it takes: { good, how many }.
 local ROUND = {
-    farm = { 8 }, camp = { 8 }, quarry = { 7 }, goldmine = { 4 }, coalpit = { 6 },
+    farm = { 8 }, camp = { 8 }, quarry = { 7 }, goldmine = { 4 }, coalpit = { 6 }, ironmine = { 3 },
     mill = { 12, { "food", 20 }, "farm" }, sawmill = { 12, { "wood", 20 }, "camp" }, bakery = { 11, { "flour", 9 }, "mill" }, smithy = { 6, { "coal", 10 }, "coalpit" },
     kitchen = { 3 }, coffee = { 3 }, tea = { 3 }, dates = { 3 }, smokehouse = { 3 }, firework_shop = { 3 },
 }
 M.ROUND = ROUND
-local NOISE = { farm = "dig_grass", camp = "dig_wood", quarry = "dig_stone", goldmine = "dig_sand", coalpit = "dig_stone", mill = "touch_wood", sawmill = "dig_wood", bakery = "touch_dirt", smithy = "dig_metal", kitchen = "touch_water", coffee = "dig_grass", tea = "dig_grass", dates = "dig_grass", smokehouse = "touch_wood", firework_shop = "touch_wood" }
+local NOISE = { farm = "dig_grass", camp = "dig_wood", quarry = "dig_stone", goldmine = "dig_sand", coalpit = "dig_stone", ironmine = "dig_metal", mill = "touch_wood", sawmill = "dig_wood", bakery = "touch_dirt", smithy = "dig_metal", kitchen = "touch_water", coffee = "dig_grass", tea = "dig_grass", dates = "dig_grass", smokehouse = "touch_wood", firework_shop = "touch_wood" }
 
 ---------------------------------------------------------------- the board
 
 -- What is behind the work (drawn in task.glass): fields under the sky, trees, a room, a cave, a smithy.
-local SCENE = { farm = "field", camp = "wood", quarry = "field", goldmine = "cave", coalpit = "cave", mill = "room", sawmill = "wood", bakery = "room", smithy = "forge", kitchen = "room", coffee = "field", tea = "field", dates = "field", smokehouse = "forge", firework_shop = "room" }
+local SCENE = { farm = "field", camp = "wood", quarry = "field", goldmine = "cave", coalpit = "cave", ironmine = "cave", mill = "room", sawmill = "wood", bakery = "room", smithy = "forge", kitchen = "room", coffee = "field", tea = "field", dates = "field", smokehouse = "forge", firework_shop = "room" }
 
 local function piece(x, y, w, h, c, more)
     local out = { x = x, y = y, w = w, h = h, c = c }
@@ -547,6 +547,10 @@ end
 
 function START.coalpit(S)
     sorting(S, { tray = "cart", yes = { "coal_1", "coal_2" }, no = { "stone_1", "peb_1" }, right = 11, wrong = 14, k = 130, say = "Fill the cart: only the black coal", oops = "That is stone: it does not burn" })
+end
+
+function START.ironmine(S)
+    sorting(S, { tray = "cart", yes = { "ore_1", "ore_2" }, no = { "stone_1", "peb_1", "peb_3" }, right = 9, wrong = 16, k = 130, say = "Fill the cart: the stones with rust in them", oops = "Only stone: there is no iron in it" })
 end
 
 function START.mill(S)

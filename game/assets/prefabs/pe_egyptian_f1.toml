@@ -1,38 +1,38 @@
 format = 1
-model = "10f52f1598bed4829e5629ec1936afab"
+model = "3383a6f9ea63de78f253d5bf3a7064d5"
 size = [
     5,
     24,
     11,
 ]
-solid = 468
+solid = 471
 description = "a woman in egyptian clothes, build 1"
 source = "written in Clay (assets/clay/pe_egyptian_f1.clay)"
-created = "2026-12-30T16:30:29Z"
+created = "2026-12-30T16:50:11Z"
 materials = [
     [
     2502,
-    423,
+    431,
 ],
     [
     2473,
-    24,
+    20,
 ],
     [
     3250,
-    11,
+    12,
 ],
     [
     2499,
-    10,
+    8,
 ],
 ]
 
 [fine]
-model = "1a4339a6031bf0a1dcb379d07a5dec8e"
+model = "3f80bd0a904681681e85513b716e135e"
 size = [
     39,
-    186,
-    82,
+    187,
+    86,
 ]
 detail = 8

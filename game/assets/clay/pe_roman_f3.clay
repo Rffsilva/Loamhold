@@ -29,9 +29,9 @@ part torso on belly at=0,0.17,0
   box at=-0.165,0.06,0 size=0.055,0.4,0.415 top=1,0.86 round=0.02 color=red
   box at=0.045,0.13,-0.228 size=0.24,0.27,0.05 round=0.02 color=red
 part arm on torso at=0,0.22,0.28 pair
-  ball at=0,0.016,-0.001 size=0.203,0.184,0.203 color=cream
-  tube 0,0.02,-0.001 0,-0.13,-0.000 r=0.093,0.101 flat color=cream
-  cyl at=0,-0.122,-0.000 r=0.105 height=0.022 color=red
+  ball at=0,0.016,0.000 size=0.232,0.210,0.232 color=cream
+  tube 0,0.02,0.000 0,-0.13,0.000 r=0.106,0.114 flat color=cream
+  cyl at=0,-0.122,0.000 r=0.118 height=0.022 color=red
 part elbow on arm at=0,-0.25,0
 part hand on elbow at=0,-0.202,0
 part leg on hips at=0,0,0.1 pair

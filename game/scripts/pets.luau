@@ -9,6 +9,7 @@
 
 local sound = require("sound")
 local kit = require("kit/core")
+local lands = require("lands")
 local saves = require("saves")
 local combat = require("combat")
 local walk = require("walk")
@@ -642,7 +643,7 @@ M.FINDS = {
             if at and not host.avoid(at) then
                 local x, z = math.floor(at.x), math.floor(at.z)
                 local y = host.ground(x + 0.5, z + 0.5)
-                if y then
+                if y and not lands.wet(x + 0.5, z + 0.5, y) then
                     return { pos = { x = x + 0.5, y = y, z = z + 0.5 }, say = "Something is buried here. Dig under the mark!", dig = true, cell = { x, y - 1, z } }
                 end
             end
