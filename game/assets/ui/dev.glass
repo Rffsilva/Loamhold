@@ -76,6 +76,7 @@ panel at=center w=1370 h=880 gap=14
       button act_4 "{dev_act_4}" if=dev_act_4 w=200
     row gap=12
       button act_5 "{dev_act_5}" if=dev_act_5 w=200
+      button act_6 "{dev_act_6}" if=dev_act_6 w=200
       button bag_1 "{dev_bag_1}" .danger if=dev_bag_1 w=260
   col gap=12 grow=1 if=dev_page=items
     row gap=8

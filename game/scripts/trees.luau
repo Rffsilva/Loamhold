@@ -1,6 +1,7 @@
 -- The trees: every way to play grows its own, and there is no level. What a player
 -- does fills the bar of the tree it belongs to; a full bar is a point, and points are
--- put into that tree's choices. Also here: what each kind of land asks before its boss
+-- put into that tree's choices. Doing gives M.CAP points of a tree at most; the rest come
+-- from its achievements (feats.luau). Also here: what each kind of land asks before its boss
 -- can be woken, and which suits a boss opens.
 -- world: none
 --
@@ -10,6 +11,7 @@
 
 local kit = require("kit/core")
 local saves = require("saves")
+local feats = require("feats")
 local M = {}
 
 local host = {} -- what the trees need from main.luau
@@ -18,8 +20,8 @@ local host = {} -- what the trees need from main.luau
 
 -- deeds: { id, what is counted, steps }: each step reached fills BONUS of the bar.
 -- pairs: two ways side by side; a player goes one of them. { id, name, about, ranks, icon }
--- stats: choices beside the pairs, open from the first point and free of each other. The fighter's are for
--- the new class weapons (classes.luau, `new`); C.stat in combat.luau reads them. stats_say: the line over them.
+-- stats: choices beside the pairs, open from the first point and free of each other; `stats_say` is
+-- the line over them. The fighter's are for the new class weapons (classes.luau, `new`): C.stat in combat.luau.
 -- drawback: what gets harder the more someone puts into this way of playing, in words. What it
 -- does is in the script it belongs to; M.spent and M.earned say how far the tree has come.
 -- land: what this way of playing does for a land before its boss: { text, how many }.
@@ -32,6 +34,7 @@ M.LIST = {
             { { "skin", "Thick skin", "20 more health", 5 }, { "arm", "Heavy hand", "Weapons and skills do 10% more, healing 6%", 5 } },
             { { "blood", "Second wind", "4 health for each creature that falls near you", 3 }, { "steady", "Steady", "Blows do 5% less", 3 } },
         },
+        stats_say = "Stats for the new class weapons (maces): take any of them",
         stats = {
             { "str", "Strength", "Clicks hit 8% harder", 10 },
             { "agi", "Agility", "2% more critical blows", 10 },
@@ -48,6 +51,13 @@ M.LIST = {
             { { "hands", "Quick hands", "Dig 10% faster", 5 }, { "care", "Careful hands", "12% chance that a tool does not wear", 5 } },
             { { "veins", "Rich veins", "12% chance that an ore drops one more", 3 }, { "spare", "Nothing wasted", "8% chance to make two for the price of one", 3 } },
         },
+        stats_say = "Skills of the trade: take any of them",
+        stats = {
+            { "fires", "Hot fires", "Your kilns work 6% faster", 8 },
+            { "coals", "Slow coals", "Fuel lasts 8% longer in your kilns", 8 },
+            { "timber", "Straight grain", "5% chance that a log drops one more", 8 },
+            { "eye", "Sharp eye", "1% chance that stone hides a lump of coal", 8 },
+        },
         land = { "Dig blocks here", 60 },
     },
     {
@@ -58,6 +68,13 @@ M.LIST = {
         pairs = {
             { { "frugal", "Good foundations", "Town buildings cost 6% less", 5 }, { "quiet", "Quiet nights", "12% chance that a night raid stays away", 5 } },
             { { "loads", "Strong backs", "Villagers carry 3 more each time", 3 }, { "walls", "Thick walls", "Raiders do 20% less to your buildings", 3 } },
+        },
+        stats_say = "Skills of the trade: take any of them",
+        stats = {
+            { "foreman", "Good foreman", "Workplaces in towns are 2% faster", 8 },
+            { "shelves", "Deep shelves", "A town's stores hold 4% more", 8 },
+            { "green", "Green fingers", "6% chance that a crop gives one more wheat", 8 },
+            { "herd", "Good shepherd", "6% chance that two young are born", 8 },
         },
         land = { "Build here (a town house is 10)", 40 },
     },
@@ -86,6 +103,7 @@ M.LIST = {
 }
 local OPENS = 3 -- points in a tree before its second pair opens (then 3 more for each pair after)
 local BONUS = 25
+M.CAP = 20 -- points that doing things gives in one tree; more only come from achievements
 
 -- The kinds of land: the boss, the dead city, and the suits the boss opens.
 M.LANDS = {
@@ -127,9 +145,49 @@ for _, l in M.LANDS do
     end
 end
 
+---------------------------------------------------------------- achievements
+
+M.FEATS = {} -- tree -> { { id, name, about, points, deeds, n, km } }
+local ASKING = {} -- "tree.deed" -> the achievements that wait for it
+do
+    local lands, cities, bosses = 0, 0, {}
+    for _, l in M.LANDS do
+        lands += 1
+        cities += if l.city then 1 else 0
+        table.insert(bosses, { "b_" .. l.boss, nil, nil, if l.city then 2 else 4, "b_" .. l.boss, 1, boss = l.boss })
+    end
+    local many = { lands = lands, cities = cities }
+    for _, tree in M.LIST do
+        local out = {}
+        local function add(f)
+            local each = type(f[5]) == "table"
+            local t = { id = f[1], name = f[2], about = f[3], points = f[4], deeds = if each then f[5] else { f[5] }, n = if each then #f[5] else many[f[6]] or f[6], each = each, km = f.km, boss = f.boss, tree = tree }
+            table.insert(out, t)
+            for _, d in t.deeds do
+                local key = tree.id .. "." .. d
+                ASKING[key] = ASKING[key] or {}
+                table.insert(ASKING[key], t)
+            end
+        end
+        if tree.id == "fighter" then
+            for _, f in bosses do
+                add(f)
+            end
+        end
+        for _, f in feats.LIST[tree.id] or {} do
+            add(f)
+        end
+        M.FEATS[tree.id] = out
+    end
+end
+
+local function name_of(f)
+    return if f.boss then host.boss(f.boss) .. " falls" else f.name
+end
+
 ---------------------------------------------------------------- what a player has
 
--- mine[p] = { trees = { [id] = { bar, earned, ranks = {}, deeds = {} } }, lands = { [land] = { [tree] = n } }, suits = {}, seen = {}, dirty }
+-- mine[p] = { trees = { [id] = { bar, earned, extra, ranks = {}, deeds = {} } }, lands = { [land] = { [tree] = n } }, suits = {}, seen = {}, dirty }
 local mine = {}
 
 -- "a=1,b=2" and back.
@@ -168,11 +226,17 @@ end
 
 -- Points that can be put into this tree now.
 function M.points(p, id)
-    return math.max(0, mine[p].trees[id].earned - M.spent(p, id))
+    return math.max(0, M.earned(p, id) - M.spent(p, id))
 end
 
+-- All points of a tree: from doing things (`earned`) and from achievements (`extra`).
 function M.earned(p, id)
-    return if mine[p] then mine[p].trees[id].earned else 0
+    return if mine[p] then mine[p].trees[id].earned + mine[p].trees[id].extra else 0
+end
+
+-- How full the bar is, 0 to 1. It stays full once doing things gives no more points.
+function M.full(t)
+    return if t.earned >= M.CAP then 1 else math.min(1, t.bar / M.price(t.earned))
 end
 
 -- How far a choice was taken: 0 when not at all.
@@ -256,7 +320,7 @@ function M.enter(p)
     local m = { trees = {}, lands = {}, suits = {}, seen = {} }
     for _, tree in M.LIST do
         local bar, earned, ranks, deeds = string.match(saves.data(p, "tr_" .. tree.id) or "", "^(%d+);(%d+);([^;]*);([^;]*)$")
-        m.trees[tree.id] = { bar = tonumber(bar) or 0, earned = tonumber(earned) or 0, ranks = read(ranks), deeds = read(deeds) }
+        m.trees[tree.id] = { bar = tonumber(bar) or 0, earned = tonumber(earned) or 0, extra = 0, ranks = read(ranks), deeds = read(deeds) }
     end
     for _, l in M.LANDS do
         m.lands[l.id] = read(saves.data(p, "tl_" .. l.id))
@@ -268,6 +332,7 @@ function M.enter(p)
         m.seen[i] = string.byte(saves.data(p, "tr_seen"), i) - 48
     end
     mine[p] = m
+    M.look_back(p)
     -- a land is worked on together: whoever comes in has what the others did, and they what they bring
     for q, o in mine do
         for _, l in M.LANDS do
@@ -320,12 +385,16 @@ end
 
 local function fill(p, id, n)
     local t = mine[p].trees[id]
-    t.bar += n
-    while t.bar >= M.price(t.earned) do
+    t.bar += if t.earned < M.CAP then n else 0
+    while t.earned < M.CAP and t.bar >= M.price(t.earned) do
         t.bar -= M.price(t.earned)
         t.earned += 1
         game.track("tree_point", p)
         host.point(p, M.BY[id])
+        if t.earned >= M.CAP then
+            t.bar = 0
+            host.told(p, "Those were the " .. M.CAP .. " points that doing things gives a " .. string.lower(M.BY[id].name) .. ". Achievements give more (T).", 10)
+        end
     end
     mine[p].last, mine[p].last_at = id, game.time()
 end
@@ -352,6 +421,86 @@ local function work_on(who, land, id, n)
     end
 end
 
+local function progress(t, f)
+    if not f.each then
+        return math.min(f.n, t.deeds[f.deeds[1]] or 0)
+    end
+    local n = 0
+    for _, d in f.deeds do
+        n += if (t.deeds[d] or 0) > 0 then 1 else 0
+    end
+    return n
+end
+
+-- An achievement is kept as "f_<id>" with its points, so a later change of its line takes nothing away.
+local function earn(t, f)
+    if t.deeds["f_" .. f.id] or progress(t, f) < f.n then
+        return false
+    end
+    t.deeds["f_" .. f.id] = f.points
+    t.extra += f.points
+    return true
+end
+
+-- Set a counter, and see what it finishes.
+local function set(p, tree, deed, n)
+    local t = mine[p].trees[tree]
+    t.deeds[deed] = n
+    mine[p].dirty = true
+    for _, f in ASKING[tree .. "." .. deed] or {} do
+        if earn(t, f) then
+            game.track("feat_" .. f.id, p)
+            host.feat(p, name_of(f), f.points, f.tree)
+            host.show(p)
+        end
+    end
+end
+
+-- Counters that fill no bar: `n` more of something, or as far as `n`.
+function M.count(p, tree, deed, n)
+    if mine[p] then
+        set(p, tree, deed, (mine[p].trees[tree].deeds[deed] or 0) + (n or 1))
+    end
+end
+function M.reach(p, tree, deed, n)
+    if mine[p] and n > (mine[p].trees[tree].deeds[deed] or 0) then
+        set(p, tree, deed, n)
+    end
+end
+-- A thing was made: remembered only when an achievement asks for it.
+function M.made(p, id)
+    if ASKING["crafter.m_" .. id] then
+        M.reach(p, "crafter", "m_" .. id, 1)
+    end
+end
+
+-- Coming in: the points of what was done, and what was done before there was an achievement for it.
+function M.look_back(p)
+    local m, new = mine[p], 0
+    for _, l in M.LANDS do
+        if M.beaten(p, l.boss) then
+            m.trees.fighter.deeds["b_" .. l.boss] = 1
+        end
+    end
+    for id, t in m.trees do
+        t.extra = 0
+        for k, n in t.deeds do
+            t.extra += if string.sub(k, 1, 2) == "f_" then n else 0
+        end
+        for _, f in M.FEATS[id] do
+            new += if earn(t, f) then 1 else 0
+        end
+    end
+    if new > 0 then
+        m.dirty = true
+        game.after(8, function()
+            if mine[p] == m then
+                host.told(p, "What you did before counts: " .. new .. (if new == 1 then " achievement" else " achievements") .. " done (T).", 8)
+            end
+        end)
+    end
+end
+
 -- p did something: `n` of a deed, worth `worth` in the bar, at pos. land: how much it counts
 -- for the task of the land there (nil: not at all); those tasks are everyone's together.
 function M.did(p, tree, deed, n, worth, pos, land)
@@ -361,8 +510,7 @@ function M.did(p, tree, deed, n, worth, pos, land)
     end
     local t = m.trees[tree]
     local before = t.deeds[deed] or 0
-    t.deeds[deed] = before + n
-    m.dirty = true
+    set(p, tree, deed, before + n)
     for _, d in M.BY[tree].deeds do
         if d[1] == deed then
             for _, step in d[3] do
@@ -373,8 +521,10 @@ function M.did(p, tree, deed, n, worth, pos, land)
             end
         end
     end
+    if t.earned < M.CAP then
+        host.grown(p, M.BY[tree], worth, pos)
+    end
     fill(p, tree, worth)
-    host.grown(p, M.BY[tree], worth, pos)
     host.show(p)
     if pos and land then
         M.worked(tree, pos, land)
@@ -530,6 +680,7 @@ function M.won(boss, party)
     end
     for q in party do
         M.did(q, "fighter", "bosses", 1, 150)
+        M.reach(q, "fighter", "b_" .. boss, 1)
     end
 end
 
@@ -540,6 +691,20 @@ end
 
 function M.suit_from(suit)
     return host.boss(OF_SUIT[suit].boss)
+end
+
+-- For the developer menu: the next achievement of the tree that the screen shows. Returns its name.
+function M.finish_next(p)
+    local at = M.BY[mine[p].page or ""] or M.LIST[1]
+    for _, f in M.FEATS[at.id] do
+        if not mine[p].trees[at.id].deeds["f_" .. f.id] then
+            for _, d in f.deeds do
+                M.reach(p, at.id, d, if f.each then 1 else f.n)
+            end
+            return name_of(f)
+        end
+    end
+    return nil
 end
 
 -- For the developer menu: every suit and every altar, for all who are in the world.
@@ -570,9 +735,14 @@ function M.draw(p)
     local cards = {}
     for i, tree in M.LIST do
         local t, n = m.trees[tree.id], M.points(p, tree.id)
+        local done = 0
+        for _, f in M.FEATS[tree.id] do
+            done += if t.deeds["f_" .. f.id] then 1 else 0
+        end
         cards[i] = {
-            name = tree.name, color = tree.color, on = tree == at, bar = math.floor(t.bar), full = M.price(t.earned),
-            note = if n > 0 then n .. " to spend" else math.floor(t.bar) .. " / " .. M.price(t.earned),
+            name = tree.name, color = tree.color, on = tree == at, bar = math.floor(100 * M.full(t)), full = 100,
+            note = if n > 0 then n .. " to spend" elseif t.earned >= M.CAP then "Full" else math.floor(t.bar) .. " / " .. M.price(t.earned),
+            from = "By doing " .. math.min(t.earned, M.CAP) .. " of " .. M.CAP .. "   Achievements " .. done .. " of " .. #M.FEATS[tree.id],
         }
     end
     game.ui_set(p, "tr_cards", cards)
@@ -597,7 +767,26 @@ function M.draw(p)
     end
     game.ui_set(p, "tr_picks", picks)
     game.ui_set(p, "tr_stats", if #stats > 0 then stats else nil)
-    game.ui_set(p, "tr_stats_say", at.stats_say or "Stats for the new class weapons (maces): take any of them")
+    game.ui_set(p, "tr_stats_say", at.stats_say)
+    -- what is left to do first, the nearest to done before the others; then what is done
+    local list, t = {}, m.trees[at.id]
+    for i, f in M.FEATS[at.id] do
+        local done, n = t.deeds["f_" .. f.id] ~= nil, progress(t, f)
+        local function say(k)
+            return if f.km then string.format("%.2f km²", k * 64 / 1e6) else tostring(k)
+        end
+        table.insert(list, {
+            i = i, part = if done then -1 else n / f.n, name = name_of(f), about = (if f.boss then "Be there when " .. host.boss(f.boss) .. " is beaten" else f.about) .. (if done then " (done)" elseif f.n > 1 then " (" .. say(n) .. " so far)" else ""), on = done,
+            points = "+" .. (t.deeds["f_" .. f.id] or f.points), n = if done then f.n else n, full = f.n,
+        })
+    end
+    table.sort(list, function(a, b)
+        return if a.part ~= b.part then a.part > b.part else a.i < b.i
+    end)
+    for _, c in list do
+        c.i, c.part = nil, nil
+    end
+    game.ui_set(p, "tr_feats", list)
     local deeds = {}
     for _, d in at.deeds do
         local n, next_step = m.trees[at.id].deeds[d[1]] or 0, nil

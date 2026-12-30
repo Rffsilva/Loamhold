@@ -172,6 +172,7 @@ end
 function M.made(p, r, times)
     local id, b = r.out, book(p)
     trees.did(p, "crafter", "made", times, times * (if I[id].tier then 4 * I[id].tier else 1))
+    trees.made(p, id)
     for _ = 1, times do
         if not I[id].class and not r.better and game.random() < 0.08 * trees.rank(p, "spare") then
             host.give(p, id, r.n)

@@ -370,6 +370,7 @@ end
 
 -- Another way of finding: a chest was opened for the first time.
 function M.opened(p, pos)
+    trees.count(p, "explorer", "chests")
     if led_to(p, pos.x, pos.y, pos.z, 4) then
         trees.did(p, "explorer", "felt", 1, 10, pos)
     end

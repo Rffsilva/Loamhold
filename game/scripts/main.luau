@@ -555,7 +555,7 @@ local function show_tree(p)
     local tree, t = trees.shown(p)
     if tree then
         local n = trees.points(p, tree.id)
-        game.ui_set(p, "xp", math.floor(100 * t.bar / trees.price(t.earned)))
+        game.ui_set(p, "xp", math.floor(100 * trees.full(t)))
         game.ui_set(p, "tree", tree.name .. (if n > 0 then " +" .. n else ""))
         game.ui_set(p, "tree_c", tree.color)
     end
@@ -688,7 +688,7 @@ game.every(0.25, function()
         local room = made and (not k[3] or (k[3].id == made and k[3].n + yield <= 64))
         local before = k.done
         if k.burn <= 0 and made and room and k[2] and items.FUEL[k[2].id] then
-            k.full = items.FUEL[k[2].id]
+            k.full = items.FUEL[k[2].id] * (1 + 0.08 * trees.rank(k.owner, "coals"))
             k.burn = k.full
             k[2].n -= 1
             if k[2].n == 0 then
@@ -702,7 +702,7 @@ game.every(0.25, function()
                 k.crackle = game.time() + 0.6 + 1.1 * game.random()
                 sound.at("kiln_fire", k.at, 0.35)
             end
-            k.done = if made and room then k.done + 0.25 else 0
+            k.done = if made and room then k.done + 0.25 * (1 + 0.06 * trees.rank(k.owner, "fires")) else 0
             if k.done >= items.SMELT_TIME then
                 k.done = 0
                 k[1].n -= 1
@@ -821,12 +821,17 @@ local function break_block(p, x, y, z, how)
     if how ~= "lost" then
         if b.drop then
             spill(bag.new(b.drop, 1), at)
+            if name == "log" and game.random() < 0.05 * trees.rank(p, "timber") then
+                spill(bag.new("log", 1), at)
+            elseif name == "stone" and game.random() < 0.01 * trees.rank(p, "eye") then
+                spill(bag.new("coal", 1), at)
+            end
         end
         if string.sub(name, 1, 4) == "crop" then
             local ripe = name == "crop4"
             spill(bag.new("seeds", if ripe then game.random(1, 3) else 1), at)
             if ripe then
-                spill(bag.new("wheat", game.random(1, 2)), at)
+                spill(bag.new("wheat", game.random(1, 2) + (if game.random() < 0.06 * trees.rank(p, "green") then 1 else 0)), at)
                 trees.did(p, "builder", "grown", 1, 4, at)
                 flag(p, "harvested")
             end
@@ -839,6 +844,9 @@ local function break_block(p, x, y, z, how)
             trees.did(p, "crafter", "ore", 1, b.xp, at)
             if who then
                 explorer.mined(p, x, y, z)
+            end
+            if name == "star_ore" then
+                trees.count(p, "crafter", "stars")
             end
             if game.random() < 0.12 * trees.rank(p, "veins") then
                 spill(bag.new(b.drop, 1), at)
@@ -2175,10 +2183,13 @@ local function feed(p, id)
     for _, other in game.near(e.pos, 10, "animal") do
         local o = game.entity(other)
         if other ~= id and o and o.props.fed and o.props.species == e.props.species then
-            local young = spawn_animal(e.props.species, { x = (e.pos.x + o.pos.x) / 2, y = e.pos.y + 0.2, z = (e.pos.z + o.pos.z) / 2 })
-            game.set_prop(young, "fed", true)
-            hint(p, "A new " .. e.props.species .. " joins the herd.", 3)
-            trees.did(p, "builder", "bred", 1, 10, e.pos)
+            local twins = game.random() < 0.06 * trees.rank(p, "herd")
+            for k = 0, if twins then 1 else 0 do
+                local young = spawn_animal(e.props.species, { x = (e.pos.x + o.pos.x) / 2 + k * 0.6, y = e.pos.y + 0.2, z = (e.pos.z + o.pos.z) / 2 })
+                game.set_prop(young, "fed", true)
+            end
+            hint(p, if twins then "Twins! Two more join the herd." else "A new " .. e.props.species .. " joins the herd.", 3)
+            trees.did(p, "builder", "bred", if twins then 2 else 1, 10, e.pos)
             break
         end
     end
@@ -2277,6 +2288,9 @@ do
             local mark = string.format("%d %d %d", math.floor(pos.x), math.floor(pos.y), math.floor(pos.z))
             for _, q in kit.players() do
                 if worlds.inside(q.id) then
+                    if kit.dist(q.pos, pos) < 40 then
+                        trees.count(q.id, "fighter", "rifts")
+                    end
                     local list = string.split(saves.data(q.id, "rifts") or "", ";")
                     if list[1] == "" then
                         list = {}
@@ -2619,6 +2633,7 @@ game.every(0.5, function()
         if trial.wave == 3 then
             trial = nil
             trees.did(p, "fighter", "foes", 0, 60)
+            trees.count(p, "fighter", "trial")
             give(p, "glowshard", 4)
             give(p, "tonic", 1)
             flag(p, "trial_won")
@@ -3807,6 +3822,29 @@ trees.setup({
         sound.to(p, "level_up_chime", 0.35)
         kit.message(p, tree.name .. ": a point to spend (T)", 3)
     end,
+    -- An achievement: a big moment for whoever did it, and friends hear of it.
+    feat = function(p, name, points, tree)
+        local s = st(p)
+        local wait = math.max(0, (s.feat_at or 0) - game.time())
+        s.feat_at = game.time() + wait + 4.5
+        game.after(wait + 1.5, function()
+            if not state[p] or not worlds.inside(p) then
+                return
+            end
+            local e = game.entity(p)
+            if e then
+                game.effect("level_up", e.pos)
+            end
+            sound.to(p, "jingle_win", 0.3)
+            kit.message(p, "Achievement: " .. name, 4)
+            hint(p, "+" .. points .. (if points == 1 then " point" else " points") .. " for your " .. string.lower(tree.name) .. "'s tree (T)", 6)
+            for _, q in game.players() do
+                if q ~= p and state[q] and worlds.inside(q) then
+                    hint(q, kit.name(p) .. ", " .. string.lower(tree.name) .. ": " .. name, 6)
+                end
+            end
+        end)
+    end,
     changed = function(p)
         show_body(p)
         show_tree(p)
@@ -3895,6 +3933,8 @@ game.every(1, function()
             show_tree(q.id)
             if s.menu ~= "town" and not arena.on() then
                 trees.see(q.id, q.pos, w.at.start)
+                trees.reach(q.id, "explorer", "map", map.squares(q.id))
+                trees.reach(q.id, "explorer", "pages", tales.count(q.id))
                 for _, d in bosses.LIST do
                     local lair = bosses.lair(d.id)
                     if lair and kit.dist(q.pos, lair.pos) < 30 and trees.found(q.id, "lairs", d.id, 20) then
