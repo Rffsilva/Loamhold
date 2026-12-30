@@ -24,7 +24,7 @@ down for ore, and get home before dark.
 ## One tool, and building
 
 Beside your armour in the inventory (E) is one slot for your tool: a weapon with
-skills of its own. Tab takes it out and puts it away, so there are two ways to play:
+skills of its own, or one of the explorer's tools. Tab takes it out and puts it away, so there are two ways to play:
 
 - **Your tool is out**: the bar is its five skills, left click strikes and right
   click is its own attack where it has one.
@@ -172,6 +172,24 @@ a mark in the list to look there. Your map and marks are kept with the world, an
 right click it. **Add what I know** draws all you have seen on it, and your marks with your name. Everyone who comes to
 it sees what everybody found, so one can go north and one south, and the map at home shows it all. It says who drew on
 it. Take it down and the next one you put up shows the same. You can have three.
+
+The house map says on which day it was last drawn, since the land may have changed since.
+
+## The explorer's tools
+
+Both are made at a workbench and go in the tool slot, like a weapon with skills.
+
+- **The detector** (two copper bars, a coal, two sticks) ticks faster and pulls harder the closer you are to what it
+  feels, and most of all when you point it there. Choose what it feels with 1 and 2: metals within 14 m, chests within 60 m.
+  Besides those in ruins there are old chests in the ground all over the land, two blocks down. 5 or left click sends a ping that shows
+  the places to everyone near.
+- **The field map** (four sticks, four hides, a coal) draws half as far again around you while you hold it. 1 is a survey: a long strip of the land
+  you look at, best from high up. 2 marks the place you look at. Left click opens your map.
+
+What the explorer's tree (T) adds: seeing and feeling farther, being ready sooner and luck with chests, for every explorer; and
+masteries, where you go one way. A **Prospector** knows which ore it is and feels starstone and glowshards; a **Treasure hunter** feels buried
+treasure that nobody else can find. A **Surveyor** draws much farther; a **Pathfinder** reads the land and marks places not found yet.
+What lies in the ground moves every five days, so there is always something new to find.
 
 ## Your own town
 
