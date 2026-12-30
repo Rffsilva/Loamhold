@@ -34,7 +34,9 @@ end
 
 -- Standing ready, the weapon in view; the legs walk by themselves.
 function M.rest(p)
-    pcall(game.play, p, "own_ready", { over = M.back(p), fade = 0.12 })
+    -- No fade, here and in moves.luau: while one clip fades into the next the engine lets the walk
+    -- below show through, which leans, and the head or the weapon fills the view for a moment.
+    pcall(game.play, p, "own_ready", { over = M.back(p), fade = 0 })
 end
 
 local function arms(p, pitch, fade)
