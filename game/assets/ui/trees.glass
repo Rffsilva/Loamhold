@@ -1,11 +1,13 @@
-glass trees "The trees: what each way of playing has earned, its choices, and what every land asks."
+glass trees "The trees: what each way of playing has earned, its choices, its achievements, and what every land asks."
 look loam
 menu
 style small size=21 color=ink
 preview tr_name="Crafter" tr_about="Shape the land and turn what it gives into things." tr_color="#E0B04A" tr_points="2 points to spend" tr_spent=3
-preview tr_cards=[{"name":"Fighter","color":"#E8705A","on":false,"bar":20,"full":75,"note":"20 / 75"},{"name":"Crafter","color":"#E0B04A","on":true,"bar":40,"full":100,"note":"2 to spend"},{"name":"Builder","color":"#7FB3E8","on":false,"bar":10,"full":50,"note":"10 / 50"},{"name":"Explorer","color":"#8FD07A","on":false,"bar":30,"full":50,"note":"30 / 50"}]
+preview tr_cards=[{"name":"Fighter","color":"#E8705A","on":false,"bar":20,"full":75,"note":"20 / 75","from":"By doing 1 of 20   Achievements 0 of 11"},{"name":"Crafter","color":"#E0B04A","on":true,"bar":40,"full":100,"note":"2 to spend","from":"By doing 12 of 20   Achievements 3 of 9"},{"name":"Builder","color":"#7FB3E8","on":false,"bar":10,"full":50,"note":"10 / 50","from":"By doing 0 of 20   Achievements 0 of 10"},{"name":"Explorer","color":"#8FD07A","on":false,"bar":30,"full":50,"note":"30 / 50","from":"By doing 4 of 20   Achievements 1 of 7"}]
 preview tr_picks=[{"name":"Quick hands","about":"Dig 10% faster","rank":"3 / 5","on":true,"off":false,"why":"Put a point here"},{"name":"Careful hands","about":"12% chance that a tool does not wear","rank":"0 / 5","on":false,"off":true,"why":"You went the other way"},{"name":"Rich veins","about":"12% chance that an ore drops one more","rank":"0 / 3","on":false,"off":false,"why":"Put a point here"},{"name":"Nothing wasted","about":"8% chance to make two for the price of one","rank":"0 / 3","on":false,"off":false,"why":"Put a point here"}]
 preview tr_stats=[{"name":"Strength","about":"Clicks hit 8% harder","rank":"3 / 10","on":true,"off":false,"why":""},{"name":"Agility","about":"2% more critical blows","rank":"0 / 10","on":false,"off":false,"why":""},{"name":"Intelligence","about":"Skills and their healing are 6% stronger","rank":"0 / 10","on":false,"off":false,"why":""},{"name":"Spirit","about":"Skills are ready 4% sooner","rank":"0 / 10","on":false,"off":false,"why":""}]
+preview tr_stats_say="Stats for the new class weapons (maces): take any of them"
+preview tr_feats=[{"name":"The fire never sleeps","about":"Smelt 500 things (430 so far)","points":"+2","n":430,"full":500,"on":false},{"name":"Knows how","about":"Make 50 different things (31 so far)","points":"+3","n":31,"full":50,"on":false},{"name":"Dressed in starlight","about":"Make every piece of starstone armour (2 so far)","points":"+3","n":2,"full":4,"on":false},{"name":"Mover of hills","about":"Dig 5000 blocks (1200 so far)","points":"+2","n":1200,"full":5000,"on":false},{"name":"Star digger","about":"Dig 25 starstone ores (4 so far)","points":"+2","n":4,"full":25,"on":false},{"name":"Heart of the forge","about":"Make the Heart mace","points":"+3","n":0,"full":1,"on":false},{"name":"Finest thread","about":"Make every piece of the better cloth armour (done)","points":"+2","n":4,"full":4,"on":true},{"name":"Good as new","about":"Mend 25 worn things (done)","points":"+1","n":25,"full":25,"on":true}]
 preview tr_deeds=[{"name":"Blocks dug","n":120,"full":250,"text":"120 / 250"},{"name":"Ores dug","n":12,"full":50,"text":"12 / 50"},{"name":"Things made","n":31,"full":50,"text":"31 / 50"},{"name":"Things smelted","n":4,"full":10,"text":"4 / 10"}]
 preview tr_lands=[{"name":"The plains","boss":"The Harrow King","won":false,"state":"3 tasks left","tasks":"<good>Done:</> Beat creatures here  12 / 12\nDig blocks here  34 / 60\nBuild here (a town house is 10)  0 / 40\nFind Harrowgate","suit1":{"icon":"i_su_harebell","dim":true},"suit2":{"icon":"i_su_kitewright","dim":true}}]
 
@@ -14,6 +16,7 @@ panel at=center w=1400 h=1000 gap=16
   row along=apart w=full across=middle
     row gap=10
       tab trees "Trees" set=tr_tab:trees
+      tab feats "Achievements" set=tr_tab:feats
       tab lands "Lands and suits" set=tr_tab:lands
     button close "Back" icon=arrow-left .quiet key="Esc" w=240 first
   rule
@@ -25,15 +28,16 @@ panel at=center w=1400 h=1000 gap=16
             text "{it.name}" size=28 color={it.color}
             small "{it.note}"
           bar value=it.bar max=it.full h=10 full={it.color}
-      small "Doing things fills the bar of the tree they belong to. A full bar is a point for its choices."
-    col gap=14 grow=1 across=fill
+          small "{it.from}" size=18
+      small "Doing things fills the bar of the tree they belong to. A full bar is a point, up to 20 in each tree. Achievements give more points, at any time."
+    col gap=14 grow=1 across=fill if=tr_tab!=feats
       row along=apart w=full across=end
         heading "{tr_name}" color={tr_color}
         text "{tr_points}" size=24 color=accent
       small "{tr_about}"
       label "Two ways side by side: go one of them"
       grid cols=2 gap=14 w=full
-        button pick each=tr_picks on=it.on off=it.off pad=18,14 min_h=132
+        button pick each=tr_picks on=it.on off=it.off pad=18,12 min_h=118
           col gap=6 w=full across=fill
             row along=apart w=full
               text "{it.name}" size=26
@@ -41,7 +45,7 @@ panel at=center w=1400 h=1000 gap=16
             small "{it.about}"
             small "{it.why}" color=faint
       col gap=10 w=full across=fill if=tr_stats
-        label "Stats for the new class weapons (maces): take any of them"
+        label "{tr_stats_say}"
         grid cols=4 gap=12 w=full
           button stat each=tr_stats on=it.on off=it.off pad=14,12 min_h=118
             col gap=4 w=full across=fill
@@ -49,15 +53,29 @@ panel at=center w=1400 h=1000 gap=16
                 text "{it.name}" size=23
                 text "{it.rank}" size=21 color=accent
               small "{it.about}" size=18
+      space grow=1
+      button undo "Take these points back, free" icon=arrow-counter-clockwise .quiet w=440 off=tr_spent<1
+    col gap=14 grow=1 across=fill if=tr_tab=feats
+      row along=apart w=full across=end
+        heading "{tr_name}" color={tr_color}
+        text "{tr_points}" size=24 color=accent
+      label "Go out and do: each gives its points once"
+      grid cols=3 gap=12 w=full
+        card each=tr_feats on=it.on pad=14,10 h=110
+          col gap=4 w=full h=full across=fill
+            row along=apart w=full
+              text "{it.name}" size=22
+              text "{it.points}" size=22 color=accent
+            small "{it.about}" size=18
+            space grow=1
+            bar value=it.n max=it.full h=6 full={tr_color}
       label "What you have done"
-      grid cols=2 gap=18 w=full
+      grid cols=3 gap=14 w=full
         col each=tr_deeds gap=6 across=fill
           row along=apart w=full
             small "{it.name}"
             small "{it.text}"
           bar value=it.n max=it.full h=8 full={tr_color}
-      space grow=1
-      button undo "Take these points back, free" icon=arrow-counter-clockwise .quiet w=440 off=tr_spent<1
   col gap=14 grow=1 w=full across=fill if=tr_tab=lands
     small "Every task done, a land's boss can be woken. What friends do counts for all of you. The boss gives its suits to everyone in the world."
     grid cols=3 gap=16 w=full

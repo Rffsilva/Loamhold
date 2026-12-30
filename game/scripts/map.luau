@@ -711,6 +711,11 @@ function M.leave(p)
     own[p], view[p], todo[p] = nil, nil, nil
 end
 
+-- How many squares of 8 m p's own map has.
+function M.squares(p)
+    return own[p] and own[p].ready and own[p].cells or 0
+end
+
 -- The world is shut.
 function M.clear()
     table.clear(looked)

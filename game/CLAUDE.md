@@ -129,6 +129,11 @@ things follow these rules.
   tool has one) and its `tr_` key in `scripts/saves.luau`. Never change or reuse an id: saves hold them.
 - Something a player did: `trees.did(p, tree, deed, n, worth, pos, land)`. A choice works where a
   script asks `trees.rank(p, id)`.
+- Points (Ricardo, 2026-12-30): doing things gives at most `trees.CAP` (20) in a tree, more come from achievements
+  (`scripts/feats.luau`, one line each), which count from the start. They reward going out and doing something, being there and never
+  the last blow. Counters go up through `trees.did` (fills the bar too), `trees.count` or `trees.reach` (as far as), a
+  town's through `T.credit` (its founder and who is near). A new boss in `trees.LANDS` has its achievement by itself.
+- A tree needs room for its points, about 40: `pairs` (one of two) and `stats` (any of them), at most 4 pairs and 4 stats on the page.
 - Each tree may have a `drawback` that grows with it; only the builder's is decided.
 - A land's boss waits for one task of every tree, done by anyone in the world. Beating it opens its
   suits to everyone in the world (`trees.LANDS`).
