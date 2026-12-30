@@ -224,7 +224,10 @@ game.every(0.25, function()
         local best, near
         for _, q in kit.players() do
             local d = kit.dist(q.pos, l.pos)
-            if d < LION.sees and (not near or d < near) and host.playing(q.id) and not health.is_dead(q.id) and not saves.data(q.id, l.key) and not bosses.fighting(q.id) then
+            local a = math.rad(l.yaw)
+            local ahead = (q.pos.x - l.pos.x) * math.cos(a) + (q.pos.z - l.pos.z) * math.sin(a)
+            -- (who got past it is safe from it)
+            if ahead > -0.8 and d < LION.sees and (not near or d < near) and host.playing(q.id) and not health.is_dead(q.id) and not saves.data(q.id, l.key) and not bosses.fighting(q.id) then
                 -- it does not see through walls
                 local eye = { x = l.pos.x, y = l.pos.y + 2.1, z = l.pos.z }
                 if game.can_see(eye, { x = q.pos.x, y = q.pos.y + 1.2, z = q.pos.z }) then
