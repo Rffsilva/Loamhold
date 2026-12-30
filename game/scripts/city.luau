@@ -38,9 +38,10 @@ M.LIST = {
         look = { walker = "dead_clansman", runner = "dead_hunter", brute = "dead_wicker" },
     },
     {
-        id = "cinderforge", name = "Cinderforge", biome = "mountains", at = { 0, 0 }, about = "a foundry town of brick and iron",
-        mats = { "city_brick", "city_steel", "city_concrete", "city_slate", "glass", "city_blocks", "city_rust", "lib_ember", "city_rust", "city_brick", "planks" },
-        hp = { 62, 130, 80, 40, 5, 110, 90, 5, 40, 24, 45 }, ground = "city_gravel", street = "city_blocks", under = "rock", zombie = "zombie_smith",
+        id = "cinderforge", name = "Cinderforge", biome = "mountains", at = { 0, 0 }, about = "the goldsmiths' city of the sun: terraces, furnaces and a temple",
+        mats = { "inca_stone", "inca_dark", "grass", "thatch", "hemp_rope", "inca_dark", "sun_gold", "lib_flame", "qompi_red", "inca_stone", "planks" },
+        hp = { 62, 90, 20, 16, 12, 110, 60, 5, 6, 24, 40 }, ground = "city_gravel", street = "city_blocks", under = "rock", zombie = "zombie_smith",
+        look = { walker = "dead_clubman", runner = "dead_slinger", brute = "dead_sapa" },
     },
     {
         id = "sunspire", name = "Sunspire", biome = "desert", at = { 0, 0 }, about = "a walled town of sun-dried clay",

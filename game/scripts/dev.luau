@@ -567,6 +567,7 @@ local KITS = {
     { "Goods of the plains", { { "marble", 64 }, { "marble_statue", 4 }, { "concrete", 64 }, { "olives", 16 }, { "olive_sapling", 8 }, { "olive_oil", 8 }, { "oil_lamp", 8 } } },
     { "Goods of the forest", { { "amber_lamp", 16 }, { "rope", 32 }, { "vervain_seeds", 8 }, { "healing_draught", 4 }, { "vervain", 16 }, { "amber", 16 } } },
     { "Clothes of the lands", { { "o_roman", 1 }, { "o_celtic", 1 }, { "o_inca", 1 }, { "o_egyptian", 1 }, { "o_norse", 1 }, { "o_chinese", 1 } } },
+    { "Goods of the mountains", { { "silver", 16 }, { "qompi", 16 }, { "nuts", 16 }, { "obsidian", 32 } } },
 }
 for _, set in { "linen", "weave", "hide", "bonehide", "iron", "star" } do
     for _, part in { "helmet", "plate", "legs", "boots" } do
@@ -1031,7 +1032,7 @@ local LISTS = {
     end,
     ba = function() -- a band of a land's people, as they stand in the wild
         local list = {}
-        for _, b in { { "rome", "The legion", 8 }, { "celt", "The clans", 8 }, { "druids", "The druids", 7 } } do
+        for _, b in { { "rome", "The legion", 8 }, { "celt", "The clans", 8 }, { "druids", "The druids", 7 }, { "inca", "The people of the sun", 8 } } do
             table.insert(list, { name = b[2], run = function(p)
                 local at = in_front(p, 1, 13)[1]
                 if at then

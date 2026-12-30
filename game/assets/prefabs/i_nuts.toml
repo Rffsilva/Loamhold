@@ -1,0 +1,30 @@
+format = 1
+model = "a8fc507cb68dd63a28df7d13b19489e4"
+size = [
+    9,
+    7,
+    8,
+]
+solid = 112
+description = "three nuts in their shells"
+source = "written in Clay (assets/clay/i_nuts.clay)"
+created = "2026-12-30T17:00:10Z"
+materials = [
+    [
+    1242,
+    77,
+],
+    [
+    1241,
+    35,
+],
+]
+
+[fine]
+model = "231de4f1b9d07a5e25ce9914b40e9590"
+size = [
+    34,
+    25,
+    29,
+]
+detail = 4

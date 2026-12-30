@@ -34,6 +34,12 @@ M.KINDS = {
     druid = { name = "Dead druid", rig = "dead_druid", hp = 52, damage = 12, speed = 2, run = 2.8, shoots = 15, every = 4.2, worth = 26, drops = { vervain_seeds = 0.6, vervain = 1, gold = 0.6 } },
     archdruid = { name = "Dead archdruid", rig = "dead_archdruid", hp = 190, damage = 17, speed = 2, run = 2.8, shoots = 17, every = 3, scale = 1.14, worth = 60, drops = { gold = 4, healing_draught = 1.5, amber = 3 } },
     wicker = { name = "Man of willow", rig = "dead_wicker", hp = 210, damage = 22, speed = 1.8, run = 3, reach = 2.7, clip = "strike", long = 1.3, lands = 0.7, every = 2.6, scale = 1.5, worth = 60, drops = { rope = 3, carbon = 1.5, gold = 2 } },
+    -- the mountains: they throw from where one can't reach them, and are weak once one can
+    slinger = { name = "Dead slinger", rig = "dead_slinger", hp = 32, damage = 8, speed = 2.6, run = 4, shoots = 20, every = 2.6, reach = 1.9, clip = "attack", long = 0.75, lands = 0.3, worth = 17, drops = { bone = 1, nuts = 0.6, gold = 0.2 } },
+    spearman = { name = "Dead spear thrower", rig = "dead_spearman", hp = 40, damage = 14, speed = 2.6, run = 4, shoots = 17, every = 3.4, reach = 2.2, clip = "attack", long = 0.75, lands = 0.3, worth = 20, drops = { bone = 1, qompi = 0.4, gold = 0.3 } },
+    clubman = { name = "Dead warrior of the sun", rig = "dead_clubman", hp = 62, damage = 14, speed = 2.6, run = 4, reach = 2, clip = "attack", long = 0.75, lands = 0.3, every = 1.8, shield = true, worth = 20, drops = { bone = 1, copper = 0.4, gold = 0.3 } },
+    sunpriest = { name = "Dead priest of the sun", rig = "dead_sunpriest", hp = 56, damage = 16, speed = 2, run = 3, shoots = 18, every = 4.4, reach = 1.9, clip = "attack", long = 0.75, lands = 0.3, worth = 28, drops = { silver = 0.8, nuts = 1, gold = 0.6 } },
+    sapa = { name = "The Sapa, son of the sun", rig = "dead_sapa", hp = 240, damage = 20, speed = 2.2, run = 3.2, shoots = 20, every = 3, reach = 2.2, clip = "strike", long = 1.2, lands = 0.68, scale = 1.15, worth = 60, drops = { gold = 4, silver = 4, qompi = 3 } },
 }
 for kind in M.KINDS do
     combat.FOES["dead_" .. kind] = true
@@ -461,9 +467,9 @@ function Rome.think(band, prey, d, now)
     M.each_alone(band, prey, now)
 end
 
--- Every one for itself.
-function M.each_alone(band, prey, now)
-    for _, u in band.units do
+-- Every one for itself (`some`: only these of them).
+function M.each_alone(band, prey, now, some)
+    for _, u in some or band.units do
         local e = game.entity(u.id)
         if not e or busy(u, now) then
             continue
@@ -754,6 +760,7 @@ end
 
 M.PEOPLES = { rome = Rome, court = Court }
 require("clans")(M)
+require("incas")(M)
 
 ---------------------------------------------------------------- struck
 

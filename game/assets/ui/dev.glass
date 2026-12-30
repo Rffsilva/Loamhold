@@ -158,6 +158,8 @@ panel at=center w=1370 h=880 gap=14
       button kit_11 "{dev_kit_11}" if=dev_kit_11
       button kit_12 "{dev_kit_12}" if=dev_kit_12
       button kit_13 "{dev_kit_13}" if=dev_kit_13
+      button kit_14 "{dev_kit_14}" if=dev_kit_14
+      button kit_15 "{dev_kit_15}" if=dev_kit_15
   col gap=12 grow=1 if=dev_page=go
     label "Places"
     grid cols=5 gap=10
@@ -303,6 +305,9 @@ panel at=center w=1370 h=880 gap=14
       button ba_1 "{dev_ba_1}" if=dev_ba_1 grow=1
       button ba_2 "{dev_ba_2}" if=dev_ba_2 grow=1
       button ba_3 "{dev_ba_3}" if=dev_ba_3 grow=1
+      button ba_4 "{dev_ba_4}" if=dev_ba_4 grow=1
+      button ba_5 "{dev_ba_5}" if=dev_ba_5 grow=1
+      button ba_6 "{dev_ba_6}" if=dev_ba_6 grow=1
     row gap=10
       button an_1 "{dev_an_1}" if=dev_an_1 grow=1
       button an_2 "{dev_an_2}" if=dev_an_2 grow=1

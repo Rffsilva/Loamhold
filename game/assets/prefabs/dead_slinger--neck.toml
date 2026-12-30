@@ -1,0 +1,26 @@
+format = 1
+model = "724851f6b5c4fa9787fa73b90af45dae"
+size = [
+    4,
+    2,
+    4,
+]
+solid = 4
+description = "part of the figure dead_slinger"
+source = "sources/lands"
+created = "2026-12-30T16:58:22Z"
+materials = [
+    [
+    1532,
+    4,
+],
+]
+
+[fine]
+model = "3cd4fa3dac004e464b8d74c6f8757a97"
+size = [
+    16,
+    8,
+    16,
+]
+detail = 4

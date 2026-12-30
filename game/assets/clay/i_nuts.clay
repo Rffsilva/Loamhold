@@ -1,0 +1,10 @@
+model i_nuts "three nuts in their shells"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color a #c9a468
+color b #a37f48
+ball at=-0.14,0.12,0.06 size=0.22,0.22,0.2 color=a
+ball at=0.02,0.13,0.06 size=0.24,0.24,0.22 color=a
+ball at=0.14,0.12,-0.16 size=0.2,0.2,0.2 color=b
+ball at=-0.02,0.12,-0.18 size=0.22,0.22,0.2 color=b
+ball at=0.02,0.3,-0.04 size=0.2,0.2,0.2 color=a
+ball at=0.17,0.3,-0.02 size=0.22,0.22,0.2 color=a

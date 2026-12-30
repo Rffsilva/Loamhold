@@ -533,6 +533,20 @@ Ferns under tall trees, stone rings, round houses under thatch. The clans lived 
 - **Rope** is cut from the tents and nets of the clans. It makes the grappling hook, for the trees they hide in.
 - **Vervain** grows wild, with violet flowers, and from its seeds on tilled soil. Two of it and berries brew a healing draught.
 
+## The mountains, and who holds the heights
+
+Terraces gone wild, watchtowers with a rope bridge between them, tents of red and gold. This was the land of the Inca.
+
+- **They keep out of your reach.** Slingers and spear throwers leap up on rocks, walls and towers and throw from there. Put your
+  blocks down, build a way up: they are weak once you stand next to them, and then they leap away. Warriors with clubs hold the ground.
+- **Priests of the sun** call the sun down where you stand. A ring of light shows it first: get out of it.
+- **Cinderforge** is the goldsmiths' city: furnaces, terraces, a temple with twelve steps and a great sun of gold where the ways cross.
+- **The Halls of the Sun** lie below. The great door: steps, a swaying rope bridge, a row of old kings who look into the sunrise, and
+  a cracked sun of gold that half covers a hole. Three small ways in are hidden here too. Four tasks, one last chest, new every week.
+- **Silver** is mined from bright veins with a stone pick. Whatever comes from the void fears it: five make a necklace.
+- **Qompi**, the finest cloth there is, is cut from the tents and the bales beside them. It makes the parachute.
+- **Nuts** grow wild, and on tilled soil. They keep hunger away for three minutes: food for a long way.
+
 ## The dead, and lit walls
 
 Every kind of land has its own force of the dead, with a threat level: calm, uneasy, dangerous or deadly.
@@ -609,7 +623,7 @@ The top right of the screen points to the nearest one you have not freed.
 |---|---|---|
 | Harrowgate | plains | a Roman town with a forum, temples and an arena |
 | Rootholm | forest | cabins and platforms in giant trees, joined by bridges |
-| Cinderforge | mountains | a foundry town of brick, iron and chimneys |
+| Cinderforge | mountains | the goldsmiths' city of the sun: terraces, furnaces, a temple |
 | Sunspire | desert | a walled town of clay, domes and spires |
 | Frostport | tundra | a frozen downtown of glass towers |
 | Lanternfall | volcano | a walled town of pagodas and red gates, with lava down its wide streets |

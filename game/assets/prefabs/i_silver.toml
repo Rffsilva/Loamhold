@@ -1,0 +1,30 @@
+format = 1
+model = "12e830be897962c1aaaa045aba9e54bd"
+size = [
+    10,
+    7,
+    8,
+]
+solid = 215
+description = "a lump of silver"
+source = "written in Clay (assets/clay/i_silver.clay)"
+created = "2026-12-30T17:00:09Z"
+materials = [
+    [
+    3763,
+    199,
+],
+    [
+    1239,
+    16,
+],
+]
+
+[fine]
+model = "9ead9c338e186de7f751330096540526"
+size = [
+    40,
+    28,
+    30,
+]
+detail = 4

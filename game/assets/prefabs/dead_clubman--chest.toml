@@ -1,0 +1,26 @@
+format = 1
+model = "bb619eaaff48265bae27de5e6318b819"
+size = [
+    6,
+    6,
+    8,
+]
+solid = 152
+description = "part of the figure dead_clubman"
+source = "sources/lands"
+created = "2026-12-30T16:58:24Z"
+materials = [
+    [
+    2488,
+    152,
+],
+]
+
+[fine]
+model = "e973f5eb23413ec15cedfab05ff57dcd"
+size = [
+    24,
+    24,
+    32,
+]
+detail = 4

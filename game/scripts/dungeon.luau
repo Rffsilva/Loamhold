@@ -110,6 +110,29 @@ M.LANDS = {
             chest = "The last chest",
         },
     },
+    mountains = {
+        name = "The Halls of the Sun", door = "The bridge of the sun", people = "inca", foe = "clubman", soil = "rock", top = "grass", bumps = 9,
+        wall = "inca_stone", floor = "travertine", deep_wall = "roman_ochre", deep_floor = "travertine", shaft = "inca_stone",
+        niche = "i_niche", arch = "i_arch", lamp = "i_sunlamp", ring = "i_sunring", pillar = "i_sunpillar", tomb = "i_tomb", idol = "i_guardian", clutter = { "i_urns", "i_rubble_debris", "i_urns" },
+        dais = "i_dais", brazier = "i_brazier", stair = "i_spiral", tablet = "i_quipu", ferry = "i_condor", coin = "i_corn",
+        ways = {
+            { site = "i_gate", name = "The bridge of the sun", hole = { 14, 27 }, wide = 5, node = { 2, 1 }, big = true, guard = { "inca", 9, 17, 14 } },
+            { site = "i_huaca_open", name = "A holy stone, its lid moved", hole = { 3, 3 }, wide = 0, node = { 0, 3 } },
+            { site = "i_fall_open", name = "Cut stone behind a waterfall", hole = { 5, 5 }, wide = 3, node = { 4, 3 } },
+            { site = "i_mine_open", name = "A mine somebody opened", hole = { 4, 5 }, wide = 3, node = { 1, 4 } },
+        },
+        champion = "The Sapa and his guard", champions = { "sapa", "sunpriest", "slinger", "slinger", "clubman", "clubman", "spearman", "spearman" },
+        words = {
+            enter = "Four cold sun bowls stand round the last chest. Each task down here lights one.",
+            guard = "The Sapa is dust for good.",
+            names = { "Knotted cords: a golden knot for each harvest. Read the most knots first.", "Knotted cords: a golden knot for each harvest. Read the fewest first." },
+            name = "A knotted cord. Right click: read it", stone = "Knotted cord", wrong = "Out of turn. The cords pull tight.",
+            flame = "The sun's fire. Right click: take it along, and be quick", bowl = "A cold sun bowl. It waits for the sun's fire", fire = "Sun's fire", cold = "Cold sun bowl",
+            coin = "An ear of golden maize. Right click: take it", token = "Golden maize", ferry = "The Condor waits, his wings half open. He wants three ears of golden maize", keeper = "The Condor",
+            tokens = "ears of maize for the Condor", paid = "The Condor bows his head.",
+            chest = "The last chest",
+        },
+    },
 }
 
 -- What lives at a way in, by its `life`: { wake(p) once it stands, sleep(p) before it goes } (volcano.luau adds its own).
@@ -580,8 +603,14 @@ local function furnish(D, P, m, list, holes)
             put(list, L.lamp, x, m.y + 2, z, 1, 1, t)
         end
     end
+    -- where its people throw from: a high place in two corners, a step before it
+    local dais = L.dais and h >= 4 and m.role ~= "stair" and m.role ~= "tomb"
+    if dais then
+        put(list, L.dais, m.x + h - 2, m.y, m.z - h, 3, 3, 0)
+        put(list, L.dais, m.x - h, m.y, m.z + h - 2, 3, 3, 2)
+    end
     if h >= 5 and m.role ~= "stair" then
-        for _, c in { { -1, -1 }, { 1, -1 }, { -1, 1 }, { 1, 1 } } do
+        for _, c in if dais then { { -1, -1 }, { 1, 1 } } else { { -1, -1 }, { 1, -1 }, { -1, 1 }, { 1, 1 } } do
             put(list, L.pillar, m.x + c[1] * (h - 2), m.y, m.z + c[2] * (h - 2), 1, 1, 0)
         end
     end
