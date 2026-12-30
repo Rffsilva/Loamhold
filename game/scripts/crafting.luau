@@ -108,12 +108,12 @@ function M.look(p, slots)
     end
     if not before then
         b.new = false
-        return
+        return false
     end
     saves.set_data(p, "cr_found", write(b.found))
     if b.new then
         b.new = false
-        return
+        return true
     end
     local names, told = {}, {}
     for i, r in items.RECIPES do
@@ -131,10 +131,14 @@ function M.look(p, slots)
     end
     if #names > 0 then
         local more = #names - 4
-        host.hint(p, "New in your recipe book: " .. table.concat(names, ", ", 1, math.min(4, #names)) .. (if more > 0 then " and " .. more .. " more" else ""), 7)
-        sound.to(p, "level_up_chime", 0.2)
+        local text = "New in your recipe book: " .. table.concat(names, ", ", 1, math.min(4, #names)) .. (if more > 0 then " and " .. more .. " more" else "")
+        host.later(p, function() -- (never in the place of a message still read)
+            host.hint(p, text, 6)
+            sound.to(p, "level_up_chime", 0.2)
+        end)
         game.track("recipes", p)
     end
+    return true
 end
 
 ---------------------------------------------------------------- making

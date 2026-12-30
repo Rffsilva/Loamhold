@@ -685,6 +685,10 @@ kit.on("damage", function(id, amount, by)
     local to = C.taunted(id)
     if to and to ~= by then
         local e = game.entity(id)
+        if d.told ~= to then
+            d.told = to
+            game.track("drew_foe", to)
+        end
         if e and TURN[e.kind] then
             game.after(0, function()
                 if game.entity(id) and game.entity(to) then

@@ -1,14 +1,14 @@
 format = 1
-model = "00da00fd16f39327a7cfd14ba056ddc6"
+model = "4bbc74fd7221a3183ef74185ae6c2d57"
 size = [
     16,
     16,
     16,
 ]
-solid = 653
+solid = 678
 description = "Loamhold's own loom"
-source = "built from 16 shape(s)"
-created = "2026-12-30T13:33:22Z"
+source = "built from 17 shape(s)"
+created = "2026-12-30T13:46:33Z"
 materials = [
     [
     1991,
@@ -24,7 +24,7 @@ materials = [
 ],
     [
     1997,
-    25,
+    50,
 ],
     [
     1007,

@@ -10,7 +10,7 @@ preview cr_list=[{"slot":{"icon":"i_copper_pick"},"name":"Copper pick","on":fals
 preview cr_mends=[{"slot":{"icon":"i_iron_pick","left":0.3},"name":"Iron pick","text":"3 iron ingot","off":false}]
 
 veil fill=deep/60
-panel at=center w=1560 h=1030 gap=12
+panel at=center w=1600 h=1010 gap=12
   row along=apart w=full across=middle
     row gap=14 across=middle
       heading "{cr_title}"
@@ -23,12 +23,12 @@ panel at=center w=1560 h=1030 gap=12
   rule
   row gap=8 across=middle w=full
     button all "All" on=cr_all .quiet h=54 pad=16,8
-    button page each=cr_pages on=it.on .quiet pad=4 w=54 h=54
+    button page each=cr_pages on=it.on .quiet pad=4 w=54 h=54 say="Only what this makes"
       slot value=it w=44 h=44
   row gap=24 grow=1 w=full across=fill
     col gap=10 grow=1 across=fill
       grid cols=3 gap=8 w=full
-        button recipe each=cr_list on=it.on .quiet pad=8,5 h=58 say="{it.name}"
+        button recipe each=cr_list on=it.on .quiet pad=8,5 h=58 w=344 say="{it.name}"
           row gap=10 w=full across=middle
             slot value=it.slot w=46 h=46
             text "{it.name}" size=20 grow=1 if=!it.off
@@ -36,6 +36,15 @@ panel at=center w=1560 h=1030 gap=12
             text "New" size=18 color=good if=it.new
       space grow=1
       small "{cr_more}" color=faint
+      col gap=8 w=full across=fill if=cr_mend
+        label "Mend what is worn"
+        row gap=8 w=full
+          button mend each=cr_mends off=it.off .quiet pad=8,4 h=56 w=344 say="Mend {it.name}"
+            row gap=10 w=full across=middle
+              slot value=it.slot w=44 h=44
+              text "{it.name}" size=19 grow=1
+              text "{it.text}" size=18 color=accent
+
     card w=480 pad=20
       col gap=12 w=full h=full across=fill if=cr_has
         row gap=16 across=middle w=full
@@ -56,11 +65,4 @@ panel at=center w=1560 h=1030 gap=12
         small "{cr_note}" color=good if=cr_note&!cr_bad
         small "{cr_note}" color=bad if=cr_note&cr_bad
         space grow=1
-        col gap=8 w=full across=fill if=cr_mend
-          label "Mend what is worn"
-          button mend each=cr_mends off=it.off .quiet pad=8,4 h=56 say="Mend {it.name}"
-            row gap=10 w=full across=middle
-              slot value=it.slot w=44 h=44
-              text "{it.name}" size=20 grow=1
-              text "{it.text}" size=19 color=accent
         button grid "Use the 3 x 3 grid" .quiet if=cr_grid

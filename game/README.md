@@ -117,6 +117,46 @@ trees. The choices so far are examples; more will come.
 In a world from before the trees everyone starts over: levels, beaten bosses and suits
 are gone, while buildings, towns and what you carry stay.
 
+## Crafting
+
+**You learn recipes by finding things.** Pick up something new and your recipe book shows what it makes. The
+book is beside your bag (E); a recipe made at a station opens the full book, which says what it takes.
+
+| Station | Made from | What it is for |
+|---|---|---|
+| Kiln | 8 stone | Ore becomes bars; what the lands give becomes carbon or crystal |
+| Workbench | 4 planks | Wooden and stone tools, building blocks, the stations |
+| Forge | 3 copper bars, 5 stone | Metal tools, metal armour, steel, the better maces |
+| Loom | 4 planks, 4 sticks | Cloth, and cloth and leather armour |
+
+Right click a station to open it. The row of pictures at the top shows only what one material makes. What is
+worn out is mended there too, for a little of what it was made of.
+
+**Each land has a material of its own**, on the ground for you to find. It makes something as it is, or is
+refined into one that everything uses:
+
+| Land | Material | As it is | Refined |
+|---|---|---|---|
+| Plains | Flax | Thatch | Cloth (loom) |
+| Forest | Amber | Amber lamp | Carbon (kiln) |
+| Mountains | Obsidian | Bricks that kegs can't break | Crystal (kiln) |
+| Desert | Tar | Tarred planks | Carbon (kiln) |
+| Snow | Ice crystal | Ice bricks | Crystal (kiln) |
+
+Copper lies in the rock under every land and is the first metal. Iron and carbon make steel, for the best things.
+
+**Harder recipes take a crafter.** Making, smelting and mending fill the crafter's tree, and the first of each
+kind is worth 10 more. Steel, crystalweave and bonehide armour take 3 points earned there; starstone things 6.
+Yours or a friend's will do: they can make it for you.
+
+**Armour comes in three kinds.** Anyone can wear any of it, and mix pieces:
+
+| Kind | Full set turns away | And |
+|---|---|---|
+| Cloth: linen, crystalweave | 14%, 24% | Skills are ready 10%, 20% sooner |
+| Leather: leather, bonehide | 30%, 45% | 5%, 10% more critical blows (with a mace) |
+| Metal: iron, starstone | 60%, 80% | Your blows draw foes to you: three times the threat |
+
 ## The map
 
 **M** opens your map. It is empty at first and fills in where you go: about 45 m around you, and up to 100 m from a
@@ -520,8 +560,8 @@ bar shows every skill in the color of its element.
 - In first person you see your own arms and mace do what others see them do, with the effects on the mace.
 - **Critical blows.** The mace glows brighter with each blow that is not critical, and the next
   one is likelier to be. A critical blow uses the glow up. It never takes more than ten.
-- **Better maces** are made at a workbench from the one before: wood, stone, iron, glowshard,
-  starstone, heart. From glowshard on it takes points earned in the crafter's tree, yours or a friend's.
+- **Better maces** are made from the one before: wood and stone at a workbench, then iron, glowshard,
+  starstone and heart at a forge. From glowshard on it takes points earned in the crafter's tree, yours or a friend's.
 - **Stats** are in the fighter's tree: Strength (clicks), Agility (critical blows), Intelligence
   (skills and healing) and Spirit (skills are ready sooner).
 

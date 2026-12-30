@@ -152,6 +152,7 @@ panel at=center w=1370 h=880 gap=14
       button kit_6 "{dev_kit_6}" if=dev_kit_6
       button kit_7 "{dev_kit_7}" if=dev_kit_7
       button kit_8 "{dev_kit_8}" if=dev_kit_8
+      button kit_9 "{dev_kit_9}" if=dev_kit_9
   col gap=12 grow=1 if=dev_page=go
     label "Places"
     grid cols=5 gap=10

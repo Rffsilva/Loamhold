@@ -112,7 +112,8 @@ PREFABS = {
         box("city_beam", [0, 0, 0.2], [0.12, 0.12, 1]), box("city_beam", [0.88, 0, 0.2], [1, 0.12, 1]),
         box("city_beam", [0, 0.12, 0.85], [0.12, 0.5, 1]), box("city_beam", [0.88, 0.12, 0.85], [1, 0.5, 1]),
         box("city_planks", [0, 0.88, 0], [1, 1, 0.25]), box("city_planks", [0, 0.44, 0.8], [1, 0.56, 1]), box("city_planks", [0, 0.12, 0.05], [1, 0.25, 0.2]),
-    ] + [box("city_rope", [x / 16, 0.25, 0.1], [(x + 1) / 16, 0.88, 0.16]) for x in range(3, 13, 2)]
+        box("city_beam", [0.12, 0.25, 0.1], [0.88, 0.88, 0.14]), # (no gaps: a click must not go through)
+    ] + [box("city_rope", [x / 16, 0.25, 0.06], [(x + 1) / 16, 0.88, 0.18]) for x in range(3, 13, 2)]
       + [box("cloth_white", [0.18, 0.25, 0.06], [0.82, 0.56, 0.18]), box("flax_bloom", [0.18, 0.37, 0.05], [0.82, 0.44, 0.19])],
 }
 
