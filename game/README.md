@@ -8,6 +8,7 @@ down for ore, and get home before dark.
 | Key | What it does |
 |---|---|
 | W A S D, Space, Shift | Walk, jump, run |
+| C | Dodge the way you walk, or back when you stand still (B on a controller). In water: swim down |
 | Left click (hold) | With what is in your hand: mine, hit, draw the bow, till |
 | Right click (hold) | The thing chosen on the bar: place, eat, throw, put on armour. Also opens things |
 | Tab (or G) | Your tool and its skills, or building and crafting |
@@ -41,10 +42,11 @@ skills stays equipped and whatever else was in the two tool slots is in your bag
 
 ## Stamina
 
-Running, jumping and dodging (Tumble, Leap Away) tire you. A thin green bar over your food shows how much you have
+Running, jumping and dodging (C, and the skills Tumble and Leap Away) tire you. A thin green bar over your food shows how much you have
 left, and goes away when you are rested.
 
 - You can run for 20 seconds or jump ten times in a row. A dodge takes a fifth of the bar.
+- A dodge is a quick step of 3 to 4 metres, and for that moment nothing hits you. You need ground under your feet.
 - A second after the last effort it comes back: 5 seconds from empty to full when you stand still, 8 when you walk. Hungry
   (less than a fifth of your food), it takes twice as long.
 - The bar turns red when you are out of breath: you walk, and jump just high enough for one block, with a

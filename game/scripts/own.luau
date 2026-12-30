@@ -11,7 +11,7 @@ local REACH = 0.1 -- the arms come this much forward at the shoulders
 local UPRIGHT = 9 -- degrees back while running
 local SHOULDER = { x = -0.2, y = -0.24 } -- from the eyes: metres ahead and up
 local STEEP = 70 -- degrees the arms follow the view up and down
-M.CLIPS = { slash = "own_slash", slash_back = "own_slash_back", slam = "own_slam", cast = "own_cast", call = "own_call", palms = "own_palms", smash = "own_slam" }
+M.CLIPS = { slash = "own_slash", slash_back = "own_slash_back", slam = "own_slam", cast = "own_cast", call = "own_call", palms = "own_palms", smash = "own_slam", dodge = "own_dodge" }
 
 local on = {} -- player -> { rig, pitch, fast }
 
