@@ -284,7 +284,20 @@ panel at=center w=1370 h=880 gap=14
       button an_3 "{dev_an_3}" if=dev_an_3 grow=1
       button an_4 "{dev_an_4}" if=dev_an_4 grow=1
       button an_5 "{dev_an_5}" if=dev_an_5 grow=1
+    row gap=10
       button an_6 "{dev_an_6}" if=dev_an_6 grow=1
+      button an_7 "{dev_an_7}" if=dev_an_7 grow=1
+      button an_8 "{dev_an_8}" if=dev_an_8 grow=1
+      button an_9 "{dev_an_9}" if=dev_an_9 grow=1
+      button an_10 "{dev_an_10}" if=dev_an_10 grow=1
+    row gap=10
+      button an_11 "{dev_an_11}" if=dev_an_11 grow=1
+      button an_12 "{dev_an_12}" if=dev_an_12 grow=1
+      button an_13 "{dev_an_13}" if=dev_an_13 grow=1
+      button an_14 "{dev_an_14}" if=dev_an_14 grow=1
+      button an_15 "{dev_an_15}" if=dev_an_15 grow=1
+      button an_16 "{dev_an_16}" if=dev_an_16 grow=1
+      button an_17 "{dev_an_17}" if=dev_an_17 grow=1
     rule
     row gap=10
       label "Go and wake a boss, with"

@@ -1,0 +1,42 @@
+format = 1
+model = "754495b4b46ea741d029e8cc48fc645f"
+size = [
+    42,
+    32,
+    8,
+]
+solid = 1964
+description = "a sandy camel with one hump"
+source = "written in Clay (assets/clay/camel.clay)"
+created = "2026-12-30T14:00:27Z"
+materials = [
+    [
+    1317,
+    718,
+],
+    [
+    1316,
+    579,
+],
+    [
+    1318,
+    321,
+],
+    [
+    1314,
+    240,
+],
+    [
+    1319,
+    106,
+],
+]
+
+[fine]
+model = "9e0e285600ce515ef28e07ae4922cd84"
+size = [
+    84,
+    63,
+    16,
+]
+detail = 2

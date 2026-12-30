@@ -42165,3 +42165,461 @@ variation = 0.06
 [material.surface]
 relief = 1.0
 round = 1.0
+
+[[material]]
+id = 1301
+name = "horse_3"
+description = "a colour of the model horse"
+color = "#322c27"
+roughness = 0.6191911
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1303
+name = "horse_4"
+description = "a colour of the model horse"
+color = "#68391f"
+roughness = 0.6191911
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1304
+name = "horse_5"
+description = "a colour of the model horse"
+color = "#774323"
+roughness = 0.6191911
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1307
+name = "horse_6"
+description = "a colour of the model horse"
+color = "#baa99e"
+roughness = 0.6191911
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1308
+name = "horse_7"
+description = "a colour of the model horse"
+color = "#ddd5ca"
+roughness = 0.6191911
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1309
+name = "horse_8"
+description = "a colour of the model horse"
+color = "#1b1310"
+roughness = 0.76176804
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+texture = "fur"
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1310
+name = "horse_9"
+description = "a colour of the model horse"
+color = "#2a201b"
+roughness = 0.76176804
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+texture = "fur"
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1311
+name = "camel_0"
+description = "a colour of the model camel"
+color = "#1e1914"
+roughness = 0.26172122
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1313
+name = "camel_1"
+description = "a colour of the model camel"
+color = "#6b4726"
+roughness = 0.26172122
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1314
+name = "camel_2"
+description = "a colour of the model camel"
+color = "#906d4a"
+roughness = 0.7499961
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+texture = "fur"
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1316
+name = "camel_3"
+description = "a colour of the model camel"
+color = "#a07952"
+roughness = 0.7499961
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+texture = "fur"
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1317
+name = "camel_4"
+description = "a colour of the model camel"
+color = "#b0875a"
+roughness = 0.7499961
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+texture = "fur"
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1318
+name = "camel_5"
+description = "a colour of the model camel"
+color = "#be9361"
+roughness = 0.7499961
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+texture = "fur"
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1319
+name = "camel_6"
+description = "a colour of the model camel"
+color = "#cc9e68"
+roughness = 0.7499961
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+texture = "fur"
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1321
+name = "llama_0"
+description = "a colour of the model llama"
+color = "#312a28"
+roughness = 0.50916666
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1322
+name = "llama_1"
+description = "a colour of the model llama"
+color = "#6e4623"
+roughness = 0.50916666
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1323
+name = "llama_2"
+description = "a colour of the model llama"
+color = "#322d28"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+texture = "fur"
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1325
+name = "llama_3"
+description = "a colour of the model llama"
+color = "#bcafa4"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+texture = "fur"
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1326
+name = "llama_4"
+description = "a colour of the model llama"
+color = "#d6cbba"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+texture = "fur"
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1327
+name = "llama_5"
+description = "a colour of the model llama"
+color = "#efe5d1"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+texture = "fur"
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1335
+name = "wildcat_0"
+description = "a colour of the model wildcat"
+color = "#221919"
+roughness = 0.42358384
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1336
+name = "wildcat_1"
+description = "a colour of the model wildcat"
+color = "#b6a85d"
+roughness = 0.42358384
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1338
+name = "wildcat_2"
+description = "a colour of the model wildcat"
+color = "#3a2d24"
+roughness = 0.74146086
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+texture = "fur"
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1339
+name = "wildcat_3"
+description = "a colour of the model wildcat"
+color = "#4e3d32"
+roughness = 0.74146086
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+texture = "fur"
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1340
+name = "wildcat_4"
+description = "a colour of the model wildcat"
+color = "#7d634e"
+roughness = 0.74146086
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+texture = "fur"
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1341
+name = "wildcat_5"
+description = "a colour of the model wildcat"
+color = "#96795d"
+roughness = 0.74146086
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+texture = "fur"
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1342
+name = "wildcat_6"
+description = "a colour of the model wildcat"
+color = "#b4a599"
+roughness = 0.74146086
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+texture = "fur"
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1343
+name = "salamander_0"
+description = "a colour of the model salamander"
+color = "#0a0500"
+roughness = 0.35586837
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1357
+name = "salamander_1"
+description = "a colour of the model salamander"
+color = "#23191e"
+roughness = 0.35586837
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1361
+name = "salamander_2"
+description = "a colour of the model salamander"
+color = "#e15f0f"
+roughness = 0.35586837
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1362
+name = "salamander_3"
+description = "a glowing colour of the model salamander"
+color = "#ff8700"
+roughness = 0.75
+emission = 0.8
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1365
+name = "salamander_4"
+description = "a glowing colour of the model salamander"
+color = "#ffdc3c"
+roughness = 0.75
+emission = 0.8
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1366
+name = "pet_saddle_0"
+description = "a colour of the model pet_saddle"
+color = "#f5b42d"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1367
+name = "pet_packs_0"
+description = "a colour of the model pet_packs"
+color = "#1e8791"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0

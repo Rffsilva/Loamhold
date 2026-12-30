@@ -1,0 +1,8 @@
+// Sits astride a horse, reins in the hands; the seat is where the feet of one standing would be.
+loop
+pose sit: hips up=0 bend=2; legs swing=58 spread=30; knees bend=66; feet point=-10; hand_l at=0.36,1.2,-0.07; hand_r at=0.36,1.2,0.07; spine bend=2
+pose rise: hips up=0.03 bend=5; legs swing=55 spread=30; knees bend=62; feet point=-12; hand_l at=0.36,1.22,-0.07; hand_r at=0.36,1.22,0.07; spine bend=3
+at 0 sit
+at 0.35 rise
+at 0.7 sit
+lag 0.03

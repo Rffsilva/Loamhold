@@ -8583,6 +8583,384 @@ ease = "flow"
 t = 0.1
 name = "hit"
 
+[clips.ride]
+length = 0.7
+looping = true
+
+[[clips.ride.tracks.arm_l]]
+t = 0.0
+rot = [-14.7, -7.9, 22.1]
+ease = "flow"
+
+[[clips.ride.tracks.arm_l]]
+t = 0.1833
+rot = [-14.7, -7.6, 22.5]
+ease = "flow"
+
+[[clips.ride.tracks.arm_l]]
+t = 0.4667
+rot = [-14.9, -8.9, 20.5]
+ease = "flow"
+
+[[clips.ride.tracks.arm_r]]
+t = 0.0
+rot = [14.7, 7.9, 22.1]
+ease = "flow"
+
+[[clips.ride.tracks.arm_r]]
+t = 0.1833
+rot = [14.7, 7.6, 22.5]
+ease = "flow"
+
+[[clips.ride.tracks.arm_r]]
+t = 0.4667
+rot = [14.9, 8.9, 20.5]
+ease = "flow"
+
+[[clips.ride.tracks.belly]]
+t = 0.0
+rot = [0.0, 0.0, -2.0]
+ease = "flow"
+
+[[clips.ride.tracks.elbow_l]]
+t = 0.0
+rot = [0.0, -0.0, 88.1]
+ease = "flow"
+
+[[clips.ride.tracks.elbow_l]]
+t = 0.2
+rot = [-0.0, 0.0, 85.9]
+ease = "flow"
+
+[[clips.ride.tracks.elbow_l]]
+t = 0.5
+rot = [-0.0, 0.0, 92.0]
+ease = "flow"
+
+[[clips.ride.tracks.elbow_r]]
+t = 0.0
+rot = [-0.0, 0.0, 88.1]
+ease = "flow"
+
+[[clips.ride.tracks.elbow_r]]
+t = 0.2
+rot = [0.0, -0.0, 85.9]
+ease = "flow"
+
+[[clips.ride.tracks.elbow_r]]
+t = 0.5
+rot = [0.0, -0.0, 92.0]
+ease = "flow"
+
+[[clips.ride.tracks.foot_l]]
+t = 0.0
+rot = [0.6, 0.3, 14.5]
+ease = "flow"
+
+[[clips.ride.tracks.foot_l]]
+t = 0.1333
+rot = [0.5, 0.2, 15.2]
+ease = "flow"
+
+[[clips.ride.tracks.foot_l]]
+t = 0.35
+rot = [0.5, 0.2, 16.6]
+ease = "flow"
+
+[[clips.ride.tracks.foot_l]]
+t = 0.5833
+rot = [0.5, 0.2, 15.1]
+ease = "flow"
+
+[[clips.ride.tracks.foot_r]]
+t = 0.0
+rot = [-0.6, -0.3, 14.5]
+ease = "flow"
+
+[[clips.ride.tracks.foot_r]]
+t = 0.1333
+rot = [-0.5, -0.2, 15.2]
+ease = "flow"
+
+[[clips.ride.tracks.foot_r]]
+t = 0.35
+rot = [-0.5, -0.2, 16.6]
+ease = "flow"
+
+[[clips.ride.tracks.foot_r]]
+t = 0.5833
+rot = [-0.5, -0.2, 15.1]
+ease = "flow"
+
+[[clips.ride.tracks.hips]]
+t = 0.0
+rot = [0.0, 0.0, -2.0]
+ease = "flow"
+
+[[clips.ride.tracks.hips]]
+t = 0.1167
+rot = [0.0, 0.0, -2.8]
+pos = [0.0, 0.0069, 0.0]
+ease = "flow"
+
+[[clips.ride.tracks.hips]]
+t = 0.35
+rot = [0.0, 0.0, -5.0]
+pos = [0.0, 0.0268, 0.0]
+ease = "flow"
+
+[[clips.ride.tracks.hips]]
+t = 0.5667
+rot = [0.0, 0.0, -3.0]
+pos = [0.0, 0.0087, 0.0]
+ease = "flow"
+
+[[clips.ride.tracks.hips]]
+t = 0.65
+rot = [0.0, 0.0, -2.2]
+pos = [0.0, 0.0015, 0.0]
+ease = "flow"
+
+[[clips.ride.tracks.knee_l]]
+t = 0.0
+rot = [-0.0, 0.0, -68.7]
+ease = "flow"
+
+[[clips.ride.tracks.knee_l]]
+t = 0.1333
+rot = [0.0, 0.0, -67.5]
+ease = "flow"
+
+[[clips.ride.tracks.knee_l]]
+t = 0.35
+rot = [-0.0, -0.0, -65.0]
+ease = "flow"
+
+[[clips.ride.tracks.knee_l]]
+t = 0.5833
+rot = [-0.0, 0.0, -67.8]
+ease = "flow"
+
+[[clips.ride.tracks.knee_r]]
+t = 0.0
+rot = [0.0, -0.0, -68.7]
+ease = "flow"
+
+[[clips.ride.tracks.knee_r]]
+t = 0.1333
+rot = [-0.0, -0.0, -67.5]
+ease = "flow"
+
+[[clips.ride.tracks.knee_r]]
+t = 0.35
+rot = [0.0, 0.0, -65.0]
+ease = "flow"
+
+[[clips.ride.tracks.knee_r]]
+t = 0.5833
+rot = [0.0, -0.0, -67.8]
+ease = "flow"
+
+[[clips.ride.tracks.leg_l]]
+t = 0.0
+rot = [25.3, -12.7, 54.6]
+ease = "flow"
+
+[[clips.ride.tracks.leg_l]]
+t = 0.1333
+rot = [25.4, -12.5, 53.7]
+ease = "flow"
+
+[[clips.ride.tracks.leg_l]]
+t = 0.35
+rot = [25.7, -12.2, 51.8]
+ease = "flow"
+
+[[clips.ride.tracks.leg_l]]
+t = 0.5833
+rot = [25.4, -12.6, 53.9]
+ease = "flow"
+
+[[clips.ride.tracks.leg_r]]
+t = 0.0
+rot = [-25.3, 12.7, 54.6]
+ease = "flow"
+
+[[clips.ride.tracks.leg_r]]
+t = 0.1333
+rot = [-25.4, 12.5, 53.7]
+ease = "flow"
+
+[[clips.ride.tracks.leg_r]]
+t = 0.35
+rot = [-25.7, 12.2, 51.8]
+ease = "flow"
+
+[[clips.ride.tracks.leg_r]]
+t = 0.5833
+rot = [-25.4, 12.6, 53.9]
+ease = "flow"
+
+[clips.ride_idle]
+length = 2.8
+looping = true
+
+[[clips.ride_idle.tracks.arm_l]]
+t = 0.0
+rot = [-14.7, -7.5, 22.7]
+ease = "flow"
+
+[[clips.ride_idle.tracks.arm_r]]
+t = 0.0
+rot = [14.7, 7.5, 22.7]
+ease = "flow"
+
+[[clips.ride_idle.tracks.belly]]
+t = 0.0
+rot = [0.0, 0.0, -2.0]
+ease = "flow"
+
+[[clips.ride_idle.tracks.elbow_l]]
+t = 0.0
+rot = [-0.0, 0.0, 85.7]
+ease = "flow"
+
+[[clips.ride_idle.tracks.elbow_l]]
+t = 0.55
+rot = [-0.0, 0.0, 86.7]
+ease = "flow"
+
+[[clips.ride_idle.tracks.elbow_l]]
+t = 1.55
+rot = [-0.0, -0.0, 91.7]
+ease = "flow"
+
+[[clips.ride_idle.tracks.elbow_r]]
+t = 0.0
+rot = [0.0, -0.0, 85.7]
+ease = "flow"
+
+[[clips.ride_idle.tracks.elbow_r]]
+t = 0.55
+rot = [0.0, -0.0, 86.7]
+ease = "flow"
+
+[[clips.ride_idle.tracks.elbow_r]]
+t = 1.55
+rot = [0.0, 0.0, 91.7]
+ease = "flow"
+
+[[clips.ride_idle.tracks.foot_l]]
+t = 0.0
+rot = [0.6, 0.3, 14.5]
+ease = "flow"
+
+[[clips.ride_idle.tracks.foot_l]]
+t = 1.4
+rot = [0.5, 0.2, 16.4]
+ease = "flow"
+
+[[clips.ride_idle.tracks.foot_r]]
+t = 0.0
+rot = [-0.6, -0.3, 14.5]
+ease = "flow"
+
+[[clips.ride_idle.tracks.foot_r]]
+t = 1.4
+rot = [-0.5, -0.2, 16.4]
+ease = "flow"
+
+[[clips.ride_idle.tracks.hips]]
+t = 0.0
+rot = [0.0, 0.0, -2.0]
+ease = "flow"
+
+[[clips.ride_idle.tracks.hips]]
+t = 1.4
+rot = [0.0, 0.0, -3.0]
+pos = [0.0, 0.0045, 0.0]
+ease = "flow"
+
+[[clips.ride_idle.tracks.knee_l]]
+t = 0.0
+rot = [-0.0, 0.0, -68.7]
+ease = "flow"
+
+[[clips.ride_idle.tracks.knee_l]]
+t = 0.4667
+rot = [0.0, 0.0, -67.7]
+ease = "flow"
+
+[[clips.ride_idle.tracks.knee_l]]
+t = 1.4
+rot = [-0.0, -0.0, -64.8]
+ease = "flow"
+
+[[clips.ride_idle.tracks.knee_l]]
+t = 2.5833
+rot = [-0.0, 0.0, -68.5]
+ease = "flow"
+
+[[clips.ride_idle.tracks.knee_r]]
+t = 0.0
+rot = [0.0, -0.0, -68.7]
+ease = "flow"
+
+[[clips.ride_idle.tracks.knee_r]]
+t = 0.4667
+rot = [-0.0, -0.0, -67.7]
+ease = "flow"
+
+[[clips.ride_idle.tracks.knee_r]]
+t = 1.4
+rot = [0.0, 0.0, -64.8]
+ease = "flow"
+
+[[clips.ride_idle.tracks.knee_r]]
+t = 2.5833
+rot = [0.0, -0.0, -68.5]
+ease = "flow"
+
+[[clips.ride_idle.tracks.leg_l]]
+t = 0.0
+rot = [25.3, -12.7, 54.6]
+ease = "flow"
+
+[[clips.ride_idle.tracks.leg_l]]
+t = 0.5167
+rot = [25.4, -12.5, 53.8]
+ease = "flow"
+
+[[clips.ride_idle.tracks.leg_l]]
+t = 1.4
+rot = [25.7, -12.2, 51.9]
+ease = "flow"
+
+[[clips.ride_idle.tracks.leg_l]]
+t = 2.35
+rot = [25.4, -12.6, 54.0]
+ease = "flow"
+
+[[clips.ride_idle.tracks.leg_r]]
+t = 0.0
+rot = [-25.3, 12.7, 54.6]
+ease = "flow"
+
+[[clips.ride_idle.tracks.leg_r]]
+t = 0.5167
+rot = [-25.4, 12.5, 53.8]
+ease = "flow"
+
+[[clips.ride_idle.tracks.leg_r]]
+t = 1.4
+rot = [-25.7, 12.2, 51.9]
+ease = "flow"
+
+[[clips.ride_idle.tracks.leg_r]]
+t = 2.35
+rot = [-25.4, 12.6, 54.0]
+ease = "flow"
+
 [clips.run]
 length = 0.75
 looping = true

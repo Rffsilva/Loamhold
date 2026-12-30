@@ -11,6 +11,7 @@ down for ore, and get home before dark.
 | Left click (hold) | With what is in your hand: mine, hit, draw the bow, till |
 | Right click (hold) | The thing chosen on the bar: place, eat, throw, put on armour. Also opens things |
 | Tab (or G) | Your tool and its skills, or building and crafting |
+| H | Your animals |
 | 1 to 9, wheel | Choose the thing in your hand |
 | 1 to 5, with your tool out | Its five skills |
 | V, with a mace out | Choose an element for each skill |
@@ -257,8 +258,8 @@ place it there. Each land has one building that stands nowhere else (4 villagers
 - Nobody in a town makes iron or starstone: dig it, and put raw iron, ingots or starstone in a warehouse.
 - Roads: choose the road, press where it starts and pull to where it ends. It is there at once, for 1 stone a metre, and your
   people walk 75% faster on it, so a short way between the warehouse and the workplaces pays off. Pull with Shift to take one away.
-- A stable keeps 4 riders, who see raiders from far and are soon there. Each needs a horse. Wild horses graze outside: right click one
-  with wheat, and it follows you. Lead it to the stable. Two horses or more in a stable have a foal every 4 minutes, up to 12.
+- A stable keeps 4 riders, who see raiders from far and are soon there. Each needs a horse. Wild horses graze on the plains: your first
+  is your own (see Animals), and any other follows you after one wheat. Lead it to the stable. Two horses or more in a stable have a foal every 4 minutes, up to 12.
 - Walls, gates and watchtowers are of wood in the Village age, half of stone in the Town age and of stone in the City age.
   What stands stays as it is: choose a piece to make it better, or press "Better walls everywhere".
   A wall costs 2 wood, or 1 wood and 2 stone, or 4 stone a metre. You may build as many as you like.
@@ -328,6 +329,26 @@ want their goods: fetch them with E at a warehouse, or where they are made, and 
 - When everybody has left the world, the towns go on making goods until the warehouses are full, and
   you are told what came in. This counts as long as the game or the server runs; the time
   after you quit the game on your own computer does not count yet.
+
+## Animals
+
+Every land has an animal of its own that you can win. Find a wild one and right click it with its food three times. You can have
+one of each. **H** shows them all: call one to you, tell it to wait, or send it to rest. Nothing can harm them.
+
+| Animal | Where | Food | What it does |
+|---|---|---|---|
+| Horse | Plains | Wheat | The fastest way to travel, for one rider. Sand slows it |
+| Camel | Desert | Dates or wheat | Carries you and a friend. Slower, but sand never slows it |
+| Llama | Mountains | Wheat | Carries your goods: 27 more places |
+| Wolf | Tundra | Bones | Fights at your side, or stands guard: it goes round your town and fights raiders with the soldiers |
+| Cat | Forest | Raw meat or smoked fish | Senses what is hidden and leads you there. It is shy: walk up slowly |
+| Fire salamander | Volcano | Coal | Lights the dark, spits fire, and throws back whoever hurts you |
+
+- **E** on your horse or camel: ride. Shift is faster, Space jumps, E gets off. A friend presses E on your camel to sit behind you.
+- **E** on the llama opens its packs. **E** on the others: follow me, or stay here.
+- When your cat meows, follow it. It waits for you and sits down where something is: an old ruin nobody has opened, or treasure
+  under a red mark. Dig there.
+- Horses, camels and llamas wait outside caves and houses, and none of them goes near a boss.
 
 ## The void
 
