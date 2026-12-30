@@ -1,0 +1,102 @@
+format = 1
+model = "c19c3225e80939c76dab6abeab3d42e8"
+size = [
+    10,
+    31,
+    12,
+]
+solid = 940
+description = "a militiaman in a quilted red coat and an iron kettle hat"
+source = "written in Clay (assets/clay/town_militia.clay)"
+created = "2026-12-30T08:56:07Z"
+materials = [
+    [
+    345,
+    200,
+],
+    [
+    349,
+    159,
+],
+    [
+    2339,
+    158,
+],
+    [
+    2496,
+    152,
+],
+    [
+    343,
+    62,
+],
+    [
+    3105,
+    48,
+],
+    [
+    3113,
+    27,
+],
+    [
+    338,
+    24,
+],
+    [
+    348,
+    20,
+],
+    [
+    2973,
+    20,
+],
+    [
+    342,
+    14,
+],
+    [
+    274,
+    12,
+],
+    [
+    347,
+    10,
+],
+    [
+    2266,
+    10,
+],
+    [
+    3478,
+    9,
+],
+    [
+    3134,
+    5,
+],
+    [
+    2980,
+    4,
+],
+    [
+    336,
+    3,
+],
+    [
+    2341,
+    2,
+],
+    [
+    341,
+    1,
+],
+]
+
+[fine]
+model = "667c9ceeacbb10a7aba9fab3a0762a3f"
+size = [
+    78,
+    242,
+    92,
+]
+detail = 8

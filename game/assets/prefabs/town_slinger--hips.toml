@@ -1,0 +1,54 @@
+format = 1
+model = "e599b658b373e03a076be21e6db1394b"
+size = [
+    6,
+    7,
+    10,
+]
+solid = 248
+description = "part of the model town_slinger"
+source = "part of assets/clay/town_slinger.clay"
+created = "2026-12-30T08:56:02Z"
+materials = [
+    [
+    315,
+    160,
+],
+    [
+    2243,
+    36,
+],
+    [
+    316,
+    31,
+],
+    [
+    2267,
+    11,
+],
+    [
+    283,
+    4,
+],
+    [
+    314,
+    2,
+],
+    [
+    2244,
+    2,
+],
+    [
+    2353,
+    2,
+],
+]
+
+[fine]
+model = "6312ef0ee42bb071e367a16f6f7716da"
+size = [
+    42,
+    51,
+    75,
+]
+detail = 8

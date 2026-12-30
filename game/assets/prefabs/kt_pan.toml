@@ -1,0 +1,42 @@
+format = 1
+model = "cae4daba8bd1819f321f79f4bc56dfa7"
+size = [
+    144,
+    71,
+    2,
+]
+solid = 10354
+description = "a trough of water"
+source = "written in Clay (assets/clay/kt_pan.clay)"
+created = "2026-12-30T09:11:39Z"
+materials = [
+    [
+    3354,
+    8980,
+],
+    [
+    417,
+    812,
+],
+    [
+    3357,
+    288,
+],
+    [
+    492,
+    268,
+],
+    [
+    3596,
+    6,
+],
+]
+
+[fine]
+model = "8d5b7a4d934ee8d5e7ffaf4d06dfba5d"
+size = [
+    576,
+    282,
+    8,
+]
+detail = 4

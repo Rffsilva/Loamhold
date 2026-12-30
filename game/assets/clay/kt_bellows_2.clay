@@ -1,0 +1,17 @@
+model kt_bellows_2 "bellows, pressed"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color woodd #a87a42
+color woodl #e2ba7e
+color red #c8283a
+color redd #8e1c2a
+color iron #4c535b
+color bark #6a4526
+plate -1.1,0 0.95,0 1.1,0.12 0.95,0.24 -1.1,0.2 plane=side thick=0.03 at=0,0,0.04 color=woodd
+plate -1.1,0.5 0.9,0.3 1,0.42 -1.1,0.72 plane=side thick=0.03 at=0,0,0.04 color=woodd
+tube -1.05,0.68,0.08 0.9,0.42,0.08 r=0.02 color=woodl
+plate -1.02,0.18 0.92,0.2 0.92,0.23 -1.02,0.26 plane=side thick=0.03 at=0,0,0.02 color=red
+plate -1.02,0.26 0.92,0.23 0.92,0.26 -1.02,0.34 plane=side thick=0.03 at=0,0,0.02 color=redd
+plate -1.02,0.34 0.92,0.26 0.92,0.29 -1.02,0.42 plane=side thick=0.03 at=0,0,0.02 color=red
+plate -1.02,0.42 0.92,0.29 0.92,0.32 -1.02,0.5 plane=side thick=0.03 at=0,0,0.02 color=redd
+plate 0.92,0.08 1.75,0.16 1.75,0.3 0.92,0.4 plane=side thick=0.03 at=0,0,0.06 color=iron
+tube -1.05,0.6,0.06 -1.6,0.7,0.06 r=0.07 color=bark

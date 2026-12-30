@@ -1,0 +1,30 @@
+format = 1
+model = "e34b52559d779c5de7e4e1e31d8bf3a3"
+size = [
+    34,
+    16,
+    2,
+]
+solid = 378
+description = "golden bread"
+source = "written in Clay (assets/clay/kt_loaf_2.clay)"
+created = "2026-12-30T09:11:56Z"
+materials = [
+    [
+    615,
+    331,
+],
+    [
+    576,
+    47,
+],
+]
+
+[fine]
+model = "8616cc4e4ed615d899a3798cf1068bb1"
+size = [
+    134,
+    63,
+    5,
+]
+detail = 4

@@ -1,0 +1,34 @@
+format = 1
+model = "2a6146c407faaba722d256af48bff9db"
+size = [
+    88,
+    21,
+    1,
+]
+solid = 1461
+description = "dough"
+source = "written in Clay (assets/clay/kt_dough.clay)"
+created = "2026-12-30T09:10:42Z"
+materials = [
+    [
+    433,
+    1249,
+],
+    [
+    3368,
+    167,
+],
+    [
+    432,
+    45,
+],
+]
+
+[fine]
+model = "788a61347e86cf26c92a24f0a2d3794f"
+size = [
+    352,
+    82,
+    4,
+]
+detail = 4

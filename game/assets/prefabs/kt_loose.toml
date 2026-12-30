@@ -1,0 +1,38 @@
+format = 1
+model = "7c50a5e0ab09ee665e105d0f4d35fe16"
+size = [
+    42,
+    5,
+    2,
+]
+solid = 104
+description = "cut wheat lying loose"
+source = "written in Clay (assets/clay/kt_loose.clay)"
+created = "2026-12-30T09:11:17Z"
+materials = [
+    [
+    488,
+    58,
+],
+    [
+    446,
+    42,
+],
+    [
+    484,
+    3,
+],
+    [
+    483,
+    1,
+],
+]
+
+[fine]
+model = "5b913a73ee99989100c24926f0c4f90c"
+size = [
+    168,
+    19,
+    6,
+]
+detail = 4

@@ -1,0 +1,42 @@
+format = 1
+model = "81e80ed2d4d8810a4fdb93d791a56a3d"
+size = [
+    144,
+    71,
+    2,
+]
+solid = 10355
+description = "leaves"
+source = "written in Clay (assets/clay/kt_bed_leaf.clay)"
+created = "2026-12-30T09:10:38Z"
+materials = [
+    [
+    3354,
+    8980,
+],
+    [
+    417,
+    812,
+],
+    [
+    3357,
+    288,
+],
+    [
+    415,
+    269,
+],
+    [
+    3596,
+    6,
+],
+]
+
+[fine]
+model = "551b775285ded60c95786545ec645cc3"
+size = [
+    576,
+    282,
+    8,
+]
+detail = 4

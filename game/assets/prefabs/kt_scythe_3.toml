@@ -1,0 +1,46 @@
+format = 1
+model = "1a4cf40a17f87ba271b066b31ffe93d6"
+size = [
+    26,
+    54,
+    2,
+]
+solid = 127
+description = "a scythe"
+source = "written in Clay (assets/clay/kt_scythe_3.clay)"
+created = "2026-12-30T09:11:15Z"
+materials = [
+    [
+    423,
+    60,
+],
+    [
+    3483,
+    36,
+],
+    [
+    424,
+    13,
+],
+    [
+    2337,
+    8,
+],
+    [
+    3354,
+    8,
+],
+    [
+    3477,
+    2,
+],
+]
+
+[fine]
+model = "5b777a7cec4d88ef012fbbfe416af4e7"
+size = [
+    103,
+    213,
+    7,
+]
+detail = 4

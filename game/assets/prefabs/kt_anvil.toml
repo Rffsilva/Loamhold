@@ -1,0 +1,46 @@
+format = 1
+model = "ccdac68c7352a97de2c663173acf00ef"
+size = [
+    64,
+    43,
+    2,
+]
+solid = 1499
+description = "an anvil on its block"
+source = "written in Clay (assets/clay/kt_anvil.clay)"
+created = "2026-12-30T09:10:49Z"
+materials = [
+    [
+    3354,
+    638,
+],
+    [
+    422,
+    515,
+],
+    [
+    417,
+    117,
+],
+    [
+    3483,
+    108,
+],
+    [
+    2337,
+    66,
+],
+    [
+    3357,
+    55,
+],
+]
+
+[fine]
+model = "e2e6a64c64f3d703930c15d2765a81e8"
+size = [
+    254,
+    169,
+    8,
+]
+detail = 4

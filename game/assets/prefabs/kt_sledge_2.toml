@@ -1,0 +1,30 @@
+format = 1
+model = "5719ece488524b36372a9cb0b5d523d5"
+size = [
+    32,
+    35,
+    3,
+]
+solid = 263
+description = "a sledgehammer"
+source = "written in Clay (assets/clay/kt_sledge_2.clay)"
+created = "2026-12-30T09:11:29Z"
+materials = [
+    [
+    423,
+    135,
+],
+    [
+    422,
+    128,
+],
+]
+
+[fine]
+model = "b67bff1bf591eafed92feb36619ba6e5"
+size = [
+    127,
+    140,
+    9,
+]
+detail = 4

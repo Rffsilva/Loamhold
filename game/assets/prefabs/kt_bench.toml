@@ -1,0 +1,30 @@
+format = 1
+model = "9581c329525f88fe2c3218cea28e5284"
+size = [
+    128,
+    21,
+    2,
+]
+solid = 692
+description = "a saw bench"
+source = "written in Clay (assets/clay/kt_bench.clay)"
+created = "2026-12-30T09:10:31Z"
+materials = [
+    [
+    423,
+    564,
+],
+    [
+    419,
+    128,
+],
+]
+
+[fine]
+model = "8cdc2235a5c315d43d2fc89d5bb33b6c"
+size = [
+    512,
+    81,
+    7,
+]
+detail = 4

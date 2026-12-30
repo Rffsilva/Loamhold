@@ -2,7 +2,8 @@
 -- world: none
 --
 -- Each workplace has a post with a board; E there opens the job (assets/ui/task.glass). A job is a
--- picture of flat pieces: S.art is only looked at, S.bits are clicked (each has `fn`). A round done
+-- board of pictures (clay models kt_*, made by sources/task-art) and flat pieces: S.art is only looked
+-- at, S.bits are clicked (each has `fn`), tools and what flies about lie over them (S.top). A round done
 -- puts goods in the stores and spurs on whoever works there (town.lend). Places that work with other
 -- goods need a sack of them first, from a warehouse or from where they are made; it goes on the
 -- player's back (S is kept in jobs[p], a sack in sacks[p]).
@@ -12,7 +13,10 @@ local sound = require("sound")
 local kit = require("kit/core")
 local trees = require("trees")
 local town = require("town")
+local ART = require("task_art")
 local M = {}
+local CLEAR = "#00000000"
+local FIT = 0.935 -- the share of its box a picture fills
 
 local host = {} -- main.luau's functions: open(p), close(p), note(p, text, seconds)
 function M.setup(h)
@@ -35,8 +39,8 @@ local NOISE = { farm = "dig_grass", camp = "dig_wood", quarry = "dig_stone", gol
 
 ---------------------------------------------------------------- the board
 
--- What is behind the work: the open sky, or the inside of a place.
-local BACK = { farm = "#A8CFDF", camp = "#7FA88E", quarry = "#B8CBD4", goldmine = "#6B5A48", coalpit = "#3E3A40", mill = "#C9B58E", sawmill = "#A8B890", bakery = "#D8C09A", smithy = "#4A3A38", kitchen = "#D8C8A8", coffee = "#A8C898", tea = "#B8D0D8", dates = "#E8D8A8", smokehouse = "#5C6A78" }
+-- What is behind the work (drawn in task.glass): fields under the sky, trees, a room, a cave, a smithy.
+local SCENE = { farm = "field", camp = "wood", quarry = "field", goldmine = "cave", coalpit = "cave", mill = "room", sawmill = "wood", bakery = "room", smithy = "forge", kitchen = "room", coffee = "field", tea = "field", dates = "field", smokehouse = "forge" }
 
 local function piece(x, y, w, h, c, more)
     local out = { x = x, y = y, w = w, h = h, c = c }
@@ -46,14 +50,144 @@ local function piece(x, y, w, h, c, more)
     return out
 end
 
-local function draw(S)
-    local bits = {}
-    for i, b in S.bits do
-        bits[i] = { x = b.x, y = b.y, w = b.w, h = b.h, c = b.c, t = b.t or "" }
+-- A picture (one of ART) that stands at x, y; a metre of it is k of the board's units.
+local function pic(name, x, y, k, more)
+    local b = ART[name]
+    k = k or 100
+    local out = piece(x + (b[1] + b[3]) / 2 * k, y - (b[2] + b[4]) / 2 * k, (b[3] - b[1]) * k / FIT, (b[4] - b[2]) * k / FIT, CLEAR, more)
+    out.p = "kt_" .. name
+    return out
+end
+
+---------------------------------------------------------------- what moves
+
+-- S.fx: things that move for a moment: fn(ticks since) returns a piece, or nil when it is over.
+-- S.tool: what the player works with; it rests where it struck last. Both lie over the rest.
+local function fx(S, fn)
+    table.insert(S.fx, { fn = fn, at = 0 })
+end
+
+-- Bits that fly off: chips, dust, sparks. o: { colours, how many, how far, how large, up (they rise), long }
+local function burst(S, x, y, o)
+    for _ = 1, o.n or 7 do
+        local a, v = game.random() * math.pi * 2, (o.v or 9) * (0.4 + game.random() * 0.6)
+        local vx, vy = math.cos(a) * v, math.sin(a) * v - (if o.up then v else v * 0.8)
+        local size, c, long = (o.size or 12) * (0.6 + game.random() * 0.8), o[1][game.random(#o[1])], (o.long or 14) + game.random(0, 5)
+        fx(S, function(t)
+            if t > long then
+                return nil
+            end
+            local s = size * (if o.up then 1 + t / long else 1 - t / long * 0.6)
+            return piece(x + vx * t, y + vy * t + (if o.up then 0 else 0.55 * t * t), s, s, c, { o = o.up })
+        end)
     end
+end
+
+-- Tools: their pictures from raised to struck, where the struck one hits (from where it stands), how large.
+local TOOLS = {
+    axe = { "axe_1", "axe_2", "axe_3", hit = { 1.87, -0.38 }, k = 80 },
+    sledge = { "sledge_1", "sledge_2", "sledge_3", hit = { 2.04, -0.53 }, k = 85 },
+    hammer = { "hammer_3", "hammer_2", "hammer_1", hit = { -1.58, 0.04 }, k = 125 },
+    scythe = { "scythe_1", "scythe_2", "scythe_3", hit = { 0.3, -0.1 }, k = 115, sweep = 190 },
+}
+
+local function tool_piece(q, frame, dx, dy)
+    local d = q.def
+    return pic(d[frame], q.x - d.hit[1] * d.k + dx, q.y + d.hit[2] * d.k + dy, d.k)
+end
+
+-- The tool comes down on x, y; `fn` when it hits.
+local function strike(S, name, x, y, fn)
+    local q = { def = TOOLS[name], x = x, y = y, at = 0, fn = fn }
+    S.tool = q
+end
+
+-- The tool at rest, before the first blow.
+local function ready(S, name, x, y)
+    S.tool = { def = TOOLS[name], x = x, y = y, at = 99 }
+end
+
+local function tool_now(q)
+    local d, t = q.def, q.at
+    if d.sweep then
+        if t < 7 then
+            return tool_piece(q, 1 + t // 3, d.sweep * (0.5 - t / 7), 0)
+        end
+        return tool_piece(q, 1, d.sweep * 0.7, -30)
+    elseif t < 2 then
+        return tool_piece(q, 2, 0, -40)
+    elseif t < 7 then
+        return tool_piece(q, 3, 0, 0)
+    end
+    return tool_piece(q, 1, 0, -30)
+end
+
+-- A picture is drawn as a square in the middle of its place, so that needs the longer side.
+local function sent(b)
+    return { x = b.x, y = b.y, w = b.w, h = b.h, c = b.c, o = b.o, t = b.t or "", p = if not b.hide then b.p else nil, s = math.max(b.w, b.h) }
+end
+
+-- Tools and what flies about stay on the board: pictures are pushed back in, the rest is left out.
+local function kept(b)
+    local x, y = 546 - b.w * FIT / 2, 264 - b.h * FIT / 2
+    if b.p then
+        b.x, b.y = math.clamp(b.x, -math.max(x, 0), math.max(x, 0)), math.clamp(b.y, -math.max(y, 0), math.max(y, 0))
+        return true
+    end
+    return math.abs(b.x) < x and math.abs(b.y) < y
+end
+
+local function all(list)
+    local out = {}
+    for i, b in list do
+        out[i] = sent(b)
+    end
+    return out
+end
+
+local function top_of(S)
+    local top = {}
+    if S.tool then
+        local tool = tool_now(S.tool)
+        kept(tool)
+        table.insert(top, tool)
+    end
+    for i = #S.fx, 1, -1 do
+        local out = S.fx[i].fn(S.fx[i].at)
+        if not out then
+            table.remove(S.fx, i)
+        elseif kept(out) then
+            table.insert(top, 1, out)
+        end
+    end
+    return all(top)
+end
+
+game.on("tick", function()
+    for p, S in jobs do
+        local q = S.tool
+        local moving = #S.fx > 0 or (q and q.at < 9)
+        if q and q.at < 9 then
+            q.at += 1
+            if q.at == 3 and q.fn then
+                q.fn()
+                q.fn = nil
+            end
+        end
+        for _, f in S.fx do
+            f.at += 1
+        end
+        if moving then
+            game.ui_set(p, "k_top", top_of(S))
+        end
+    end
+end)
+
+local function draw(S)
     local p = S.p
-    game.ui_set(p, "k_art", S.art)
-    game.ui_set(p, "k_bits", bits)
+    game.ui_set(p, "k_art", all(S.art))
+    game.ui_set(p, "k_bits", all(S.bits))
+    game.ui_set(p, "k_top", top_of(S))
     game.ui_set(p, "k_say", S.say)
     game.ui_set(p, "k_bad", S.bad)
     game.ui_set(p, "k_step", S.at)
@@ -82,7 +216,7 @@ local function bad(S, text)
 end
 
 local function begin(S)
-    S.art, S.bits, S.at, S.of, S.bad, S.tick, S.over = {}, {}, 0, 1, nil, nil, nil
+    S.art, S.bits, S.fx, S.tool, S.at, S.of, S.bad, S.tick, S.over = {}, {}, {}, nil, 0, 1, nil, nil, nil
     START[S.kind](S)
     draw(S)
 end
@@ -153,7 +287,8 @@ end)
 
 ---------------------------------------------------------------- pieces of jobs
 
-local GOLD, GREEN, DIRT, WOOD, BARK, ROCK, DARK, SKIN, LIT = "#E8BC48", "#6FA83E", "#5A3D22", "#C99A5C", "#6A4526", "#8D959B", "#5C646A", "#F2E2BC", "#FFD95E"
+local LIT, CRACK = "#FFD95E", "#24160C"
+local CHIPS, STONE, DUST, SPARKS = { { "#E2BA7E", "#C99A5C", "#6A4526" } }, { { "#B0B7BC", "#8D959B" } }, { { "#FBF6EAB0", "#F2E2BCB0" }, up = true, v = 3, size = 26, n = 6 }, { { "#FFD95E", "#FF8A2C", "#FFFFFF" }, n = 12, v = 13, size = 9 }
 
 local function shuffle(list)
     for i = #list, 2, -1 do
@@ -163,17 +298,16 @@ local function shuffle(list)
     return list
 end
 
--- Many small things in a tray, some of them wanted: { ground, right colours, wrong colours, how many
+-- Many small things in a tray, some of them wanted: { tray, right pictures, wrong pictures, how many
 -- right, how many wrong, size, say, wrong text, stir (they move about after a mistake) }
 local function sorting(S, o)
     S.say = o.say
     S.of = o.right
-    table.insert(S.art, piece(0, 0, 900, 440, o.edge))
-    table.insert(S.art, piece(0, 0, 868, 408, o.ground))
+    table.insert(S.art, pic(o.tray, 0, 220))
     local places = {}
     for x = -4, 4 do
         for y = -2, 2 do
-            table.insert(places, { x * 92, y * 78 })
+            table.insert(places, { x * 88, y * 74 })
         end
     end
     local function lay()
@@ -184,11 +318,15 @@ local function sorting(S, o)
     end
     for i = 1, o.right + o.wrong do
         local ok = i <= o.right
-        local colors = if ok then o.yes else o.no
-        table.insert(S.bits, piece(0, 0, o.w + game.random(-6, 6), o.h + game.random(-6, 6), colors[game.random(#colors)], { fn = function(_, b)
+        local names = if ok then o.yes else o.no
+        table.insert(S.bits, pic(names[game.random(#names)], 0, 0, o.k * (0.9 + game.random() * 0.2), { fn = function(_, b)
             if ok then
                 good(S)
                 table.remove(S.bits, table.find(S.bits, b))
+                local x, y, w, h, p = b.x, b.y, b.w, b.h, b.p -- up and away
+                fx(S, function(t)
+                    return if t < 9 then { x = x, y = y - t * t * 2.4, w = w * (1.3 - t * 0.05), h = h * (1.3 - t * 0.05), p = p } else nil
+                end)
                 if S.at >= S.of then
                     done(S)
                 end
@@ -196,6 +334,7 @@ local function sorting(S, o)
                 bad(S, o.oops)
                 if o.stir then
                     lay()
+                    burst(S, b.x, b.y, { { "#8FC4DC", "#FFFFFF" }, n = 9 })
                 end
             end
         end }))
@@ -203,14 +342,14 @@ local function sorting(S, o)
     lay()
 end
 
--- A wheel turned by its handles, one after the other: calls `fn` after so many of them.
-local function wheel(S, turns, fn, spokes, hub)
+-- A wheel turned by its handles, one after the other: calls `fn` after so many of them. on: after each.
+local function wheel(S, turns, fn, on)
     local at, left = 1, turns
     local function lay()
         S.bits = {}
         for i = 1, 8 do
             local a = (i - 1) * math.pi / 4 - math.pi / 2
-            table.insert(S.bits, piece(math.cos(a) * 190, math.sin(a) * 190, 74, 74, if i == at then LIT else spokes, { fn = function()
+            table.insert(S.bits, pic(if i == at then "knob_on" else "knob", math.cos(a) * 200, math.sin(a) * 200, if i == at then 108 else 90, { fn = function()
                 if i ~= at then
                     bad(S, "Round the wheel: the bright handle is next")
                     return
@@ -222,13 +361,13 @@ local function wheel(S, turns, fn, spokes, hub)
                     S.bits = {}
                     fn()
                 else
+                    if on then
+                        on(left)
+                    end
                     lay()
                 end
             end }))
         end
-        table.insert(S.bits, piece(0, 0, 150, 150, hub, { fn = function()
-            bad(S, "Turn it by the bright handle")
-        end }))
     end
     lay()
 end
@@ -254,61 +393,94 @@ end
 
 function START.farm(S)
     S.say = "Cut the ripe wheat. Leave the green"
-    table.insert(S.art, piece(0, 215, 1000, 70, DIRT))
+    ready(S, "scythe", 330, 200)
     local green = { [game.random(4)] = true, [4 + game.random(5)] = true }
     S.of = 8
     local left = 7
     for i = 1, 9 do
-        local x, h = -440 + (i - 1) * 110, 220 + game.random(0, 70)
-        local color = if green[i] then GREEN else GOLD
-        local ear = piece(x, 180 - h - 25, 52, 84, color)
-        table.insert(S.art, ear)
-        table.insert(S.bits, piece(x, 180 - h / 2, 40, h, color, { fn = function(_, b)
+        local x, k = -440 + (i - 1) * 110, 100 + game.random(0, 18)
+        local b = pic((if green[i] then "green_" else "wheat_") .. (if i % 2 == 0 then "a" else "b"), x, 200, k, { w = 104, fn = function(_, b)
             if green[i] then
                 bad(S, "Not ripe yet: leave the green ones")
                 return
             end
             good(S)
             left -= 1
-            table.remove(S.art, table.find(S.art, ear))
             table.remove(S.bits, table.find(S.bits, b))
-            table.insert(S.art, piece(x, 165, 34, 36, "#B98F34")) -- the stubble
-            table.insert(S.art, piece(-120 + left * 40, 236, 220, 16, GOLD)) -- and what fell
+            table.insert(S.art, pic("stubble", x, 200)) -- it falls, and stubble is left
+            strike(S, "scythe", x, 196)
+            fx(S, function(t)
+                if t < 3 then
+                    return pic("wheat_a", x, 200, k)
+                elseif t < 13 then
+                    return pic("wheat_f" .. math.min(3, (t - 3) // 3 + 1), x - (t - 3) * 3, 200, k)
+                end
+                return nil
+            end)
+            burst(S, x, 170, { { "#F8DC7C", "#E8BC48" }, n = 6, v = 7, size = 9 })
+            table.insert(S.art, pic("loose", -330 + left * 90, 236, 90))
             if left == 0 then
                 S.say = "Bind it into a sheaf"
-                S.bits = { piece(0, 60, 260, 220, GOLD, { t = "Bind", fn = function()
+                S.tool = nil
+                S.bits = { pic("loose", -40, 120, 200, { t = "Bind", fn = function()
                     good(S)
-                    table.insert(S.art, piece(0, 60, 260, 220, GOLD))
-                    table.insert(S.art, piece(0, 70, 280, 34, BARK))
+                    table.insert(S.art, pic("sheaf", 0, 215, 165))
+                    burst(S, 0, 40, { { "#F8DC7C", "#E8BC48" }, n = 14, v = 11 })
                     done(S)
                 end }) }
             end
-        end }))
+        end })
+        table.insert(S.bits, b)
     end
 end
 
 function START.camp(S)
     S.of = 9
     local log = 1
+    ready(S, "axe", -40, -80)
+    local function ground()
+        S.art = { pic("block", 0, 256, 100) }
+        if log > 1 then
+            table.insert(S.art, pic("split", 370, 240, 62 + log * 14))
+        end
+        if log < 3 then
+            table.insert(S.art, pic("log", -430, 240, 60))
+        end
+        if log < 2 then
+            table.insert(S.art, pic("log", -330, 250, 60))
+        end
+    end
     local function lay(hits)
         S.say = "Split the logs: strike where the mark is (" .. log .. " of 3)"
-        local x = game.random(-90, 90)
-        S.art = { piece(0, 200, 420, 90, BARK), piece(0, 160, 400, 24, WOOD), piece(0, 0, 280, 300, BARK), piece(0, -140, 280, 60, WOOD), piece(0, -140, 190, 34, "#B5854A") }
+        local x = game.random(-48, 48)
+        ground()
+        table.insert(S.art, pic("log", 0, 142, 95))
         if hits > 0 then
-            table.insert(S.art, piece(0, -90 + hits * 40, 14, 80 + hits * 80, "#2E1C10"))
+            table.insert(S.art, piece(0, -78, 10 + hits * 4, 30, CRACK))
+            table.insert(S.art, piece(3, -64 + hits * 34, 8 + hits * 5, hits * 68, CRACK))
         end
-        S.bits = { piece(x, -140, 64, 44, LIT, { fn = function()
+        S.bits = { piece(x, -80, 56, 30, LIT, { fn = function()
             good(S)
             if hits < 2 then
+                strike(S, "axe", x, -84, function()
+                    burst(S, x, -84, CHIPS)
+                end)
                 lay(hits + 1)
                 return
             end
-            S.bits, S.art = {}, { piece(0, 200, 420, 90, BARK), piece(-250, 60, 130, 300, BARK), piece(-190, 60, 26, 300, WOOD), piece(250, 60, 130, 300, BARK), piece(190, 60, 26, 300, WOOD) }
+            strike(S, "axe", 0, 60, function()
+                burst(S, 0, 0, { CHIPS[1], n = 16, v = 13 })
+            end)
+            S.bits = {}
+            ground()
+            table.insert(S.art, pic("half_l", -65, 146, 95))
+            table.insert(S.art, pic("half_r", 65, 146, 95))
             log += 1
             if log > 3 then
                 done(S)
             else
-                S.bits = { piece(0, 60, 200, 220, BARK, { t = "Next log", fn = function()
+                S.bits = { pic("log", if log == 2 then -330 else -430, if log == 2 then 250 else 240, 78, { t = "Next log", fn = function()
+                    ready(S, "axe", -40, -80)
                     lay(0)
                 end }) }
             end
@@ -320,22 +492,27 @@ end
 function START.quarry(S)
     S.of = 12
     S.say = "Drive the wedges in, a little each: never the same one twice"
+    ready(S, "sledge", -330, -190)
     local depth, last = { 0, 0, 0, 0 }, 0
     local function lay()
-        S.art = { piece(0, 90, 900, 300, ROCK), piece(0, -52, 900, 20, "#A9B1B7"), piece(0, 230, 900, 20, DARK) }
+        S.art = { pic("slab", 0, 250) }
         S.bits = {}
         for i = 1, 4 do
             local x, d = -330 + (i - 1) * 220, depth[i]
-            if d > 0 then
-                table.insert(S.art, piece(x, -40 + d * 40, 12, d * 80, "#2A2E32"))
+            if d > 0 then -- the crack below it
+                table.insert(S.art, piece(x, -40 + d * 34, 10, d * 76, CRACK))
+                table.insert(S.art, piece(x + 7, -30 + d * 64, 6, d * 40, CRACK))
             end
-            table.insert(S.bits, piece(x, -120 + d * 26, 60, 130 - d * 6, if i == last or d == 3 then DARK else "#C8D0D8", { fn = function()
+            table.insert(S.bits, pic("wedge", x, -44 + d * 24, 100, { fn = function()
                 if d == 3 then
                     bad(S, "That one is in: strike the others")
                 elseif i == last then
                     bad(S, "The stone would break there: strike another one first")
                 else
                     good(S)
+                    strike(S, "sledge", x, -186 + (d + 1) * 24, function()
+                        burst(S, x, -50, STONE)
+                    end)
                     depth[i] += 1
                     last = i
                     local open, one = 0, 0
@@ -346,7 +523,8 @@ function START.quarry(S)
                         end
                     end
                     if open == 0 then
-                        S.art = { piece(-235, 90, 430, 300, ROCK), piece(235, 90, 430, 300, ROCK), piece(-235, -52, 430, 20, "#A9B1B7"), piece(235, -52, 430, 20, "#A9B1B7") }
+                        S.art = { pic("slab_l", -26, 250), pic("slab_r", 26, 250) }
+                        burst(S, 0, 60, { STONE[1], n = 20, v = 14, size = 18 })
                         done(S)
                         return
                     elseif open == 1 and one == last then
@@ -361,63 +539,78 @@ function START.quarry(S)
 end
 
 function START.goldmine(S)
-    sorting(S, { edge = BARK, ground = "#4A6B78", yes = { "#FFD24A", "#F0B830" }, no = { "#8A7A62", "#6A6258", "#A0917A", "#5C5850" }, right = 6, wrong = 24, w = 50, h = 42, stir = true, say = "Wash the gravel: pick out the gold", oops = "Only gravel. The water stirs it all up" })
+    sorting(S, { tray = "pan", yes = { "nug_1", "nug_2" }, no = { "peb_1", "peb_2", "peb_3" }, right = 6, wrong = 24, k = 105, stir = true, say = "Wash the gravel: pick out the gold", oops = "Only gravel. The water stirs it all up" })
 end
 
 function START.coalpit(S)
-    sorting(S, { edge = BARK, ground = "#7A6A58", yes = { "#1C1E24", "#26282F" }, no = { "#8D959B", "#A3A9AE" }, right = 11, wrong = 14, w = 74, h = 60, say = "Fill the cart: only the black coal", oops = "That is stone: it does not burn" })
+    sorting(S, { tray = "cart", yes = { "coal_1", "coal_2" }, no = { "stone_1", "peb_1" }, right = 11, wrong = 14, k = 130, say = "Fill the cart: only the black coal", oops = "That is stone: it does not burn" })
 end
 
 function START.mill(S)
     S.of = 18
     S.say = "Pour the wheat in"
-    S.art = { piece(0, 40, 420, 300, WOOD), piece(0, -120, 300, 40, BARK) }
-    S.bits = { piece(-340, 60, 170, 220, SKIN, { t = "Wheat", fn = function()
+    S.art = { pic("wheel_1", 60, 0, 108), pic("sack_loose", 430, 235, 90) }
+    S.bits = { pic("sack_wheat", -400, 235, 130, { t = "Wheat", fn = function()
         good(S)
         S.say = "Turn the wheel: the bright handle, all the way round, twice"
-        S.art = { piece(0, 0, 420, 24, BARK), piece(0, 0, 24, 420, BARK), piece(-400, 190, 160, 60, BARK) }
+        burst(S, 0, -120, { { "#E8BC48", "#F8DC7C" }, n = 22, v = 8, size = 10 })
+        local function lay(left)
+            S.art = { pic("wheel_" .. left % 2 + 1, 0, 0, 108), pic("sack_wheat", -430, 235, 95), pic(if left > 8 then "sack_loose" else "sack_flour", 430, 235, 95) }
+        end
+        lay(16)
         wheel(S, 16, function()
             S.say = "Tie up the flour"
-            S.art = { piece(0, 80, 260, 260, SKIN), piece(0, -70, 150, 60, "#FFFFFF") }
-            S.bits = { piece(0, -36, 190, 40, BARK, { t = "Tie", fn = function()
+            S.art = { pic("wheel_1", -330, 20, 80) }
+            S.bits = { pic("sack_flour", 60, 225, 190, { t = "Tie", fn = function()
                 good(S)
+                table.insert(S.art, pic("sack_tied", 60, 225, 190))
+                burst(S, 60, -190, DUST)
                 done(S)
             end }) }
-        end, WOOD, ROCK)
+        end, function(left)
+            lay(left)
+            burst(S, 400, 60, DUST)
+        end)
     end }) }
 end
 
 function START.sawmill(S)
     S.of = 16
     S.say = "Lay the log on the bench"
-    S.art = { piece(0, 150, 800, 40, BARK), piece(-300, 210, 40, 90, BARK), piece(300, 210, 40, 90, BARK) }
+    S.art = { pic("bench", 0, 245) }
     local cut = 0
     local function lay()
-        S.art = { piece(0, 150, 800, 40, BARK), piece(0, 60, 700, 140, "#7D5530"), piece(-340, 60, 30, 130, WOOD), piece(0, 60 - 70 + cut * 6, 10, cut * 12 + 4, "#2E1C10"), piece(if cut % 2 == 0 then -30 else 30, -30 + cut * 8, 560, 34, "#C8D0D8") }
+        local y, side_x = cut * 7, if cut % 2 == 0 then -36 else 36
+        S.art = { pic("bench", 0, 245), pic("logs", 0, 120, 90), piece(0, 8 + cut * 3.5, 9, cut * 7 + 12, CRACK), pic("saw", side_x, 12 + y, 112) }
         S.bits = {}
         for side = 0, 1 do
-            table.insert(S.bits, piece(if side == 0 then -390 else 390, -30 + cut * 8, 110, 84, if cut % 2 == side then LIT else WOOD, { t = if side == 0 then "Pull" else "Push", fn = function()
+            local x = side_x + (if side == 0 then -385 else 385)
+            if cut % 2 == side then
+                table.insert(S.art, pic("knob_on", x, -22 + y, 185))
+            end
+            table.insert(S.bits, pic("grip", x, 36 + y, 118, { w = 110, t = if side == 0 then "Pull" else "Push", fn = function()
                 if cut % 2 ~= side then
                     bad(S, "To and fro: the bright handle is next")
                     return
                 end
                 good(S)
                 cut += 1
+                burst(S, 0, 118, { { "#E2BA7E", "#F2E2BC" }, n = 9, v = 6, size = 8 })
                 if cut < 12 then
                     lay()
                     return
                 end
                 S.say = "Stack the planks"
-                S.art, S.bits = { piece(0, 150, 800, 40, BARK) }, {}
-                each(S, { piece(-220, 60, 200, 40, WOOD), piece(0, 60, 200, 40, WOOD), piece(220, 60, 200, 40, WOOD) }, function()
+                S.art, S.bits = { pic("bench", 0, 245) }, {}
+                each(S, { pic("plank", -270, 118, 112), pic("plank", 0, 118, 112), pic("plank", 270, 118, 112) }, function()
                     done(S)
                 end, function()
-                    table.insert(S.art, piece(0, -190 + 46 * (S.of - S.at), 420, 38, WOOD))
+                    table.insert(S.art, pic("plank", 0, 245 - 40 * (2 - (S.of - S.at)), 95))
                 end)
             end }))
         end
     end
-    S.bits = { piece(0, -60, 560, 130, "#7D5530", { t = "Log", fn = function()
+    S.bits = { pic("logs", 0, 20, 90, { t = "Log", fn = function()
         good(S)
         S.say = "Saw it through, to and fro"
         lay()
@@ -427,24 +620,25 @@ end
 function START.bakery(S)
     S.of = 10
     S.say = "Flour and water into the trough"
-    S.art = { piece(0, 120, 700, 160, BARK), piece(0, 105, 660, 110, "#4A3018") }
+    S.art = { pic("trough", 0, 245, 88) }
     local function oven()
         S.say = "Into the oven with it"
-        S.art = { piece(150, 0, 560, 420, "#A8583C"), piece(150, 40, 360, 240, "#2A1A14"), piece(150, 145, 340, 26, "#FF9A3C") }
-        S.bits = { piece(-340, 80, 200, 110, SKIN, { t = "Dough", fn = function()
+        S.art = { pic("oven", 190, 238, 104) }
+        S.bits = { pic("lump", -340, 225, 120, { t = "Dough", fn = function()
             good(S)
             local time = 0
             local function lay()
                 local k = if time < 3 then 1 elseif time < 7.5 then 2 else 3
                 S.say = ({ "It bakes: wait until it is golden", "Golden: take it out", "It burns: take it out" })[k]
-                S.bits = { piece(150, 70, 230, 110, ({ if time < 1.5 then SKIN else "#EBCB8C", "#D98A32", "#3A2416" })[k], { t = if k == 2 then "Take it" else "", fn = function()
+                S.bits = { pic(if time < 1.5 then "lump" else "loaf_" .. k, 190, 168, 118, { t = if k == 2 then "Take it" else "", fn = function()
                     if k == 1 then
                         bad(S, "Still pale: a moment more")
                         return
                     end
                     good(S)
                     S.share = if k == 3 then 0.5 else nil
-                    table.insert(S.art, piece(-340, 80, 230, 110, if k == 3 then "#3A2416" else "#D98A32"))
+                    table.insert(S.art, pic(if k == 3 then "loaf_3" else "loaf_2", -340, 215, 150))
+                    burst(S, -340, 130, { { "#FFFFFF", "#E8E0D0" }, up = true, v = 3, size = 26, n = 6 })
                     done(S)
                     if k == 3 then
                         S.bad = "Burnt: only half of it can be eaten"
@@ -455,15 +649,20 @@ function START.bakery(S)
             lay()
             S.tick = function(_, dt)
                 time += dt
+                if time > 7.5 then
+                    burst(S, 190, 60, { { "#4A4A4E", "#6A6A6E" }, up = true, v = 4, size = 30, n = 2 })
+                end
                 lay()
             end
         end }) }
     end
     local function knead(left)
         S.say = "Knead: press the dough down where it rises"
-        S.art = { piece(0, 120, 700, 160, BARK), piece(0, 60, 560, 170, SKIN) }
-        S.bits = { piece(game.random(-200, 200), -30, 130, 80, "#FFF6DC", { fn = function()
+        S.art = { pic("dough", 0, 170, 108), pic("trough", 0, 245, 88) }
+        local x = game.random(-190, 190)
+        S.bits = { pic("bulge", x, 90, 118, { fn = function()
             good(S)
+            burst(S, x, 40, DUST)
             if left > 1 then
                 knead(left - 1)
             else
@@ -471,8 +670,10 @@ function START.bakery(S)
             end
         end }) }
     end
-    each(S, { piece(-300, -90, 170, 200, SKIN, { t = "Flour" }), piece(300, -90, 150, 200, "#4F86A8", { t = "Water" }) }, function()
+    each(S, { pic("sack_flour", -430, 240, 105, { t = "Flour" }), pic("jug", 430, 240, 115, { t = "Water" }) }, function()
         knead(6)
+    end, function(me)
+        burst(S, if me.x < 0 then -120 else 120, 90, if me.x < 0 then DUST else { { "#8FC4DC", "#4F86A8" }, n = 12 })
     end)
 end
 
@@ -480,39 +681,59 @@ function START.smithy(S)
     S.of = 13
     local heat, struck = 0, 0
     local forge, anvil
-    local function glow()
-        return if heat > 75 then "#FFE27A" elseif heat > 50 then "#FF9A3C" elseif heat > 25 then "#C8442C" else "#5A3A38"
+    local function bar()
+        return "bar_" .. (if heat > 75 then 4 elseif heat > 50 then 3 elseif heat > 25 then 2 else 1)
     end
     function forge()
         S.say = if struck == 0 then "Work the bellows until the iron glows yellow" else "It got cold: work the bellows again"
-        S.art = { piece(180, 90, 520, 280, "#A8583C"), piece(180, -20, 440, 60, "#FF9A3C"), piece(180, -60, 300, 40, glow()) }
-        S.bits = { piece(-320, 60 - (heat % 40), 230, 130 + heat % 40, BARK, { t = "Bellows", fn = function()
+        S.tool = nil
+        S.art = { pic("fire_" .. (heat // 25) % 2 + 1, 230, 26, 90 + heat * 0.6), pic("forge", 230, 250), pic(bar(), 200, 6, 100) }
+        S.bits = { pic("bellows_1", -250, 225, 170, { t = "Bellows", fn = function()
             good(S, if struck == 0 and heat < 80 then 1 else 0)
             heat += 25
+            burst(S, 200, 0, { SPARKS[1], up = true, v = 5, size = 9, n = 10 })
             if heat >= 100 then
                 anvil()
             else
                 forge()
+                S.bits[1].hide = true
+                fx(S, function(t)
+                    if t > 6 then
+                        if S.bits[1] then
+                            S.bits[1].hide = nil
+                        end
+                        return nil
+                    end
+                    return pic("bellows_2", -250, 225, 170)
+                end)
             end
         end }) }
     end
     function anvil()
         S.say = "Hammer the bright spots while it glows"
-        S.art = { piece(0, 170, 260, 160, BARK), piece(0, 60, 620, 80, DARK), piece(0, 0, 460, 46, glow()) }
-        S.bits = { piece(S.spot or 0, -6, 66, 60, "#FFFFFF", { fn = function()
+        S.art = { pic("anvil", 0, 252, 104), pic(bar(), 0, -20, 118) }
+        local x = S.spot or 0
+        if not S.tool then
+            ready(S, "hammer", x, -60)
+        end
+        S.bits = { piece(x, -45, 58, 44, "#FFFFFF", { fn = function()
             good(S)
             struck += 1
-            S.spot = game.random(-190, 190)
+            strike(S, "hammer", x, -62, function()
+                burst(S, x, -60, SPARKS)
+            end)
+            S.spot = game.random(-170, 170)
             if struck < 8 then
                 anvil()
                 return
             end
             S.say = "Into the water with it"
-            S.tick = nil
-            S.art = { piece(0, 120, 520, 200, BARK), piece(0, 60, 480, 60, "#4F86A8") }
-            S.bits = { piece(0, -90, 360, 50, "#FF9A3C", { t = "Quench", fn = function()
+            S.tick, S.tool = nil, nil
+            S.art = { pic("tub", 0, 250, 120) }
+            S.bits = { pic("bar_3", 0, -40, 130, { t = "Quench", fn = function()
                 good(S)
                 S.spot = nil
+                burst(S, 0, 20, { { "#FFFFFF", "#DDE6EA" }, up = true, v = 6, size = 44, n = 16, long = 24 })
                 done(S)
             end }) }
         end }) }
@@ -522,7 +743,7 @@ function START.smithy(S)
                 S.tick = nil
                 forge()
             else
-                S.art[3].c = glow()
+                S.art[2] = pic(bar(), 0, -20, 118)
             end
         end
     end
@@ -531,35 +752,44 @@ end
 
 function START.kitchen(S)
     S.of = 13
-    local JARS = { { "Berries", "#C0364A" }, { "Sugar", "#F4F0E4" }, { "Honey", "#E0A030" }, { "Apples", "#7FA83E" } }
+    local JARS = { { "Berries", "#C8283A" }, { "Sugar", "#FBF6EA" }, { "Honey", "#D98A32" }, { "Apples", "#6FA83E" } }
     local order, at = {}, 1
     for i = 1, 5 do
         order[i] = game.random(#JARS)
     end
     local function lay()
         S.say = "Into the pot, from left to right as it is written"
-        S.art = { piece(0, -60, 340, 200, "#3A3E44"), piece(0, -150, 300, 30, "#C0364A") }
+        S.art = { piece(0, 78, 1000, 16, "#6A4526"), pic("fire_1", 0, 72, 70), pic("pot", 0, 58, 88), piece(0, -216, 470, 78, "#33241AE8") }
         for i, k in order do
-            table.insert(S.art, piece(-160 + (i - 1) * 80, -225, 56, if i == at then 56 else 40, if i < at then "#33241A" else JARS[k][2]))
+            if i == at then
+                table.insert(S.art, piece(-180 + (i - 1) * 90, -216, 76, 70, LIT))
+            end
+            if i >= at then
+                table.insert(S.art, pic("jar_" .. k, -180 + (i - 1) * 90, -192, if i == at then 36 else 28))
+            end
         end
         S.bits = {}
         for k, jar in JARS do
-            table.insert(S.bits, piece(-330 + (k - 1) * 220, 160, 170, 150, jar[2], { t = jar[1], fn = function()
+            table.insert(S.bits, pic("jar_" .. k, -360 + (k - 1) * 240, 246, 94, { t = jar[1], fn = function()
                 if order[at] ~= k then
                     bad(S, "Not that one: look at the row above the pot")
                     return
                 end
                 good(S)
+                burst(S, 0, -110, { { jar[2] }, n = 12, v = 8, size = 14 })
                 at += 1
                 if at <= #order then
                     lay()
                     return
                 end
                 S.say = "Stir it once round"
-                S.art = { piece(0, 0, 460, 460, "#3A3E44"), piece(0, 0, 420, 420, "#8E2438") }
+                S.art = { pic("potface", 0, 0, 108) }
                 wheel(S, 8, function()
+                    burst(S, 0, 0, { { "#EC5A66", "#FFFFFF" }, up = true, v = 4, size = 24, n = 9 })
                     done(S)
-                end, "#C0364A", "#8E2438")
+                end, function()
+                    burst(S, 0, 0, { { "#EC5A66", "#C8283A" }, n = 5, v = 6 })
+                end)
             end }))
         end
     end
@@ -567,40 +797,63 @@ function START.kitchen(S)
 end
 
 function START.coffee(S)
-    sorting(S, { edge = "#3E5A26", ground = "#4F6A30", yes = { "#C8283A", "#B01E30" }, no = { "#7FB04A", "#93C05A" }, right = 10, wrong = 14, w = 48, h = 48, say = "Pick the red cherries, leave the green", oops = "Still green: leave it on the bush" })
+    sorting(S, { tray = "bed_leaf", yes = { "cherry_1" }, no = { "cherry_2" }, right = 10, wrong = 14, k = 88, say = "Pick the red cherries, leave the green", oops = "Still green: leave it on the bush" })
 end
 function START.tea(S)
-    sorting(S, { edge = "#24401C", ground = "#2F5224", yes = { "#C8E87A", "#D4F08A" }, no = { "#4F8A34", "#437A2C" }, right = 10, wrong = 16, w = 60, h = 36, say = "Pick the young, pale leaves", oops = "An old leaf: too bitter" })
+    sorting(S, { tray = "bed_leaf", yes = { "tea_1", "tea_2" }, no = { "tea_3", "tea_4" }, right = 10, wrong = 16, k = 66, say = "Pick the young, pale leaves", oops = "An old leaf: too bitter" })
 end
 function START.dates(S)
-    sorting(S, { edge = BARK, ground = "#C9B07A", yes = { "#5A3018", "#6A3A1C" }, no = { "#E0B040", "#D0A034" }, right = 10, wrong = 14, w = 42, h = 58, say = "Pick the dark, sweet dates", oops = "Yellow: it is not ripe" })
+    sorting(S, { tray = "bed_sand", yes = { "date_1" }, no = { "date_2" }, right = 10, wrong = 14, k = 86, say = "Pick the dark, sweet dates", oops = "Yellow: it is not ripe" })
 end
 
 function START.smokehouse(S)
     S.of = 9
     S.say = "Hang the fish up"
-    S.art = { piece(0, -190, 860, 26, BARK) }
+    S.art = { pic("pole", 0, -185, 105) }
     local n = 0
     local list = {}
     for i = 1, 6 do
-        table.insert(list, piece(-350 + (i - 1) * 140, 170, 110, 50, "#9FC4D8"))
+        table.insert(list, pic("fish", -385 + (i - 1) * 154, 215, 74))
     end
     each(S, list, function()
         S.say = "Light the fire under them"
-        each(S, { piece(-150, 200, 130, 60, BARK, { t = "Wood" }), piece(0, 200, 130, 60, BARK, { t = "Wood" }), piece(150, 200, 130, 60, BARK, { t = "Wood" }) }, function()
-            table.insert(S.art, piece(0, 180, 420, 70, "#FF9A3C"))
+        each(S, { pic("firewood", -150, 240, 125), pic("firewood", 0, 240, 125), pic("firewood", 150, 240, 125) }, function()
+            table.insert(S.art, pic("fire_1", 0, 240, 130))
+            burst(S, 0, 60, { { "#B8BCC4", "#8A8E98" }, up = true, v = 6, size = 48, n = 16, long = 26 })
             done(S)
+        end, function(me)
+            table.insert(S.art, me)
+            burst(S, me.x, 190, SPARKS)
         end)
     end, function()
-        table.insert(S.art, piece(-350 + n * 140, -110, 50, 130, "#9FC4D8"))
+        table.insert(S.art, pic("fish_up", -360 + n * 145, -72, 80))
         n += 1
     end)
 end
 
 ---------------------------------------------------------------- the way in
 
+-- The good a player has in both arms, or nil: seen in their hands (show_hand in main.luau), which do
+-- nothing else until it is put down.
+function M.carried(p)
+    local s = sacks[p]
+    return if s and not s.empty then s.res else nil
+end
+
+-- Both arms bent round the load, for everyone who looks.
+local function arms(p, on)
+    for _, side in { "l", "r" } do
+        local z = if side == "l" then 1 else -1
+        pcall(game.bend, p, "arm_" .. side, if on then { turn = { 0, 0, 38 }, fade = 0.2 } else nil)
+        pcall(game.bend, p, "elbow_" .. side, if on then { turn = { 0, z * 14, 58 }, fade = 0.2 } else nil)
+    end
+end
+
 local function sack_look(p, on)
-    pcall(if on then game.attach else game.detach, p, "torso", if on then "ld_coffee" else nil, if on then { offset = { x = -0.3, y = 0.1, z = 0 } } else nil)
+    if game.entity(p) then
+        arms(p, on)
+        host.hands(p)
+    end
 end
 
 function M.drop(p, back)
@@ -611,10 +864,31 @@ function M.drop(p, back)
             s.t.dirty = true
         end
         sacks[p] = nil
-        sack_look(p, false)
+        if not s.empty then
+            sack_look(p, false)
+        end
         game.ui_set(p, "sack", nil)
     end
 end
+
+-- Hands wanted for something else: the load goes back to the town. True if there was one.
+function M.put_down(p)
+    local s = sacks[p]
+    if not M.carried(p) then
+        return false
+    end
+    host.note(p, "You put the " .. town.good(s.res) .. " down: villagers bring it back", 3)
+    M.drop(p, true)
+    return true
+end
+
+game.every(0.5, function()
+    for p in table.clone(sacks) do
+        if not host.free(p) then
+            M.drop(p, true)
+        end
+    end
+end)
 
 -- What to fetch, and where from.
 function M.ask(p, t, b)
@@ -651,7 +925,7 @@ function M.fetch(p, t, b)
     sack_look(p, true)
     local e = game.entity(p)
     sound.at("pickup", e.pos, 0.4)
-    game.ui_set(p, "sack", "Carry the " .. town.good(s.res) .. " to the " .. string.lower(B[s.kind].name))
+    game.ui_set(p, "sack", "Carry the " .. town.good(s.res) .. " to the " .. string.lower(B[s.kind].name) .. " (X puts it down)")
     return true
 end
 
@@ -684,7 +958,7 @@ function M.use(p, b)
     end
     local S = { p = p, t = t, b = b, kind = b.kind, rounds = 0, total = 0, sack = needs and true or nil }
     jobs[p] = S
-    game.ui_set(p, "k_back", BACK[b.kind])
+    game.ui_set(p, "k_scene", SCENE[b.kind])
     game.ui_set(p, "k_title", B[b.kind].name)
     game.ui_set(p, "k_made", nil)
     begin(S)

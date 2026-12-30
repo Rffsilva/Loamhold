@@ -52,7 +52,7 @@ game.on("tick", function()
     end
     -- a long backlog (a save being built again) shows players a progress bar
     local left = #queue - head + 1
-    if left > 40 or (busy and left > 0) then
+    if left > 220 or (busy and left > 0) then
         busy = math.max(busy or 0, left)
         game.busy("Building the world", 1 - left / busy)
     elseif busy then

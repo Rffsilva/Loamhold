@@ -1,0 +1,14 @@
+model kt_trough "a kneading trough"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color woodd #a87a42
+color woodl #e2ba7e
+color bark #6a4526
+color ring #b5854a
+plate -3.3,0 3.3,0 3.6,1.5 -3.6,1.5 plane=side thick=0.03 at=0,0,0 color=woodd
+plate -3.7,1.36 3.7,1.36 3.7,1.56 -3.7,1.56 plane=side thick=0.03 at=0,0,0.04 color=woodl
+plate -3.3,0 3.3,0 3.3,0.1 -3.3,0.1 plane=side thick=0.03 at=0,0,0.02 color=bark
+tube -3.3,0.4,0.02 3.3,0.42,0.02 r=0.014 color=ring
+tube -3.3,0.75,0.02 3.3,0.77,0.02 r=0.014 color=ring
+tube -3.3,1.1,0.02 3.3,1.12,0.02 r=0.014 color=ring
+plate -2.72,0 -2.48,0 -2.48,1.4 -2.72,1.4 plane=side thick=0.03 at=0,0,0.02 color=bark
+plate 2.48,0 2.72,0 2.72,1.4 2.48,1.4 plane=side thick=0.03 at=0,0,0.02 color=bark

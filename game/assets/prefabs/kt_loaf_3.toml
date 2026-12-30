@@ -1,0 +1,30 @@
+format = 1
+model = "95209a11028a323a34db7cc061d876a7"
+size = [
+    34,
+    16,
+    2,
+]
+solid = 378
+description = "burnt bread"
+source = "written in Clay (assets/clay/kt_loaf_3.clay)"
+created = "2026-12-30T09:11:57Z"
+materials = [
+    [
+    2447,
+    331,
+],
+    [
+    425,
+    47,
+],
+]
+
+[fine]
+model = "a941bd3196bb624d1b3bbcd5db1dd0f2"
+size = [
+    134,
+    63,
+    5,
+]
+detail = 4

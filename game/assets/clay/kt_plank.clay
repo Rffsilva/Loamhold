@@ -1,0 +1,13 @@
+model kt_plank "a sawn plank"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color wood #c99a5c
+color woodl #e2ba7e
+color woodd #a87a42
+color ring #b5854a
+plate -1.1,0 1.1,0 1.1,0.42 -1.1,0.42 plane=side thick=0.03 at=0,0,0 color=wood
+plate -1.1,0.34 1.1,0.34 1.1,0.42 -1.1,0.42 plane=side thick=0.03 at=0,0,0.02 color=woodl
+plate -1.1,0 1.1,0 1.1,0.06 -1.1,0.06 plane=side thick=0.03 at=0,0,0.02 color=woodd
+tube -1,0.14,0.02 0.2,0.16,0.02 r=0.012 color=ring
+tube -0.4,0.24,0.02 0.9,0.26,0.02 r=0.012 color=ring
+tube 0.1,0.12,0.02 1,0.14,0.02 r=0.012 color=ring
+plate -0.4,0.2 -0.405,0.219 -0.419,0.235 -0.441,0.249 -0.469,0.257 -0.5,0.26 -0.531,0.257 -0.559,0.249 -0.581,0.235 -0.595,0.219 -0.6,0.2 -0.595,0.181 -0.581,0.165 -0.559,0.151 -0.531,0.143 -0.5,0.14 -0.469,0.143 -0.441,0.151 -0.419,0.165 -0.405,0.181 plane=side thick=0.03 at=0,0,0.04 color=ring

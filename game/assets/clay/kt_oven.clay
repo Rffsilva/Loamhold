@@ -1,0 +1,121 @@
+model kt_oven "a brick oven"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color brickd #7f3e2a
+color brickl #c67050
+color brick #a8583c
+color rockd #6a7278
+color black #14161a
+color fired #d8401c
+color firel #ffd95e
+color fire #ff8a2c
+plate -2.8,0 2.8,0 2.8,4.2 -2.8,4.2 plane=side thick=0.03 at=0,0,0 color=brickd
+plate -2.76,0.04 -1.98,0.04 -1.98,0.33 -2.76,0.33 plane=side thick=0.03 at=0,0,0.02 color=brickl
+plate -1.92,0.04 -1.14,0.04 -1.14,0.33 -1.92,0.33 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate -1.08,0.04 -0.3,0.04 -0.3,0.33 -1.08,0.33 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate -0.24,0.04 0.54,0.04 0.54,0.33 -0.24,0.33 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate 0.6,0.04 1.38,0.04 1.38,0.33 0.6,0.33 plane=side thick=0.03 at=0,0,0.02 color=brickl
+plate 1.44,0.04 2.22,0.04 2.22,0.33 1.44,0.33 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate 2.28,0.04 2.76,0.04 2.76,0.33 2.28,0.33 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate -2.76,0.39 -2.4,0.39 -2.4,0.68 -2.76,0.68 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate -2.34,0.39 -1.56,0.39 -1.56,0.68 -2.34,0.68 plane=side thick=0.03 at=0,0,0.02 color=brickl
+plate -1.5,0.39 -0.72,0.39 -0.72,0.68 -1.5,0.68 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate -0.66,0.39 0.12,0.39 0.12,0.68 -0.66,0.68 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate 0.18,0.39 0.96,0.39 0.96,0.68 0.18,0.68 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate 1.02,0.39 1.8,0.39 1.8,0.68 1.02,0.68 plane=side thick=0.03 at=0,0,0.02 color=brickl
+plate 1.86,0.39 2.64,0.39 2.64,0.68 1.86,0.68 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate -2.76,0.74 -1.98,0.74 -1.98,1.03 -2.76,1.03 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate -1.92,0.74 -1.14,0.74 -1.14,1.03 -1.92,1.03 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate -1.08,0.74 -0.3,0.74 -0.3,1.03 -1.08,1.03 plane=side thick=0.03 at=0,0,0.02 color=brickl
+plate -0.24,0.74 0.54,0.74 0.54,1.03 -0.24,1.03 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate 0.6,0.74 1.38,0.74 1.38,1.03 0.6,1.03 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate 1.44,0.74 2.22,0.74 2.22,1.03 1.44,1.03 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate 2.28,0.74 2.76,0.74 2.76,1.03 2.28,1.03 plane=side thick=0.03 at=0,0,0.02 color=brickl
+plate -2.76,1.09 -2.4,1.09 -2.4,1.38 -2.76,1.38 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate -2.34,1.09 -1.56,1.09 -1.56,1.38 -2.34,1.38 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate -1.5,1.09 -0.72,1.09 -0.72,1.38 -1.5,1.38 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate -0.66,1.09 0.12,1.09 0.12,1.38 -0.66,1.38 plane=side thick=0.03 at=0,0,0.02 color=brickl
+plate 0.18,1.09 0.96,1.09 0.96,1.38 0.18,1.38 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate 1.02,1.09 1.8,1.09 1.8,1.38 1.02,1.38 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate 1.86,1.09 2.64,1.09 2.64,1.38 1.86,1.38 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate -2.76,1.44 -1.98,1.44 -1.98,1.73 -2.76,1.73 plane=side thick=0.03 at=0,0,0.02 color=brickl
+plate -1.92,1.44 -1.14,1.44 -1.14,1.73 -1.92,1.73 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate -1.08,1.44 -0.3,1.44 -0.3,1.73 -1.08,1.73 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate -0.24,1.44 0.54,1.44 0.54,1.73 -0.24,1.73 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate 0.6,1.44 1.38,1.44 1.38,1.73 0.6,1.73 plane=side thick=0.03 at=0,0,0.02 color=brickl
+plate 1.44,1.44 2.22,1.44 2.22,1.73 1.44,1.73 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate 2.28,1.44 2.76,1.44 2.76,1.73 2.28,1.73 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate -2.76,1.79 -2.4,1.79 -2.4,2.08 -2.76,2.08 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate -2.34,1.79 -1.56,1.79 -1.56,2.08 -2.34,2.08 plane=side thick=0.03 at=0,0,0.02 color=brickl
+plate -1.5,1.79 -0.72,1.79 -0.72,2.08 -1.5,2.08 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate -0.66,1.79 0.12,1.79 0.12,2.08 -0.66,2.08 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate 0.18,1.79 0.96,1.79 0.96,2.08 0.18,2.08 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate 1.02,1.79 1.8,1.79 1.8,2.08 1.02,2.08 plane=side thick=0.03 at=0,0,0.02 color=brickl
+plate 1.86,1.79 2.64,1.79 2.64,2.08 1.86,2.08 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate -2.76,2.14 -1.98,2.14 -1.98,2.43 -2.76,2.43 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate -1.92,2.14 -1.14,2.14 -1.14,2.43 -1.92,2.43 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate -1.08,2.14 -0.3,2.14 -0.3,2.43 -1.08,2.43 plane=side thick=0.03 at=0,0,0.02 color=brickl
+plate -0.24,2.14 0.54,2.14 0.54,2.43 -0.24,2.43 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate 0.6,2.14 1.38,2.14 1.38,2.43 0.6,2.43 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate 1.44,2.14 2.22,2.14 2.22,2.43 1.44,2.43 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate 2.28,2.14 2.76,2.14 2.76,2.43 2.28,2.43 plane=side thick=0.03 at=0,0,0.02 color=brickl
+plate -2.76,2.49 -2.4,2.49 -2.4,2.78 -2.76,2.78 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate -2.34,2.49 -1.56,2.49 -1.56,2.78 -2.34,2.78 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate -1.5,2.49 -0.72,2.49 -0.72,2.78 -1.5,2.78 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate -0.66,2.49 0.12,2.49 0.12,2.78 -0.66,2.78 plane=side thick=0.03 at=0,0,0.02 color=brickl
+plate 0.18,2.49 0.96,2.49 0.96,2.78 0.18,2.78 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate 1.02,2.49 1.8,2.49 1.8,2.78 1.02,2.78 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate 1.86,2.49 2.64,2.49 2.64,2.78 1.86,2.78 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate -2.76,2.84 -1.98,2.84 -1.98,3.13 -2.76,3.13 plane=side thick=0.03 at=0,0,0.02 color=brickl
+plate -1.92,2.84 -1.14,2.84 -1.14,3.13 -1.92,3.13 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate -1.08,2.84 -0.3,2.84 -0.3,3.13 -1.08,3.13 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate -0.24,2.84 0.54,2.84 0.54,3.13 -0.24,3.13 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate 0.6,2.84 1.38,2.84 1.38,3.13 0.6,3.13 plane=side thick=0.03 at=0,0,0.02 color=brickl
+plate 1.44,2.84 2.22,2.84 2.22,3.13 1.44,3.13 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate 2.28,2.84 2.76,2.84 2.76,3.13 2.28,3.13 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate -2.76,3.19 -2.4,3.19 -2.4,3.48 -2.76,3.48 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate -2.34,3.19 -1.56,3.19 -1.56,3.48 -2.34,3.48 plane=side thick=0.03 at=0,0,0.02 color=brickl
+plate -1.5,3.19 -0.72,3.19 -0.72,3.48 -1.5,3.48 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate -0.66,3.19 0.12,3.19 0.12,3.48 -0.66,3.48 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate 0.18,3.19 0.96,3.19 0.96,3.48 0.18,3.48 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate 1.02,3.19 1.8,3.19 1.8,3.48 1.02,3.48 plane=side thick=0.03 at=0,0,0.02 color=brickl
+plate 1.86,3.19 2.64,3.19 2.64,3.48 1.86,3.48 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate -2.76,3.54 -1.98,3.54 -1.98,3.83 -2.76,3.83 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate -1.92,3.54 -1.14,3.54 -1.14,3.83 -1.92,3.83 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate -1.08,3.54 -0.3,3.54 -0.3,3.83 -1.08,3.83 plane=side thick=0.03 at=0,0,0.02 color=brickl
+plate -0.24,3.54 0.54,3.54 0.54,3.83 -0.24,3.83 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate 0.6,3.54 1.38,3.54 1.38,3.83 0.6,3.83 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate 1.44,3.54 2.22,3.54 2.22,3.83 1.44,3.83 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate 2.28,3.54 2.76,3.54 2.76,3.83 2.28,3.83 plane=side thick=0.03 at=0,0,0.02 color=brickl
+plate -2.76,3.89 -2.4,3.89 -2.4,4.18 -2.76,4.18 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate -2.34,3.89 -1.56,3.89 -1.56,4.18 -2.34,4.18 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate -1.5,3.89 -0.72,3.89 -0.72,4.18 -1.5,4.18 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate -0.66,3.89 0.12,3.89 0.12,4.18 -0.66,4.18 plane=side thick=0.03 at=0,0,0.02 color=brickl
+plate 0.18,3.89 0.96,3.89 0.96,4.18 0.18,4.18 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate 1.02,3.89 1.8,3.89 1.8,4.18 1.02,4.18 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate 1.86,3.89 2.64,3.89 2.64,4.18 1.86,4.18 plane=side thick=0.03 at=0,0,0.02 color=brick
+plate -2.088,0.575 2.088,0.575 2.088,2.06 1.986,2.451 1.689,2.804 1.227,3.083 0.645,3.263 0,3.325 -0.645,3.263 -1.227,3.083 -1.689,2.804 -1.986,2.451 -2.088,2.06 plane=side thick=0.03 at=0,0,0.04 color=rockd
+plate -1.8,0.55 1.8,0.55 1.8,1.9 1.712,2.255 1.456,2.576 1.058,2.83 0.556,2.994 0,3.05 -0.556,2.994 -1.058,2.83 -1.456,2.576 -1.712,2.255 -1.8,1.9 plane=side thick=0.03 at=0,0,0.06 color=black
+plate -1.8,0.55 1.8,0.55 1.8,0.72 -1.8,0.72 plane=side thick=0.03 at=0,0,0.08 color=fired
+plate -1.8,0.68 -1.4,0.68 -1.57,1 plane=side thick=0.03 at=0,0,0.1 color=fired
+plate -1.7,0.68 -1.5,0.68 -1.58,0.85 plane=side thick=0.03 at=0,0,0.12 color=firel
+plate -1.48,0.68 -1.08,0.68 -1.25,1.22 plane=side thick=0.03 at=0,0,0.1 color=fire
+plate -1.38,0.68 -1.18,0.68 -1.26,0.95 plane=side thick=0.03 at=0,0,0.12 color=firel
+plate -1.16,0.68 -0.76,0.68 -0.93,1.44 plane=side thick=0.03 at=0,0,0.1 color=fired
+plate -1.06,0.68 -0.86,0.68 -0.94,1.05 plane=side thick=0.03 at=0,0,0.12 color=firel
+plate -0.84,0.68 -0.44,0.68 -0.61,1 plane=side thick=0.03 at=0,0,0.1 color=fire
+plate -0.74,0.68 -0.54,0.68 -0.62,0.85 plane=side thick=0.03 at=0,0,0.12 color=firel
+plate -0.52,0.68 -0.12,0.68 -0.29,1.22 plane=side thick=0.03 at=0,0,0.1 color=fired
+plate -0.42,0.68 -0.22,0.68 -0.3,0.95 plane=side thick=0.03 at=0,0,0.12 color=firel
+plate -0.2,0.68 0.2,0.68 0.03,1.44 plane=side thick=0.03 at=0,0,0.1 color=fire
+plate -0.1,0.68 0.1,0.68 0.02,1.05 plane=side thick=0.03 at=0,0,0.12 color=firel
+plate 0.12,0.68 0.52,0.68 0.35,1 plane=side thick=0.03 at=0,0,0.1 color=fired
+plate 0.22,0.68 0.42,0.68 0.34,0.85 plane=side thick=0.03 at=0,0,0.12 color=firel
+plate 0.44,0.68 0.84,0.68 0.67,1.22 plane=side thick=0.03 at=0,0,0.1 color=fire
+plate 0.54,0.68 0.74,0.68 0.66,0.95 plane=side thick=0.03 at=0,0,0.12 color=firel
+plate 0.76,0.68 1.16,0.68 0.99,1.44 plane=side thick=0.03 at=0,0,0.1 color=fired
+plate 0.86,0.68 1.06,0.68 0.98,1.05 plane=side thick=0.03 at=0,0,0.12 color=firel
+plate 1.08,0.68 1.48,0.68 1.31,1 plane=side thick=0.03 at=0,0,0.1 color=fire
+plate 1.18,0.68 1.38,0.68 1.3,0.85 plane=side thick=0.03 at=0,0,0.12 color=firel
+plate 1.4,0.68 1.8,0.68 1.63,1.22 plane=side thick=0.03 at=0,0,0.1 color=fired
+plate 1.5,0.68 1.7,0.68 1.62,0.95 plane=side thick=0.03 at=0,0,0.12 color=firel
+plate -3,4.05 3,4.05 3,4.3 -3,4.3 plane=side thick=0.03 at=0,0,0.08 color=rockd

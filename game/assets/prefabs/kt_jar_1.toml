@@ -1,0 +1,42 @@
+format = 1
+model = "55704594b65fa7c1db1045eefec0055e"
+size = [
+    25,
+    26,
+    2,
+]
+solid = 583
+description = "berries"
+source = "written in Clay (assets/clay/kt_jar_1.clay)"
+created = "2026-12-30T09:12:02Z"
+materials = [
+    [
+    443,
+    341,
+],
+    [
+    516,
+    179,
+],
+    [
+    423,
+    38,
+],
+    [
+    419,
+    19,
+],
+    [
+    3369,
+    6,
+],
+]
+
+[fine]
+model = "440d05502798d6c17ecec3444740cc28"
+size = [
+    100,
+    102,
+    7,
+]
+detail = 4

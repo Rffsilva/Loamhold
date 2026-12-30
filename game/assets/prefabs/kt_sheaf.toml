@@ -1,0 +1,42 @@
+format = 1
+model = "5ea1beee2e4b9ed9bf9e6fa0071a25c6"
+size = [
+    36,
+    39,
+    3,
+]
+solid = 534
+description = "a sheaf of wheat, bound"
+source = "written in Clay (assets/clay/kt_sheaf.clay)"
+created = "2026-12-30T09:11:16Z"
+materials = [
+    [
+    446,
+    265,
+],
+    [
+    488,
+    131,
+],
+    [
+    483,
+    88,
+],
+    [
+    3354,
+    28,
+],
+    [
+    484,
+    22,
+],
+]
+
+[fine]
+model = "006d930a594ee0afcd3612cf76e07699"
+size = [
+    142,
+    156,
+    9,
+]
+detail = 4

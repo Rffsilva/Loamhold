@@ -1,21 +1,87 @@
-glass task "Lending a hand at a workplace: a small job of flat pieces to click."
+glass task "Lending a hand at a workplace: a small job of pictures to click."
 look loam
 menu
-preview k_back="#A8CFDF" k_title="Farm" k_say="Cut the ripe wheat. Leave the green" k_bad="Not ripe yet: leave the green ones" k_step=3 k_steps=8 k_made="+16 wheat"
-preview k_art=[{"x":0,"y":215,"w":1000,"h":70,"c":"#5A3D22"}]
-preview k_bits=[{"x":-100,"y":50,"w":40,"h":240,"c":"#E8BC48","t":""},{"x":100,"y":50,"w":200,"h":240,"c":"#6FA83E","t":"Bind"}]
+style button.pic fill=clear line=none shadow=none pad=0 corner=round,12
+style button.pic:focus fill=#FFF4C8/22 line=2,#FFF4C8/60
+preview k_scene="field" k_title="Farm" k_say="Cut the ripe wheat. Leave the green" k_bad="Not ripe yet: leave the green ones" k_step=3 k_steps=8 k_made="+16 wheat"
+preview k_art=[{"x":0,"y":100,"w":100,"s":240,"h":70,"c":"#5A3D22"}]
+preview k_bits=[{"x":-100,"y":50,"w":40,"s":240,"h":240,"c":"#E8BC48","t":""},{"x":100,"y":50,"w":200,"s":240,"h":240,"c":"#00000000","p":"kt_sheaf","t":"Bind"}]
+preview k_top=[{"x":100,"y":50,"w":200,"s":240,"h":240,"p":"kt_axe_1"}]
 
 veil fill=deep/45
-panel at=center w=1120 gap=14
+panel at=center w=1160 gap=14
   row along=apart w=full across=middle
     row gap=24 across=middle
       heading "{k_title}"
       text "{k_made}" size=26 color=good if=k_made
     button close "Leave" icon=arrow-left .quiet first key="Esc" w=290
   text "{k_say}" size=28
-  stack w=full h=520 fill={k_back} corner=round,6 line=2,edge/60
-    shape each=k_art at=center x={it.x} y={it.y} w={it.w} h={it.h} fill={it.c} corner=round,4
-    button bit "{it.t}" each=k_bits at=center x={it.x} y={it.y} w={it.w} h={it.h} fill={it.c} corner=round,4 line=2,black/40 pad=0 size=24 color=#201408
+  stack w=1100 h=540 corner=round,6 line=2,edge/60 fill=#8FC4DC
+    // where the work is
+    stack w=full h=full if=k_scene=field
+      shape at=center x=0 y=-70 w=1096 h=400 fill=#6FB4DC>#DCEFF2
+      shape at=center x=400 y=-190 w=84 h=84 fill=#FFF0B0 corner=pill
+      picture "kt_cloud" at=center x=-330 y=-190 w=200 h=90
+      picture "kt_cloud" at=center x=90 y=-215 w=130 h=60
+      shape at=center x=-275 y=120 w=544 h=200 fill=#8DB868 corner=ellipse
+      shape at=center x=235 y=125 w=620 h=230 fill=#7CA957 corner=ellipse
+      shape at=center x=0 y=160 w=1096 h=60 fill=#7CA957
+      shape at=center x=0 y=225 w=1096 h=86 fill=#6B4A2C>#4A3018
+    stack w=full h=full if=k_scene=wood
+      shape at=center x=0 y=-70 w=1096 h=400 fill=#9CCBD0>#D8E8D0
+      picture "kt_tree" at=center x=-470 y=0 w=220 h=330
+      picture "kt_tree" at=center x=-300 y=30 w=180 h=270
+      picture "kt_tree" at=center x=-110 y=45 w=160 h=240
+      picture "kt_tree" at=center x=120 y=35 w=170 h=255
+      picture "kt_tree" at=center x=300 y=20 w=200 h=300
+      picture "kt_tree" at=center x=470 y=0 w=220 h=330
+      shape at=center x=0 y=210 w=1096 h=116 fill=#6E9A48>#4C7030
+    stack w=full h=full if=k_scene=room
+      shape at=center x=0 y=-40 w=1096 h=456 fill=#D9BE90>#B8935E
+      shape at=center x=-480 y=-40 w=4 h=456 fill=#8A6236/60
+      shape at=center x=-360 y=-40 w=4 h=456 fill=#8A6236/60
+      shape at=center x=-240 y=-40 w=4 h=456 fill=#8A6236/60
+      shape at=center x=-120 y=-40 w=4 h=456 fill=#8A6236/60
+      shape at=center x=0 y=-40 w=4 h=456 fill=#8A6236/60
+      shape at=center x=120 y=-40 w=4 h=456 fill=#8A6236/60
+      shape at=center x=240 y=-40 w=4 h=456 fill=#8A6236/60
+      shape at=center x=360 y=-40 w=4 h=456 fill=#8A6236/60
+      shape at=center x=480 y=-40 w=4 h=456 fill=#8A6236/60
+      shape at=center x=0 y=-248 w=1096 h=40 fill=#6A4526
+      shape at=center x=-400 y=-120 w=150 h=150 fill=#A8D8EC>#E4F2EC line=10,#6A4526
+      shape at=center x=-400 y=-120 w=8 h=150 fill=#6A4526
+      shape at=center x=0 y=222 w=1096 h=92 fill=#7D5732>#5A3C20
+    stack w=full h=full if=k_scene=cave
+      shape at=center x=0 y=0 w=1096 h=536 fill=#5E5660>#2C2830
+      shape at=center x=-400 y=-210 w=290 h=116 fill=#3E3842 corner=round,40
+      shape at=center x=0 y=-225 w=420 h=86 fill=#48424C corner=round,40
+      shape at=center x=390 y=-205 w=310 h=126 fill=#3E3842 corner=round,40
+    stack w=full h=full if=k_scene=forge
+      shape at=center x=0 y=-40 w=1096 h=456 fill=#4A3C3C>#6E4A38
+      shape at=center x=-420 y=-150 w=180 h=60 fill=#5A4844/60 corner=round,8
+      shape at=center x=-180 y=-150 w=180 h=60 fill=#5A4844/60 corner=round,8
+      shape at=center x=60 y=-150 w=180 h=60 fill=#5A4844/60 corner=round,8
+      shape at=center x=300 y=-150 w=180 h=60 fill=#5A4844/60 corner=round,8
+      shape at=center x=490 y=-150 w=100 h=60 fill=#5A4844/60 corner=round,8
+      shape at=center x=-300 y=-60 w=180 h=60 fill=#5A4844/60 corner=round,8
+      shape at=center x=-60 y=-60 w=180 h=60 fill=#5A4844/60 corner=round,8
+      shape at=center x=180 y=-60 w=180 h=60 fill=#5A4844/60 corner=round,8
+      shape at=center x=420 y=-60 w=180 h=60 fill=#5A4844/60 corner=round,8
+      shape at=center x=0 y=222 w=1096 h=92 fill=#4A4348>#2E292E
+    // the work: what is looked at, what is clicked, then the tool and what flies about
+    stack each=k_art at=center x={it.x} y={it.y} w={it.w} h={it.h}
+      shape at=center w=full h=full fill={it.c} corner=round,4 if=!it.p
+      picture "{it.p}" at=center w={it.s} h={it.s} if=it.p
+    stack each=k_bits at=center x={it.x} y={it.y} w={it.w} h={it.h}
+      shape at=center w=full h=full fill={it.c} corner=pill line=3,#7A4A10 glow=14,#FFE9A0/70 loop=pulse if=!it.p
+      button bit .pic at=center w=full h=full min_h=20 say="{it.t}" if=!it.p
+      picture "{it.p}" at=center w={it.s} h={it.s} if=it.p
+      button bit .pic at=center w=full h=full say="{it.t}" if=it.p
+        text "{it.t}" at=bottom size=28 color=#FFFFFF outline=5,#24160C if=it.t
+    stack each=k_top at=center x={it.x} y={it.y} w={it.w} h={it.h}
+      shape at=center w=full h=full fill={it.c} corner=round,3 if=!it.p&!it.o
+      shape at=center w=full h=full fill={it.c} corner=pill if=it.o
+      picture "{it.p}" at=center w={it.s} h={it.s} if=it.p
   bar value=k_step max=k_steps h=14 full=accent
   small "{k_bad}" color=bad if=k_bad
   small "Each round brings goods and makes the villagers here half as fast again for a minute." if=!k_bad

@@ -1,0 +1,46 @@
+format = 1
+model = "35d341d2bcece58a3f562a5c8dcc4b75"
+size = [
+    28,
+    34,
+    3,
+]
+solid = 834
+description = "a sack of flour"
+source = "written in Clay (assets/clay/kt_sack_flour.clay)"
+created = "2026-12-30T09:11:42Z"
+materials = [
+    [
+    429,
+    595,
+],
+    [
+    428,
+    104,
+],
+    [
+    431,
+    58,
+],
+    [
+    3368,
+    57,
+],
+    [
+    433,
+    12,
+],
+    [
+    3369,
+    8,
+],
+]
+
+[fine]
+model = "efca22aef2871b77d19d53bf9338772a"
+size = [
+    112,
+    134,
+    11,
+]
+detail = 4

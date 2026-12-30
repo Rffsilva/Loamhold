@@ -1,0 +1,30 @@
+format = 1
+model = "f5b98cb521ae1e5d7196c5fe17f3813b"
+size = [
+    9,
+    7,
+    2,
+]
+solid = 38
+description = "coal"
+source = "written in Clay (assets/clay/kt_coal_1.clay)"
+created = "2026-12-30T09:10:33Z"
+materials = [
+    [
+    3539,
+    29,
+],
+    [
+    425,
+    9,
+],
+]
+
+[fine]
+model = "6050920e3f41ae9d7460c1c31743dd00"
+size = [
+    34,
+    27,
+    5,
+]
+detail = 4

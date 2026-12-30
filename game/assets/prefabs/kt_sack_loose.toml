@@ -1,0 +1,30 @@
+format = 1
+model = "69ebc81132475117af9d2c048b0a9a3d"
+size = [
+    28,
+    39,
+    2,
+]
+solid = 698
+description = "a sack to tie"
+source = "written in Clay (assets/clay/kt_sack_loose.clay)"
+created = "2026-12-30T09:11:43Z"
+materials = [
+    [
+    429,
+    594,
+],
+    [
+    428,
+    104,
+],
+]
+
+[fine]
+model = "09de03c4360a5daf9483c43eb4685cd0"
+size = [
+    112,
+    156,
+    5,
+]
+detail = 4

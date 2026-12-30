@@ -193,6 +193,9 @@ town center).
 | Town | A mill, a sawmill, a quarry, 16 villagers; 300 wheat, 100 flour, 120 planks, 250 stone | Bakery, coal pit, the land's own building; swordsmen, archers, a stable, a station; walls half of stone |
 | City | A bakery, a coal pit, a barracks, 26 villagers; 150 bread, 250 planks, 500 stone, 300 gold | Smithy; knights, crossbowmen, lancers; stone walls; level 3 |
 
+Every building shows its age: logs and thatch, then planks, then plaster and stone, then cut stone and slate. The town
+center is built anew each time, from a log hall to a castle. A higher level adds to a building: a floor, a chimney, goods in the yard.
+
 ### Levels and neighbours
 
 - A town has one of each workplace, so more goods come from upgrades: choose a building and press the
@@ -290,7 +293,7 @@ Every workplace has a post with a green cross. Press E there to do a round of th
 cut the wheat and bind it, split logs, drive wedges into the stone, turn the mill wheel, saw, knead
 and bake, hammer iron, wash gold, pick coffee. A round brings goods at once, everyone who works there is
 half as fast again for a minute, and it counts for the builder's tree. The mill, sawmill, bakery and smithy first
-want a sack: fetch it with E at a warehouse, or where the goods are made, and carry it over.
+want their goods: fetch them with E at a warehouse, or where they are made, and carry them over in both arms (X puts them down).
 
 ### A town that runs itself
 

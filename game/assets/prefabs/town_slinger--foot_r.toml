@@ -1,0 +1,24 @@
+format = 1
+model = "fa26054a85944d128cb699654688d9ec"
+size = [
+    5,
+    3,
+    4,
+]
+solid = 30
+description = "part of the model town_slinger"
+source = "part of assets/clay/town_slinger.clay"
+created = "2026-12-30T08:56:03Z"
+materials = [[
+    2243,
+    30,
+]]
+
+[fine]
+model = "cc2288fa895cf6c3501e50a2c1109a01"
+size = [
+    38,
+    19,
+    27,
+]
+detail = 8

@@ -147,8 +147,14 @@ things follow these rules.
 - Goods chains: `uses` in `B` is what one piece takes, `T.starved` and `T.craft` do it, `KEEP` stays for the people. Each age opens the next step.
 - What the town gives players goes over the market (`T.trade`) only; warehouses and the hall just take things in. Keep `T.WORTH` at or below
   what the same thing costs at the market, or players can trade in circles.
-- `scripts/tasks.luau`: the job a player does by hand at a workplace. A new workplace needs a line in `ROUND`, `NOISE` and `BACK` and a `START`
-  function; the screen (`task.glass`) only draws flat pieces. `town-task` in the play tests shows how to click them.
+- `scripts/tasks.luau`: the job a player does by hand at a workplace. A new workplace needs a line in `ROUND`, `NOISE` and `SCENE` and a `START`
+  function. Its pictures are clay models `kt_*`, drawn in `sources/task-art/sprites.py` and made by `build.py` there (one shared palette:
+  each new colour is a material). `pic` places one by its foot, `strike` lets a tool hit, `burst` throws bits. `town-task` and `town-carry` test it.
+- What a player fetches for a workplace is in both arms (`tasks.carried`, models `carry_*`, held in `gear.load`); tools wait until it is put down (X or Tab).
+- Looks (`scripts/looks.luau`): `STYLE` is what each age builds with, `CENTER` the four town centers, `house` and `MORE` what levels add. A building's own
+  plan is its shape; never draw ages there. A new age changes buildings one after another (`T.restyle`). Look at pictures of every age and level.
+- Every kind of soldier has a body of its own (`town_<kind>`), so it is known from above by its shape and colours.
+- The town's screen is `assets/ui/town.glass`: everything on the left stands in one column, so nothing lies over anything. Look at it at 1.5:1 too (the owner's Mac).
 - Ages (`AGES`) open buildings (`age` in `B`) and levels (`LEVELS`). `T.next_age` says what is missing and is what the
   screen shows; keep its rows to 8. Order `T.BUILD` by age. The panel has 20 slots (`SLOTS`), the first 14 with a key (`HOTKEYS`).
 - A building with `grows` has levels: read posts, beds, rooms and room for goods with `T.amount(b, what)`, never from
@@ -164,7 +170,7 @@ things follow these rules.
 - Everything is shared by everyone in the world. `towns` is by `t.name` (the founder's name, with a number from the second
   town on), `t.p` is nil while they are away: use `T.of(p)` (the nearest), `T.own(p)` (a list), `T.rank(id)` and `T.tell(t, text)`, never `t.p` alone.
 - A barracks or range has a `line` (`T.LINES`, from the weakest kind) and `army` in `B`: beds, and `b.army` is how many the players want. `T.recruit` keeps
-  the town at that with the best kind it can pay for (`T.best`), and swaps weaker ones; `T.heads(t, line)` counts a line. New kinds go at the end of `ROLES`. Looks: `rig`, `tool`, `wear` in `U`; soldiers and villagers are counted apart (`T.heads(t, kind)`).
+  the town at that with the best kind it can pay for (`T.best`), and swaps weaker ones; `T.heads(t, line)` counts a line. New kinds go at the end of `ROLES`. Looks: `rig`, `tool` in `U`; soldiers and villagers are counted apart (`T.heads(t, kind)`).
 - Riders (`line = "horse"`) are the rig `horse` with a seated model (`rider` in `U`) on its spine; `pace` makes them faster. Horses are the good `horses`:
   horses.luau leads a fed one after the player, and a stable takes it in; raiders never steal them.
 - Events (events.luau) are cards with one decision: a new kind is one function in `KINDS` and its name in `ORDER`. `t.event` and `t.slow` are not saved.

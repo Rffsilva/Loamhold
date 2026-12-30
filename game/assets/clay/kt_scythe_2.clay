@@ -1,0 +1,17 @@
+model kt_scythe_2 "a scythe"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color woodd #a87a42
+color woodl #e2ba7e
+color bark #6a4526
+color steel #c4ccd4
+color steell #eef2f6
+color steeld #8a939c
+color irond #2e3338
+tube 1.55,2.62,0.02 1.2,1.82,0.02 1.05,1.02,0.02 0.72,0.24,0.02 r=0.045 color=woodd
+tube 1.53,2.62,0.06 1.18,1.82,0.06 1.03,1.02,0.06 r=0.016 color=woodl
+tube 1.2,1.87,0.04 0.92,1.97,0.04 r=0.035 color=bark
+tube 1.06,1.22,0.04 0.8,1.34,0.04 r=0.035 color=bark
+plate 0.82,0.32 0.4,0.38 -0.1,0.34 -0.55,0.22 -0.95,0 -0.5,0.12 -0.05,0.18 0.35,0.18 0.8,0.15 plane=side thick=0.03 at=0,0,0.04 color=steel
+plate 0.8,0.21 0.35,0.24 -0.05,0.24 -0.5,0.17 -0.95,0 -0.5,0.12 -0.05,0.18 0.35,0.18 0.8,0.15 plane=side thick=0.03 at=0,0,0.06 color=steell
+tube 0.82,0.32,0.06 0.4,0.38,0.06 -0.1,0.34,0.06 -0.55,0.22,0.06 r=0.018 color=steeld
+plate 0.66,0.12 0.86,0.12 0.86,0.38 0.66,0.38 plane=side thick=0.03 at=0,0,0.06 color=irond

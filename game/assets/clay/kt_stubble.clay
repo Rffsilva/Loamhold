@@ -1,0 +1,10 @@
+model kt_stubble "what stands after the scythe"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color goldd #c0902c
+color straw #d8b860
+tube -0.16,0.02,0 -0.2,0.22,0 r=0.02 color=goldd
+tube -0.096,0.02,0.02 -0.12,0.28,0.02 r=0.02 color=straw
+tube -0.032,0.02,0 -0.04,0.34,0 r=0.02 color=goldd
+tube 0.032,0.02,0.02 0.04,0.22,0.02 r=0.02 color=straw
+tube 0.096,0.02,0 0.12,0.28,0 r=0.02 color=goldd
+tube 0.16,0.02,0.02 0.2,0.34,0.02 r=0.02 color=straw

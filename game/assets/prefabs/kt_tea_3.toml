@@ -1,0 +1,24 @@
+format = 1
+model = "e9cea3dc9fe3857137d26d23843f9d11"
+size = [
+    9,
+    21,
+    2,
+]
+solid = 81
+description = "an old tea leaf"
+source = "written in Clay (assets/clay/kt_tea_3.clay)"
+created = "2026-12-30T09:12:08Z"
+materials = [[
+    414,
+    81,
+]]
+
+[fine]
+model = "ae1a67fe4c5398ced62b2135e1267f66"
+size = [
+    35,
+    82,
+    5,
+]
+detail = 4

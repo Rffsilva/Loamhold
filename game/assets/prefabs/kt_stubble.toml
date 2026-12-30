@@ -1,0 +1,30 @@
+format = 1
+model = "d47ce4617fef99ea91f6342502338fe4"
+size = [
+    7,
+    6,
+    1,
+]
+solid = 36
+description = "what stands after the scythe"
+source = "written in Clay (assets/clay/kt_stubble.clay)"
+created = "2026-12-30T09:11:12Z"
+materials = [
+    [
+    446,
+    21,
+],
+    [
+    488,
+    15,
+],
+]
+
+[fine]
+model = "ffe105dc113406697d6d6e03baa08586"
+size = [
+    28,
+    23,
+    4,
+]
+detail = 4

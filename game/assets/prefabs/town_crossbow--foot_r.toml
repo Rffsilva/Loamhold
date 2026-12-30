@@ -1,0 +1,24 @@
+format = 1
+model = "b98dc10880bdf2e24ba0babd60d6e965"
+size = [
+    5,
+    3,
+    4,
+]
+solid = 30
+description = "part of the model town_crossbow"
+source = "part of assets/clay/town_crossbow.clay"
+created = "2026-12-30T08:56:18Z"
+materials = [[
+    2139,
+    30,
+]]
+
+[fine]
+model = "25ad79d11993fe4406bd8299d4a375aa"
+size = [
+    38,
+    19,
+    27,
+]
+detail = 8

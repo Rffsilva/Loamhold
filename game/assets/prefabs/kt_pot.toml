@@ -1,0 +1,42 @@
+format = 1
+model = "cea83be53afcdfb516a596c8038fc09c"
+size = [
+    58,
+    36,
+    2,
+]
+solid = 1890
+description = "a pot of jam"
+source = "written in Clay (assets/clay/kt_pot.clay)"
+created = "2026-12-30T09:11:59Z"
+materials = [
+    [
+    422,
+    1389,
+],
+    [
+    2337,
+    228,
+],
+    [
+    443,
+    212,
+],
+    [
+    3596,
+    31,
+],
+    [
+    444,
+    30,
+],
+]
+
+[fine]
+model = "5fefc1a0e0527e2b3c7303a95ce5eef4"
+size = [
+    230,
+    143,
+    7,
+]
+detail = 4

@@ -1,0 +1,30 @@
+format = 1
+model = "482746fca35d29cc4fc4eaee2b925c25"
+size = [
+    10,
+    8,
+    2,
+]
+solid = 43
+description = "a nugget of gold"
+source = "written in Clay (assets/clay/kt_nug_2.clay)"
+created = "2026-12-30T09:11:36Z"
+materials = [
+    [
+    484,
+    32,
+],
+    [
+    446,
+    11,
+],
+]
+
+[fine]
+model = "8ac29397d612fc195a3c9dccde5ac043"
+size = [
+    37,
+    29,
+    5,
+]
+detail = 4

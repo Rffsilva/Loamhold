@@ -1,0 +1,38 @@
+format = 1
+model = "247cef0f3f1216358c81b8074727d493"
+size = [
+    10,
+    8,
+    10,
+]
+solid = 257
+description = "a basket of coal, held in both arms"
+source = "written in Clay (assets/clay/carry_coal.clay)"
+created = "2026-12-30T09:29:22Z"
+materials = [
+    [
+    3516,
+    156,
+],
+    [
+    853,
+    63,
+],
+    [
+    3843,
+    26,
+],
+    [
+    2353,
+    12,
+],
+]
+
+[fine]
+model = "5e2142112a27d0a1061fd4b1df86740f"
+size = [
+    38,
+    29,
+    38,
+]
+detail = 4

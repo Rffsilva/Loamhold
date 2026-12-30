@@ -1,0 +1,38 @@
+format = 1
+model = "e69fc987e8ffee3dbaabf358a540d849"
+size = [
+    26,
+    31,
+    2,
+]
+solid = 604
+description = "a jug of water"
+source = "written in Clay (assets/clay/kt_jug.clay)"
+created = "2026-12-30T09:11:50Z"
+materials = [
+    [
+    3851,
+    381,
+],
+    [
+    435,
+    163,
+],
+    [
+    433,
+    41,
+],
+    [
+    516,
+    19,
+],
+]
+
+[fine]
+model = "23481526d6cdbec1527a1d0b1eb11fdc"
+size = [
+    103,
+    123,
+    8,
+]
+detail = 4

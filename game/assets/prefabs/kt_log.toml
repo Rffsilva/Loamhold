@@ -1,0 +1,42 @@
+format = 1
+model = "318c0587af39da1491b7370646781e28"
+size = [
+    27,
+    40,
+    3,
+]
+solid = 1084
+description = "a log to split"
+source = "written in Clay (assets/clay/kt_log.clay)"
+created = "2026-12-30T09:11:19Z"
+materials = [
+    [
+    3354,
+    675,
+],
+    [
+    417,
+    230,
+],
+    [
+    419,
+    132,
+],
+    [
+    3357,
+    43,
+],
+    [
+    3849,
+    4,
+],
+]
+
+[fine]
+model = "8616db56c1f48b54984ce70e2307e8ba"
+size = [
+    108,
+    157,
+    12,
+]
+detail = 4

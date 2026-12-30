@@ -1,0 +1,38 @@
+format = 1
+model = "da4865704e566f395af82954e76d4f56"
+size = [
+    5,
+    5,
+    7,
+]
+solid = 112
+description = "part of the model town_militia"
+source = "part of assets/clay/town_militia.clay"
+created = "2026-12-30T08:56:07Z"
+materials = [
+    [
+    349,
+    58,
+],
+    [
+    2973,
+    26,
+],
+    [
+    2496,
+    15,
+],
+    [
+    2980,
+    13,
+],
+]
+
+[fine]
+model = "1cd11455fbe47c2c3213425d854ae582"
+size = [
+    34,
+    33,
+    56,
+]
+detail = 8

@@ -1,0 +1,46 @@
+format = 1
+model = "509635e586baed777a3775818a79846b"
+size = [
+    55,
+    26,
+    3,
+]
+solid = 403
+description = "bellows, full"
+source = "written in Clay (assets/clay/kt_bellows_1.clay)"
+created = "2026-12-30T09:10:47Z"
+materials = [
+    [
+    442,
+    156,
+],
+    [
+    443,
+    152,
+],
+    [
+    3354,
+    41,
+],
+    [
+    422,
+    35,
+],
+    [
+    419,
+    17,
+],
+    [
+    423,
+    2,
+],
+]
+
+[fine]
+model = "4821d36d5feb1b01194b8b6f408e2b28"
+size = [
+    219,
+    104,
+    9,
+]
+detail = 4

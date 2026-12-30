@@ -1,0 +1,58 @@
+format = 1
+model = "9cafa1ed896ffb167f66c76252cd5426"
+size = [
+    90,
+    41,
+    2,
+]
+solid = 3189
+description = "a forge"
+source = "written in Clay (assets/clay/kt_forge.clay)"
+created = "2026-12-30T09:10:44Z"
+materials = [
+    [
+    3851,
+    1400,
+],
+    [
+    435,
+    759,
+],
+    [
+    436,
+    465,
+],
+    [
+    3594,
+    178,
+],
+    [
+    3539,
+    156,
+],
+    [
+    437,
+    93,
+],
+    [
+    3477,
+    89,
+],
+    [
+    438,
+    31,
+],
+    [
+    426,
+    18,
+],
+]
+
+[fine]
+model = "7b4a30c65856035087e3cca1a7202277"
+size = [
+    358,
+    162,
+    8,
+]
+detail = 4

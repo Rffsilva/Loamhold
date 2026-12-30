@@ -26,6 +26,8 @@ local LAST = 20 -- seconds a gate stays when all are beaten but it holds goods
 local MOST = 3 -- how many times bigger
 local RIFT = { hp = 110, scale = 0.7, near = 30, away = 60, most = 2 } -- an old, small gate in a cave
 
+local SHADES = { villager = "villager", militia = "villager", slinger = "villager", warrior = "warrior", knight = "warrior", archer = "archer", crossbow = "archer" } -- as what someone of a town rises
+
 -- kind -> what it is. Damage grows a little with the days.
 M.KINDS = {
     void_thief = { name = "Void thief", rig = "void_thief", hp = 22, damage = 3, speed = 4.3, laden = 3.3, reach = 1.5, long = 0.85, lands = 0.46, every = 1.6 },
@@ -162,7 +164,7 @@ function M.fall(e, g, wait, o, risen)
             game.effect("poof", pos)
             return
         end
-        local rig = "shade_" .. (string.match(e.rig, "^town_(%a+)$") or "villager")
+        local rig = "shade_" .. (SHADES[string.match(e.rig, "^town_(%a+)$") or ""] or "villager")
         local id = M.body("void_fallen", pos, yaw, { hp = o.hp, props = o.props, rig = rig })
         if not id then
             return

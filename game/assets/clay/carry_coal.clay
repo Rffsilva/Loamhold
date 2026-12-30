@@ -1,0 +1,16 @@
+model carry_coal "a basket of coal, held in both arms"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color willow #a06f3a
+color rim #7a4f26
+color coal #23232a
+color shine #4a4a58
+cyl 0,-0.08,0 0,0.18,0 r=0.2,0.27 color=willow
+cyl 0,0.16,0 0,0.21,0 r=0.29 color=rim
+cyl 0,0.02,0 0,0.05,0 r=0.245 color=rim
+ball at=0,0.31,0 size=0.19,0.16,0.18 sides=5 color=coal
+ball at=0.13,0.24,0.08 size=0.19,0.16,0.18 sides=6 color=shine
+ball at=-0.12,0.24,0.1 size=0.19,0.16,0.18 sides=5 color=coal
+ball at=0.1,0.24,-0.13 size=0.19,0.16,0.18 sides=6 color=coal
+ball at=-0.13,0.24,-0.09 size=0.19,0.16,0.18 sides=5 color=shine
+ball at=0,0.24,0.17 size=0.19,0.16,0.18 sides=6 color=coal
+ball at=0.01,0.24,-0.19 size=0.19,0.16,0.18 sides=5 color=coal

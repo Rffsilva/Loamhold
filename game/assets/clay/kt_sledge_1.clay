@@ -1,0 +1,15 @@
+model kt_sledge_1 "a sledgehammer"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color woodd #a87a42
+color woodl #e2ba7e
+color iron #4c535b
+color ironl #6e7680
+color steel #c4ccd4
+color bark #6a4526
+tube 0,0.07,0.02 -0.292,2.15,0.02 r=0.07 color=woodd
+tube -0.037,0.115,0.08 -0.308,2.046,0.08 r=0.02 color=woodl
+plate -0.788,1.726 0.301,1.88 0.337,1.985 0.288,2.332 0.225,2.424 -0.865,2.271 -0.9,2.165 -0.852,1.818 plane=side thick=0.03 at=0,0,0.06 color=iron
+plate -0.889,2.086 0.299,2.253 0.282,2.372 -0.906,2.205 plane=side thick=0.03 at=0,0,0.08 color=ironl
+plate -0.849,1.799 -0.71,1.818 -0.764,2.204 -0.903,2.185 plane=side thick=0.03 at=0,0,0.08 color=steel
+plate 0.201,1.946 0.339,1.966 0.285,2.352 0.147,2.332 plane=side thick=0.03 at=0,0,0.08 color=steel
+plate 0.095,0.114 0.087,0.137 0.069,0.158 0.045,0.172 0.016,0.179 -0.015,0.179 -0.045,0.171 -0.071,0.156 -0.091,0.135 -0.102,0.111 -0.103,0.086 -0.095,0.062 -0.078,0.042 -0.053,0.027 -0.024,0.02 0.007,0.02 0.037,0.029 0.063,0.044 0.082,0.064 0.093,0.088 plane=side thick=0.03 at=0,0,0.06 color=bark
