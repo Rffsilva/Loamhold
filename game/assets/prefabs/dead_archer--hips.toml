@@ -1,0 +1,30 @@
+format = 1
+model = "a57681aeec38bb1ebc1c702c5e4f39aa"
+size = [
+    6,
+    6,
+    8,
+]
+solid = 184
+description = "part of the figure dead_archer"
+source = "sources/lands"
+created = "2026-12-30T14:19:01Z"
+materials = [
+    [
+    1164,
+    32,
+],
+    [
+    1417,
+    152,
+],
+]
+
+[fine]
+model = "93fae234e2c062a698536fc35b9f5998"
+size = [
+    24,
+    24,
+    32,
+]
+detail = 4

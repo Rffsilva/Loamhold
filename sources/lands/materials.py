@@ -1,0 +1,69 @@
+"""The materials of the lands, written straight into game/materials.toml.
+Numbers are permanent; ours are 2300 to 2599. Run: python3 sources/lands/materials.py"""
+import json, os, re
+
+TOP = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+FILE = os.path.join(TOP, "game/materials.toml")
+
+T = lambda t, size=None: dict(texture=t, relief=1.0, round=0.0, **({"size": size} if size else {}))
+G = lambda length, density, tip: dict(kind="grass", length=length, density=density, tip_color=tip)
+
+# `liquid` plants: the engine lets everybody walk through a liquid. Someone wades in it only when 0.45 m of
+# it stands in the middle of the body, so no column of a plant holds more than 0.375 m (plants.py).
+NEW = {
+    # the plains: Rome
+    "meadow": dict(color="#7d9440", variation=0.16, surface=T("turf"), strands=G(0.2, 0.8, "#aeb45c")),
+    "wheat_stem": dict(color="#dba83a", variation=0.18, liquid=True),
+    "wheat_ear": dict(color="#ffd055", variation=0.16, liquid=True),
+    "tall_blade": dict(color="#b4c25c", variation=0.2, liquid=True),
+    "tall_tip": dict(color="#e6dc96", variation=0.16, liquid=True),
+    "wheat_ground": dict(color="#b79a4c", variation=0.16, surface=T("turf"), strands=dict(kind="grass", length=0.75, width=0.012, density=0.9, bend=0.35, tip_color="#f0d680")),
+    "grass_ground": dict(color="#7f9440", variation=0.16, surface=T("turf"), strands=dict(kind="grass", length=0.75, width=0.012, density=0.9, bend=0.6, tip_color="#d8cc84")),
+    "poppy": dict(color="#d9361f", variation=0.12, liquid=True),
+    "travertine": dict(color="#e4d8bd", roughness=0.8, variation=0.07, surface=T("stone_blocks", 2.0)),
+    "marble": dict(color="#f2ede2", roughness=0.4, variation=0.04),
+    "stucco": dict(color="#e9dcc0", variation=0.05, surface=T("concrete", 2.0)),
+    "roman_red": dict(color="#94321f", variation=0.07, surface=T("concrete", 2.0)),
+    "roman_ochre": dict(color="#d59a3a", variation=0.06, surface=T("concrete", 2.0)),
+    "terracotta": dict(color="#bf6338", variation=0.1, surface=T("roof_tiles")),
+    "tufa": dict(color="#8c7a5e", variation=0.12, surface=T("concrete", 2.0)),
+    "tufa_dark": dict(color="#5f5343", variation=0.14, surface=T("stone_blocks", 2.0)),
+    "basalt": dict(color="#6a6862", roughness=0.8, variation=0.16, surface=T("stone_blocks")),
+    "bronze": dict(color="#b5803a", roughness=0.4, variation=0.08),
+    "cypress": dict(color="#2f5a30", variation=0.15, surface=T("foliage")),
+    "olive_leaf": dict(color="#8a9a6a", variation=0.15, surface=T("foliage")),
+}
+FIRST, LAST = 2300, 2599
+
+
+def text(name, id, m):
+    m = dict(m)
+    surface, strands = m.pop("surface", None), m.pop("strands", None)
+    row = dict(id=id, name=name, description="", color=m.pop("color"), roughness=m.pop("roughness", 0.9), emission=m.pop("emission", 0.0), variation=m.pop("variation", 0.0), **m)
+    out = "[[material]]\n" + "".join(f"{k} = {json.dumps(v)}\n" for k, v in row.items())
+    for k, d in (("surface", surface), ("strands", strands)):
+        if d:
+            out += f"\n[material.{k}]\n" + "".join(f"{a} = {json.dumps(b)}\n" for a, b in d.items())
+    return out
+
+
+def write():
+    s = open(FILE).read()
+    parts = re.split(r"(?=^\[\[material\]\]\n)", s, flags=re.M)
+    head, blocks = parts[0], parts[1:]
+    key = lambda b: (int(re.search(r"^id = (\d+)", b, re.M).group(1)), re.search(r'^name = "(.*)"', b, re.M).group(1))
+    known = {n: i for i, n in map(key, blocks)}
+    taken = set(known.values())
+    free = (i for i in range(FIRST, LAST + 1) if i not in taken)
+    done = []
+    for b in blocks:
+        i, n = key(b)
+        done.append((i, text(n, i, NEW[n]) if n in NEW else b.rstrip("\n") + "\n"))
+    done += [(i, text(n, i, m)) for n, m in NEW.items() if n not in known for i in [next(free)]]
+    open(FILE, "w").write(head.rstrip("\n") + "\n\n" + "\n".join(b for _, b in done))
+    left = len(list(free))
+    print(len(done), "materials,", left, "of our numbers left")
+
+
+if __name__ == "__main__":
+    write()

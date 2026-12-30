@@ -68,6 +68,10 @@ function M.box(lo, hi, fill)
     edit({ lo = lo, hi = hi, fill = fill })
 end
 
+function M.stamp(model, at, turn)
+    edit({ model = model, at = at, turn = turn })
+end
+
 function M.waiting()
     return #queue - head + 1
 end
@@ -168,8 +172,12 @@ local function book(p)
     return b
 end
 
+M.fleeting = function(_x, _y, _z) -- set by main: here nothing is remembered (the inside of a dungeon)
+    return false
+end
+
 local function remember(p, x, y, z, name, turn)
-    if not p then
+    if not p or M.fleeting(x, y, z) then
         return
     end
     local b = book(p)
@@ -386,6 +394,29 @@ end
 function M.open(x, y, z)
     local n = M.name(x, y, z)
     return n == "air" or n == "water", n
+end
+
+-- Something was laid over this land: what players changed here is put back on top.
+function M.again(x0, z0, x1, z1)
+    for _, b in books do
+        for rx = x0 // 16, (x1 - 1) // 16 do
+            for rz = z0 // 16, (z1 - 1) // 16 do
+                local cells = b.regions[rx .. "," .. rz]
+                for at, what in if cells then cells.at else {} do
+                    local x, y, z = rx * 16 + at // 16 % 16, at // 256 - 48, rz * 16 + at % 16
+                    local block = items.BLOCKS[what // 4]
+                    if block and x >= x0 and x < x1 and z >= z0 and z < z1 then
+                        local t = things[key(x, y, z)]
+                        if t then
+                            draw(t)
+                        elseif block.name == "air" or block.fill then
+                            edit({ lo = { x = x, y = y, z = z }, hi = { x = x + 1, y = y + 1, z = z + 1 }, fill = block.fill })
+                        end
+                    end
+                end
+            end
+        end
+    end
 end
 
 ---------------------------------------------------------------- building a save again

@@ -1,0 +1,29 @@
+format = 1
+model = "2904bf77f57fc12fb990486935df49a9"
+size = [
+    256,
+    280,
+    64,
+]
+solid = 2332736
+description = "a site of the plains, made in sources/lands/rome.py"
+source = "sources/lands"
+created = "2026-12-30T14:23:22Z"
+materials = [
+    [
+    8,
+    89983,
+],
+    [
+    2318,
+    1686667,
+],
+    [
+    2322,
+    8984,
+],
+    [
+    2324,
+    547102,
+],
+]

@@ -287,11 +287,21 @@ end
 
 -- The world's own ground, told by its material.
 M.GROUND = {
-    grass = "grass", undergrowth = "grass", dirt = "dirt", sand = "sand", snow = "snow", water = "water",
+    meadow = "grass", wheat_ground = "grass", grass_ground = "grass", wheat_stem = "air", wheat_ear = "air", tall_blade = "air", tall_tip = "air", poppy = "air", grass = "grass", undergrowth = "grass", dirt = "dirt", sand = "sand", snow = "snow", water = "water",
     rock = "stone", moss_rock = "stone", lib_stone = "stone", lib_stone_dark = "stone", ruin_stone = "stone",
     bark = "log", lib_bark = "log", leaves = "leaves", leaves_dark = "leaves", lib_leaf = "leaves", lib_leaf_dark = "leaves", lib_leaf_light = "leaves",
     coal_ore = "coal_ore", iron_ore = "iron_ore", glowshard = "glow_ore", starstone = "star_ore", gold_ore = "gold_ore", copper_ore = "copper_ore", obsidian = "obsidian", tar = "tar", thatch = "thatch", lib_black = "bedrock", cloth_white = "wool",
 }
+
+-- What the lands' own places are built of (sources/lands).
+for block, list in {
+    stone = { "travertine", "tufa", "tufa_dark", "basalt" }, stone_brick = { "marble", "stucco", "roman_red", "roman_ochre", "bronze" }, brick = { "terracotta" },
+    leaves = { "cypress", "olive_leaf" }, wool = { "cloth_red" },
+} do
+    for _, material in list do
+        M.GROUND[material] = block
+    end
+end
 
 for material, block in require("city").GROUND do
     M.GROUND[material] = M.GROUND[material] or block

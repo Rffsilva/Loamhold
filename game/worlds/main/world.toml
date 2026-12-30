@@ -23,13 +23,13 @@ climate = [
     0.15000000596046448,
     0.0,
 ]
-height_offset_m = 3.0
-height_scale = 0.3499999940395355
+height_offset_m = 19.0
+height_scale = 0.05
 name = "plains"
 rock = "rock"
 soil = "dirt"
 soil_depth_m = 3.0
-surface = "grass"
+surface = "meadow"
 surface_depth_m = 1.0
 
 [[params.land.biomes]]
@@ -176,7 +176,7 @@ trunk_blocks = [
 [[params.trees]]
 biomes = ["plains"]
 leaves = "lib_leaf"
-per_hectare = 22.0
+per_hectare = 2.5
 shape = "round"
 trunk = "lib_bark"
 trunk_blocks = [

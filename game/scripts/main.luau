@@ -26,6 +26,9 @@ local spells = require("spells")
 local shaman = require("shaman")
 local suits = require("suits")
 local nodes = require("nodes")
+local fields = require("fields")
+local places = require("places")
+local warbands = require("warbands")
 local town = require("town")
 local tasks = require("tasks")
 local overview = require("overview")
@@ -633,8 +636,42 @@ local LOOT = {
     { starstone = 2, tonic = 2, gloom = 5, iron_plate = 1 }, { starstone = 3, ingot = 6, tonic = 3, star_boots = 1 },
 }
 
+-- A chest that stands in a lost place: what it holds jumps out, for each player once.
+-- (t.all: once for everybody together, as deep below.)
+local function open_hoard(p, t)
+    local had = "," .. (saves.data(p, "hoards") or "") .. ","
+    if t.emptied or string.find(had, "," .. t.hoard .. ",", 1, true) then
+        hint(p, "Empty. You have been here before.", 3)
+        return
+    end
+    local list = string.split(saves.data(p, "hoards") or "", ",")
+    if list[1] == "" then
+        table.remove(list, 1)
+    end
+    table.insert(list, t.hoard)
+    while #list > 120 do
+        table.remove(list, 1)
+    end
+    saves.set_data(p, "hoards", table.concat(list, ","))
+    t.emptied = t.all
+    local at = middle(t.x, t.y + 1, t.z)
+    for i, l in places.LOOT[t.holds] do
+        if game.random() < l[4] then
+            local a = i * 1.3
+            spill(bag.new(l[1], game.random(l[2], l[3])), at, 0.6, { x = math.cos(a) * 1.6, z = math.sin(a) * 1.6 })
+        end
+    end
+    flag(p, "looted")
+    trees.did(p, "explorer", "ruins", 1, if t.all then 120 else 25)
+    kit.message(p, "Treasure!", 3)
+    tales.find(p, true)
+end
+
 -- What is in a chest, as slots. A ruin's chest starts with its treasure.
 local function chest_of(p, t)
+    if t.hoard then
+        return {}
+    end
     if t.loot and not saves.data(p, "loot" .. t.loot) then
         flag(p, "loot" .. t.loot)
         local slots, k = {}, t.loot
@@ -897,7 +934,27 @@ local function mine(p, s, dt)
         return
     end
     local x, y, z = cells_of(hit)
-    if held(p) and held(p).id == "hoe" and TILLED[land.name(x, y, z)] then
+    local hoe = held(p) ~= nil and held(p).id == "hoe"
+    if fields.at(x, y + 1, z) then
+        if struck then
+            moves.dig(p)
+            local got = fields.cut(x, y + 1, z, if hoe then 1 else 0)
+            local at = middle(x, y + 1, z)
+            for _ = 1, got.wheat or 0 do
+                if game.random() < 0.4 then
+                    spill(bag.new("wheat", 1), at)
+                end
+            end
+            for _ = 1, (got.wheat or 0) + (got.grass or 0) do
+                if game.random() < 0.18 then
+                    spill(bag.new("seeds", 1), at)
+                end
+            end
+        end
+        stop_mining(p)
+        return
+    end
+    if hoe and TILLED[land.name(x, y, z)] then
         stop_mining(p) -- a hoe turns soil over, it does not dig it out
         return
     end
@@ -2006,8 +2063,9 @@ local WORTH = { gloomling = 10, rattler = 15, puffcap = 12, warden = 150, void_t
 local function foe_down(id, p)
     p = if p and kit.is_player(p) then p else nil -- (a soldier of a town, a helper)
     local e = game.entity(id)
-    if e and WORTH[e.kind] then
-        trees.fell(e.pos, WORTH[e.kind], p)
+    local dead = e and warbands.KINDS[string.match(e.kind, "^dead_(.+)$") or ""]
+    if e and (dead or WORTH[e.kind]) then
+        trees.fell(e.pos, if dead then dead.worth else WORTH[e.kind], p)
     end
     if not e or not p then
         return
@@ -2016,7 +2074,15 @@ local function foe_down(id, p)
         spill(bag.new(item, n), { x = e.pos.x, y = e.pos.y + 0.5, z = e.pos.z })
     end
     local dies = ({ rattler = "rattler_die", gloomling = "gloom_die", void_thief = "thief_die", void_fighter = "fighter_die", void_shooter = "thief_die", void_breaker = "breaker_die", void_fallen = "shade_die", void_gate = "void_crack" })[e.kind]
-    if dies then
+    if dead then
+        sound.at("zombie_die", e.pos, 0.4)
+        for item, n in dead.drops do
+            local k = math.floor(n + game.random())
+            if k > 0 then
+                give(p, item, k)
+            end
+        end
+    elseif dies then
         sound.at(dies, e.pos, 0.35)
     else
         cried[id] = nil
@@ -2533,7 +2599,7 @@ function build_world(at)
         bosses.place(at, breathe)
     end)
     table.insert(pieces, function()
-        nodes.on = true
+        nodes.on, places.on, fields.on = true, true, true
         city.place(at, ground_at)
     end)
     steps.run(function()
@@ -2846,6 +2912,9 @@ local function use_thing(p, t)
         s.kiln = kiln_of(p, t)
         sound.at("build", at, 0.25, "stone")
         open_menu(p, "kiln")
+    elseif t.name == "chest" and t.hoard then
+        sound.at("chest_open", at, 0.35)
+        open_hoard(p, t)
     elseif t.name == "chest" then
         s.chest, s.chest_key = chest_of(p, t), chest_key(t)
         sound.at("chest_open", at, 0.35)
@@ -3985,7 +4054,7 @@ function at_start(x, z)
     local w = worlds.current()
     return w ~= nil and math.abs(x - w.at.start[1]) + math.abs(z - w.at.start[2]) < 6
 end
-nodes.setup(function(x, z)
+local function unused(x, z)
     if bosses.near_lair(x, z, 0) or city.at(x, z, 11) then
         return false
     end
@@ -4001,7 +4070,32 @@ nodes.setup(function(x, z)
         end
     end
     return true
-end)
+end
+local function wild(x, z)
+    return unused(x, z) and not places.covers(x, z)
+end
+nodes.setup(wild)
+fields.setup(wild)
+places.setup({
+    ground = ground_at, free = unused,
+    day = function()
+        return day
+    end,
+    calm = function()
+        return worlds.hard().calm == true
+    end,
+    chest = function(x, y, z, turn, key, holds, all)
+        local t = land.set(nil, "chest", x, y, z, turn)
+        t.hoard, t.holds, t.all = key, holds, all
+        return t
+    end,
+})
+warbands.setup({
+    playing = function(q)
+        return worlds.inside(q.id) and not title.is_open(q.id) and not game.hidden(q.id)
+    end,
+    hint = hint,
+})
 zombies.setup({
     note = function(p, text, seconds)
         hint(p, text, seconds)
@@ -4479,6 +4573,9 @@ function clear_world()
         game.set_time_of_day(server_hour, 0)
     end
     nodes.on = false
+    fields.clear()
+    places.clear()
+    warbands.clear()
     zombies.clear()
     void.clear()
     raid.clear()

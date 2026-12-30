@@ -1,0 +1,26 @@
+format = 1
+model = "9b037923be1bfcb81b4d931885c6a680"
+size = [
+    5,
+    3,
+    4,
+]
+solid = 34
+description = "part of the figure dead_centurion"
+source = "sources/lands"
+created = "2026-12-30T14:19:02Z"
+materials = [
+    [
+    1164,
+    34,
+],
+]
+
+[fine]
+model = "9df7c38a381f823e158fc23fe2d3cef5"
+size = [
+    20,
+    12,
+    16,
+]
+detail = 4
