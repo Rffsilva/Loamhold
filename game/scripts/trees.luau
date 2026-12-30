@@ -209,6 +209,28 @@ local function read(text)
     return t
 end
 
+-- One saved value holds 300 letters; what is longer goes on in the next key ("tr_explorer", "tr_explorer_2" ...).
+local HOLDS = 290
+local function put(p, key, text)
+    local i = 1
+    repeat
+        saves.set_data(p, if i == 1 then key else key .. "_" .. i, string.sub(text, 1, HOLDS))
+        text = string.sub(text, HOLDS + 1)
+        i += 1
+    until text == ""
+    if saves.data(p, key .. "_" .. i) then -- it was longer before
+        saves.set_data(p, key .. "_" .. i, nil)
+    end
+end
+local function get(p, key)
+    local out, i = saves.data(p, key) or "", 2
+    while #out == HOLDS * (i - 1) and saves.data(p, key .. "_" .. i) do
+        out ..= saves.data(p, key .. "_" .. i)
+        i += 1
+    end
+    return out
+end
+
 -- What the next point takes: a little more each time, never more than 300.
 function M.price(earned)
     return math.min(300, 50 + 25 * earned)
@@ -319,7 +341,7 @@ function M.enter(p)
     local old = start_over(p)
     local m = { trees = {}, lands = {}, suits = {}, seen = {} }
     for _, tree in M.LIST do
-        local bar, earned, ranks, deeds = string.match(saves.data(p, "tr_" .. tree.id) or "", "^(%d+);(%d+);([^;]*);([^;]*)$")
+        local bar, earned, ranks, deeds = string.match(get(p, "tr_" .. tree.id), "^(%d+);(%d+);([^;]*);([^;]*)$")
         m.trees[tree.id] = { bar = tonumber(bar) or 0, earned = tonumber(earned) or 0, extra = 0, ranks = read(ranks), deeds = read(deeds) }
     end
     for _, l in M.LANDS do
@@ -355,7 +377,7 @@ function M.save(p)
     end
     m.dirty = nil
     for id, t in m.trees do
-        saves.set_data(p, "tr_" .. id, math.floor(t.bar) .. ";" .. t.earned .. ";" .. write(t.ranks) .. ";" .. write(t.deeds))
+        put(p, "tr_" .. id, math.floor(t.bar) .. ";" .. t.earned .. ";" .. write(t.ranks) .. ";" .. write(t.deeds))
     end
     for id, t in m.lands do
         if next(t) then
