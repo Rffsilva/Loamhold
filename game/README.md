@@ -15,7 +15,7 @@ down for ore, and get home before dark.
 | H | Your animals |
 | 1 to 9, wheel | Choose the thing in your hand |
 | 1 to 5, with your tool out | Its five skills |
-| V, with a mace out | Choose an element for each skill |
+| V, with a mace or wand out | Choose an element or a force for each skill |
 | F, R | The suit you wear: its way of moving, and its one big move |
 | X, Z | The two things of the lands you wear: hook, lantern, smoke ... |
 | E | Inventory and crafting (Shift+click moves a stack quickly) |
@@ -157,7 +157,7 @@ book is beside your bag (E); a recipe made at a station opens the full book, whi
 |---|---|---|
 | Kiln | 8 stone | Ore becomes bars; what the lands give becomes carbon or crystal |
 | Workbench | 4 planks | Wooden and stone tools, building blocks, the stations |
-| Forge | 3 copper bars, 5 stone | Metal tools, metal armour, steel, the better maces |
+| Forge | 3 copper bars, 5 stone | Metal tools, metal armour, steel, the better maces and wands |
 | Loom | 4 planks, 4 sticks | Cloth, and cloth and leather armour |
 
 Right click a station to open it. The row of pictures at the top shows only what one material makes. What is
@@ -189,7 +189,7 @@ Yours or a friend's will do: they can make it for you.
 | Kind | Full set turns away | And |
 |---|---|---|
 | Cloth: linen, crystalweave | 14%, 24% | Skills are ready 10%, 20% sooner |
-| Leather: leather, bonehide | 30%, 45% | 5%, 10% more critical blows (with a mace) |
+| Leather: leather, bonehide | 30%, 45% | 5%, 10% more critical blows (with a mace or wand) |
 | Metal: iron, starstone | 60%, 80% | Your blows draw foes to you: three times the threat |
 
 ## Worn things of the lands
@@ -519,6 +519,20 @@ Flat land to the horizon: wheat, high grass, few trees. Rome lived here, and its
 - **Olives** grow on trees that bear again and again; saplings can be planted at home. Four press into oil: for the oil lamp, which shines
   twice as far as a lantern, or poured on your food, so that you don't get hungry for 4 minutes.
 
+## The forest, and what kneels in it
+
+Ferns under tall trees, stone rings, round houses under thatch. The clans lived here, and nature was their god.
+
+- **The clans hide.** They kneel in a ring among the trees and strike once you stand in the middle. Listen: when the birds fall silent and
+  leaves stir without wind, stop and look. One who still kneels takes three times the harm from your blow. Leave, and they hide again.
+- **Druids** pray in a circle. Come near and they call roots out of the ground: when the earth stirs under you, step aside.
+- **Rootholm** is a hill fort: round houses, halls hung in giant trees, and in the middle a man of willow in a ring of stones.
+- **The Barrow** lies below. The great door is a dead tree, white as bone, in a silent grove, and druids guard it. Three small ways in
+  are hidden here too. Four tasks, four fire bowls, one last chest, new every week as in the catacombs.
+- **Amber** is mined from old stumps. A lamp of it is a still light that never burns down, and makes a town as fair as six blocks of marble.
+- **Rope** is cut from the tents and nets of the clans. It makes the grappling hook, for the trees they hide in.
+- **Vervain** grows wild, with violet flowers, and from its seeds on tilled soil. Two of it and berries brew a healing draught.
+
 ## The dead, and lit walls
 
 Every kind of land has its own force of the dead, with a threat level: calm, uneasy, dangerous or deadly.
@@ -581,7 +595,7 @@ stay with you. If everyone is down for six seconds the boss goes home
 and heals. After five minutes (seven for the Loam Heart) it rages and hits
 three times as hard. Beating one gives everyone there its trophy the first
 time (a crown, mantle, greaves or treads that turn blows aside, Rimefang,
-the Palm-leaf Fan, and the core of the Loam from the Loam Heart, for the best mace), and gold, starstone and glowshards every time.
+the Palm-leaf Fan, and the core of the Loam from the Loam Heart, for the best mace or wand), and gold, starstone and glowshards every time.
 
 In a world other than the first, the lairs and cities stand elsewhere: the
 top-right line shows the way.
@@ -636,6 +650,15 @@ it from burning you.
 - **Stone lions** guard the pagodas, the lair and the gates of Lanternfall. They open their eyes, a
   circle shows on the ground, and then they spit fire at it. Step out, or get past: they only look ahead.
   They let you by once you beat the boss, and those of Lanternfall once you freed it.
+- **The Fire Caves** of the Bull Demon King lie under the rock, on the same terms as the Catacombs of the plains: four tasks,
+  four cold braziers round the last chest, new every week. The great door is the **Bull Gate**, a red gate at the end of a stone
+  bridge over a river of lava, with two lions beside it and six guards behind. Two small ways in are hidden: not every shrine is
+  empty where incense still burns, and not every tea house has only a stove. Below, most rooms are islands with narrow paths over lava.
+- **His court** fights by the rules of a duel: one steps up at a time while the others watch, unless you come too close. A
+  **demon monk** steps out of your first blow and strikes back; hit him right after. A **fire demon** sets the floor alight where you
+  stand. A **horned lieutenant** shows on the ground where he will run: get out of the line, or he throws you into the lava.
+  They go round lava themselves. Two monks and a fire demon also wander the land.
+- **Tea houses** nobody keeps stand here and there, most with a small chest.
 - **Sulfur** is what you mine here: a yellow crust on black rock. No keg, breach charge or firework is
   made without it, in any land.
 - **Tea** is what you farm: wild bushes with white flowers stand on the ash. Each gives leaves and a seed.
@@ -721,7 +744,7 @@ The practice dummies cannot die; the bell calls three waves of creatures.
 | Rogue | Quiet Twins | Twin Fangs | Shadowstep | Vanish | Smoke Bomb | Storm of Knives |
 | Priest | Vesper | Whispered Pain | Renewal | Word of Warding | Night Terror | Starfire Lance |
 | Shaman | Mace | Hurl Element | Call Element | Summon Totem | Imbue Weapon | Avatar of the Elements |
-| Mage | Everprism | Fireball | Frost Ring | Blink | Frost Barrier | Falling Star |
+| Wizard | Wand | Lance | Reality Augment | Reality Denial | Aura | Singularity |
 | Warlock | Hollow Lantern | Creeping Blight | Ruin Bolt | Drink Life | Bind Imp | Night Gate |
 | Monk | Stillwater | Hundred Palms | Tumble | Low Sweep | Mountain Tea | Skyward Kick |
 | Druid | Elderbough | Moonfall | Grasping Roots | Regrowth | Bear Shape | Cat Shape |
@@ -753,6 +776,24 @@ bar shows every skill in the color of its element.
   starstone and heart at a forge. From glowshard on it takes points earned in the crafter's tree, yours or a friend's.
 - **Stats** are in the fighter's tree: Strength (clicks), Agility (critical blows), Intelligence
   (skills and healing) and Spirit (skills are ready sooner).
+
+### The wizard
+
+Bends reality because they understand it. The second class of the new system: each of the five
+skills comes in gravity, space, time and matter, picked with V as the shaman's elements are.
+
+| Skill | Gravity | Space | Time | Matter |
+|---|---|---|---|---|
+| Lance | A bolt that throws foes away | A tear in a cone, 8 m | Weak, ready again after a second | Bursts into shrapnel |
+| Reality Augment, where you look | Holds foes and hurts them each second | Pulls all to the middle and claps shut | Friends move, strike and recover faster | A wall of spikes that stays 8 seconds |
+| Reality Denial, on yourself | Jump three times as high, no harm from falls | Step to the place you look at | Back to where you were 5 seconds ago, the damage undone | Plasma: nothing hurts you, and foes you walk through burn |
+| Aura, 12 seconds | Rocks circle you and hit foes near | Foes are pushed away again and again | Foes near are slow, their shots fall | You take 45% less damage, friends near 20% |
+| Singularity, a black hole | Pulls faster and from farther | You are the hole, and it goes where you go | Ends in a stun of 4 seconds | Ends in shrapnel all round |
+
+- Left click hits with the wand itself, right click is a wand blast that flies 40 m, once a second, in the color of
+  the force you used last. Both count Strength only, so they stay weak while Intelligence makes the skills grow.
+- Bosses are hurt by all of it, but not moved or held.
+- **Better wands** are made as better maces are, from the wooden one up to the Heart wand.
 
 ## Sounds
 

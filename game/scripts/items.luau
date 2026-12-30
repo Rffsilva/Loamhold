@@ -13,7 +13,7 @@ M.ORDER = {
     "wood_shovel", "stone_shovel", "iron_shovel", "star_shovel", "wood_sword", "stone_sword", "iron_sword", "star_sword",
     "hide_helmet", "hide_plate", "hide_legs", "hide_boots", "iron_helmet", "iron_plate", "iron_legs", "iron_boots",
     "star_helmet", "star_plate", "star_legs", "star_boots",
-    "oathcleaver", "dawnhammer", "farwind", "quiet_twins", "vesper", "wood_mace", "everprism", "hollow_lantern", "stillwater", "elderbough", "duskfangs", "gravetide", "emberheart",
+    "oathcleaver", "dawnhammer", "farwind", "quiet_twins", "vesper", "wood_mace", "wood_wand", "hollow_lantern", "stillwater", "elderbough", "duskfangs", "gravetide", "emberheart",
     "town_center", "gold",
     "harrow_crown", "bramble_mantle", "crag_greaves", "dune_treads", "rimefang", "loamsong",
     "maul", "breach_charge",
@@ -32,6 +32,8 @@ M.ORDER = {
     "grapple", "belt_lantern", "parachute", "silver_necklace", "sand_veil", "smoke_pot", "fire_scarf",
     "marble", "marble_statue", "concrete", "olives", "olive_sapling", "olive_oil", "oil_lamp",
     "gold_bar",
+    "rope", "vervain", "vervain_seeds", "healing_draught",
+    "stone_wand", "iron_wand", "glow_wand", "star_wand", "heart_wand",
     "o_roman", "o_celtic", "o_inca", "o_egyptian", "o_norse", "o_chinese",
 }
 
@@ -94,8 +96,12 @@ item("olives", "Olives", "Pick them from the olive trees of the plains. Four pre
 item("olive_sapling", "Olive sapling", "Plant it on grass or dirt with room above. It bears olives again and again")
 item("olive_oil", "Olive oil", "Burns in lamps. Hold right click to pour it on your food:\nyou don't get hungry for 4 minutes", { food = 6, keeps = 240 })
 item("oil_lamp", "Oil lamp", "Shines twice as far as a lantern, in the hand too.\nKeeps creatures of the night away over twice the distance")
+item("rope", "Rope", "Hemp, twisted by the clans of the forest. Cut it from their tents and nets")
+item("vervain", "Vervain", "The druids' herb. It heals: brew it with berries")
+item("vervain_seeds", "Vervain seeds", "Plant them on tilled soil. Two or three herbs from each")
+item("healing_draught", "Healing draught", "Vervain and berries. Hold right click to drink: heals you", { heals = 60, food = 0, max = 16 })
 item("thatch", "Thatch", "Roofs of the plains")
-item("amber_lamp", "Amber lamp", "A block of light. Keeps creatures of the night away")
+item("amber_lamp", "Amber lamp", "A block of still light that never burns down. Keeps creatures of\nthe night away, and makes a town as fair as six blocks of marble")
 item("obsidian_brick", "Obsidian brick", "Kegs don't break it")
 item("tar_planks", "Tarred planks")
 item("ice_brick", "Ice brick", "It never melts")
@@ -187,7 +193,7 @@ for name, set in SETS do
         if more.sooner then
             tip ..= "\nSkills are ready " .. percent(more.sooner) .. " sooner"
         elseif more.crit then
-            tip ..= "\n" .. percent(more.crit) .. " more critical blows (maces)"
+            tip ..= "\n" .. percent(more.crit) .. " more critical blows (maces and wands)"
         else
             tip ..= "\nFoes you hurt come for you: " .. percent(more.threat) .. " more threat"
         end
@@ -202,10 +208,10 @@ item("crag_greaves", "Crag Greaves", "Stone from Cragmaw's knees.\nTurns away 26
 item("dune_treads", "Dune Treads", "The Sand Tyrant's shell, made into boots.\nTurns away 13% of every blow", { max = 1, uses = 4000, part = 4, cut = 0.13 })
 item("rimefang", "Rimefang", "A tooth of Rimewarden's ice. Hits for 52 damage", { max = 1, uses = 4000, tool = "sword", tier = 4, damage = 52 })
 item("palm_fan", "Palm-leaf Fan", "It puts out any fire: in your hand, you walk on lava unharmed.\nHits for 44 damage and blows back whoever stands before you", { max = 1, uses = 4000, tool = "sword", tier = 4, damage = 44 })
--- (no longer dropped: the Loam Heart leaves its core, for the last mace)
+-- (no longer dropped: the Loam Heart leaves its core, for the last mace or wand)
 item("loamsong", "Loamsong", "Grown from the Loam Heart itself. Hits for 64 damage", { max = 1, uses = 6000, tool = "sword", tier = 4, damage = 64 })
 
-item("loam_core", "Core of the Loam", "The Loam Heart's own heart, still beating.\nA crafter can set it in a starstone mace", { max = 4 })
+item("loam_core", "Core of the Loam", "The Loam Heart's own heart, still beating.\nA crafter can set it in a starstone mace or wand", { max = 4 })
 
 -- What is worn for the place one goes to (utility.luau): one or two from each land, in slots of their own.
 item("grapple", "Grappling hook", "Worn on the belt. Its key throws it where you look, up to 24 m,\nand pulls you there: into a tree, up a cliff, onto a wall", { max = 1, utility = true })
@@ -233,7 +239,7 @@ item("breach_charge", "Breach charge", "Right click to throw it. It sticks, and 
 -- Those of the new classes are made, and made better: one item for each step.
 local classes = require("classes")
 for id, t in classes.TIER do
-    item(id, t.label, t.class.name .. ". " .. t.class.about .. "\nClicks and skills: " .. math.round(100 * t.strength) .. "%\n1 to 5: skills   Right click: your imbued blow   V: choose your elements", {
+    item(id, t.label, t.class.name .. ". " .. t.class.about .. "\nClicks and skills: " .. math.round(100 * t.strength) .. "%\n1 to 5: skills   Right click: " .. t.class.right .. "   V: choose what each skill does", {
         max = 1, class = t.class.id, strength = t.strength, crafter = if t.crafter > 0 then t.crafter else nil })
 end
 for _, c in classes.LIST do
@@ -320,7 +326,7 @@ M.BLOCKS = {
     { "forge", model = "i_forge", hard = 3.4, tool = "pick", tier = 1, use = true, faces = true },
     { "loom", model = "i_loom", hard = 2.4, tool = "axe", use = true, faces = true },
     { "thatch", fill = "thatch", hard = 0.8, tool = "axe" },
-    { "amber_lamp", model = "i_amber_lamp", hard = 0.8 },
+    { "amber_lamp", model = "i_amber_lamp", hard = 0.8, fair = 6 },
     { "obsidian_brick", model = "i_obsidian_brick", hard = 5, tool = "pick", tier = 2, proof = true },
     { "tar_planks", model = "i_tar_planks", hard = 2.4, tool = "axe" },
     { "ice_brick", model = "i_ice_brick", hard = 1.8, tool = "pick", tier = 1 },
@@ -344,6 +350,10 @@ M.BLOCKS = {
     { "olive2", model = "b_olive2", hard = 1.6, tool = "axe", plant = "olive", crown = 1, drop = "olive_sapling" },
     { "olive3", model = "b_olive3", hard = 0.4, plant = "olive", crown = 1, use = true },
     { "oil_lamp", model = "i_oil_lamp", hard = 0.2 },
+    { "rope", model = "i_rope", hard = 0.2 },
+    { "wild_vervain", model = "b_wild_vervain", hard = 0.15, drop = "vervain", also = "vervain_seeds", xp = 3 },
+    { "vervain1", model = "b_vervain1", hard = 0.05 }, { "vervain2", model = "b_vervain2", hard = 0.05 },
+    { "vervain3", model = "b_vervain3", hard = 0.05 }, { "vervain4", model = "b_vervain4", hard = 0.05 },
 }
 M.B = {}
 for i, b in M.BLOCKS do
@@ -357,6 +367,7 @@ end
 M.CROPS = {
     seeds = { name = "crop", gives = "wheat", least = 1, most = 2 },
     tea_seeds = { name = "tea", gives = "tea_leaves", least = 2, most = 3, stays = 2 },
+    vervain_seeds = { name = "vervain", gives = "vervain", least = 2, most = 3 },
 }
 M.CROP = {} -- block -> { seed, stage, ripe, of }
 for seed, c in M.CROPS do
@@ -378,7 +389,7 @@ end
 
 -- The world's own ground, told by its material.
 M.GROUND = {
-    meadow = "grass", wheat_ground = "grass", grass_ground = "grass", wheat_stem = "air", wheat_ear = "air", tall_blade = "air", tall_tip = "air", poppy = "air", grass = "grass", undergrowth = "grass", dirt = "dirt", sand = "sand", snow = "snow", water = "water",
+    moss_ground = "grass", fern = "air", fern_tip = "air", meadow = "grass", wheat_ground = "grass", grass_ground = "grass", wheat_stem = "air", wheat_ear = "air", tall_blade = "air", tall_tip = "air", poppy = "air", grass = "grass", undergrowth = "grass", dirt = "dirt", sand = "sand", snow = "snow", water = "water",
     rock = "stone", moss_rock = "stone", lib_stone = "stone", lib_stone_dark = "stone", ruin_stone = "stone",
     bark = "log", lib_bark = "log", ash = "ash", basalt = "basalt", lava = "lava", leaf_red = "leaves", leaves = "leaves", leaves_dark = "leaves", lib_leaf = "leaves", lib_leaf_dark = "leaves", lib_leaf_light = "leaves",
     coal_ore = "coal_ore", iron_ore = "iron_ore", glowshard = "glow_ore", starstone = "star_ore", gold_ore = "gold_ore", copper_ore = "copper_ore", obsidian = "obsidian", tar = "tar", thatch = "thatch", lib_black = "bedrock", cloth_white = "wool",
@@ -386,8 +397,8 @@ M.GROUND = {
 
 -- What the lands' own places are built of (sources/lands).
 for block, list in {
-    stone = { "travertine", "tufa", "tufa_dark", "basalt" }, marble = { "marble" }, concrete = { "roman_concrete" }, stone_brick = { "stucco", "roman_red", "roman_ochre", "bronze" }, brick = { "terracotta" },
-    leaves = { "cypress", "olive_leaf" }, wool = { "cloth_red" },
+    stone = { "travertine", "tufa", "tufa_dark", "basalt", "menhir", "menhir_dark", "spiral_glow" }, dirt = { "barrow_earth" }, log = { "bone_wood", "bone_wood_dark" }, rope = { "hemp_rope" }, marble = { "marble" }, concrete = { "roman_concrete" }, stone_brick = { "stucco", "roman_red", "roman_ochre", "bronze" }, brick = { "terracotta" },
+    leaves = { "cypress", "olive_leaf", "oak_moss" }, wool = { "cloth_red", "woad", "su_leather" },
 } do
     for _, material in list do
         M.GROUND[material] = block
@@ -405,7 +416,7 @@ end
 -- and what its maker needs to have earned in the crafter's tree.
 local L = { p = "planks", s = "stone", o = "log", t = "stick", c = "coal", i = "ingot", m = "starstone", h = "hide", w = "wool", g = "glowshard",
     f = "feather", d = "gloom", a = "sand", e = "wheat", b = "berries",
-    v = "wood_mace", k = "copper", l = "flax", r = "amber", n = "obsidian", q = "tar", j = "ice_crystal", u = "cinnabar", x = "brick", y = "sulfur", M = "marble", z = "olives", O = "olive_oil", G = "gold_bar" }
+    v = "wood_mace", W = "wood_wand", k = "copper", l = "flax", r = "amber", n = "obsidian", q = "tar", j = "ice_crystal", u = "cinnabar", x = "brick", y = "sulfur", M = "marble", z = "olives", O = "olive_oil", G = "gold_bar", V = "vervain" }
 M.RECIPES = {}
 local function recipe(out, n, ...)
     local rows, cost, cells, wide = { ... }, {}, {}, 0
@@ -467,10 +478,14 @@ recipe("red_planks", 8, "ppp", "pup", "ppp")
 recipe("fireworks", 3, "u", "y", "t")
 recipe("marble_statue", 1, "MM", "MM", "MM")
 recipe("olive_oil", 2, "zz", "zz")
+recipe("healing_draught", 1, "VV", "b")
 recipe("oil_lamp", 2, "O", "x")
 -- the same mace, made better and better
 recipe("wood_mace", 1, "ppp", "ppp", " t ")
 recipe("stone_mace", 1, "sss", "svs", "sss")
+-- and the wand
+recipe("wood_wand", 1, "  p", " t ", "t  ")
+recipe("stone_wand", 1, " ss", " Ws", "s  ")
 
 at("forge", "carbon", 1, { coal = 2 })
 at("forge", "steel", 1, { ingot = 1, carbon = 1 }, 3)
@@ -490,6 +505,10 @@ at("forge", "iron_mace", 1, { stone_mace = 1, ingot = 4 })
 at("forge", "glow_mace", 1, { iron_mace = 1, glowshard = 8 })
 at("forge", "star_mace", 1, { glow_mace = 1, starstone = 4 })
 at("forge", "heart_mace", 1, { star_mace = 1, loam_core = 1, starstone = 3 })
+at("forge", "iron_wand", 1, { stone_wand = 1, ingot = 4 })
+at("forge", "glow_wand", 1, { iron_wand = 1, glowshard = 8 })
+at("forge", "star_wand", 1, { glow_wand = 1, starstone = 4 })
+at("forge", "heart_wand", 1, { star_wand = 1, loam_core = 1, starstone = 3 })
 -- Armour: the first of each kind is made, the better one is the same piece made better.
 for i, part in M.PARTS do
     at("forge", "iron_" .. part, 1, { ingot = ({ 5, 8, 7, 4 })[i] })

@@ -1,0 +1,29 @@
+format = 1
+model = "f51b7986b9e75edc0acc1a5dac6bc910"
+size = [
+    16,
+    16,
+    1,
+]
+solid = 154
+description = ""
+source = "imported from i_wz_3_gravity.vox"
+created = "2026-12-30T16:07:03Z"
+materials = [
+    [
+    3892,
+    82,
+],
+    [
+    430,
+    24,
+],
+    [
+    447,
+    24,
+],
+    [
+    3909,
+    24,
+],
+]

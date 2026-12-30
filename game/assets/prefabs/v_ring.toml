@@ -1,0 +1,29 @@
+format = 1
+model = "dda93f4eea5ac5d72670e3d9f4010f96"
+size = [
+    48,
+    32,
+    48,
+]
+solid = 2652
+description = "of the fire caves: ring"
+source = "sources/lands"
+created = "2026-12-30T16:13:32Z"
+materials = [
+    [
+    2009,
+    268,
+],
+    [
+    2328,
+    24,
+],
+    [
+    3933,
+    360,
+],
+    [
+    3935,
+    2000,
+],
+]

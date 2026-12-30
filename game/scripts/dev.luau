@@ -29,6 +29,7 @@ local trees = require("trees")
 local city = require("city")
 local zombies = require("zombies")
 local void = require("void")
+local warbands = require("warbands")
 local pets = require("pets")
 local horde = require("horde")
 local merchants = require("merchants")
@@ -225,7 +226,7 @@ local function new_line(p)
             local x, z = math.floor(m.x + math.cos(a) * r), math.floor(m.z + math.sin(a) * r)
             local b = lands.exact(x, z)
             local y = b ~= here and LANDS[b] and host.ground(x, z)
-            if y and y >= 3 and math.abs(y - m.y) < 9 and not lands.wet(x, z, y) and not town.found(p, { x = x, y = y, z = z }) then
+            if y and y >= 3 and not lands.wet(x, z, y) and not town.found(p, { x = x, y = y, z = z }) then
                 for _, o in town.own(p) do
                     if o ~= t then
                         lay(o)
@@ -377,7 +378,7 @@ local function in_front(p, n, away)
     local list = {}
     for i = 1, n do
         local side = (i - (n + 1) / 2) * 1.8
-        local far = (away or 5.5) + 3 * game.random() -- not all in one another
+        local far = (away or 5.5) + (if away then 0 elseif n == 1 then 1.8 else 3 * game.random()) -- one alone always at the same spot, more not all in one another
         local x, z = e.pos.x + f.x * far - f.z * side, e.pos.z + f.z * far + f.x * side
         local y = host.ground(x, z)
         if not y or math.abs(y - e.pos.y) > 6 then
@@ -564,6 +565,7 @@ local KITS = {
     { "Cloth, leather and metal armour", {} },
     { "Worn things of the lands", { { "grapple", 1 }, { "belt_lantern", 1 }, { "parachute", 1 }, { "silver_necklace", 1 }, { "sand_veil", 1 }, { "smoke_pot", 1 }, { "fire_scarf", 1 } } },
     { "Goods of the plains", { { "marble", 64 }, { "marble_statue", 4 }, { "concrete", 64 }, { "olives", 16 }, { "olive_sapling", 8 }, { "olive_oil", 8 }, { "oil_lamp", 8 } } },
+    { "Goods of the forest", { { "amber_lamp", 16 }, { "rope", 32 }, { "vervain_seeds", 8 }, { "healing_draught", 4 }, { "vervain", 16 }, { "amber", 16 } } },
     { "Clothes of the lands", { { "o_roman", 1 }, { "o_celtic", 1 }, { "o_inca", 1 }, { "o_egyptian", 1 }, { "o_norse", 1 }, { "o_chinese", 1 } } },
 }
 for _, set in { "linen", "weave", "hide", "bonehide", "iron", "star" } do
@@ -827,6 +829,14 @@ local LISTS = {
                 dungeon.skip()
                 note(p, "A week is over: the deep falls in and is new.")
             end },
+            { name = "The Bull Gate", run = function(p)
+                local D = dungeon.near(game.entity(p).pos, "volcano")
+                if D then
+                    go(p, dungeon.above(D), "The way into the fire caves", true)
+                else
+                    note(p, "No way into the fire caves has been found yet: go closer to the volcano.")
+                end
+            end },
         }
     end,
     ru = function()
@@ -1019,6 +1029,19 @@ local LISTS = {
         end
         return list
     end,
+    ba = function() -- a band of a land's people, as they stand in the wild
+        local list = {}
+        for _, b in { { "rome", "The legion", 8 }, { "celt", "The clans", 8 }, { "druids", "The druids", 7 } } do
+            table.insert(list, { name = b[2], run = function(p)
+                local at = in_front(p, 1, 13)[1]
+                if at then
+                    warbands.band(b[1], at, { count = b[3] })
+                end
+                note(p, if at then b[2] .. ": " .. b[3] .. " of them, 13 m in front of you." else "No room for them here.")
+            end })
+        end
+        return list
+    end,
     fo = function()
         local list = {}
         for _, kind in { "gloomling", "rattler", "puffcap" } do
@@ -1172,7 +1195,7 @@ local LISTS = {
 
 local PAGES = {
     player = { "sw", "sp", "act", "bag" }, items = { "gr", "kit" }, go = { "pl", "ru", "la", "ci", "bi" }, world = { "tm", "ck", "we", "mr", "mb", "mc" },
-    creatures = { "many", "fo", "zo", "an", "hp", "bo", "cx" }, suits = { "su", "cl", "co" }, info = { "inf" },
+    creatures = { "many", "fo", "zo", "ba", "an", "hp", "bo", "cx" }, suits = { "su", "cl", "co" }, info = { "inf" },
 }
 
 ---------------------------------------------------------------- the numbers

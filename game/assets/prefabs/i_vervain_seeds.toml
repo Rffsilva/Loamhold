@@ -1,0 +1,30 @@
+format = 1
+model = "bc95606f175ef290625d7b3489a999fe"
+size = [
+    9,
+    4,
+    7,
+]
+solid = 34
+description = "a little heap of vervain seeds"
+source = "written in Clay (assets/clay/i_vervain_seeds.clay)"
+created = "2026-12-30T16:13:47Z"
+materials = [
+    [
+    3469,
+    26,
+],
+    [
+    1236,
+    8,
+],
+]
+
+[fine]
+model = "6cc9d5e36666938781c41607039f97a5"
+size = [
+    33,
+    15,
+    25,
+]
+detail = 4

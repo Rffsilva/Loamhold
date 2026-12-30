@@ -155,18 +155,29 @@ Ricardo (2026-12-30): running, dodging and jumping tire you. `scripts/stamina.lu
 
 ## Lands with a people, and the deep: the rules
 
-The plains are Rome (the first land done like this). Each land gets the same six things, as data:
+The plains are Rome (the first land done like this). The forest is the Celts'. Each land gets the same six things, as data:
 
-- **Ground cover**: `scripts/fields.luau` (wheat, high grass). Its plants are of `liquid` materials, in columns of at most 6 voxels:
+- **Ground cover**: `scripts/fields.luau` (wheat, high grass; ferns, which grow under trees). Its plants are of `liquid` materials, in columns of at most 6 voxels:
   one walks through, and `land.name` says "air" there. A field is never saved.
 - **Places**: `places.LANDS[land]`, the models in `scripts/sites.luau`. A piece of 92 m has the same place in every session, worked out
   from where it is; its chest holds something for each player once ("hoards" in saves.luau).
 - **People**: `warbands.KINDS` (one of them) and `warbands.PEOPLES` (how they fight together). Romans march in fours or eights and close their shields.
+  The clans (`scripts/clans.luau`) fight by ambush: they ask for awareness. They kneel in a ring round a place (`u.low`),
+  and rise once somebody is in the middle of it. They must always give a sign first (a leaf, a sound), and a blow at one who kneels
+  counts three times. Druids pray until one is near, then call roots where one stands: they show 1.15 s before they hold.
 - **The deep**: `dungeon.LANDS[land]`: ways in, look, dead, words. Every square of 2 km has one great door for each land in it.
   A small way in must look a little wrong, as if somebody made it: never just a hole.
+  `tablet`, `ferry`, `coin` and the words beside them are a land's own name stones, ferryman and coins.
+  On hills (`bumps`) a place is cut into the slope; heights are asked of `nodes.ground`, which does not count trees.
 - **Materials**, three for each land: one to mine, one to take from buildings, one to farm. They give utility, never better gear.
   Trees that bear are in `items.PLANTS` and `items.SEEDS`, crops on tilled soil in `items.CROPS`.
 - **The city**: `scripts/city.luau`, and the look of the dead in it by `look`.
+
+The volcano has the last four of these too: its deep is `dungeon.LANDS.volcano` with `lava = true` (rooms become islands and paths over
+lava, see `flood`), its people the `court` in `warbands.luau` (duels, one at a time; `wary`: they find their way round lava with `round`,
+since `stride.luau` knows nothing of it), its models `sources/lands/china.py`. A way in with `life` has something living at it
+(`dungeon.LIFE`, filled by `volcano.luau`: the lions, the incense). Lava pools wait until `dungeon.settled`, or they would spoil the door's ground.
+`game.edits` takes 1000 boxes at most and drops the whole list beyond that.
 
 The deep is new once a week, the same for everybody: `dungeon.week()`. On the always-on server that is seven real days of it running (kept
 over restarts, key "deep"), in any other game seven days of the game, since scripts have no real clock (engine issue 275). Three minutes
@@ -174,7 +185,8 @@ of warning, then whoever is inside dies and what they carried lies on the land a
 The great door moves every second week, once nobody is near. Nothing in the deep can be built in or saved.
 
 The models are made by `sources/lands/*.py` (art/models are never changed by hand). Material ids 1281 to 1629 are kept for lands.
-To see it: developer menu, Go: "Great door", "The last chest", "Light the braziers", "The deep: a week on". Goods: Items, "Goods of the plains".
+To see it: developer menu, Go: "Great door", "The last chest", "Light the braziers", "The deep: a week on", "The Bull Gate" (within 1 km of its square). Goods: Items, "Goods of the plains", "Goods of the forest". Creatures: "The legion", "The clans", "The druids".
+To a land: Go, the lair of its boss, then "Great door".
 
 ## The explorer: the rules
 
@@ -426,18 +438,23 @@ creatures carry; `vein` in `scripts/nodes.luau` where it lies.
 - How far a player draws is `sight` (the field map and the talent Far sight); a survey draws a strip (`M.survey`), some squares a tick.
 - "Map table" is the table in a town center; this one is always called "house map".
 
-## The new classes (the shaman first)
+## The new classes (shaman, wizard)
 
 The owner designs them one at a time and the old class weapons stay until their class is
 replaced. Build nothing for a class before its design is settled.
 
 - `classes.luau`: `new = true` and `tiers` (item, label, strength, points of the crafter's tree). `scripts/shaman.luau`
-  has all of the shaman: `SKILLS[skill][element]`, the clicks, the page (`assets/ui/shaman.glass`), the glow.
+  has all of the shaman: `SKILLS[skill][element]`, the clicks, the glow; `scripts/wizard.luau` the same for the wizard.
+  What they share is `scripts/school.luau`: which version each skill is in, the page (`assets/ui/shaman.glass`), shots,
+  the glow. A new class registers itself there (`school.CLASS.<id>`). Pictures and models of the wizard: `sources/wizard/build.py`.
 - No luck in fights. Critical blows go through `combat.crit(p)`: one roll for each action, whatever it hits. At 10% the
   chance is 1 in 10, then 1 in 9, and so on, until one comes. What goes on by itself (rain, totems, burns) never rolls.
 - Strength is for clicks only and Intelligence never makes a swing stronger, only magic added to it. Spirit shortens
   skills. They are in `trees.luau` (`stats`); `combat.of(p).stats` overrides them for a test.
 - What is called stays where it was called. Totems have the kind `totem`: shots and aim pass through them.
+- What drags or pushes a foe again and again uses `combat.drag`, or `combat.sweep` before the push: else it walks on against
+  it. Ask `combat.heavy(id)` first: bosses are never moved or held. In a buff, `untouched` stops all damage and `light`
+  lets somebody out of breath jump as high as the buff's `lift` says.
 - Foes' shots: put the id in `combat.hostile`, or the totem of air can't pull it in. Foes that choose whom to hit ask
   `combat.taunted(id)` first (it returns a player's id).
 - First person with a new class's weapon is the real body (`scripts/own.luau`): the camera at the eyes, the figure drawn a

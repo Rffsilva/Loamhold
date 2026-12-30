@@ -1,0 +1,7 @@
+flare wz_aura_matter "plates of hard matter stand round the body"
+loop 1.6
+color main #ff6aa8
+color core #ffd8ea
+at 0 shard count=6 on=body pos=0,0.95,0 area=0.95 within=rim speed=0 rise=0 orbit=225 seed=4 size=0.26..0.34 stretch=1.6 life=1.6 follow eaten=0 fade=0.85 core=core color=main edge=#8a2458
+at 0-1.6 ring on=body pos=0,0.08,0 face=ground size=2.2 width=0.09 follow
+at 0-1.6 spark rate=10 on=body pos=0,0.1,0 area=0.9 within=rim dir=up speed=0.8..1.6 size=0.05>0.02 life=0.5..0.8 color=core>main

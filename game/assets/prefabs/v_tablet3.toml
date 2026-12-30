@@ -1,0 +1,29 @@
+format = 1
+model = "17f9bcfb8f5ee40be2d8747b11fedd1b"
+size = [
+    16,
+    32,
+    16,
+]
+solid = 2184
+description = "of the fire caves: tablet3"
+source = "sources/lands"
+created = "2026-12-30T16:13:32Z"
+materials = [
+    [
+    2002,
+    704,
+],
+    [
+    2009,
+    1134,
+],
+    [
+    3933,
+    136,
+],
+    [
+    3934,
+    210,
+],
+]

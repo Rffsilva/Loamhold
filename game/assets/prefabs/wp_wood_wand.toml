@@ -1,0 +1,24 @@
+format = 1
+model = "13c5afaccce08bd8e0fe839d4c8fffe1"
+size = [
+    2,
+    13,
+    1,
+]
+solid = 1
+description = "a wooden wand: a twig with a knot at its end"
+source = "written in Clay (assets/clay/wp_wood_wand.clay)"
+created = "2026-12-30T16:14:31Z"
+materials = [[
+    3914,
+    1,
+]]
+
+[fine]
+model = "e41dcc3adae7dbd82d2bd09511b6604a"
+size = [
+    5,
+    52,
+    4,
+]
+detail = 4

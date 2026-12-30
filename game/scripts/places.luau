@@ -11,6 +11,7 @@ local kit = require("kit/core")
 local land = require("land")
 local lands = require("lands")
 local fields = require("fields")
+local nodes = require("nodes")
 local warbands = require("warbands")
 local SITES = require("sites")
 local M = {}
@@ -39,12 +40,33 @@ M.LANDS = {
         { share = 0.07, band = { "rome", 4, 0, 0 } }, -- a patrol on its way
         { share = 0.06, sites = { "r_olive", "r_cypress" }, around = { "r_olive", 3 } },
     },
+    volcano = {
+        ground = "ash",
+        { share = 0.06, sites = { "v_teahouse" }, name = "Tea house", chest = { 2, 0, 5 }, loot = "tea" },
+        { share = 0.05, band = { "court", 3, 0, 0 } }, -- two monks and a fire demon on their way
+    },
+    forest = {
+        ground = "grass", bumps = 5, tries = 7,
+        { share = 0.08, sites = { "k_henge" }, name = "Stone ring", chest = { 8, 1.1, 8 }, loot = "gift" },
+        { share = 0.07, sites = { "k_dolmen" }, name = "Old grave", chest = { 4, 0, 4 }, loot = "gift", band = { "celt", 4, 4, -9 } },
+        { share = 0.09, sites = { "k_hamlet" }, name = "Round houses", chest = { 7, 0, 14 }, loot = "hut", band = { "celt", 4, 12, 7 } },
+        { share = 0.09, sites = { "k_camp" }, name = "Camp of the clans", chest = { 11, 0, 17 }, loot = "clans", band = { "celt", 8, 11, 9 }, guard = true },
+        { share = 0.06, sites = { "k_log" } },
+        { share = 0.06, sites = { "k_stone" } },
+        { share = 0.06, sites = { "k_spring" }, name = "Holy spring" },
+        { share = 0.05, sites = { "k_idol_site" }, name = "Wooden god" },
+        { share = 0.12, sites = { "k_oak" } },
+        { share = 0.12, band = { "celt", 5, 0, 0 } }, -- nothing to see there. That is the point.
+    },
 }
 
 -- What a chest may hold: { item, at least, at most, how often }.
 M.LOOT = {
     house = { { "bread", 1, 3, 1 }, { "gold", 2, 6, 1 }, { "olives", 2, 5, 0.6 }, { "olive_oil", 1, 2, 0.4 }, { "flax", 2, 5, 0.6 }, { "ingot", 1, 3, 0.5 }, { "tonic", 1, 1, 0.35 }, { "lantern", 1, 2, 0.4 } },
+    hut = { { "bread", 1, 3, 1 }, { "rope", 2, 5, 1 }, { "vervain", 1, 3, 0.7 }, { "vervain_seeds", 1, 3, 0.6 }, { "gold", 1, 4, 0.8 }, { "hide", 2, 4, 0.6 }, { "healing_draught", 1, 1, 0.35 } },
+    clans = { { "arrow", 8, 16, 1 }, { "rope", 4, 8, 1 }, { "amber", 3, 6, 0.9 }, { "healing_draught", 1, 2, 0.6 }, { "gold", 3, 7, 1 }, { "ingot", 1, 4, 0.7 }, { "starstone", 1, 1, 0.3 } },
     gift = { { "gold", 3, 7, 1 }, { "tonic", 1, 2, 0.7 }, { "glowshard", 1, 3, 0.6 } },
+    tea = { { "tea_leaves", 3, 6, 1 }, { "rock_tea", 1, 2, 0.8 }, { "tea_seeds", 1, 3, 0.6 }, { "gold", 2, 5, 0.7 }, { "sulfur", 1, 3, 0.5 } },
     camp = { { "arrow", 8, 16, 1 }, { "ingot", 2, 5, 1 }, { "gold", 4, 9, 1 }, { "bread", 2, 4, 0.8 }, { "tonic", 1, 2, 0.6 }, { "starstone", 1, 1, 0.3 } },
 }
 
@@ -105,6 +127,9 @@ function M.lay(p, bare)
     if not bare then
         local x0, z0, x1, z1 = bounds(p, 1)
         land.box({ x = x0, y = p.y, z = z0 }, { x = x1, y = p.y + s.tall - s.deep + 2, z = z1 }, nil)
+        if lands.of(p.x, p.z) == "forest" then -- no tree is left standing over it
+            land.box({ x = x0, y = p.y, z = z0 }, { x = x1, y = p.y + 15, z = z1 }, nil)
+        end
     end
     for _, q in p.kind and p.kind.pits or {} do -- what is dug out of the ground there
         local ax, az = out(p, q[1], q[3])
@@ -126,11 +151,11 @@ function M.lay(p, bare)
 end
 
 -- The ground as if nothing had ever stood there.
-function M.erase(p, ground)
+function M.erase(p, ground, soil)
     local s = SITES[p.site]
     local x0, z0, x1, z1 = bounds(p, 0)
     land.box({ x = x0, y = p.y, z = z0 }, { x = x1, y = p.y + s.tall - s.deep + 1, z = z1 }, nil)
-    land.box({ x = x0, y = p.y - s.deep - 1, z = z0 }, { x = x1, y = p.y - 1, z = z1 }, "dirt")
+    land.box({ x = x0, y = p.y - s.deep - 1, z = z0 }, { x = x1, y = p.y - 1, z = z1 }, soil or "dirt")
     land.box({ x = x0, y = p.y - 1, z = z0 }, { x = x1, y = p.y, z = z1 }, ground)
     fields.forget(x0, z0, x1, z1)
     p.laid = false
@@ -142,8 +167,9 @@ function M.level(x, z, w, d, breathe)
     local nx, nz = math.clamp(math.ceil(w / 7), 1, 6), math.clamp(math.ceil(d / 7), 1, 6)
     for i = 0, nx do
         for k = 0, nz do
-            local y = host.ground(math.floor(x - w / 2 + w * i / nx) + 0.5, math.floor(z - d / 2 + d * k / nz) + 0.5)
-            if not y or lands.wet(math.floor(x - w / 2 + w * i / nx) + 0.5, math.floor(z - d / 2 + d * k / nz) + 0.5, y) then
+            local px, pz = math.floor(x - w / 2 + w * i / nx) + 0.5, math.floor(z - d / 2 + d * k / nz) + 0.5
+            local y = nodes.ground(px, pz)
+            if not y or lands.wet(px, pz, y) then
                 return nil
             end
             table.insert(ys, y)
@@ -153,7 +179,8 @@ function M.level(x, z, w, d, breathe)
         end
     end
     table.sort(ys)
-    return ys[math.ceil(#ys / 2)], ys[#ys] - ys[1], ys[1]
+    local bumps = ys[#ys] - ys[1] -- on a slope a place is cut into the hill rather than left hanging
+    return ys[math.ceil(#ys * (if bumps > 3 then 0.3 else 0.5))], bumps, ys[1]
 end
 
 ---------------------------------------------------------------- what stands where
@@ -195,7 +222,7 @@ local function plan(cx, cz)
     local turn = math.floor(hash(cx, cz, 53) * 4)
     local s = if site then SITES[site] else { 6, 6 }
     local room = math.max(0, CELL / 2 - math.max(s[1], s[2]) / 2 - 9)
-    for try = 0, 3 do
+    for try = 0, of.tries or 3 do
         local x, z = mx + (hash(cx, cz, 54 + try) * 2 - 1) * room, mz + (hash(cx, cz, 64 + try) * 2 - 1) * room
         local p = if site then M.site(site, x, 0, z, turn) else { x = math.floor(x), z = math.floor(z), w = 6, d = 6, turn = 0 }
         local x0, z0, x1, z1 = bounds(p, 2)
@@ -205,7 +232,7 @@ local function plan(cx, cz)
         end
         if ok then
             local y, bumps, low = M.level(x, z, p.w, p.d)
-            if y and low >= 1 and bumps <= (if s.deep then math.min(s.deep, 3) else 6) then
+            if y and low >= 1 and bumps <= (if s.deep then of.bumps or math.min(s.deep, 3) else 9) then
                 p.y, p.kind, p.of, p.key = y, kind, of, "p" .. cx .. "," .. cz
                 return p
             end
@@ -290,7 +317,7 @@ local function wake(p)
     if p.site then
         x, z = out(p, b[3], b[4])
     end
-    local y = host.ground(x, z) or p.y
+    local y = nodes.ground(x, z) or p.y
     p.band = warbands.band(b[1], { x = x, y = if p.site then p.y else y, z = z }, {
         count = b[2], guard = p.kind.guard, yaw = hash(p.x, p.z, 90) * 360,
         gone = function()

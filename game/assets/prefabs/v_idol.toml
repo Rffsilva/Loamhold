@@ -1,0 +1,33 @@
+format = 1
+model = "c35ada6c4728279ab4385bc2b5102314"
+size = [
+    16,
+    64,
+    16,
+]
+solid = 3907
+description = "of the fire caves: idol"
+source = "sources/lands"
+created = "2026-12-30T16:20:31Z"
+materials = [
+    [
+    271,
+    2,
+],
+    [
+    2002,
+    1960,
+],
+    [
+    2009,
+    117,
+],
+    [
+    2319,
+    44,
+],
+    [
+    2328,
+    1784,
+],
+]

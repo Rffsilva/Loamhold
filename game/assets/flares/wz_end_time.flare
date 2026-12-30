@@ -1,0 +1,14 @@
+flare wz_end_time "a black hole bursts and time stops for those round it, 9 m"
+color main #a884ff
+color core #ffffff
+color edge #1c1030
+at 0 star pos=0,1.6,0 size=4>8:out width=0.25 life=0.13
+at 0 disc pos=0,1.6,0 size=2.4>7:out rough=0.7 life=0.35 eaten=0>0.15>1
+at 0 ring pos=0,0.08,0 face=ground size=2>18:out width=1>0.06 life=0.5 eaten=0>0.1>1
+at 0.08 ring pos=0,0.08,0 face=ground size=1>13:out width=0.6>0.05 life=0.5 color=core eaten=0>0.1>1
+at 0 spark count=44 pos=0,1.6,0 dir=out speed=10..22 drag=2 size=0.14>0.02 stretch=7 life=0.35..0.6 color=core>main
+at 0 crack on=ground face=ground size=8 width=0.14 life=1.4 color=edge eaten=0>0@0.5>1
+at 0 light pos=0,1.6,0 size=18 amount=3>0 life=0.5
+at 0 shake amount=0.05>0 life=0.5
+at 0.1 ring pos=0,1.2,0 face=ground size=18 width=0.08 life=1.6 fade=1>0
+at 0.1 spark count=60 pos=0,1.2,0 area=8 within=floor speed=0 size=0.09 stretch=1 life=1.2..2 fade=1>1>0 color=core>main

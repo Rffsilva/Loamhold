@@ -1,0 +1,7 @@
+model p_wz_gravity "a gravity lance: a heavy ball that drags a ring along"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color a #b278ff glow=0.35
+color b #2c2340
+ball at=0,0.25,0 size=0.36 color=b
+ring r=0.24 thick=0.05 at=0,0.25,0 aim=front color=a
+hull 0.42,0.25,0 0.12,0.33,0 0.12,0.17,0 0.12,0.25,0.08 0.12,0.25,-0.08 color=a

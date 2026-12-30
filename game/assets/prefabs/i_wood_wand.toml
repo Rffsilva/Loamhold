@@ -1,0 +1,29 @@
+format = 1
+model = "c76cd9bedd2ed3d0d185310975ee279d"
+size = [
+    16,
+    16,
+    1,
+]
+solid = 74
+description = ""
+source = "imported from i_wood_wand.vox"
+created = "2026-12-30T16:07:02Z"
+materials = [
+    [
+    3892,
+    33,
+],
+    [
+    3895,
+    15,
+],
+    [
+    3912,
+    13,
+],
+    [
+    3913,
+    13,
+],
+]

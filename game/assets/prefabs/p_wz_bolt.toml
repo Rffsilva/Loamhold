@@ -1,0 +1,24 @@
+format = 1
+model = "bf8c9de2141c6087159ae118abc6093b"
+size = [
+    4,
+    3,
+    2,
+]
+solid = 12
+description = "a small bolt of a wand"
+source = "written in Clay (assets/clay/p_wz_bolt.clay)"
+created = "2026-12-30T16:06:58Z"
+materials = [[
+    3922,
+    12,
+]]
+
+[fine]
+model = "8359c8e5e117365d89e4ab4af627d41e"
+size = [
+    16,
+    9,
+    8,
+]
+detail = 4

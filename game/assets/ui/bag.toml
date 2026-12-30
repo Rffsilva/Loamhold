@@ -2259,26 +2259,26 @@ icon = "i_planks"
 count = 2
 
 [preview.k1]
-icon = "i_k_mage_1"
+icon = "i_wz_1_gravity"
 tip = "Fireball"
 
 [preview.k2]
-icon = "i_k_mage_2"
+icon = "i_wz_2_gravity"
 tip = "Fireball"
 
 [preview.k3]
-icon = "i_k_mage_3"
+icon = "i_wz_3_space"
 count = 9
 left = 0.4
 dim = true
 tip = "Fireball"
 
 [preview.k4]
-icon = "i_k_mage_4"
+icon = "i_wz_4_matter"
 tip = "Fireball"
 
 [preview.k5]
-icon = "i_k_mage_5"
+icon = "i_wz_5_gravity"
 tip = "Fireball"
 
 [preview.res]

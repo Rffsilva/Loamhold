@@ -1,0 +1,33 @@
+format = 1
+model = "2c316381ebaa8a7a776f51e0029ec322"
+size = [
+    16,
+    16,
+    1,
+]
+solid = 89
+description = ""
+source = "imported from i_iron_wand.vox"
+created = "2026-12-30T16:07:02Z"
+materials = [
+    [
+    3892,
+    37,
+],
+    [
+    3897,
+    17,
+],
+    [
+    3913,
+    16,
+],
+    [
+    3895,
+    15,
+],
+    [
+    447,
+    4,
+],
+]

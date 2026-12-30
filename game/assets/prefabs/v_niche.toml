@@ -1,0 +1,37 @@
+format = 1
+model = "d325e66bd47056c74f2781fb7a311b9e"
+size = [
+    48,
+    48,
+    16,
+]
+solid = 20704
+description = "of the fire caves: niche"
+source = "sources/lands"
+created = "2026-12-30T16:13:32Z"
+materials = [
+    [
+    2319,
+    52,
+],
+    [
+    2323,
+    1072,
+],
+    [
+    2326,
+    14,
+],
+    [
+    2328,
+    640,
+],
+    [
+    3930,
+    17328,
+],
+    [
+    3933,
+    1598,
+],
+]

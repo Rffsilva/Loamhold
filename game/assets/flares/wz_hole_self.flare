@@ -1,0 +1,11 @@
+flare wz_hole_self "somebody is the black hole"
+loop 1
+color main #a884ff
+color core #ffffff
+color edge #1c1030
+at 0-1 figure of=glow on=body size=1.06 behind=-0.3 color=#0a0614 core=#0a0614 edge=main fade=1 add=0 eaten=0 follow
+at 0-1 ring on=body pos=0,1,0 dir=0.25,1,0.2 face=dir size=3 width=0.28 rough=0.3 flow=3 spin=-90 core=core color=main follow
+at 0-1 ring on=body pos=0,1,0 dir=-0.2,1,0.3 face=dir size=4.2 width=0.1 rough=0.2 spin=-60 follow
+at 0-1 spark rate=120 on=body pos=0,1,0 dir=in area=5..8.5 within=shell speed=13 orbit=70 size=0.09>0.02 stretch=9 life=0.55 color=main>core
+at 0-1 pool on=body pos=0,0.06,0 face=ground size=16 cells=4 twist=3 rough=0.15 flow=2.5 fade=0.35 core=main color=edge edge=edge follow
+at 0-1 light on=body pos=0,1,0 size=11 amount=1.2

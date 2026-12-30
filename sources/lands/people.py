@@ -90,7 +90,102 @@ def of_harrow():
     return {k: keep(t) for k, t in c.items()}
 
 
+# ---------------------------------------------------------------- the forest: the Celts
+# on one knee, still, the head low: in the ferns
+KNEEL = still("kneel", 3.0, [
+    (t, {"spine": (0, 0, -16 - b), "chest": (0, 0, -10), "neck": (0, 0, 14), "arm_l": (0, 0, 30), "elbow_l": (0, 0, 50), "arm_r": (0, 0, 14), "elbow_r": (0, 0, 40), "leg_r": (0, 0, -8), "knee_r": (0, 0, -96), "foot_r": (0, 0, 40), "leg_l": (0, 0, 88), "knee_l": (0, 0, -88)}, {"hips": (0, -0.4 - b * 0.004, 0)})
+    for t, b in ((0.0, 0), (1.5, 3), (3.0, 0))
+])
+# both hands to the sky, swaying
+PRAY = still("pray", 4.0, [
+    (t, {"spine": (0, 0, 6 + b), "neck": (0, 0, 16), "arm_l": (-18, 0, 140 + b), "elbow_l": (0, 0, 18), "arm_r": (18, 0, 140 + b), "elbow_r": (0, 0, 18)}, {"hips": (0, 0, 0)})
+    for t, b in ((0.0, 0), (2.0, 8), (4.0, 0))
+])
+
+
+def leafy(s, thick=1.0):
+    """A cloak of leaves and moss over the shoulders and down the back."""
+    s += [box("chest", (-0.15, 0.02, 0), (0.09, 0.56, 0.52), "leaf"), box("chest", (-0.19, -0.3, 0.06), (0.06, 0.34, 0.36), "leaf_dark"), box("chest", (-0.18, -0.2, -0.16), (0.08, 0.3, 0.16), "moss")]
+    for x, y, z in ((-0.03, 0.31, 0.2), (0.06, 0.3, -0.22), (-0.12, 0.33, -0.05), (-0.2, 0.18, 0.18), (-0.21, 0.05, -0.1), (-0.2, -0.12, 0.12), (0.02, 0.33, 0.1)):
+        s += [box("chest", (x, y, z), (0.13, 0.09, 0.15), "leaf" if z > 0 else "moss", 25)]
+    s += pair(box("arm_r", (-0.02, 0.05, 0.03), (0.19, 0.1, 0.19), "leaf_dark"))
+    return s
+
+
+def celt(hood=False):
+    s = body("skin", "skin", "plaid", "leather", "leather", hair=None if hood else "hair", bare=True, eyes="glow")
+    # plaid trousers, woad on the skin, a ring of bronze round the neck
+    for y in (-0.08, -0.2, -0.32):
+        s += pair(box("leg_r", (0, y, 0), (0.2, 0.035, 0.195), "plaid_line"))
+    s += pair(box("leg_r", (0, -0.19, 0.03), (0.2, 0.43, 0.03), "plaid_line"))
+    s += [box("chest", (0.137, 0.2, 0.1), (0.012, 0.05, 0.2), "woad", 0), box("chest", (0.137, 0.12, -0.08), (0.012, 0.05, 0.24), "woad"), box("chest", (0.137, 0.04, 0.05), (0.012, 0.04, 0.3), "woad"), box("spine", (0.122, 0.08, 0), (0.012, 0.05, 0.22), "woad")]
+    s += pair(box("elbow_r", (0, -0.06, 0), (0.136, 0.04, 0.131), "woad")) + pair(box("elbow_r", (0, -0.15, 0), (0.136, 0.04, 0.131), "woad"))
+    s += [box("head", (0.157, 0.24, 0), (0.012, 0.05, 0.3), "woad"), box("head", (0.157, 0.1, 0.11), (0.012, 0.13, 0.04), "woad"), box("head", (0.157, 0.1, -0.11), (0.012, 0.13, 0.04), "woad")]
+    s += [box("neck", (0.02, 0.0, 0), (0.21, 0.05, 0.23), "bronze")]
+    leafy(s)
+    if hood:
+        s += [box("head", (-0.03, 0.31, 0), (0.34, 0.08, 0.37), "leaf_dark"), box("head", (-0.17, 0.14, 0), (0.07, 0.34, 0.37), "leaf_dark")] + pair(box("head", (-0.02, 0.17, 0.175), (0.3, 0.3, 0.04), "leaf_dark"))
+        s += [box("head", (0.02, 0.37, 0.09), (0.16, 0.07, 0.14), "leaf", 20), box("head", (-0.1, 0.36, -0.1), (0.14, 0.08, 0.14), "moss", -15)]
+    else: # limed hair, stiff and swept back
+        for k, z in enumerate((-0.12, -0.04, 0.04, 0.12)):
+            s += [box("head", (-0.1 - 0.03 * (k % 2), 0.37, z), (0.32, 0.09, 0.07), "hair", -28)]
+        s += [box("head", (0.16, 0.0, 0), (0.05, 0.12, 0.2), "hair"), box("head", (0.17, 0.07, 0), (0.04, 0.03, 0.24), "hair")]
+    return s
+
+
+def axe():
+    return [box("hand_r", (0.3, -0.06, 0), (0.85, 0.045, 0.045), "wood"), box("hand_r", (0.62, -0.06, 0.12), (0.17, 0.035, 0.2), "iron"), box("hand_r", (0.62, -0.06, 0.23), (0.27, 0.03, 0.05), "iron"), box("hand_r", (0.62, -0.06, 0), (0.12, 0.07, 0.07), "bronze")]
+
+
+def robed(great=False):
+    """A druid: a pale robe to the ground, a stag's skull over the face, a staff with a stone that shines."""
+    s = body("skin", "robe", "robe", "leather", "robe_dark", sleeve="robe", eyes="glow")
+    s += [box("hips", (0, -0.12, 0), (0.31, 0.3, 0.46), "robe"), box("hips", (0, -0.4, 0), (0.36, 0.34, 0.5), "robe"), box("hips", (0, -0.62, 0), (0.4, 0.14, 0.54), "robe_dark")]
+    s += pair(box("elbow_r", (0, -0.1, 0), (0.19, 0.22, 0.19), "robe"))
+    s += [box("chest", (0.142, 0.05, 0), (0.02, 0.4, 0.09), "woad"), box("hips", (0.165, -0.25, 0), (0.03, 0.6, 0.09), "woad")]
+    s += [box("head", (0.15, 0.2, 0), (0.08, 0.17, 0.24), "bone"), box("head", (0.2, 0.06, 0), (0.09, 0.16, 0.13), "bone"), box("head", (-0.02, 0.31, 0), (0.33, 0.07, 0.35), "robe"), box("head", (-0.165, 0.14, 0), (0.05, 0.36, 0.36), "robe")]
+    s += pair(box("head", (0.195, 0.2, 0.07), (0.02, 0.05, 0.06), "glow")) + pair(box("head", (-0.01, 0.15, 0.17), (0.3, 0.33, 0.04), "robe"))
+    s += [box("head", (0.13, -0.09, 0), (0.09, 0.2, 0.17), "hair")]
+    k = 1.35 if great else 1
+    for q in ((0.03, 0.42, 0.13, 0.05, 0.2, 0.05), (0.02, 0.54 * k, 0.21, 0.045, 0.045, 0.2), (0.02, 0.62 * k, 0.3, 0.045, 0.24 * k, 0.045), (0.08, 0.6 * k, 0.2, 0.045, 0.16, 0.045), (-0.03, 0.74 * k, 0.37, 0.045, 0.045, 0.14)):
+        s += pair(box("head", q[:3], q[3:], "bone"))
+    s += [box("hand_r", (0.0, 0.2, 0), (0.05, 1.7, 0.05), "wood"), box("hand_r", (0.0, 1.08, 0), (0.05, 0.05, 0.26), "wood"), box("hand_r", (0, 1.18, 0.12), (0.05, 0.2, 0.05), "wood"), box("hand_r", (0, 1.18, -0.12), (0.05, 0.2, 0.05), "wood"), ball("hand_r", (0, 1.2, 0), (0.16, 0.18, 0.16), "glow")]
+    if great:
+        leafy(s)
+        s += [box("chest", (0.15, 0.1, 0), (0.03, 0.18, 0.18), "gold"), box("neck", (0.02, 0, 0), (0.24, 0.07, 0.26), "gold")] + pair(box("elbow_r", (0, -0.17, 0), (0.205, 0.05, 0.205), "gold"))
+    return s
+
+
+def wicker():
+    """A man of woven willow, fire inside him."""
+    s = []
+    parts = (("hips", (0, 0.03, 0), (0.34, 0.26, 0.5)), ("spine", (0, 0.09, 0), (0.34, 0.24, 0.5)), ("chest", (0, 0.15, 0), (0.42, 0.36, 0.62)), ("head", (0, 0.19, 0), (0.32, 0.36, 0.32)), ("neck", (0, 0.02, 0), (0.18, 0.08, 0.18)))
+    limbs = (("arm_r", (0, -0.1, 0), (0.2, 0.34, 0.2)), ("elbow_r", (0, -0.1, 0), (0.18, 0.28, 0.18)), ("hand_r", (0, -0.07, 0), (0.2, 0.18, 0.2)), ("leg_r", (0, -0.2, 0), (0.24, 0.44, 0.23)), ("knee_r", (0, -0.18, 0), (0.22, 0.4, 0.21)), ("foot_r", (0.03, -0.04, 0), (0.3, 0.13, 0.22)))
+    for part, at, size in parts + limbs:
+        here = [box(part, at, tuple(k * 0.66 for k in size), "fire")]
+        x, y, z = size
+        for k in range(max(2, round(y / 0.075))):
+            t = at[1] - y / 2 + (k + 0.5) * y / max(2, round(y / 0.075))
+            here += [box(part, (at[0], t, at[2]), (x, 0.03, z), "willow" if k % 2 else "willow_dark")]
+        for q in (-0.42, 0, 0.42):
+            for a in (-1, 1):
+                here += [box(part, (at[0] + a * x * 0.48, at[1], at[2] + q * z), (0.035, y, 0.035), "willow_dark"), box(part, (at[0] + q * x, at[1], at[2] + a * z * 0.48), (0.035, y, 0.035), "willow_dark")]
+        for h in here:
+            s += pair(h) if part.endswith("_r") else [h]
+    s += pair(box("head", (0.155, 0.23, 0.075), (0.04, 0.07, 0.08), "fire")) + [box("head", (0.155, 0.09, 0), (0.04, 0.05, 0.17), "fire")]
+    return s
+
+
+CELT = dict(skin=near("#93a08c"), plaid=near("#4a5a34"), plaid_line=near("#8a3a26"), leather=near("#5a3c26"), hair=near("#d8c48a"), woad=near("#2f5596"), bronze=near("#b5803a"), gold=near("#e0b040"), iron=near("#9aa0a6"), wood=near("#6a4a2c"),
+            leaf=near("#5f8a3a"), leaf_dark=near("#35582c"), moss=near("#7d8a3e"), robe=near("#d9d4c2"), robe_dark=near("#8d8468"), bone=near("#e4dcc4"), glow=near("#8ff0b8", True), gore=near("#6d2424"),
+            willow=near("#a5814c"), willow_dark=near("#70522e"), fire=near("#ff9a30", True))
+
 FIGURES = {
+    "dead_clansman": lambda n: rig(n, "a dead warrior of the forest, painted blue, leaves on his back", celt() + axe(), CELT, usual(kneel=KNEEL)),
+    "dead_hunter": lambda n: rig(n, "a dead hunter of the forest under a hood of leaves", celt(hood=True), CELT, usual(kneel=KNEEL)),
+    "dead_druid": lambda n: rig(n, "a dead druid behind a stag's skull", robed(), CELT, usual(kneel=KNEEL, pray=PRAY)),
+    "dead_archdruid": lambda n: rig(n, "the first of the druids: gold, leaves, antlers as wide as his arms", robed(True), CELT, usual(kneel=KNEEL, pray=PRAY)),
+    "dead_wicker": lambda n: rig(n, "a man of woven willow with fire inside", wicker(), CELT, usual()),
     "boss_harrow": lambda n: rig(n, "Harrow, the last legate of the plains: gold plates, a red cloak, the eagle on his back", legate(), ROME, of_harrow()),
     "dead_legionary": lambda n: rig(n, "a dead soldier of the plains behind his great shield", roman() + sword(), ROME, usual(guard=GUARD)),
     "dead_archer": lambda n: rig(n, "a dead archer of the plains", archer(), ROME, usual()),

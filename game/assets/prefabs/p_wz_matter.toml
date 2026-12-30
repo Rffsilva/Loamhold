@@ -1,0 +1,30 @@
+format = 1
+model = "7cab360f85b39df9876c9c02fb05345e"
+size = [
+    10,
+    6,
+    5,
+]
+solid = 97
+description = "a matter lance: plasma with splinters in it"
+source = "written in Clay (assets/clay/p_wz_matter.clay)"
+created = "2026-12-30T16:07:01Z"
+materials = [
+    [
+    2025,
+    91,
+],
+    [
+    3917,
+    6,
+],
+]
+
+[fine]
+model = "2abd7486afb760a9d76162e84dda1a35"
+size = [
+    37,
+    23,
+    20,
+]
+detail = 4

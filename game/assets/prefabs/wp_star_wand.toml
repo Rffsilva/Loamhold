@@ -1,0 +1,30 @@
+format = 1
+model = "eb1ac0ef719cd0c2caaf29e84d2c64aa"
+size = [
+    2,
+    14,
+    2,
+]
+solid = 4
+description = "a starstone wand: the stone floats in a golden claw"
+source = "written in Clay (assets/clay/wp_star_wand.clay)"
+created = "2026-12-30T16:14:34Z"
+materials = [
+    [
+    3924,
+    3,
+],
+    [
+    3925,
+    1,
+],
+]
+
+[fine]
+model = "0a05d360dbef9bd9df74bf926537dc18"
+size = [
+    6,
+    55,
+    6,
+]
+detail = 4
