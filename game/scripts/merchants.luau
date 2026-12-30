@@ -12,6 +12,7 @@ local items = require("items")
 local saves = require("saves")
 local walk = require("walk")
 local town = require("town")
+local lands = require("lands")
 local M = {}
 local I = items.I
 
@@ -70,8 +71,8 @@ local out = {} -- key -> merchant
 local open = {} -- player -> merchant
 
 local function known(land)
-    for _, lands in been do
-        if lands[land] then
+    for _, mine in been do
+        if mine[land] then
             return true
         end
     end
@@ -80,7 +81,7 @@ end
 
 -- What one of them has today: from lands nobody here has been to first, never from the land they stand in.
 local function stock_of(key, x, z)
-    local here, list = game.biome(x, z), {}
+    local here, list = lands.of(x, z), {}
     for n, land in ORDER do
         for i, g in if land ~= here then M.GOODS[land] else {} do
             if I[g[1]] then
@@ -207,7 +208,7 @@ end
 
 local function on_land(x, z)
     local y = host.ground(x, z)
-    return y and y >= 1 and walk.height(math.floor(x), math.floor(z)) and not host.avoid(x, z) and y or nil
+    return y and y >= 1 and not lands.wet(x, z, y) and walk.height(math.floor(x), math.floor(z)) and not host.avoid(x, z) and y or nil
 end
 
 -- A place to stand near x, z, or nil.
@@ -352,7 +353,7 @@ local function look_for(pos, day)
             if out[key] == nil and hash(x, z, day) < SHARE then
                 local at = { x = (x + 0.15 + 0.7 * hash(x, z, day + 1)) * SQUARE, z = (z + 0.15 + 0.7 * hash(x, z, day + 2)) * SQUARE }
                 if (at.x - pos.x) ^ 2 + (at.z - pos.z) ^ 2 < SEEN * SEEN then
-                    local s = game.biome(at.x, at.z) and spot(at.x, at.z, 2)
+                    local s = lands.of(at.x, at.z) and spot(at.x, at.z, 2)
                     out[key] = false -- (nowhere to stand: none today)
                     if s and not town.building_at(s.x, s.z) then
                         add(key, { x = s.x, z = s.z, at = s })
@@ -470,7 +471,7 @@ game.every(0.5, function()
     local h = host.hour()
     local about = h >= COMES and h < GOES
     for _, q in players do
-        local land = game.biome(q.pos.x, q.pos.z)
+        local land = lands.of(q.pos.x, q.pos.z)
         local mine = been[q.id]
         if mine and LAND[land or ""] and not mine[land] then
             mine[land] = true

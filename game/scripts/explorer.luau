@@ -5,6 +5,7 @@
 -- world: none
 
 local kit = require("kit/core")
+local lands = require("lands")
 local aim_at = require("aim")
 local sound = require("sound")
 local flair = require("flair")
@@ -128,7 +129,7 @@ local ores = {} -- cell -> { x, y, z, material }
 local FRESH, KNOWN = 90, 900 -- looks a tick, for everyone together: new cells, and cells looked at before
 
 local function key_of(x, y, z)
-    return ((x + 32768) * 65536 + z + 32768) * 256 + y + 128
+    return ((x + 524288) * 1048576 + z + 524288) * 256 + y + 128
 end
 
 local function look(x, y, z)
@@ -213,7 +214,7 @@ local function cache_in(cx, cz)
                 local x = math.floor((cx + 0.1 + 0.8 * hash(cx, cz, 60 + era + 10 * k)) * SQUARE)
                 local z = math.floor((cz + 0.1 + 0.8 * hash(cx, cz, 65 + era + 10 * k)) * SQUARE)
                 local y = host.ground(x + 0.5, z + 0.5)
-                if y and y >= 2 and not host.avoid(x, z) then
+                if y and y >= 2 and not host.avoid(x, z) and not lands.wet(x + 0.5, z + 0.5, y) then
                     buried[key] = { x = x, y = math.round(y) - 2, z = z, key = key, chest = chest }
                     break
                 end

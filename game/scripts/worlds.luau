@@ -161,18 +161,33 @@ function M.create(p, spec)
     end
     busy[p] = true
     -- worlds in the list never share a piece of land
-    local job = coroutine.create(function()
+    local starts = { lands.FIRST.start }
+    for _, o in saves.worlds(p) do
+        local at = o.slot ~= w.slot and lands.read(game.data(p, "me_place" .. o.slot) or "")
+        if at then
+            table.insert(starts, at.start)
+        end
+    end
+    local function search()
         local at = if first then lands.FIRST else lands.find(land, seed, main.ground, function()
-            if game.time_left() < 25 then
+            if game.time_left() < 38 then
                 coroutine.yield()
             end
-        end)
+        end, starts)
         game.set_data(p, "me_place" .. w.slot, lands.write(at))
-    end)
+    end
+    local job, again = coroutine.create(search), 3
     local function go()
         local ok, err = coroutine.resume(job)
         if ok and coroutine.status(job) ~= "dead" then
             game.busy("Looking for your land", nil)
+            game.after(0, go)
+            return
+        elseif not ok and again > 0 and game.entity(p) then
+            -- a look at land nobody has asked about can alone take longer than a tick may on a slow
+            -- computer; the second time the engine knows it
+            again -= 1
+            job = coroutine.create(search)
             game.after(0, go)
             return
         end

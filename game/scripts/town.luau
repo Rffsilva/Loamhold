@@ -13,6 +13,7 @@
 -- until those are full. What a town made while nobody was there is worked out when
 -- the world opens again (T.while_away).
 
+local lands = require("lands")
 local sound = require("sound")
 local kit = require("kit/core")
 local saves = require("saves")
@@ -141,7 +142,7 @@ end
 -- The kind of land it stands in (nil: none of the six), and what to call it.
 function T.land(t)
     local b = t.builds[1]
-    t.land = t.land or (b and game.biome(b.x + 5.5, b.z + 5.5)) or nil
+    t.land = t.land or (b and lands.of(b.x + 5.5, b.z + 5.5)) or nil
     return LANDS[t.land or ""] and t.land
 end
 function T.title(t)
@@ -2106,7 +2107,7 @@ local function level_at(x, z, must)
         looks -= 1
     end
     local y = nodes.ground(x + 0.5, z + 0.5)
-    y = if y and y >= 1 then math.round(y) else false
+    y = if y and y >= 1 and not lands.wet(x + 0.5, z + 0.5, y) then math.round(y) else false
     heights[key] = { y = y, till = game.time() + 30 }
     return y
 end
@@ -2564,6 +2565,7 @@ local function gate_spot(t, pos)
             return nil, "Old stones stand here: choose another place"
         else
             y = nodes.ground(cx + 0.5, cz + 0.5)
+            y = if y and not lands.wet(cx + 0.5, cz + 0.5, y) then y else nil
         end
         if not y or y < 1 then
             return nil, "Not on water"
@@ -4480,7 +4482,7 @@ end
 
 -- Right click with the Town center in the hand. Returns why not, or nil.
 function T.found(p, pos)
-    local slot, founder, here = 1, kit.name(p), game.biome(pos.x, pos.z)
+    local slot, founder, here = 1, kit.name(p), lands.of(pos.x, pos.z)
     for _, t in T.own(p) do
         if T.land(t) == here or #T.own(p) >= MOST_TOWNS then
             return "You have a town in this land already: found the next one in another"

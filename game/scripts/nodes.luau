@@ -8,6 +8,7 @@
 -- places; what was taken stays gone (land.luau remembers the blocks). Trees
 -- are part of the land: they become nodes when someone goes to fell them.
 
+local lands = require("lands")
 local sound = require("sound")
 local kit = require("kit/core")
 local land = require("land")
@@ -123,7 +124,7 @@ local function fair(x, z)
             end
         end
     end
-    return low >= 1 and high - low <= 1.1 and GROUNDS[land.name(x, math.round(low) - 1, z)] == true
+    return low >= 1 and high - low <= 1.1 and not lands.wet(x + 0.5, z + 0.5, low) and GROUNDS[land.name(x, math.round(low) - 1, z)] == true
 end
 
 -- Rocks of n blocks at a place, whatever was there before (p: who changes the land).
@@ -183,7 +184,7 @@ local function own(cx, cz)
     for k = 1, 8 do
         local x = math.floor((cx + 0.15 + 0.7 * hash(cx, cz, 30 + k)) * CELL)
         local z = math.floor((cz + 0.15 + 0.7 * hash(cx, cz, 40 + k)) * CELL)
-        local res = M.OWN[game.biome(x, z) or ""]
+        local res = M.OWN[lands.of(x, z) or ""]
         if type(res) == "table" then
             res = res[1 + math.floor(hash(cx, cz, 8) * #res)]
         elseif h > 0.5 or k > 3 then
@@ -211,7 +212,7 @@ local ROCK = { stone = true, basalt = true, dirt = true }
 function M.vein(cx, cz)
     local x = math.floor((cx + 0.1 + 0.8 * hash(cx, cz, 91)) * WIDE)
     local z = math.floor((cz + 0.1 + 0.8 * hash(cx, cz, 92)) * WIDE)
-    if hash(cx, cz, 90) < (VEINS[game.biome(x, z) or ""] or 0) then
+    if hash(cx, cz, 90) < (VEINS[lands.of(x, z) or ""] or 0) then
         return x, z, 14 + math.floor(16 * hash(cx, cz, 93))
     end
     return nil
@@ -219,7 +220,7 @@ end
 
 local function lay_vein(x, z, deep)
     local top = ground(x + 0.5, z + 0.5)
-    if not top or top < 1 then
+    if not top or top < 1 or lands.wet(x + 0.5, z + 0.5, top) then
         return
     end
     for _, c in LUMP do

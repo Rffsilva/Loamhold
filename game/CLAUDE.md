@@ -285,7 +285,8 @@ creatures carry; `vein` in `scripts/nodes.luau` where it lies.
 - `T.faster(t, b)` is everything that speeds one workplace up (houses, rich ground, masters): add new effects there, both the walking town and `T.produce` use it.
   Rich ground comes from the place alone (`T.rich_spots`), nothing is saved. `b.way == 2`: masters at level 3 (saved as level 4; 5 is on the way there).
 - Wonders (`wonder(...)` in town.luau) have `wonder = land` instead of `land`; their gifts are buffs kept by wonders.luau (`GIFTS`), saved as seconds left.
-- Trains (trains.luau): a line belongs to the town that laid it (`t.lines`, saved as `tk1` to `tk4`), what a town sends is `t.send` (`tg`). Where a train is
+- Trains (trains.luau): a line belongs to the town that laid it (`t.lines`, saved as `tk1` to `tk4` and, for what does not fit, `tk1_1`..). A long way is looked at every 32 m
+  first, then the best at every knot, with a jog round what stands there. Only knots near players are laid, metres of one height as one box (the world has room for 200,000 changes), what a town sends is `t.send` (`tg`). Where a train is
   comes from sums alone; rails and wagons are only put there near players. Raids leave rails alone. A thing with a body is placed by its middle (`up` in `TRAIN`).
 - What a raid is mostly made of is chosen at dusk (`LEANS` in raid.luau) and told with what helps against it.
 - Houses: `T.wants` is what one lacks before its next level, `T.mood` how good or bad its neighbours are (it multiplies what `T.nearby` gives a
@@ -415,7 +416,7 @@ creatures carry; `vein` in `scripts/nodes.luau` where it lies.
 
 ## The map: the rules
 
-- `scripts/map.luau`, screen `assets/ui/map.glass`. Known land is squares of 8 m, one character each (kind of land and height,
+- `scripts/map.luau`, screen `assets/ui/map.glass`. Known land is squares of 16 m, one character each (kind of land and height,
   looked at once: `game.ground` costs about 0.2 ms), 16 x 16 in one saved text: `mp1`.. for a player, `hm<slot>_1`.. for a house map.
 - A player's map is theirs alone. Only the button on a house map shares it, and nothing is copied back to anyone's own map.
 - What stands in the world shows only on squares that are known (`places` in main.luau's `map.setup`): add new kinds of places there.
@@ -468,6 +469,19 @@ replaced. Build nothing for a class before its design is settled.
   heal for friends must go over `combat.friends`, never `kit.players`.
 - The bosses are the real ones (`bosses.spar`), without trophies. `kit.players()` is a list all scripts share: clone it
   before adding to it.
+
+## The land: the rules
+
+- `worlds/main/world.toml` makes the land: ten kinds, each at its place in the climate (`climate`), so what lies between two in the climate lies between
+  them in the world: woods before the forest, foothills before the mountains, sea between plains, desert and volcano. `biome_size_m` 15000 makes a land
+  7 to 8 km across. Any change there moves the ground: `M.FIRST` in lands.luau (made with `M.around`) and the play tests' heights follow.
+- Which land is it: `lands.of(x, z)`, one of the six, never `game.biome` (which also says woods, steppe, foothills and sea). `lands.exact` tells woods from forest.
+- The plains are two entries, "plains" and "steppe": change both alike. The first look at a far place (`lands.of`, `game.ground`) can take 1 to 20 ms: `rest()` between them.
+- Is it dry: `lands.wet(x, z, y)`, never only `y < 1`. `game.ground` is the bed, and rivers and lakes lie above the height of the sea.
+- Ore depths in world.toml (`below_m`) are heights above the sea, not depths: the mountains reach 130 m.
+- Worlds begin up to 70 km out. A key for a place is `(x + 524288) * 1048576 + z + 524288`, never a smaller one.
+- Lairs and cities are kilometres apart (`SITES`); `lands.way` says where one lies, `signs.luau` tells it on the way into a land.
+- One call runs at most 50 ms, and sorting thousands of things alone takes that: work through long lists with `rest()`.
 
 ## Worlds, heroes and the menus
 
