@@ -155,7 +155,7 @@ Ricardo (2026-12-30): running, dodging and jumping tire you. `scripts/stamina.lu
 
 ## Lands with a people, and the deep: the rules
 
-The plains are Rome (the first land done like this). The forest is the Celts', the mountains are the Inca's. Each land gets the same six things, as data:
+The plains are Rome (the first land done like this). The forest is the Celts', the mountains are the Inca's, the desert is Egypt's. Each land gets the same six things, as data:
 
 - **Ground cover**: `scripts/fields.luau` (wheat, high grass; ferns, which grow under trees). Its plants are of `liquid` materials, in columns of at most 6 voxels:
   one walks through, and `land.name` says "air" there. A field is never saved.
@@ -168,6 +168,11 @@ The plains are Rome (the first land done like this). The forest is the Celts', t
   The people of the sun (`scripts/incas.luau`) hold the heights: those that throw look for a `perch` in the world itself (raycasts, one search
   at a time for a band) and `leap` there; next to somebody they leap away, but only every few seconds. In the halls `L.dais` gives them
   high corners with a step before them, since nobody can build down there.
+  The dead of the desert (`scripts/egypt.luau`) fight by attrition: slow, but `how.fell` keeps a body where it fell and the priest (`sort.raises`)
+  raises it. When he falls, the bodies and all he raised (`u.risen`) are dust. What was raised leaves nothing a second time (`W.risen`).
+  On sand a fight with them slows players (the movement effect "sand"; a sand veil helps, a mount is not slowed).
+- **By the water**: in the desert `nodes.luau` (`shore`) sets sugar cane and palms along rivers and lakes, and `fields.luau` reeds. Ask `lands.water`,
+  not `lands.wet`: a hole below the height of the sea counts as wet, too.
 - **The deep**: `dungeon.LANDS[land]`: ways in, look, dead, words. Every square of 2 km has one great door for each land in it.
   A small way in must look a little wrong, as if somebody made it: never just a hole.
   `tablet`, `ferry`, `coin` and the words beside them are a land's own name stones, ferryman and coins.
@@ -188,7 +193,7 @@ of warning, then whoever is inside dies and what they carried lies on the land a
 The great door moves every second week, once nobody is near. Nothing in the deep can be built in or saved.
 
 The models are made by `sources/lands/*.py` (art/models are never changed by hand). Material ids 1281 to 1629 are kept for lands.
-To see it: developer menu, Go: "Great door", "The last chest", "Light the braziers", "The deep: a week on", "The Bull Gate" (within 1 km of its square). Goods: Items, "Goods of the plains", "Goods of the forest", "Goods of the mountains". Creatures: "The legion", "The clans", "The druids", "The people of the sun".
+To see it: developer menu, Go: "Great door", "The last chest", "Light the braziers", "The deep: a week on", "The Bull Gate" (within 1 km of its square). Goods: Items, "Goods of the plains", "Goods of the forest", "Goods of the mountains", "Goods of the desert". Creatures: "The legion", "The clans", "The druids", "The people of the sun", "The dead of the desert".
 To a land: Go, the lair of its boss, then "Great door".
 
 ## The explorer: the rules

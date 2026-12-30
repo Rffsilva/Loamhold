@@ -44,9 +44,10 @@ M.LIST = {
         look = { walker = "dead_clubman", runner = "dead_slinger", brute = "dead_sapa" },
     },
     {
-        id = "sunspire", name = "Sunspire", biome = "desert", at = { 0, 0 }, about = "a walled town of sun-dried clay",
-        mats = { "city_adobe", "city_beam", "city_adobe_d", "city_teal", "glass", "city_sandstone", "city_gold", "lantern_light", "city_awning", "city_adobe", "planks" },
-        hp = { 38, 60, 38, 45, 5, 85, 45, 5, 6, 16, 45 }, ground = "sand", street = "city_sandstone", under = "sand", zombie = "zombie_dust",
+        id = "sunspire", name = "Sunspire", biome = "desert", at = { 0, 0 }, about = "the city of a king: a temple, obelisks, a pyramid, gardens with palms",
+        mats = { "city_adobe", "city_beam", "city_adobe_d", "woad", "lib_leaf", "egypt_stone", "sun_gold", "lantern_light", "cloth_white", "city_adobe", "bark" },
+        hp = { 38, 60, 38, 45, 5, 85, 45, 5, 6, 16, 45 }, ground = "sand", street = "egypt_stone", under = "sand", zombie = "zombie_dust",
+        look = { walker = "dead_mummy", runner = "dead_bowman", brute = "dead_pharaoh" },
     },
     {
         id = "frostport", name = "Frostport", biome = "tundra", at = { 0, 0 }, about = "a frozen city of concrete and glass",

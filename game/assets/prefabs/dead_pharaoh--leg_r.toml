@@ -1,0 +1,30 @@
+format = 1
+model = "7efb1d483eb255d71d518016c0b758b4"
+size = [
+    4,
+    8,
+    4,
+]
+solid = 80
+description = "part of the figure dead_pharaoh"
+source = "sources/lands"
+created = "2026-12-30T17:25:38Z"
+materials = [
+    [
+    809,
+    40,
+],
+    [
+    1635,
+    40,
+],
+]
+
+[fine]
+model = "a4c24f2ecff8f757f1ed84f5933b9fc5"
+size = [
+    16,
+    32,
+    16,
+]
+detail = 4

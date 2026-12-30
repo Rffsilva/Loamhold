@@ -1,0 +1,26 @@
+format = 1
+model = "16e62211ac1f68bbdcbed3835d9093cb"
+size = [
+    5,
+    3,
+    4,
+]
+solid = 34
+description = "part of the figure dead_mummy"
+source = "sources/lands"
+created = "2026-12-30T17:25:35Z"
+materials = [
+    [
+    1880,
+    34,
+],
+]
+
+[fine]
+model = "fed479beb79fb701f32e6e0cb44b7236"
+size = [
+    20,
+    12,
+    16,
+]
+detail = 4

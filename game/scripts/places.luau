@@ -72,6 +72,21 @@ M.LANDS = {
         { share = 0.08, sites = { "i_cairn" } },
         { share = 0.1, band = { "inca", 4, 0, 0 } }, -- up on some rock
     },
+    desert = {
+        ground = "sand", bumps = 7, tries = 7,
+        { share = 0.08, sites = { "e_temple" }, name = "Temple of the jackal", chest = { 11, 0, 23 }, loot = "tomb", band = { "egypt", 8, 12, 14 }, guard = true },
+        { share = 0.09, sites = { "e_mastaba" }, name = "Tomb of a lord", chest = { 4, 0, 8 }, loot = "tomb", band = { "egypt", 5, 9, 0 } },
+        { share = 0.07, sites = { "e_pyramid" }, name = "Small pyramid", chest = { 9, 0, 2 }, loot = "gift", band = { "egypt", 5, 10, -3 } },
+        { share = 0.08, sites = { "e_embalmers" }, name = "Embalmers' tents", chest = { 5, 0, 13 }, loot = "salted", band = { "egypt", 7, 11, 7 }, guard = true },
+        { share = 0.12, sites = { "e_oasis" }, name = "Oasis", pits = { { 2, -1, 3, 14, 0, 13 } } },
+        { share = 0.07, sites = { "e_saltpan" }, name = "Salt lake" },
+        { share = 0.05, sites = { "e_obelisk" }, name = "Obelisks" },
+        { share = 0.05, sites = { "e_colossi" }, name = "Kings of stone" },
+        { share = 0.05, sites = { "e_boat" }, name = "Boat of the sun" },
+        { share = 0.04, sites = { "e_pillar" }, name = "Lone pillar" },
+        { share = 0.04, sites = { "e_cart" }, name = "Broken cart" },
+        { share = 0.08, band = { "egypt", 5, 0, 0 } },
+    },
 }
 
 -- What a chest may hold: { item, at least, at most, how often }.
@@ -81,6 +96,8 @@ M.LOOT = {
     clans = { { "arrow", 8, 16, 1 }, { "rope", 4, 8, 1 }, { "amber", 3, 6, 0.9 }, { "healing_draught", 1, 2, 0.6 }, { "gold", 3, 7, 1 }, { "ingot", 1, 4, 0.7 }, { "starstone", 1, 1, 0.3 } },
     tambo = { { "nuts", 4, 10, 1 }, { "bread", 1, 3, 0.6 }, { "qompi", 1, 3, 0.8 }, { "rope", 1, 3, 0.6 }, { "gold", 1, 4, 0.8 }, { "tonic", 1, 1, 0.35 } },
     sun = { { "arrow", 8, 16, 1 }, { "qompi", 3, 6, 1 }, { "silver", 2, 5, 0.9 }, { "nuts", 4, 8, 0.8 }, { "gold", 3, 7, 1 }, { "copper", 2, 6, 0.7 }, { "starstone", 1, 1, 0.3 } },
+    tomb = { { "papyrus", 3, 7, 1 }, { "papyrus_map", 1, 1, 0.6 }, { "gold", 3, 8, 1 }, { "salt", 2, 5, 0.6 }, { "cloth", 2, 5, 0.7 }, { "crystal", 1, 2, 0.4 }, { "starstone", 1, 1, 0.3 } },
+    salted = { { "salt", 3, 8, 1 }, { "papyrus", 2, 5, 1 }, { "cloth", 3, 6, 0.8 }, { "dates", 3, 6, 0.8 }, { "gold", 1, 4, 0.8 }, { "tonic", 1, 1, 0.4 } },
     gift = { { "gold", 3, 7, 1 }, { "tonic", 1, 2, 0.7 }, { "glowshard", 1, 3, 0.6 } },
     tea = { { "tea_leaves", 3, 6, 1 }, { "rock_tea", 1, 2, 0.8 }, { "tea_seeds", 1, 3, 0.6 }, { "gold", 2, 5, 0.7 }, { "sulfur", 1, 3, 0.5 } },
     camp = { { "arrow", 8, 16, 1 }, { "ingot", 2, 5, 1 }, { "gold", 4, 9, 1 }, { "bread", 2, 4, 0.8 }, { "tonic", 1, 2, 0.6 }, { "starstone", 1, 1, 0.3 } },

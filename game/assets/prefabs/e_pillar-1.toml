@@ -1,0 +1,41 @@
+format = 1
+model = "6e35615edf74dbbc81b8c2a9fb3f10a2"
+size = [
+    192,
+    162,
+    144,
+]
+solid = 1420096
+description = "a site of the desert, made in sources/lands/egypt.py"
+source = "sources/lands"
+created = "2026-12-30T17:28:05Z"
+materials = [
+    [
+    5,
+    1300367,
+],
+    [
+    261,
+    6444,
+],
+    [
+    2323,
+    536,
+],
+    [
+    2477,
+    536,
+],
+    [
+    2487,
+    1920,
+],
+    [
+    2491,
+    98180,
+],
+    [
+    2492,
+    12113,
+],
+]

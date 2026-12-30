@@ -43191,6 +43191,145 @@ relief = 1.0
 round = 1.0
 
 [[material]]
+id = 2491
+name = "egypt_stone"
+description = ""
+color = "#dcbd84"
+roughness = 0.9
+emission = 0.0
+variation = 0.08
+
+[material.surface]
+texture = "stone_blocks"
+size = 2.0
+relief = 1.0
+round = 0.0
+
+[[material]]
+id = 2492
+name = "egypt_dark"
+description = ""
+color = "#a57f4e"
+roughness = 0.92
+emission = 0.0
+variation = 0.1
+
+[material.surface]
+texture = "concrete"
+size = 2.0
+relief = 1.0
+round = 0.0
+
+[[material]]
+id = 2493
+name = "salt"
+description = ""
+color = "#f2eee8"
+roughness = 0.7
+emission = 0.0
+variation = 0.06
+
+[[material]]
+id = 2494
+name = "papyrus"
+description = ""
+color = "#e2cf9a"
+roughness = 0.9
+emission = 0.0
+variation = 0.1
+
+[[material]]
+id = 1243
+name = "i_papyrus_map_0"
+description = "a colour of the model i_papyrus_map"
+color = "#3273af"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1244
+name = "i_papyrus_map_1"
+description = "a colour of the model i_papyrus_map"
+color = "#82460f"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1245
+name = "i_papyrus_map_2"
+description = "a colour of the model i_papyrus_map"
+color = "#b47823"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1246
+name = "i_papyrus_map_3"
+description = "a colour of the model i_papyrus_map"
+color = "#ebcd82"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1247
+name = "i_sugar_cane_0"
+description = "a colour of the model i_sugar_cane"
+color = "#6e961e"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1248
+name = "i_sugar_cane_1"
+description = "a colour of the model i_sugar_cane"
+color = "#a0cd32"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 1249
+name = "i_sugar_cane_2"
+description = "a colour of the model i_sugar_cane"
+color = "#f0d77d"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
 id = 2023
 name = "wp_glow_wand_0"
 description = "a glowing colour of the model wp_glow_wand"

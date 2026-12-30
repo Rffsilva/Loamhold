@@ -54,6 +54,11 @@ NEW = {
     "qompi_red": dict(color="#b5282c", variation=0.08),
     "qompi_gold": dict(color="#e8a92c", variation=0.08),
     "silver": dict(color="#d3dae0", roughness=0.25, variation=0.08),
+    # the desert: Egypt (gold is "sun_gold", blue is "woad", linen "cloth_white" and "bone_wood")
+    "egypt_stone": dict(color="#dcbd84", roughness=0.9, variation=0.08, surface=T("stone_blocks", 2.0)),
+    "egypt_dark": dict(color="#a57f4e", roughness=0.92, variation=0.1, surface=T("concrete", 2.0)),
+    "salt": dict(color="#f2eee8", roughness=0.7, variation=0.06),
+    "papyrus": dict(color="#e2cf9a", variation=0.1),
 }
 FIRST, LAST = 2300, 2599
 

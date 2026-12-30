@@ -1,0 +1,42 @@
+format = 1
+model = "8f1fe6b1423cbb609a23e116a74d099b"
+size = [
+    10,
+    11,
+    8,
+]
+solid = 190
+description = "part of the figure dead_bowman"
+source = "sources/lands"
+created = "2026-12-30T17:25:36Z"
+materials = [
+    [
+    1055,
+    27,
+],
+    [
+    1416,
+    16,
+],
+    [
+    1635,
+    89,
+],
+    [
+    2477,
+    23,
+],
+    [
+    2487,
+    35,
+],
+]
+
+[fine]
+model = "43733f36fb4da591992e8b30f8e34f06"
+size = [
+    40,
+    44,
+    32,
+]
+detail = 4

@@ -14,10 +14,10 @@ local kit = require("kit/core")
 local land = require("land")
 local M = {}
 
-local EACH = { wood = 12, stone = 25, gold = 20, food = 40, flax = 1, amber = 1, obsidian = 1, tar = 1, ice = 1, cinnabar = 1, sulfur = 1, tea = 1, olive = 1, vervain = 1, silver = 1, nuts = 1 }
+local EACH = { wood = 12, stone = 25, gold = 20, food = 40, flax = 1, amber = 1, obsidian = 1, tar = 1, ice = 1, cinnabar = 1, sulfur = 1, tea = 1, olive = 1, vervain = 1, silver = 1, nuts = 1, salt = 1, cane = 1 }
 M.EACH = EACH
 local CELL = 28
-local PLANTS = { wild_flax = true, amber_stump = true, ice_cluster = true, cinnabar_rock = true, sulfur_rock = true, wild_tea = true, olive1 = true, olive2 = true, olive3 = true, wild_vervain = true, silver_ore = true, wild_nuts = true }
+local PLANTS = { wild_flax = true, amber_stump = true, ice_cluster = true, cinnabar_rock = true, sulfur_rock = true, wild_tea = true, olive1 = true, olive2 = true, olive3 = true, wild_vervain = true, silver_ore = true, wild_nuts = true, cane1 = true, cane2 = true, cane3 = true }
 local GROUNDS = { grass = true, dirt = true, sand = true, snow = true, stone = true, ash = true, basalt = true }
 
 M.on = false -- true while a world is open
@@ -74,11 +74,13 @@ SHAPES.sulfur = { { 0, 0 }, { 1, 0 }, { 0, 1 }, { -1, 0 }, { 1, -1 } }
 SHAPES.vervain = { { 0, 0 }, { 1, 1 }, { -1, 1 } }
 SHAPES.silver = { { 0, 0, 2 }, { 1, 0 }, { 0, -1 } }
 SHAPES.nuts = { { 0, 0 }, { 1, 1 }, { -1, 1 }, { 1, -1 } }
+SHAPES.salt = { { 0, 0 }, { 1, 0 }, { 0, 1 }, { 1, 1 }, { -1, 0 }, { 0, -1 }, { 2, 0 }, { 1, 2 } }
+SHAPES.cane = { { 0, 0 }, { 0, -1 }, { 1, 2 }, { -2, 1 }, { 1, 0 }, { 0, 1 }, { -1, 1 }, { 1, -1 }, { 2, 1 }, { -1, -1 }, { -2, 0 }, { 0, 2 } }
 SHAPES.tea = { { 0, 0 }, { 1, 0 }, { 2, 1 }, { 0, 2 }, { -1, 2 } }
-local BLOCK = { olive = "olive3", food = "bush", stone = "stone", gold = "gold_ore", flax = "wild_flax", amber = "amber_stump", obsidian = "obsidian", tar = "tar", ice = "ice_cluster", cinnabar = "cinnabar_rock", sulfur = "sulfur_rock", tea = "wild_tea", vervain = "wild_vervain", silver = "silver_ore", nuts = "wild_nuts" }
-local SUNK = { tar = true } -- a pool, in the ground and not on it
+local BLOCK = { olive = "olive3", food = "bush", stone = "stone", gold = "gold_ore", flax = "wild_flax", amber = "amber_stump", obsidian = "obsidian", tar = "tar", ice = "ice_cluster", cinnabar = "cinnabar_rock", sulfur = "sulfur_rock", tea = "wild_tea", vervain = "wild_vervain", silver = "silver_ore", nuts = "wild_nuts", salt = "salt", cane = "cane3" }
+local SUNK = { tar = true, salt = true } -- a pool, in the ground and not on it
 -- What only one kind of land has. (What each becomes is in items.luau.) A list: several, found more often.
-M.OWN = { plains = { "flax", "olive" }, forest = { "amber", "vervain" }, mountains = { "obsidian", "silver", "nuts" }, desert = "tar", tundra = "ice", volcano = { "sulfur", "tea", "sulfur", "cinnabar" } }
+M.OWN = { plains = { "flax", "olive" }, forest = { "amber", "vervain" }, mountains = { "obsidian", "silver", "nuts" }, desert = { "tar", "salt", false }, tundra = "ice", volcano = { "sulfur", "tea", "sulfur", "cinnabar" } }
 
 local function lay(res, x, z)
     local base = ground(x + 0.5, z + 0.5)
@@ -114,7 +116,7 @@ local function lay(res, x, z)
 end
 
 -- Is this a fair place for one: dry, level, open, nothing in the way?
-local function fair(x, z)
+local function fair(x, z, least)
     local low, high = math.huge, -math.huge
     for dx = -1, 2 do
         for dz = -1, 2 do
@@ -127,7 +129,7 @@ local function fair(x, z)
             end
         end
     end
-    return low >= 1 and high - low <= 1.1 and not lands.wet(x + 0.5, z + 0.5, low) and GROUNDS[land.name(x, math.round(low) - 1, z)] == true
+    return low >= (least or 1) and high - low <= 1.1 and not lands.wet(x + 0.5, z + 0.5, low) and GROUNDS[land.name(x, math.round(low) - 1, z)] == true
 end
 
 -- Rocks of n blocks at a place, whatever was there before (p: who changes the land).
@@ -198,6 +200,41 @@ local function own(cx, cz)
             if node then
                 node.own = true -- for players: no villager is sent there
             end
+            return
+        end
+    end
+end
+
+-- By the water of the desert sugar cane grows: along rivers, round lakes.
+local function shore(cx, cz)
+    local mx, mz = (cx + 0.5) * CELL, (cz + 0.5) * CELL
+    if lands.of(mx, mz) ~= "desert" then
+        return
+    end
+    local done, palm = 0, false
+    for k = 1, 26 do
+        local x, z = math.floor((cx + hash(cx, cz, 110 + k)) * CELL), math.floor((cz + hash(cx, cz, 140 + k)) * CELL)
+        if lands.water(x + 0.5, z + 0.5) and lands.exact(x, z) == "desert" then
+            for _, d in { { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } } do
+                for far = 1, 16 do
+                    local nx, nz = x + d[1] * far, z + d[2] * far
+                    if not lands.wet(nx + 0.5, nz + 0.5) then
+                        local ax, az = nx + d[1] * 2, nz + d[2] * 2
+                        if done < 3 and fair(ax, az, 0) and lay("cane", ax, az) then
+                            done += 1
+                        end
+                        local px, pz = nx + d[1] * 6 + d[2] * 5, nz + d[2] * 6 + d[1] * 5
+                        if not palm and done > 0 and hash(cx, cz, 170) < 0.6 and fair(px, pz, 0) then -- palms behind it
+                            palm = true
+                            local places = require("places")
+                            places.lay(places.site("e_palm", px, ground(px + 0.5, pz + 0.5), pz, math.floor(hash(cx, cz, 171) * 4)), true)
+                        end
+                        break
+                    end
+                end
+            end
+        end
+        if done >= 3 and palm then
             return
         end
     end
@@ -280,6 +317,10 @@ game.every(0.2, function()
                         elseif not laid[key .. "o"] then
                             laid[key .. "o"] = true
                             own(px + dx, pz + dz)
+                            return
+                        elseif not laid[key .. "w"] then
+                            laid[key .. "w"] = true
+                            shore(px + dx, pz + dz)
                             return
                         end
                     end

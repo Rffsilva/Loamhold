@@ -758,6 +758,23 @@ function M.survey(p, pos, dir, long, done)
     strips[p] = { cells = cells, i = 1, new = 0, done = done }
 end
 
+-- Draws all land within `far` metres. done(n): how many squares were new.
+function M.chart(p, pos, far, done)
+    local cx, cz, r = pos.x // CELL, pos.z // CELL, far // CELL
+    local cells = {}
+    for x = -r, r do
+        for z = -r, r do
+            if x * x + z * z <= r * r then
+                table.insert(cells, { cx + x, cz + z, x * x + z * z })
+            end
+        end
+    end
+    table.sort(cells, function(a, b)
+        return if a[3] ~= b[3] then a[3] < b[3] elseif a[1] ~= b[1] then a[1] < b[1] else a[2] < b[2]
+    end)
+    strips[p] = { cells = cells, i = 1, new = 0, done = done }
+end
+
 -- A mark on p's own map. False when there is no room for one more.
 function M.mark(p, x, z, name)
     local s = own[p]

@@ -133,6 +133,29 @@ M.LANDS = {
             chest = "The last chest",
         },
     },
+    desert = {
+        name = "The House of Millions of Years", door = "The buried king", people = "egypt", foe = "mummy", soil = "sand", top = "sand", bumps = 7,
+        wall = "egypt_stone", floor = "egypt_stone", deep_wall = "egypt_stone", deep_floor = "sand", shaft = "egypt_stone",
+        niche = "e_niche", arch = "e_arch", lamp = "e_lamp", ring = "e_sunboat", pillar = "e_hall_pillar", tomb = "e_tomb", idol = "e_anubis", clutter = { "e_jars", "e_debris", "e_jars" },
+        brazier = "e_brazier", stair = "e_spiral", tablet = "e_stela", ferry = "e_weigher", coin = "e_scarab",
+        ways = {
+            { site = "e_face", name = "The buried king", hole = { 14, 15 }, wide = 5, node = { 2, 1 }, big = true, guard = { "egypt", 9, 17, 6 } },
+            { site = "e_pillar_open", name = "A slab in a pillar's shadow", hole = { 8, 5 }, wide = 0, node = { 0, 3 } },
+            { site = "e_oasis_dry", name = "An oasis without water", hole = { 7, 7 }, wide = 3, node = { 4, 3 } },
+            { site = "e_cart_open", name = "A door behind a broken cart", hole = { 6, 5 }, wide = 3, node = { 1, 4 } },
+        },
+        champion = "The Pharaoh and his priest", champions = { "embalmer", "pharaoh", "tombguard", "tombguard", "mummy", "mummy", "bowman", "mummy" },
+        words = {
+            enter = "Four cold fire bowls stand round the last chest. Each task down here lights one.",
+            guard = "The Pharaoh lies still for good.",
+            names = { "Stones of the kings: a stroke for each year on the throne. Read the longest reign first.", "Stones of the kings: a stroke for each year on the throne. Read the shortest reign first." },
+            name = "A king's stone. Right click: say his name", stone = "King's stone", wrong = "Out of turn. Sand runs from the ceiling.",
+            flame = "The lamp of the sun boat. Right click: take its flame along, and be quick", bowl = "A cold fire bowl. It waits for the flame of the sun boat", fire = "Flame of the sun boat", cold = "Cold fire bowl",
+            coin = "A blue scarab. Right click: take it", token = "Scarab", ferry = "The Weigher holds one empty scale. He wants three scarabs in it", keeper = "The Weigher of Hearts",
+            tokens = "scarabs for the Weigher", paid = "The scales stand level.",
+            chest = "The last chest",
+        },
+    },
 }
 
 -- What lives at a way in, by its `life`: { wake(p) once it stands, sleep(p) before it goes } (volcano.luau adds its own).

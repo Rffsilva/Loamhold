@@ -2,6 +2,22 @@
 -- name = { size along x, along z, tall, deep (metres of it below the ground), { model, middle x, bottom y, middle z }, ... }
 -- world: none
 return {
+    e_boat = { 14, 7, tall = 8, deep = 3, { "e_boat-1", 7, 0, 3.5 } },
+    e_cart = { 11, 10, tall = 7, deep = 3, { "e_cart-1", 5.5, 0, 5 } },
+    e_cart_open = { 11, 10, tall = 7, deep = 3, { "e_cart_open-1", 5.5, 0, 5 } },
+    e_colossi = { 15, 9, tall = 13, deep = 3, { "e_colossi-1", 7.5, 0, 4.5 } },
+    e_embalmers = { 22, 18, tall = 7, deep = 3, { "e_embalmers-1", 8, 0, 8 }, { "e_embalmers-2", 8, 0, 17 }, { "e_embalmers-3", 19, 0, 8 }, { "e_embalmers-4", 19, 0, 17 } },
+    e_face = { 34, 34, tall = 17, deep = 3, { "e_face-1", 8, 0, 8 }, { "e_face-2", 8, 16, 8 }, { "e_face-3", 8, 0, 24 }, { "e_face-4", 8, 16, 24 }, { "e_face-5", 8, 0, 33 }, { "e_face-6", 24, 0, 8 }, { "e_face-7", 24, 16, 8 }, { "e_face-8", 24, 0, 24 }, { "e_face-9", 24, 16, 24 }, { "e_face-10", 24, 0, 33 }, { "e_face-11", 33, 0, 8 }, { "e_face-12", 33, 0, 24 }, { "e_face-13", 33, 0, 33 } },
+    e_mastaba = { 18, 13, tall = 8, deep = 3, { "e_mastaba-1", 8, 0, 6.5 }, { "e_mastaba-2", 17, 0, 6.5 } },
+    e_oasis = { 16, 16, tall = 10, deep = 3, { "e_oasis-1", 8, 0, 8 } },
+    e_oasis_dry = { 16, 16, tall = 7, deep = 3, { "e_oasis_dry-1", 8, 0, 8 } },
+    e_obelisk = { 14, 7, tall = 13, deep = 3, { "e_obelisk-1", 7, 0, 3.5 } },
+    e_palm = { 7, 7, tall = 9, deep = 3, { "e_palm-1", 3.5, 2.3125, 3.5 } },
+    e_pillar = { 12, 9, tall = 11, deep = 3, { "e_pillar-1", 6, 0, 4.5 } },
+    e_pillar_open = { 12, 9, tall = 11, deep = 3, { "e_pillar_open-1", 6, 0, 4.5 } },
+    e_pyramid = { 20, 20, tall = 17, deep = 3, { "e_pyramid-1", 8, 0, 8 }, { "e_pyramid-2", 8, 16, 8 }, { "e_pyramid-3", 8, 0, 18 }, { "e_pyramid-4", 18, 0, 8 }, { "e_pyramid-5", 18, 0, 18 } },
+    e_saltpan = { 16, 14, tall = 5, deep = 3, { "e_saltpan-1", 8, 0, 7 } },
+    e_temple = { 24, 30, tall = 15, deep = 3, { "e_temple-1", 8, 0, 8 }, { "e_temple-2", 8, 0, 23 }, { "e_temple-3", 20, 0, 8 }, { "e_temple-4", 20, 0, 23 } },
     i_cairn = { 4, 4, tall = 7, deep = 3, { "i_cairn-1", 2, 0, 2 } },
     i_camp = { 24, 24, tall = 8, deep = 3, { "i_camp-1", 8, 0, 8 }, { "i_camp-2", 8, 0, 20 }, { "i_camp-3", 20, 0, 8 }, { "i_camp-4", 20, 0, 20 } },
     i_fall = { 13, 12, tall = 11, deep = 3, { "i_fall-1", 6.5, 0, 6 } },
