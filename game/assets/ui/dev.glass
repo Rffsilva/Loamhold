@@ -154,6 +154,7 @@ panel at=center w=1370 h=880 gap=14
       button kit_7 "{dev_kit_7}" if=dev_kit_7
       button kit_8 "{dev_kit_8}" if=dev_kit_8
       button kit_9 "{dev_kit_9}" if=dev_kit_9
+      button kit_10 "{dev_kit_10}" if=dev_kit_10
   col gap=12 grow=1 if=dev_page=go
     label "Places"
     grid cols=5 gap=10
@@ -214,19 +215,20 @@ panel at=center w=1370 h=880 gap=14
       button ck_2 "{dev_ck_2}" if=dev_ck_2 on=dev_ck_2_on grow=1
       button ck_3 "{dev_ck_3}" if=dev_ck_3 on=dev_ck_3_on grow=1
     label "Weather, days and raids"
-    row gap=10
-      button we_1 "{dev_we_1}" if=dev_we_1 w=220
-      button we_2 "{dev_we_2}" if=dev_we_2 w=220
-      button we_3 "{dev_we_3}" if=dev_we_3 w=220
-      button we_4 "{dev_we_4}" if=dev_we_4 w=220
-      button we_5 "{dev_we_5}" if=dev_we_5 w=220
-      button we_6 "{dev_we_6}" if=dev_we_6 w=220
-      button we_7 "{dev_we_7}" if=dev_we_7 w=220
-      button we_8 "{dev_we_8}" if=dev_we_8 w=220
-      button we_9 "{dev_we_9}" if=dev_we_9 w=220
-      button we_10 "{dev_we_10}" if=dev_we_10 w=220
-      button we_11 "{dev_we_11}" if=dev_we_11 w=220
-      button we_12 "{dev_we_12}" if=dev_we_12 w=220
+    grid cols=5 gap=10
+      button we_1 "{dev_we_1}" if=dev_we_1
+      button we_2 "{dev_we_2}" if=dev_we_2
+      button we_3 "{dev_we_3}" if=dev_we_3
+      button we_4 "{dev_we_4}" if=dev_we_4
+      button we_5 "{dev_we_5}" if=dev_we_5
+      button we_6 "{dev_we_6}" if=dev_we_6
+      button we_7 "{dev_we_7}" if=dev_we_7
+      button we_8 "{dev_we_8}" if=dev_we_8
+      button we_9 "{dev_we_9}" if=dev_we_9
+      button we_10 "{dev_we_10}" if=dev_we_10
+      button we_11 "{dev_we_11}" if=dev_we_11
+      button we_12 "{dev_we_12}" if=dev_we_12
+      button we_13 "{dev_we_13}" if=dev_we_13
     label "Ruins: green is beaten, click to change"
     grid cols=6 gap=10
       button mr_1 "{dev_mr_1}" if=dev_mr_1 on=dev_mr_1_on

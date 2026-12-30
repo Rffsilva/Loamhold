@@ -174,6 +174,24 @@ guessing; crafting is a loop of its own, not tied to the town's ages; one refini
   read `combat.armour(p, what)`; `combat.taunted(id)` includes who metal armour draws, `combat.called(id)` only a real taunt.
 - Models, colours and the worn pieces are made by `sources/crafting/build.py` (names as arguments make only those).
 
+## Utility slots: the rules
+
+What one wears for the place one goes to, beside the four pieces of armour (Ricardo, 2026-12-30): one thing from each land,
+and none of them only good for one land. `scripts/utility.luau` has the slots, the keys and what each thing does;
+`scripts/sandstorm.luau` the desert's storms.
+
+- **The number of slots is `utility.SLOTS`** (2, which is our choice: one picks what to bring). The bag keeps them behind the 41 other
+  places, so changing it also needs `w3`, `wk3` in `bag.toml` and `hud.toml`, a third key in `KEYS` (B is there) and `neck_3`, `belt_3` in the rigs.
+- X and Z are theirs. No suit, tool or skill takes them, and a worn thing never takes a key everyone has: the parachute opens on
+  Space only while one falls, so a jump stays a jump. Hook and parachute rest while a suit is on: that has its own way to move.
+- Nothing worn is used up, rests longer than a minute, or makes blows stronger in general.
+- A new one: `utility = true, max = 1` in `items.luau`, a line in its recipe list (it appears by itself once all it is made from exists),
+  its work in `utility.luau`, where it hangs in `HANGS` (gear.luau), a model in `sources/utility/build.py`, the kit in dev.luau.
+- **Whoever picks somebody to chase asks `combat.hidden(p)`** (smoke, a rogue unseen); `combat.lose(p)` makes all foes forget someone.
+- Heat: `volcano.setup` gets `heat(p)`, the share of the harm that is left (0 for Emberpaw and the fan, a third with the scarf).
+- Sandstorms: only in the desert, about every six minutes. `utility.storm.blowing(pos)` and `.blind(p)` are there for foes that use them.
+- `main.luau` is at the limit of 200 names of its own: put new functions into a module's table (`utility.worn`), not into a new `local`.
+
 ## Towns: the rules
 
 - Players plan, villagers do the work: a new way to make a good is one building in `B` of

@@ -535,6 +535,7 @@ local KITS = {
     { "Boss trophies", {} },
     { "Stations and materials", { { "workbench", 1 }, { "forge", 1 }, { "loom", 1 }, { "kiln", 1 }, { "coal", 64 }, { "planks", 64 }, { "copper", 32 }, { "ingot", 32 }, { "carbon", 32 }, { "crystal", 32 }, { "cloth", 32 }, { "steel", 16 }, { "hide", 32 }, { "bone", 32 }, { "tar", 16 }, { "amber", 16 }, { "obsidian", 16 }, { "ice_crystal", 16 }, { "flax", 16 } } },
     { "Cloth, leather and metal armour", {} },
+    { "Worn things of the lands", { { "grapple", 1 }, { "belt_lantern", 1 }, { "parachute", 1 }, { "silver_necklace", 1 }, { "sand_veil", 1 }, { "smoke_pot", 1 }, { "fire_scarf", 1 } } },
 }
 for _, set in { "linen", "weave", "hide", "bonehide", "iron", "star" } do
     for _, part in { "helmet", "plate", "legs", "boots" } do
@@ -933,6 +934,10 @@ local LISTS = {
                     c.raids = c.size == horde.BIGGEST
                 end
                 note(p, horde.siege(t, math.max(4, horde.strength(t))) .. " of the dead are on their way to the town.")
+            end },
+            { name = "Sandstorm", run = function(p)
+                host.storm.start(120, true)
+                note(p, "A sandstorm in the desert, for two minutes.")
             end },
         }
     end,

@@ -16,6 +16,7 @@ down for ore, and get home before dark.
 | 1 to 5, with your tool out | Its five skills |
 | V, with a mace out | Choose an element for each skill |
 | F, R | The suit you wear: its way of moving, and its one big move |
+| X, Z | The two things of the lands you wear: hook, lantern, smoke ... |
 | E | Inventory and crafting (Shift+click moves a stack quickly) |
 | T | The trees: your points, and what each boss asks |
 | Q | Drop one |
@@ -164,6 +165,24 @@ Yours or a friend's will do: they can make it for you.
 | Cloth: linen, crystalweave | 14%, 24% | Skills are ready 10%, 20% sooner |
 | Leather: leather, bonehide | 30%, 45% | 5%, 10% more critical blows (with a mace) |
 | Metal: iron, starstone | 60%, 80% | Your blows draw foes to you: three times the threat |
+
+## Worn things of the lands
+
+Beside your armour in the bag are two slots for what helps you where you are going. Each land has something for them.
+You choose two, and what you wear is seen on you. None of it is ever used up.
+
+| Thing | Made from | What it does |
+|---|---|---|
+| Grappling hook | Rope (forest), iron | Its key throws it at what you look at, up to 24 m away, and it pulls you there: onto a tree, a wall, a cliff. Hanging under an edge, Space jumps off and the key drops you |
+| Belt lantern | Olive oil (plains), copper, glass | Light around you with both hands free. Its key puts it out |
+| Sand veil | Papyrus (desert), cloth | In a sandstorm you see far, where others see a few steps |
+| Silver necklace | Silver (mountains) | Your blows do a quarter more to all that comes from the void, and theirs a fifth less to you |
+| Qompi parachute | Qompi cloth (mountains), leather | Space while you fall opens it; Space again folds it |
+| Smoke pot | Peat and barley (tundra), copper | Its key makes a cloud of smoke. Foes lose track of whoever is in it, friends too, until you strike. It smoulders again after 40 seconds |
+| Fire scarf | Fire-washed cloth (volcano) | Lava and flames do a third of the harm |
+
+A suit has its own way to move, so hook and parachute rest while you wear one.
+In the desert the wind now and then rises to a **sandstorm** that lasts one or two minutes. You hear it coming.
 
 ## The map
 
