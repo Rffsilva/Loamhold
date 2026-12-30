@@ -742,9 +742,6 @@ game.on("projectile_hit", function(hit)
         C.shoot(s.p, again, s.on_hit, s.hops + 1)
         return
     end
-    if not e and C.on_wall then
-        C.on_wall(s.p, hit.pos) -- a wall of a dead city takes it too
-    end
     s.on_hit(if e and (FOES[e.kind] or e.kind == "animal") then hit.target else nil, hit.pos)
 end)
 

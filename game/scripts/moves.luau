@@ -86,8 +86,9 @@ function M.act(p, name)
         return
     end
     local moving = last[p] ~= nil and last[p].speed > 1.2
-    if own.on(p) and own.CLIPS[name] then
-        once(p, own.CLIPS[name], LENGTH[name], { over = own.back(p), fade = 0.05 })
+    if own.on(p) then
+        -- never a clip made for third person: those swing the weapon before the eyes
+        once(p, own.CLIPS[name] or own.CLIPS.cast, LENGTH[name], { over = own.back(p), fade = 0.05 })
     elseif heroes.is_person(e.rig or "player") then
         once(p, if moving and not STILL[name] then name .. "_go" else name, LENGTH[name])
     elseif string.sub(e.rig, 1, 5) == "suit_" then
@@ -126,7 +127,7 @@ end
 -- legs go on walking.
 function M.dig(p)
     local e = game.entity(p)
-    if not e or turn[p] then
+    if not e or turn[p] or own.on(p) then
         return
     elseif heroes.is_person(e.rig or "player") then
         pcall(game.play, p, "dig", { over = "torso", once = true, speed = 1.5, fade = 0.05 })

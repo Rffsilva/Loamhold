@@ -14,7 +14,6 @@ local saves = require("saves")
 local classes = require("classes")
 local C = require("combat")
 local flair = require("flair")
-local city = require("city")
 local aim = require("aim")
 
 local M = {}
@@ -704,9 +703,6 @@ local function wave(c, harm)
         end
         if went >= far then
             game.cancel(timer)
-            if wall then
-                city.hit(wall.point, 1, 40, c.p)
-            end
         end
     end)
 end
@@ -755,9 +751,6 @@ function M.second(c)
             for _, q in C.friends(p, 5, pos) do
                 mend(p, q, magic(p, 14) * crit, true)
             end
-        end
-        if city.at(pos.x, pos.z, 4) then
-            city.hit(up(pos, 1), 1.2, harm * 2, p)
         end
     end)
     return "slam", 1.15

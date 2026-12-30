@@ -331,3 +331,5 @@ replaced. Build nothing for a class before its design is settled.
   Town and oath steps are kept in one saved value (`saves.add_step`).
 - Villagers' work: table `WORK` in `scripts/town.luau` (clip, tool `tl_*`, when it lands).
   Clips from `assets/motions/<rig>/*.kata`; loads on the back are `ld_*`.
+- Fighting breaks no buildings (Ricardo, 2026-12-30): never call `city.hit` from a weapon, a skill or a suit's slam. Kegs, the maul,
+  breach charges, a giant Morel's walk and the dead still do. More items that break walls may come later.
