@@ -1,0 +1,33 @@
+format = 1
+model = "2eddfb70fb102784d7774168d413fe35"
+size = [
+    64,
+    16,
+    64,
+]
+solid = 6079
+description = "Loamhold's own wheat, 4 x 4 m"
+source = "sources/lands"
+created = "2026-12-30T14:36:13Z"
+materials = [
+    [
+    2313,
+    1126,
+],
+    [
+    2314,
+    759,
+],
+    [
+    2315,
+    90,
+],
+    [
+    2317,
+    8,
+],
+    [
+    2331,
+    4096,
+],
+]

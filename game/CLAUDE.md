@@ -153,6 +153,29 @@ Ricardo (2026-12-30): running, dodging and jumping tire you. `scripts/stamina.lu
 - Nothing assumes a group size. The arena shuts when a boss wakes, and its strength is set then
   from who is inside (`M.SHARE` and `hard` in `scripts/bosses.luau`).
 
+## Lands with a people, and the deep: the rules
+
+The plains are Rome (the first land done like this). Each land gets the same six things, as data:
+
+- **Ground cover**: `scripts/fields.luau` (wheat, high grass). Its plants are of `liquid` materials, in columns of at most 6 voxels:
+  one walks through, and `land.name` says "air" there. A field is never saved.
+- **Places**: `places.LANDS[land]`, the models in `scripts/sites.luau`. A piece of 92 m has the same place in every session, worked out
+  from where it is; its chest holds something for each player once ("hoards" in saves.luau).
+- **People**: `warbands.KINDS` (one of them) and `warbands.PEOPLES` (how they fight together). Romans march in fours or eights and close their shields.
+- **The deep**: `dungeon.LANDS[land]`: ways in, look, dead, words. Every square of 2 km has one great door for each land in it.
+  A small way in must look a little wrong, as if somebody made it: never just a hole.
+- **Materials**, three for each land: one to mine, one to take from buildings, one to farm. They give utility, never better gear.
+  Trees that bear are in `items.PLANTS` and `items.SEEDS`, crops on tilled soil in `items.CROPS`.
+- **The city**: `scripts/city.luau`, and the look of the dead in it by `look`.
+
+The deep is new once a week, the same for everybody: `dungeon.week()`. On the always-on server that is seven real days of it running (kept
+over restarts, key "deep"), in any other game seven days of the game, since scripts have no real clock (engine issue 275). Three minutes
+of warning, then whoever is inside dies and what they carried lies on the land above. The last chest opens once a week, for all together.
+The great door moves every second week, once nobody is near. Nothing in the deep can be built in or saved.
+
+The models are made by `sources/lands/*.py` (art/models are never changed by hand). Material ids 1281 to 1629 are kept for lands.
+To see it: developer menu, Go: "Great door", "The last chest", "Light the braziers", "The deep: a week on". Goods: Items, "Goods of the plains".
+
 ## The explorer: the rules
 
 Ricardo (2026-12-30): "I want it to feel like a class", somebody you want in your party, who sails off and brings back a map
