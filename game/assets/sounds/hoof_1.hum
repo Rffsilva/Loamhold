@@ -1,0 +1,19 @@
+seed 1
+meant footstep hoof on grass len=0.08-0.4
+gain 12
+voice a
+  osc noise
+  noise 1 color=pink
+  filter bp cut=1300 res=0.25
+  filter hp cut=450
+  amp 0.004 0.1 0 0.04
+voice b
+  osc tri
+  filter hp cut=450
+  pitch slide=-5
+  amp 0.002 0.07 0 0.04
+  level -2
+at 0 a C5 1.0
+at 0 b D5 0.8
+at 0.12 a C5 0.7
+at 0.12 b C5 0.6

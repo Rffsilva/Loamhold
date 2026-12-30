@@ -413,7 +413,7 @@ local B = {
     -- no building at all (T.road, roads.luau): it is here for the panel
     road = { name = "Road", about = "Pull it like a wall. Your people walk 75% faster on it: lay it from the workplaces to the warehouse. Pull with Shift to take it away", icon = "t_road", size = 2, tall = 1, hp = 1, work = 0, cost = { stone = 1 } },
     stable = {
-        name = "Stable", about = "Keeps 4 riders, quick to be where a raid comes in. Each needs a horse: find a wild one, give it wheat and lead it here. Two horses here have foals", icon = "t_stable", age = 3, grows = "army", size = 9, tall = 7, hp = 400, work = 50, cost = { planks = 120, stone = 60 }, line = "horse", army = 4,
+        name = "Stable", about = "Keeps 4 riders, quick to be where a raid comes in. Each needs a horse: lead a second wild one here with wheat, the first is your own. Two horses here have foals", icon = "t_stable", age = 3, grows = "army", size = 9, tall = 7, hp = 400, work = 50, cost = { planks = 120, stone = 60 }, line = "horse", army = 4,
         plan = function()
             local l = { { 0, -1, 0, 9, 0, 9, "dirt" } }
             local function box(...)

@@ -26,6 +26,7 @@ local trees = require("trees")
 local city = require("city")
 local zombies = require("zombies")
 local void = require("void")
+local pets = require("pets")
 
 local M = {}
 
@@ -328,6 +329,15 @@ local function in_front(p, n, away)
         table.insert(list, at)
     end
     return list
+end
+
+-- A step or two before them: for one animal, within reach.
+local function close_by(p)
+    local e = game.entity(p)
+    local f = combat.flat(game.aim(p) or { x = 1, y = 0, z = 0 })
+    local x, z = e.pos.x + f.x * 2.8, e.pos.z + f.z * 2.8
+    local y = host.ground(x, z)
+    return { x = x, y = if y and math.abs(y - e.pos.y) < 2 then y else e.pos.y, z = z }
 end
 
 -- One of the dead. In a dead city it is one of the crowd; elsewhere it walks as the night's creatures do.
@@ -909,14 +919,25 @@ local LISTS = {
     end,
     an = function()
         local list = {}
-        for _, kind in { "sheep", "pig", "cow", "chicken", "wolf", "horse" } do
+        for _, kind in { "sheep", "pig", "cow", "chicken", "horse", "camel", "llama", "wolf", "wildcat", "salamander" } do
             table.insert(list, { name = big(kind), run = function(p)
-                for _, at in in_front(p, of(p).many) do
-                    host.spawn_animal(kind, at)
+                local places = if of(p).many == 1 then { close_by(p) } else in_front(p, of(p).many)
+                for _, at in places do
+                    local id = host.spawn_animal(kind, at)
+                    game.set_prop(id, "busy_until", game.time() + 8) -- it stands a while, to be looked at
                 end
                 note(p, of(p).many .. " x " .. big(kind) .. " in front of you.")
             end })
         end
+        for _, kind in pets.ORDER do
+            table.insert(list, { name = "My " .. (if kind == "salamander" then kind else string.lower(pets.KINDS[kind].name)), run = function(p)
+                pets.win(p, kind, close_by(p))
+                note(p, "The " .. string.lower(pets.KINDS[kind].name) .. " is yours.")
+            end })
+        end
+        table.insert(list, { name = "Cat: seek", run = function(p)
+            note(p, if pets.hunt(p) then "It leads you." else "It smells nothing here.")
+        end })
         return list
     end,
     hp = function(p)

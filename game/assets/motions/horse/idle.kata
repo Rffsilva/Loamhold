@@ -1,4 +1,4 @@
-body dog height=1.3
+body dog height=1.42
 in_place
 at 0 stand
 at 1.4 same : neck bend=6; chest bend=1; tail bend=10

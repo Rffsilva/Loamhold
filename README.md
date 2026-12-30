@@ -3,9 +3,9 @@
 ![A wayfarer on the shore](media/shore.jpg)
 
 A survival game in a world of blocks, with far more to do than survive. Dig,
-craft, build and farm; run a town of villagers from above; wear twelve suits
-that fly, swing, burrow and leap; fight with thirteen class weapons; wake six
-bosses; and break five dead cities down to the ground. Alone or together.
+craft, build and farm; run a town of villagers from above; wear fourteen suits
+that fly, swing, burrow and leap; fight with thirteen class weapons; wake seven
+bosses; and break six dead cities down to the ground. Alone or together.
 
 **[The website](https://cubiqengine.com/loamhold/)** ·
 [How to play](game/README.md) ·
@@ -20,6 +20,8 @@ bosses; and break five dead cities down to the ground. Alone or together.
 Windows may warn about an unknown publisher: choose More info, then Run anyway.
 
 ![Harrowgate, one of the dead cities](media/harrowgate.jpg)
+
+![Lanternfall, the dead city of the volcano](media/lanternfall.jpg)
 
 ## Working on the game
 

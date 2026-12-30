@@ -1,0 +1,18 @@
+meant creature cat purrs softly len=1-2.5
+gain 6
+voice a
+  osc saw unison=2 detune=10
+  noise 0.35 color=brown
+  filter lp cut=700 res=0.2
+  amp 0.25 1.2 0.85 0.5
+  tremolo 24 0.6
+  drive 0.3
+voice b
+  osc tri
+  noise 0.3 color=pink
+  filter bp cut=900 res=0.2
+  amp 0.3 1.2 0.8 0.5
+  tremolo 24 0.7
+  level -5
+at 0 a A2 1.0
+at 0 b E3 0.8

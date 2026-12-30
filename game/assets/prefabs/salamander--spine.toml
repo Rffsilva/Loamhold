@@ -1,0 +1,34 @@
+format = 1
+model = "ba56867c8331943c2b14fe9dff2e1d5c"
+size = [
+    9,
+    7,
+    5,
+]
+solid = 153
+description = "part of the model salamander"
+source = "part of assets/clay/salamander.clay"
+created = "2026-12-30T14:00:46Z"
+materials = [
+    [
+    1357,
+    142,
+],
+    [
+    1361,
+    6,
+],
+    [
+    1362,
+    5,
+],
+]
+
+[fine]
+model = "a376681fbcde5da453d201a4287526b7"
+size = [
+    36,
+    25,
+    18,
+]
+detail = 4

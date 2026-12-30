@@ -669,7 +669,7 @@ local function pagoda(c, mx, mz, storeys, widest)
     local h = math.max(4, widest - (storeys - 1) // 2)
     local top = hip(c, mx - h, mz - h, mx + h + 1, mz + h + 1, storeys * 4)
     c:put(mx, top, mz, mx + 1, top + 5, mz + 1, TRIM)
-    c:put(mx - 1, top + 1, mz - 1, mx + 2, top + 2, mz + 2, TRIM)
+    c:put(mx - 1, top, mz - 1, mx + 2, top + 2, mz + 2, TRIM) -- (a thick foot: a ring halfway up the pole looks like a cross)
     c:building(mx - widest - 2, mz - widest - 2, mx + widest + 3, mz + widest + 3, top + 5, "pagoda")
 end
 

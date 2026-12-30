@@ -1,0 +1,38 @@
+format = 1
+model = "e3c4b13d72a482fe8df716807af3fce2"
+size = [
+    34,
+    11,
+    10,
+]
+solid = 432
+description = "a fire salamander, black with glowing orange patches and a crest of embers"
+source = "written in Clay (assets/clay/salamander.clay)"
+created = "2026-12-30T14:00:46Z"
+materials = [
+    [
+    1357,
+    391,
+],
+    [
+    1362,
+    21,
+],
+    [
+    1361,
+    16,
+],
+    [
+    1365,
+    4,
+],
+]
+
+[fine]
+model = "e07392183357f83bfd113e3787f3a644"
+size = [
+    133,
+    41,
+    38,
+]
+detail = 4

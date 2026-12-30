@@ -1,0 +1,24 @@
+format = 1
+model = "057996349a36c96f8d2865824628d571"
+size = [
+    1,
+    2,
+    1,
+]
+solid = 2
+description = "part of the model wildcat"
+source = "part of assets/clay/wildcat.clay"
+created = "2026-12-30T14:00:44Z"
+materials = [[
+    1340,
+    2,
+]]
+
+[fine]
+model = "4c2c2d0287e116c0a46b1f1bed25e29f"
+size = [
+    4,
+    7,
+    3,
+]
+detail = 4

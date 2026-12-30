@@ -1,0 +1,22 @@
+meant creature camel groans len=0.8-2.2
+gain 6
+voice a
+  osc saw unison=2 detune=16
+  noise 0.5 color=pink
+  filter bp cut=520 res=0.3 
+  filter hp cut=200
+  pitch slide=-5 vib=4/0.5
+  amp 0.12 0.9 0.6 0.4
+  drive 0.2
+  tremolo 17 0.5
+  level 0.0
+voice b
+  osc saw
+  noise 0.5 color=pink
+  filter bp cut=1050 res=0.45 
+  pitch slide=-5 vib=4/0.5
+  amp 0.12 0.9 0.6 0.4
+  tremolo 17 0.5
+  level -3
+at 0 a A2 1.0
+at 0 b A2 0.9

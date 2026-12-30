@@ -191,7 +191,7 @@ guessing; crafting is a loop of its own, not tied to the town's ages; one refini
 - A barracks or range has a `line` (`T.LINES`, from the weakest kind) and `army` in `B`: beds, and `b.army` is how many the players want. `T.recruit` keeps
   the town at that with the best kind it can pay for (`T.best`), and swaps weaker ones; `T.heads(t, line)` counts a line. New kinds go at the end of `ROLES`. Looks: `rig`, `tool` in `U`; soldiers and villagers are counted apart (`T.heads(t, kind)`).
 - Riders (`line = "horse"`) are the rig `horse` with a seated model (`rider` in `U`) on its spine; `pace` makes them faster. Horses are the good `horses`:
-  horses.luau leads a fed one after the player, and a stable takes it in; raiders never steal them.
+  horses.luau leads a fed one after a player who has a horse of their own already (the first is theirs, pets.luau), and a stable takes it in; raiders never steal them.
 - Events (events.luau) are cards with one decision: a new kind is one function in `KINDS` and its name in `ORDER`. `t.event` and `t.slow` are not saved.
   The developer menu's "An event in the town" begins the next kind.
 - `T.faster(t, b)` is everything that speeds one workplace up (houses, rich ground, masters): add new effects there, both the walking town and `T.produce` use it.
@@ -230,6 +230,24 @@ guessing; crafting is a loop of its own, not tied to the town's ages; one refini
 - Summoned helpers (`scripts/companion.luau`) fight every kind in `combat.FOES`: add a new
   kind of foe there and nowhere else. They walk with `walk.luau`; the engine's walkers do not
   find a way over a step of a whole block.
+
+## Animals: the rules
+
+- One kind for each land (`pets.KINDS` in pets.luau), and a player has one of each: horse (plains, fastest), camel (desert, carries two,
+  sand never slows it), llama (mountains, 27 slots), wolf (tundra, fights or guards), wildcat (forest, `cat` in the code), salamander (volcano).
+  A new kind: an entry in `KINDS` and `ORDER`, its rig, its place in `HERDS` and its food in `FODDER`, its drops, `VOICES` and `CRIES` (main.luau).
+- `HERDS` is what lives wild in each land. Every land keeps something to eat.
+- Nothing harms a player's own animals: they have no health. Saved as one text, `pets` (`horse=follow;wolf=stay:x,y,z`), and `llama` (as a chest).
+  `rest` means it is not in the world. A save with only the old `wolf` gets its wolf.
+- Whoever walks behind its owner or stands guard is companion.luau; pets.luau has whose they are, riding and the hunts. While
+  the prop `busy` is set, companion.luau leaves it alone.
+- Riding: the mount has a fixed body and is moved each tick by our own code (`ride_on`), the riders sit with `game.sit`. The engine
+  gives no body to anything it has ever walked itself (`walk_to`, `follow`), so big animals only walk by walk.luau.
+  `game.move` on a rider does nothing: call `pets.off(p)` first (`suits.let_go` does). `moves.sat` keeps the legs round its back.
+- What a player clicks passes their own and others' animals (`past`), except for E.
+- The cat's hunts: each entry of `pets.FINDS` gives the nearest hidden thing, the first that has one wins. Dungeon doors come from
+  `require("dungeon").entrances()`, a list of `{ pos, name, big }`; until there is such a script that entry finds nothing.
+- The developer menu (Creatures) has all wild ones, "My ..." for one's own, and "Cat: seek".
 
 ## The void: the rules
 
@@ -353,3 +371,8 @@ replaced. Build nothing for a class before its design is settled.
   Clips from `assets/motions/<rig>/*.kata`; loads on the back are `ld_*`.
 - Fighting breaks no buildings (Ricardo, 2026-12-30): never call `city.hit` from a weapon, a skill or a suit's slam. Kegs, the maul,
   breach charges, a giant Morel's walk and the dead still do. More items that break walls may come later.
+- The volcano (`scripts/volcano.luau`: lava, pagodas, lions, the Monkey King) is the land of tight ground
+  (Ricardo, 2026-12-30): lava a step down that you fall into, thin paths, fire left on the floor
+  (`scripts/flames.luau`), foes that push you off. Its models come from `sources/volcano/build.py`.
+- `kinds` in `scripts/city.luau`: a city with dead of its own, `{ kind, share }` from `KINDS` in `zombies.luau`.
+- Adding a kind of land shifts the ground a little everywhere, so play tests with fixed places need new ones.

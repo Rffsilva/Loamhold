@@ -1,0 +1,25 @@
+glass animals "Your own animals: one kind for each land, called and sent from here."
+look loam
+menu
+preview an_list=[{"t":"Horse","s":"With you"},{"t":"Camel","s":"Waiting"},{"t":"Llama","s":"At rest"},{"t":"Wolf","s":"On guard","on":true},{"t":"Cat","s":"With you"},{"t":"Fire salamander","s":"Lives wild: volcano"}]
+preview an_name="Wolf" an_about="Follows you and fights at your side. Or it stands guard: it goes round the town and fights raiders with the soldiers." an_how="E: follow you, or stand guard here." an_follow=true an_stay=true an_rest=true an_stay_t="Stand guard here"
+
+veil fill=deep/55
+panel at=center w=1180 gap=16
+  row along=apart w=full across=middle
+    heading "Animals"
+    button close "Back" icon=arrow-left .quiet first key="Esc" w=290
+  row gap=28 w=full across=start
+    col gap=8 w=400 across=fill
+      button kind each=an_list on=it.on min_h=84 pad=18,12 say="{it.t}"
+        col gap=2 across=start w=full
+          text "{it.t}"
+          small "{it.s}" color=ink
+    card grow=1 h=560 pad=36 gap=20
+      heading "{an_name}"
+      text "{an_about}" w=full
+      text "{an_how}" color=accent w=full
+      space grow=1
+      button a_follow "Come to me" icon=hand-waving w=full min_h=60 if=an_follow
+      button a_stay "{an_stay_t}" icon=map-pin w=full min_h=60 if=an_stay
+      button a_rest "Send to rest" icon=moon w=full min_h=60 if=an_rest

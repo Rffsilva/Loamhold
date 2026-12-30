@@ -64,7 +64,7 @@ M.LIST = {
     {
         id = "explorer", name = "Explorer", color = "#8FD07A", icon = "compass",
         about = "See new land, find ruins, lairs and lost cities.",
-        deeds = { { "seen", "Pieces of land seen", { 10, 40, 120, 300 } }, { "ruins", "Ruins looted", { 1, 2, 4 } }, { "lairs", "Lairs found", { 1, 3, 6 } }, { "lost", "Dead cities found", { 1, 3, 5 } } },
+        deeds = { { "seen", "Pieces of land seen", { 10, 40, 120, 300 } }, { "ruins", "Ruins looted", { 1, 2, 4 } }, { "lairs", "Lairs found", { 1, 3, 6 } }, { "lost", "Dead cities found", { 1, 3, 5 } }, { "won", "Kinds of animals won", { 1, 3, 6 } }, { "dug_up", "Treasures dug up", { 1, 5, 20 } } },
         pairs = {
             { { "feet", "Light feet", "Walk and run 4% faster", 5 }, { "belly", "Strong stomach", "Get hungry 10% slower", 5 } },
             { { "soft", "Cat's landing", "Falls hurt 25% less", 3 }, { "lungs", "Deep breath", "Stay under water half as long again", 3 } },

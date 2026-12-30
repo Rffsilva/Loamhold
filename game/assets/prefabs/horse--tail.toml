@@ -1,24 +1,24 @@
 format = 1
-model = "c7e436dae0d858af9dafd9717aa95ddc"
+model = "bef2ab78331990d899ae47ca787562a3"
 size = [
     5,
-    13,
+    7,
     3,
 ]
-solid = 32
+solid = 40
 description = "part of the model horse"
 source = "part of assets/clay/horse.clay"
-created = "2026-12-29T11:14:48Z"
+created = "2026-12-30T14:00:22Z"
 materials = [[
-    3276,
-    32,
+    1309,
+    40,
 ]]
 
 [fine]
-model = "7600e56176bbeaf2f55e1ba01a6bfef0"
+model = "d7ccc853e1f7c294dd594adb94f983e7"
 size = [
-    36,
-    99,
-    20,
+    9,
+    14,
+    6,
 ]
-detail = 8
+detail = 2

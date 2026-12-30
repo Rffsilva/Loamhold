@@ -1,0 +1,30 @@
+format = 1
+model = "185fb47600d88e23f40fef35378ebc46"
+size = [
+    3,
+    4,
+    2,
+]
+solid = 14
+description = "part of the model camel"
+source = "part of assets/clay/camel.clay"
+created = "2026-12-30T14:00:27Z"
+materials = [
+    [
+    1318,
+    8,
+],
+    [
+    1317,
+    6,
+],
+]
+
+[fine]
+model = "c88cb6ff58783ee6f1db69a7d53dc86d"
+size = [
+    11,
+    13,
+    8,
+]
+detail = 4

@@ -1,0 +1,38 @@
+format = 1
+model = "36e6e62ec6055362ee227b00747374b4"
+size = [
+    14,
+    11,
+    4,
+]
+solid = 92
+description = "a striped forest cat"
+source = "written in Clay (assets/clay/wildcat.clay)"
+created = "2026-12-30T14:00:44Z"
+materials = [
+    [
+    1340,
+    64,
+],
+    [
+    1341,
+    23,
+],
+    [
+    1338,
+    3,
+],
+    [
+    1326,
+    2,
+],
+]
+
+[fine]
+model = "4790e29bfa4b49b6fe0af4c4a6e52c62"
+size = [
+    54,
+    43,
+    15,
+]
+detail = 4

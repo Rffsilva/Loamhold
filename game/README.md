@@ -11,6 +11,7 @@ down for ore, and get home before dark.
 | Left click (hold) | With what is in your hand: mine, hit, draw the bow, till |
 | Right click (hold) | The thing chosen on the bar: place, eat, throw, put on armour. Also opens things |
 | Tab (or G) | Your tool and its skills, or building and crafting |
+| H | Your animals |
 | 1 to 9, wheel | Choose the thing in your hand |
 | 1 to 5, with your tool out | Its five skills |
 | V, with a mace out | Choose an element for each skill |
@@ -43,7 +44,8 @@ The game opens on its main menu. **Play** goes on with your last world, or
 makes the first one. **New world** lets you choose:
 
 - a name and, if you like, a seed (the same seed gives the same land)
-- the land: The Overland, Deepwood, High Crags, Sunreach (desert) or Frostmark (snow)
+- the land: The Overland, Deepwood, High Crags, Sunreach (desert), Frostmark (snow)
+  or Emberpeaks (volcano)
 - how hard it is: Peaceful, Normal or Hard
 - your character: Wayfarer, Smith, Ranger, Scholar, Sailor, Gardener, Tinker
   or Minstrel. Each looks different and brings a small gift; after that they
@@ -142,6 +144,7 @@ refined into one that everything uses:
 | Mountains | Obsidian | Bricks that kegs can't break | Crystal (kiln) |
 | Desert | Tar | Tarred planks | Carbon (kiln) |
 | Snow | Ice crystal | Ice bricks | Crystal (kiln) |
+| Volcano | Cinnabar | Red planks, fireworks | Crystal (kiln) |
 
 Copper lies in the rock under every land and is the first metal. Iron and carbon make steel, for the best things.
 
@@ -250,7 +253,8 @@ center is built anew each time, from a log hall to a castle. A higher level adds
 - Wonders: a city of 40 villagers can build the one wonder of its land. It costs 600 planks, 900 stone, 500 gold, 200 tools and 200 bread, so
   you need more warehouses first. Everyone who comes within 40 m has its gift for 2 hours, also after a fall: the Harvest Crown (plains)
   heals slowly, the World Tree (forest) makes you run faster, the Sky Stair (mountains) softens blows, the Sun Pyramid (desert) makes you
-  hit harder, the Frost Star (snow) makes you jump higher. Visit them all before a big fight.
+  hit harder, the Frost Star (snow) makes you jump higher,
+  the Jade Pagoda (volcano) has your skills ready sooner. Visit them all before a big fight.
 - Trains: build a station in two towns (Town age, 120 planks and 120 stone each), choose one from above and click the rails. The line finds
   its own way over hills and water, for 1 plank and 1 stone a metre, at most 900 m; a station has room for 4 lines. On the same panel you
   set what the town sends: each click on a good changes how much of it stays. A train takes 120 of all goods together. Its treat goes from
@@ -265,7 +269,7 @@ center is built anew each time, from a log hall to a castle. A higher level adds
 
 ### A town in every land
 
-Each player can found one town in each kind of land: five in all. Craft another Town center and
+Each player can found one town in each kind of land: six in all. Craft another Town center and
 place it there. Each land has one building that stands nowhere else (4 villagers work in it, more when it is upgraded). It opens in the Town age:
 
 | Land | Building | Makes | While a town has some |
@@ -275,6 +279,7 @@ place it there. Each land has one building that stands nowhere else (4 villagers
 | Mountains | Tea terraces | Tea | Villagers build and mend half as fast again |
 | Desert | Date grove | Dates | Soldiers hit 25% harder |
 | Snow | Smokehouse | Smoked fish | Soldiers heal between fights |
+| Volcano | Firework workshop | Fireworks | A quarter fewer raiders dare to come |
 
 - A town uses up one of each treat a minute for every 10 people. It works in any town: trade some
   at one town's market and put it in another's warehouse. You can also eat it.
@@ -297,8 +302,8 @@ place it there. Each land has one building that stands nowhere else (4 villagers
 - Nobody in a town makes iron or starstone: dig it, and put raw iron, ingots or starstone in a warehouse.
 - Roads: choose the road, press where it starts and pull to where it ends. It is there at once, for 1 stone a metre, and your
   people walk 75% faster on it, so a short way between the warehouse and the workplaces pays off. Pull with Shift to take one away.
-- A stable keeps 4 riders, who see raiders from far and are soon there. Each needs a horse. Wild horses graze outside: right click one
-  with wheat, and it follows you. Lead it to the stable. Two horses or more in a stable have a foal every 4 minutes, up to 12.
+- A stable keeps 4 riders, who see raiders from far and are soon there. Each needs a horse. Wild horses graze on the plains: your first
+  is your own (see Animals), and any other follows you after one wheat. Lead it to the stable. Two horses or more in a stable have a foal every 4 minutes, up to 12.
 - Walls, gates and watchtowers are of wood in the Village age, half of stone in the Town age and of stone in the City age.
   What stands stays as it is: choose a piece to make it better, or press "Better walls everywhere".
   A wall costs 2 wood, or 1 wood and 2 stone, or 4 stone a metre. You may build as many as you like.
@@ -369,6 +374,26 @@ want their goods: fetch them with E at a warehouse, or where they are made, and 
   you are told what came in. This counts as long as the game or the server runs; the time
   after you quit the game on your own computer does not count yet.
 
+## Animals
+
+Every land has an animal of its own that you can win. Find a wild one and right click it with its food three times. You can have
+one of each. **H** shows them all: call one to you, tell it to wait, or send it to rest. Nothing can harm them.
+
+| Animal | Where | Food | What it does |
+|---|---|---|---|
+| Horse | Plains | Wheat | The fastest way to travel, for one rider. Sand slows it |
+| Camel | Desert | Dates or wheat | Carries you and a friend. Slower, but sand never slows it |
+| Llama | Mountains | Wheat | Carries your goods: 27 more places |
+| Wolf | Tundra | Bones | Fights at your side, or stands guard: it goes round your town and fights raiders with the soldiers |
+| Cat | Forest | Raw meat or smoked fish | Senses what is hidden and leads you there. It is shy: walk up slowly |
+| Fire salamander | Volcano | Coal | Lights the dark, spits fire, and throws back whoever hurts you |
+
+- **E** on your horse or camel: ride. Shift is faster, Space jumps, E gets off. A friend presses E on your camel to sit behind you.
+- **E** on the llama opens its packs. **E** on the others: follow me, or stay here.
+- When your cat meows, follow it. It waits for you and sits down where something is: an old ruin nobody has opened, or treasure
+  under a red mark. Dig there.
+- Horses, camels and llamas wait outside caves and houses, and none of them goes near a boss.
+
 ## The void
 
 The void is a dying world with nothing left, so it comes for ours. At night the air tears: you hear it from far off, and
@@ -396,8 +421,8 @@ wait in a satchel instead, by the same rule. In a lair or a dead city nothing is
 
 ## Biome bosses
 
-Five lairs stand around the world, each in its own kind of land (the game
-asks the world where its plains, forest, mountains, desert and tundra are). The top-right line points to the nearest lair you
+Six lairs stand around the world, each in its own kind of land (the game
+asks the world where its plains, forest, mountains, desert, tundra and volcano are). The top-right line points to the nearest lair you
 have not beaten. A boss sleeps until its land's four tasks are done, one from each
 tree: beat creatures there, dig, build, and find its dead city. Friends share them
 out; alone you do a little of each. T, then "Lands and suits", shows what is left.
@@ -416,22 +441,23 @@ A beaten boss opens its two suits for everyone in the world:
 | Cragmaw | Mountains, south | Boulders fall: when the ground shakes, hide behind one away from it |
 | The Sand Tyrant | Desert shore, south-east | Venom builds up (a heal clears it); it burrows and bursts up under you; scarabs |
 | Rimewarden | Tundra, south-west | Frost creeps into whoever stands still alone: keep moving or huddle; blizzards: huddle together |
-| The Loam Heart | Far north | The last one: every trick above. Wakes only for someone who beat the other five |
+| The Bull Demon King | Volcano, east | His floor is an island in lava. He lowers his horns and runs: whoever he meets flies, so mind what is behind you. Where he strikes, the floor burns |
+| The Loam Heart | Far north | The last one: every trick above. Wakes only for someone who beat the other six |
 
 Rings on the ground warn where a blow lands; those blows go straight
 through armour, so step out. In a lair a fall costs nothing: your things
 stay with you. If everyone is down for six seconds the boss goes home
 and heals. After five minutes (seven for the Loam Heart) it rages and hits
 three times as hard. Beating one gives everyone there its trophy the first
-time (a crown, mantle, greaves or treads that turn blows aside, Rimefang, and
-the core of the Loam from the Loam Heart, for the best mace), and gold, starstone and glowshards every time.
+time (a crown, mantle, greaves or treads that turn blows aside, Rimefang,
+the Palm-leaf Fan, and the core of the Loam from the Loam Heart, for the best mace), and gold, starstone and glowshards every time.
 
 In a world other than the first, the lairs and cities stand elsewhere: the
 top-right line shows the way.
 
 ## The dead cities
 
-Five towns, one in each kind of land, each 96 m across and full of the dead.
+Six towns, one in each kind of land, each 96 m across and full of the dead.
 The top right of the screen points to the nearest one you have not freed.
 
 | City | Where | What it is |
@@ -441,11 +467,16 @@ The top right of the screen points to the nearest one you have not freed.
 | Cinderforge | mountains | a foundry town of brick, iron and chimneys |
 | Sunspire | desert | a walled town of clay, domes and spires |
 | Frostport | tundra | a frozen downtown of glass towers |
+| Lanternfall | volcano | a walled town of pagodas and red gates, with lava down its wide streets |
 
 - **The dead** stand about until they see or hear you; then they come from all
   sides, up stairs and over walls, and break through what they cannot walk
   round. Walkers are slow, runners are not, spitters keep their distance, and
   brutes break walls. More of them run at night.
+- **Lanternfall's dead fight their own way.** A demon monk steps aside from your first
+  blow and strikes back: dodge that, then hit him while he is open. Where a fire demon
+  strikes or falls, the floor burns. A horned lieutenant lowers his horns, then runs
+  you down along the line on the ground, into the lava if you stand before it.
 - **Four nests** in each city send out more as long as there is noise. Destroy
   all four and the city is free: gold, breach charges and, the first time,
   starstone. After about 25 minutes the dead return.
@@ -461,6 +492,22 @@ The top right of the screen points to the nearest one you have not freed.
 | Wrecker's maul | 5 ingots, 2 sticks |
 | Breach charge (2) | 4 coal, 3 gloom, 1 sand, 1 ingot |
 
+## The volcano
+
+Black rock, red maples and lava, after the Flaming Mountains of *Journey to the West*. It is the
+land where you mind your feet: the lava lies a step down, the ways across its lakes are two metres
+wide, and four seconds in it are the end. The Emberpaw suit and the Palm-leaf Fan in your hand keep
+it from burning you.
+
+- Two **pagodas** stand on the rock, each with a chest at the top. In the first one you meet the
+  **Monkey King**, who knows a thing or two about the Bull Demon King.
+- **Stone lions** guard the pagodas, the lair and the gates of Lanternfall. They open their eyes, a
+  circle shows on the ground, and then they spit fire at it. Step out, or get past: they only look ahead.
+  They let you by once you beat the boss, and those of Lanternfall once you freed it.
+- **Fireworks** (cinnabar, or a gift of the Monkey King): right click sends one up, and the dead of a
+  city go and look where it bursts.
+- The **Palm-leaf Fan**, his trophy, blows back whatever stands before you.
+
 `scripts/city.luau` keeps the cities and how they break, `city_styles.luau`
 draws them, `zombies.luau` is how the dead think.
 
@@ -473,7 +520,7 @@ A suit covers your armour, which goes on protecting you; an animal shape hides b
 
 ## Suits
 
-Twelve suits, each another way to get around. Each boss opens two of them. Press E
+Fourteen suits, each another way to get around. Each boss opens two of them. Press E
 and click one in the row at the top; click it again to take it off. Falls never hurt in a suit, and
 tools, blocks, class weapons and armour work as before. Point at a suit to read it.
 
@@ -493,6 +540,8 @@ and Shift always runs; in some suits you jump higher or run faster.
 | Rimewalker | Hold F: slide on ice where you look, up into the air too | A pillar of ice lifts you |
 | Moldwarp | Dive into the ground and swim where you look, Shift faster. It closes behind you. F again: burst out | Rush through the ground |
 | Kitewright | Open the wings, F again: fold them. Dive for speed, pull up to climb | A gust from below |
+| Cloudstride | A cloud carries you where you look for eight seconds, Shift faster. F again: step off | A somersault far ahead |
+| Emberpaw | Bound ahead. F again as you land: further each time, up to four | A roar of fire that throws back what is near |
 | Jackspring | Spring up, three more times in the air, or kick off a wall. Hold F: bounce higher each time | R in the air: stomp, and bounce off it |
 | Linesman | Shoot a line up to 80 m and ride it. Hang there, shoot the next | Let go and leap on |
 
