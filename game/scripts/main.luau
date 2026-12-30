@@ -3806,28 +3806,46 @@ trees.setup({
         sound.to(p, "level_up_chime", 0.35)
         kit.message(p, tree.name .. ": a point to spend (T)", 3)
     end,
-    -- An achievement: a big moment for whoever did it, and friends hear of it.
-    feat = function(p, name, points, tree)
-        local s = st(p)
-        local wait = math.max(0, (s.feat_at or 0) - game.time())
-        s.feat_at = game.time() + wait + 4.5
-        game.after(wait + 1.5, function()
-            if not state[p] or not worlds.inside(p) then
-                return
-            end
-            local e = game.entity(p)
-            if e then
-                game.effect("level_up", e.pos)
-            end
-            sound.to(p, "jingle_win", 0.3)
-            kit.message(p, "Achievement: " .. name, 4)
-            hint(p, "+" .. points .. (if points == 1 then " point" else " points") .. " for your " .. string.lower(tree.name) .. "'s tree (T)", 6)
-            for _, q in game.players() do
-                if q ~= p and state[q] and worlds.inside(q) then
-                    hint(q, kit.name(p) .. ", " .. string.lower(tree.name) .. ": " .. name, 6)
-                end
+    later = function(p, text) -- (when nothing else is being read)
+        tip_later(p, 8, function()
+            if state[p] and worlds.inside(p) then
+                hint(p, text, 8)
             end
         end)
+    end,
+    -- An achievement: a big moment for whoever did it, and friends hear of it. It has a place of its own on
+    -- the screen, since it comes together with other messages; several wait for each other.
+    feat = function(p, name, points, tree)
+        local function show(q, first, second, mine)
+            local s = st(q)
+            local wait = math.max(0, (s.feat_till or 0) - game.time())
+            s.feat_till = game.time() + wait + 5
+            game.after(wait + 0.5, function()
+                if not state[q] or not worlds.inside(q) then
+                    return
+                end
+                game.ui_set(q, "feat", first)
+                game.ui_set(q, "feat2", second)
+                game.ui_set(q, "feat_c", tree.color)
+                local e = mine and game.entity(q)
+                if e then
+                    game.effect("level_up", e.pos)
+                    sound.to(q, "jingle_win", 0.3)
+                end
+                game.after(4.4, function()
+                    if state[q] then
+                        game.ui_set(q, "feat", nil)
+                    end
+                end)
+            end)
+        end
+        local way = string.lower(tree.name)
+        show(p, "Achievement: " .. name, "+" .. points .. (if points == 1 then " point" else " points") .. " for the " .. way .. " (T)", true)
+        for _, q in game.players() do
+            if q ~= p and state[q] and worlds.inside(q) then
+                show(q, kit.name(p) .. ": " .. name, "An achievement as " .. (if string.find(way, "^[aeiou]") then "an " else "a ") .. way, false)
+            end
+        end
     end,
     changed = function(p)
         show_body(p)

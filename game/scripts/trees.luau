@@ -381,7 +381,7 @@ local function fill(p, id, n)
         host.point(p, M.BY[id])
         if t.earned >= M.CAP then
             t.bar = 0
-            host.told(p, "Those were the " .. M.CAP .. " points that doing things gives a " .. string.lower(M.BY[id].name) .. ". Achievements give more (T).", 10)
+            host.later(p, "Those were the " .. M.CAP .. " points that doing things gives a " .. string.lower(M.BY[id].name) .. ". Achievements give more (T).")
         end
     end
     mine[p].last, mine[p].last_at = id, game.time()
@@ -481,11 +481,7 @@ function M.look_back(p)
     end
     if new > 0 then
         m.dirty = true
-        game.after(8, function()
-            if mine[p] == m then
-                host.told(p, "What you did before counts: " .. new .. (if new == 1 then " achievement" else " achievements") .. " done (T).", 8)
-            end
-        end)
+        host.later(p, "What you did before counts: " .. new .. (if new == 1 then " achievement" else " achievements") .. " done (T).")
     end
 end
 
@@ -764,7 +760,7 @@ function M.draw(p)
             return if f.km then string.format("%.2f km²", k * 64 / 1e6) else tostring(k)
         end
         table.insert(list, {
-            i = i, part = if done then -1 else n / f.n, name = name_of(f), about = (if f.boss then "Be there when " .. host.boss(f.boss) .. " is beaten" else f.about) .. (if done then " (done)" elseif f.n > 1 then " (" .. say(n) .. " so far)" else ""), on = done,
+            i = i, part = if done then -1 else n / f.n, name = name_of(f), about = (if f.boss then "Be there when " .. string.gsub(host.boss(f.boss), "^The", "the") .. " is beaten" else f.about) .. (if done then " (done)" elseif f.n > 1 and n > 0 then " (" .. say(n) .. " so far)" else ""), on = done,
             points = "+" .. (t.deeds["f_" .. f.id] or f.points), n = if done then f.n else n, full = f.n,
         })
     end
