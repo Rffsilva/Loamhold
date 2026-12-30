@@ -1,0 +1,7 @@
+body human height=1.75
+hold sword hand_r length=0.6 butt=0.12 blade
+in_place
+loop
+length 2.4
+at 0 : hand_r at=0.36,1.16,0.37; sword to=0.9,0.5,-0.12 edge=down; arm_l swing=18 spread=14; elbow_l bend=65
+at 1.2 : hand_r at=0.36,1.16,0.37; sword to=0.9,0.5,-0.12 edge=down; arm_l swing=18 spread=14; elbow_l bend=65; hand_r at=0.36,1.145,0.37

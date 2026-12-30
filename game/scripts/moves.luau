@@ -4,6 +4,7 @@
 -- (_go) on running legs, for acting on the move.
 -- world: none
 local heroes = require("heroes")
+local own = require("own")
 local M = {}
 
 -- Seconds each clip lasts.
@@ -35,11 +36,11 @@ end)
 local queue, first, final = {}, 1, 0
 
 -- Play a clip once and go back to standing, walking or running.
-local function once(id, clip, seconds)
+local function once(id, clip, seconds, how)
     local n = (turn[id] or 0) + 1
     turn[id] = n
     final += 1
-    queue[final] = { id = id, clip = clip, seconds = seconds, n = n }
+    queue[final] = { id = id, clip = clip, seconds = seconds, n = n, how = how }
 end
 
 local PER_TICK = 8
@@ -51,11 +52,13 @@ game.every(0.03, function()
         first += 1
         local id, n = q.id, q.n
         if turn[id] == n and game.entity(id) then -- not replaced by a newer move
-            if pcall(game.play, id, q.clip) then
+            if pcall(game.play, id, q.clip, q.how) then
                 game.after(q.seconds, function()
                     if turn[id] == n then
                         turn[id] = nil
-                        if game.entity(id) then
+                        if own.on(id) then
+                            own.rest(id)
+                        elseif game.entity(id) then
                             pcall(game.play, id, nil)
                         end
                     end
@@ -83,7 +86,9 @@ function M.act(p, name)
         return
     end
     local moving = last[p] ~= nil and last[p].speed > 1.2
-    if heroes.is_person(e.rig or "player") then
+    if own.on(p) and own.CLIPS[name] then
+        once(p, own.CLIPS[name], LENGTH[name], { over = "torso", fade = 0.05 })
+    elseif heroes.is_person(e.rig or "player") then
         once(p, if moving and not STILL[name] then name .. "_go" else name, LENGTH[name])
     elseif string.sub(e.rig, 1, 5) == "suit_" then
         if SUIT[name] and moving then
@@ -135,7 +140,7 @@ end
 local clips = {}
 function M.flinch(id)
     local e = game.entity(id)
-    if not e or not e.rig or turn[id] or game.time() < (flinched[id] or 0) then
+    if not e or not e.rig or turn[id] or own.on(id) or game.time() < (flinched[id] or 0) then
         return
     end
     if clips[e.rig] == nil then

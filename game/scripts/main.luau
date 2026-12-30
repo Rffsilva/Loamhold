@@ -3126,6 +3126,12 @@ end
 
 -- Third person: the camera fits the body, and the block in view has its outline.
 local function behind(p, s)
+    -- first person with a weapon of the new classes: through the eyes of the real body
+    local c, body = spells.class_of(p), game.entity(p)
+    if aiming.own.set(p, c ~= nil and c.new == true and s.menu ~= "town" and aiming.eyes(p) and aiming.own.fits(body.rig)
+        and not health.is_dead(p) and not game.in_water(p)) then
+        title.view(p)
+    end
     if not aiming.third(p) then
         return
     end
