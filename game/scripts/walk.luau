@@ -294,7 +294,11 @@ game.on("tick", function(dt)
                 at.x, at.z = q[1], q[2]
                 left -= d
                 w.k += 1
-                if not way[w.k] then
+                q = way[w.k]
+                if not q then
+                    break
+                elseif not w.def and rule(math.floor(q[1]), math.floor(q[2])) == false then -- shut before their nose (townsfolk are let in)
+                    w.way, w.barred = {}, game.time()
                     break
                 end
             else
@@ -308,7 +312,7 @@ game.on("tick", function(dt)
         if y then
             at.y += math.clamp(y + 0.02 - at.y, -9 * dt, 7 * dt)
         end
-        if not way[w.k] then
+        if not w.way[w.k] then
             walking[w] = nil
             w.way = nil
             game.move(w.id, at, w.yaw)

@@ -1,0 +1,42 @@
+format = 1
+model = "978e269c363695690793270eebc4d224"
+size = [
+    78,
+    45,
+    36,
+]
+solid = 7773
+description = "a siege engine of the void: a crooked frame of dark bone on wheels, its long arm hung with a glowing heart"
+source = "written in Clay (assets/clay/void_hurler.clay)"
+created = "2026-12-30T14:34:22Z"
+materials = [
+    [
+    3866,
+    3283,
+],
+    [
+    3867,
+    1753,
+],
+    [
+    3004,
+    1626,
+],
+    [
+    2395,
+    1000,
+],
+    [
+    3868,
+    111,
+],
+]
+
+[fine]
+model = "81524422e2aaa7bb74c258bb83aed11b"
+size = [
+    310,
+    178,
+    144,
+]
+detail = 4
