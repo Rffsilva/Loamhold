@@ -2,7 +2,7 @@ body human height=1.75
 hold sword hand_r length=0.6 butt=0.12 blade
 in_place
 at 0 : spine bend=-3; chest bend=0.6; hand_r at=0.36,1.13,0.4; sword to=0.92,0.44,-0.05 edge=down; arm_l swing=18 spread=14; elbow_l bend=65; foot_r at=0.12,0,0.13; foot_l at=-0.16,0,-0.13
-at 0.08 same : spine bend=-3 twist=10; chest bend=0.6; hand_r at=0.3,1.36,0.5; sword to=0.35,1,0.3
+at 0.08 same : spine bend=-3 twist=10; chest bend=0.6; hand_r at=0.22,1.1,0.6; sword to=0.5,0.25,0.85
 at 0.15 same linear: spine bend=-3 twist=-6; chest bend=0.6; hand_r at=0.46,1.17,0.3; sword to=0.95,0.24,-0.05; arm_l swing=-8 spread=24
 at 0.25 same out: spine bend=-3 twist=-14; chest bend=0.6; hand_r at=0.44,1.14,0.06; sword to=0.88,0.2,-0.42
 at 0.33 same : spine bend=-3; chest bend=0.6; hand_r at=0.43,1.12,0.03; sword to=0.86,0.18,-0.5

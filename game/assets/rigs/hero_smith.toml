@@ -5667,17 +5667,17 @@ ease = "flow"
 
 [[clips.own_cast.tracks.arm_r]]
 t = 0.05
-rot = [-40.5, -6.6, 20.4]
+rot = [-35.6, 1.2, 37.3]
 ease = "flow"
 
 [[clips.own_cast.tracks.arm_r]]
 t = 0.0667
-rot = [-41.8, -9.0, 20.1]
+rot = [-36.4, 0.2, 39.6]
 ease = "flow"
 
 [[clips.own_cast.tracks.arm_r]]
 t = 0.1
-rot = [-39.4, -1.1, 30.1]
+rot = [-35.0, 4.6, 43.5]
 ease = "flow"
 
 [[clips.own_cast.tracks.arm_r]]
@@ -5732,57 +5732,47 @@ ease = "flow"
 
 [[clips.own_cast.tracks.elbow_l]]
 t = 0.0
-rot = [-0.0, 0.0, 65.0]
+rot = [-0.0, -0.0, 65.0]
 ease = "flow"
 
 [[clips.own_cast.tracks.elbow_r]]
 t = 0.0
-rot = [-0.0, -21.3, 49.2]
+rot = [0.0, -20.0, 49.2]
 ease = "flow"
 
 [[clips.own_cast.tracks.elbow_r]]
 t = 0.0167
-rot = [0.0, -28.7, 64.0]
+rot = [0.0, -22.1, 39.3]
 ease = "flow"
 
 [[clips.own_cast.tracks.elbow_r]]
 t = 0.05
-rot = [-0.0, -45.1, 94.5]
+rot = [0.0, -27.3, 19.0]
 ease = "flow"
 
 [[clips.own_cast.tracks.elbow_r]]
 t = 0.0667
-rot = [0.0, -48.9, 101.6]
+rot = [-0.0, -28.0, 14.2]
 ease = "flow"
 
 [[clips.own_cast.tracks.elbow_r]]
-t = 0.0833
-rot = [0.0, -40.4, 88.9]
+t = 0.1
+rot = [-0.0, -16.9, 14.2]
 ease = "flow"
 
 [[clips.own_cast.tracks.elbow_r]]
-t = 0.1333
-rot = [-0.0, -7.8, 40.5]
+t = 0.15
+rot = [0.0, 5.1, 14.5]
 ease = "flow"
 
 [[clips.own_cast.tracks.elbow_r]]
-t = 0.1667
-rot = [0.0, 9.5, 14.6]
+t = 0.2333
+rot = [-0.0, 11.1, 16.0]
 ease = "flow"
 
 [[clips.own_cast.tracks.elbow_r]]
-t = 0.1833
-rot = [0.0, 9.7, 14.8]
-ease = "flow"
-
-[[clips.own_cast.tracks.elbow_r]]
-t = 0.3333
-rot = [0.0, 12.4, 21.3]
-ease = "flow"
-
-[[clips.own_cast.tracks.elbow_r]]
-t = 0.4167
-rot = [0.0, 3.5, 30.1]
+t = 0.3667
+rot = [-0.0, 10.2, 24.0]
 ease = "flow"
 
 [[clips.own_cast.tracks.elbow_r]]
@@ -5812,22 +5802,17 @@ ease = "flow"
 
 [[clips.own_cast.tracks.hand_r]]
 t = 0.0
-rot = [14.3, 5.0, -38.4]
-ease = "flow"
-
-[[clips.own_cast.tracks.hand_r]]
-t = 0.0333
-rot = [0.6, 0.2, -30.1]
+rot = [13.0, 4.5, -38.2]
 ease = "flow"
 
 [[clips.own_cast.tracks.hand_r]]
 t = 0.0667
-rot = [-9.7, -2.0, -23.4]
+rot = [-5.3, -1.4, -29.6]
 ease = "flow"
 
 [[clips.own_cast.tracks.hand_r]]
-t = 0.0833
-rot = [-8.0, -1.9, -26.3]
+t = 0.1333
+rot = [-0.8, -0.3, -39.5]
 ease = "flow"
 
 [[clips.own_cast.tracks.hand_r]]
@@ -5841,8 +5826,8 @@ rot = [1.5, 0.6, -43.3]
 ease = "flow"
 
 [[clips.own_cast.tracks.hand_r]]
-t = 0.3833
-rot = [3.0, 1.3, -45.6]
+t = 0.4167
+rot = [4.1, 1.7, -44.8]
 ease = "flow"
 
 [[clips.own_cast.tracks.hand_r]]
@@ -6350,37 +6335,37 @@ ease = "flow"
 
 [[clips.own_slam.tracks.arm_r]]
 t = 0.0333
-rot = [-44.0, 9.0, 36.7]
+rot = [-41.4, -1.8, 22.5]
 ease = "flow"
 
 [[clips.own_slam.tracks.arm_r]]
 t = 0.0833
-rot = [-61.8, 15.7, 55.5]
+rot = [-56.7, -16.7, 24.7]
 ease = "flow"
 
 [[clips.own_slam.tracks.arm_r]]
 t = 0.1167
-rot = [-66.9, 18.9, 60.9]
+rot = [-62.0, -21.0, 26.3]
 ease = "flow"
 
 [[clips.own_slam.tracks.arm_r]]
 t = 0.1333
-rot = [-62.7, 18.1, 61.2]
+rot = [-59.4, -15.2, 29.6]
 ease = "flow"
 
 [[clips.own_slam.tracks.arm_r]]
 t = 0.1833
-rot = [-46.7, 15.0, 61.9]
+rot = [-48.2, 5.2, 44.5]
 ease = "flow"
 
 [[clips.own_slam.tracks.arm_r]]
 t = 0.2
-rot = [-41.4, 14.1, 62.1]
+rot = [-43.7, 11.3, 50.6]
 ease = "flow"
 
 [[clips.own_slam.tracks.arm_r]]
 t = 0.2167
-rot = [-31.8, 4.5, 60.8]
+rot = [-32.8, 3.2, 52.4]
 ease = "flow"
 
 [[clips.own_slam.tracks.arm_r]]
@@ -6394,13 +6379,8 @@ rot = [-5.1, -18.0, 52.2]
 ease = "flow"
 
 [[clips.own_slam.tracks.arm_r]]
-t = 0.35
-rot = [-7.1, -9.5, 53.8]
-ease = "flow"
-
-[[clips.own_slam.tracks.arm_r]]
-t = 0.4667
-rot = [-11.9, 7.2, 54.2]
+t = 0.45
+rot = [-11.2, 5.8, 54.7]
 ease = "flow"
 
 [[clips.own_slam.tracks.arm_r]]
@@ -6440,7 +6420,7 @@ ease = "flow"
 
 [[clips.own_slam.tracks.elbow_l]]
 t = 0.0
-rot = [-0.0, 0.0, 65.0]
+rot = [-0.0, -0.0, 65.0]
 ease = "flow"
 
 [[clips.own_slam.tracks.elbow_l]]
@@ -6450,17 +6430,17 @@ ease = "flow"
 
 [[clips.own_slam.tracks.elbow_l]]
 t = 0.1833
-rot = [-0.0, 0.0, 104.0]
+rot = [0.0, 0.0, 104.0]
 ease = "flow"
 
 [[clips.own_slam.tracks.elbow_l]]
 t = 0.2
-rot = [-0.0, 0.0, 105.4]
+rot = [0.0, -0.0, 105.4]
 ease = "flow"
 
 [[clips.own_slam.tracks.elbow_l]]
 t = 0.2167
-rot = [-0.0, -0.0, 90.7]
+rot = [0.0, -0.0, 90.7]
 ease = "flow"
 
 [[clips.own_slam.tracks.elbow_l]]
@@ -6490,47 +6470,52 @@ ease = "flow"
 
 [[clips.own_slam.tracks.elbow_r]]
 t = 0.0
-rot = [-0.0, -22.0, 49.2]
+rot = [0.0, -22.1, 49.2]
+ease = "flow"
+
+[[clips.own_slam.tracks.elbow_r]]
+t = 0.0333
+rot = [-0.0, -34.0, 52.3]
 ease = "flow"
 
 [[clips.own_slam.tracks.elbow_r]]
 t = 0.1
-rot = [0.0, -49.3, 43.7]
+rot = [-0.0, -56.4, 58.1]
 ease = "flow"
 
 [[clips.own_slam.tracks.elbow_r]]
 t = 0.1167
-rot = [-0.0, -50.7, 43.5]
+rot = [0.0, -58.1, 58.5]
 ease = "flow"
 
 [[clips.own_slam.tracks.elbow_r]]
 t = 0.1333
-rot = [-0.0, -45.3, 36.8]
+rot = [0.0, -51.9, 49.4]
 ease = "flow"
 
 [[clips.own_slam.tracks.elbow_r]]
 t = 0.1833
-rot = [0.0, -28.4, 11.9]
+rot = [-0.0, -28.6, 15.1]
 ease = "flow"
 
 [[clips.own_slam.tracks.elbow_r]]
 t = 0.2
-rot = [-0.0, -24.4, 3.6]
+rot = [0.0, -21.5, 3.6]
 ease = "flow"
 
 [[clips.own_slam.tracks.elbow_r]]
 t = 0.2167
-rot = [-0.0, -2.5, 14.9]
+rot = [0.0, -2.0, 14.9]
 ease = "flow"
 
 [[clips.own_slam.tracks.elbow_r]]
 t = 0.2333
-rot = [0.0, 22.6, 26.1]
+rot = [0.0, 21.9, 26.1]
 ease = "flow"
 
 [[clips.own_slam.tracks.elbow_r]]
 t = 0.25
-rot = [-0.0, 50.5, 37.3]
+rot = [0.0, 50.1, 37.3]
 ease = "flow"
 
 [[clips.own_slam.tracks.elbow_r]]
@@ -6590,27 +6575,37 @@ ease = "flow"
 
 [[clips.own_slam.tracks.hand_r]]
 t = 0.0
-rot = [15.0, 5.3, -38.5]
+rot = [15.0, 5.3, -38.6]
+ease = "flow"
+
+[[clips.own_slam.tracks.hand_r]]
+t = 0.0333
+rot = [6.7, 2.0, -32.9]
 ease = "flow"
 
 [[clips.own_slam.tracks.hand_r]]
 t = 0.1167
-rot = [-9.3, -3.0, -35.8]
+rot = [-11.7, -2.2, -21.3]
 ease = "flow"
 
 [[clips.own_slam.tracks.hand_r]]
-t = 0.1833
-rot = [-4.7, -1.4, -32.6]
+t = 0.1667
+rot = [-6.6, -1.9, -32.4]
 ease = "flow"
 
 [[clips.own_slam.tracks.hand_r]]
 t = 0.2
-rot = [-4.6, -1.3, -30.6]
+rot = [-3.8, -1.3, -38.7]
+ease = "flow"
+
+[[clips.own_slam.tracks.hand_r]]
+t = 0.2167
+rot = [-3.1, -1.2, -41.4]
 ease = "flow"
 
 [[clips.own_slam.tracks.hand_r]]
 t = 0.2333
-rot = [1.6, 0.6, -41.7]
+rot = [0.4, 0.2, -45.7]
 ease = "flow"
 
 [[clips.own_slam.tracks.hand_r]]
@@ -6661,7 +6656,7 @@ ease = "flow"
 
 [[clips.own_slam.tracks.knee_r]]
 t = 0.0
-rot = [0.0, -0.0, -25.5]
+rot = [-0.0, -0.0, -25.5]
 ease = "flow"
 
 [[clips.own_slam.tracks.leg_l]]
@@ -6744,17 +6739,17 @@ ease = "flow"
 
 [[clips.own_slash.tracks.arm_r]]
 t = 0.05
-rot = [-40.9, 7.4, 38.4]
+rot = [-37.8, 3.0, 39.2]
 ease = "flow"
 
 [[clips.own_slash.tracks.arm_r]]
 t = 0.0833
-rot = [-42.2, 6.7, 43.1]
+rot = [-38.7, 1.1, 44.1]
 ease = "flow"
 
 [[clips.own_slash.tracks.arm_r]]
-t = 0.1
-rot = [-35.2, 1.8, 44.4]
+t = 0.1167
+rot = [-26.8, -6.1, 45.4]
 ease = "flow"
 
 [[clips.own_slash.tracks.arm_r]]
@@ -6829,37 +6824,37 @@ ease = "flow"
 
 [[clips.own_slash.tracks.elbow_l]]
 t = 0.0
-rot = [-0.0, -0.0, 65.0]
+rot = [-0.0, 0.0, 65.0]
 ease = "flow"
 
 [[clips.own_slash.tracks.elbow_r]]
 t = 0.0
-rot = [-0.0, -20.0, 49.2]
+rot = [-0.0, -21.3, 49.2]
 ease = "flow"
 
 [[clips.own_slash.tracks.elbow_r]]
 t = 0.0333
-rot = [-0.0, -30.2, 56.3]
+rot = [0.0, -26.9, 25.6]
 ease = "flow"
 
 [[clips.own_slash.tracks.elbow_r]]
 t = 0.05
-rot = [-0.0, -36.5, 59.7]
+rot = [-0.0, -29.6, 14.0]
 ease = "flow"
 
 [[clips.own_slash.tracks.elbow_r]]
 t = 0.0833
-rot = [0.0, -38.6, 61.8]
+rot = [0.0, -28.6, 5.4]
 ease = "flow"
 
 [[clips.own_slash.tracks.elbow_r]]
 t = 0.1
-rot = [0.0, -19.9, 56.6]
+rot = [0.0, -14.0, 14.3]
 ease = "flow"
 
 [[clips.own_slash.tracks.elbow_r]]
 t = 0.1333
-rot = [-0.0, 17.3, 46.2]
+rot = [0.0, 18.0, 32.1]
 ease = "flow"
 
 [[clips.own_slash.tracks.elbow_r]]
@@ -6888,13 +6883,23 @@ rot = [0.0, 67.2, 51.9]
 ease = "flow"
 
 [[clips.own_slash.tracks.elbow_r]]
-t = 0.35
-rot = [0.0, 56.5, 47.7]
+t = 0.3333
+rot = [0.0, 60.8, 48.3]
 ease = "flow"
 
 [[clips.own_slash.tracks.elbow_r]]
-t = 0.4833
-rot = [0.0, -4.0, 48.4]
+t = 0.4667
+rot = [-0.0, 3.1, 48.1]
+ease = "flow"
+
+[[clips.own_slash.tracks.elbow_r]]
+t = 0.5
+rot = [0.0, -10.1, 48.7]
+ease = "flow"
+
+[[clips.own_slash.tracks.elbow_r]]
+t = 0.5333
+rot = [0.0, -18.0, 49.1]
 ease = "flow"
 
 [[clips.own_slash.tracks.elbow_r]]
@@ -6914,27 +6919,27 @@ ease = "flow"
 
 [[clips.own_slash.tracks.hand_r]]
 t = 0.0
-rot = [13.0, 4.5, -38.2]
+rot = [14.3, 5.0, -38.4]
 ease = "flow"
 
 [[clips.own_slash.tracks.hand_r]]
-t = 0.0167
-rot = [8.9, 3.0, -37.2]
+t = 0.05
+rot = [-1.5, -0.4, -34.0]
 ease = "flow"
 
 [[clips.own_slash.tracks.hand_r]]
 t = 0.0833
-rot = [-7.2, -2.2, -34.3]
+rot = [-5.5, -1.7, -33.4]
 ease = "flow"
 
 [[clips.own_slash.tracks.hand_r]]
 t = 0.1
-rot = [-3.6, -1.3, -38.9]
+rot = [-3.4, -1.2, -37.7]
 ease = "flow"
 
 [[clips.own_slash.tracks.hand_r]]
 t = 0.1333
-rot = [3.0, 1.3, -47.5]
+rot = [2.2, 1.0, -47.1]
 ease = "flow"
 
 [[clips.own_slash.tracks.hand_r]]
@@ -6990,7 +6995,7 @@ ease = "flow"
 
 [[clips.own_slash.tracks.knee_r]]
 t = 0.0
-rot = [-0.0, 0.0, -25.5]
+rot = [-0.0, -0.0, -25.5]
 ease = "flow"
 
 [[clips.own_slash.tracks.leg_l]]

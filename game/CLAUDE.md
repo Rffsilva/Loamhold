@@ -288,7 +288,8 @@ replaced. Build nothing for a class before its design is settled.
   `combat.taunted(id)` first (it returns a player's id).
 - First person with a new class's weapon is the real body (`scripts/own.luau`): the camera at the eyes, the figure drawn a
   step back so that the head stays behind it. Effects hang on `hand_r` as in third person. Its upper body plays the clips
-  `own_*` (`assets/motions/player`), and others see those too; a new body clip needs one in `own.CLIPS`. No clip may lean
+  `own_*` (`assets/motions/player`), and others see those too; a new body clip needs one in `own.CLIPS`. They start with
+  `fade = 0`: a fade lets the leaning walk below show through, and the head or mace fills the view for a frame. No clip may lean
   the back forward, or the head comes into view. After a change: `motion_write` on `player`, `suit_cinderwing` and
   `suit_anvilgale`, then `tools/own-clips.py --clean`. Check it with pictures: standing, running, looking up and down.
 - Not so in the Morel suit, an animal shape and water: there the engine's hand holds the mace, which is no part of the body,
