@@ -1,0 +1,41 @@
+format = 1
+model = "1597283381ce5228b4a6a8a2bb4705e1"
+size = [
+    104,
+    108,
+    96,
+]
+solid = 354976
+description = "the hall of a stronghold of the chinese dead"
+source = "built from 32 shape(s)"
+created = "2026-12-30T14:21:46Z"
+materials = [
+    [
+    1989,
+    125824,
+],
+    [
+    269,
+    111744,
+],
+    [
+    2001,
+    75776,
+],
+    [
+    275,
+    36928,
+],
+    [
+    266,
+    3360,
+],
+    [
+    302,
+    768,
+],
+    [
+    271,
+    576,
+],
+]

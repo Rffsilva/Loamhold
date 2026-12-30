@@ -11,6 +11,7 @@ local kit = require("kit/core")
 local health = require("kit/health")
 local nodes = require("nodes")
 local combat = require("combat")
+local horde = require("horde")
 local town = require("town")
 local walk = require("walk")
 local foes = require("foes")
@@ -548,7 +549,7 @@ end
 function R.dusk(seconds)
     for _, t in town.towns do
         if not t.loading and t.builds[1].done and not t.raid then
-            if (t.nights or 0) >= 1 and game.random() >= 0.12 * town.rank("quiet") then
+            if (t.nights or 0) >= 1 and town.envied(t) and not horde.raiding(t) and game.random() >= 0.12 * town.rank("quiet") then
                 local gate, side
                 for _, q in kit.players() do
                     if not gate and kit.dist(q.pos, town.middle_of(t.builds[1])) < FAR then
@@ -709,7 +710,7 @@ function R.nightfall()
             t.raid, t.calm = nil, nil
             if plan and not plan.at then
                 t.raid = plan -- the last one is still here
-            elseif plan or (not calm and t.nights > 1 and game.random() >= 0.12 * town.rank("quiet")) then -- the first night is quiet
+            elseif plan or (not calm and t.nights > 1 and town.envied(t) and not horde.raiding(t) and game.random() >= 0.12 * town.rank("quiet")) then -- the first night is quiet
                 local n = if plan then plan.n else town.raiders(t)
                 if near then
                     R.raid(t, n, plan and plan.side, plan and plan.gate, plan and plan.lean)

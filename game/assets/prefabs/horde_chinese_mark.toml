@@ -1,0 +1,42 @@
+format = 1
+model = "346d00bc1a4ae3851ba13859dce2ae6c"
+size = [
+    18,
+    39,
+    18,
+]
+solid = 3624
+description = "what the chinese dead set up at the edge of a camp"
+source = "built from 11 shape(s)"
+created = "2026-12-30T14:21:45Z"
+materials = [
+    [
+    269,
+    1816,
+],
+    [
+    2001,
+    1108,
+],
+    [
+    271,
+    508,
+],
+    [
+    275,
+    144,
+],
+    [
+    302,
+    48,
+],
+]
+
+[fine]
+model = "3035e0330d1b01968eeb43500dfe4149"
+size = [
+    36,
+    78,
+    36,
+]
+detail = 2

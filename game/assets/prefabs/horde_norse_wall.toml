@@ -1,0 +1,46 @@
+format = 1
+model = "46907f36123bfbee4f001b04bd904158"
+size = [
+    12,
+    42,
+    64,
+]
+solid = 17708
+description = "four metres of wall round an outpost of the norse dead"
+source = "built from 46 shape(s)"
+created = "2026-12-30T14:22:01Z"
+materials = [
+    [
+    260,
+    8184,
+],
+    [
+    1994,
+    7304,
+],
+    [
+    819,
+    700,
+],
+    [
+    273,
+    688,
+],
+    [
+    1057,
+    652,
+],
+    [
+    301,
+    180,
+],
+]
+
+[fine]
+model = "d550e8f6dd16b02406b99adf59c1b7ae"
+size = [
+    23,
+    83,
+    128,
+]
+detail = 2
