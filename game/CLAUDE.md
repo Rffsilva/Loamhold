@@ -421,5 +421,8 @@ replaced. Build nothing for a class before its design is settled.
 - The volcano (`scripts/volcano.luau`: lava, pagodas, lions, the Monkey King) is the land of tight ground
   (Ricardo, 2026-12-30): lava a step down that you fall into, thin paths, fire left on the floor
   (`scripts/flames.luau`), foes that push you off. Its models come from `sources/volcano/build.py`.
+- Each land gives one thing you mine, one you farm and one you take (Ricardo, 2026-12-30). The volcano: sulfur, tea,
+  fire-washed cloth from shrines (`SHRINE` in `scripts/volcano.luau`). Several things of one land: a list in `OWN` in `scripts/nodes.luau`.
+- A new crop is a line in `CROPS` in `scripts/items.luau` with its four blocks; `stays` for a bush that grows again when picked.
 - `kinds` in `scripts/city.luau`: a city with dead of its own, `{ kind, share }` from `KINDS` in `zombies.luau`.
 - Adding a kind of land shifts the ground a little everywhere, so play tests with fixed places need new ones.

@@ -1,0 +1,81 @@
+{
+  "description": "The cloth in a shrine is taken with E, and lies in the bag",
+  "world": "main",
+  "bots": [
+    "ana"
+  ],
+  "steps": [
+    {
+      "ticks": 30
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "t_play"
+        }
+      ]
+    },
+    {
+      "ticks": 206
+    },
+    {
+      "ticks": 300,
+      "inputs": [
+        {
+          "bot": "ana",
+          "cheat": {
+            "teleport": [
+              270.5,
+              7.2,
+              185
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 400,
+      "inputs": [
+        {
+          "bot": "ana",
+          "cheat": {
+            "teleport": [
+              253.5,
+              7.2,
+              171.5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 6,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "interact",
+          "aim_at": [
+            256.5,
+            8.4,
+            171.5
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 20
+    }
+  ],
+  "expect": [
+    {
+      "expect": "no_errors"
+    },
+    {
+      "expect": "hud",
+      "bot": "ana",
+      "contains": "no flame burns it"
+    }
+  ]
+}
