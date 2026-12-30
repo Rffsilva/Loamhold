@@ -285,6 +285,7 @@ local function town_place(t)
     end
     local c = town.middle_of(t.builds[1])
     local d = town.door_of(market or t.builds[1], if market then 2.5 else 5)
+    d.y = math.min(d.y, (market or t.builds[1]).y + 1.02) -- (not on a roof that reaches over the door)
     if station then
         return d, town.door_of(station, 2), true
     end
@@ -387,11 +388,11 @@ local function step(m, e, late)
     end
     if not m.met then
         local q = kit.nearest_player(e.pos, 14)
-        if q and host.playing(q.id) then
+        if q and host.playing(q) then
             m.met = true
             clip(m, nil)
             pcall(game.play, m.id, "cheer")
-            host.hint(q.id, "A wandering merchant. Right click to see what they sell; they take gold nuggets.", 6)
+            host.hint(q, "A wandering merchant. Right click to see what they sell; they take gold nuggets.", 6)
         end
     end
     if m.stand then
@@ -407,7 +408,7 @@ local function step(m, e, late)
         if how == "there" then
             local q = kit.nearest_player(e.pos, 9)
             if q then
-                walk.face(m, q.pos)
+                walk.face(m, game.entity(q).pos)
             end
         end
         return
@@ -419,7 +420,7 @@ local function step(m, e, late)
         m.to_go = nil
         local q = kit.nearest_player(e.pos, 9)
         if q then
-            walk.face(m, q.pos)
+            walk.face(m, game.entity(q).pos)
         end
         return
     end

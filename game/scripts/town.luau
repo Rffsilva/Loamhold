@@ -4489,8 +4489,8 @@ T.WORTH = {
 T.TRADES = {
     { 1, "porridge", 2, { food = 20 } }, { 1, "log", 8, { wood = 40 } }, { 1, "stone", 8, { stone = 40 } }, { 1, "arrow", 12, { wood = 20, stone = 5 } },
     { 2, "flatbread", 2, { flour = 10 } }, { 2, "planks", 24, { planks = 12 } }, { 2, "brick", 12, { stone = 30, wood = 10 } }, { 2, "gold", 4, { gold = 40 } },
-    { 3, "bread", 4, { bread = 12 } }, { 3, "coal", 8, { coal = 40 } }, { 3, "glass", 12, { stone = 20, coal = 10 } }, { 3, "raw_iron", 4, { iron = 8 } },
-    { 4, "pie", 2, { bread = 12, flour = 8 } }, { 4, "ingot", 4, { iron = 8, coal = 10 } }, { 4, "tonic", 2, { bread = 15, coal = 20 } },
+    { 3, "bread", 4, { bread = 12 } }, { 3, "coal", 8, { coal = 40 } }, { 3, "glass", 12, { stone = 20, coal = 10 } }, { 3, "raw_iron", 4, { iron = 16 } },
+    { 4, "pie", 2, { bread = 12, flour = 8 } }, { 4, "ingot", 4, { iron = 16, coal = 10 } }, { 4, "tonic", 2, { bread = 15, coal = 20 } },
     { 1, "jam", 20, { jam = 20 } }, { 1, "coffee", 20, { coffee = 20 } }, { 1, "tea", 20, { tea = 20 } }, { 1, "dates", 20, { dates = 20 } }, { 1, "smoked_fish", 20, { fish = 20 } }, { 1, "fireworks", 20, { fireworks = 20 } },
 }
 

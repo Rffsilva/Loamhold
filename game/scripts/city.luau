@@ -67,7 +67,7 @@ M.GROUND = {
     city_plaster = "stone", city_beam = "planks", city_planks = "planks", city_redtile = "brick", city_cobble = "stone", city_log = "planks", city_trunk = "log",
     city_moss = "leaves", city_rope = "wool", city_brick = "brick", city_steel = "stone_brick", city_concrete = "stone_brick", city_slate = "stone",
     city_blocks = "stone_brick", city_rust = "stone_brick", city_gravel = "stone", city_adobe = "stone", city_adobe_d = "stone", city_teal = "brick",
-    city_sandstone = "stone", city_gold = "gold_ore", city_awning = "wool", city_pane = "glass", city_lamp = "glow_ore", asphalt = "stone", cloth_red = "wool",
+    city_sandstone = "stone", city_gold = "stone_brick", city_awning = "wool", city_pane = "glass", city_lamp = "glow_ore", asphalt = "stone", cloth_red = "wool",
     planks = "planks", glass = "glass", red_lacquer = "planks", jade_tile = "brick", paper_lamp = "wool", ash = "ash", basalt = "basalt",
 }
 

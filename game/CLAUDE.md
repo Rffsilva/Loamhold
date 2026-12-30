@@ -203,6 +203,20 @@ and none of them only good for one land. `scripts/utility.luau` has the slots, t
 - Sandstorms: only in the desert, about every six minutes. `utility.storm.blowing(pos)` and `.blind(p)` are there for foes that use them.
 - `main.luau` is at the limit of 200 names of its own: put new functions into a module's table (`utility.worn`), not into a new `local`.
 
+## Gold and merchants: the rules
+
+Ricardo (2026-12-30): gold is rare and for trading, and is not renewed all the time. `scripts/merchants.luau` has who takes it and what
+creatures carry; `vein` in `scripts/nodes.luau` where it lies.
+
+- `gold` is the nugget, `gold_bar` a piece of gold (5 nuggets; the merchant's screen breaks them by itself), `gold_ore` the block. It comes from
+  a small patch by a new town, veins deep under a glint in the grass or stone (`VEINS`: half the squares of 320 m in the mountains, few elsewhere;
+  measured from the ground there), and creatures (`PURSE`). A new foe gets a line in `PURSE`, else it counts as one of the dead. Nothing else gives gold for ever.
+- Merchants sell what other lands have (`GOODS`: item, how many, nuggets, how often a day): unknown lands first, never the land they stand in.
+  A new material of a land gets a line there; what isn't in the game yet is left out by itself. No gear, only materials and goods.
+- Where they are and what they have follows from place and day. Only what was bought is saved (`mb`, for everyone), and each player's lands (`been`).
+- `VISIT` is how likely a town has one on a day: a market, roads and each line of rails add to it. With a station they come by train.
+- Their models come from `sources/merchants/build.py`. To try it: developer menu, World, "A wandering merchant".
+
 ## Towns: the rules
 
 - Players plan, villagers do the work: a new way to make a good is one building in `B` of
@@ -224,7 +238,7 @@ and none of them only good for one land. `scripts/utility.luau` has the slots, t
 - Every kind of soldier has a body of its own (`town_<kind>`), so it is known from above by its shape and colours.
 - The town's screen is `assets/ui/town.glass`: everything on the left stands in one column, so nothing lies over anything. Look at it at 1.5:1 too (the owner's Mac).
 - Ages (`AGES`) open buildings (`age` in `B`) and levels (`LEVELS`). `T.next_age` says what is missing and is what the
-  screen shows; keep its rows to 8. Order `T.BUILD` by age. The panel has 20 slots (`SLOTS`), the first 14 with a key (`HOTKEYS`).
+  screen shows; keep its rows to 8. Order `T.BUILD` by age. The panel has 24 slots (`SLOTS`), all in use, the first 14 with a key (`HOTKEYS`).
 - A building with `grows` has levels: read posts, beds, rooms and room for goods with `T.amount(b, what)`, never from
   `B` directly. `grown` draws what a level adds; it comes after the plan's own boxes. `b.grow` is an upgrade being built.
 - Placing (`fits`, `room_for`): the ground may lie 1 block above or below the floor (`slack`). Only water, steep ground,
@@ -255,7 +269,9 @@ and none of them only good for one land. `scripts/utility.luau` has the slots, t
   on a road lifts it. Townsfolk find and walk ways by them (`quick` in walk.luau), raiders don't.
 - A town comes back in steps (`t.steps`, T.build_on): a big one takes longer than one tick may. Put new restoring work in a step.
 - Walls, gates and towers have `tiers` in `B` instead of a cost: `b.level` is 1 wood, 2 half stone, 3 stone, `T.tier(t)` what the age builds,
-  `T.up_all` raises them all. `T.BROUGHT` goods (iron, starstone, horses) only come from players.
+  `T.up_all` raises them all. `T.BROUGHT` goods (starstone, horses) only come from players; iron comes from them too, and from the iron mine (Town age).
+- **No cost of a town is in gold** (Ricardo, 2026-12-30: gold is for trading). Iron stands in its place (special buildings, the City age, wonders), and only from the
+  Town age on, so that metal a crafter finds matters first and builders supply it later.
 - Raids are sieges (siege.luau: only data and sums). `S.AGES` says for each age of the town which steps come, what they bring and how many gates at
   most. Every gate lets out one squad of `SQUAD` in every step, so **the number of raiders alone sets the size of a raid** (Ricardo): change `T.raiders`,
   not the squads. **What they bring follows what the town can build** (Ricardo): no ladders in the first age, nothing that breaks walls before the third.
