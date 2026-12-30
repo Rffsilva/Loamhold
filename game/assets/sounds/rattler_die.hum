@@ -1,28 +1,9 @@
+// rattler_die: made from real recordings, see CREDITS.md
 meant skeleton falls apart len=0.4-1.6 noise=0.35-1
-gain 4.7
-voice v338
-  noise 1 lp=2790 hp=700
-  amp 0.004 0.133 0 0.067
-  level 0.0
-voice v339
-  osc tri
-  amp 0.004 0.09 0 0.04
-  level 0.0
-at 0.000 v338 x 0.133 1
-at 0.060 v338 x 0.133 1
-at 0.100 v338 x 0.133 1
-at 0.170 v338 x 0.133 1
-at 0.220 v338 x 0.133 1
-at 0.300 v338 x 0.133 1
-at 0.360 v338 x 0.133 1
-at 0.470 v338 x 0.133 1
-at 0.600 v338 x 0.133 1
-at 0.000 v339 B5 0.05
-at 0.060 v339 G5 0.05
-at 0.100 v339 A5 0.05
-at 0.170 v339 E5 0.05
-at 0.220 v339 F5 0.05
-at 0.300 v339 D5 0.05
-at 0.360 v339 E5 0.05
-at 0.470 v339 C5 0.05
-at 0.600 v339 G4 0.05
+gain -1.1
+take t0 = bonesplosion: fade 0.002 0.080
+take t1 = wood-falling-05@0+0.68: fade 0.002 0.080; level -5; semi 3
+take t2 = bone-break-4-630590-1: fade 0.002 0.080; onset
+at 0 t0 x
+at 0.15 t1 x
+at 0 t2 x

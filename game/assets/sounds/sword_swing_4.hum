@@ -1,0 +1,5 @@
+// sword_swing_4: made from real recordings, see CREDITS.md
+meant sword swing through air len=0.08-0.4 noise=0.6-1 low=20
+gain 4.5
+take t0 = swosh-22@0+0.42: fade 0.002 0.080; semi 2; filter hp cut=350; eq high=5
+at 0 t0 x

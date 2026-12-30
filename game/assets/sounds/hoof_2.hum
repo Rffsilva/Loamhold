@@ -1,0 +1,5 @@
+// hoof_2: made from real recordings, see CREDITS.md
+meant footstep hoof on grass len=0.08-0.4
+gain -2.4
+take t0 = horse-hooves-cobble-479761-1@0.324+0.2: fade 0.002 0.060
+at 0 t0 x

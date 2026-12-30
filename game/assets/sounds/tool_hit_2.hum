@@ -1,0 +1,7 @@
+// tool_hit_2: made from real recordings, see CREDITS.md
+meant blunt blow lands len=0.08-0.4 noise=0.4-1
+gain -2.5
+take t0 = body-punches-393904-3@0+0.3: fade 0.002 0.080; onset
+take t1 = impactpunch-medium-004@0+0.3: fade 0.002 0.080; onset; level -5
+at 0 t0 x
+at 0 t1 x

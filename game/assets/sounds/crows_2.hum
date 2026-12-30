@@ -1,0 +1,5 @@
+// crows_2: made from real recordings, see CREDITS.md
+meant crows caw len=0.4-2
+gain -2.4
+take t0 = crow-caw-180733-2: fade 0.002 0.080
+at 0 t0 x

@@ -1,0 +1,5 @@
+// cow_2: made from real recordings, see CREDITS.md
+meant cow lows len=0.7-2.4
+gain -2.1
+take t0 = cow-moo-182506-2: fade 0.02 0.2
+at 0 t0 x

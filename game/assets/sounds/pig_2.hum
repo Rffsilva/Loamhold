@@ -1,0 +1,5 @@
+// pig_2: made from real recordings, see CREDITS.md
+meant pig grunts len=0.2-1.2
+gain -3.8
+take t0 = pig-oink-352698-1: fade 0.002 0.080
+at 0 t0 x

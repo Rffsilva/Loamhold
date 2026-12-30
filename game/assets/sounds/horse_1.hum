@@ -1,0 +1,5 @@
+// horse_1: made from real recordings, see CREDITS.md
+meant horse neighs len=0.9-2.2
+gain -2.2
+take t0 = horse-neigh-437110-1: fade 0.002 0.080
+at 0 t0 x

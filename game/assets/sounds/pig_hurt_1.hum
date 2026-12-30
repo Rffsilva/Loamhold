@@ -1,24 +1,5 @@
+// pig_hurt_1: made from real recordings, see CREDITS.md
 meant creature pig squeals len=0.25-0.9
-gain 3.8
-voice v7
-  osc saw
-  noise 1.3 color=pink
-  filter bp cut=1595 res=0.2
-  filter hp cut=260
-  eq low=-6 mid=2 high=3
-  filter lp cut=3300
-  pitch slide=-6 vib=5/0.25
-  amp 0.02 0.261 0.6 0.093
-  drive 0.2
-  tremolo 27 0.4
-  level 0.0
-voice v8
-  osc saw
-  noise 1.3 color=pink
-  filter bp cut=2300 res=0.4
-  pitch slide=-6 vib=5/0.25
-  amp 0.02 0.224 0.45 0.075
-  tremolo 27 0.4
-  level 0.0
-at 0.000 v7 C5 0.373
-at 0.000 v8 C5 0.373
+gain -6.6
+take t0 = pig-oink-262947-1@0+0.8: fade 0.002 0.080; semi 2
+at 0 t0 x

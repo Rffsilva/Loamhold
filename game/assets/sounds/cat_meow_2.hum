@@ -1,27 +1,5 @@
-seed 2
+// cat_meow_2: made from real recordings, see CREDITS.md
 meant creature cat meows len=0.4-1.2
-gain 5
-voice a
-  osc saw unison=3 detune=9
-  noise 0.7 color=pink
-  filter bp cut=1300 res=0.25 env=1.1 a=0.14 d=0.4
-  filter hp cut=260
-  pitch slide=-5 vib=6/0.3
-  amp 0.08 0.4 0.55 0.28
-  drive 0.35
-voice b
-  osc saw unison=2 detune=7
-  noise 0.5 color=pink
-  filter bp cut=2900 res=0.45 env=0.8 a=0.14 d=0.4
-  pitch slide=-5 vib=6/0.3
-  amp 0.1 0.35 0.5 0.25
-  level -4
-voice c
-  osc sine
-  pitch slide=-5 vib=6/0.3
-  amp 0.06 0.4 0.4 0.2
-  level -6
-at 0 a C5 1.0
-at 0 b C5 0.9
-at 0 c C5 0.7
-at 0.12 b G5 0.35
+gain -0.5
+take t0 = cat-meow-383777-1: fade 0.002 0.080
+at 0 t0 x
