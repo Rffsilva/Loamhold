@@ -42165,3 +42165,54 @@ variation = 0.06
 [material.surface]
 relief = 1.0
 round = 1.0
+
+[[material]]
+id = 3929
+name = "ash"
+description = "volcano: the ground"
+color = "#57504f"
+roughness = 0.95
+emission = 0.0
+variation = 0.3
+
+[material.surface]
+texture = "sand"
+relief = 1.0
+round = 0.0
+
+[[material]]
+id = 3930
+name = "basalt"
+description = "volcano: the rock"
+color = "#3a373d"
+roughness = 0.8
+emission = 0.0
+variation = 0.25
+
+[material.surface]
+texture = "rock"
+relief = 1.0
+round = 0.0
+
+[[material]]
+id = 3931
+name = "lava"
+description = "volcano: burns whoever stands on it"
+color = "#ff5512"
+roughness = 0.7
+emission = 0.85
+variation = 0.45
+
+[[material]]
+id = 3932
+name = "leaf_red"
+description = "volcano: red maple"
+color = "#b8341f"
+roughness = 0.85
+emission = 0.0
+variation = 0.25
+
+[material.surface]
+texture = "foliage"
+relief = 1.0
+round = 0.0

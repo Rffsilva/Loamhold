@@ -94,6 +94,18 @@ soil_depth_m = 3.0
 surface = "snow"
 surface_depth_m = 1.0
 
+[[params.land.biomes]]
+cliff_slope = 9.0
+climate = [0.78, 0.38]
+height_offset_m = 20
+height_scale = 1.15
+name = "volcano"
+rock = "basalt"
+soil = "basalt"
+soil_depth_m = 2.0
+surface = "ash"
+surface_depth_m = 1.0
+
 [params.land.caves]
 max_depth_m = 56.0
 min_depth_m = 0.0
@@ -190,4 +202,15 @@ trunk = "lib_bark"
 trunk_blocks = [
     6,
     3,
+]
+
+[[params.trees]]
+biomes = ["volcano"]
+leaves = "leaf_red"
+per_hectare = 26.0
+shape = "round"
+trunk = "lib_bark"
+trunk_blocks = [
+    4,
+    2,
 ]
