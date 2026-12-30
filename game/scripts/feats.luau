@@ -51,6 +51,10 @@ M.LIST = {
         { "lairs", "Where they sleep", "Find every boss's lair", 3, "lairs", LANDS },
         { "lost", "Names on old stones", "Find every dead city", 3, "lost", CITIES },
         { "pages", "The whole story", "Find all ten pages of the diary", 2, "pages", 10 },
+        { "chests50", "Lid after lid", "Open 50 chests in ruins and out of the ground", 3, "chests", 50 },
+        { "felt100", "It never lies", "Be led to 100 finds by your detector", 2, "felt", 100 },
+        { "caches10", "X marks the spot", "Dig up 10 buried treasures", 2, "caches", 10 },
+        { "surveys25", "Drawn from a hilltop", "Make 25 surveys of new land", 2, "surveys", 25 },
     },
 }
 

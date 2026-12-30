@@ -1,0 +1,42 @@
+format = 1
+model = "4cebca92897b4dd3ce95f06b151bf893"
+size = [
+    19,
+    19,
+    3,
+]
+solid = 56
+description = "a staff with a brass hoop, and a green crystal hung in it"
+source = "written in Clay (assets/clay/i_detector.clay)"
+created = "2026-12-30T14:33:21Z"
+materials = [
+    [
+    3793,
+    35,
+],
+    [
+    1230,
+    8,
+],
+    [
+    1231,
+    8,
+],
+    [
+    2460,
+    4,
+],
+    [
+    3279,
+    1,
+],
+]
+
+[fine]
+model = "6c202de2456fc0a4a6c9eb67908b7c47"
+size = [
+    73,
+    73,
+    9,
+]
+detail = 4

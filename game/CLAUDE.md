@@ -111,7 +111,7 @@ A tool is a way to play: whoever has it out is a miner, a mage, a farmer. New
 things follow these rules.
 
 - One tool is equipped, in its own slot beside the armour (bag slot 41), and works only from there: something with skills
-  of its own (`equip` in `scripts/items.luau`; today the class weapons). Tab takes it out (`s.out`) and puts it away.
+  of its own (`equip` in `scripts/items.luau`; today the class weapons and the explorer's tools). Tab takes it out (`s.out`) and puts it away.
 - With it away the player builds and crafts: the bar is things, and the one chosen is in the hand. Picks, axes, hoes, swords and bows are such things.
 - There is one bar: the tool's skills, or things. Never show two bars, or make the wheel the only way to something.
 - Left click uses what is in the hand (`held`, `hand_slot`), right click places, eats or plants the thing chosen (`chosen`).
@@ -139,6 +139,21 @@ things follow these rules.
   suits to everyone in the world (`trees.LANDS`).
 - Nothing assumes a group size. The arena shuts when a boss wakes, and its strength is set then
   from who is inside (`M.SHARE` and `hard` in `scripts/bosses.luau`).
+
+## The explorer: the rules
+
+Ricardo (2026-12-30): "I want it to feel like a class", somebody you want in your party, who sails off and brings back a map
+for the wall that shows "what the world looks like. On that day". Exploring is never finished: things move.
+
+- `scripts/explorer.luau`: the tools (`M.TOOLS`), what they can do and the numbers. A tool is one item with `explores` and `equip`
+  in `scripts/items.luau` and one table there; its keys 1 to 5 are the bar, left click its first use.
+- A skill with `needs` opens with that mastery. A mastery makes a tool better or lets it find what nobody else's finds; the talents under them (`stats`) are for every explorer.
+- The detector feels one kind of thing at a time (`mode`), stronger when near and when held toward it. Without a mastery it never says which ore.
+- More things to feel (a cave mouth, a hidden door): add a function to `explorer.FINDS` that returns `{ key, pos, name }`. Only what this player has not found.
+- What lies buried is worked out from the place and the day (`cache_in`), not saved; only what was dug up is (`xc`). It moves every 5 days (`DAYS`).
+- What an explorer finds is for everybody: a ping is seen by all who are near, and a house map keeps the day it was last drawn.
+- Ore is looked for a few cells a tick (`FRESH`, `KNOWN`) for all players together. Whoever changes cells in another way than `land.on_cell` must tell `explorer.laid` or `dug`.
+- The models come from `sources/explorer/build.py`.
 
 ## Crafting and armour: the rules
 
@@ -312,6 +327,7 @@ guessing; crafting is a loop of its own, not tied to the town's ages; one refini
 - A house map belongs to who put it up and is in their save. What friends add while the owner is away waits in `kept`.
   Taken down, it keeps what is on it for the next one.
 - The screen shows 200 things of a list, so land is drawn as boxes of one colour in 8 lists, with fewer heights when there are too many.
+- How far a player draws is `sight` (the field map and the talent Far sight); a survey draws a strip (`M.survey`), some squares a tick.
 - "Map table" is the table in a town center; this one is always called "house map".
 
 ## The new classes (the shaman first)

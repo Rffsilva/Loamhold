@@ -81,10 +81,22 @@ M.LIST = {
     {
         id = "explorer", name = "Explorer", color = "#8FD07A", icon = "compass",
         about = "See new land, find ruins, lairs and lost cities.",
-        deeds = { { "seen", "Pieces of land seen", { 10, 40, 120, 300 } }, { "ruins", "Ruins looted", { 1, 2, 4 } }, { "lairs", "Lairs found", { 1, 3, 6 } }, { "lost", "Dead cities found", { 1, 3, 5 } }, { "won", "Kinds of animals won", { 1, 3, 6 } }, { "dug_up", "Treasures dug up", { 1, 5, 20 } } },
+        deeds = { { "seen", "Pieces of land seen", { 10, 40, 120, 300 } }, { "ruins", "Ruins looted", { 1, 2, 4 } }, { "lairs", "Lairs found", { 1, 3, 6 } }, { "lost", "Dead cities found", { 1, 3, 5 } }, { "won", "Kinds of animals won", { 1, 3, 6 } }, { "felt", "Finds by detector", { 5, 25, 100, 300 } }, { "caches", "Buried treasures dug up", { 1, 5, 20, 50 } }, { "surveys", "Surveys of new land", { 3, 15, 50, 150 } } },
         pairs = {
             { { "feet", "Light feet", "Walk and run 4% faster", 5 }, { "belly", "Strong stomach", "Get hungry 10% slower", 5 } },
             { { "soft", "Cat's landing", "Falls hurt 25% less", 3 }, { "lungs", "Deep breath", "Stay under water half as long again", 3 } },
+            -- masteries: what the tools (explorer.luau) are best at
+            { { "prospect", "Prospector", "Feel ore 15% farther, know which it is, and feel starstone too", 5 },
+                { "hunter", "Treasure hunter", "Feel chests 15% farther, and treasure nobody else can feel", 5 } },
+            { { "survey", "Surveyor", "A survey with the field map reaches 40 m farther", 5 },
+                { "path", "Pathfinder", "The field map marks unfound places, up to 350 m, then 100 m more", 5 } },
+        },
+        stats_say = "For the explorer's tools: take any of them",
+        stats = {
+            { "sight", "Far sight", "Draw your map 10% farther around you", 5 },
+            { "ear", "Fine ear", "Your detector feels 10% farther", 5 },
+            { "quick", "Practised", "Skills of the tools are ready 6% sooner", 5 },
+            { "luck", "Lucky hands", "10% chance of twice as much in a chest", 5 },
         },
         land = { "Find ", 1 }, -- (the name of its dead city is added)
     },
@@ -749,7 +761,7 @@ function M.draw(p)
         cards[i] = {
             name = tree.name, color = tree.color, on = tree == at, bar = math.floor(100 * M.full(t)), full = 100,
             note = if n > 0 then n .. " to spend" elseif t.earned >= M.CAP then "Full" else math.floor(t.bar) .. " / " .. M.price(t.earned),
-            from = "By doing " .. math.min(t.earned, M.CAP) .. " of " .. M.CAP .. "   Achievements " .. done .. " of " .. #M.FEATS[tree.id],
+            from = "Doing " .. math.min(t.earned, M.CAP) .. " of " .. M.CAP .. "   Achievements " .. done .. " of " .. #M.FEATS[tree.id],
         }
     end
     game.ui_set(p, "tr_cards", cards)

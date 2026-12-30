@@ -531,7 +531,7 @@ for _, g in GROUPS do
 end
 for _, id in items.ORDER do
     local t = I[id]
-    local k = if TROPHY[id] then 7 elseif t.class then 6 elseif t.part then 5 elseif t.tool or t.uses then 4 elseif t.food then 3 elseif B[id] then 1 else 2
+    local k = if TROPHY[id] then 7 elseif t.class then 6 elseif t.part then 5 elseif t.tool or t.uses or t.explores then 4 elseif t.food then 3 elseif B[id] then 1 else 2
     table.insert(GROUPS[k].list, id)
 end
 
