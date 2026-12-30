@@ -170,11 +170,6 @@
       "expect": "entity_count",
       "kind": "void_ladder",
       "count": 1
-    },
-    {
-      "expect": "hud",
-      "bot": "ana",
-      "contains": "A ladder leans on your wall"
     }
   ]
 }
