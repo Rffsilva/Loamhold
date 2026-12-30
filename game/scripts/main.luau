@@ -12,6 +12,7 @@
 -- T: the trees (trees.luau), what each way of playing has earned
 -- M: the map of what you have seen (map.luau)
 -- E or I: inventory and crafting     Q: drop one of the thing chosen
+-- C: dodge (dodge.luau)
 -- A suit moves you with F and R, and never takes Space or Shift (suits.luau).
 
 local sound = require("sound")
@@ -56,6 +57,7 @@ local on_server = require("on_server")
 local guide = require("guide")
 local foes = require("foes")
 local stamina = require("stamina")
+local dodge = require("dodge")
 local shade = require("shade")
 local void = require("void")
 local horde = require("horde")
@@ -84,13 +86,14 @@ local BOOK = 60 -- recipes there is room for beside the bag; the stations show a
 crafting.slots(BAG, WORN, SLOTS)
 -- Tab takes the tool out and puts it away, and so does G, which the screens said while Cubiq 0.18 lost every key after Tab.
 -- X and Z are the things worn in the utility slots.
-local KEYS = { primary = "MouseLeft", key0 = { "R", "0" }, own_menu = true, controls = { dev = "F3", tool = { "Tab", "G" }, suit = "F", trees = "T", class = "V", map = "M", animals = "H" } }
+local KEYS = { primary = "MouseLeft", key0 = { "R", "0" }, own_menu = true, dive = { dodge.KEY, "Ctrl" }, controls = { dev = "F3", tool = { "Tab", "G" }, suit = "F", trees = "T", class = "V", map = "M", animals = "H", dodge = dodge.KEY } }
 for i = 1, utility.SLOTS do
     KEYS.controls["wear" .. i] = utility.KEYS[i]
 end
--- On a controller LB takes the tool out, RB the thing on the bar, RS and Back are the suit's F and R.
+-- C also swims down: in water nobody dodges. (Alone on that key the engine would drop the dive, so Ctrl does it too.)
+-- On a controller B dodges, LB takes the tool out, RB the thing on the bar, RS and Back are the suit's F and R.
 if game.set_pad then -- (engine 0.17 and newer)
-    game.set_pad({ scroll_up = false, controls = { tool = "LB", suit = "RS" }, key0 = "Back" })
+    game.set_pad({ scroll_up = false, drop = false, controls = { tool = "LB", suit = "RS", dodge = "B" }, key0 = "Back" })
 end
 
 ---------------------------------------------------------------- players
@@ -3501,6 +3504,11 @@ game.on("control", function(p, name, down)
         return
     elseif name == "animals" then
         open_animals(p)
+    elseif name == "dodge" then
+        local _, why = dodge.press(p)
+        if why then
+            hint(p, why .. ".", 2)
+        end
     elseif name == "suit" and pets.riding(p) then
         hint(p, "Get off first: E.", 2)
     elseif name == "suit" then
@@ -3712,9 +3720,18 @@ end)
 
 ---------------------------------------------------------------- hunger, falling, air, armour
 
-kit.on("damage", function(id)
+local told_dodge = {}
+kit.on("damage", function(id, _, by)
     if kit.is_player(id) then
         show_vitals(id)
+        if by and by ~= id and not told_dodge[id] then
+            told_dodge[id] = true
+            tip_later(id, 1.5, function()
+                if state[id] and not health.is_dead(id) then
+                    hint(id, dodge.KEY .. ": dodge the way you walk", 5)
+                end
+            end)
+        end
     end
 end)
 
@@ -5052,7 +5069,7 @@ game.every(1, function()
     end
 end)
 game.on("leave", function(p)
-    play_till[p], play_next[p] = nil, nil
+    play_till[p], play_next[p], told_dodge[p] = nil, nil, nil
 end)
 
 ---------------------------------------------------------------- the menus
