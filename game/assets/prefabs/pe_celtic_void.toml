@@ -1,0 +1,38 @@
+format = 1
+model = "3fa2db3ad27de5db7e7bacb383efc5e8"
+size = [
+    7,
+    24,
+    12,
+]
+solid = 557
+description = "celtic clothes, gone over to the void"
+source = "written in Clay (assets/clay/pe_celtic_void.clay)"
+created = "2026-12-30T16:30:19Z"
+materials = [
+    [
+    3632,
+    339,
+],
+    [
+    3626,
+    184,
+],
+    [
+    3634,
+    26,
+],
+    [
+    3624,
+    8,
+],
+]
+
+[fine]
+model = "130e3dc017d6ea0fa956896b2a8acccf"
+size = [
+    49,
+    188,
+    92,
+]
+detail = 8

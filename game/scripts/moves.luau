@@ -3,7 +3,7 @@
 -- game.swing. A clip moves the whole body, so each one has a second version
 -- (_go) on running legs, for acting on the move.
 -- world: none
-local heroes = require("heroes")
+local people = require("people")
 local own = require("own")
 local M = {}
 
@@ -112,7 +112,7 @@ function M.act(p, name)
     elseif own.on(p) then
         -- never a clip made for third person: those swing the weapon before the eyes
         once(p, own.CLIPS[name] or own.CLIPS.cast, LENGTH[name], { over = own.back(p), fade = 0 })
-    elseif heroes.is_person(e.rig or "player") then
+    elseif people.is_person(e.rig or "player") then
         once(p, if moving and not STILL[name] then name .. "_go" else name, LENGTH[name])
     elseif string.sub(e.rig, 1, 5) == "suit_" then
         if SUIT[name] and moving and name ~= "dodge" then
@@ -154,7 +154,7 @@ function M.dig(p)
     local e = game.entity(p)
     if not e or turn[p] or own.on(p) or seated[p] then
         return
-    elseif heroes.is_person(e.rig or "player") then
+    elseif people.is_person(e.rig or "player") then
         pcall(game.play, p, "dig", { over = "torso", once = true, speed = 1.5, fade = 0.05 })
     elseif game.time() >= (M.next_use or 0) then
         M.next_use = game.time() + 0.45
@@ -199,7 +199,7 @@ function M.draw(p, on)
     drawing[p] = on or nil
     turn[p] = nil -- the end of an earlier move must not end this one
     local e = game.entity(p)
-    if e and heroes.is_person(e.rig or "player") then
+    if e and people.is_person(e.rig or "player") then
         if on then
             pcall(game.play, p, "shoot", { over = "torso", from = 0.2, speed = 0, fade = 0.15 })
         else

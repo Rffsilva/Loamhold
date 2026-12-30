@@ -1,7 +1,7 @@
 glass title_new "Make a world: its name, its land, how hard, who you are."
 look loam
 menu
-preview t_name="Willow Bank" t_seed="" t_hero_name="Wayfarer" t_hero_line="A bit of everything" t_land_about="Woods, lakes and beaches. A gentle start." t_hard_about="Nights bite, but you will manage."
+preview t_name="Willow Bank" t_seed="" t_who="Long hair, full beard" t_land_about="Woods, lakes and beaches. A gentle start." t_hard_about="Nights bite, but you will manage."
 preview land_1="Greenshore" land_2="Red desert" land_3="High peaks" land_4="Frozen north" land_5="Islands" land_6="Deep woods" land_on_1=true land_on_2=false land_on_3=false land_on_4=false land_on_5=false land_on_6=false
 preview hard_1="Peaceful" hard_2="Normal" hard_3="Hard" hard_4="Brutal" hard_on_1=false hard_on_2=true hard_on_3=false hard_on_4=false
 
@@ -37,7 +37,7 @@ page main
     row gap=16 w=full across=middle
       col gap=0 grow=1
         label "Character"
-        text "{t_hero_name}: {t_hero_line}"
+        text "{t_who}"
       button t_pick "Change" icon=user min_h=56 w=220
     row gap=14 w=full
       button t_back "Back" icon=arrow-left .quiet key="Esc" w=260 min_h=64

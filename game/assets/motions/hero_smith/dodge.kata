@@ -1,8 +1,0 @@
-body human height=1.75
-lag 0.03
-in_place
-at 0 : spine bend=6; arms swing=14 spread=14; elbows bend=45; foot_r at=0.12,0,0.13; foot_l at=-0.16,0,-0.13
-at 0.09 linear: spine bend=30; chest bend=14; neck bend=-24; arms swing=30 spread=16; elbows bend=105; hips bend=18 up=-0.36; foot_r at=0.26,0,0.2; foot_l at=-0.28,0,-0.2
-at 0.26 linear: spine bend=30; chest bend=14; neck bend=-24; arms swing=30 spread=16; elbows bend=105; hips bend=18 up=-0.34; foot_r at=0.24,0,0.2; foot_l at=-0.26,0,-0.2
-at 0.45 stop: spine bend=6; arms swing=14 spread=14; elbows bend=45; hips up=-0.01; foot_r at=0.12,0,0.13; foot_l at=-0.16,0,-0.13
-length 0.45

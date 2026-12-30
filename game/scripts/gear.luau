@@ -73,7 +73,7 @@ local function hang(want, worn, open)
     end
 end
 
--- What each player has on (part = { model, how }) and what they should have.
+-- What each player has on (part = { model, how, tag }: another tag is put on anew though the model is the same) and what they should have.
 local shown, goal = {}, {}
 
 -- One thing a tick for each player: putting something on costs the script a
@@ -89,7 +89,7 @@ local function dress(p)
     end
     local next_part = nil
     for part, w in want do
-        if not was[part] or was[part][1] ~= w[1] then
+        if not was[part] or was[part][1] ~= w[1] or was[part][3] ~= w[3] then
             next_part = part
             if part == "hand_r" or part == "hand_l" then
                 break -- the weapon first
@@ -118,10 +118,16 @@ end)
 -- Show what p carries and wears. `hand`: the item id in the hand (or nil);
 -- `armour`: { head, chest, legs, boots } ids; `bare`: true while the body
 -- is not a person (an animal shape) or a suit covers it; `load`: a good of the town in both arms;
--- `worn`: what is in the utility slots, `open`: the parachute is.
-function M.show(p, hand, armour, bare, suited, load, worn, open)
+-- `worn`: what is in the utility slots, `open`: the parachute is;
+-- `own`: the head and hair of whoever is in their own body (people.head).
+function M.show(p, hand, armour, bare, suited, load, worn, open, own)
     local want = {}
     if not bare then
+        if own and not suited then
+            for part, w in own do
+                want[part] = w
+            end
+        end
         if load then
             want.hips = { M.load(load) }
         end

@@ -1,0 +1,24 @@
+format = 1
+model = "274e91cfdd2b45c1413a5d56a7f2bf45"
+size = [
+    4,
+    7,
+    4,
+]
+solid = 46
+description = "part of the model pe_egyptian_void"
+source = "part of assets/clay/pe_egyptian_void.clay"
+created = "2026-12-30T16:30:31Z"
+materials = [[
+    3634,
+    46,
+]]
+
+[fine]
+model = "681fe147d5301acde9032d73b4e45d88"
+size = [
+    28,
+    50,
+    29,
+]
+detail = 8

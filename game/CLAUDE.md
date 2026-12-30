@@ -128,7 +128,7 @@ Ricardo (2026-12-30): running, dodging and jumping tire you. `scripts/stamina.lu
 - A drink, a wonder or something worn that helps gets `breath` (1 is twice as fast back) in its buff or among what armour does; they add up.
   Nothing may be needed for it: no upkeep.
 - `scripts/dodge.luau` is everybody's dodge (Ricardo, 2026-12-30): C, 20 stamina, nothing hits while it lasts, only from the ground. Its clips are
-  `dodge` and `own_dodge` on every hero and suit; a new body needs both.
+  `dodge` and `own_dodge` on `player` and every suit; a new body needs both.
 - A skill that is a dodge has `tires` (the fifth value in classes.luau). Any other effort: `stamina.ready(p)`, then `stamina.spend(p, n)`.
 - Riding, swimming, flying, a suit's F and R and dashes take none. Stamina does the tiring, so running costs no extra food.
 
@@ -425,9 +425,8 @@ creatures carry; `vein` in `scripts/nodes.luau` where it lies.
   In a lair or a dead city things stay with the player.
 - It is saved as `satchel` (the things), `satchel_at` and `satchel_look` (what its player wore: only for its looks).
 - Players wake at the nearest finished town, or at their bed when it is in it; with no town, at home (`wake_up`).
-- Each hero has a rig `shade_<hero>` (`assets/clay/shade_*.clay`): the hero's own shapes in seven shared colours
-  (`v0` to `v3`, `bone`, `rift`, `stare`), the look of everything from the void. A new hero needs one too. Their
-  clips are the same: write one for `shade_wayfarer` and copy it to the others.
+- An after-image has the rig `shade_wayfarer`, whose clips are its own, dressed by `people.body(..., true)` as its player was: hair and
+  clothes in seven shared colours (`v0` to `v3`, `bone`, `rift`, `stare`), the look of everything from the void.
 
 ## The map: the rules
 
@@ -498,7 +497,26 @@ replaced. Build nothing for a class before its design is settled.
 - Lairs and cities are kilometres apart (`SITES`); `lands.way` says where one lies, `signs.luau` tells it on the way into a land.
 - One call runs at most 50 ms, and sorting thousands of things alone takes that: work through long lists with `rest()`.
 
-## Worlds, heroes and the menus
+## People and clothes: the rules
+
+- `scripts/people.luau` puts a person together from pieces made by `sources/people/build.py`; the creator is the page "hero" of
+  `scripts/title.luau` (`title_hero.glass`). Ricardo's decisions (2026-12-30): hair, face as a whole, body, male or female and skin are
+  chosen there; clothes are not, everybody starts as a traveler, and the clothes of a land are made from its material and have a slot.
+- It is only for looks: nobody plays better or worse for a body or for clothes.
+- Everyone has the rig `player`; `people.body` draws another body over it, and gear.show carries head, hair, locks and beard on parts of
+  that rig (`people.head`). After a suit or a spell changed the rig, `people.own_body(p)` brings theirs back; never `game.rig(p, "player")` alone.
+- A look is a short text ("1.2.3.1.4.2.0", the rows of `people.ROWS` in order), kept with the person (`me_hero`) and with each world. A new
+  choice goes at the end of a row and needs its colour or name there, its piece in build.py and, for skin and hair colour, a dot in `title_hero.glass`.
+- All pieces share one palette (`pe_palette_*`). A new colour is one more material, so take one that is there. More than eight pieces in one
+  model come out in coarser voxels.
+- New clothes: a function in build.py (for men and women, three builds each, and `void`), a line in `BARE` there and in people.luau, an icon,
+  an item `o_<name>` with `outfit`, a recipe in the table `OF_LAND` is made from in `scripts/items.luau`, a line in the kit in dev.luau.
+- Under a breastplate, leggings or boots that show, `people.body` draws slim plain clothes (`pe_under`) instead of the outfit, or wide clothes
+  would poke through. Armour is made for that body: new pieces need not mind outfits. Beards and braids in front lie on the plate (`FORWARD`).
+- Slot `people.SLOT` is saved as `outfit`. Which pieces of armour are hidden (`s.hide`, right click in the bag) is saved as `hide`; a hidden piece
+  protects all the same, everybody sees it hidden, and a helmet that shows hides the hair but not what hangs down.
+
+## Worlds and the menus
 
 - The engine has one map. A "world" is a far-off part of it that `scripts/lands.luau`
   finds, with its own save in `scripts/saves.luau`; `scripts/worlds.luau` opens and
@@ -506,8 +524,7 @@ replaced. Build nothing for a class before its design is settled.
   never `game.data`, or worlds will share them.
 - What builds things in the land has `place` / `clear`, called by `build_world`
   and `clear_world` in `main.luau`.
-- A new character goes in `scripts/heroes.luau`, with a rig that has all the
-  clips of `player`. New clips in `assets/rigs/player.toml` go in all `hero_*` rigs too.
+- New clips in `assets/rigs/player.toml` go in `person_dark` too.
 - `scripts/title.luau` and `assets/ui/title*.glass`, `pause.glass`: the menus.
   `scripts/dev.luau`: the developer menu (F3).
 - A play test starts on the main menu: wait 30 ticks, each bot clicks `t_play`,

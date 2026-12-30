@@ -1,0 +1,30 @@
+format = 1
+model = "de23bcf179e0888f86af3600c6fe4f28"
+size = [
+    5,
+    7,
+    7,
+]
+solid = 190
+description = "part of the model pe_inca_void"
+source = "part of assets/clay/pe_inca_void.clay"
+created = "2026-12-30T16:30:22Z"
+materials = [
+    [
+    3632,
+    155,
+],
+    [
+    3868,
+    35,
+],
+]
+
+[fine]
+model = "69d1e3ead19d383c0c18ae086d822998"
+size = [
+    38,
+    49,
+    56,
+]
+detail = 8

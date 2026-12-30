@@ -1,0 +1,38 @@
+format = 1
+model = "cae51af5a417d1c9b8c6dfff186b7523"
+size = [
+    4,
+    4,
+    12,
+]
+solid = 192
+description = "part of the model pe_arm_5"
+source = "part of assets/clay/pe_arm_5.clay"
+created = "2026-12-30T16:31:50Z"
+materials = [
+    [
+    3612,
+    104,
+],
+    [
+    3635,
+    40,
+],
+    [
+    2500,
+    32,
+],
+    [
+    3643,
+    16,
+],
+]
+
+[fine]
+model = "e3a1ab069f684e50f8c87ca359a01f95"
+size = [
+    32,
+    32,
+    96,
+]
+detail = 8

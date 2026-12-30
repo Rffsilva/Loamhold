@@ -1,0 +1,18 @@
+model pe_head_void "the heads of after-images"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color v1 #1b1529 rough=0.95
+color stare #f0c8ff glow=1.6
+color rift #b45cff glow=1.2
+color bone #8d7fa8 rough=0.95
+part m1 at=0,1,0.00
+  box at=0,0.13,0 size=0.21,0.24,0.212 round=0.05 color=v1
+  box at=0.03,0.125,0 size=0.205,0.205,0.202 round=0.035 color=bone
+  cyl at=0.005,0.0,0 r=0.055 height=0.09 color=v1
+  box at=0.1285,0.137,0.05 size=0.034,0.045,0.036 pair color=stare
+  tube 0.135,0.06,0.08 0.135,0.1,0.07 0.135,0.115,0.055 r=0.009 color=rift
+part f1 at=0,1,0.45
+  box at=0,0.13,0 size=0.21,0.24,0.196 round=0.05 color=v1
+  box at=0.03,0.125,0 size=0.205,0.205,0.186 round=0.035 color=bone
+  cyl at=0.005,0.0,0 r=0.055 height=0.09 color=v1
+  box at=0.1285,0.137,0.05 size=0.034,0.045,0.036 pair color=stare
+  tube 0.135,0.06,0.08 0.135,0.1,0.07 0.135,0.115,0.055 r=0.009 color=rift

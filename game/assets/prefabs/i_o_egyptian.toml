@@ -1,0 +1,38 @@
+format = 1
+model = "69c247ae348f359710294e6652fe1f64"
+size = [
+    11,
+    13,
+    3,
+]
+solid = 263
+description = "egyptian clothes"
+source = "written in Clay (assets/clay/i_o_egyptian.clay)"
+created = "2026-12-30T16:29:05Z"
+materials = [
+    [
+    3652,
+    182,
+],
+    [
+    3650,
+    59,
+],
+    [
+    3628,
+    18,
+],
+    [
+    3631,
+    4,
+],
+]
+
+[fine]
+model = "da03c9bc9fda5162be09a66d03523259"
+size = [
+    42,
+    52,
+    12,
+]
+detail = 4

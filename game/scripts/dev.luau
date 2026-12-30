@@ -566,6 +566,7 @@ local KITS = {
     { "Worn things of the lands", { { "grapple", 1 }, { "belt_lantern", 1 }, { "parachute", 1 }, { "silver_necklace", 1 }, { "sand_veil", 1 }, { "smoke_pot", 1 }, { "fire_scarf", 1 } } },
     { "Goods of the plains", { { "marble", 64 }, { "marble_statue", 4 }, { "concrete", 64 }, { "olives", 16 }, { "olive_sapling", 8 }, { "olive_oil", 8 }, { "oil_lamp", 8 } } },
     { "Goods of the forest", { { "amber_lamp", 16 }, { "rope", 32 }, { "vervain_seeds", 8 }, { "healing_draught", 4 }, { "vervain", 16 }, { "amber", 16 } } },
+    { "Clothes of the lands", { { "o_roman", 1 }, { "o_celtic", 1 }, { "o_inca", 1 }, { "o_egyptian", 1 }, { "o_norse", 1 }, { "o_chinese", 1 } } },
     { "Goods of the mountains", { { "silver", 16 }, { "qompi", 16 }, { "nuts", 16 }, { "obsidian", 32 } } },
 }
 for _, set in { "linen", "weave", "hide", "bonehide", "iron", "star" } do

@@ -1,0 +1,38 @@
+format = 1
+model = "4b0eca35f2a25e69e7846339cee15571"
+size = [
+    6,
+    24,
+    12,
+]
+solid = 487
+description = "traveler clothes, gone over to the void"
+source = "written in Clay (assets/clay/pe_traveler_void.clay)"
+created = "2026-12-30T16:29:41Z"
+materials = [
+    [
+    3626,
+    278,
+],
+    [
+    3632,
+    185,
+],
+    [
+    3634,
+    16,
+],
+    [
+    3624,
+    8,
+],
+]
+
+[fine]
+model = "0fa609f0359e9badd417ba773b3fe4d9"
+size = [
+    43,
+    188,
+    94,
+]
+detail = 8

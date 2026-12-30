@@ -1,0 +1,23 @@
+model pe_under_void "what is worn under armour, gone over to the void"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color v1 #1b1529 rough=0.95
+part hips at=0,0.82,0
+  box at=0,0.06,0 size=0.215,0.2,0.345 round=0.06 color=v1
+  box at=0,0.135,0 size=0.222,0.05,0.35 round=0.02 color=v1
+part belly on hips at=0,0.16,0
+  box at=0,0.09,0 size=0.2,0.25,0.33 round=0.07 color=v1
+part torso on belly at=0,0.17,0
+  box at=0,0.11,0 size=0.205,0.29,0.36 round=0.08 color=v1
+  cyl at=0,0.255,0 r=0.075 height=0.05 color=v1
+part arm on torso at=0,0.22,0.28 pair
+  ball at=0,0.0,0 size=0.155,0.15,0.155 color=v1
+  tube 0,0,0 0,-0.255,0 r=0.07,0.068 color=v1
+part elbow on arm at=0,-0.25,0
+part hand on elbow at=0,-0.202,0
+part leg on hips at=0,0,0.1 pair
+  tube 0,0.03,0 0,-0.2,0 0,-0.394,0 r=0.076,0.07,0.064 color=v1
+part knee on leg at=0,-0.394,0
+  tube 0,0.02,0 0,-0.3,0 r=0.064,0.056 color=v1
+part foot on knee at=0,-0.326,0
+  box at=0.03,-0.035,0 size=0.22,0.07,0.115 round=0.03 color=v1
+  cyl at=0,0.03,0 r=0.06 height=0.12 color=v1

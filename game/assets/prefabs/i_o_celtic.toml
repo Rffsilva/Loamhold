@@ -1,0 +1,42 @@
+format = 1
+model = "e25e6336871c20443140cdd91423c4f9"
+size = [
+    13,
+    12,
+    3,
+]
+solid = 307
+description = "celtic clothes"
+source = "written in Clay (assets/clay/i_o_celtic.clay)"
+created = "2026-12-30T16:29:01Z"
+materials = [
+    [
+    3637,
+    226,
+],
+    [
+    3630,
+    41,
+],
+    [
+    3650,
+    27,
+],
+    [
+    2500,
+    10,
+],
+    [
+    3649,
+    3,
+],
+]
+
+[fine]
+model = "bc204c70fb34ffbe7e75b3d49dd3e900"
+size = [
+    52,
+    47,
+    12,
+]
+detail = 4

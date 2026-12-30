@@ -1,0 +1,19 @@
+model i_o_celtic "celtic clothes"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color leather #6a4428 rough=0.95
+color gold #dca83c rough=0.95
+color green #4c7044 rough=0.95
+color moss #2e4a34 rough=0.95
+color orange #d07a2c rough=0.95
+plate 0.330,0.860 0.420,0.790 0.580,0.790 0.670,0.860 0.700,0.500 0.760,0.140 0.240,0.140 0.300,0.500 plane=side thick=0.14 at=0,0,0 color=green
+plate 0.350,0.860 0.180,0.760 0.090,0.400 0.240,0.360 0.340,0.660 plane=side thick=0.14 at=0,0,0 color=green
+plate 0.650,0.860 0.820,0.760 0.910,0.400 0.760,0.360 0.660,0.660 plane=side thick=0.14 at=0,0,0 color=green
+plate 0.240,0.190 0.760,0.190 0.770,0.130 0.230,0.130 plane=side thick=0.16 at=0,0,0 color=gold
+plate 0.300,0.500 0.700,0.500 0.710,0.430 0.290,0.430 plane=side thick=0.17 at=0,0,0 color=leather
+plate 0.310,0.740 0.340,0.740 0.340,0.200 0.310,0.200 plane=side thick=0.15 at=0,0,0 color=moss
+plate 0.440,0.740 0.470,0.740 0.470,0.200 0.440,0.200 plane=side thick=0.15 at=0,0,0 color=moss
+plate 0.570,0.740 0.600,0.740 0.600,0.200 0.570,0.200 plane=side thick=0.15 at=0,0,0 color=moss
+plate 0.700,0.740 0.730,0.740 0.730,0.200 0.700,0.200 plane=side thick=0.15 at=0,0,0 color=moss
+plate 0.280,0.660 0.720,0.660 0.720,0.630 0.280,0.630 plane=side thick=0.155 at=0,0,0 color=moss
+plate 0.280,0.340 0.720,0.340 0.720,0.310 0.280,0.310 plane=side thick=0.155 at=0,0,0 color=moss
+ball at=0.5,0.76,0 size=0.13,0.13,0.18 color=orange

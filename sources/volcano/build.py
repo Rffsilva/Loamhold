@@ -406,7 +406,7 @@ CLIPS = {
     "zombie_horned": ("zombie_smith", {}, None),
     "suit_cloudstride": ("suit_harebell", {}, None),
     "suit_emberpaw": ("suit_harebell", {}, None),
-    "wukong": ("hero_smith", {"belly": "spine", "torso": "chest"}, ["idle", "walk", "run", "sprint", "jump", "fall", "hurt", "cast", "call", "spin", "slam", "slash", "staff", "cheer", "use"]),
+    "wukong": ("player", {"belly": "spine", "torso": "chest"}, ["idle", "walk", "run", "sprint", "jump", "fall", "hurt", "cast", "call", "spin", "slam", "slash", "staff", "cheer", "use"]),
 }
 
 

@@ -1,0 +1,43 @@
+model pe_roman_void "roman clothes, gone over to the void"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color v0 #0e0b16 rough=0.95
+color v1 #1b1529 rough=0.95
+color v2 #2c2340 rough=0.95
+color v3 #443660 rough=0.95
+color rift #b45cff glow=1.2
+part hips at=0,0.82,0
+  box at=0,0.06,0 size=0.240,0.21,0.375 round=0.06 color=v3
+  box at=0,-0.020,0 size=0.308,0.300,0.454 top=0.91 round=0.03 color=v3
+  box at=0,0.13,0 size=0.268,0.055,0.406 round=0.02 color=v1
+  box at=0.132,0.13,0 size=0.025,0.067,0.06 color=rift
+  box at=0.145,-0.02,-0.08 size=0.03,0.25,0.03 color=v2
+  box at=0.145,-0.02,0.08 size=0.03,0.25,0.03 color=v2
+part belly on hips at=0,0.16,0
+  box at=0,0.09,0 size=0.233,0.25,0.38 round=0.07 color=v3
+  box at=0.111,0.09,-0.075 size=0.03,0.26,0.03 color=v2
+  box at=0.111,0.09,0.075 size=0.03,0.26,0.03 color=v2
+  box at=-0.152,-0.02,0 size=0.05,0.3,0.425 round=0.02 color=v2
+part torso on belly at=0,0.17,0
+  box at=0,0.12,0 size=0.245,0.3,0.425 round=0.08 color=v3
+  box at=0.114,0.12,-0.075 size=0.025,0.22,0.03 color=v2
+  box at=0.114,0.12,0.075 size=0.025,0.22,0.03 color=v2
+  tube 0.09,0.235,0.145 0.167,0.13,0 0.152,0.03,-0.153 r=0.05,0.055,0.045 color=v2
+  tube 0.09,0.235,0.145 -0.05,0.265,0.1 -0.08,0.255,-0.1 0.05,0.225,-0.178 r=0.05 color=v2
+  ball at=0.117,0.225,0.145 size=0.05,0.07,0.07 color=rift
+  box at=-0.152,0.06,0 size=0.055,0.4,0.395 top=1,0.86 round=0.02 color=v2
+  box at=0.033,0.13,-0.217 size=0.24,0.27,0.05 round=0.02 color=v2
+part arm on torso at=0,0.22,0.28 pair
+  ball at=0,0.016,-0.014 size=0.196,0.178,0.196 color=v3
+  tube 0,0.02,-0.014 0,-0.13,-0.006 r=0.090,0.098 flat color=v3
+  cyl at=0,-0.122,-0.006 r=0.102 height=0.022 color=v2
+part elbow on arm at=0,-0.25,0
+part hand on elbow at=0,-0.202,0
+part leg on hips at=0,0,0.1 pair
+  tube 0,0.02,0 0,-0.27,0 r=0.094,0.108 flat color=v3
+  cyl at=0,-0.262,0 r=0.111 height=0.022 color=v2
+part knee on leg at=0,-0.394,0
+part foot on knee at=0,-0.326,0
+  box at=0.04,-0.083,0 size=0.275,0.028,0.158 color=v0
+  tube 0.09,-0.07,-0.08 0.075,0.028,0 0.09,-0.07,0.08 r=0.016 color=v1
+  tube 0.0,-0.07,-0.078 0.0,0.035,0 0.0,-0.07,0.078 r=0.016 color=v1
+  cyl at=0,0.05,0 r=0.068 height=0.022 color=v1
