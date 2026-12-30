@@ -1,0 +1,30 @@
+format = 1
+model = "4f3807b8cb2c8ae7b8e3d932a893db05"
+size = [
+    11,
+    23,
+    2,
+]
+solid = 101
+description = "an iron wedge"
+source = "written in Clay (assets/clay/kt_wedge.clay)"
+created = "2026-12-30T09:11:27Z"
+materials = [
+    [
+    3483,
+    62,
+],
+    [
+    3477,
+    39,
+],
+]
+
+[fine]
+model = "009cc763a7d4fd03221f90089dbc5024"
+size = [
+    42,
+    91,
+    6,
+]
+detail = 4

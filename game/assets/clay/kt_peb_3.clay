@@ -1,0 +1,8 @@
+model kt_peb_3 "gravel"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color iron #4c535b
+color rockd #6a7278
+color rock #8d959b
+plate 0.277,0.291 0.174,0.414 -0.06,0.466 -0.213,0.378 -0.249,0.206 -0.142,0.087 0.058,0 0.219,0.136 plane=side thick=0.03 at=0,0,0 color=iron
+plate 0.218,0.314 0.13,0.415 -0.072,0.457 -0.203,0.386 -0.234,0.244 -0.142,0.146 0.03,0.075 0.168,0.187 plane=side thick=0.03 at=0,0,0.02 color=rockd
+plate 0.055,0.357 0.008,0.406 -0.097,0.427 -0.166,0.392 -0.182,0.323 -0.134,0.275 -0.044,0.241 0.028,0.295 plane=side thick=0.03 at=0,0,0.04 color=rock

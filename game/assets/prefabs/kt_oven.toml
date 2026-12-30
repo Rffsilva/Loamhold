@@ -1,0 +1,54 @@
+format = 1
+model = "6f3a9c1147196178d69a179dd7e14ee6"
+size = [
+    96,
+    69,
+    3,
+]
+solid = 8206
+description = "a brick oven"
+source = "written in Clay (assets/clay/kt_oven.clay)"
+created = "2026-12-30T09:11:54Z"
+materials = [
+    [
+    3851,
+    3137,
+],
+    [
+    425,
+    1819,
+],
+    [
+    435,
+    1698,
+],
+    [
+    436,
+    1061,
+],
+    [
+    3594,
+    288,
+],
+    [
+    437,
+    149,
+],
+    [
+    439,
+    31,
+],
+    [
+    438,
+    23,
+],
+]
+
+[fine]
+model = "4f509a7d7eb99f110784a68b429b4cfe"
+size = [
+    384,
+    275,
+    10,
+]
+detail = 4

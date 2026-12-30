@@ -1,0 +1,30 @@
+format = 1
+model = "776cf7cb3400369fb3f3dda44d8466db"
+size = [
+    31,
+    16,
+    2,
+]
+solid = 349
+description = "a lump of dough"
+source = "written in Clay (assets/clay/kt_lump.clay)"
+created = "2026-12-30T09:11:52Z"
+materials = [
+    [
+    433,
+    311,
+],
+    [
+    432,
+    38,
+],
+]
+
+[fine]
+model = "db70c0c04c911df84cb0d2f5f2c6524c"
+size = [
+    122,
+    64,
+    5,
+]
+detail = 4

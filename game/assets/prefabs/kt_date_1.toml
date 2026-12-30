@@ -1,0 +1,30 @@
+format = 1
+model = "04744d0ea189a2023e7fc20b9707562b"
+size = [
+    9,
+    14,
+    2,
+]
+solid = 75
+description = "a ripe date"
+source = "written in Clay (assets/clay/kt_date_1.clay)"
+created = "2026-12-30T09:11:00Z"
+materials = [
+    [
+    445,
+    63,
+],
+    [
+    2447,
+    12,
+],
+]
+
+[fine]
+model = "38e4bac5abd45c9a009ae35b16f9db52"
+size = [
+    34,
+    56,
+    5,
+]
+detail = 4

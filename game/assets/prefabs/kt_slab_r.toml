@@ -1,0 +1,30 @@
+format = 1
+model = "23ad84ce92248a3630ba686184810372"
+size = [
+    68,
+    49,
+    2,
+]
+solid = 3152
+description = "half a block"
+source = "written in Clay (assets/clay/kt_slab_r.clay)"
+created = "2026-12-30T09:11:26Z"
+materials = [
+    [
+    3477,
+    2899,
+],
+    [
+    491,
+    253,
+],
+]
+
+[fine]
+model = "0fa2e8764d17e1ea154f0badeec9fc84"
+size = [
+    272,
+    193,
+    5,
+]
+detail = 4

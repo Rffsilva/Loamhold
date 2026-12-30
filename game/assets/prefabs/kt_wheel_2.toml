@@ -1,0 +1,42 @@
+format = 1
+model = "3da9453c7b3234cb9f8f03edde487186"
+size = [
+    59,
+    59,
+    4,
+]
+solid = 3434
+description = "a mill wheel"
+source = "written in Clay (assets/clay/kt_wheel_2.clay)"
+created = "2026-12-30T09:11:46Z"
+materials = [
+    [
+    423,
+    1646,
+],
+    [
+    3477,
+    1359,
+],
+    [
+    3594,
+    307,
+],
+    [
+    3354,
+    101,
+],
+    [
+    422,
+    21,
+],
+]
+
+[fine]
+model = "912bdf10bb479e4b845d0040ae5e6ebf"
+size = [
+    236,
+    236,
+    15,
+]
+detail = 4

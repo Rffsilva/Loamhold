@@ -1,0 +1,46 @@
+format = 1
+model = "a86044fb9606a03ceac326b371c48e69"
+size = [
+    144,
+    71,
+    2,
+]
+solid = 10356
+description = "a mat"
+source = "written in Clay (assets/clay/kt_bed_sand.clay)"
+created = "2026-12-30T09:10:40Z"
+materials = [
+    [
+    3354,
+    8980,
+],
+    [
+    417,
+    812,
+],
+    [
+    3357,
+    288,
+],
+    [
+    428,
+    269,
+],
+    [
+    3596,
+    6,
+],
+    [
+    431,
+    1,
+],
+]
+
+[fine]
+model = "5ec67912799fb93ac3ab1c307218051a"
+size = [
+    576,
+    282,
+    8,
+]
+detail = 4

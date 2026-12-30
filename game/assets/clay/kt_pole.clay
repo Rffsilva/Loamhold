@@ -1,0 +1,6 @@
+model kt_pole "a pole to hang things on"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color bark #6a4526
+color barkl #87592f
+tube -4.4,0.11,0 4.4,0.11,0 r=0.11 color=bark
+tube -4.3,0.16,0.1 4.3,0.16,0.1 r=0.025 color=barkl

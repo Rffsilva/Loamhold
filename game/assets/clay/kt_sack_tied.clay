@@ -1,0 +1,15 @@
+model kt_sack_tied "a tied sack"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color sack #cdb184
+color sackd #a88a5c
+color sackl #e4cfa6
+color bark #6a4526
+plate -0.75,0 0.75,0 0.88,0.5 0.8,1.3 0.6,1.75 -0.6,1.75 -0.8,1.3 -0.88,0.5 plane=side thick=0.03 at=0,0,0 color=sack
+plate 0.35,0 0.75,0 0.88,0.5 0.8,1.3 0.6,1.75 0.42,1.75 0.6,1.2 0.62,0.5 plane=side thick=0.03 at=0,0,0.02 color=sackd
+tube -0.5,0.15,0.02 -0.575,0.8,0.02 -0.45,1.5,0.02 r=0.014 color=sackd
+tube -0.15,0.15,0.02 -0.172,0.8,0.02 -0.135,1.5,0.02 r=0.014 color=sackd
+tube 0.2,0.15,0.02 0.23,0.8,0.02 0.18,1.5,0.02 r=0.014 color=sackd
+plate -0.6,1.7 0.6,1.7 0.2,2 -0.2,2 plane=side thick=0.03 at=0,0,0.04 color=sack
+plate -0.2,2.04 0.2,2.04 0.42,2.42 0.1,2.3 -0.12,2.44 -0.4,2.36 plane=side thick=0.03 at=0,0,0.04 color=sackl
+plate -0.24,1.95 0.24,1.95 0.24,2.1 -0.24,2.1 plane=side thick=0.03 at=0,0,0.12 color=bark
+tube 0.2,2,0.12 0.45,1.75,0.12 r=0.03 color=bark

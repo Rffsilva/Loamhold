@@ -1,0 +1,63 @@
+model kt_anvil "an anvil on its block"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color bark #6a4526
+color barkl #87592f
+color barkd #4a2e18
+color iron #4c535b
+color steel #c4ccd4
+color irond #2e3338
+plate -1.2,0.019 1.2,0.019 1.2,1.419 -1.2,1.419 plane=side thick=0.03 at=0,0,0 color=bark
+tube -1.144,0.067,0.02 -1.161,0.363,0.02 r=0.022 color=barkl
+tube -1.123,0.43,0.02 -1.122,0.86,0.02 r=0.022 color=barkl
+tube -1.139,0.997,0.02 -1.153,1.347,0.02 r=0.022 color=barkl
+tube -0.993,0.041,0.02 -0.99,0.387,0.02 r=0.022 color=barkd
+tube -1.022,0.528,0.02 -1.021,1.138,0.02 r=0.022 color=barkd
+tube -0.996,1.261,0.02 -0.987,1.389,0.02 r=0.022 color=barkd
+tube -0.88,0.141,0.02 -0.899,0.693,0.02 r=0.022 color=barkl
+tube -0.863,0.8,0.02 -0.858,1.09,0.02 r=0.022 color=barkl
+tube -0.864,1.205,0.02 -0.876,1.389,0.02 r=0.022 color=barkl
+tube -0.753,0.189,0.02 -0.744,0.668,0.02 r=0.022 color=barkd
+tube -0.758,0.771,0.02 -0.731,1.093,0.02 r=0.022 color=barkd
+tube -0.745,1.158,0.02 -0.763,1.389,0.02 r=0.022 color=barkd
+tube -0.6,0.114,0.02 -0.638,0.518,0.02 r=0.022 color=barkl
+tube -0.615,0.619,0.02 -0.633,0.96,0.02 r=0.022 color=barkl
+tube -0.627,1.056,0.02 -0.616,1.389,0.02 r=0.022 color=barkl
+tube -0.501,0.04,0.02 -0.474,0.317,0.02 r=0.022 color=barkd
+tube -0.497,0.439,0.02 -0.509,0.796,0.02 r=0.022 color=barkd
+tube -0.482,0.902,0.02 -0.466,1.171,0.02 r=0.022 color=barkd
+tube -0.379,0.166,0.02 -0.373,0.848,0.02 r=0.022 color=barkl
+tube -0.364,1.005,0.02 -0.333,1.389,0.02 r=0.022 color=barkl
+tube -0.242,0.183,0.02 -0.233,0.565,0.02 r=0.022 color=barkd
+tube -0.212,0.639,0.02 -0.24,1.06,0.02 r=0.022 color=barkd
+tube -0.243,1.121,0.02 -0.213,1.389,0.02 r=0.022 color=barkd
+tube -0.081,0.077,0.02 -0.105,0.371,0.02 r=0.022 color=barkl
+tube -0.118,0.452,0.02 -0.12,0.729,0.02 r=0.022 color=barkl
+tube -0.118,0.856,0.02 -0.101,1.174,0.02 r=0.022 color=barkl
+tube -0.115,1.259,0.02 -0.098,1.389,0.02 r=0.022 color=barkl
+tube 0.029,0.101,0.02 0.015,0.796,0.02 r=0.022 color=barkd
+tube 0.027,0.897,0.02 0.015,1.163,0.02 r=0.022 color=barkd
+tube 0.141,0.186,0.02 0.145,0.66,0.02 r=0.022 color=barkl
+tube 0.149,0.744,0.02 0.182,1.088,0.02 r=0.022 color=barkl
+tube 0.177,1.162,0.02 0.164,1.389,0.02 r=0.022 color=barkl
+tube 0.296,0.1,0.02 0.307,0.755,0.02 r=0.022 color=barkd
+tube 0.274,0.89,0.02 0.273,1.362,0.02 r=0.022 color=barkd
+tube 0.413,0.199,0.02 0.429,0.865,0.02 r=0.022 color=barkl
+tube 0.433,1.005,0.02 0.422,1.389,0.02 r=0.022 color=barkl
+tube 0.567,0.157,0.02 0.577,0.527,0.02 r=0.022 color=barkd
+tube 0.568,0.595,0.02 0.56,1.282,0.02 r=0.022 color=barkd
+tube 0.699,0.199,0.02 0.69,0.507,0.02 r=0.022 color=barkl
+tube 0.685,0.573,0.02 0.684,0.898,0.02 r=0.022 color=barkl
+tube 0.669,1.033,0.02 0.65,1.389,0.02 r=0.022 color=barkl
+tube 0.795,0.022,0.02 0.829,0.666,0.02 r=0.022 color=barkd
+tube 0.812,0.805,0.02 0.833,1.389,0.02 r=0.022 color=barkd
+tube 0.956,0.154,0.02 0.956,0.552,0.02 r=0.022 color=barkl
+tube 0.921,0.66,0.02 0.912,1.146,0.02 r=0.022 color=barkl
+tube 0.955,1.266,0.02 0.946,1.389,0.02 r=0.022 color=barkl
+tube 1.071,0.092,0.02 1.041,0.687,0.02 r=0.022 color=barkd
+tube 1.053,0.831,0.02 1.073,1.389,0.02 r=0.022 color=barkd
+plate -1.2,0.019 -1.13,0.019 -1.13,1.419 -1.2,1.419 plane=side thick=0.03 at=0,0,0.02 color=barkd
+plate 1.1,0.019 1.2,0.019 1.2,1.419 1.1,1.419 plane=side thick=0.03 at=0,0,0.02 color=barkd
+plate -1.25,1.019 1.25,1.019 1.25,1.139 -1.25,1.139 plane=side thick=0.03 at=0,0,0.06 color=iron
+plate -1,1.419 1,1.419 0.7,1.719 0.6,2.019 1.4,2.319 1.4,2.639 -1.5,2.639 -2.6,2.519 -1.6,2.219 -0.6,2.019 -0.7,1.719 plane=side thick=0.03 at=0,0,0.08 color=iron
+plate -2.6,2.519 -1.5,2.519 1.4,2.519 1.4,2.639 -1.5,2.639 plane=side thick=0.03 at=0,0,0.1 color=steel
+plate 0.45,1.469 0.95,1.419 0.7,1.719 0.6,2.019 1.35,2.319 0.3,2.119 plane=side thick=0.03 at=0,0,0.1 color=irond

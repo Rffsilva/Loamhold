@@ -1,0 +1,42 @@
+format = 1
+model = "e790f82d7587aea7ae4ce9258e76d219"
+size = [
+    25,
+    26,
+    2,
+]
+solid = 583
+description = "sugar"
+source = "written in Clay (assets/clay/kt_jar_2.clay)"
+created = "2026-12-30T09:12:03Z"
+materials = [
+    [
+    3368,
+    341,
+],
+    [
+    516,
+    179,
+],
+    [
+    423,
+    38,
+],
+    [
+    419,
+    19,
+],
+    [
+    3369,
+    6,
+],
+]
+
+[fine]
+model = "745ad99f9cc7739460fabe67e492f36c"
+size = [
+    100,
+    102,
+    7,
+]
+detail = 4

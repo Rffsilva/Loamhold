@@ -1,0 +1,6 @@
+model kt_bar_3 "an iron bar"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color fire #ff8a2c
+color firel #ffd95e
+plate -1.8,0 1.5,0 2.1,0.22 1.5,0.42 -1.8,0.42 plane=side thick=0.03 at=0,0,0 color=fire
+plate -1.8,0.26 1.45,0.26 1.75,0.34 1.5,0.42 -1.8,0.42 plane=side thick=0.03 at=0,0,0.02 color=firel

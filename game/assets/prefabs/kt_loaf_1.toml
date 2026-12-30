@@ -1,0 +1,30 @@
+format = 1
+model = "d53323aa59595b9ed70b8fb0f9a8819e"
+size = [
+    34,
+    16,
+    2,
+]
+solid = 378
+description = "pale bread"
+source = "written in Clay (assets/clay/kt_loaf_1.clay)"
+created = "2026-12-30T09:11:55Z"
+materials = [
+    [
+    433,
+    331,
+],
+    [
+    432,
+    47,
+],
+]
+
+[fine]
+model = "947716c3962dadca0ef569e6a698cd22"
+size = [
+    134,
+    63,
+    5,
+]
+detail = 4

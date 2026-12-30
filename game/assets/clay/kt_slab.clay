@@ -1,0 +1,24 @@
+model kt_slab "a block of stone"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color rock #8d959b
+color rockl #b0b7bc
+color rockd #6a7278
+plate -4.5,0 4.5,0 4.55,1.5 4.4,3 -4.4,3.05 -4.55,1.4 plane=side thick=0.03 at=0,0,0 color=rock
+plate -4.4,2.75 4.4,2.72 4.4,3 -4.4,3.05 plane=side thick=0.03 at=0,0,0.02 color=rockl
+plate -4.5,0 4.5,0 4.53,0.3 -4.52,0.25 plane=side thick=0.03 at=0,0,0.02 color=rockd
+plate 3.266,2.396 3.588,2.446 3.766,2.616 3.366,2.596 plane=side thick=0.03 at=0,0,0.04 color=rockd
+plate -3.355,2.171 -2.761,2.221 -2.855,2.391 -3.255,2.371 plane=side thick=0.03 at=0,0,0.04 color=rockl
+plate 1.09,1.116 1.632,1.166 1.59,1.336 1.19,1.316 plane=side thick=0.03 at=0,0,0.04 color=rockd
+plate 0.612,1.662 0.975,1.712 1.112,1.882 0.712,1.862 plane=side thick=0.03 at=0,0,0.04 color=rockl
+plate -0.727,1.287 -0.138,1.337 -0.227,1.507 -0.627,1.487 plane=side thick=0.03 at=0,0,0.04 color=rockd
+plate 3.561,2.399 4.078,2.449 4.061,2.619 3.661,2.599 plane=side thick=0.03 at=0,0,0.04 color=rockl
+plate -0.619,1.036 -0.305,1.086 -0.119,1.256 -0.519,1.236 plane=side thick=0.03 at=0,0,0.04 color=rockd
+plate -3.791,1.43 -3.364,1.48 -3.291,1.65 -3.691,1.63 plane=side thick=0.03 at=0,0,0.04 color=rockl
+plate -1.112,2.284 -0.602,2.334 -0.612,2.504 -1.012,2.484 plane=side thick=0.03 at=0,0,0.04 color=rockd
+plate 0.26,0.972 0.569,1.022 0.76,1.192 0.36,1.172 plane=side thick=0.03 at=0,0,0.04 color=rockl
+plate -1.529,0.773 -1.025,0.823 -1.029,0.993 -1.429,0.973 plane=side thick=0.03 at=0,0,0.04 color=rockd
+plate 3.59,1.849 3.963,1.899 4.09,2.069 3.69,2.049 plane=side thick=0.03 at=0,0,0.04 color=rockl
+plate 2.791,2.094 3.385,2.144 3.291,2.314 2.891,2.294 plane=side thick=0.03 at=0,0,0.04 color=rockd
+plate 2.89,2.026 3.506,2.076 3.39,2.246 2.99,2.226 plane=side thick=0.03 at=0,0,0.04 color=rockl
+plate -1.311,2.462 -0.626,2.512 -0.811,2.682 -1.211,2.662 plane=side thick=0.03 at=0,0,0.04 color=rockd
+plate -2.775,2.008 -2.189,2.058 -2.275,2.228 -2.675,2.208 plane=side thick=0.03 at=0,0,0.04 color=rockl

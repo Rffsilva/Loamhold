@@ -1,0 +1,16 @@
+model kt_half_r "half a log"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color bark #6a4526
+color barkl #87592f
+color barkd #4a2e18
+color woodl #e2ba7e
+color wood #c99a5c
+plate 0,0.123 0.61,0 1.243,1.847 0.654,2.224 plane=side thick=0.03 at=0,0,0 color=bark
+tube 0.445,0.151,0.02 0.98,1.87,0.02 r=0.022 color=barkl
+tube 0.532,0.126,0.02 1.066,1.846,0.02 r=0.022 color=barkd
+tube 0.618,0.102,0.02 1.153,1.821,0.02 r=0.022 color=barkl
+plate 0,0.123 0.352,0.043 0.944,2.037 0.645,2.227 plane=side thick=0.03 at=0,0,0.04 color=woodl
+tube 0.1,0.219,0.06 0.661,2.066,0.06 r=0.012 color=wood
+tube 0.172,0.198,0.06 0.728,2.047,0.06 r=0.012 color=wood
+tube 0.245,0.178,0.06 0.796,2.027,0.06 r=0.012 color=wood
+tube 0.317,0.157,0.06 0.863,2.008,0.06 r=0.012 color=wood

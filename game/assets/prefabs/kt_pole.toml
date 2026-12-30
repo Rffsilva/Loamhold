@@ -1,0 +1,30 @@
+format = 1
+model = "31ee7c21d3c7ffdabc3cff176aaf9ca3"
+size = [
+    145,
+    4,
+    4,
+]
+solid = 1568
+description = "a pole to hang things on"
+source = "written in Clay (assets/clay/kt_pole.clay)"
+created = "2026-12-30T09:12:11Z"
+materials = [
+    [
+    3354,
+    1430,
+],
+    [
+    3357,
+    138,
+],
+]
+
+[fine]
+model = "ec9f73b4c75197427e754d0d47cdaf8d"
+size = [
+    578,
+    14,
+    15,
+]
+detail = 4

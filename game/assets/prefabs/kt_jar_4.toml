@@ -1,0 +1,42 @@
+format = 1
+model = "eef43750226184b9b54c18198486b4d9"
+size = [
+    25,
+    26,
+    2,
+]
+solid = 583
+description = "apples"
+source = "written in Clay (assets/clay/kt_jar_4.clay)"
+created = "2026-12-30T09:12:06Z"
+materials = [
+    [
+    415,
+    341,
+],
+    [
+    516,
+    179,
+],
+    [
+    423,
+    38,
+],
+    [
+    419,
+    19,
+],
+    [
+    3369,
+    6,
+],
+]
+
+[fine]
+model = "596e9919a11a7c550191e4ff93d951da"
+size = [
+    100,
+    102,
+    7,
+]
+detail = 4

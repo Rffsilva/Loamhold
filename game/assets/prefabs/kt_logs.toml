@@ -1,0 +1,46 @@
+format = 1
+model = "04b78a7ea29dc401076c193c40413b77"
+size = [
+    114,
+    21,
+    3,
+]
+solid = 2328
+description = "a long log"
+source = "written in Clay (assets/clay/kt_logs.clay)"
+created = "2026-12-30T09:11:21Z"
+materials = [
+    [
+    3354,
+    1612,
+],
+    [
+    417,
+    301,
+],
+    [
+    3357,
+    253,
+],
+    [
+    419,
+    147,
+],
+    [
+    3849,
+    14,
+],
+    [
+    418,
+    1,
+],
+]
+
+[fine]
+model = "f40e847b3b46a47ca805ceb9dc8efadc"
+size = [
+    455,
+    83,
+    12,
+]
+detail = 4

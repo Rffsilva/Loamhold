@@ -1,0 +1,38 @@
+format = 1
+model = "fe3410c69d8012ebe9bbe173b86773bb"
+size = [
+    18,
+    39,
+    3,
+]
+solid = 176
+description = "an axe"
+source = "written in Clay (assets/clay/kt_axe_1.clay)"
+created = "2026-12-30T09:10:28Z"
+materials = [
+    [
+    423,
+    145,
+],
+    [
+    424,
+    18,
+],
+    [
+    3596,
+    8,
+],
+    [
+    419,
+    5,
+],
+]
+
+[fine]
+model = "1b419ff6efec2af978f3e32f3d7036bd"
+size = [
+    71,
+    155,
+    11,
+]
+detail = 4

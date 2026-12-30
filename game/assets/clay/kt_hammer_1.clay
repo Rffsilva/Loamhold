@@ -1,0 +1,13 @@
+model kt_hammer_1 "a hammer"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color woodd #a87a42
+color woodl #e2ba7e
+color iron #4c535b
+color steel #c4ccd4
+color ironl #6e7680
+tube 0,0.07,0.02 -1.41,0.583,0.02 r=0.07 color=woodd
+tube -0.057,0.059,0.08 -1.326,0.521,0.08 r=0.02 color=woodl
+plate -1.365,0.12 -1.098,0.853 -1.479,1.034 -1.76,0.264 plane=side thick=0.03 at=0,0,0.06 color=iron
+plate -1.364,0.035 -1.317,0.166 -1.768,0.33 -1.815,0.199 plane=side thick=0.03 at=0,0,0.08 color=steel
+plate -1.117,0.86 -1.115,1.274 -1.209,1.308 -1.468,1.009 plane=side thick=0.03 at=0,0,0.06 color=ironl
+plate -1.647,0.223 -1.38,0.956 -1.493,0.997 -1.76,0.264 plane=side thick=0.03 at=0,0,0.08 color=ironl

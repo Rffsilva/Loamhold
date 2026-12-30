@@ -1,0 +1,34 @@
+format = 1
+model = "932a94a6db83c4d0e2ba4639f9a086b5"
+size = [
+    33,
+    47,
+    2,
+]
+solid = 17
+description = "ripe wheat falling"
+source = "written in Clay (assets/clay/kt_wheat_f1.clay)"
+created = "2026-12-30T09:11:09Z"
+materials = [
+    [
+    483,
+    7,
+],
+    [
+    446,
+    5,
+],
+    [
+    484,
+    5,
+],
+]
+
+[fine]
+model = "1969b6aed827603b2f8fa349902f56ff"
+size = [
+    131,
+    186,
+    7,
+]
+detail = 4

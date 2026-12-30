@@ -1,0 +1,8 @@
+model kt_coal_1 "coal"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color black #14161a
+color coal #1c1e24
+color coall #3a3e48
+plate 0.268,0.27 0.159,0.422 -0.062,0.415 -0.209,0.366 -0.27,0.182 -0.193,0.034 0.066,0 0.262,0.112 plane=side thick=0.03 at=0,0,0 color=black
+plate 0.211,0.292 0.116,0.416 -0.073,0.41 -0.2,0.37 -0.253,0.22 -0.186,0.098 0.037,0.07 0.205,0.162 plane=side thick=0.03 at=0,0,0.02 color=coal
+plate 0.051,0.332 0.001,0.393 -0.098,0.39 -0.164,0.37 -0.192,0.297 -0.157,0.238 -0.04,0.224 0.048,0.269 plane=side thick=0.03 at=0,0,0.04 color=coall

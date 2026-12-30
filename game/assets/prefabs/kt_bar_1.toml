@@ -1,0 +1,30 @@
+format = 1
+model = "c1b940edfb8a8b0295d251da53f1eacb"
+size = [
+    62,
+    7,
+    1,
+]
+solid = 394
+description = "an iron bar"
+source = "written in Clay (assets/clay/kt_bar_1.clay)"
+created = "2026-12-30T09:10:53Z"
+materials = [
+    [
+    422,
+    232,
+],
+    [
+    3596,
+    162,
+],
+]
+
+[fine]
+model = "665b23a91161d44e4b5a1cb59e451f59"
+size = [
+    248,
+    27,
+    3,
+]
+detail = 4

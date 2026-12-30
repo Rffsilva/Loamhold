@@ -1,0 +1,24 @@
+format = 1
+model = "8fffdc79709eedbfd304c6cc1138a56b"
+size = [
+    5,
+    21,
+    5,
+]
+solid = 261
+description = "the grip of a saw"
+source = "written in Clay (assets/clay/kt_grip.clay)"
+created = "2026-12-30T09:10:32Z"
+materials = [[
+    423,
+    261,
+]]
+
+[fine]
+model = "a7de2deaab73e6269acb882bd4a13ca3"
+size = [
+    20,
+    81,
+    17,
+]
+detail = 4

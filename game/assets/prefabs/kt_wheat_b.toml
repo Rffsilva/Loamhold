@@ -1,0 +1,38 @@
+format = 1
+model = "db15b4b1eb6d87cda5f5db9daf06a1f1"
+size = [
+    20,
+    51,
+    2,
+]
+solid = 44
+description = "ripe wheat"
+source = "written in Clay (assets/clay/kt_wheat_b.clay)"
+created = "2026-12-30T09:11:07Z"
+materials = [
+    [
+    483,
+    15,
+],
+    [
+    446,
+    12,
+],
+    [
+    488,
+    12,
+],
+    [
+    484,
+    5,
+],
+]
+
+[fine]
+model = "71024d4f118a9aeeb90a7fd61a47351d"
+size = [
+    77,
+    201,
+    7,
+]
+detail = 4

@@ -1,0 +1,30 @@
+format = 1
+model = "12acbd211c7045bca1c1bb9bcbc95fdc"
+size = [
+    22,
+    15,
+    2,
+]
+solid = 216
+description = "dough that rises"
+source = "written in Clay (assets/clay/kt_bulge.clay)"
+created = "2026-12-30T09:10:43Z"
+materials = [
+    [
+    433,
+    180,
+],
+    [
+    432,
+    36,
+],
+]
+
+[fine]
+model = "b813c31930f4267fb99ee9cdcf6d4736"
+size = [
+    86,
+    58,
+    5,
+]
+detail = 4

@@ -1,0 +1,30 @@
+format = 1
+model = "75bd0755f00e8be508991984f1cd10ca"
+size = [
+    12,
+    12,
+    2,
+]
+solid = 88
+description = "a handle"
+source = "written in Clay (assets/clay/kt_knob.clay)"
+created = "2026-12-30T09:11:47Z"
+materials = [
+    [
+    423,
+    66,
+],
+    [
+    3354,
+    22,
+],
+]
+
+[fine]
+model = "4c5bc1cb6fdb6b4b9814990c24f260f9"
+size = [
+    48,
+    47,
+    5,
+]
+detail = 4

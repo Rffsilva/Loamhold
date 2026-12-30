@@ -1,0 +1,13 @@
+model kt_tea_3 "an old tea leaf"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color greend #4c7f2a
+color green #6fa83e
+plate 0,0.161 0.085,0.511 0.032,0.832 -0.193,1.102 -0.41,1.289 -0.456,1.006 -0.456,0.655 -0.291,0.374 plane=side thick=0.03 at=0,0,0 color=greend
+plate 0,0.161 0.085,0.511 0.032,0.832 -0.193,1.102 -0.41,1.289 plane=side thick=0.03 at=0,0,0.02 color=greend
+tube 0.051,0.02,0.04 -0.359,1.148,0.04 r=0.02 color=green
+tube -0.103,0.443,0.04 0.009,0.633,0.04 r=0.01 color=green
+tube -0.103,0.443,0.04 -0.31,0.516,0.04 r=0.01 color=greend
+tube -0.178,0.65,0.04 -0.066,0.839,0.04 r=0.01 color=green
+tube -0.178,0.65,0.04 -0.385,0.723,0.04 r=0.01 color=greend
+tube -0.253,0.856,0.04 -0.141,1.046,0.04 r=0.01 color=green
+tube -0.253,0.856,0.04 -0.461,0.93,0.04 r=0.01 color=greend

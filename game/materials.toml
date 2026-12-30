@@ -41541,3 +41541,523 @@ variation = 0.06
 [material.surface]
 relief = 1.0
 round = 1.0
+
+[[material]]
+id = 414
+name = "kt_green_a_0"
+description = "a colour of the model kt_green_a"
+color = "#418714"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 415
+name = "kt_green_a_1"
+description = "a colour of the model kt_green_a"
+color = "#69b428"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 416
+name = "kt_green_a_2"
+description = "a colour of the model kt_green_a"
+color = "#96dc41"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 417
+name = "kt_block_0"
+description = "a colour of the model kt_block"
+color = "#4b280a"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 418
+name = "kt_block_1"
+description = "a colour of the model kt_block"
+color = "#c38737"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 419
+name = "kt_block_2"
+description = "a colour of the model kt_block"
+color = "#f5be73"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 422
+name = "kt_axe_1_0"
+description = "a colour of the model kt_axe_1"
+color = "#46505a"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 423
+name = "kt_axe_1_1"
+description = "a colour of the model kt_axe_1"
+color = "#b4782d"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 424
+name = "kt_axe_1_2"
+description = "a colour of the model kt_axe_1"
+color = "#faffff"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 425
+name = "kt_coal_1_0"
+description = "a colour of the model kt_coal_1"
+color = "#0a0f14"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 426
+name = "kt_coal_1_1"
+description = "a colour of the model kt_coal_1"
+color = "#323746"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 428
+name = "kt_cart_0"
+description = "a colour of the model kt_cart"
+color = "#b48c50"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 429
+name = "kt_bed_sand_0"
+description = "a colour of the model kt_bed_sand"
+color = "#dcb47d"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 431
+name = "kt_bed_sand_1"
+description = "a colour of the model kt_bed_sand"
+color = "#f5d7a0"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 432
+name = "kt_dough_0"
+description = "a colour of the model kt_dough"
+color = "#e6c887"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 433
+name = "kt_dough_1"
+description = "a colour of the model kt_dough"
+color = "#ffebb9"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 435
+name = "kt_forge_0"
+description = "a colour of the model kt_forge"
+color = "#8c3719"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 436
+name = "kt_forge_1"
+description = "a colour of the model kt_forge"
+color = "#dc6941"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 437
+name = "kt_forge_2"
+description = "a colour of the model kt_forge"
+color = "#fa3200"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 438
+name = "kt_forge_3"
+description = "a colour of the model kt_forge"
+color = "#ff870a"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 439
+name = "kt_fire_1_0"
+description = "a colour of the model kt_fire_1"
+color = "#ffe641"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 442
+name = "kt_bellows_1_0"
+description = "a colour of the model kt_bellows_1"
+color = "#a00a1e"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 443
+name = "kt_bellows_1_1"
+description = "a colour of the model kt_bellows_1"
+color = "#eb142d"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 444
+name = "kt_cherry_1_0"
+description = "a colour of the model kt_cherry_1"
+color = "#ff505f"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 445
+name = "kt_date_1_0"
+description = "a colour of the model kt_date_1"
+color = "#5f2805"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 446
+name = "kt_date_2_0"
+description = "a colour of the model kt_date_2"
+color = "#d2910f"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 483
+name = "kt_date_2_1"
+description = "a colour of the model kt_date_2"
+color = "#ffc328"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 484
+name = "kt_date_2_2"
+description = "a colour of the model kt_date_2"
+color = "#ffe669"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 485
+name = "kt_fish_0"
+description = "a colour of the model kt_fish"
+color = "#649bb9"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 486
+name = "kt_fish_1"
+description = "a colour of the model kt_fish"
+color = "#9bcde6"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 488
+name = "kt_wheat_a_0"
+description = "a colour of the model kt_wheat_a"
+color = "#ebbe4b"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 491
+name = "kt_slab_0"
+description = "a colour of the model kt_slab"
+color = "#b4bec3"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 492
+name = "kt_pan_0"
+description = "a colour of the model kt_pan"
+color = "#28648c"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 493
+name = "kt_pan_1"
+description = "a colour of the model kt_pan"
+color = "#418cb9"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 516
+name = "kt_pan_2"
+description = "a colour of the model kt_pan"
+color = "#87cdf0"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 576
+name = "kt_loaf_2_0"
+description = "a colour of the model kt_loaf_2"
+color = "#b95a00"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 615
+name = "kt_loaf_2_1"
+description = "a colour of the model kt_loaf_2"
+color = "#f08714"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 633
+name = "kt_loaf_2_2"
+description = "a colour of the model kt_loaf_2"
+color = "#ffb946"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 664
+name = "kt_tea_1_0"
+description = "a colour of the model kt_tea_1"
+color = "#cdfa69"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 682
+name = "kt_tea_1_1"
+description = "a colour of the model kt_tea_1"
+color = "#ebff9b"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0

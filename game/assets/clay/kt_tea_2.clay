@@ -1,0 +1,14 @@
+model kt_tea_2 "a young tea leaf"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color leaf #c8e87a
+color greenl #98cc58
+color leafl #e2f8a4
+plate 0,0.116 0.358,0.156 0.642,0.316 0.818,0.62 0.919,0.888 0.638,0.834 0.308,0.714 0.101,0.462 plane=side thick=0.03 at=0,0,0 color=leaf
+plate 0,0.116 0.358,0.156 0.642,0.316 0.818,0.62 0.919,0.888 plane=side thick=0.03 at=0,0,0.02 color=greenl
+tube -0.115,0.02,0.04 0.804,0.791,0.04 r=0.02 color=leafl
+tube 0.23,0.309,0.04 0.446,0.269,0.04 r=0.01 color=leafl
+tube 0.23,0.309,0.04 0.228,0.529,0.04 r=0.01 color=greenl
+tube 0.398,0.451,0.04 0.615,0.41,0.04 r=0.01 color=leafl
+tube 0.398,0.451,0.04 0.396,0.671,0.04 r=0.01 color=greenl
+tube 0.567,0.592,0.04 0.783,0.552,0.04 r=0.01 color=leafl
+tube 0.567,0.592,0.04 0.565,0.812,0.04 r=0.01 color=greenl

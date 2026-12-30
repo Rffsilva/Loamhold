@@ -1,0 +1,30 @@
+format = 1
+model = "e2b011d1c93d627660063c507cabbd7e"
+size = [
+    162,
+    12,
+    2,
+]
+solid = 1666
+description = "ploughed earth"
+source = "written in Clay (assets/clay/kt_ground.clay)"
+created = "2026-12-30T09:10:24Z"
+materials = [
+    [
+    2165,
+    1472,
+],
+    [
+    2279,
+    194,
+],
+]
+
+[fine]
+model = "eea29efe57a43c95b98d447499465683"
+size = [
+    646,
+    45,
+    5,
+]
+detail = 4

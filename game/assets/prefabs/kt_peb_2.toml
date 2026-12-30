@@ -1,0 +1,30 @@
+format = 1
+model = "061c6367822b9ac4150dba9813d53608"
+size = [
+    10,
+    7,
+    2,
+]
+solid = 38
+description = "gravel"
+source = "written in Clay (assets/clay/kt_peb_2.clay)"
+created = "2026-12-30T09:11:32Z"
+materials = [
+    [
+    2279,
+    32,
+],
+    [
+    2165,
+    6,
+],
+]
+
+[fine]
+model = "97dd865ecb4b754cc0edb1d45e30b1ce"
+size = [
+    37,
+    26,
+    5,
+]
+detail = 4

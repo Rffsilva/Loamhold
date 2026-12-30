@@ -1,0 +1,38 @@
+format = 1
+model = "a549d0609c75e8e92bc062dc1cfe744b"
+size = [
+    74,
+    74,
+    2,
+]
+solid = 4230
+description = "jam in a pot from above"
+source = "written in Clay (assets/clay/kt_potface.clay)"
+created = "2026-12-30T09:12:00Z"
+materials = [
+    [
+    422,
+    3618,
+],
+    [
+    2337,
+    458,
+],
+    [
+    444,
+    86,
+],
+    [
+    443,
+    68,
+],
+]
+
+[fine]
+model = "323d23597e61dcdb52ae9c242eb8e2fa"
+size = [
+    294,
+    294,
+    6,
+]
+detail = 4

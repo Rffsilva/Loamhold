@@ -1,0 +1,9 @@
+model kt_tree "a far tree"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color bark #6a4526
+color greend #4c7f2a
+color green #6fa83e
+plate -0.12,0 0.12,0 0.12,0.7 -0.12,0.7 plane=side thick=0.03 at=0,0,0 color=bark
+plate -0.9,0.6 0.9,0.6 0,1.7 plane=side thick=0.03 at=0,0,0.02 color=greend
+plate -0.72,1.1 0.72,1.1 0,2.1 plane=side thick=0.03 at=0,0,0.04 color=green
+plate -0.5,1.6 0.5,1.6 0,2.5 plane=side thick=0.03 at=0,0,0.06 color=green
