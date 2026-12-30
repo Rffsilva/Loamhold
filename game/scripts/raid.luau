@@ -254,7 +254,7 @@ local function cross(w, e, l, side, now)
     local a, b = l.ends[side], l.ends[-side]
     w.climb = { a = a, b = b, top = l.top, at = now, yaw = math.deg(math.atan2(b.z - a.z, b.x - a.x)) }
     w.stay = now + UP + OVER + DOWN + 0.1
-    w.via, w.spot, w.store = nil, nil, nil
+    w.via, w.spot, w.store, w.barred = nil, nil, nil, nil
     clip(w, if w.how.laden and (w.bag or w.captive) then "carry" else "walk")
 end
 local function climb(w, now)
@@ -713,7 +713,11 @@ local function think(w, now)
         w.store, w.spot = store, town.edge_of(store, e.pos, w.id % 30)
     end
     local goal = if prey then prey.pos else w.spot
-    local how = walk.go(w, e, goal, if prey then w.how.reach * 0.7 elseif shoots then 7 else 0.8, w.how.speed * pace, 1300)
+    local barred = now < (w.barred or -99) + 14 -- a gate fell shut before it: it stays there and hacks at it, or takes a ladder
+    if barred then
+        walk.halt(w)
+    end
+    local how = if barred then "stuck" else walk.go(w, e, goal, if prey then w.how.reach * 0.7 elseif shoots then 7 else 0.8, w.how.speed * pace, 1300)
     clip(w, if how == "walking" then (if steals then "run" else "walk") else nil)
     if how == "stuck" and not breaks and now >= (w.busy or 0) then -- shut out: over a ladder, or it waits for the brutes and hacks away meanwhile
         if w.folk and w.victim then
@@ -916,7 +920,7 @@ game.on("tick", function()
         local u = w.captive
         local e = u and u.held == id and game.entity(u.id) and game.entity(id)
         if e then
-            game.move(u.id, { x = e.pos.x, y = e.pos.y + 1.25, z = e.pos.z }, e.yaw + 90)
+            game.move(u.id, { x = e.pos.x, y = e.pos.y + 0.85, z = e.pos.z }, e.yaw + 90)
         end
     end
     if tick % 5 == 0 then
@@ -1062,7 +1066,7 @@ end
 function R.one(t, kind, pos)
     local m = town.middle_of(t.builds[1])
     local gr = { gate = { pos = pos, state = "open", next = 0, scale = 1, yaw = 0 }, side = 0, out = { kind }, took = {}, folk = 0, next = 0 }
-    local g = { t = t, m = m, gates = { gr }, ladders = {}, plan = { age = t.age, gates = 1, steps = 1, n = 1 }, has = town.forts(t), far = 60, got = 0, left = 1, n = 1, fell = 0, might = town.might(t), step = 1, floor = floor_of(t), step_at = game.time(), till = game.time() + LONG }
+    local g = { t = t, m = m, gates = { gr }, ladders = {}, plan = { age = t.age, gates = 1, steps = 1, n = 1 }, has = town.forts(t), far = 60, got = 0, left = 1, n = 1, fell = 0, might = town.might(t), step = 1, floor = floor_of(t), step_at = game.time(), till = game.time() + LONG, lies = game.time() + 60 }
     table.insert(groups, g)
     come_out(g, gr)
 end

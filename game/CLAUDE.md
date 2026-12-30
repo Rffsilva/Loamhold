@@ -188,9 +188,15 @@ things follow these rules.
 - A town comes back in steps (`t.steps`, T.build_on): a big one takes longer than one tick may. Put new restoring work in a step.
 - Walls, gates and towers have `tiers` in `B` instead of a cost: `b.level` is 1 wood, 2 half stone, 3 stone, `T.tier(t)` what the age builds,
   `T.up_all` raises them all. `T.BROUGHT` goods (iron, starstone, horses) only come from players.
-- Raids: `T.might` is how strong each raider is by age; `T.raiders` says how many come (nights, people, buildings, goods, friends near). With someone near,
-  raid.luau plays it: a tame gate of void.luau stands outside the town, thieves steal with `T.steal` and go home through it; who falls rises for them (`T.fallen`, `void.fall`). Otherwise `T.raid_unseen` works it out, also in
-  `T.while_away`. Keep the floors (`SAFE`, 3 villagers, no building falls): a town must be able to come back.
+- Raids are sieges (siege.luau: only data and sums). `S.AGES` says for each age of the town which steps come, what they bring and how many gates at
+  most. Every gate lets out one squad of `SQUAD` in every step, so **the number of raiders alone sets the size of a raid** (Ricardo): change `T.raiders`,
+  not the squads. **What they bring follows what the town can build** (Ricardo): no ladders in the first age, nothing that breaks walls before the third.
+  A new tool is a kind in void.luau, a letter in `KIND`, a `TIPS` line, a case in `think` of raid.luau, and a line in `FALLS`, `WORTH` and the voices.
+- With someone near, raid.luau plays the raid: tame gates of void.luau stand around the town (`g.gates`), thieves steal with `T.steal` or carry off a villager
+  (`T.seize`, `T.free`, `T.gone`; `u.held` is who holds them) and go home through a gate, which gives all of it back when broken. Who falls rises for them from the second age on
+  (`T.fallen`, `void.fall`). Otherwise `T.raid_unseen` works it out, also in `T.while_away`.
+  Keep the floors (`SAFE`, 3 villagers, `LEAVE`, no building falls unseen): **no town is ever gone because nobody played** (Ricardo).
+- Nobody climbs by walking: `cross` moves a raider over a ladder by hand. Only who is really shut out (`how == "stuck"`, not `w.busy`) looks for one.
 - The alarm (end of raid.luau) runs while `t.raid.group` is there: the bar at the top (`t_raidh`, `t_raid`, `t_raidn`; it stands where a foe's
   name does, so show that only through `combat.show_foe`), horn, bell, fight music (`raid.alarm(p)`) and the red light over the hall.
   Meanwhile every soldier defends the whole town (`T.defends`, `intruder`, `patrol` in town.luau), however far from where they stood, except those who
@@ -251,7 +257,8 @@ things follow these rules.
 - The threat (5 to 100, one for each `game.biome`) rises every dawn (`H.day`) unless enough fell there, and falls for a cleared camp. It says how big camps get
   (`most_size`: 1-2 a camp, 3-4 an outpost, 5 a stronghold) and how many there are around a place (`allowed`). `H.here(pos)` is what the screen shows.
 - A stronghold raids on some nights, settled at dawn (`c.raids`). Never the void and the dead in one night: raid.luau asks `horde.raiding(t)`, `H.nightfall` looks at `t.raid`.
-- The void only wants towns from the Town age on (`T.envied`): too big and the void comes, too small and the dead take the land.
+- The void only wants towns worth it (`T.envied`: 1000 goods, or the Town age) and small ones not every night (`T.tempts`): too big and the void comes,
+  too small and the dead take the land.
 - How a land's dead look: `H.LOOK[biome]` (rigs) and `H.STYLE[biome]` (home, mark, wall, high, hall), made by `sources/horde/build.py`.
 - To try it: developer menu, World: "Lit walls round the town", "Camp of the dead" (again: it grows), "Threat of this land +20", "The dead come tonight".
 - At most 16 lights show at once: only the lamps nearest to players light the ground, after dark.
