@@ -1,7 +1,7 @@
 glass map "The map: the land a player has seen, or a house map everyone draws on."
 look loam
 menu
-preview mp_title="Your map" mp_size="0.42 km² seen" mp_name="" mp_list=[{"t":"Good iron","d":"212 m NE"},{"t":"Quiet bay","d":"96 m S"}]
+preview mp_title="Your map" mp_size="0.42 km² seen" mp_name="" mp_list=[{"t":"Good iron","d":"7.3 km NE"},{"t":"Quiet bay","d":"96 m S"}]
 preview mp_land1=[{"x":-60,"y":-40,"w":360,"h":240,"c":"#8DAA56"},{"x":160,"y":20,"w":80,"h":300,"c":"#567F49"},{"x":-60,"y":120,"w":360,"h":80,"c":"#5C93AD"}]
 preview mp_marks=[{"x":-150,"y":-60,"i":"castle-turret","c":"#F2C75C","t":"Plains town"},{"x":60,"y":-90,"i":"map-pin","c":"#FFD9A0","t":"Good iron"},{"x":150,"y":60,"i":"ghost","c":"#D9A6FF","t":"Your after-image"},{"x":0,"y":0,"i":"arrow-up","c":"#FFFFFF","t":""}]
 

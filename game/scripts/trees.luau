@@ -9,6 +9,7 @@
 -- items.luau). Screens, saves and lands follow from that. Ids are saved: never change
 -- or reuse one. A choice does something where a script asks M.rank(p, id).
 
+local lands = require("lands")
 local kit = require("kit/core")
 local saves = require("saves")
 local feats = require("feats")
@@ -81,7 +82,7 @@ M.LIST = {
     {
         id = "explorer", name = "Explorer", color = "#8FD07A", icon = "compass",
         about = "See new land, find ruins, lairs and lost cities.",
-        deeds = { { "seen", "Pieces of land seen", { 10, 40, 120, 300 } }, { "ruins", "Ruins looted", { 1, 2, 4 } }, { "lairs", "Lairs found", { 1, 3, 6 } }, { "lost", "Dead cities found", { 1, 3, 5 } }, { "won", "Kinds of animals won", { 1, 3, 6 } }, { "felt", "Finds by detector", { 5, 25, 100, 300 } }, { "caches", "Buried treasures dug up", { 1, 5, 20, 50 } }, { "surveys", "Surveys of new land", { 3, 15, 50, 150 } } },
+        deeds = { { "seen", "Pieces of land seen", { 5, 20, 60, 150 } }, { "ruins", "Ruins looted", { 1, 2, 4 } }, { "lairs", "Lairs found", { 1, 3, 6 } }, { "lost", "Dead cities found", { 1, 3, 5 } }, { "won", "Kinds of animals won", { 1, 3, 6 } }, { "felt", "Finds by detector", { 5, 25, 100, 300 } }, { "caches", "Buried treasures dug up", { 1, 5, 20, 50 } }, { "surveys", "Surveys of new land", { 3, 15, 50, 150 } } },
         pairs = {
             { { "feet", "Light feet", "Walk and run 4% faster", 5 }, { "belly", "Strong stomach", "Get hungry 10% slower", 5 } },
             { { "soft", "Cat's landing", "Falls hurt 25% less", 3 }, { "lungs", "Deep breath", "Stay under water half as long again", 3 } },
@@ -551,7 +552,7 @@ function M.did(p, tree, deed, n, worth, pos, land)
 end
 
 function M.worked(tree, pos, n)
-    local land = M.BY_LAND[game.biome(pos.x, pos.z) or ""]
+    local land = M.BY_LAND[lands.of(pos.x, pos.z) or ""]
     if land then
         for q in mine do
             work_on(q, land, tree, n)
@@ -590,8 +591,8 @@ end
 
 ---------------------------------------------------------------- new land
 
--- The land around the start as 64 m squares, 32 each way, six to a character.
-local EDGE, SQUARE = 32, 64
+-- The land around the start as squares of 400 m, 40 each way, six to a character.
+local EDGE, SQUARE = 40, 400
 M.SEEN = math.ceil(EDGE * EDGE / 6)
 
 function M.see(p, pos, start)
@@ -609,7 +610,7 @@ function M.see(p, pos, start)
     local have = m.seen[i] or 0
     if bit32.band(have, bit) == 0 then
         m.seen[i] = bit32.bor(have, bit)
-        M.did(p, "explorer", "seen", 1, 6)
+        M.did(p, "explorer", "seen", 1, 25)
     end
 end
 
@@ -792,7 +793,7 @@ function M.draw(p)
     for i, f in M.FEATS[at.id] do
         local done, n = t.deeds["f_" .. f.id] ~= nil, progress(t, f)
         local function say(k)
-            return if f.km then string.format("%.2f km²", k * 64 / 1e6) else tostring(k)
+            return if f.km then string.format("%.2f km²", k * 256 / 1e6) else tostring(k)
         end
         table.insert(list, {
             i = i, part = if done then -1 else n / f.n, name = name_of(f), about = (if f.boss then "Be there when " .. string.gsub(host.boss(f.boss), "^The", "the") .. " is beaten" else f.about) .. (if done then " (done)" elseif f.n > 1 and n > 0 then " (" .. say(n) .. " so far)" else ""), on = done,
@@ -833,6 +834,10 @@ function M.draw(p)
         else
             card.tasks = "Beat the other six first."
             card.state = if card.won then "Beaten" else "Asleep"
+        end
+        local way = not card.won and host.way(p, l.boss)
+        if way then
+            card.state ..= ", " .. way
         end
         for i, s in l.suits do
             local open = M.suit_open(p, s)

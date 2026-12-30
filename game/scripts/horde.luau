@@ -10,6 +10,7 @@
 -- encloses): they stand in the dark around it, and take what was left outside. Nights that nobody
 -- sees are worked out (town.dead_unseen), and never cost a town more than it can get over.
 
+local lands = require("lands")
 local sound = require("sound")
 local kit = require("kit/core")
 local health = require("kit/health")
@@ -130,7 +131,7 @@ end
 ---------------------------------------------------------------- the threat level of a land
 
 local function land_of(o)
-    return game.biome(o.x, o.z) or "plains"
+    return lands.of(o.x, o.z) or "plains"
 end
 
 function H.threat(land)
@@ -379,7 +380,7 @@ end
 ---------------------------------------------------------------- bodies
 
 local function rig_of(kind, x, z)
-    local look = H.LOOK[game.biome(x, z) or "other"] or H.LOOK.other
+    local look = H.LOOK[lands.of(x, z) or "other"] or H.LOOK.other
     return look[kind] or H.LOOK.other[kind]
 end
 

@@ -2,10 +2,11 @@
 -- maps on a stand ("house maps") where everyone puts together what they found.
 -- world: none
 --
--- The land is known as squares of 8 m, one character each: which kind of land and
+-- The land is known as squares of 16 m, one character each: which kind of land and
 -- how high, looked at once, when someone first comes near. 16 x 16 squares are one
 -- text in the save. A house map holds the same, and belongs to whoever put it up.
 
+local lands = require("lands")
 local sound = require("sound")
 local kit = require("kit/core")
 local bag = require("bag")
@@ -13,13 +14,13 @@ local saves = require("saves")
 local worlds = require("worlds")
 local M = {}
 
-local CELL, SIDE = 8, 16 -- metres a square, squares along one text
-M.TEXTS = 240 -- at most, for one map: almost 4 square kilometres
+local CELL, SIDE = 16, 16 -- metres a square, squares along one text
+M.TEXTS = 800 -- at most, for one map: 52 square kilometres, a strip 400 km long
 M.MARKS = 12 -- of one player, as many as the screen has room for
 M.HOUSES = 3 -- house maps one player can have standing
 M.HOUSE_MARKS = 40 -- on one house map
 local TEXTS, MARKS, HOUSES, HOUSE_MARKS = M.TEXTS, M.MARKS, M.HOUSES, M.HOUSE_MARKS
-local NEAR, FAR = 44, 100 -- how far one sees: on low ground, and from high up
+local NEAR, FAR = 64, 240 -- how far one sees: on low ground, and from high up
 
 local host = {}
 -- open(p): puts the screen up; hint(p, text, seconds); below(pos): under the ground?;
@@ -33,7 +34,9 @@ end
 ---------------------------------------------------------------- squares
 
 local LANDS = { "plains", "forest", "mountains", "desert", "tundra", "volcano" }
-local STEPS = { 3, 9, 18, 30 } -- metres above the water: each land has five shades
+local STEPS = { -- metres above the sea: each land has five shades, by how high that kind of land lies
+    { 10, 14, 17, 21 }, { 12, 20, 28, 38 }, { 35, 60, 85, 115 }, { 14, 19, 24, 30 }, { 10, 18, 26, 36 }, { 20, 40, 60, 85 },
+}
 local SHADES = {
     { "#7F9B4B", "#8DAA56", "#9CB764", "#ABC374", "#BBCF88" },
     { "#3F6638", "#4A7340", "#567F49", "#638B54", "#729761" },
@@ -66,19 +69,19 @@ end
 local looked = {} -- square -> what it is, for everyone in this world
 
 local function look(x, z)
-    local key = (x + 32768) * 65536 + z + 32768
+    local key = (x + 524288) * 1048576 + z + 524288
     local code = looked[key]
     if not code then
         local wx, wz = (x + 0.5) * CELL, (z + 0.5) * CELL
         local y = game.ground(wx, wz) or 0
-        if y < 0 then
-            code = if y < -4 then 27 else 26
+        if lands.wet(wx, wz, y) then
+            code = if y < -8 then 27 else 26
         else
-            local k = 1
-            while STEPS[k] and y >= STEPS[k] do
+            local n, k = NUMBER[lands.of(wx, wz) or ""] or 1, 1
+            while STEPS[n][k] and y >= STEPS[n][k] do
                 k += 1
             end
-            code = first_of(NUMBER[game.biome(wx, wz) or ""] or 1) + k
+            code = first_of(n) + k
         end
         looked[key] = code
     end
@@ -112,7 +115,7 @@ local function put(s, x, z, code)
     if t[i] then
         return false
     end
-    t[i] = code
+    t[i], t.small = code, nil
     s.cells += 1
     s.dirty[t] = true
     return true
@@ -139,7 +142,7 @@ local function read(s, text)
 end
 
 local function area(cells)
-    return string.format("%.2f km²", cells * CELL * CELL / 1e6)
+    return string.format(if cells < 39000 then "%.2f km²" else "%.0f km²", cells * CELL * CELL / 1e6)
 end
 
 ---------------------------------------------------------------- marks
@@ -332,13 +335,41 @@ end
 ---------------------------------------------------------------- the screen
 
 local WIDE, TALL = 1008, 720 -- of the map on the screen
-local ZOOMS = { { 16, 1 }, { 8, 1 }, { 8, 2 } } -- units a square is wide, squares in one
+local ZOOMS = { { 16, 1 }, { 8, 1 }, { 8, 2 }, { 8, 4 }, { 8, 8 }, { 8, 16 } } -- units a square is wide, squares in one
 local LISTS, EACH = 8, 200 -- the screen shows at most 200 things of a list
 local view = {} -- player -> { x, z, zoom, h (a house map), name (typed) }
 
 local function shown_sheet(p)
     local v = view[p]
     return if v.h then v.h.sheet else own[p]
+end
+
+-- A piece with `by` x `by` squares as one: what most of them are, among those known.
+local function small(t, by)
+    t.small = t.small or {}
+    local out = t.small[by]
+    if not out then
+        out = {}
+        local n = SIDE // by
+        for k = 0, n - 1 do
+            for i = 0, n - 1 do
+                local many, most = {}, 0
+                for dz = 0, by - 1 do
+                    for dx = 0, by - 1 do
+                        local c = t[(k * by + dz) * SIDE + i * by + dx + 1]
+                        if c then
+                            many[c] = (many[c] or 0) + 1
+                            if many[c] > most then
+                                most, out[k * n + i + 1] = many[c], c
+                            end
+                        end
+                    end
+                end
+            end
+        end
+        t.small[by] = out
+    end
+    return out
 end
 
 -- The squares in view as few boxes of one colour, with five heights, two or none (`rough` 1 to 3).
@@ -348,14 +379,12 @@ local function boxes(s, v, rough)
     local nx, nz = WIDE // px, TALL // px
     local x0 = math.floor(v.x / CELL / by) - nx // 2
     local z0 = math.floor(v.z / CELL / by) - nz // 2
-    local grid = {}
+    local grid, n = {}, SIDE // by
     for k = 0, nz - 1 do
         for i = 0, nx - 1 do
-            local x, z = (x0 + i) * by, (z0 + k) * by
-            local code = at(s, x, z)
-            if not code and by > 1 then
-                code = at(s, x + 1, z) or at(s, x, z + 1) or at(s, x + 1, z + 1)
-            end
+            local x, z = x0 + i, z0 + k
+            local t = s.by[(x // n) .. "," .. (z // n)]
+            local code = t and small(t, by)[(z % n) * n + x % n + 1]
             if code and rough > 1 then
                 if code == 26 or code == 27 then
                     code = 26
@@ -471,6 +500,10 @@ local function draw_marks(p)
 end
 
 local WAYS = { "N", "NE", "E", "SE", "S", "SW", "W", "NW" }
+local function far_text(d)
+    return if d < 1000 then math.floor(d) .. " m" else string.format("%.1f km", d / 1000)
+end
+
 local function draw_side(p)
     local v, e = view[p], game.entity(p)
     local h = v.h
@@ -479,7 +512,7 @@ local function draw_side(p)
         local dx, dz = m.x - e.pos.x, m.z - e.pos.z
         local way = WAYS[math.floor(math.deg(math.atan2(dx, -dz)) / 45 + 0.5) % 8 + 1]
         if i <= MARKS then
-            local far = math.floor(math.sqrt(dx * dx + dz * dz)) .. " m " .. way
+            local far = far_text(math.sqrt(dx * dx + dz * dz)) .. " " .. way
             table.insert(list, { t = m.t, d = if m.who then far .. "  " .. string.sub(m.who, 1, 8) else far })
         end
     end
@@ -634,7 +667,7 @@ game.every(0.5, function()
             local wide = host.sight(p)
             if (s.x ~= x or s.z ~= z or s.up ~= up or s.wide ~= wide) and not host.below(e.pos) then
                 s.x, s.z, s.up, s.wide = x, z, up, wide
-                todo[p] = { x = x, z = z, far = math.clamp(NEAR + (e.pos.y - 6) * 1.1, NEAR, FAR) * wide, i = 1 }
+                todo[p] = { x = x, z = z, far = math.clamp(NEAR + (e.pos.y - 20) * 2, NEAR, FAR) * wide, i = 1 }
             end
         end
         local v = view[p]
@@ -680,7 +713,7 @@ game.on("tick", function()
             t.i += 1
             local x, z = t.x + r[1], t.z + r[2]
             if not at(s, x, z) then
-                if not looked[(x + 32768) * 65536 + z + 32768] then
+                if not looked[(x + 524288) * 1048576 + z + 524288] then
                     looks -= 1
                 end
                 put(s, x, z, look(x, z))
@@ -760,11 +793,11 @@ function M.nearest_new(p, pos)
     for _, h in houses().by do
         table.insert(sheets, h.sheet)
     end
-    local best, bx, bz = 1200, nil, nil
+    local best, bx, bz = 2000, nil, nil
     for k = 0, 15 do
         local a = k / 8 * math.pi
         local ax, az = math.cos(a), math.sin(a)
-        for d = 40, best - 10, 16 do
+        for d = 60, best - 10, 32 do
             local x, z = pos.x + ax * d, pos.z + az * d
             local known = false
             for _, s in sheets do
@@ -829,7 +862,7 @@ function M.leave(p)
     own[p], view[p], todo[p], strips[p] = nil, nil, nil, nil
 end
 
--- How many squares of 8 m p's own map has.
+-- How many squares of 16 m p's own map has.
 function M.squares(p)
     return own[p] and own[p].ready and own[p].cells or 0
 end
