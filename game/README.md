@@ -514,6 +514,20 @@ Flat land to the horizon: wheat, high grass, few trees. Rome lived here, and its
 - **Olives** grow on trees that bear again and again; saplings can be planted at home. Four press into oil: for the oil lamp, which shines
   twice as far as a lantern, or poured on your food, so that you don't get hungry for 4 minutes.
 
+## The forest, and what kneels in it
+
+Ferns under tall trees, stone rings, round houses under thatch. The clans lived here, and nature was their god.
+
+- **The clans hide.** They kneel in a ring among the trees and strike once you stand in the middle. Listen: when the birds fall silent and
+  leaves stir without wind, stop and look. One who still kneels takes three times the harm from your blow. Leave, and they hide again.
+- **Druids** pray in a circle. Come near and they call roots out of the ground: when the earth stirs under you, step aside.
+- **Rootholm** is a hill fort: round houses, halls hung in giant trees, and in the middle a man of willow in a ring of stones.
+- **The Barrow** lies below. The great door is a dead tree, white as bone, in a silent grove, and druids guard it. Three small ways in
+  are hidden here too. Four tasks, four fire bowls, one last chest, new every week as in the catacombs.
+- **Amber** is mined from old stumps. A lamp of it is a still light that never burns down, and makes a town as fair as six blocks of marble.
+- **Rope** is cut from the tents and nets of the clans. It makes the grappling hook, for the trees they hide in.
+- **Vervain** grows wild, with violet flowers, and from its seeds on tilled soil. Two of it and berries brew a healing draught.
+
 ## The dead, and lit walls
 
 Every kind of land has its own force of the dead, with a threat level: calm, uneasy, dangerous or deadly.

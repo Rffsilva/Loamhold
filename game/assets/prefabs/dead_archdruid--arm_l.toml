@@ -1,0 +1,30 @@
+format = 1
+model = "a5832ae6ccd77d255eff000cd8b18264"
+size = [
+    4,
+    7,
+    4,
+]
+solid = 34
+description = "part of the figure dead_archdruid"
+source = "sources/lands"
+created = "2026-12-30T16:09:32Z"
+materials = [
+    [
+    1297,
+    18,
+],
+    [
+    1523,
+    16,
+],
+]
+
+[fine]
+model = "d64f92b681acd69cc0b84cf840e696c8"
+size = [
+    16,
+    28,
+    16,
+]
+detail = 4

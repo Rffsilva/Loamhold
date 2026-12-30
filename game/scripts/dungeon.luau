@@ -87,6 +87,29 @@ M.LANDS = {
             chest = "The last chest",
         },
     },
+    forest = {
+        name = "The Barrow", door = "The silent grove", people = "celt", foe = "clansman", soil = "dirt", top = "grass", bumps = 6,
+        wall = "barrow_earth", floor = "menhir_dark", deep_wall = "menhir_dark", deep_floor = "barrow_earth", shaft = "menhir",
+        niche = "k_niche", arch = "k_arch", lamp = "k_lamp", ring = "k_ring", pillar = "k_pillar", tomb = "k_tomb", idol = "k_idol", clutter = { "k_urns", "k_debris", "k_urns" },
+        brazier = "k_brazier", stair = "k_spiral", tablet = "k_tablet", ferry = "k_horned", coin = "k_torc",
+        ways = {
+            { site = "k_grove", name = "The silent grove", hole = { 15, 12 }, wide = 5, node = { 2, 1 }, big = true, guard = { "druids", 9, 17, 7 } },
+            { site = "k_spring_dry", name = "A spring without water", hole = { 3, 3 }, wide = 0, node = { 0, 3 } },
+            { site = "k_log_open", name = "A hollow oak, swept", hole = { 9, 3 }, wide = 3, node = { 4, 3 } },
+            { site = "k_stone_open", name = "A stone that was moved", hole = { 3, 6 }, wide = 3, node = { 1, 4 } },
+        },
+        champion = "The Archdruid and his circle", champions = { "archdruid", "druid", "druid", "clansman", "clansman", "hunter", "clansman", "wicker" }, circle = "druids",
+        words = {
+            enter = "Four cold fire bowls stand round the last chest. Each task down here lights one.",
+            guard = "The Archdruid is silent for good.",
+            names = { "Ogham stones: a stroke for each winter. Wake the oldest first.", "Ogham stones: a stroke for each winter. Wake the youngest first." },
+            name = "An ogham stone. Right click: say what it says", stone = "Ogham stone", wrong = "Out of turn. The roots above you creak.",
+            flame = "The need-fire. Right click: take it along, and be quick", bowl = "A cold fire bowl. It waits for the need-fire", fire = "Need-fire", cold = "Cold fire bowl",
+            coin = "A torc of gold. Right click: take it", token = "Torc", ferry = "The Horned One holds out his hand. He wants three torcs", keeper = "The Horned One",
+            tokens = "torcs for the Horned One", paid = "The Horned One nods.",
+            chest = "The last chest",
+        },
+    },
 }
 
 -- What lives at a way in, by its `life`: { wake(p) once it stands, sleep(p) before it goes } (volcano.luau adds its own).
@@ -186,7 +209,7 @@ local function look(L, id, x, z, breathe)
         local p = site_of(way, x, 0, z)
         local x0, z0, x1, z1 = places.bounds(p, 3)
         for _, c in { { x0, z0 }, { x1, z0 }, { x0, z1 }, { x1, z1 }, { p.x, p.z } } do
-            if of(c[1], c[2]) ~= id or not host.free(c[1], c[2]) then
+            if (way.big and of(c[1], c[2]) ~= id) or not host.free(c[1], c[2]) then
                 return nil
             end
         end

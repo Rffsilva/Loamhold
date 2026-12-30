@@ -1,0 +1,29 @@
+format = 1
+model = "918986f99952b198c3c0f5a2440adb95"
+size = [
+    240,
+    248,
+    240,
+]
+solid = 1536323
+description = "a site of the forest, made in sources/lands/celt.py"
+source = "sources/lands"
+created = "2026-12-30T16:06:16Z"
+materials = [
+    [
+    6,
+    121310,
+],
+    [
+    261,
+    543817,
+],
+    [
+    262,
+    774829,
+],
+    [
+    2473,
+    96367,
+],
+]

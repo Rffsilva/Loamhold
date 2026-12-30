@@ -2,6 +2,19 @@
 -- name = { size along x, along z, tall, deep (metres of it below the ground), { model, middle x, bottom y, middle z }, ... }
 -- world: none
 return {
+    k_camp = { 22, 22, tall = 8, deep = 3, { "k_camp-1", 8, 0, 8 }, { "k_camp-2", 8, 0, 19 }, { "k_camp-3", 19, 0, 8 }, { "k_camp-4", 19, 0, 19 } },
+    k_dolmen = { 9, 8, tall = 7, deep = 3, { "k_dolmen-1", 4.5, 0, 4 } },
+    k_grove = { 34, 34, tall = 29, deep = 3, { "k_grove-1", 8, 0, 8 }, { "k_grove-2", 8, 16.5, 8 }, { "k_grove-3", 8, 0, 24 }, { "k_grove-4", 8, 16, 24 }, { "k_grove-5", 8, 0, 33 }, { "k_grove-6", 24, 0, 8 }, { "k_grove-7", 24, 16, 8 }, { "k_grove-8", 24, 0, 24 }, { "k_grove-9", 24, 16, 24 }, { "k_grove-10", 24, 0, 33 }, { "k_grove-11", 33, 0, 8 }, { "k_grove-12", 33, 0, 24 } },
+    k_hamlet = { 24, 20, tall = 10, deep = 3, { "k_hamlet-1", 8, 0, 8 }, { "k_hamlet-2", 8, 0, 18 }, { "k_hamlet-3", 20, 0, 8 }, { "k_hamlet-4", 20, 0, 18 } },
+    k_henge = { 17, 17, tall = 7, deep = 3, { "k_henge-1", 8, 0, 8 }, { "k_henge-2", 8, 0, 16.5 }, { "k_henge-3", 16.5, 0, 8 }, { "k_henge-4", 16.5, 0, 16.5 } },
+    k_idol_site = { 5, 5, tall = 8, deep = 3, { "k_idol_site-1", 2.5, 0, 2.5 } },
+    k_log = { 16, 9, tall = 9, deep = 3, { "k_log-1", 8, 0, 4.5 } },
+    k_log_open = { 16, 9, tall = 9, deep = 3, { "k_log_open-1", 8, 0, 4.5 } },
+    k_oak = { 15, 15, tall = 16, deep = 3, { "k_oak-1", 7.5, 0, 7.5 } },
+    k_spring = { 7, 7, tall = 9, deep = 3, { "k_spring-1", 3.5, 0, 3.5 } },
+    k_spring_dry = { 7, 7, tall = 9, deep = 3, { "k_spring_dry-1", 3.5, 0, 3.5 } },
+    k_stone = { 9, 10, tall = 7, deep = 3, { "k_stone-1", 4.5, 0, 5 } },
+    k_stone_open = { 9, 10, tall = 7, deep = 3, { "k_stone_open-1", 4.5, 0, 5 } },
     r_aqueduct1 = { 45, 4, tall = 18, deep = 3, { "r_aqueduct1-1", 8, 0, 2 }, { "r_aqueduct1-2", 24, 0, 2 }, { "r_aqueduct1-3", 38.5, 0, 2 } },
     r_aqueduct2 = { 45, 4, tall = 18, deep = 3, { "r_aqueduct2-1", 8, 0, 2 }, { "r_aqueduct2-2", 24, 0, 2 }, { "r_aqueduct2-3", 38.5, 0, 2 } },
     r_aqueduct3 = { 45, 4, tall = 18, deep = 3, { "r_aqueduct3-1", 8, 0, 2 }, { "r_aqueduct3-2", 24, 0, 2 }, { "r_aqueduct3-3", 38.5, 0, 2 } },

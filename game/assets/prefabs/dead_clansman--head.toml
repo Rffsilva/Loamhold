@@ -1,0 +1,30 @@
+format = 1
+model = "dd343953e5a634d28e199c340fddf890"
+size = [
+    9,
+    10,
+    6,
+]
+solid = 213
+description = "part of the figure dead_clansman"
+source = "sources/lands"
+created = "2026-12-30T16:09:30Z"
+materials = [
+    [
+    1053,
+    91,
+],
+    [
+    1063,
+    122,
+],
+]
+
+[fine]
+model = "3b779b09b33befc7f03214b8eaedfc57"
+size = [
+    36,
+    40,
+    24,
+]
+detail = 4

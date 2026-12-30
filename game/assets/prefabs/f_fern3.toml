@@ -1,0 +1,25 @@
+format = 1
+model = "602c4dc5225cfb0bc41d35462862b0ad"
+size = [
+    64,
+    16,
+    64,
+]
+solid = 6736
+description = "Loamhold's own ferns, 4 x 4 m"
+source = "sources/lands"
+created = "2026-12-30T16:13:36Z"
+materials = [
+    [
+    2327,
+    4096,
+],
+    [
+    2335,
+    2081,
+],
+    [
+    2465,
+    559,
+],
+]

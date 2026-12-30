@@ -155,15 +155,20 @@ Ricardo (2026-12-30): running, dodging and jumping tire you. `scripts/stamina.lu
 
 ## Lands with a people, and the deep: the rules
 
-The plains are Rome (the first land done like this). Each land gets the same six things, as data:
+The plains are Rome (the first land done like this). The forest is the Celts'. Each land gets the same six things, as data:
 
-- **Ground cover**: `scripts/fields.luau` (wheat, high grass). Its plants are of `liquid` materials, in columns of at most 6 voxels:
+- **Ground cover**: `scripts/fields.luau` (wheat, high grass; ferns, which grow under trees). Its plants are of `liquid` materials, in columns of at most 6 voxels:
   one walks through, and `land.name` says "air" there. A field is never saved.
 - **Places**: `places.LANDS[land]`, the models in `scripts/sites.luau`. A piece of 92 m has the same place in every session, worked out
   from where it is; its chest holds something for each player once ("hoards" in saves.luau).
 - **People**: `warbands.KINDS` (one of them) and `warbands.PEOPLES` (how they fight together). Romans march in fours or eights and close their shields.
+  The clans (`scripts/clans.luau`) fight by ambush: they ask for awareness. They kneel in a ring round a place (`u.low`),
+  and rise once somebody is in the middle of it. They must always give a sign first (a leaf, a sound), and a blow at one who kneels
+  counts three times. Druids pray until one is near, then call roots where one stands: they show 1.15 s before they hold.
 - **The deep**: `dungeon.LANDS[land]`: ways in, look, dead, words. Every square of 2 km has one great door for each land in it.
   A small way in must look a little wrong, as if somebody made it: never just a hole.
+  `tablet`, `ferry`, `coin` and the words beside them are a land's own name stones, ferryman and coins.
+  On hills (`bumps`) a place is cut into the slope; heights are asked of `nodes.ground`, which does not count trees.
 - **Materials**, three for each land: one to mine, one to take from buildings, one to farm. They give utility, never better gear.
   Trees that bear are in `items.PLANTS` and `items.SEEDS`, crops on tilled soil in `items.CROPS`.
 - **The city**: `scripts/city.luau`, and the look of the dead in it by `look`.
@@ -180,7 +185,8 @@ of warning, then whoever is inside dies and what they carried lies on the land a
 The great door moves every second week, once nobody is near. Nothing in the deep can be built in or saved.
 
 The models are made by `sources/lands/*.py` (art/models are never changed by hand). Material ids 1281 to 1629 are kept for lands.
-To see it: developer menu, Go: "Great door", "The last chest", "Light the braziers", "The deep: a week on", "The Bull Gate" (within 1 km of its square). Goods: Items, "Goods of the plains".
+To see it: developer menu, Go: "Great door", "The last chest", "Light the braziers", "The deep: a week on", "The Bull Gate" (within 1 km of its square). Goods: Items, "Goods of the plains", "Goods of the forest". Creatures: "The legion", "The clans", "The druids".
+To a land: Go, the lair of its boss, then "Great door".
 
 ## The explorer: the rules
 
