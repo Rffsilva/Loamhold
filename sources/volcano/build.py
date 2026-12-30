@@ -2,7 +2,7 @@
 """Makes the pictures of the volcano land: its boss, the Monkey King, the fire demon, the guardian lions, suits,
 trophy, blocks and goods. Run it from the repository's top folder: python3 sources/volcano/build.py [names]
 It goes through the engine's own tools (tools/cubiq tool ...), and may be run again after a change here."""
-import json, os, subprocess, sys
+import json, os, re, subprocess, sys
 
 GAME = "game"
 only = set(sys.argv[1:])
@@ -337,6 +337,40 @@ CLAY = {
     "su_cloud": ("a small golden cloud to stand on", FLAT % 0 + "\ncolor a #fff2cc glow=0.25\ncolor b #f3cf86\nball at=0,0.16,0 size=1.3,0.36,1.0 color=a\nball at=0.35,0.2,0.25 size=0.6,0.4,0.55 pair color=a\nball at=-0.4,0.2,0.2 size=0.6,0.36,0.5 pair color=b\nball at=-0.85,0.16,0 size=0.6,0.24,0.35 color=b", 2),
 }
 
+# Bodies move with the clips of one built alike: { its rig, names of joints that differ, clips (all when none) }
+CLIPS = {
+    "boss_bull": ("boss_dune", {}, None),
+    "zombie_ember": ("zombie_smith", {}, None),
+    "suit_cloudstride": ("suit_harebell", {}, None),
+    "suit_emberpaw": ("suit_harebell", {}, None),
+    "wukong": ("hero_smith", {"belly": "spine", "torso": "chest"}, ["idle", "walk", "run", "sprint", "jump", "fall", "hurt", "cast", "call", "spin", "slam", "slash", "staff", "cheer", "use"]),
+}
+
+
+def clips(name):
+    like, other, some = CLIPS[name]
+    path = f"{GAME}/assets/rigs/{name}.toml"
+    mine = open(path).read()
+    mine = re.split(r"^\[+clips", mine, flags=re.M)[0]
+    parts = set(re.findall(r'^name = "(.*)"', mine, re.M))
+    theirs = open(f"{GAME}/assets/rigs/{like}.toml").read()
+    out = []
+    for block in re.split(r"^(?=\[)", theirs, flags=re.M):
+        head = re.match(r"\[+clips\.([\w-]+)(?:\.tracks\.(\w+))?", block)
+        if not head:
+            continue
+        clip, part = head.group(1), head.group(2)
+        if some and clip not in some:
+            continue
+        if part:
+            to = other.get(part, part)
+            if to not in parts:
+                continue
+            block = block.replace(".tracks." + part, ".tracks." + to, 1)
+        out.append(block)
+    open(path, "w").write(mine + "".join(out))
+
+
 if __name__ == "__main__":
     for m in MATERIALS:
         if want(m["name"]):
@@ -347,3 +381,5 @@ if __name__ == "__main__":
     for name, (about, text, colours) in CLAY.items():
         if want(name):
             print(name, tool("model_write", dict(name=name, source=f'model {name} "{about}"\n{text}', overwrite=True, colours=colours))[:int(os.environ.get("SAY", 0))])
+            if name in CLIPS:
+                clips(name)
