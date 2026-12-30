@@ -23,4 +23,28 @@ page main
     toggle me_tips "Show tips while playing" value=me_tips
     row gap=14 w=full
       button me_reset "Reset" icon=arrow-counter-clockwise .quiet w=280 min_h=60
+      button "Credits" icon=heart .quiet w=280 min_h=60 go=credits
       button t_back "Done" icon=check .primary key="Esc" grow=1 min_h=60
+
+page credits
+  veil fill=deep/55
+  panel at=center w=1240 gap=16
+    heading "Credits"
+    text "Many sounds are built from real recordings, cut and mixed for this game. Thank you to the people who made them."
+    row gap=44 w=full across=start
+      col gap=10 grow=1 across=fill
+        text "brendan89: arrow shots"
+        small "freesound.org/s/321552 and 321555, CC BY 3.0"
+        text "jtn191: chopped wood"
+        small "freesound.org/s/514264 and 514268, CC BY 4.0"
+        text "Zangrutz: small explosion"
+        small "freesound.org/s/155235, CC BY 3.0"
+      col gap=10 grow=1 across=fill
+        text "DanGasior and dobroide: pigs"
+        small "freesound.org/s/262947 and 33448, CC BY 3.0"
+        text "YleArkisto: bear"
+        small "freesound.org/s/249441, CC BY 4.0"
+        text "Sparrer: cat"
+        small "freesound.org/s/58967, CC BY 3.0"
+    small "Licences: creativecommons.org/licenses/by/3.0 and /by/4.0. More recordings are in the public domain; CREDITS.md in the game's folder names them all."
+    button "Back" icon=arrow-left .primary key="Esc" go=back first w=full min_h=60

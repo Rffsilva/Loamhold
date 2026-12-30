@@ -6,7 +6,7 @@ options with one recommended, never an open question.
 
 This folder is the whole game; the repository around it is described in `../CLAUDE.md`. Its name is
 Loamhold everywhere: files, commits, releases. Everything in it is our own:
-models in Clay, movement in Kata, sounds in Hum. No borrowed look-alikes.
+models in Clay, movement in Kata, sounds in Hum (many mix real recordings, credited in `CREDITS.md`). No borrowed look-alikes.
 
 ## Check the setup first
 
@@ -96,6 +96,9 @@ and runs `../tools/cubiq play .`.
 
 ## Sound and aim: two rules
 
+- Fights, footsteps and animals are built from real recordings (`take` lines in the `.hum` files); to change one, install the
+  library (`tools/cubiq sound-install`) and use `sound_write`. A CC BY recording goes in `CREDITS.md` and on the credits page
+  in `assets/ui/title_settings.glass`.
 - Never call `game.sound` or `game.sound_to`: use `scripts/sound.luau` (`at`, `to`,
   `music`), which applies each player's master, music, effects and nature levels.
   What the engine plays by itself (`step`, `jump`, `land`, `hurt`, `impact`) is a silent

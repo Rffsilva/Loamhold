@@ -1,0 +1,5 @@
+// boom_2: made from real recordings, see CREDITS.md
+meant explosion
+gain 0.1
+take t0 = p03-bomb-small-155235: fade 0.002 0.080
+at 0 t0 x

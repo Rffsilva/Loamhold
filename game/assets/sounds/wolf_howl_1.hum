@@ -1,0 +1,5 @@
+// wolf_howl_1: made from real recordings, see CREDITS.md
+meant creature wolf howls len=1.5-4
+gain -4.3
+take t0 = wolf-howl-220105-1: fade 0.02 0.3
+at 0 t0 x

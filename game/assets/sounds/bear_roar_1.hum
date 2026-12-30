@@ -1,0 +1,5 @@
+// bear_roar_1: made from real recordings, see CREDITS.md
+meant bear roar len=0.6-2.2 noise=0.15-1
+gain -5.0
+take t0 = bear-growl-249441-2@0+2.2: fade 0.002 0.080; semi -1
+at 0 t0 x

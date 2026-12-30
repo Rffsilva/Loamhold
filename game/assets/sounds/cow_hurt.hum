@@ -1,24 +1,5 @@
+// cow_hurt: made from real recordings, see CREDITS.md
 meant creature cow bellows in pain len=0.4-1.2
-gain 7.3
-voice v1
-  osc saw
-  noise 0.45 color=pink
-  filter bp cut=681 res=0.2
-  filter hp cut=260
-  eq low=-6 mid=2 high=3
-  filter lp cut=1410
-  pitch slide=-7 vib=5/0.25
-  amp 0.03 0.533 0.6 0.190
-  drive 0.2
-  tremolo 21 0.25
-  level 0.0
-voice v2
-  osc saw
-  noise 0.45 color=pink
-  filter bp cut=950 res=0.4
-  pitch slide=-7 vib=5/0.25
-  amp 0.03 0.457 0.45 0.152
-  tremolo 21 0.25
-  level 0.0
-at 0.000 v1 G2 0.762
-at 0.000 v2 G2 0.762
+gain -2.7
+take t0 = cow-moo-401636-1@0.35+0.9: fade 0.002 0.080; semi 2
+at 0 t0 x

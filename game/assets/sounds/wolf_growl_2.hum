@@ -1,0 +1,5 @@
+// wolf_growl_2: made from real recordings, see CREDITS.md
+meant wolf growls len=0.4-1.6
+gain 5.7
+take t0 = dog-growl-319392-1: fade 0.002 0.080; semi -1
+at 0 t0 x

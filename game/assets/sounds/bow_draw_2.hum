@@ -1,0 +1,5 @@
+// bow_draw_2: made from real recordings, see CREDITS.md
+meant wood creaks under a pull len=0.2-0.9 noise=0.25-1
+gain -6.2
+take t0 = quiver-leather-squeeze-03@0+0.7: fade 0.002 0.080; filter hp cut=150
+at 0 t0 x

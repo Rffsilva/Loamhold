@@ -1,18 +1,5 @@
+// foot_2: made from real recordings, see CREDITS.md
 meant footstep
-gain 5.6
-voice v469
-  noise 1 color=pink lp=2418 hp=260
-  amp 0.004 0.095 0 0.048
-  level 0.0
-voice v470
-  noise 1 color=pink lp=1364 hp=450
-  amp 0.004 0.045 0 0.02
-  level 2.0
-at 0.000 v469 x 0.095 1
-at 0.028 v470 x 0.04 0.72
-at 0.062 v470 x 0.04 0.74
-at 0.080 v470 x 0.04 0.56
-at 0.086 v470 x 0.04 0.98
-at 0.097 v470 x 0.04 0.54
-at 0.101 v470 x 0.04 0.78
-at 0.129 v470 x 0.04 0.54
+gain 0.3
+take t0 = footstep-5@0+0.26: fade 0.002 0.078; filter hp cut=220
+at 0 t0 x

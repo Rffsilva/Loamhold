@@ -1,27 +1,9 @@
+// touch_1: made from real recordings, see CREDITS.md
 meant land
-gain 7.4
-voice v511
-  noise 1 color=pink lp=1692 hp=230
-  amp 0.004 0.152 0 0.076
-  level 2.0
-voice v512
-  osc sine fixed=68
-  osc brown lp=700 level=0.7
-  pitch from=8 time=0.05
-  amp 0.007 0.09 0 0.08
-  drive 0.25
-  level -13.0
-voice v513
-  noise 1 color=pink lp=1364 hp=450
-  amp 0.004 0.045 0 0.02
-  level -2.0
-at 0.000 v511 x 0.152 1
-at 0.000 v512 x 0.090
-at 0.044 v513 x 0.04 0.42
-at 0.067 v513 x 0.04 0.83
-at 0.113 v513 x 0.04 0.97
-at 0.133 v513 x 0.04 0.56
-at 0.146 v513 x 0.04 0.41
-at 0.156 v513 x 0.04 0.63
-at 0.171 v513 x 0.04 0.47
-at 0.191 v513 x 0.04 0.89
+gain -0.0
+take t0 = footstep-3@0+0.26: fade 0.002 0.078; filter hp cut=220; semi -3
+take t1 = footstep-5@0+0.26: fade 0.002 0.078; filter hp cut=220; level -3
+take t2 = body-falling-to-ground-435504-1@0+0.28: fade 0.002 0.080; level -4
+at 0 t0 x
+at 0.05 t1 x
+at 0 t2 x

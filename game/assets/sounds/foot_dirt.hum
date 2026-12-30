@@ -1,25 +1,7 @@
+// foot_dirt: made from real recordings, see CREDITS.md
 meant footstep on dirt len=0.05-0.4
-gain 12.0
-voice v1
-  osc pink
-  filter hp cut=300
-  filter lp cut=1513 res=0.15 env=-0.8 a=0.004 d=0.168
-  amp 0.006 0.180 0 0.045
-  level 0.0
-voice v2
-  noise 1 color=pink lp=1995 hp=500
-  amp 0.004 0.021 0 0.02
-  level -7.0
-voice v3
-  osc pink
-  filter hp cut=300
-  filter lp cut=1967 res=0.15 env=-0.8 a=0.004 d=0.115
-  amp 0.006 0.122 0 0.031
-  level -6.0
-at 0.000 v1 x 0.180
-at 0.052 v2 x 0.04 0.71
-at 0.057 v2 x 0.04 0.98
-at 0.078 v2 x 0.04 0.60
-at 0.079 v2 x 0.04 0.72
-at 0.113 v2 x 0.04 0.35
-at 0.070 v3 x 0.122
+gain -3.4
+take t0 = footstep-1@0+0.26: fade 0.002 0.078; filter hp cut=240
+take t1 = footsteps-gravel-01-398778-b@0.424+0.22: fade 0.002 0.066; level -11; filter hp cut=240
+at 0 t0 x
+at 0 t1 x

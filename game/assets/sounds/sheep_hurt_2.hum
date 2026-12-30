@@ -1,0 +1,5 @@
+// sheep_hurt_2: made from real recordings, see CREDITS.md
+meant creature sheep bleats sharply len=0.25-0.9
+gain -4.5
+take t0 = goat-bleat-188182-1: fade 0.002 0.080; semi -2
+at 0 t0 x

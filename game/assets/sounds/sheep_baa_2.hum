@@ -1,0 +1,5 @@
+// sheep_baa_2: made from real recordings, see CREDITS.md
+meant creature sheep bleats len=0.5-1.8
+gain -5.6
+take t0 = sheep-bleat-414342-2@0+1.8: fade 0.01 0.15
+at 0 t0 x
