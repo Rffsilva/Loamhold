@@ -16,7 +16,7 @@ R.MOST = 1600 -- cells of a town
 local cells = {} -- key -> { x, z, y, t (the town), top (what was there before) }
 
 local function key(x, z)
-    return (x + 4096) * 8192 + z + 4096
+    return (x + 524288) * 1048576 + z + 524288
 end
 
 function R.at(x, z)

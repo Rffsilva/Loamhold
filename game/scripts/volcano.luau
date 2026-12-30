@@ -9,6 +9,7 @@
 -- come: always in the same places, so nothing about it is saved. It burns
 -- whoever stands on it. Emberpaw and the palm-leaf fan keep one cool.
 
+local lands = require("lands")
 local sound = require("sound")
 local kit = require("kit/core")
 local health = require("kit/health")
@@ -43,7 +44,7 @@ end
 
 -- One cell of open ground: its height, or nothing if it is not ours to change.
 local function open(x, z)
-    if game.biome(x + 0.5, z + 0.5) ~= "volcano" or not host.free(x, z) then
+    if lands.of(x + 0.5, z + 0.5) ~= "volcano" or not host.free(x, z) then
         return nil
     end
     local y = game.ground(x + 0.5, z + 0.5)
@@ -140,7 +141,7 @@ game.every(0.4, function()
                         local key = (ci + di) .. "," .. (ck + dk)
                         if not laid[key] then
                             laid[key] = true
-                            if hash(ci + di, ck + dk, 1) < 0.55 and game.biome((ci + di + 0.5) * CELL, (ck + dk + 0.5) * CELL) == "volcano" then
+                            if hash(ci + di, ck + dk, 1) < 0.55 and lands.of((ci + di + 0.5) * CELL, (ck + dk + 0.5) * CELL) == "volcano" then
                                 pool(ci + di, ck + dk)
                                 done += 1
                                 if done >= 2 or game.time_left() < 15 then
@@ -286,7 +287,7 @@ local function high_place(at, x, z, breathe)
             local a = k * math.pi / 6 + r
             local px, pz = math.floor(x + math.cos(a) * r), math.floor(z + math.sin(a) * r)
             breathe()
-            if game.biome(px, pz) ~= "volcano" or not host.free(px, pz) or host.taken(at, px, pz) then
+            if lands.of(px, pz) ~= "volcano" or not host.free(px, pz) or host.taken(at, px, pz) then
                 continue
             end
             local other = false

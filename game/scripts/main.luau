@@ -1578,7 +1578,28 @@ local function heading(from, to)
         return nil
     end
     local a = math.floor(math.deg(math.atan2(dx, -dz)) / 45 + 0.5) % 8
-    return math.floor(d) .. " m " .. ({ "N", "NE", "E", "SE", "S", "SW", "W", "NW" })[a + 1]
+    return (if d < 1000 then math.floor(d) .. " m " else string.format("%.1f km ", d / 1000)) .. ({ "N", "NE", "E", "SE", "S", "SW", "W", "NW" })[a + 1]
+end
+
+-- What there is to look for in a land, told on the way in: a land is far too wide to find it by chance.
+local LAND_BOSS = {}
+for _, l in trees.LANDS do
+    LAND_BOSS[l.id] = l
+end
+local function far_things(land_id, q)
+    local l, list = LAND_BOSS[land_id], {}
+    if not l then
+        return nil
+    end
+    local c = city.BY[l.city or ""]
+    if c and c.ready and not saves.data(q.id, "city_" .. c.id) then
+        table.insert(list, "The dead hold " .. c.name .. ", " .. lands.way(q.pos.x, q.pos.z, c.at[1], c.at[2]))
+    end
+    local lair = bosses.lair(l.boss)
+    if lair and not trees.beaten(q.id, l.boss) then
+        table.insert(list, bosses.BY[l.boss].name .. " waits " .. lands.way(q.pos.x, q.pos.z, lair.pos.x, lair.pos.z))
+    end
+    return if #list > 0 then table.concat(list, ". ") .. "." else nil
 end
 
 local ruins = {} -- filled in below
@@ -1663,6 +1684,14 @@ game.every(1, function()
                 if s.land_for >= 3 then
                     s.land = here.land
                     kit.message(q.id, "The " .. here.land .. ". Threat: " .. string.lower(here.word) .. ". " .. here.about, 6)
+                    local told = far_things(here.land, q)
+                    if told then
+                        game.after(7, function()
+                            if game.entity(q.id) then
+                                kit.message(q.id, told, 8)
+                            end
+                        end)
+                    end
                 end
             end
         end
@@ -1865,7 +1894,7 @@ game.every(1.5, function()
             air, loud = "loop_city", 0.2
         elseif by_water(q.pos) then
             air, loud = "loop_waves", 0.14
-        elseif BARE[game.biome(q.pos.x, q.pos.z) or ""] then
+        elseif BARE[lands.of(q.pos.x, q.pos.z) or ""] then
             air, loud = "loop_wind", 0.16
         elseif night and raining <= 0 then
             air, loud = "loop_crickets", 0.06
@@ -1892,7 +1921,7 @@ game.every(1.5, function()
                 if roll < 0.2 then
                     name, volume, wait = "amb_owl", 0.1, 8 + 6 * game.random()
                 end
-            elseif part ~= "Dusk" and not BARE[game.biome(q.pos.x, q.pos.z) or ""] then
+            elseif part ~= "Dusk" and not BARE[lands.of(q.pos.x, q.pos.z) or ""] then
                 name, volume, wait = "amb_birds", 0.1, 5 + 9 * game.random()
             end
             if name then
@@ -2175,7 +2204,7 @@ game.every(6, function()
         if worlds.inside(q.id) and not arena.on() and not under_ground(q.pos) and not city.at(q.pos.x, q.pos.z, 30) and #game.near(q.pos, 60, "animal") < 8 and #game.entities("animal") < 24 then
             local at = spot_near(q.pos, false, 18, 45)
             if at then
-                local herd = HERDS[game.biome(at.x, at.z) or ""] or HERDS.plains
+                local herd = HERDS[lands.of(at.x, at.z) or ""] or HERDS.plains
                 spawn_animal(herd[game.random(#herd)], at)
             end
         end
@@ -2436,7 +2465,7 @@ local function flat_place(x, z, breathe)
             for dx = 0, 9, 3 do
                 for dz = 0, 9, 3 do
                     local y = ground_at(cx + dx + 0.5, cz + dz + 0.5) or -99
-                    low, high = math.min(low, y), math.max(high, y)
+                    low, high = math.min(low, if lands.wet(cx + dx + 0.5, cz + dz + 0.5, y) then -99 else y), math.max(high, y)
                 end
             end
             local cost = (high - low) + r * 0.3
@@ -2498,7 +2527,7 @@ local function find_hall(sx, sz, found, breathe) -- near where players start
     end
     local best, at
     for r = 22, 46, 8 do
-        for a = 0, 11 do
+        for a = 6, 17 do -- (from the west: the first world's town goes to the east)
             breathe()
             local cx, cz = math.floor(sx + math.cos(a * 0.5236) * r), math.floor(sz + math.sin(a * 0.5236) * r)
             local low, high = math.huge, -math.huge
@@ -2508,7 +2537,7 @@ local function find_hall(sx, sz, found, breathe) -- near where players start
                     low, high = math.min(low, y), math.max(high, y)
                 end
             end
-            local cost = (high - low) + r * 0.1
+            local cost = (high - low) + math.abs(r - 30) * 0.1
             if low > 0 and (not best or cost < best) then
                 best, at = cost, { cx, math.round((low + high) / 2), cz }
             end
@@ -2574,9 +2603,7 @@ function build_world(at)
     end
     local mine = build_turn
     local sx, sz = at.start[1], at.start[2]
-    local pieces = { function(breathe)
-        lands.fill(at, ground_at, breathe)
-    end }
+    local pieces = {}
     for i, spot in RUIN_SPOTS do
         table.insert(pieces, function(breathe)
             local place = at.found["ruin" .. i]
@@ -3926,6 +3953,10 @@ bosses.setup({
 ---------------------------------------------------------------- the trees
 
 trees.setup({
+    way = function(p, boss)
+        local e, lair = game.entity(p), bosses.lair(boss)
+        return e and lair and heading(e.pos, lair.pos) or nil
+    end,
     told = function(p, text, seconds)
         hint(p, text, seconds)
     end,

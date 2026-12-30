@@ -161,12 +161,19 @@ function M.create(p, spec)
     end
     busy[p] = true
     -- worlds in the list never share a piece of land
+    local starts = { lands.FIRST.start }
+    for _, o in saves.worlds(p) do
+        local at = o.slot ~= w.slot and lands.read(game.data(p, "me_place" .. o.slot) or "")
+        if at then
+            table.insert(starts, at.start)
+        end
+    end
     local job = coroutine.create(function()
         local at = if first then lands.FIRST else lands.find(land, seed, main.ground, function()
             if game.time_left() < 25 then
                 coroutine.yield()
             end
-        end)
+        end, starts)
         game.set_data(p, "me_place" .. w.slot, lands.write(at))
     end)
     local function go()

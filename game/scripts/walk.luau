@@ -22,7 +22,7 @@ end
 
 ---------------------------------------------------------------- the map
 
-local OFF = 4096
+local OFF, ROW = 524288, 1048576 -- (whole metres as one number, as far out as the engine goes)
 local map, seen_at, known = {}, {}, 0 -- heights of the land, when each was looked at, how many
 local KEEP = 5 -- seconds a height is trusted
 local MOST = 300000 -- heights kept
@@ -37,7 +37,7 @@ local function height(x, z)
     if h ~= nil then
         return h
     end
-    local key = (x + OFF) * 8192 + z + OFF
+    local key = (x + OFF) * ROW + z + OFF
     h = map[key]
     local now = game.time()
     if h == nil or (again > 0 and now > seen_at[key] + KEEP) then
@@ -61,7 +61,7 @@ W.height = height
 function W.changed(x0, z0, x1, z1)
     for x = x0, x1 do
         for z = z0, z1 do
-            local key = (x + OFF) * 8192 + z + OFF
+            local key = (x + OFF) * ROW + z + OFF
             map[key] = nil
         end
     end
@@ -122,11 +122,11 @@ local function find(from, to, near, most, shun)
     first.f = first.h
     push(first)
     local best = first
-    local seen = { [(sx + OFF) * 8192 + sz + OFF] = 0 }
+    local seen = { [(sx + OFF) * ROW + sz + OFF] = 0 }
     local looked, from_here = 0, 0
     while n > 0 do
         local c = pop()
-        local ckey = (c.x + OFF) * 8192 + c.z + OFF
+        local ckey = (c.x + OFF) * ROW + c.z + OFF
         if not c.old and seen[ckey] >= c.g then
             c.old = true
             looked += 1
@@ -149,7 +149,7 @@ local function find(from, to, near, most, shun)
                         if i <= 4 then
                             open[i] = true
                         end
-                        local key = (x + OFF) * 8192 + z + OFF
+                        local key = (x + OFF) * ROW + z + OFF
                         local g = c.g + w[3] / (quick(x, z) or 1) + math.abs(y - c.y) * 0.5
                         if not seen[key] or g < seen[key] then
                             seen[key] = g
