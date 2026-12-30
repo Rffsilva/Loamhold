@@ -666,11 +666,12 @@ function M.strike(p, id, damage)
     end
 end
 
--- Right click: a wand blast, in the colour of the force used last. Returns the body's clip and the
--- seconds until the next one.
+-- Right click: a wand blast, in the colour of the force used last. One weighty shot a second: it
+-- can't be spammed, that is what the left click is for. Returns the body's clip and the seconds
+-- until the next one.
 function M.second(c)
     local color = M.LIGHT[c.me.force or M.element(c.p, 1)]
-    local harm = swing(c.p, 8)
+    local harm = swing(c.p, 12)
     play("zap_shot", c.pos, 0.18)
     local id = fly(c, throw_to(c, 40), { speed = 42, model = "p_wz_bolt", fx = "arcane_hit", radius = 0.25 }, function(id, pos)
         game.flare("lh_burst", pos, { color = color })
@@ -683,7 +684,7 @@ function M.second(c)
     if id then
         game.flare("wz_blast", id, { color = color })
     end
-    return "cast", 0.65
+    return "cast", 1
 end
 
 ---------------------------------------------------------------- what the player sees

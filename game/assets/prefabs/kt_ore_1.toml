@@ -1,0 +1,34 @@
+format = 1
+model = "8db22729bd968218a3f7ae4bdd0d5c6a"
+size = [
+    10,
+    8,
+    2,
+]
+solid = 46
+description = "iron ore"
+source = "written in Clay (assets/clay/kt_ore_1.clay)"
+created = "2026-12-30T15:42:04Z"
+materials = [
+    [
+    3598,
+    35,
+],
+    [
+    3594,
+    8,
+],
+    [
+    436,
+    3,
+],
+]
+
+[fine]
+model = "cffabd18f90b697af9b66a882ece75a5"
+size = [
+    40,
+    30,
+    7,
+]
+detail = 4
