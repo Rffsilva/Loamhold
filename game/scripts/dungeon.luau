@@ -34,8 +34,8 @@ M.LEAVE = LEAVE
 M.LANDS = {
     plains = {
         name = "The Catacombs", door = "The old farmhouse", people = "rome", foe = "legionary", soil = "dirt", top = "meadow",
-        wall = "tufa", floor = "travertine", deep_wall = "tufa_dark", deep_floor = "basalt", shaft = "travertine",
-        niche = "c_niche", arch = "c_arch", lamp = "c_lamp", pillar = "c_pillar", tomb = "c_sarcophagus", idol = "c_statue", clutter = { "c_urns", "c_debris", "c_urns" },
+        wall = "tufa", floor = "travertine", deep_wall = "tufa_dark", deep_floor = "travertine", shaft = "travertine",
+        niche = "c_niche", arch = "c_arch", lamp = "c_lamp", ring = "c_ring", pillar = "c_pillar", tomb = "c_sarcophagus", idol = "c_statue", clutter = { "c_urns", "c_debris", "c_urns" },
         brazier = "c_brazier", stair = "c_spiral",
         ways = {
             { site = "r_farm", name = "The old farmhouse", hole = { 21, 17 }, wide = 5, node = { 2, 1 }, big = true, guard = { "rome", 9, 17, 9 } },
@@ -369,9 +369,9 @@ end
 local function side(m, s, along, out, wide)
     local h = m.half
     if s == 1 then
-        return m.x + h + 1 - out, m.z + along, 3
+        return m.x + h + 1 - out, m.z + along, 1
     elseif s == 3 then
-        return m.x - h - 1 + out, m.z + along, 1
+        return m.x - h - 1 + out, m.z + along, 3
     elseif s == 2 then
         return m.x + along, m.z + h + 1 - out, 2
     end
@@ -425,6 +425,9 @@ local function furnish(D, P, m, list, holes)
         for _, c in { { -1, -1 }, { 1, -1 }, { -1, 1 }, { 1, 1 } } do
             put(list, L.pillar, m.x + c[1] * (h - 2), m.y, m.z + c[2] * (h - 2), 1, 1, 0)
         end
+    end
+    if h >= 5 and m.role ~= "stair" then
+        put(list, L.ring, m.x - 1, m.y + (if h > 5 then 4 else 3), m.z - 1, 3, 3, 0)
     end
     -- the corners are not empty
     for _, c in { { -1, -1, 0 }, { 1, 1, 2 } } do

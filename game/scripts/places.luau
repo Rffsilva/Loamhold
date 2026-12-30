@@ -60,11 +60,11 @@ M.hash = hash
 local function out(p, x, z)
     local dx, dz = x - p.w / 2, z - p.d / 2
     if p.turn == 1 then
-        dx, dz = dz, -dx
+        dx, dz = -dz, dx
     elseif p.turn == 2 then
         dx, dz = -dx, -dz
     elseif p.turn == 3 then
-        dx, dz = -dz, dx
+        dx, dz = dz, -dx
     end
     return p.x + dx, p.z + dz
 end

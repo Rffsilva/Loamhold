@@ -356,7 +356,18 @@ def brazier(on):
 def lamp():
     """An oil lamp on a bracket, for a wall behind it."""
     v = Vox(1, 1, 1)
-    v.box("bronze", 0.42, 0.1, 0, 0.58, 0.5, 0.08).box("bronze", 0.46, 0.2, 0, 0.54, 0.28, 0.4).cyl("terracotta", 0.5, 0.45, 0.15, 0.28, 0.42, 0.2).cyl("lib_flame", 0.5, 0.45, 0.09, 0.42, 0.68, 0.03)
+    v.box("bronze", 0.42, 0.1, 0, 0.58, 0.5, 0.08).box("bronze", 0.46, 0.2, 0, 0.54, 0.28, 0.4).cyl("terracotta", 0.5, 0.45, 0.15, 0.28, 0.42, 0.2).cyl("lib_flame", 0.5, 0.45, 0.13, 0.42, 0.8, 0.04)
+    return v
+
+
+def ring():
+    """A ring of flames that hangs from the vault."""
+    v = Vox(3, 2, 3)
+    v.where("bronze", lambda X, Y, Z: (abs(np.hypot(X - 1.5, Z - 1.5) - 1.05) < 0.09) & (Y > 0.4) & (Y < 0.56))
+    for a in range(8):
+        x, z = 1.5 + np.cos(a * np.pi / 4) * 1.05, 1.5 + np.sin(a * np.pi / 4) * 1.05
+        v.cyl("terracotta", x, z, 0.13, 0.5, 0.66, 0.17).cyl("lib_flame", x, z, 0.11, 0.66, 0.98, 0.04)
+    v.box("bronze", 1.47, 0.45, 0.45, 1.53, 0.52, 2.55).box("bronze", 0.45, 0.45, 1.47, 2.55, 0.52, 1.53).box("bronze", 1.46, 0.5, 1.46, 1.54, 2, 1.54)
     return v
 
 
@@ -375,8 +386,8 @@ def tablet(n):
     v = Vox(1, 2, 1)
     v.box("travertine", 0, 0, 0.2, 1, 0.3, 0.9).box("marble", 0.1, 0.3, 0.35, 0.9, 1.6, 0.65).box("marble", 0.2, 1.6, 0.35, 0.8, 1.75, 0.65)
     for k in range(n):
-        x = 0.5 + (k - (n - 1) / 2) * 0.16
-        v.box("roman_red", x - 0.0625, 0.85, 0.65, x + 0.0625, 1.4, 0.72)
+        x = round(8 + (k - (n - 1) / 2) * 3 - 0.5) / 16
+        v.box("roman_red", x, 0.85, 0.65, x + 0.0625, 1.4, 0.72)
     v.box("basalt", 0.25, 0.6, 0.65, 0.75, 0.67, 0.72).box("basalt", 0.3, 0.45, 0.65, 0.7, 0.52, 0.72)
     return v
 
@@ -441,7 +452,7 @@ def spiral(wide, k, m="travertine"):
 
 
 PARTS = {
-    "c_niche": niche, "c_arch": arch, "c_sarcophagus": sarcophagus, "c_brazier": lambda: brazier(False), "c_brazier_on": lambda: brazier(True), "c_lamp": lamp,
+    "c_niche": niche, "c_arch": arch, "c_sarcophagus": sarcophagus, "c_brazier": lambda: brazier(False), "c_brazier_on": lambda: brazier(True), "c_lamp": lamp, "c_ring": ring,
     "c_statue": statue, "c_ferryman": ferryman, "c_coin": coin, "c_urns": urns, "c_debris": debris, "c_pillar": pillar,
     **{f"c_tablet{n}": lambda n=n: tablet(n) for n in (1, 2, 3, 4)},
     **{f"c_spiral{w}_{k}": lambda w=w, k=k: spiral(w, k) for w in (3, 5) for k in range(4)},
