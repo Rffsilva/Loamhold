@@ -67,12 +67,12 @@ function KINDS.merchant(t)
     local cost = { [give] = 120 }
     local treat = town.TREATS[get]
     return {
-        title = "A merchant is at the gate",
+        title = "A caravan is at the gate",
         text = "20 " .. town.good(get) .. " from a land far away. With it, " .. treat.does,
         cost = cost, yes = "Buy it for " .. town.cost_text(cost), no = "Send them on",
         did = function(buys)
             if not buys then
-                return "The merchant moves on"
+                return "The caravan moves on"
             end
             t.stock[get] += math.min(20, town.room(t, get))
             return "20 " .. town.good(get) .. " in the warehouse"

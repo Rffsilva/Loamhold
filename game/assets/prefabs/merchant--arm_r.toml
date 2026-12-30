@@ -1,0 +1,24 @@
+format = 1
+model = "7897cdfc8ca74a98d328abd410bb770d"
+size = [
+    3,
+    6,
+    3,
+]
+solid = 37
+description = "part of the model merchant"
+source = "part of assets/clay/merchant.clay"
+created = "2026-12-30T15:41:07Z"
+materials = [[
+    492,
+    37,
+]]
+
+[fine]
+model = "cc5d531ea8415c3a49ba9b6c2cd1ddf1"
+size = [
+    22,
+    46,
+    21,
+]
+detail = 8

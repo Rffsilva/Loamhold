@@ -1,4 +1,5 @@
--- What lies on the ground to gather: berry bushes, boulders, gold and trees.
+-- What lies on the ground to gather: berry bushes, boulders and trees; and gold, which is rare: one patch by
+-- each new town, and veins deep in the rock, most of them in the mountains (`vein`).
 -- world: none
 --
 -- A node is { res, cells, x, y, z, left }: `cells` are its blocks, each worth
@@ -159,10 +160,10 @@ end
 
 local function cell(cx, cz)
     local h = hash(cx, cz, 3)
-    if h > 0.62 then
+    if h > 0.46 then
         return
     end
-    local res = if h < 0.24 then "food" elseif h < 0.46 then "stone" else "gold"
+    local res = if h < 0.24 then "food" else "stone"
     for k = 1, 3 do
         local x = math.floor((cx + 0.15 + 0.7 * hash(cx, cz, 10 + k)) * CELL)
         local z = math.floor((cz + 0.15 + 0.7 * hash(cx, cz, 20 + k)) * CELL)
@@ -197,6 +198,64 @@ local function own(cx, cz)
         end
     end
 end
+
+-- Gold lies deep: in some squares of land one vein, always in the same place, 14 to 30 m under the ground there,
+-- with a single glint of it in the grass or stone right above. What was dug stays gone.
+local WIDE = 320
+local VEINS = { mountains = 0.5, volcano = 0.12, forest = 0.05, plains = 0.05, desert = 0.05, tundra = 0.08 } -- how many squares have one
+M.VEINS = VEINS
+local LUMP = { { 0, 0, 0 }, { 1, 0, 0 }, { 0, 0, 1 }, { 0, 1, 0 }, { 1, 1, 0 }, { 0, -1, 0 }, { -1, 0, 0 }, { 0, 0, -1 } }
+local ROCK = { stone = true, basalt = true, dirt = true }
+
+-- Where a square's vein is: x, z, how deep; nil: none.
+function M.vein(cx, cz)
+    local x = math.floor((cx + 0.1 + 0.8 * hash(cx, cz, 91)) * WIDE)
+    local z = math.floor((cz + 0.1 + 0.8 * hash(cx, cz, 92)) * WIDE)
+    if hash(cx, cz, 90) < (VEINS[game.biome(x, z) or ""] or 0) then
+        return x, z, 14 + math.floor(16 * hash(cx, cz, 93))
+    end
+    return nil
+end
+
+local function lay_vein(x, z, deep)
+    local top = ground(x + 0.5, z + 0.5)
+    if not top or top < 1 then
+        return
+    end
+    for _, c in LUMP do
+        local vx, vy, vz = x + c[1], top - deep + c[2], z + c[3]
+        if ROCK[land.name(vx, vy, vz)] and not land.changed(vx, vy, vz) then
+            land.set(nil, "gold_ore", vx, vy, vz, 0, true)
+        end
+    end
+    if free(x, z) and GROUNDS[land.name(x, top - 1, z)] and not land.changed(x, top - 1, z) then
+        land.set(nil, "gold_ore", x, top - 1, z, 0, true)
+    end
+end
+
+game.every(1, function()
+    if not M.on or land.waiting() > 0 then
+        return
+    end
+    for _, p in kit.players() do
+        local px, pz = p.pos.x // WIDE, p.pos.z // WIDE
+        for dx = -1, 1 do
+            for dz = -1, 1 do
+                local key = (px + dx) .. "," .. (pz + dz) .. "v"
+                if not laid[key] then
+                    local x, z, deep = M.vein(px + dx, pz + dz)
+                    if not x then
+                        laid[key] = true
+                    elseif (x - p.pos.x) ^ 2 + (z - p.pos.z) ^ 2 < 72 * 72 then
+                        laid[key] = true
+                        lay_vein(x, z, deep)
+                        return
+                    end
+                end
+            end
+        end
+    end
+end)
 
 -- One piece of land at a time, the nearest first.
 game.every(0.2, function()

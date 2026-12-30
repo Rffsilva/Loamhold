@@ -272,7 +272,7 @@ someone chosen is green, yellow or red by their health.
 
 Villagers have a tool for each kind of work and carry their load on their
 back. They carry 10 at a time to the town center or the nearest warehouse.
-Wheat, wood, stone and gold pay for people and buildings, later also planks, bread and tools. Under each good at the top stands
+Wheat, wood and stone pay for people and buildings, later also planks, bread, tools and iron. Gold pays for none of it: it is for trading. Under each good at the top stands
 what came in during the last minute, and how many of its places for workers are taken. Over
 each building stands how many of its workers are there: green when all are, amber when some
 are missing.
@@ -289,8 +289,8 @@ town center).
 |---|---|---|
 | Settlement | | House, farm, woodcutter camp, warehouse, market |
 | Village | 2 houses, a farm, a woodcutter camp, 8 villagers; 300 wheat, 250 wood | Mill, sawmill, quarry, gold mine, barracks (militia), archery range (slingers), well, wooden walls, gates and towers; level 2 |
-| Town | A mill, a sawmill, a quarry, 16 villagers; 300 wheat, 100 flour, 120 planks, 250 stone | Bakery, coal pit, the land's own building; swordsmen, archers, a stable, a station; walls half of stone |
-| City | A bakery, a coal pit, a barracks, 26 villagers; 150 bread, 250 planks, 500 stone, 300 gold | Smithy; knights, crossbowmen, lancers; stone walls; level 3 |
+| Town | A mill, a sawmill, a quarry, 16 villagers; 300 wheat, 100 flour, 120 planks, 250 stone | Bakery, coal pit, iron mine, the land's own building; swordsmen, archers, a stable, a station; walls half of stone |
+| City | A bakery, a coal pit, a barracks, 26 villagers; 150 bread, 250 planks, 500 stone, 120 iron | Smithy; knights, crossbowmen, lancers; stone walls; level 3 |
 
 Every building shows its age: logs and thatch, then planks, then plaster and stone, then cut stone and slate. The town
 center is built anew each time, from a log hall to a castle. A higher level adds to a building: a floor, a chimney, goods in the yard.
@@ -305,9 +305,9 @@ center is built anew each time, from a log hall to a castle. A higher level adds
   the most. Green lines show which buildings help each other while you place one or choose it.
 - Houses have wishes. For level 2 a house wants a well within 14 m; for level 3 also the market within 20 m, 25 bread and any treat in
   the warehouses. Choose a house to read what it still wants.
-- Neighbours matter: a quarry, coal pit, gold mine or smithy within 5 m makes dust and noise, and that house helps workplaces only half as
+- Neighbours matter: a quarry, coal pit, gold mine, iron mine or smithy within 5 m makes dust and noise, and that house helps workplaces only half as
   much. A market within 10 m makes it help half as much again. When you place a house, blue lines show what it likes, red ones what it doesn't.
-- Wonders: a city of 40 villagers can build the one wonder of its land. It costs 600 planks, 900 stone, 500 gold, 200 tools and 200 bread, so
+- Wonders: a city of 40 villagers can build the one wonder of its land. It costs 600 planks, 900 stone, 250 iron, 200 tools and 200 bread, so
   you need more warehouses first. Everyone who comes within 40 m has its gift for 2 hours, also after a fall: the Harvest Crown (plains)
   heals slowly, the World Tree (forest) makes you run faster, the Sky Stair (mountains) softens blows, the Sun Pyramid (desert) makes you
   hit harder, the Frost Star (snow) makes you jump higher,
@@ -356,7 +356,7 @@ place it there. Each land has one building that stands nowhere else (4 villagers
 
 - They train the best soldiers the town can pay for. When a new age opens a better kind, the weakest go back in
   one after the other and come out as the better one.
-- Nobody in a town makes iron or starstone: dig it, and put raw iron, ingots or starstone in a warehouse.
+- Iron comes from the iron mine, or put raw iron and ingots in a warehouse. Nobody in a town makes starstone: dig it and bring it.
 - Roads: choose the road, press where it starts and pull to where it ends. It is there at once, for 1 stone a metre, and your
   people walk 75% faster on it, so a short way between the warehouse and the workplaces pays off. Pull with Shift to take one away.
 - A stable keeps 4 riders, who see raiders from far and are soon there. Each needs a horse. Wild horses graze on the plains: your first
@@ -404,7 +404,7 @@ Every age adds better ones, and the next age's are shown grey.
 |---|---|
 | Settlement | Porridge, logs, stone, arrows, and any treat the town has |
 | Village | Flat bread, planks, bricks, gold nuggets |
-| Town | Bread, coal, glass |
+| Town | Bread, coal, glass, raw iron |
 | City | Harvest pie (feeds 90 and heals), iron ingots, glow tonic |
 
 ### Lending a hand
@@ -422,7 +422,7 @@ want their goods: fetch them with E at a warehouse, or where they are made, and 
 | Farm | Wheat | 60 wood |
 | Woodcutter camp | Wood | 60 wood |
 | Quarry | Stone | 100 wood |
-| Gold mine | Gold, until its rocks are empty | 120 wood |
+| Gold mine | Gold, slowly, until its rocks are empty | 120 wood |
 | Mill | 1 flour of 2 wheat | 120 wood, 40 stone |
 | Sawmill | 1 plank of 2 wood | 120 wood |
 | Coal pit | Coal | 60 planks, 60 stone |
@@ -445,6 +445,16 @@ want their goods: fetch them with E at a warehouse, or where they are made, and 
 - When everybody has left the world, the towns go on making goods until the warehouses are full, and
   you are told what came in. This counts as long as the game or the server runs; the time
   after you quit the game on your own computer does not count yet.
+
+## Gold and wandering merchants
+
+Gold is rare. Every new town has a small patch of it beside it. The rest lies in a few veins deep in the rock, most of them in the
+mountains: a single glint of gold in the grass or stone marks the place, and the vein is 14 to 30 m straight below. What was dug doesn't grow back.
+A block gives a piece of gold, which breaks into 5 nuggets. The last chest of a dungeon holds a piece or two, new every week. The dead, the creatures of the void and bosses carry nuggets too.
+
+Wandering merchants take nuggets for materials and goods from other lands, those you haven't been to first. They have five things a day and little of each.
+By day they cross the land with a llama; right click one to see what they sell. They also call at towns: about one day in seven, twice as often
+with a market, more with long roads, and more for every line of rails. To a town with trains they come by train.
 
 ## Animals
 

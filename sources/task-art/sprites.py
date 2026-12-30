@@ -206,6 +206,7 @@ def pebble(seed,c,cd,cl):
 P['kt_peb_1']=(pebble(1,'rock','rockd','rockl'),'gravel'); P['kt_peb_2']=(pebble(4,'soill','soil','sackd'),'gravel'); P['kt_peb_3']=(pebble(7,'rockd','iron','rock'),'gravel')
 P['kt_nug_1']=(pebble(2,'gold','goldd','goldl').ell(.12,.36,.07,.07,'white',4),'a nugget of gold'); P['kt_nug_2']=(pebble(9,'goldl','goldd','white'),'a nugget of gold')
 P['kt_coal_1']=(pebble(3,'coal','black','coall'),'coal'); P['kt_coal_2']=(pebble(6,'coal','black','ironl'),'coal')
+P['kt_ore_1']=(pebble(5,'rock','rockd','rockl').ell(.1,.3,.2,.13,'brickl',4).ell(-.12,.16,.16,.1,'brick',4),'iron ore'); P['kt_ore_2']=(pebble(1,'rockd','iron','rock').ell(-.08,.3,.22,.12,'brickl',4).ell(.13,.17,.14,.11,'brick',4),'iron ore')
 P['kt_stone_1']=(pebble(5,'rock','rockd','rockl'),'a stone'); 
 def tray(ground,gd,gl,seed):
     s=S().box(-4.5,0,4.5,4.4,'bark').box(-4.5,4.22,4.5,4.4,'barkl',1).box(-4.5,0,4.5,.1,'barkd',1)

@@ -1,0 +1,69 @@
+model merchant "a wandering merchant with a full pack, a broad hat and a red scarf"
+style painted round=0.012 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color bark #6a4526
+color barkd #4a2e18
+color barkl #87592f
+color gold #e8bc48
+color goldd #c0902c
+color sack #cdb184
+color cream #f2e2bc
+color red #c8283a
+color redd #8e1c2a
+color teal #356580
+color teall #4f86a8
+color skin #c99a5c
+color black #14161a
+part hips at=0,0.84,0
+  box at=0,0.05,0 size=0.255,0.24,0.42 round=0.03 color=barkd
+  box at=0,0.135,0 size=0.28,0.07,0.445 round=0.015 color=red
+  box at=0.145,0.135,0 size=0.02,0.06,0.08 color=gold
+  hull 0.14,0.1,0.2 0.14,0.1,0.03 0.19,-0.42,0.24 0.19,-0.42,0.06 -0.14,0.1,0.2 -0.14,0.1,0.03 -0.19,-0.42,0.24 -0.19,-0.42,0.03 pair color=teal
+  box at=0,-0.4,0.15 size=0.39,0.035,0.19 pair color=goldd
+  box at=0.03,0.02,0.255 size=0.14,0.16,0.08 round=0.02 color=barkl
+  box at=0.105,0.03,0.255 size=0.02,0.04,0.03 color=gold
+part spine on hips at=0,0.16,0
+  box at=0,0.09,0 size=0.25,0.24,0.415 round=0.03 color=teal
+  box at=0.115,0.08,0 size=0.03,0.24,0.13 color=cream
+part chest on spine at=0,0.17,0
+  box at=0,0.13,0 size=0.275,0.3,0.455 round=0.04 color=teal
+  box at=0.125,0.1,0 size=0.03,0.24,0.13 color=cream
+  box at=0.142,0.11,0.085 size=0.015,0.28,0.03 pair color=goldd
+  ring r=0.17,0.19 thick=0.09,0.09 at=0,0.27,0 color=redd
+  hull 0.13,0.27,0.1 0.17,0.27,0.1 0.13,0.27,0.02 0.17,0.27,0.02 0.15,-0.02,0.13 0.17,-0.02,0.13 0.15,-0.02,0.05 0.17,-0.02,0.05 color=redd
+  box at=-0.27,0.1,0 size=0.26,0.52,0.42 round=0.03 color=bark
+  box at=-0.41,0.02,0 size=0.05,0.24,0.28 round=0.02 color=barkl
+  box at=-0.27,0.1,0.12 size=0.275,0.535,0.045 pair color=barkd
+  cyl -0.27,0.44,-0.28 -0.27,0.44,0.28 r=0.095 color=red
+  cyl -0.27,0.44,-0.29 -0.27,0.44,0.29 r=0.055 color=cream
+  cyl -0.27,-0.21,-0.25 -0.27,-0.21,0.25 r=0.07 color=sack
+  ball at=-0.3,0.08,0.26 size=0.16,0.2,0.12 color=gold
+  box at=-0.27,0.02,-0.25 size=0.16,0.2,0.09 color=sack
+part neck on chest at=0,0.25,0
+  cyl at=0,0.02,0 r=0.075 height=0.08 color=skin
+part head on neck at=0,0.02,0
+  box at=0,0.15,0 size=0.3,0.31,0.3 round=0.045 color=skin
+  box at=0.153,0.18,0.07 size=0.02,0.05,0.045 pair color=black
+  box at=0.155,0.225,0.07 size=0.025,0.02,0.07 pair color=barkd
+  box at=0.17,0.135,0 size=0.05,0.07,0.05 round=0.015 color=skin
+  box at=-0.05,0.16,0 size=0.22,0.28,0.315 round=0.04 color=barkd
+  box at=0.13,0.04,0 size=0.09,0.1,0.27 round=0.03 color=barkd
+  hull 0.1,0.02,-0.1 0.1,0.02,0.1 0.18,0.02,-0.07 0.18,0.02,0.07 0.15,-0.13,0 color=barkd
+  box at=0.165,0.09,0 size=0.04,0.03,0.18 color=barkd
+  lathe 0,0.3 0.3,0.27 0.34,0.25 0.34,0.235 0,0.265 color=goldd
+  lathe 0,0.5 0.13,0.48 0.17,0.29 0,0.29 color=goldd
+  ring r=0.178 thick=0.025,0.055 at=0,0.315,0 color=red
+  tube -0.05,0.32,0.17 -0.14,0.5,0.22 -0.28,0.62,0.24 r=0.02,0.035,0.006 color=teall
+part arm on chest at=0,0.22,0.285 pair
+  box at=0,-0.1,0 size=0.155,0.31,0.145 round=0.03 color=teal
+part elbow on arm at=0,-0.25,0
+  box at=0,-0.09,0 size=0.14,0.25,0.135 round=0.025 color=teal
+  box at=0,-0.19,0 size=0.16,0.06,0.155 round=0.01 color=goldd
+part hand on elbow at=0,-0.202,0
+  box at=0.005,-0.055,0 size=0.13,0.13,0.12 round=0.03 color=skin
+part leg on hips at=0,-0.01,0.105 pair
+  box at=0,-0.19,0 size=0.19,0.43,0.185 round=0.03 color=barkd
+part knee on leg at=0,-0.394,0
+  box at=0,-0.14,0 size=0.175,0.35,0.175 round=0.025 color=barkd
+  box at=0,-0.2,0 size=0.2,0.22,0.195 round=0.02 color=bark
+part foot on knee at=0,-0.336,0
+  box at=0.04,-0.035,0 size=0.28,0.13,0.19 round=0.03 color=bark
