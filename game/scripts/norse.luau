@@ -91,7 +91,6 @@ return function(W)
         howling[u.id] = now + HEARD
         band.howl = now + HOWL + EVERY
         sound.at("wolf_howl", e.pos, 0.7)
-        game.flare("lh_glint", u.id, { part = "head" })
         game.ring({ x = e.pos.x, y = e.pos.y + 0.1, z = e.pos.z }, 0.6, { color = "#8fdcff", to_radius = 3.2, seconds = HEARD })
         foes.blow(u.id, "howl", HOWL, HEARD, function(at)
             if howling[u.id] and not band.over then
@@ -221,14 +220,28 @@ return function(W)
                     end
                 end
             end
-            if who then
-                howl(band, who, at, prey, now)
+            if who then -- first a few steps back, so that everybody sees him
+                local dx, dz = at.pos.x - prey.pos.x, at.pos.z - prey.pos.z
+                local far = math.max(0.1, math.sqrt(dx * dx + dz * dz))
+                band.howl = now + HOWL + EVERY
+                band.caller = { u = who, by = now + 1.6, to = { x = at.pos.x + dx / far * 6, y = at.pos.y, z = at.pos.z + dz / far * 6 } }
+            end
+        end
+        local c = band.caller
+        if c then
+            local e = game.entity(c.u.id)
+            if not e then
+                band.caller = nil
+            elseif now >= c.by or W.go(c.u, e, c.to, 0.8, c.u.sort.run, "run") == "there" then
+                band.caller = nil
+                W.face(c.u, e, prey.pos)
+                howl(band, c.u, e, prey, now)
             end
         end
         local rest = {}
         for i, u in band.units do
             local e = game.entity(u.id)
-            if not e or W.busy(u, now) then
+            if not e or W.busy(u, now) or (band.caller and band.caller.u == u) then
                 continue
             end
             local d = kit.dist(e.pos, prey.pos)
