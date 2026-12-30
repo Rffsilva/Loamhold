@@ -52,11 +52,12 @@ function M.list(p)
     return saves.worlds(p)
 end
 
+-- How they look: a text of people.luau, kept with the person and with each world.
 function M.hero(p)
-    return game.data(p, "me_hero") or "wayfarer"
+    return game.data(p, "me_hero") or ""
 end
 
--- The hero for new worlds, and for the one "Continue" goes on with.
+-- The look (people.luau) for new worlds, and for the one "Continue" goes on with.
 function M.set_hero(p, id)
     game.set_data(p, "me_hero", id)
     local w = saves.world(p, game.data(p, "me_last") or 0)

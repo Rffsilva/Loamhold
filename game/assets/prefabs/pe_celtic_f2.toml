@@ -1,0 +1,50 @@
+format = 1
+model = "8db843f71164563575cae1040b7f40cb"
+size = [
+    6,
+    24,
+    11,
+]
+solid = 501
+description = "a woman in celtic clothes, build 2"
+source = "written in Clay (assets/clay/pe_celtic_f2.clay)"
+created = "2026-12-30T16:30:09Z"
+materials = [
+    [
+    2481,
+    267,
+],
+    [
+    2472,
+    106,
+],
+    [
+    2500,
+    44,
+],
+    [
+    2478,
+    36,
+],
+    [
+    3255,
+    30,
+],
+    [
+    2498,
+    16,
+],
+    [
+    3250,
+    2,
+],
+]
+
+[fine]
+model = "a403ca622e07769e29c73b096d534a58"
+size = [
+    47,
+    187,
+    88,
+]
+detail = 8

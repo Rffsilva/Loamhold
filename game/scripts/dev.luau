@@ -539,6 +539,7 @@ local KITS = {
     { "Cloth, leather and metal armour", {} },
     { "Worn things of the lands", { { "grapple", 1 }, { "belt_lantern", 1 }, { "parachute", 1 }, { "silver_necklace", 1 }, { "sand_veil", 1 }, { "smoke_pot", 1 }, { "fire_scarf", 1 } } },
     { "Goods of the plains", { { "marble", 64 }, { "marble_statue", 4 }, { "concrete", 64 }, { "olives", 16 }, { "olive_sapling", 8 }, { "olive_oil", 8 }, { "oil_lamp", 8 } } },
+    { "Clothes of the lands", { { "o_roman", 1 }, { "o_celtic", 1 }, { "o_inca", 1 }, { "o_egyptian", 1 }, { "o_norse", 1 }, { "o_chinese", 1 } } },
 }
 for _, set in { "linen", "weave", "hide", "bonehide", "iron", "star" } do
     for _, part in { "helmet", "plate", "legs", "boots" } do

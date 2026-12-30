@@ -63,9 +63,14 @@ makes the first one. **New world** lets you choose:
 - the land: The Overland, Deepwood, High Crags, Sunreach (desert), Frostmark (snow)
   or Emberpeaks (volcano)
 - how hard it is: Peaceful, Normal or Hard
-- your character: Wayfarer, Smith, Ranger, Scholar, Sailor, Gardener, Tinker
-  or Minstrel. Each looks different and brings a small gift; after that they
-  can all do the same things.
+- your character: male or female, slim, medium or broad, with a skin tone, a
+  face, a hairstyle, a hair color and a beard of your choice. You can change it
+  again at any time from the main menu. It is only for looks.
+
+Everybody sets out in simple traveler's clothes. Once you have the material of a
+land you can make its clothes at the loom, from Roman to Viking, and put them on in the slot
+"Clothes" of your bag. Armor is drawn over them; right click a piece of armor you
+wear to hide it (it still protects you), so that your face or your clothes show.
 
 You can keep six worlds. Each has its own land, bag, day and quests. A game
 saved before 0.15 is there as "My first world". When friends play with you,

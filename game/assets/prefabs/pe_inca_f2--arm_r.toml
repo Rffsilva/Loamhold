@@ -1,0 +1,24 @@
+format = 1
+model = "cb18506b5355973083360c2671315366"
+size = [
+    3,
+    6,
+    4,
+]
+solid = 14
+description = "part of the model pe_inca_f2"
+source = "part of assets/clay/pe_inca_f2.clay"
+created = "2026-12-30T16:30:13Z"
+materials = [[
+    2494,
+    14,
+]]
+
+[fine]
+model = "145eacfc7df9398a1276e1cfe7c363a2"
+size = [
+    24,
+    41,
+    25,
+]
+detail = 8

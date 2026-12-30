@@ -1,0 +1,38 @@
+format = 1
+model = "e7d007a5ddcffa20b67e9f2116fb3296"
+size = [
+    6,
+    24,
+    13,
+]
+solid = 750
+description = "chinese clothes, gone over to the void"
+source = "written in Clay (assets/clay/pe_chinese_void.clay)"
+created = "2026-12-30T16:31:06Z"
+materials = [
+    [
+    2475,
+    675,
+],
+    [
+    1266,
+    67,
+],
+    [
+    3868,
+    5,
+],
+    [
+    2477,
+    3,
+],
+]
+
+[fine]
+model = "52bc39eed4521aaeec89112d6062fc1a"
+size = [
+    44,
+    188,
+    100,
+]
+detail = 8

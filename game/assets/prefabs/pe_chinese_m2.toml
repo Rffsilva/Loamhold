@@ -1,0 +1,38 @@
+format = 1
+model = "86f6f667944d14e5ede33b96a715f0bb"
+size = [
+    6,
+    24,
+    13,
+]
+solid = 750
+description = "a man in chinese clothes, build 2"
+source = "written in Clay (assets/clay/pe_chinese_m2.clay)"
+created = "2026-12-30T16:30:49Z"
+materials = [
+    [
+    2488,
+    675,
+],
+    [
+    2335,
+    67,
+],
+    [
+    2499,
+    5,
+],
+    [
+    2502,
+    3,
+],
+]
+
+[fine]
+model = "9f92fb4da340194fb6cf042c50938d10"
+size = [
+    44,
+    188,
+    100,
+]
+detail = 8

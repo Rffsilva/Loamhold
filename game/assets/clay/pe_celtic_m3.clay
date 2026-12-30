@@ -1,0 +1,85 @@
+model pe_celtic_m3 "a man in celtic clothes, build 3"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color leather #6a4428 rough=0.95
+color dark #3a261a rough=0.95
+color sole #1e1612 rough=0.95
+color gold #dca83c rough=0.95
+color green #4c7044 rough=0.95
+color moss #2e4a34 rough=0.95
+color wool #4a6888 rough=0.95
+color orange #d07a2c rough=0.95
+part hips at=0,0.82,0
+  box at=0,0.06,0 size=0.284,0.21,0.445 round=0.06 color=moss
+  box at=0,0.000,0 size=0.358,0.260,0.532 top=0.91 round=0.03 color=green
+  box at=0,-0.115,0 size=0.370,0.03,0.545 round=0.02 color=orange
+  box at=0,0.13,0 size=0.312,0.055,0.486 round=0.02 color=dark
+  box at=0.154,0.13,0 size=0.025,0.067,0.06 color=gold
+  box at=0.145,0.03,0.05 size=0.045,0.16,0.035 color=dark
+part belly on hips at=0,0.16,0
+  box at=0,0.09,0 size=0.275,0.25,0.46 round=0.07 color=green
+  box at=-0.175,-0.02,0 size=0.05,0.3,0.500 round=0.02 color=moss
+  paint box at=0,-0.12,0 size=1,0.018,1 color=orange only=moss
+  paint box at=0,-0.02,0 size=1,0.018,1 color=orange only=moss
+  paint box at=0,0.08,0 size=1,0.018,1 color=orange only=moss
+  paint box at=0,0.18,0 size=1,0.018,1 color=orange only=moss
+  paint box at=0,0.28,0 size=1,0.018,1 color=orange only=moss
+  paint box at=0,0,-0.24 size=1,2,0.018 color=orange only=moss
+  paint box at=0,0,-0.16 size=1,2,0.018 color=orange only=moss
+  paint box at=0,0,-0.08 size=1,2,0.018 color=orange only=moss
+  paint box at=0,0,0 size=1,2,0.018 color=orange only=moss
+  paint box at=0,0,0.08 size=1,2,0.018 color=orange only=moss
+  paint box at=0,0,0.16 size=1,2,0.018 color=orange only=moss
+  paint box at=0,0,0.24 size=1,2,0.018 color=orange only=moss
+part torso on belly at=0,0.17,0
+  box at=0,0.12,0 size=0.29,0.3,0.48 round=0.08 color=green
+  box at=0.139,0.16,0 size=0.025,0.05,0.05 color=orange
+  box at=0.139,0.215,0 size=0.03,0.07,0.11 color=orange
+  box at=-0.175,0.07,0 size=0.055,0.4,0.490 top=1,0.9 round=0.02 color=moss
+  tube -0.09,0.25,-0.173 0.07,0.24,-0.173 0.175,0.17,-0.05 0.09,0.225,0.144 -0.08,0.255,0.163 r=0.05 color=moss
+  paint box at=0,-0.12,0 size=1,0.018,1 color=orange only=moss
+  paint box at=0,-0.02,0 size=1,0.018,1 color=orange only=moss
+  paint box at=0,0.08,0 size=1,0.018,1 color=orange only=moss
+  paint box at=0,0.18,0 size=1,0.018,1 color=orange only=moss
+  paint box at=0,0.28,0 size=1,0.018,1 color=orange only=moss
+  paint box at=0,0,-0.24 size=1,2,0.018 color=orange only=moss
+  paint box at=0,0,-0.16 size=1,2,0.018 color=orange only=moss
+  paint box at=0,0,-0.08 size=1,2,0.018 color=orange only=moss
+  paint box at=0,0,0 size=1,2,0.018 color=orange only=moss
+  paint box at=0,0,0.08 size=1,2,0.018 color=orange only=moss
+  paint box at=0,0,0.16 size=1,2,0.018 color=orange only=moss
+  paint box at=0,0,0.24 size=1,2,0.018 color=orange only=moss
+  ring r=0.082 thick=0.026 at=0.01,0.272,0 arc=310 color=gold
+  ball at=0.195,0.185,-0.075 size=0.04,0.065,0.065 color=gold
+part arm on torso at=0,0.22,0.28 pair
+  tube 0,0.02,0.000 0,-0.12,0.000 0,-0.24,0 r=0.096,0.094,0.084 color=green
+  ball at=0,0.012,0.000 size=0.202,0.180,0.202 color=green
+part elbow on arm at=0,-0.25,0
+  tube 0,0.01,0 0,-0.18,0 r=0.084,0.076 color=green
+  cyl at=0,-0.165,0 r=0.086 height=0.04 color=orange
+  cyl at=0,-0.12,0 r=0.092 height=0.018 color=gold
+part hand on elbow at=0,-0.202,0
+part leg on hips at=0,0,0.1 pair
+  tube 0,0.02,0 0,-0.4,0 r=0.104,0.090 color=wool
+  paint box at=0,-0.05,0 size=1,0.02,1 color=orange only=wool
+  paint box at=0,-0.15,0 size=1,0.02,1 color=orange only=wool
+  paint box at=0,-0.25,0 size=1,0.02,1 color=orange only=wool
+  paint box at=0,-0.35,0 size=1,0.02,1 color=orange only=wool
+  paint box at=0,0,-0.045 size=1,2,0.016 color=orange only=wool
+  paint box at=0,0,0.045 size=1,2,0.016 color=orange only=wool
+  paint box at=-0.045,0,0 size=0.016,2,1 color=orange only=wool
+  paint box at=0.045,0,0 size=0.016,2,1 color=orange only=wool
+part knee on leg at=0,-0.394,0
+  tube 0,0.01,0 0,-0.32,0 r=0.088,0.076 color=wool
+  paint box at=0,-0.05,0 size=1,0.02,1 color=orange only=wool
+  paint box at=0,-0.15,0 size=1,0.02,1 color=orange only=wool
+  paint box at=0,-0.25,0 size=1,0.02,1 color=orange only=wool
+  paint box at=0,-0.35,0 size=1,0.02,1 color=orange only=wool
+  paint box at=0,0,-0.045 size=1,2,0.016 color=orange only=wool
+  paint box at=0,0,0.045 size=1,2,0.016 color=orange only=wool
+  paint box at=-0.045,0,0 size=0.016,2,1 color=orange only=wool
+  paint box at=0.045,0,0 size=0.016,2,1 color=orange only=wool
+  tube 0,-0.17,0 0,-0.33,0 r=0.092,0.082 color=leather
+  cyl at=0,-0.17,0 r=0.100 height=0.035 color=dark
+part foot on knee at=0,-0.326,0
+  ball at=0.045,-0.03,0 size=0.280,0.145,0.160 color=leather
+  box at=0.04,-0.083,0 size=0.275,0.026,0.158 color=sole

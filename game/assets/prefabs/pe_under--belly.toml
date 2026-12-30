@@ -1,0 +1,24 @@
+format = 1
+model = "134c31d961948df3c0e3f5e710a6d500"
+size = [
+    4,
+    4,
+    6,
+]
+solid = 58
+description = "part of the model pe_under"
+source = "part of assets/clay/pe_under.clay"
+created = "2026-12-30T16:40:56Z"
+materials = [[
+    2486,
+    58,
+]]
+
+[fine]
+model = "4ccde564277573da6b5cc2cad329d2b5"
+size = [
+    26,
+    32,
+    42,
+]
+detail = 8

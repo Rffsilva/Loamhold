@@ -389,7 +389,7 @@ function M.mount(p, id, owner, kind)
     local ride = M.KINDS[kind].ride
     local e = game.entity(id)
     local rig = game.entity(p).rig or "player"
-    if not require("heroes").is_person(rig) then
+    if not require("people").is_person(rig) then
         host.hint(p, "Not in this suit or shape: take it off first.", 3)
         return
     elseif host.fighting(p) then
@@ -562,7 +562,7 @@ game.every(0.3, function()
                     game.move(id, r.at, r.yaw)
                     game.set_prop(id, "busy", nil)
                 end
-            elseif game.prop(q, "dead") or host.fighting(q) or not require("heroes").is_person(e.rig or "player") then
+            elseif game.prop(q, "dead") or host.fighting(q) or not require("people").is_person(e.rig or "player") then
                 M.off(q)
             end
         end

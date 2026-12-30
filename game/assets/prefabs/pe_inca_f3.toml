@@ -1,0 +1,42 @@
+format = 1
+model = "1dd2c47d3c965b7a6b03efc962fbefdc"
+size = [
+    7,
+    24,
+    13,
+]
+solid = 578
+description = "a woman in inca clothes, build 3"
+source = "written in Clay (assets/clay/pe_inca_f3.clay)"
+created = "2026-12-30T16:30:20Z"
+materials = [
+    [
+    2494,
+    422,
+],
+    [
+    2473,
+    54,
+],
+    [
+    2499,
+    47,
+],
+    [
+    2335,
+    44,
+],
+    [
+    3250,
+    11,
+],
+]
+
+[fine]
+model = "6d7aed6a62afb8c70548262344b238d1"
+size = [
+    49,
+    189,
+    98,
+]
+detail = 8

@@ -13,6 +13,7 @@ local health = require("kit/health")
 local land = require("land")
 local city = require("city")
 local C = require("combat")
+local people = require("people")
 local acts = require("moves")
 
 local M = {}
@@ -1397,7 +1398,7 @@ function M.wear(p, id)
     game.ui_set(p, "suit_i", suit and { icon = "i_su_" .. id } or nil)
     if not suit then
         C.soften(p, 4)
-        game.rig(p, game.prop(p, "own_rig") or "player")
+        people.own_body(p)
         return nil
     end
     u = { p = p, suit = suit, v = { x = 0, y = 0, z = 0 }, n = 0, ready = 0, hold = true, now = game.time() }

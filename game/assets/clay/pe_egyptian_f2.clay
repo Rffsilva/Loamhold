@@ -1,0 +1,44 @@
+model pe_egyptian_f2 "a woman in egyptian clothes, build 2"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color cream #f4eee0 rough=0.95
+color sole #1e1612 rough=0.95
+color gold #dca83c rough=0.95
+color turquoise #3aa098 rough=0.95
+color blue #2c5ca8 rough=0.95
+part hips at=0,0.82,0
+  box at=0,0.06,0 size=0.221,0.21,0.385 round=0.06 color=cream
+  box at=0,-0.030,0 size=0.275,0.320,0.448 top=0.95 round=0.03 color=cream
+  box at=0,0.13,0 size=0.248,0.065,0.411 round=0.02 color=gold
+  box at=0.122,0.13,0 size=0.025,0.077,0.06 color=turquoise
+  box at=0.137,-0.045,0 size=0.03,0.29,0.1 color=blue
+  box at=0.142,-0.175,0 size=0.03,0.03,0.11 color=gold
+  box at=0.144,0.0,0 size=0.025,0.03,0.1 color=gold
+  box at=0.144,-0.085,0 size=0.025,0.03,0.1 color=gold
+part belly on hips at=0,0.16,0
+  box at=0,0.09,0 size=0.214,0.25,0.325 round=0.07 color=cream
+  box at=0,0.0,0 size=0.218,0.09,0.355 round=0.04 color=cream
+part torso on belly at=0,0.17,0
+  box at=0,0.12,0 size=0.225,0.3,0.4 round=0.08 color=cream
+  box at=0.101,0.1,0 size=0.09,0.17,0.312 round=0.045 color=cream
+  box at=0,0.205,0 size=0.255,0.135,0.360 top=0.8,0.62 round=0.03 color=gold
+  paint box at=0,0.225,0 size=1,0.028,1 color=turquoise only=gold
+  paint box at=0,0.175,0 size=1,0.024,1 color=blue only=gold
+  box at=0.139,0.13,0 size=0.03,0.03,0.200 round=0.01 color=gold
+part arm on torso at=0,0.22,0.28 pair
+  ball at=0,0.016,-0.036 size=0.174,0.158,0.174 color=cream
+  tube 0,0.02,-0.036 0,-0.06,-0.027 r=0.080,0.088 flat color=cream
+  cyl at=0,-0.052,-0.027 r=0.092 height=0.022 color=gold
+  cyl at=0,-0.12,-0.016 r=0.076 height=0.04 color=gold
+  cyl at=0,-0.12,-0.016 r=0.079 height=0.014 color=turquoise
+part elbow on arm at=0,-0.25,0
+part hand on elbow at=0,-0.202,0
+part leg on hips at=0,0,0.1 pair
+  box at=0,-0.185,-0.003 size=0.245,0.45,0.202 round=0.03 color=cream
+part knee on leg at=0,-0.394,0
+  box at=0,-0.12,0.001 size=0.265,0.33,0.214 top=0.94 round=0.02 color=cream
+  box at=0,-0.262,0.001 size=0.273,0.03,0.222 round=0.01 color=turquoise
+  box at=0,-0.232,0.001 size=0.269,0.03,0.222 round=0.01 color=gold
+part foot on knee at=0,-0.326,0
+  box at=0.04,-0.083,0 size=0.275,0.028,0.158 color=sole
+  tube 0.09,-0.07,-0.08 0.075,0.028,0 0.09,-0.07,0.08 r=0.016 color=gold
+  tube 0.0,-0.07,-0.078 0.0,0.035,0 0.0,-0.07,0.078 r=0.016 color=gold

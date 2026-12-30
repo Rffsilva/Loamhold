@@ -1,0 +1,34 @@
+format = 1
+model = "c7abfcdcdcf0e5c9793de65ab8e8cee2"
+size = [
+    12,
+    13,
+    3,
+]
+solid = 314
+description = "roman clothes"
+source = "written in Clay (assets/clay/i_o_roman.clay)"
+created = "2026-12-30T16:28:59Z"
+materials = [
+    [
+    2502,
+    182,
+],
+    [
+    2494,
+    105,
+],
+    [
+    2499,
+    27,
+],
+]
+
+[fine]
+model = "f1129e12b19cbab42091b21bde6d4646"
+size = [
+    45,
+    50,
+    12,
+]
+detail = 4

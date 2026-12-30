@@ -1,0 +1,24 @@
+format = 1
+model = "5e804354e31be63765924d1e7e450c7b"
+size = [
+    4,
+    4,
+    4,
+]
+solid = 26
+description = "part of the model pe_hair_9h"
+source = "part of assets/clay/pe_hair_9h.clay"
+created = "2026-12-30T16:32:31Z"
+materials = [[
+    1263,
+    26,
+]]
+
+[fine]
+model = "80026fc644cb0bc2f9a8a859ca4a5047"
+size = [
+    31,
+    25,
+    30,
+]
+detail = 8

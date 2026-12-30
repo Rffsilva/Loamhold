@@ -126,6 +126,7 @@ end
 
 ---------------------------------------------------------------- the list of worlds
 
+-- (hero: the look of the player, a text of people.luau; before 0.40 the name of one of eight characters)
 -- "me_world3" = "uid|land|hard|hero|x,z|name"; what is where on the land is
 -- in "me_place3" and "me_place3b" (lands.luau).
 function M.worlds(p)
@@ -173,7 +174,7 @@ end
 -- used again, so what is left of them does no harm).
 local function keys(fn)
     for _, k in {
-        "started", "bag1", "bag2", "worn", "food", "day", "hour", "at", "home", "satchel", "satchel_at", "satchel_look", "opened_map", "rifts", "pages", "page_last", "cr_found", "cr_made", "xp", "suit", "wolf", "pets", "llama", "oath", "founded", "town", "ts", "ta", "town_kit",
+        "started", "bag1", "bag2", "worn", "outfit", "hide", "food", "day", "hour", "at", "home", "satchel", "satchel_at", "satchel_look", "opened_map", "rifts", "pages", "page_last", "cr_found", "cr_made", "xp", "suit", "wolf", "pets", "llama", "oath", "founded", "town", "ts", "ta", "town_kit",
         "town_keys", "wore_suit", "trial_won", "ran_town", "opened_bag", "ate", "planted", "loot1", "loot2", "loot3", "loot4", "loot5", "loot6", "hoards", "deep", "met_king",
         "won_harrow", "won_bramble", "won_crag", "won_dune", "won_rime", "won_heart", "won_bull",
         "sh_pick", "tr_start", "tr_suits", "tr_seen", "tr_fighter", "tr_crafter", "tr_builder", "tr_explorer",
@@ -244,7 +245,7 @@ function M.bring_old(p)
     if game.data(p, "me_count") or game.data(p, "started") ~= 3 then
         return
     end
-    local w = M.add_world(p, { land = "overland", hard = "normal", hero = "wayfarer", seed = "", name = "My first world" })
+    local w = M.add_world(p, { land = "overland", hard = "normal", hero = "", seed = "", name = "My first world" })
     keys(function(k)
         local v = game.data(p, k)
         if v ~= nil then

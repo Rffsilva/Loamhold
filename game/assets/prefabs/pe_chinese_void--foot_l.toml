@@ -1,0 +1,30 @@
+format = 1
+model = "43e3e72de0f5bc04a4447fbda366c5e3"
+size = [
+    5,
+    3,
+    3,
+]
+solid = 15
+description = "part of the model pe_chinese_void"
+source = "part of assets/clay/pe_chinese_void.clay"
+created = "2026-12-30T16:31:06Z"
+materials = [
+    [
+    1266,
+    13,
+],
+    [
+    2477,
+    2,
+],
+]
+
+[fine]
+model = "d65d1dca70e20930df59480cd884dab0"
+size = [
+    36,
+    18,
+    20,
+]
+detail = 8

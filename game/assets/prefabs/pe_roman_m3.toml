@@ -1,0 +1,38 @@
+format = 1
+model = "5d60d3f15fd44eb717976b20eea7ad24"
+size = [
+    8,
+    24,
+    13,
+]
+solid = 645
+description = "a man in roman clothes, build 3"
+source = "written in Clay (assets/clay/pe_roman_m3.clay)"
+created = "2026-12-30T16:29:47Z"
+materials = [
+    [
+    2502,
+    459,
+],
+    [
+    2494,
+    161,
+],
+    [
+    3250,
+    16,
+],
+    [
+    2500,
+    9,
+],
+]
+
+[fine]
+model = "30c631fb7d0337c5faba58a0c5bac8ca"
+size = [
+    58,
+    191,
+    102,
+]
+detail = 8

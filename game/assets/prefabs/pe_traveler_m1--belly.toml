@@ -1,0 +1,24 @@
+format = 1
+model = "31b734f44aa6136ed32d546cc3edc22c"
+size = [
+    4,
+    4,
+    6,
+]
+solid = 70
+description = "part of the model pe_traveler_m1"
+source = "part of assets/clay/pe_traveler_m1.clay"
+created = "2026-12-30T16:29:34Z"
+materials = [[
+    2159,
+    70,
+]]
+
+[fine]
+model = "5c5e7cad7962ada46011412e0362066d"
+size = [
+    28,
+    32,
+    44,
+]
+detail = 8

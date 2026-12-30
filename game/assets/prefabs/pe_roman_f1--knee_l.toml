@@ -1,0 +1,24 @@
+format = 1
+model = "ac4d2a4cf78912867252e130e9646f4c"
+size = [
+    4,
+    6,
+    4,
+]
+solid = 60
+description = "part of the model pe_roman_f1"
+source = "part of assets/clay/pe_roman_f1.clay"
+created = "2026-12-30T16:29:47Z"
+materials = [[
+    2502,
+    60,
+]]
+
+[fine]
+model = "6ea4e5930df920a9e1eae3691cf9ee85"
+size = [
+    32,
+    42,
+    26,
+]
+detail = 8

@@ -1,0 +1,24 @@
+format = 1
+model = "76c5bd5e7a7d5818a53aec59e7dbc71a"
+size = [
+    3,
+    6,
+    3,
+]
+solid = 15
+description = "part of the model pe_skin_2_3"
+source = "part of assets/clay/pe_skin_2_3.clay"
+created = "2026-12-30T16:31:00Z"
+materials = [[
+    1262,
+    15,
+]]
+
+[fine]
+model = "1ea6e8889a39b5ec4e66b115437d7c47"
+size = [
+    20,
+    42,
+    20,
+]
+detail = 8

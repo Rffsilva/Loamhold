@@ -1,0 +1,38 @@
+format = 1
+model = "0e8bcd42831ed6841424e69ef46bbc1b"
+size = [
+    7,
+    24,
+    12,
+]
+solid = 583
+description = "norse clothes, gone over to the void"
+source = "written in Clay (assets/clay/pe_norse_void.clay)"
+created = "2026-12-30T16:30:40Z"
+materials = [
+    [
+    2475,
+    272,
+],
+    [
+    2327,
+    256,
+],
+    [
+    2477,
+    49,
+],
+    [
+    1266,
+    6,
+],
+]
+
+[fine]
+model = "8884937dbbf587cee36b6fe6d069675c"
+size = [
+    50,
+    188,
+    92,
+]
+detail = 8

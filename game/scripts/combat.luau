@@ -28,6 +28,7 @@ end
 C.unit = unit
 
 local flair = require("flair")
+local people = require("people")
 
 local function flat(v)
     return unit(v.x, 0, v.z)
@@ -276,7 +277,11 @@ function C.unbuff(p, key)
         m.buffs[key] = nil
         if game.entity(p) then
             if b.rig then
-                game.rig(p, m.rig or game.prop(p, "own_rig") or "player")
+                if m.rig then
+                    game.rig(p, m.rig)
+                else
+                    people.own_body(p)
+                end
             end
             body(p)
             if b.on_end then

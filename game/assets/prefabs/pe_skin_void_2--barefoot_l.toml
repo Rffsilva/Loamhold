@@ -1,0 +1,24 @@
+format = 1
+model = "487463b0dbb5b05b5efeef3cd439679f"
+size = [
+    5,
+    3,
+    3,
+]
+solid = 9
+description = "part of the model pe_skin_void_2"
+source = "part of assets/clay/pe_skin_void_2.clay"
+created = "2026-12-30T16:31:14Z"
+materials = [[
+    2327,
+    9,
+]]
+
+[fine]
+model = "d14b27b8da5a00dee0bf36a4988d716d"
+size = [
+    33,
+    18,
+    18,
+]
+detail = 8

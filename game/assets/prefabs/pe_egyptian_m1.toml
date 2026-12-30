@@ -1,0 +1,38 @@
+format = 1
+model = "f23175f3879ac4334082b6cf6f2fa444"
+size = [
+    5,
+    23,
+    11,
+]
+solid = 303
+description = "a man in egyptian clothes, build 1"
+source = "written in Clay (assets/clay/pe_egyptian_m1.clay)"
+created = "2026-12-30T16:30:29Z"
+materials = [
+    [
+    2502,
+    274,
+],
+    [
+    3250,
+    16,
+],
+    [
+    2499,
+    10,
+],
+    [
+    2465,
+    3,
+],
+]
+
+[fine]
+model = "0fcd1abaaee7390bbf9d99e9f7be809e"
+size = [
+    40,
+    182,
+    86,
+]
+detail = 8

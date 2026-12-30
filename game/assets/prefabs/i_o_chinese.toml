@@ -1,0 +1,30 @@
+format = 1
+model = "c78970e43f6de52e40828d6e6fa81d96"
+size = [
+    13,
+    13,
+    3,
+]
+solid = 249
+description = "chinese clothes"
+source = "written in Clay (assets/clay/i_o_chinese.clay)"
+created = "2026-12-30T16:29:08Z"
+materials = [
+    [
+    2488,
+    215,
+],
+    [
+    2499,
+    34,
+],
+]
+
+[fine]
+model = "c46528c6dcd62e634236ceeac96a5479"
+size = [
+    52,
+    52,
+    10,
+]
+detail = 4

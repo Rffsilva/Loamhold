@@ -1,0 +1,30 @@
+format = 1
+model = "b9dbbf5c81400d3f0033a1dc1e900ed7"
+size = [
+    5,
+    6,
+    7,
+]
+solid = 121
+description = "part of the model pe_roman_m1"
+source = "part of assets/clay/pe_roman_m1.clay"
+created = "2026-12-30T16:29:39Z"
+materials = [
+    [
+    2502,
+    79,
+],
+    [
+    2494,
+    42,
+],
+]
+
+[fine]
+model = "a48f185bafb283f57ed8a905625ddd3e"
+size = [
+    35,
+    47,
+    52,
+]
+detail = 8

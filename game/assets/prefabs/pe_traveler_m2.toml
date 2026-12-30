@@ -1,0 +1,54 @@
+format = 1
+model = "bca75294bd6069e0031129a64a7eeb54"
+size = [
+    6,
+    24,
+    12,
+]
+solid = 487
+description = "a man in traveler clothes, build 2"
+source = "written in Clay (assets/clay/pe_traveler_m2.clay)"
+created = "2026-12-30T16:29:34Z"
+materials = [
+    [
+    2501,
+    185,
+],
+    [
+    2159,
+    149,
+],
+    [
+    2486,
+    68,
+],
+    [
+    2500,
+    56,
+],
+    [
+    3255,
+    11,
+],
+    [
+    2492,
+    9,
+],
+    [
+    2502,
+    7,
+],
+    [
+    3250,
+    2,
+],
+]
+
+[fine]
+model = "fee83f7649939942a9689243fad67b1b"
+size = [
+    43,
+    188,
+    94,
+]
+detail = 8

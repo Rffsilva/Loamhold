@@ -1,5 +1,5 @@
 {
-  "description": "A new world as the smith, back to the main menu, and on with it",
+  "description": "A new world as somebody made in the creator, back to the main menu, and on with it",
   "world": "main",
   "bots": [
     "ana"
@@ -25,7 +25,52 @@
       "inputs": [
         {
           "bot": "ana",
-          "click": "h_pick_2"
+          "click": "k_sex_2"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "k_build_3"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "k_skin_6"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "k_face_more"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "k_hair_less"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "k_shade_8"
         }
       ]
     },

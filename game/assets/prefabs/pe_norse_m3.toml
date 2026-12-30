@@ -1,0 +1,50 @@
+format = 1
+model = "02f7a6f1fd53aa783b8925e4c2caf583"
+size = [
+    7,
+    24,
+    13,
+]
+solid = 784
+description = "a man in norse clothes, build 3"
+source = "written in Clay (assets/clay/pe_norse_m3.clay)"
+created = "2026-12-30T16:30:33Z"
+materials = [
+    [
+    2478,
+    376,
+],
+    [
+    2469,
+    118,
+],
+    [
+    2500,
+    105,
+],
+    [
+    2486,
+    101,
+],
+    [
+    2491,
+    78,
+],
+    [
+    2487,
+    4,
+],
+    [
+    3250,
+    2,
+],
+]
+
+[fine]
+model = "6e32485619696866f5f8799600be573f"
+size = [
+    55,
+    190,
+    98,
+]
+detail = 8

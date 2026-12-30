@@ -1,0 +1,38 @@
+format = 1
+model = "d7744f548337e3f3eb5064ee460faee8"
+size = [
+    3,
+    9,
+    3,
+]
+solid = 25
+description = "part of the model pe_celtic_f1"
+source = "part of assets/clay/pe_celtic_f1.clay"
+created = "2026-12-30T16:30:03Z"
+materials = [
+    [
+    2478,
+    11,
+],
+    [
+    2472,
+    5,
+],
+    [
+    2498,
+    5,
+],
+    [
+    2481,
+    4,
+],
+]
+
+[fine]
+model = "4f2f3d26efbc96960358ef1bd58667cb"
+size = [
+    20,
+    71,
+    20,
+]
+detail = 8

@@ -1,0 +1,30 @@
+format = 1
+model = "d6dc9f84b60b91c4306c08fcece80db8"
+size = [
+    5,
+    7,
+    4,
+]
+solid = 107
+description = "part of the model pe_chinese_f3"
+source = "part of assets/clay/pe_chinese_f3.clay"
+created = "2026-12-30T16:30:57Z"
+materials = [
+    [
+    2488,
+    86,
+],
+    [
+    2335,
+    21,
+],
+]
+
+[fine]
+model = "b45192521bf96869a23f99dc4ef9ddec"
+size = [
+    40,
+    52,
+    32,
+]
+detail = 8

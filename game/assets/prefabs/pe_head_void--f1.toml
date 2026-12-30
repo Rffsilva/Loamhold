@@ -1,0 +1,24 @@
+format = 1
+model = "9985d051f75c1d21fb41e83f0ad916a2"
+size = [
+    4,
+    5,
+    4,
+]
+solid = 45
+description = "part of the model pe_head_void"
+source = "part of assets/clay/pe_head_void.clay"
+created = "2026-12-30T16:31:50Z"
+materials = [[
+    2327,
+    45,
+]]
+
+[fine]
+model = "4549d37b9097e7c4c93d6302f725378a"
+size = [
+    32,
+    38,
+    25,
+]
+detail = 8

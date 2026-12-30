@@ -33,7 +33,7 @@ def rigs(pattern, *but):
 
 slim = ["suit_moldwarp", "suit_cinderwing"]
 groups = {
-    "player": rigs("hero_*") + ["person_dark"],
+    "player": ["person_dark"],
     "suit_cinderwing": slim,
     "suit_anvilgale": rigs("suit_*", *slim),
 }

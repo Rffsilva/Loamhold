@@ -31,6 +31,7 @@ M.ORDER = {
     "sulfur", "tea_leaves", "tea_seeds", "rock_tea", "fire_cloth",
     "grapple", "belt_lantern", "parachute", "silver_necklace", "sand_veil", "smoke_pot", "fire_scarf",
     "marble", "marble_statue", "concrete", "olives", "olive_sapling", "olive_oil", "oil_lamp",
+    "o_roman", "o_celtic", "o_inca", "o_egyptian", "o_norse", "o_chinese",
 }
 
 local I = {}
@@ -212,6 +213,14 @@ item("silver_necklace", "Silver necklace", "Worn round the neck. Your blows hurt
 item("sand_veil", "Sand veil", "Worn over the face. You see through sandstorms", { max = 1, utility = true })
 item("smoke_pot", "Peat smoke pot", "Worn on the belt. Its key fills the place with smoke for 8 seconds:\nfoes lose track of whoever stands in it, until they strike.\nNever used up; it rests 40 seconds", { max = 1, utility = true })
 item("fire_scarf", "Fire-washed scarf", "Worn round the neck. Lava and flames on the ground\ndo you only a third of their harm", { max = 1, utility = true })
+
+-- Clothes in the manner of each land (people.luau): only for looks, in a slot of their own, and never worn out.
+item("o_roman", "Roman clothes", "A white tunic with a red cloak, the leather tanned with olive oil.\nShows wherever no armor does", { max = 1, outfit = "roman" })
+item("o_celtic", "Celtic clothes", "Green wool in checks, held by a clasp of amber.\nShows wherever no armor does", { max = 1, outfit = "celtic" })
+item("o_inca", "Inca clothes", "A tunic of woven squares and a mantle of qompi.\nShows wherever no armor does", { max = 1, outfit = "inca" })
+item("o_egyptian", "Egyptian clothes", "White linen and papyrus under a wide collar.\nShows wherever no armor does", { max = 1, outfit = "egyptian" })
+item("o_norse", "Viking clothes", "A blue tunic of sailcloth with fur on the shoulders.\nShows wherever no armor does", { max = 1, outfit = "norse" })
+item("o_chinese", "Chinese clothes", "A crimson robe of cloth that was washed in fire.\nShows wherever no armor does", { max = 1, outfit = "chinese" })
 
 -- For the dead cities: what brings a wall down.
 item("fireworks", "Fireworks", "Right click: a rocket opens in the sky. In a dead city it draws the dead there.\nIn a town's warehouse: fewer raiders dare to come", { max = 32 })
@@ -501,7 +510,7 @@ for i, part in M.PARTS do
     at("loom", "bonehide_" .. part, 1, { ["hide_" .. part] = 1, bone = ({ 3, 5, 4, 2 })[i], gloom = ({ 1, 2, 2, 1 })[i] }, 3)
 end
 
--- What is worn in the utility slots, each from the material of its land. A land's materials come with
+-- What is worn in the utility slots, and the clothes of the lands, each from the material of its land. A land's materials come with
 -- the land: until an item of that name is there, nothing can be made of it.
 local OF_LAND = {}
 for _, t in {
@@ -512,6 +521,12 @@ for _, t in {
     { "loom", "sand_veil", "papyrus", { papyrus = 3, cloth = 3 } },
     { "forge", "smoke_pot", "peat", { peat = 4, barley = 4, copper = 1 } },
     { "loom", "fire_scarf", "fire_cloth", { fire_cloth = 2 } },
+    { "loom", "o_roman", "olive_oil", { cloth = 4, olive_oil = 2 } },
+    { "loom", "o_celtic", "amber", { cloth = 4, amber = 3 } },
+    { "loom", "o_inca", "qompi", { cloth = 2, qompi = 4 } },
+    { "loom", "o_egyptian", "papyrus", { cloth = 3, papyrus = 4 } },
+    { "loom", "o_norse", "sailcloth", { cloth = 2, sailcloth = 4 } },
+    { "loom", "o_chinese", "fire_cloth", { cloth = 4, fire_cloth = 2 } },
 } do
     local there = true
     for id in t[4] do

@@ -1,0 +1,38 @@
+format = 1
+model = "2c52629395318d02812284c96c5c662d"
+size = [
+    4,
+    9,
+    4,
+]
+solid = 44
+description = "part of the model pe_norse_f3"
+source = "part of assets/clay/pe_norse_f3.clay"
+created = "2026-12-30T16:30:51Z"
+materials = [
+    [
+    2486,
+    19,
+],
+    [
+    2500,
+    17,
+],
+    [
+    2491,
+    6,
+],
+    [
+    2501,
+    2,
+],
+]
+
+[fine]
+model = "27a2671ee5467ab0ed9df9ea9cc9aac6"
+size = [
+    26,
+    65,
+    26,
+]
+detail = 8

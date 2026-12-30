@@ -1,0 +1,24 @@
+format = 1
+model = "660bbe3d8a1b9189ca5c6087edf5d19b"
+size = [
+    5,
+    4,
+    8,
+]
+solid = 120
+description = "part of the model pe_chinese_m3"
+source = "part of assets/clay/pe_chinese_m3.clay"
+created = "2026-12-30T16:30:59Z"
+materials = [[
+    2488,
+    120,
+]]
+
+[fine]
+model = "91d12db2ef44c98144aa07a5475a3e37"
+size = [
+    36,
+    32,
+    58,
+]
+detail = 8

@@ -1,0 +1,24 @@
+format = 1
+model = "75eb576a9a412bb7cf1d2da0ea68ac1b"
+size = [
+    4,
+    23,
+    12,
+]
+solid = 276
+description = "what is worn under armour, gone over to the void"
+source = "written in Clay (assets/clay/pe_under_void.clay)"
+created = "2026-12-30T16:40:58Z"
+materials = [[
+    2327,
+    276,
+]]
+
+[fine]
+model = "cbe11e18e93b8be3365440f3f278c8b0"
+size = [
+    32,
+    181,
+    92,
+]
+detail = 8

@@ -1,0 +1,38 @@
+format = 1
+model = "e35bf6fd26741192726a13e6ea7188f3"
+size = [
+    6,
+    24,
+    13,
+]
+solid = 849
+description = "a woman in chinese clothes, build 3"
+source = "written in Clay (assets/clay/pe_chinese_f3.clay)"
+created = "2026-12-30T16:30:57Z"
+materials = [
+    [
+    2488,
+    706,
+],
+    [
+    2335,
+    135,
+],
+    [
+    2499,
+    5,
+],
+    [
+    2502,
+    3,
+],
+]
+
+[fine]
+model = "cc879c2bc5f1d5d3c83469beee23fc5e"
+size = [
+    46,
+    189,
+    102,
+]
+detail = 8

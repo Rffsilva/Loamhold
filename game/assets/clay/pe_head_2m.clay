@@ -1,0 +1,117 @@
+model pe_head_2m "heads and faces, skin 2"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color white #f4efe6 rough=0.95
+color e_brown #4a2c18 rough=0.95
+color e_blue #3a78b0 rough=0.95
+color e_grey #5a6a74 rough=0.95
+color e_green #4a7a48 rough=0.95
+color e_dark #1a1412 rough=0.95
+color brow #2e221c rough=0.95
+color lip #a8544c rough=0.95
+color skin #e2b18c rough=0.95
+color blush #cb8c70 rough=0.95
+part m1 at=0,1,0.00
+  box at=0,0.13,0 size=0.21,0.24,0.212 round=0.05 color=skin
+  box at=0.03,0.14,0 size=0.205,0.175,0.212 round=0.035 color=skin
+  box at=0.03,0.06,0 size=0.205,0.095,0.198 round=0.03 color=skin
+  ball at=0.0,0.12,0.111 size=0.05,0.06,0.03 pair color=skin
+  cyl at=0.005,0.0,0 r=0.058 height=0.09 color=skin
+  box at=0.12050000000000001,0.138,0.05 size=0.032,0.036,0.05 pair color=white
+  box at=0.12150000000000001,0.138,0.046 size=0.034,0.036,0.028 pair color=e_brown
+  box at=0.12050000000000001,0.18,0.05 size=0.036,0.018,0.054 turn=0,0,0 pair color=brow
+  box at=0.136,0.108,0 size=0.038,0.05,0.032 top=0.55,0.8 color=blush
+  box at=0.12050000000000001,0.062,0 size=0.034,0.016,0.06 color=blush
+part m2 at=0,1,0.45
+  box at=0,0.13,0 size=0.21,0.24,0.212 round=0.05 color=skin
+  box at=0.03,0.14,0 size=0.205,0.175,0.212 round=0.035 color=skin
+  box at=0.03,0.06,0 size=0.205,0.095,0.198 round=0.03 color=skin
+  ball at=0.0,0.12,0.111 size=0.05,0.06,0.03 pair color=skin
+  cyl at=0.005,0.0,0 r=0.058 height=0.09 color=skin
+  box at=0.12050000000000001,0.138,0.052 size=0.032,0.046,0.052 pair color=white
+  box at=0.12150000000000001,0.138,0.048 size=0.034,0.046,0.028 pair color=e_blue
+  box at=0.12050000000000001,0.188,0.05 size=0.036,0.013,0.044 turn=0,-8,0 pair color=brow
+  box at=0.134,0.1,0 size=0.034,0.034,0.03 top=0.55,0.8 color=blush
+  box at=0.12050000000000001,0.058,0 size=0.034,0.016,0.044 color=blush
+  box at=0.12050000000000001,0.07,0.026 size=0.032,0.014,0.014 pair color=blush
+  box at=0.11950000000000001,0.095,0.07 size=0.032,0.024,0.036 pair color=blush
+part m3 at=0,1,0.90
+  box at=0,0.13,0 size=0.21,0.24,0.212 round=0.05 color=skin
+  box at=0.03,0.14,0 size=0.205,0.175,0.212 round=0.035 color=skin
+  box at=0.03,0.06,0 size=0.205,0.095,0.198 round=0.03 color=skin
+  ball at=0.0,0.12,0.111 size=0.05,0.06,0.03 pair color=skin
+  cyl at=0.005,0.0,0 r=0.058 height=0.09 color=skin
+  box at=0.12050000000000001,0.136,0.05 size=0.032,0.024,0.05 pair color=white
+  box at=0.12150000000000001,0.136,0.046 size=0.034,0.024,0.026 pair color=e_grey
+  box at=0.12050000000000001,0.165,0.05 size=0.036,0.026,0.062 turn=0,14,0 pair color=brow
+  box at=0.138,0.11,0 size=0.042,0.062,0.04 top=0.55,0.8 color=blush
+  box at=0.12050000000000001,0.056,0 size=0.034,0.016,0.07 color=blush
+  box at=0.12050000000000001,0.215,0 size=0.032,0.008,0.075 color=blush
+part m4 at=0,1,1.35
+  box at=0,0.13,0 size=0.21,0.24,0.212 round=0.05 color=skin
+  box at=0.03,0.14,0 size=0.205,0.175,0.212 round=0.035 color=skin
+  box at=0.03,0.06,0 size=0.205,0.095,0.198 round=0.03 color=skin
+  ball at=0.0,0.12,0.111 size=0.05,0.06,0.03 pair color=skin
+  cyl at=0.005,0.0,0 r=0.058 height=0.09 color=skin
+  box at=0.12050000000000001,0.142,0.047 size=0.032,0.032,0.044 pair color=white
+  box at=0.12150000000000001,0.142,0.043 size=0.034,0.032,0.026 pair color=e_green
+  box at=0.12050000000000001,0.182,0.05 size=0.036,0.015,0.05 turn=0,-4,0 pair color=brow
+  box at=0.142,0.105,0 size=0.050,0.076,0.028 top=0.55,0.8 color=blush
+  box at=0.12050000000000001,0.05,0 size=0.034,0.016,0.05 color=blush
+  box at=0.12050000000000001,0.061,0.03 size=0.032,0.014,0.014 color=blush
+part m5 at=0,1,1.80
+  box at=0,0.13,0 size=0.21,0.24,0.212 round=0.05 color=skin
+  box at=0.03,0.14,0 size=0.205,0.175,0.212 round=0.035 color=skin
+  box at=0.03,0.06,0 size=0.205,0.095,0.198 round=0.03 color=skin
+  ball at=0.0,0.12,0.111 size=0.05,0.06,0.03 pair color=skin
+  cyl at=0.005,0.0,0 r=0.058 height=0.09 color=skin
+  box at=0.12050000000000001,0.14,0.052 size=0.032,0.038,0.05 pair color=white
+  box at=0.12150000000000001,0.14,0.048 size=0.034,0.038,0.03 pair color=e_green
+  box at=0.12050000000000001,0.183,0.05 size=0.036,0.014,0.048 turn=0,-6,0 pair color=brow
+  box at=0.134,0.103,0 size=0.034,0.036,0.034 top=0.55,0.8 color=blush
+  box at=0.12050000000000001,0.058,0 size=0.034,0.022,0.066 color=lip
+  box at=0.12050000000000001,0.07,0.037 size=0.032,0.014,0.014 pair color=lip
+  box at=0.12250000000000001,0.062,0 size=0.034,0.01,0.05 color=white
+  box at=0.11950000000000001,0.108,0.045 size=0.032,0.009,0.009 pair color=blush
+  box at=0.11950000000000001,0.098,0.062 size=0.032,0.009,0.009 pair color=blush
+  box at=0.11950000000000001,0.11,0.075 size=0.032,0.009,0.009 pair color=blush
+  box at=0.11950000000000001,0.092,0.08 size=0.032,0.009,0.009 pair color=blush
+  box at=0.11950000000000001,0.09,0.046 size=0.032,0.009,0.009 pair color=blush
+part m6 at=0,1,2.25
+  box at=0,0.13,0 size=0.21,0.24,0.212 round=0.05 color=skin
+  box at=0.03,0.14,0 size=0.205,0.175,0.212 round=0.035 color=skin
+  box at=0.03,0.06,0 size=0.205,0.095,0.198 round=0.03 color=skin
+  ball at=0.0,0.12,0.111 size=0.05,0.06,0.03 pair color=skin
+  cyl at=0.005,0.0,0 r=0.058 height=0.09 color=skin
+  box at=0.12050000000000001,0.135,0.05 size=0.032,0.026,0.044 pair color=white
+  box at=0.12150000000000001,0.135,0.046 size=0.034,0.026,0.024 pair color=e_blue
+  box at=0.12050000000000001,0.172,0.05 size=0.036,0.022,0.056 turn=0,-10,0 pair color=brow
+  box at=0.140,0.106,0 size=0.046,0.06,0.042 top=0.55,0.8 color=blush
+  box at=0.12050000000000001,0.054,0 size=0.034,0.016,0.058 color=blush
+  box at=0.12050000000000001,0.112,0.058 size=0.032,0.008,0.04 pair color=blush
+  box at=0.12050000000000001,0.205,0 size=0.032,0.008,0.1 color=blush
+  box at=0.12050000000000001,0.222,0 size=0.032,0.008,0.07 color=blush
+  tube 0.1325,0.095,0.032 0.1325,0.07,0.048 r=0.006 pair color=blush
+part m7 at=0,1,2.70
+  box at=0,0.13,0 size=0.21,0.24,0.212 round=0.05 color=skin
+  box at=0.03,0.14,0 size=0.205,0.175,0.212 round=0.035 color=skin
+  box at=0.03,0.06,0 size=0.205,0.095,0.198 round=0.03 color=skin
+  ball at=0.0,0.12,0.111 size=0.05,0.06,0.03 pair color=skin
+  cyl at=0.005,0.0,0 r=0.058 height=0.09 color=skin
+  box at=0.12050000000000001,0.137,0.05 size=0.032,0.03,0.048 pair color=white
+  box at=0.12150000000000001,0.137,0.046 size=0.034,0.03,0.026 pair color=e_brown
+  box at=0.12050000000000001,0.174,0.05 size=0.036,0.021,0.056 turn=0,8,0 pair color=brow
+  box at=0.138,0.107,0 size=0.042,0.05,0.038 top=0.55,0.8 color=blush
+  box at=0.12050000000000001,0.058,0 size=0.034,0.016,0.056 color=blush
+  box at=0.12250000000000001,0.15,0.068 size=0.036,0.12,0.011 turn=0,-8,0 color=blush
+part m8 at=0,1,3.15
+  box at=0,0.13,0 size=0.21,0.24,0.212 round=0.05 color=skin
+  box at=0.03,0.14,0 size=0.205,0.175,0.212 round=0.035 color=skin
+  box at=0.03,0.06,0 size=0.205,0.095,0.198 round=0.03 color=skin
+  ball at=0.0,0.12,0.111 size=0.05,0.06,0.03 pair color=skin
+  cyl at=0.005,0.0,0 r=0.058 height=0.09 color=skin
+  box at=0.12050000000000001,0.138,0.05 size=0.032,0.022,0.056 pair color=white
+  box at=0.12150000000000001,0.138,0.046 size=0.034,0.022,0.03 pair color=e_dark
+  box at=0.12050000000000001,0.172,0.05 size=0.036,0.013,0.056 turn=0,-12,0 pair color=brow
+  box at=0.134,0.104,0 size=0.034,0.044,0.03 top=0.55,0.8 color=blush
+  box at=0.12050000000000001,0.056,0 size=0.034,0.016,0.048 color=blush
+  box at=0.12050000000000001,0.105,0.082 size=0.032,0.012,0.03 turn=0,14,0 pair color=blush

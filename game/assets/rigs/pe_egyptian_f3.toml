@@ -1,0 +1,79 @@
+description = "a woman in egyptian clothes, build 3"
+
+[[parts]]
+name = "hips"
+model = "pe_egyptian_f3--hips"
+pivot = [0.0, 0.8199999928474426, 0.0]
+offset = [0.0078125, 0.008125007152557373, 0.0]
+
+[[parts]]
+name = "belly"
+model = "pe_egyptian_f3--belly"
+parent = "hips"
+pivot = [0.0, 0.1600000262260437, 0.0]
+offset = [0.0, 0.08640623092651367, 0.0]
+
+[[parts]]
+name = "torso"
+model = "pe_egyptian_f3--torso"
+parent = "belly"
+pivot = [0.0, 0.16999995708465576, 0.0]
+offset = [0.01953125, 0.12343752384185791, 0.0]
+
+[[parts]]
+name = "arm_r"
+model = "pe_egyptian_f3--arm_r"
+parent = "torso"
+pivot = [0.0, 0.2200000286102295, 0.2800000011920929]
+offset = [0.0, -0.018437504768371582, -0.0026562511920928955]
+
+[[parts]]
+name = "arm_l"
+model = "pe_egyptian_f3--arm_l"
+parent = "torso"
+pivot = [0.0, 0.2200000286102295, -0.2800000011920929]
+offset = [0.0, -0.018437504768371582, 0.0026562511920928955]
+
+[[parts]]
+name = "leg_r"
+model = "pe_egyptian_f3--leg_r"
+parent = "hips"
+pivot = [0.0, 0.0, 0.10000000149011612]
+offset = [0.0, -0.19890624284744263, 0.00937499850988388]
+
+[[parts]]
+name = "leg_l"
+model = "pe_egyptian_f3--leg_l"
+parent = "hips"
+pivot = [0.0, 0.0, -0.10000000149011612]
+offset = [0.0, -0.19890624284744263, -0.00937499850988388]
+
+[[parts]]
+name = "knee_r"
+model = "pe_egyptian_f3--knee_r"
+parent = "leg_r"
+pivot = [0.0, -0.39399999380111694, 0.0]
+offset = [0.0, -0.12131249904632568, 0.01718749850988388]
+
+[[parts]]
+name = "knee_l"
+model = "pe_egyptian_f3--knee_l"
+parent = "leg_l"
+pivot = [0.0, -0.39399999380111694, 0.0]
+offset = [0.0, -0.12131249904632568, -0.01718749850988388]
+
+[[parts]]
+name = "foot_r"
+model = "pe_egyptian_f3--foot_r"
+parent = "knee_r"
+pivot = [0.0, -0.32600000500679016, 0.0]
+offset = [0.04296875, -0.025781244039535522, 0.0015624985098838806]
+
+[[parts]]
+name = "foot_l"
+model = "pe_egyptian_f3--foot_l"
+parent = "knee_l"
+pivot = [0.0, -0.32600000500679016, 0.0]
+offset = [0.04296875, -0.025781244039535522, -0.0015624985098838806]
+
+[clips]
