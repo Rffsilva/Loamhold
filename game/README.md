@@ -52,6 +52,12 @@ makes the first one. **New world** lets you choose:
   or Minstrel. Each looks different and brings a small gift; after that they
   can all do the same things.
 
+**The world is vast.** Each kind of land is about 7 to 8 km across: ten minutes on a horse, half an hour on foot. No
+land ends at a line. The plains climb through foothills into the mountains, their trees draw closer until you stand in
+the forest, and seas, straits and rivers lie between many of the others. Coming into a land, you are told which way its
+dead city and its boss lie. The nearest other land is two or three kilometres from your start, some lie across the
+sea and some behind the mountains, so settle on the way, and join your towns by rail.
+
 You can keep six worlds. Each has its own land, bag, day and quests. A game
 saved before 0.15 is there as "My first world". When friends play with you,
 everyone is in the same world.
@@ -186,8 +192,8 @@ In the desert the wind now and then rises to a **sandstorm** that lasts one or t
 
 ## The map
 
-**M** opens your map. It is empty at first and fills in where you go: about 45 m around you, and up to 100 m from a
-mountain or in the air, so climb to see more. Under the ground you see nothing new. Ruins, lairs, dead cities and towns
+**M** opens your map. It is empty at first and fills in where you go: about 65 m around you, and up to 240 m from a
+mountain or in the air, so climb to see more. The plus and minus buttons go from one kilometre in view to thirty. Under the ground you see nothing new. Ruins, lairs, dead cities and towns
 show once you have seen the land they stand on, and your after-image always does.
 
 **Mark where I stand** puts a mark on it, with a name if you type one: a mine, a good view, a place to come back to. Click
@@ -298,8 +304,8 @@ center is built anew each time, from a log hall to a castle. A higher level adds
   hit harder, the Frost Star (snow) makes you jump higher,
   the Jade Pagoda (volcano) has your skills ready sooner. Visit them all before a big fight.
 - Trains: build a station in two towns (Town age, 120 planks and 120 stone each), choose one from above and click the rails. The line finds
-  its own way over hills and water, for 1 plank and 1 stone a metre, at most 900 m; a station has room for 4 lines. On the same panel you
-  set what the town sends: each click on a good changes how much of it stays. A train takes 120 of all goods together. Its treat goes from
+  its own way over hills and water, for 1 plank and 1 stone every 10 m, up to 16 km, so a line can lead from one land into the next; a station has room for 4 lines. Trains go twice as fast as a horse. On the same panel you
+  set what the town sends: each click on a good changes how much of it stays. A train takes 120 of all goods together, and 40 more for each kilometre of its line. Its treat goes from
   the start, down to 100. Press E at the carriage to ride along, and E again to get off. Trains stop while nobody is in the world.
 - Rich ground: yellow rings show it while you place a farm, woodcutter camp, quarry or coal pit. A workplace on it is 25% faster.
 - At level 3 a workplace becomes one of two things: a larger crew (12 villagers), or masters: 8 villagers who are 35% faster. At a camp, farm or
