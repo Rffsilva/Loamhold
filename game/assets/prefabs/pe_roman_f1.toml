@@ -1,22 +1,22 @@
 format = 1
-model = "c0a8a33f5eb9e0500b94f593475e7b15"
+model = "0543a868d753d9d93171910667cda953"
 size = [
     6,
     24,
     11,
 ]
-solid = 497
+solid = 504
 description = "a woman in roman clothes, build 1"
 source = "written in Clay (assets/clay/pe_roman_f1.clay)"
-created = "2026-12-30T16:29:47Z"
+created = "2026-12-30T17:05:47Z"
 materials = [
     [
     2502,
-    345,
+    362,
 ],
     [
     2494,
-    136,
+    126,
 ],
     [
     3250,
@@ -25,10 +25,10 @@ materials = [
 ]
 
 [fine]
-model = "1d12f18eb2ddf07251390dd04aa76a93"
+model = "338bbd592148a3dc5dbc8587f933f0e2"
 size = [
     46,
     188,
-    86,
+    88,
 ]
 detail = 8

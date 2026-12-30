@@ -1,30 +1,30 @@
 format = 1
-model = "8f3ba0ff5198027064cfb9127f31891f"
+model = "2467ccd1cee3a725bb8056d1e0620e93"
 size = [
-    3,
     4,
-    3,
+    4,
+    4,
 ]
-solid = 15
+solid = 20
 description = "part of the model pe_egyptian_f2"
 source = "part of assets/clay/pe_egyptian_f2.clay"
-created = "2026-12-30T16:30:36Z"
+created = "2026-12-30T17:05:53Z"
 materials = [
     [
     2502,
-    10,
+    16,
 ],
     [
     2499,
-    5,
+    4,
 ],
 ]
 
 [fine]
-model = "e2371ed142b5679b8770697f68790cfe"
+model = "ca94def5f8dbf0d33af24e43be94c275"
 size = [
-    24,
-    31,
-    24,
+    26,
+    32,
+    26,
 ]
 detail = 8

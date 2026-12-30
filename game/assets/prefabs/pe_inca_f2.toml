@@ -1,42 +1,46 @@
 format = 1
-model = "f526b64ac9a08ff028dc3cec1b3d0e10"
+model = "ef47e41a6aac1ddeabeeab90c28dcee3"
 size = [
     6,
     24,
     12,
 ]
-solid = 434
+solid = 452
 description = "a woman in inca clothes, build 2"
 source = "written in Clay (assets/clay/pe_inca_f2.clay)"
-created = "2026-12-30T16:30:13Z"
+created = "2026-12-30T17:05:53Z"
 materials = [
     [
     2494,
-    321,
+    328,
 ],
     [
     2499,
-    39,
+    42,
 ],
     [
     2473,
-    32,
+    38,
 ],
     [
     2335,
-    30,
+    28,
 ],
     [
     3250,
     12,
 ],
+    [
+    2502,
+    4,
+],
 ]
 
 [fine]
-model = "7ab9da1c398eaf266cd3f552c238c4bd"
+model = "566a78b9096dd5bbaa809b8989dea738"
 size = [
     44,
-    188,
-    90,
+    189,
+    96,
 ]
 detail = 8

@@ -32,9 +32,9 @@ part torso on belly at=0,0.17,0
   paint box at=-0.2,0.0,0 size=0.2,0.02,1 color=red only=turquoise
   ball at=0.140,0.19,0 size=0.04,0.075,0.075 color=gold
 part arm on torso at=0,0.22,0.28 pair
-  ball at=0,0.016,-0.064 size=0.156,0.142,0.156 color=red
-  tube 0,0.02,-0.064 0,-0.1,-0.038 r=0.072,0.080 flat color=red
-  cyl at=0,-0.092,-0.038 r=0.084 height=0.022 color=gold
+  ball at=0,0.016,-0.048 size=0.170,0.154,0.170 color=red
+  tube 0,0.02,-0.048 0,-0.1,-0.029 r=0.078,0.086 flat color=red
+  cyl at=0,-0.092,-0.029 r=0.090 height=0.022 color=gold
   cyl at=0,-0.21,0 r=0.060 height=0.03 color=gold
 part elbow on arm at=0,-0.25,0
 part hand on elbow at=0,-0.202,0

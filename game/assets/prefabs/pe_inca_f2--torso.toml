@@ -1,22 +1,22 @@
 format = 1
-model = "626dad0b2959d3af8fe0e38367ea9025"
+model = "4b4aa5cb9bf74bec415fd69cb38e21cf"
 size = [
     6,
     8,
-    11,
+    12,
 ]
-solid = 140
+solid = 143
 description = "part of the model pe_inca_f2"
 source = "part of assets/clay/pe_inca_f2.clay"
-created = "2026-12-30T16:30:13Z"
+created = "2026-12-30T17:05:53Z"
 materials = [
     [
     2494,
-    93,
+    103,
 ],
     [
     2473,
-    43,
+    36,
 ],
     [
     2499,
@@ -25,10 +25,10 @@ materials = [
 ]
 
 [fine]
-model = "5f88513fdc9d05a38bec223bd0d1d737"
+model = "b203d53baf61f5c12373872b3ea1f6fa"
 size = [
     43,
-    59,
-    84,
+    61,
+    90,
 ]
 detail = 8

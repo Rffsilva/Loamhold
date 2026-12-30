@@ -25,9 +25,9 @@ part torso on belly at=0,0.17,0
   paint box at=0,0.175,0 size=1,0.024,1 color=blue only=gold
   box at=0.161,0.13,0 size=0.03,0.03,0.223 round=0.01 color=gold
 part arm on torso at=0,0.22,0.28 pair
-  ball at=0,0.016,-0.001 size=0.203,0.184,0.203 color=cream
-  tube 0,0.02,-0.001 0,-0.06,-0.000 r=0.093,0.101 flat color=cream
-  cyl at=0,-0.052,-0.000 r=0.105 height=0.022 color=gold
+  ball at=0,0.016,0.000 size=0.232,0.210,0.232 color=cream
+  tube 0,0.02,0.000 0,-0.06,0.000 r=0.106,0.114 flat color=cream
+  cyl at=0,-0.052,0.000 r=0.118 height=0.022 color=gold
   cyl at=0,-0.12,-0.000 r=0.089 height=0.04 color=gold
   cyl at=0,-0.12,-0.000 r=0.092 height=0.014 color=turquoise
 part elbow on arm at=0,-0.25,0
