@@ -1,0 +1,9 @@
+model i_rock_tea "a bowl of dark tea on its saucer"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color a #f3efe4
+color b #a8431c
+color c #2f6fa8
+cyl at=0,0.04,0 r=0.36 height=0.06 color=a
+cyl 0,0.07,0 0,0.42,0 r=0.15,0.3 color=a
+cyl at=0,0.3,0 r=0.27 height=0.06 color=c
+cyl at=0,0.42,0 r=0.25 height=0.04 color=b

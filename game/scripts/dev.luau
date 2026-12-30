@@ -204,7 +204,7 @@ local function new_line(p)
             local x, z = math.floor(m.x + math.cos(a) * r), math.floor(m.z + math.sin(a) * r)
             local b = game.biome(x, z)
             local y = b ~= here and LANDS[b] and host.ground(x, z)
-            if y and y >= 3 and not town.found(p, { x = x, y = y, z = z }) then
+            if y and y >= 3 and math.abs(y - m.y) < 9 and not town.found(p, { x = x, y = y, z = z }) then
                 for _, o in town.own(p) do
                     if o ~= t then
                         lay(o)

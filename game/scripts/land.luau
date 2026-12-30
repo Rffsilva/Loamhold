@@ -6,6 +6,7 @@ local saves = require("saves")
 local bag = require("bag")
 local M = {}
 local B = items.B
+local CROP = items.CROP
 
 function M.key(x, y, z)
     return x .. "," .. y .. "," .. z
@@ -360,7 +361,7 @@ function M.set(p, name, x, y, z, turn, quiet)
         end
         if name == "lantern" or name == "wall_lantern" or name == "amber_lamp" or name == "oil_lamp" then
             M.lanterns[t] = true
-        elseif string.sub(name, 1, 4) == "crop" then
+        elseif CROP[name] then
             M.crops[t] = true
         elseif b.plant then
             M.plants[t] = true

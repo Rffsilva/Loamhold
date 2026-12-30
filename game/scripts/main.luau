@@ -650,7 +650,7 @@ end
 local LOOT = {
     { bread = 4, arrow = 12, coal = 8, bow = 1, iron_shovel = 1 }, { ingot = 5, lantern = 6, wool = 3, bone = 2, iron_sword = 1 },
     { starstone = 2, tonic = 2, gloom = 5, iron_plate = 1 }, { starstone = 3, ingot = 6, tonic = 3, star_boots = 1 },
-    { cinnabar = 8, fireworks = 6, starstone = 2, tonic = 2 }, { cinnabar = 6, fireworks = 4, crystal = 6, starstone = 3 }, -- the pagodas (volcano.luau)
+    { cinnabar = 8, fireworks = 6, starstone = 2, tonic = 2, fire_cloth = 1 }, { cinnabar = 6, fireworks = 4, rock_tea = 4, starstone = 3, fire_cloth = 1 }, -- the pagodas (volcano.luau)
 }
 
 -- A chest that stands in a lost place: what it holds jumps out, for each player once.
@@ -878,8 +878,8 @@ local function break_block(p, x, y, z, how)
     end
     if name == "tilled" then
         local up, crop = land.name(x, y + 1, z)
-        if crop and string.sub(up, 1, 4) == "crop" then
-            break_block(p, x, y + 1, z, how)
+        if crop and items.CROP[up] then
+            break_block(p, x, y + 1, z, how or "uprooted")
         end
     end
     land.remove(who, x, y, z)
@@ -893,18 +893,28 @@ local function break_block(p, x, y, z, how)
                 spill(bag.new("coal", 1), at)
             end
         end
-        if string.sub(name, 1, 4) == "crop" then
-            local ripe = name == "crop4"
-            spill(bag.new("seeds", if ripe then game.random(1, 3) else 1), at)
+        local crop = items.CROP[name]
+        if crop then
+            local of, ripe = crop.of, crop.ripe
+            local seeds = if not ripe then 1 elseif of.stays then game.random(0, 1) else game.random(1, 3)
+            if seeds > 0 then
+                spill(bag.new(crop.seed, seeds), at)
+            end
             if ripe then
-                spill(bag.new("wheat", game.random(1, 2) + (if game.random() < 0.06 * trees.rank(p, "green") then 1 else 0)), at)
+                spill(bag.new(of.gives, game.random(of.least, of.most) + (if game.random() < 0.06 * trees.rank(p, "green") then 1 else 0)), at)
                 trees.did(p, "builder", "grown", 1, 4, at)
                 flag(p, "harvested")
+                if of.stays and how ~= "uprooted" then
+                    land.set(who, of.name .. of.stays, x, y, z) -- the bush stays
+                end
             end
         elseif name == "grass" and game.random() < 0.2 then
             spill(bag.new("seeds", 1), at)
         elseif name == "leaves" and game.random() < 0.15 then
             spill(bag.new("berries", 1), at)
+        end
+        if b.also then
+            spill(bag.new(b.also, 1), at)
         end
         if b.xp then
             trees.did(p, "crafter", "ore", 1, b.xp, at)
@@ -2008,9 +2018,9 @@ end)
 
 game.every(10, function()
     for t in land.crops do
-        local stage = tonumber(string.sub(t.name, 5))
-        if stage < 4 and game.random() < (if raining > 0 then 0.6 else 0.3) then
-            land.set(t.owner, "crop" .. stage + 1, t.x, t.y, t.z)
+        local crop = items.CROP[t.name]
+        if not crop.ripe and game.random() < (if raining > 0 then 0.6 else 0.3) then
+            land.set(t.owner, crop.of.name .. crop.stage + 1, t.x, t.y, t.z)
         end
     end
 end)
@@ -2048,8 +2058,8 @@ end
 
 local function till(p, x, y, z)
     local name = land.name(x, y, z)
-    if (name ~= "grass" and name ~= "dirt") or land.name(x, y + 1, z) ~= "air" then
-        hint(p, "Till the top of grass or dirt.", 2)
+    if (name ~= "grass" and name ~= "dirt" and name ~= "ash") or land.name(x, y + 1, z) ~= "air" then
+        hint(p, "Till the top of grass, dirt or ash.", 2)
         return
     end
     land.set(p, "tilled", x, y, z)
@@ -2063,9 +2073,10 @@ local function plant(p, x, y, z)
         hint(p, "Plant seeds on tilled soil (use a hoe on grass).", 3)
         return
     end
+    local crop = items.CROPS[chosen(p).id]
     use_up(p)
     moves.swing(p, "use")
-    land.set(p, "crop1", x, y + 1, z)
+    land.set(p, crop.name .. 1, x, y + 1, z)
     sound.at("build", middle(x, y, z), 0.35, "leaves")
     flag(p, "planted")
 end
@@ -2366,7 +2377,8 @@ do
     local function ripe_at(key)
         local x, y, z = string.match(key, "^crop (%S+) (%S+) (%S+)$")
         x, y, z = tonumber(x), tonumber(y), tonumber(z)
-        return if land.name(x, y, z) == "crop4" then { x = x, y = y, z = z } else nil
+        local crop = items.CROP[land.name(x, y, z)]
+        return if crop and crop.ripe then { x = x, y = y, z = z } else nil
     end
     -- Level ground all round it, and no building on it.
     local function open_ground(at)
@@ -2481,7 +2493,7 @@ do
         ripe = function(pos, r)
             local list = {}
             for t in land.crops do
-                if t.name == "crop4" and math.abs(t.x - pos.x) < r and math.abs(t.z - pos.z) < r then
+                if items.CROP[t.name].ripe and math.abs(t.x - pos.x) < r and math.abs(t.z - pos.z) < r then
                     table.insert(list, { key = key_of(t), pos = middle(t.x, t.y, t.z) })
                 end
             end
@@ -2490,9 +2502,10 @@ do
         ripe_at = ripe_at,
         reap = function(key)
             for t in land.crops do
-                if t.name == "crop4" and key_of(t) == key then
-                    land.set(t.owner, "crop1", t.x, t.y, t.z) -- the roots stay
-                    return bag.new("wheat", 2)
+                if items.CROP[t.name].ripe and key_of(t) == key then
+                    local of = items.CROP[t.name].of
+                    land.set(t.owner, of.name .. 1, t.x, t.y, t.z) -- the roots stay
+                    return bag.new(of.gives, 2)
                 end
             end
             return nil
@@ -3064,6 +3077,10 @@ local function use_thing(p, t)
     elseif t.name == "keg" then
         hint(p, "Run!", 2)
         light_keg(p, t)
+    elseif t.name == "hung_cloth" then
+        break_block(p, t.x, t.y, t.z)
+        sound.at("equip", at, 0.4)
+        hint(p, "Fire-washed cloth: no flame burns it.", 4)
     else
         return false
     end
@@ -3338,11 +3355,11 @@ local function use(p, aim, eye, again)
         sound.to(p, "equip", 0.4)
         hint(p, d.label .. " on.", 2)
         refresh(p)
-    elseif it.id == "seeds" and hit then
+    elseif items.CROPS[it.id] and hit then
         plant(p, x, y, z)
     elseif items.SEEDS[it.id] and hit then
         wilds.sow(p, it.id, x, y, z)
-    elseif d.food and d.food > 0 and s.food > 96 and not d.keeps then
+    elseif d.food and d.food > 0 and s.food > 96 and not d.keeps and not d.brew then
         hint(p, "You are full.", 2)
     end
 end
@@ -3353,14 +3370,18 @@ local function hold_use(p, s, dt)
     local down = free and game.held(p, "secondary")
     local it = chosen(p)
     local d = it and I[it.id]
-    if d and d.food and down and (d.heals or d.keeps or s.food <= 96) then
+    local tea = d and d.brew and combat.of(p).buffs.tea
+    if tea and tea.ends - game.time() > 30 then
+        d = nil -- one bowl at a time
+    end
+    if d and d.food and down and (d.heals or d.brew or d.keeps or s.food <= 96) then
         if s.eating ~= s.sel then
             s.eating, s.chew = s.sel, 0
         end
         s.chew += dt
         if s.chew % 0.3 < dt then
             moves.swing(p, "eat")
-            sound.to(p, if d.heals then "gulp" else "eat", 0.4)
+            sound.to(p, if d.heals or d.brew then "gulp" else "eat", 0.4)
         end
         game.ui_set(p, "draw", math.floor(100 * s.chew / 1.2))
         if s.chew >= 1.2 then
@@ -3374,6 +3395,9 @@ local function hold_use(p, s, dt)
                 health.heal(p, d.heals)
                 sound.to(p, "heal", 0.3)
                 require("flair").effect("heal_aura", game.entity(p).pos)
+            end
+            if d.brew then -- rock tea: focus and stamina
+                combat.buff(p, "tea", 180, { label = "Rock tea", sooner = 0.15, speed = 1.1, steady = 1 })
             end
             use_up(p)
             flag(p, "ate")
@@ -3720,7 +3744,7 @@ game.on("action", function(p, which, aim, eye)
             if ground and not ground.id then
                 local x, y, z = cells_of(ground)
                 local name = land.name(x, y, z)
-                if name == "grass" or name == "dirt" then
+                if name == "grass" or name == "dirt" or name == "ash" then
                     till(p, x, y, z)
                     return
                 end
@@ -3812,7 +3836,7 @@ game.every(1, function()
             local moved = if s.walk_from then kit.dist(s.walk_from, q.pos) else 0
             s.walk_from = q.pos
             local least = if worlds.hard().calm then 20 else 0
-            s.food = math.max(math.min(s.food, least), s.food - (0.05 + (if moved > 5.5 then 0.12 elseif moved > 2 then 0.04 else 0)) * (if (s.kept or 0) > game.time() then 0 else worlds.hard().hunger or 1) * (1 - 0.1 * trees.rank(p, "belly")))
+            s.food = math.max(math.min(s.food, least), s.food - (0.05 + (if moved > 2 and combat.armour(p, "steady") > 0 then 0 elseif moved > 5.5 then 0.12 elseif moved > 2 then 0.04 else 0)) * (if (s.kept or 0) > game.time() then 0 else worlds.hard().hunger or 1) * (1 - 0.1 * trees.rank(p, "belly")))
             local hp, max = health.get(p), health.max(p)
             if s.food <= 0 then
                 game.damage(p, 2)
@@ -4827,6 +4851,7 @@ function enter_world(p, hero, first)
             game.set_time_of_day(server_hour or saves.data(p, "hour") or 7, DAY_MINUTES)
             first_clock, was_night = true, false
         end
+        wilds.dungeon.read(saves.data(p, "deep"))
         starts_over = trees.enter(p) or starts_over
         wonders.read(p, saves.data(p, "gifts"))
         show_body(p)
@@ -4988,6 +5013,7 @@ function save(p)
     saves.set_data(p, "food", math.floor(s.food))
     saves.set_data(p, "gifts", wonders.text(p))
     saves.set_data(p, "day", day)
+    saves.set_data(p, "deep", wilds.dungeon.text())
     saves.set_data(p, "hour", math.floor((game.time_of_day() or 7) * 100) / 100)
     town.save(p)
     local camps = horde.text()

@@ -1,0 +1,29 @@
+format = 1
+model = "cb3e086a88e34379db7de7e0579f1f7c"
+size = [
+    16,
+    14,
+    2,
+]
+solid = 344
+description = "Loamhold's own hung cloth"
+source = "built from 5 shape(s)"
+created = "2026-12-30T15:07:38Z"
+materials = [
+    [
+    294,
+    208,
+],
+    [
+    3935,
+    80,
+],
+    [
+    2009,
+    32,
+],
+    [
+    3933,
+    24,
+],
+]

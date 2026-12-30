@@ -5,8 +5,8 @@
 -- What a land has is one entry in M.LANDS: its ways in, its look, its dead and its words. All
 -- lies in a square of 96 x 96 m on two floors, cut into 5 x 5 places 19 m apart (NODE). Each
 -- way in is a site (sites.luau) whose stair stands exactly over one of these places.
--- Where it is follows from the world and the day: every ERA days it is somewhere else, once
--- nobody is near. Inside, everything is new each dawn. Who is still in there then has LEAVE
+-- Where it is follows from the world and the week: every ERA weeks it is somewhere else, once
+-- nobody is near. Inside, everything is new each week. Who is still in there then has LEAVE
 -- seconds. Nothing in here is remembered (land.fleeting), and nothing of it is saved.
 --
 -- Four tasks light the four braziers round the last chest (M.TASKS). What one can use in
@@ -17,14 +17,17 @@ local health = require("kit/health")
 local flair = require("flair")
 local land = require("land")
 local lands = require("lands") :: any
+local on_server = require("on_server")
 local places = require("places")
 local sound = require("sound")
 local steps = require("steps")
 local warbands = require("warbands")
 local M = {}
 
-local ERA = 3 -- days the doors stay
-local LEAVE = 180 -- seconds from dawn until the deep falls in on those inside
+local ERA = 2 -- weeks the doors stay
+local WEEK = 7 -- days: how long what is inside stays. On the always-on server they are real days, in every
+-- other game days of the game: scripts have no real clock, and a closed world does not know how long it was.
+local LEAVE = 180 -- seconds from the end of the week until the deep falls in on those inside
 local CELL = 2000 -- metres: in every square this big each land in it has one great door
 local SEEK = 900 -- metres from a square: its doors are looked for
 local NEAR, FAR = 150, 260 -- metres from the middle: built, may move away
@@ -59,7 +62,7 @@ M.LANDS = {
     },
 }
 
-M.LOOT = { { "gold", 10, 18, 1 }, { "starstone", 2, 4, 1 }, { "ingot", 5, 10, 1 }, { "glowshard", 4, 9, 1 }, { "tonic", 2, 4, 1 }, { "bread", 3, 6, 0.8 } }
+M.LOOT = { { "gold", 10, 18, 1 }, { "starstone", 5, 9, 1 }, { "ingot", 12, 20, 1 }, { "glowshard", 8, 14, 1 }, { "crystal", 4, 8, 1 }, { "tonic", 3, 5, 1 }, { "bread", 3, 6, 0.8 } }
 places.LOOT.deep = { { "gold", 3, 7, 1 }, { "ingot", 2, 4, 0.8 }, { "tonic", 1, 2, 0.7 }, { "glowshard", 2, 4, 0.6 }, { "starstone", 1, 1, 0.25 } }
 
 -- day(); start(): x, z where this world begins; ground, free: as for places; hint(p, text, s);
@@ -74,6 +77,29 @@ M.on = false
 local doors = {} -- land:square -> what stands now
 M.doors = doors
 local turn = 0 -- goes up when the world is closed: work for the old one stops
+
+local ran, seen = 0, game.time() -- seconds this server has run (kept with the players: see text and read)
+game.every(5, function()
+    ran, seen = ran + game.time() - seen, game.time()
+end)
+
+function M.text()
+    return if on_server then tostring(math.floor(ran)) else nil
+end
+
+function M.read(text)
+    ran = math.max(ran, tonumber(text) or 0)
+end
+
+function M.week()
+    return 1 + (if on_server then ran // (WEEK * 86400) else (host.day() - 1) // WEEK)
+end
+
+-- How long until all of it is new.
+local function left()
+    local days = if on_server then math.ceil(WEEK - ran / 86400 % WEEK) else WEEK - (host.day() - 1) % WEEK
+    return if days <= 1 then "It falls in within a day" else "It falls in after " .. days .. " days"
+end
 
 local function rng(seed)
     local s = seed % 2147483647
@@ -524,7 +550,7 @@ local function let_go(D)
     D.carry, D.names, D.bowl, D.chest = nil, nil, nil, nil
 end
 
--- Lay the whole of a day. The doors are there already (or not: first).
+-- Lay the whole of a week (`day` in here is the number of the week). The doors are there already (or not: first).
 local function build(D, day, first)
     D.busy, D.ready = true, false
     D.day, D.lit, D.opened, D.doom, D.met = day, {}, nil, nil, {}
@@ -758,7 +784,7 @@ function M.use(p, id)
     elseif it.what == "chest" then
         local n = count_lit(D)
         if D.opened then
-            host.hint(p, "Empty. The deep is new again after the next dawn.", 4)
+            host.hint(p, "Empty. " .. left() .. ", and is full again.", 4)
         elseif n < 4 then
             host.hint(p, "It does not move. " .. n .. " of 4 braziers burn.", 5)
             sound.at("door_shut", e.pos, 0.3)
@@ -803,7 +829,7 @@ local function meet(D, now)
         if not D.met[q.id] then
             D.met[q.id] = true
             kit.message(q.id, D.L.name, 4)
-            host.hint(q.id, D.L.words.enter, 9)
+            host.hint(q.id, D.L.words.enter .. " " .. left() .. ", and is new again.", 9)
             host.found(q.id, D)
         end
         for f = 1, 2 do
@@ -1000,7 +1026,7 @@ game.every(1, function()
         end
     end
     if want then
-        seek(want[1], want[2], want[3], want[4], host.day() // ERA)
+        seek(want[1], want[2], want[3], want[4], M.week() // ERA)
     end
 end)
 
@@ -1016,7 +1042,7 @@ game.every(0.5, function()
     if not M.on then
         return
     end
-    local now, day = game.time(), host.day()
+    local now, day = game.time(), M.week()
     for key, D in table.clone(doors) do
         local d = nearest(D)
         if D.era ~= day // ERA and (d > FAR or D.none) and not D.busy then
