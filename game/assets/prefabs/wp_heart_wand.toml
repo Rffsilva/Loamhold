@@ -1,0 +1,30 @@
+format = 1
+model = "2d2a0254b75ff457318c87a705462aef"
+size = [
+    3,
+    14,
+    3,
+]
+solid = 4
+description = "the heart wand: the Loam Heart's core, circled by what it held together"
+source = "written in Clay (assets/clay/wp_heart_wand.clay)"
+created = "2026-12-30T16:14:35Z"
+materials = [
+    [
+    3919,
+    2,
+],
+    [
+    3924,
+    2,
+],
+]
+
+[fine]
+model = "40c7f688957069cefdedd50ab4e1bf33"
+size = [
+    10,
+    54,
+    10,
+]
+detail = 4

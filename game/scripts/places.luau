@@ -40,6 +40,11 @@ M.LANDS = {
         { share = 0.07, band = { "rome", 4, 0, 0 } }, -- a patrol on its way
         { share = 0.06, sites = { "r_olive", "r_cypress" }, around = { "r_olive", 3 } },
     },
+    volcano = {
+        ground = "ash",
+        { share = 0.06, sites = { "v_teahouse" }, name = "Tea house", chest = { 2, 0, 5 }, loot = "tea" },
+        { share = 0.05, band = { "court", 3, 0, 0 } }, -- two monks and a fire demon on their way
+    },
     forest = {
         ground = "grass", bumps = 5, tries = 7,
         { share = 0.08, sites = { "k_henge" }, name = "Stone ring", chest = { 8, 1.1, 8 }, loot = "gift" },
@@ -77,6 +82,7 @@ M.LOOT = {
     tambo = { { "nuts", 4, 10, 1 }, { "bread", 1, 3, 0.6 }, { "qompi", 1, 3, 0.8 }, { "rope", 1, 3, 0.6 }, { "gold", 1, 4, 0.8 }, { "tonic", 1, 1, 0.35 } },
     sun = { { "arrow", 8, 16, 1 }, { "qompi", 3, 6, 1 }, { "silver", 2, 5, 0.9 }, { "nuts", 4, 8, 0.8 }, { "gold", 3, 7, 1 }, { "copper", 2, 6, 0.7 }, { "starstone", 1, 1, 0.3 } },
     gift = { { "gold", 3, 7, 1 }, { "tonic", 1, 2, 0.7 }, { "glowshard", 1, 3, 0.6 } },
+    tea = { { "tea_leaves", 3, 6, 1 }, { "rock_tea", 1, 2, 0.8 }, { "tea_seeds", 1, 3, 0.6 }, { "gold", 2, 5, 0.7 }, { "sulfur", 1, 3, 0.5 } },
     camp = { { "arrow", 8, 16, 1 }, { "ingot", 2, 5, 1 }, { "gold", 4, 9, 1 }, { "bread", 2, 4, 0.8 }, { "tonic", 1, 2, 0.6 }, { "starstone", 1, 1, 0.3 } },
 }
 
@@ -161,11 +167,11 @@ function M.lay(p, bare)
 end
 
 -- The ground as if nothing had ever stood there.
-function M.erase(p, ground)
+function M.erase(p, ground, soil)
     local s = SITES[p.site]
     local x0, z0, x1, z1 = bounds(p, 0)
     land.box({ x = x0, y = p.y, z = z0 }, { x = x1, y = p.y + s.tall - s.deep + 1, z = z1 }, nil)
-    land.box({ x = x0, y = p.y - s.deep - 1, z = z0 }, { x = x1, y = p.y - 1, z = z1 }, "dirt")
+    land.box({ x = x0, y = p.y - s.deep - 1, z = z0 }, { x = x1, y = p.y - 1, z = z1 }, soil or "dirt")
     land.box({ x = x0, y = p.y - 1, z = z0 }, { x = x1, y = p.y, z = z1 }, ground)
     fields.forget(x0, z0, x1, z1)
     p.laid = false

@@ -1,0 +1,33 @@
+format = 1
+model = "26eec675a16fee231ce98df177e98f5f"
+size = [
+    80,
+    80,
+    16,
+]
+solid = 22848
+description = "of the fire caves: arch"
+source = "sources/lands"
+created = "2026-12-30T16:13:32Z"
+materials = [
+    [
+    2002,
+    1152,
+],
+    [
+    2009,
+    264,
+],
+    [
+    3930,
+    80,
+],
+    [
+    3933,
+    18280,
+],
+    [
+    3934,
+    3072,
+],
+]

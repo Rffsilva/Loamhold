@@ -7,51 +7,32 @@
 -- To change a number, change it in N. A tip shows the numbers as they are for the player:
 -- {12} in it is 12 made stronger by the mace, Intelligence and an avatar.
 
-local sound = require("sound")
 local kit = require("kit/core")
 local health = require("kit/health")
-local saves = require("saves")
-local classes = require("classes")
 local C = require("combat")
 local flair = require("flair")
 local aim = require("aim")
+local school = require("school")
 
 local M = {}
 
-M.ELEMENTS = { "fire", "water", "earth", "air" }
+M.KINDS = { "fire", "water", "earth", "air" }
 M.NAME = { fire = "Fire", water = "Water", earth = "Earth", air = "Air" }
 M.COLOUR = { fire = "#D9481F", water = "#2468D8", earth = "#8A5A2C", air = "#5FC7C0" } -- behind the skills
 M.LIGHT = { fire = "#ff8a30", water = "#4aa8ff", earth = "#e8b070", air = "#b8fff4" } -- what glows
 
-local CLICK_BY_STR, MAGIC_BY_INT, SOONER_BY_SPI = 0.08, 0.06, 0.04
 local AVATAR, STRONGER = 15, 1.4 -- seconds an avatar lasts, and how much stronger the four skills are
 local IMBUED = 20
 local TOTEM = 15
 
 ---------------------------------------------------------------- a player's choices
 
-local mine = {} -- player -> { pick = { element for each skill }, light, glow, ... }
-
-local function of(p)
-    local m = mine[p]
-    if not m then
-        m = { pick = { "fire", "water", "earth", "air", "fire" } }
-        local k = 0
-        for el in string.gmatch(saves.data(p, "sh_pick") or "", "%a+") do
-            k += 1
-            if M.NAME[el] and k <= 5 then
-                m.pick[k] = el
-            end
-        end
-        mine[p] = m
-    end
-    return m
-end
+M.picks = school.picks("sh_pick", M.NAME, { "fire", "water", "earth", "air", "fire" })
 
 -- The element a skill is in now: the avatar's, while there is one.
 function M.element(p, k)
     local avatar = C.of(p).buffs.avatar
-    return if avatar and k <= 4 then avatar.el else of(p).pick[k]
+    return if avatar and k <= 4 then avatar.el else M.picks.of(p)[k]
 end
 
 -- The element in the mace, or nil.
@@ -60,57 +41,18 @@ function M.imbued(p)
     return b.imbue and (if b.avatar then b.avatar.el else b.imbue.el)
 end
 
-function M.pick(p, k, el)
-    local m = of(p)
-    if m.pick[k] and M.NAME[el] then
-        m.pick[k] = el
-        saves.set_data(p, "sh_pick", table.concat(m.pick, ","))
-    end
-end
-
 ---------------------------------------------------------------- how strong
 
-local function tier(p)
-    local t = classes.TIER[C.of(p).weapon or ""]
-    return if t then t.strength else 1
-end
-
--- Skills and all that heals or burns: the mace, Intelligence, an avatar.
+-- Skills and all that heals or burns: an avatar's are stronger.
 local function magic(p, n)
-    return n * tier(p) * (1 + MAGIC_BY_INT * C.stat(p, "int")) * (if C.of(p).buffs.avatar then STRONGER else 1)
+    return school.magic(p, n) * (if C.of(p).buffs.avatar then STRONGER else 1)
 end
-
--- The swing of the mace: the mace and Strength, never Intelligence.
-local function swing(p, n)
-    return n * tier(p) * (1 + CLICK_BY_STR * C.stat(p, "str"))
-end
-
--- How long a skill takes to be ready again.
-function M.cooldown(p, seconds)
-    return seconds * math.max(0.4, 1 - SOONER_BY_SPI * C.stat(p, "spi"))
-end
+M.magic = magic
 
 ---------------------------------------------------------------- small things all of it uses
 
-local at = C.at
-
-local function up(pos, y)
-    return { x = pos.x, y = pos.y + y, z = pos.z }
-end
-
-local function play(name, pos, volume)
-    sound.at(name, pos, volume or 0.25)
-end
-
--- A buff that is given again and again by something close by: only its end moves.
-local function keep(q, key, seconds, b)
-    local has = C.of(q).buffs[key]
-    if has then
-        has.ends = game.time() + seconds
-    else
-        C.buff(q, key, seconds, b)
-    end
-end
+local at, swing = C.at, school.swing
+local up, play, keep, floor_of, ahead, hand, throw_to, fly = school.up, school.play, school.keep, school.floor_of, school.ahead, school.hand, school.throw_to, school.fly
 
 -- Heal a friend: how strong it is is the healer's matter.
 local function mend(p, q, amount, quiet)
@@ -131,55 +73,6 @@ end
 
 local function burn(p, id, total, seconds)
     C.dot(p, id, "burn", total, seconds, "fire_hit")
-end
-
-local function floor_of(pos)
-    local down = game.raycast(up(pos, 0.6), { x = 0, y = -1, z = 0 }, 6)
-    return if down then down.point else pos
-end
-
--- A place in front to put something, not in a wall.
-local function ahead(c, far)
-    return floor_of(C.beyond(c.pos, c.aim, far) or c.pos)
-end
-
-local function hand(c)
-    return { x = c.eye.x + c.aim.x * 0.7 - c.aim.z * 0.25, y = c.eye.y + c.aim.y * 0.7 - 0.25, z = c.eye.z + c.aim.z * 0.7 + c.aim.x * 0.25 }
-end
-
--- Where a throw goes: to whom the player means (an ally too, when `ally`), or as far as they look.
-local function throw_to(c, range, ally)
-    if ally then
-        local best, closest = nil, 0.97
-        for _, q in C.friends(c.p, range) do
-            local e = q ~= c.p and game.entity(q)
-            if e then
-                local to = C.unit(e.pos.x - c.eye.x, e.pos.y + 1 - c.eye.y, e.pos.z - c.eye.z)
-                local dot = to.x * c.aim.x + to.y * c.aim.y + to.z * c.aim.z
-                if dot > closest and game.can_see(c.p, q) then
-                    best, closest = e, dot
-                end
-            end
-        end
-        if best then
-            return up(best.pos, 0.9)
-        end
-    end
-    local _, e = C.target(c.p, c.aim, c.eye, range)
-    if e then
-        return up(e.pos, 0.9)
-    end
-    local wall = game.raycast(c.eye, c.aim, range)
-    return if wall then wall.point else { x = c.eye.x + c.aim.x * range, y = c.eye.y + c.aim.y * range, z = c.eye.z + c.aim.z * range }
-end
-
-local function fly(c, to, spec, land)
-    local from = hand(c)
-    local far = kit.dist(from, to)
-    local t = far / spec.speed
-    spec.from = from
-    spec.dir = { x = to.x - from.x, y = to.y - from.y + 0.5 * (spec.gravity or 0) * t * t, z = to.z - from.z }
-    return C.shoot(c.p, spec, land), t
 end
 
 ---------------------------------------------------------------- the skills
@@ -608,7 +501,7 @@ local BEAT = {
 
 game.every(0.1, function()
     local now = game.time()
-    for p in mine do
+    for _, p in game.players() do
         local b, e = C.of(p).buffs.avatar, game.entity(p)
         if b and e and now >= b.next then
             b.next = now + BEAT[b.el](p, e, b)
@@ -758,43 +651,17 @@ end
 
 ---------------------------------------------------------------- what the player sees
 
--- A tip with its numbers as they are for this player now.
-local function words(p, text)
-    return (string.gsub(text, "{(%d+)}", function(n)
-        return tostring(math.round(magic(p, tonumber(n)) * C.power(p)))
-    end))
-end
-
 -- One skill as it is now: name, tip, icon, colour, whether it is at work.
 function M.view(p, k)
     local el = M.element(p, k)
     local s = S[k][el]
     local on = C.of(p).buffs[if k == 4 then "imbue" elseif k == 5 then "avatar" else ""] ~= nil
-    return { name = s.name, tip = words(p, s.tip), icon = "i_sh_" .. k .. "_" .. el, colour = M.COLOUR[el], on = on or nil }
+    return { name = s.name, tip = school.words(M, p, s.tip), icon = M.ICON .. k .. "_" .. el, colour = M.COLOUR[el], on = on or nil }
 end
 
--- The page where the elements are chosen (assets/ui/shaman.glass).
-function M.draw(p)
-    local rows, m = {}, of(p)
-    for k, s in classes.BY_ID.shaman.skills do
-        local cells = {}
-        for i, el in M.ELEMENTS do
-            local v = S[k][el]
-            cells[i] = { name = v.name, brief = words(p, v.brief), icon = { icon = "i_sh_" .. k .. "_" .. el, tip = v.name .. "\n" .. words(p, v.tip) }, color = M.COLOUR[el], on = m.pick[k] == el }
-        end
-        rows[k] = { key = tostring(k), name = s.name, cd = "Every " .. math.round(M.cooldown(p, s.cd)) .. " s", a = cells[1], b = cells[2], c = cells[3], d = cells[4] }
-    end
-    game.ui_set(p, "sh_rows", rows)
-end
-
--- A click there: "a.3" is fire for skill 3.
-function M.click(p, id)
-    local col, k = string.match(id, "^([abcd])%.(%d)$")
-    local el = col and M.ELEMENTS[string.byte(col) - 96]
-    if el then
-        M.pick(p, tonumber(k), el)
-    end
-end
+-- The page where the elements are chosen (school.draw).
+M.ICON, M.TITLE = "i_sh_", "The elements"
+M.SAY = "One element for each skill, all yours from the start. V opens this page. Point at a picture to read more."
 
 -- The model of what is in the hand: the glowshard mace is lit by the element in it.
 function M.look(p, item)
@@ -802,21 +669,12 @@ function M.look(p, item)
     return if el then "glow_mace_" .. el else item
 end
 
--- Where the player sees the head of their own mace: forward, up and right of their eyes.
-M.EYES = { x = 0.95, y = -0.17, z = 0.52 }
-local function before(p)
-    local d, eye = game.aim(p)
-    if not d then
-        return nil
-    end
-    local f = C.flat(d)
-    local rise = math.sqrt(math.max(0, 1 - d.y * d.y))
-    local o = M.EYES -- (right is -f.z, f.x; up leans back as the player looks up)
-    return {
-        x = eye.x + d.x * o.x - f.x * d.y * o.y - f.z * o.z,
-        y = eye.y + d.y * o.x + rise * o.y,
-        z = eye.z + d.z * o.x - f.z * d.y * o.y + f.x * o.z,
-    }
+M.EYES = { x = 0.95, y = -0.17, z = 0.52 } -- the head of the mace, forward, up and right of the eyes
+M.HEAD = { x = 0.5, y = -0.13, z = 0 } -- and from the middle of the hand
+
+function M.glow(p)
+    local el = M.imbued(p)
+    school.glow(p, { class = "shaman", el = el, light = el and M.LIGHT[el], head = M.HEAD, eyes = M.EYES })
 end
 
 -- An avatar blazes from head to foot in the colour of the element. The avatars themselves,
@@ -845,78 +703,25 @@ local function blaze(p, m)
 end
 M.AURA = { fire = "#ff7a1e", water = "#2f8cff", earth = "#e8a83c", air = "#8fe4ff" }
 
--- The glow of the mace: brighter the likelier the next blow is a critical one.
-local GLOWS = { 0.6, 1.1, 1.8, 2.8 }
-function M.glow(p, out)
-    local m = of(p)
-    local dull = (C.of(p).dull or 0) * C.crit_first(p)
-    local step = if not out or not game.entity(p) then 0 else 1 + math.min(3, math.floor(dull * 4.2))
-    local el = M.imbued(p)
-    local own = not aim.third(p) and not aim.own.on(p) -- (an animal shape or a suit: only the mace is seen)
-    local look = if step == 0 then "" else step .. (el or "") .. (if own then "o" else "")
-    if m.look == look then
-        return
-    end
-    m.look = look
-    if m.light then
-        game.unmark(m.light)
-        m.light = nil
-    end
-    for _, id in m.loops or {} do
-        game.flare_stop(id)
-    end
-    m.loops = {}
-    if step == 0 then
-        return
-    end
-    if step > 1 or el then
-        local color = if el then M.LIGHT[el] else "#ffd890"
-        m.light = game.light(p, 2.5 + step, { color = color, strength = GLOWS[step], height = 1.2, side = 0.45, ahead = 0.6 })
-    end
-    -- Everyone sees it on the mace in the shaman's hand. Through their own eyes the mace is
-    -- held closer to the camera: for them it burns on something unseen that is kept there.
-    if own and not (m.spot and game.entity(m.spot)) then
-        m.spot = game.spawn({ kind = "mace_glow", pos = before(p) })
-    elseif m.spot and not own then
-        game.remove(m.spot)
-        m.spot = nil
-    end
-    for _, q in kit.players() do
-        local eyes = own and q.id == p
-        local how = if eyes then { player = p, scale = 1.15 } else { part = "hand_r", offset = M.HEAD, player = q.id }
-        for _, name in { if step > 1 then "sh_glow_" .. step else "", if el then "sh_imbue_" .. el else "" } do
-            local id = name ~= "" and game.flare(name, if eyes then m.spot else p, how)
-            if id then
-                table.insert(m.loops, id)
-            end
-        end
-    end
-end
+local blazing = {} -- player -> { avatar_look, avatar_seen, blaze }
 
 game.on("tick", function()
-    for p, m in mine do
-        blaze(p, m)
-        if m.spot and game.entity(m.spot) and next(m.loops or {}) then
-            local pos = before(p)
-            if pos then
-                game.move(m.spot, pos)
-            end
+    for _, p in game.players() do
+        if C.of(p).buffs.avatar and not blazing[p] then
+            blazing[p] = {}
+        end
+        if blazing[p] then
+            blaze(p, blazing[p])
         end
     end
 end)
-M.HEAD = { x = 0.5, y = -0.13, z = 0 } -- the head of the mace, from the middle of the hand
 
 function M.reset(p)
-    if mine[p] then
-        M.glow(p, false)
-        for _, id in mine[p].blaze or {} do
-            game.flare_stop(id)
-        end
-        if mine[p].spot and game.entity(mine[p].spot) then
-            game.remove(mine[p].spot)
-        end
-        mine[p] = nil
+    for _, id in blazing[p] and blazing[p].blaze or {} do
+        game.flare_stop(id)
     end
+    blazing[p] = nil
 end
 
+school.CLASS.shaman = M
 return M

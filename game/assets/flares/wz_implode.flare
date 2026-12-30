@@ -1,0 +1,12 @@
+flare wz_implode "space folds: everything within 6 m rushes to the middle, then a clap"
+color main #5cf0f0
+color core #ffffff
+color edge #0e4a58
+at 0 ring pos=0,0.08,0 face=ground size=12>0.6:in width=0.06>0.6 life=0.28
+at 0 ring pos=0,1,0 size=9>0.4:in width=0.05>0.3 life=0.28
+at 0-0.12 spark rate=400 pos=0,1,0 dir=in area=5.6 within=shell speed=22 size=0.09>0.03 stretch=9 life=0.24 color=main>core
+at 0.27 star pos=0,1,0 size=2>4.2:out width=0.25 life=0.12
+at 0.27 disc pos=0,1,0 size=2.6>0.2 life=0.18 eaten=0
+at 0.29 ring pos=0,0.08,0 face=ground size=0.6>5:out width=0.4>0.05 life=0.3 eaten=0>0.1>1
+at 0.27 light pos=0,1,0 size=11 amount=2.4>0 life=0.35
+at 0.27 shake amount=0.025>0 life=0.3

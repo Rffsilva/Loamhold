@@ -829,6 +829,14 @@ local LISTS = {
                 dungeon.skip()
                 note(p, "A week is over: the deep falls in and is new.")
             end },
+            { name = "The Bull Gate", run = function(p)
+                local D = dungeon.near(game.entity(p).pos, "volcano")
+                if D then
+                    go(p, dungeon.above(D), "The way into the fire caves", true)
+                else
+                    note(p, "No way into the fire caves has been found yet: go closer to the volcano.")
+                end
+            end },
         }
     end,
     ru = function()

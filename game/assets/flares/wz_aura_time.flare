@@ -1,0 +1,8 @@
+flare wz_aura_time "time crawls round the body, 7 m out"
+loop 4
+color main #ffd45a
+color core #fffbe6
+at 0-4 ring on=body pos=0,0.08,0 face=ground size=14 width=0.06 fade=0.8 follow
+at 0-4 disc on=body pos=0,0.05,0 face=ground size=14 rough=0 eaten=0 fade=0.08 color=main core=main edge=main follow
+at 0-4 ring on=body pos=0,1,0 face=ground size=1.7 width=0.06 follow
+at 0-4 spark rate=22 on=body pos=0,1.2,0 area=2..6.5 within=floor speed=0.05 rise=-0.05 size=0.06 stretch=1 life=1.2..2 fade=0>1>0 color=core>main

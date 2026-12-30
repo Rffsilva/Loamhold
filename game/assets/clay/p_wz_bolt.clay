@@ -1,0 +1,4 @@
+model p_wz_bolt "a small bolt of a wand"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color a #b8fff4 glow=0.7
+ball at=0,0.1,0 size=0.26,0.14,0.14 color=a

@@ -1,0 +1,10 @@
+flare wz_push "gravity pushes: a wave goes out the way of the blow, and the ground cracks"
+color main #a884ff
+color core #ffffff
+color edge #2c2340
+at 0 star size=1.2>2.4:out width=0.25 life=0.1
+at 0 ring face=dir size=0.6>5:out width=0.6>0.05 life=0.35 eaten=0>0.1>1
+at 0.06 ring face=dir size=0.4>3.4:out width=0.4>0.05 life=0.32 color=core eaten=0>0.1>1
+at 0 spark count=26 dir=ahead spread=35 speed=8..18 drag=3 size=0.12>0.02 stretch=7 life=0.25..0.45 color=core>main
+at 0 crack on=ground face=ground size=3 width=0.1 life=0.8 color=edge eaten=0>0@0.5>1
+at 0 shake amount=0.02>0 life=0.3

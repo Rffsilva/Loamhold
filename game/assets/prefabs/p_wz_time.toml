@@ -1,0 +1,24 @@
+format = 1
+model = "ab17cdc7ec4172cdc3ca4458e9a85fd4"
+size = [
+    11,
+    2,
+    2,
+]
+solid = 4
+description = "a time lance: thin and quick"
+source = "written in Clay (assets/clay/p_wz_time.clay)"
+created = "2026-12-30T16:07:00Z"
+materials = [[
+    1365,
+    4,
+]]
+
+[fine]
+model = "ae5b3b965e02cfd2c7a27f31ed411f3f"
+size = [
+    42,
+    5,
+    6,
+]
+detail = 4

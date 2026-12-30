@@ -1,0 +1,25 @@
+format = 1
+model = "2dad7e5a171477550b58b697ee014943"
+size = [
+    16,
+    32,
+    16,
+]
+solid = 1468
+description = "of the fire caves: brazier"
+source = "sources/lands"
+created = "2026-12-30T16:13:32Z"
+materials = [
+    [
+    2326,
+    432,
+],
+    [
+    2328,
+    836,
+],
+    [
+    3929,
+    200,
+],
+]

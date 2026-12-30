@@ -1,0 +1,18 @@
+meant time runs back: a sound that swells and ends at once, small bells falling len=0.5-1.2
+gain 1.4
+voice back
+  osc pink lp=6000
+  filter bp cut=900 res=0.3 env=1.8 a=0.45 d=0.05
+  amp 0.45 0.04 0 0.03
+  level 1.0
+voice bell
+  osc sine fm=3.5:2 fmdecay=0.2
+  amp 0.002 0.35 0 0.2
+  reverb 0.2 0.5
+  level -3.0
+at 0 back x 0.5
+at 0.02 bell B5 0.2 0.5
+at 0.12 bell G5 0.2 0.6
+at 0.22 bell E5 0.2 0.7
+at 0.32 bell B4 0.2 0.8
+at 0.44 bell E4 0.3 0.9

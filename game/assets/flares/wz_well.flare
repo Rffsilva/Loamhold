@@ -1,0 +1,10 @@
+flare wz_well "a field of gravity, 4.5 m out: what is in it is drawn to the ground"
+loop 1.2
+color main #a884ff
+color core #e8dcff
+color edge #3a2480
+at 0-1.2 pool pos=0,0.05,0 face=ground size=9 cells=5 rough=0.1 twist=2 flow=1.4 fade=0.45 core=main color=edge edge=edge
+at 0-1.2 ring pos=0,0.08,0 face=ground size=9 width=0.08 color=main
+at 0-1.2 ring every=0.4 pos=0,0.09,0 face=ground size=8.6>0.6:in width=0.05>0.12 life=1.1 fade=0>0.8>0.8
+at 0-1.2 spark rate=60 pos=0,2.4,0 area=4.2 within=floor dir=down speed=5..8 drag=0 size=0.05 stretch=9 life=0.32 color=core>main
+at 0-1.2 light pos=0,1,0 size=9 amount=0.9

@@ -1,0 +1,29 @@
+format = 1
+model = "08412d9a94c5aedaa42528f1f634761f"
+size = [
+    32,
+    32,
+    48,
+]
+solid = 15188
+description = "of the fire caves: coffin"
+source = "sources/lands"
+created = "2026-12-30T16:13:32Z"
+materials = [
+    [
+    2002,
+    2772,
+],
+    [
+    2009,
+    878,
+],
+    [
+    3930,
+    9634,
+],
+    [
+    3933,
+    1904,
+],
+]

@@ -1,4 +1,4 @@
--- What the class skills do (the shaman's are in shaman.luau), and the bar that shows them.
+-- What the class skills do (those of the new classes are in shaman.luau and wizard.luau), and the bar that shows them.
 -- world: none
 --
 -- A spell is fn(c) with c = { p, e, pos, aim, eye, me }: it returns nothing
@@ -13,6 +13,8 @@ local moves = require("moves")
 local aiming = require("aim")
 local flair = require("flair")
 local shaman = require("shaman")
+local wizard = require("wizard")
+local school = require("school")
 local stamina = require("stamina")
 
 local M = {}
@@ -360,76 +362,17 @@ S.priest = {
     end,
 }
 
----------------------------------------------------------------- shaman
+---------------------------------------------------------------- the new classes
 
--- One of the new classes: its skills have a version for each element (shaman.luau).
-S.shaman = {}
-for k = 1, 5 do
-    S.shaman[k] = function(c)
-        return shaman.SKILLS[k][shaman.element(c.p, k)].cast(c)
+-- Their skills have a version for each element or force (shaman.luau, wizard.luau).
+for id, cl in { shaman = shaman, wizard = wizard } do
+    S[id] = {}
+    for k = 1, 5 do
+        S[id][k] = function(c)
+            return cl.SKILLS[k][cl.element(c.p, k)].cast(c)
+        end
     end
 end
-
----------------------------------------------------------------- mage
-
-S.mage = {
-    function(c)
-        play("fire_cast", c.pos, 0.22)
-        bolt(c, { speed = 30, model = "p_fire", trail = "fire_trail", fx = "fire_burst" }, function(id, pos)
-            play("fire_hit", pos, 0.28)
-            flair.effect("explosion", pos)
-            for _, other in C.around({ x = pos.x, y = pos.y - 0.8, z = pos.z }, 3) do
-                if other ~= id then
-                    C.hurt(c.p, other, 20, "fire_hit")
-                end
-            end
-            if id then
-                C.hurt(c.p, id, 40, "fire_hit")
-            end
-        end)
-    end,
-    function(c)
-        play("sk_mage_2", c.pos, 0.32)
-        ring("frost_burst", c.pos, 2.5, 10)
-        ring("frost_hit", c.pos, 6, 20)
-        for _, id in C.around(c.pos, 7) do
-            C.root(id, 4)
-            C.hurt(c.p, id, 12, "frost_burst")
-        end
-    end,
-    function(c)
-        local spot = C.beyond(c.pos, c.aim, 9)
-        if not spot then
-            return "There is no room to blink to"
-        end
-        flair.effect("arcane_burst", at(c.e))
-        play("sk_mage_3", c.pos, 0.21)
-        C.soften(c.p, 2)
-        game.move(c.p, spot)
-        flair.effect("arcane_burst", { x = spot.x, y = spot.y + 1, z = spot.z })
-    end,
-    function(c)
-        play("sk_mage_4", c.pos, 0.23)
-        ring("frost_hit", { x = c.pos.x, y = c.pos.y + 0.9, z = c.pos.z }, 0.9, 10)
-        C.buff(c.p, "barrier", 20, { label = "Frost Barrier", shield = 40 * C.power(c.p), thorns = true, fx = "frost_hit" })
-    end,
-    function(c)
-        local pos = C.spot(c.p, c.aim, c.eye, 30)
-        ring("fire_hit", pos, 3.5, 14)
-        play("sk_mage_5", c.pos, 0.23)
-        local from = { x = pos.x - 5, y = pos.y + 20, z = pos.z - 3 }
-        C.shoot(c.p, { from = from, dir = { x = 5, y = -20, z = 3 }, speed = 24, model = "p_meteor", trail = "fire_burst", fx = "fire_burst", radius = 0.1 }, function() end)
-        game.after(0.88, function()
-            flair.effect("explosion", pos)
-            ring("fire_burst", pos, 2.5, 10)
-            play("boom", pos, 0.3)
-            for _, id in C.around(pos, 4.5) do
-                C.throw(id, pos, 3, 6)
-                C.hurt(c.p, id, 80, "fire_burst")
-            end
-        end)
-    end,
-}
 
 ---------------------------------------------------------------- warlock
 
@@ -942,11 +885,11 @@ function M.show(p)
     local b = book(p)
     local c = b.class
     if not c and M.other(p, text_of(p)) then
-        shaman.glow(p, false)
+        school.glow(p, nil)
         return
     end
     if not c then
-        shaman.glow(p, false)
+        school.glow(p, nil)
         for _, key in { "k1", "k2", "k3", "k4", "k5", "k1_c", "k2_c", "k3_c", "k4_c", "k5_c", "elements", "cls", "pow", "pow_c", "pow_t" } do
             game.ui_set(p, key, nil)
         end
@@ -958,20 +901,24 @@ function M.show(p)
     if c.new then
         local chance = C.crit_chance(p)
         pool = 100 * chance
-        shaman.glow(p, C.shape(p) == nil)
+        if C.shape(p) then
+            school.glow(p, nil)
+        else
+            school.CLASS[c.id].glow(p)
+        end
     end
     game.ui_set(p, "elements", c.new)
     for k, s in c.skills do
         local key = key_of(c, k)
         if c.new then
-            s = setmetatable(shaman.view(p, k), { __index = s })
+            s = setmetatable(school.CLASS[c.id].view(p, k), { __index = s })
         end
         game.ui_set(p, "k" .. k .. "_c", s.colour or "#3A3A44B0")
         local left = math.max(0, (b.ready[key] or 0) - now)
         game.ui_set(p, "k" .. k, {
             icon = s.icon, count = if left > 0.2 then math.ceil(left) else nil,
             left = if left > 0.2 then 1 - left / (b.full[key] or s.cd) else nil,
-            dim = left > 0.2 or pool < s.cost, on = s.on, tip = s.name .. "\n" .. s.tip .. (if c.new then "\nClick or V: choose the element" else ""),
+            dim = left > 0.2 or pool < s.cost, on = s.on, tip = s.name .. "\n" .. s.tip .. (if c.new then "\nClick or V: choose another" else ""),
         })
     end
     game.ui_set(p, "cls", c.name)
@@ -1018,8 +965,7 @@ local ACTS = {
     hunter = { "shoot", "shoot", "shoot", "use", false, "call" },
     rogue = { "twin", "twin", false, "use", "use", "spin" },
     priest = { "cast", "cast", "call", "call", "call", "cast" },
-    shaman = { "slash" }, -- (the rest is in shaman.luau)
-    mage = { "cast", "cast", "slam", false, "call", "call" },
+    shaman = { "slash" }, wizard = { "slash" }, -- (the rest is in their own scripts)
     warlock = { "cast", "cast", "cast", "cast", "call", "call" },
     monk = { "staff", "palms", false, "spin", "eat", "thrust" },
     druid = { "cast", "call", "cast", "call", false, false },
@@ -1043,7 +989,7 @@ function M.cast(p, k, aim, eye)
     end
     local left = (b.ready[key] or 0) - now
     if c.new then
-        s = setmetatable(shaman.view(p, k), { __index = s })
+        s = setmetatable(school.CLASS[c.id].view(p, k), { __index = s })
     end
     if left > 0 then
         return nil, s.name .. ": ready in " .. math.ceil(left) .. " s"
@@ -1057,7 +1003,7 @@ function M.cast(p, k, aim, eye)
     end
     local me = C.of(p)
     me.channel = nil
-    local act = if c.new then shaman.SKILLS[k][shaman.element(p, k)].act else ACTS[c.id][k + 1]
+    local act = if c.new then school.CLASS[c.id].SKILLS[k][school.CLASS[c.id].element(p, k)].act else ACTS[c.id][k + 1]
     local why, cd = S[c.id][k]({ p = p, e = e, pos = e.pos, aim = aim, eye = eye, me = me })
     if why then
         return nil, why
@@ -1066,7 +1012,7 @@ function M.cast(p, k, aim, eye)
     if s.tires then
         stamina.spend(p, s.tires)
     end
-    cd = cd or (if c.new then shaman.cooldown(p, s.cd) else s.cd)
+    cd = cd or (if c.new then school.cooldown(p, s.cd) else s.cd)
     cd *= 1 - C.armour(p, "sooner") -- (cloth armour)
     b.ready[key], b.full[key] = now + cd, cd
     b.gcd = now + 0.4
@@ -1112,7 +1058,7 @@ function M.strike(p, aim, eye)
             C.dot(p, id, "claws", k.bleed, 3, "blood_hit")
         end
         if c.new and not shape then
-            shaman.strike(p, id, k.damage)
+            school.CLASS[c.id].strike(p, id, k.damage)
         else
             C.hurt(p, id, k.damage, k.fx .. "_hit")
         end
@@ -1131,7 +1077,7 @@ function M.second(p, aim, eye)
     if now < (b.second or 0) or now < b.gcd or C.of(p).dash or C.shape(p) then
         return true
     end
-    local clip, every = shaman.second({ p = p, e = e, pos = e.pos, aim = aim, eye = eye, me = C.of(p) })
+    local clip, every = school.CLASS[c.id].second({ p = p, e = e, pos = e.pos, aim = aim, eye = eye, me = C.of(p) })
     b.second = now + every / C.haste(p)
     b.next = math.max(b.next or 0, now + 0.5)
     b.fought = now
@@ -1147,7 +1093,7 @@ function M.forget(p)
         game.remove(m.pet)
     end
     books[p] = nil
-    shaman.reset(p)
+    school.reset(p)
     C.forget(p)
 end
 
@@ -1156,7 +1102,7 @@ function M.reset(p)
     local m = C.of(p)
     C.stop_dash(p)
     m.channel = nil
-    shaman.reset(p)
+    school.reset(p)
 end
 
 local REGEN = { mana = 7, energy = 16 }

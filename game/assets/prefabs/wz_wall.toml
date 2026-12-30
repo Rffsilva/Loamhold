@@ -1,0 +1,34 @@
+format = 1
+model = "b72e446ba5efbd85952afbfa61e435bf"
+size = [
+    21,
+    36,
+    101,
+]
+solid = 10588
+description = "a wall of spikes out of the ground, a glow of plasma at their feet"
+source = "written in Clay (assets/clay/wz_wall.clay)"
+created = "2026-12-30T16:07:02Z"
+materials = [
+    [
+    3917,
+    5533,
+],
+    [
+    4064,
+    5012,
+],
+    [
+    2025,
+    43,
+],
+]
+
+[fine]
+model = "a5506fd2eac1eadb46b8b7d4469c2630"
+size = [
+    42,
+    72,
+    201,
+]
+detail = 2
