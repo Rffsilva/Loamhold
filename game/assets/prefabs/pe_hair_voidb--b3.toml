@@ -1,5 +1,5 @@
 format = 1
-model = "bc0422d9a0b8c556d2b782708a10eb83"
+model = "ea73b02518987abfed04535a9a75c606"
 size = [
     3,
     3,
@@ -10,12 +10,12 @@ description = "part of the model pe_hair_voidb"
 source = "part of assets/clay/pe_hair_voidb.clay"
 created = "2026-12-30T16:32:28Z"
 materials = [[
-    2477,
+    3634,
     10,
 ]]
 
 [fine]
-model = "b7d559ec8ebe7116d304354180175c5a"
+model = "119cb247d69510ee6682f3df18d5f089"
 size = [
     23,
     19,

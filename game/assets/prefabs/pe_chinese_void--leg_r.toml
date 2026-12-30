@@ -1,5 +1,5 @@
 format = 1
-model = "cdd67606aad79a065bace814114dacc8"
+model = "b572156e7f78522fc1f56ee46caae513"
 size = [
     5,
     8,
@@ -10,12 +10,12 @@ description = "part of the model pe_chinese_void"
 source = "part of assets/clay/pe_chinese_void.clay"
 created = "2026-12-30T16:31:06Z"
 materials = [[
-    2475,
+    3632,
     93,
 ]]
 
 [fine]
-model = "8b4c0b321a0f0eb73037075adf67d8a1"
+model = "c7b104bc87ce6bbe8b94de8e3c7a8810"
 size = [
     34,
     61,

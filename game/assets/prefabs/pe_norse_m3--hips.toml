@@ -1,5 +1,5 @@
 format = 1
-model = "43516de764d39f22f4604b550a1d2299"
+model = "266d9a6e4fa833e964b91dfe6d18e1e4"
 size = [
     6,
     6,
@@ -11,11 +11,11 @@ source = "part of assets/clay/pe_norse_m3.clay"
 created = "2026-12-30T16:30:33Z"
 materials = [
     [
-    2478,
+    3635,
     125,
 ],
     [
-    2469,
+    3629,
     44,
 ],
     [
@@ -23,7 +23,7 @@ materials = [
     39,
 ],
     [
-    2486,
+    3640,
     21,
 ],
     [
@@ -33,7 +33,7 @@ materials = [
 ]
 
 [fine]
-model = "268a7a8df395af18e4ae58bc4ebd38cb"
+model = "f7807b37f409374d52d9e73c72b1b62a"
 size = [
     46,
     46,

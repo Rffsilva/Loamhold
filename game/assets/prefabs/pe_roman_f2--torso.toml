@@ -1,5 +1,5 @@
 format = 1
-model = "51bc1344fd2d3ca800c9efa451048e43"
+model = "290c65189a555357d64fcfbde1f75fdc"
 size = [
     7,
     8,
@@ -11,17 +11,17 @@ source = "part of assets/clay/pe_roman_f2.clay"
 created = "2026-12-30T17:05:47Z"
 materials = [
     [
-    2502,
+    3652,
     107,
 ],
     [
-    2494,
+    3648,
     67,
 ],
 ]
 
 [fine]
-model = "0e1b5def879e90ba257f580e62cc5232"
+model = "d7ab51addc2b6e089f5281ef24dd11f6"
 size = [
     49,
     59,

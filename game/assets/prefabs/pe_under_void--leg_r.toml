@@ -1,5 +1,5 @@
 format = 1
-model = "4b563cb4b2e09bafa14d4a511c49efc2"
+model = "492812ef259c05f123297c2287faf4b6"
 size = [
     3,
     10,
@@ -10,12 +10,12 @@ description = "part of the model pe_under_void"
 source = "part of assets/clay/pe_under_void.clay"
 created = "2026-12-30T16:40:58Z"
 materials = [[
-    2327,
+    3626,
     29,
 ]]
 
 [fine]
-model = "c7c0a32e9a5187af435359d1c6cc13da"
+model = "cb14063dab2dfc0d5d734cfe0d0cbce9"
 size = [
     20,
     73,

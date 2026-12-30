@@ -37711,6 +37711,721 @@ relief = 1.0
 round = 1.0
 
 [[material]]
+id = 3600
+name = "pe_palette_0_0"
+description = "a colour of the model pe_palette_0"
+color = "#140f14"
+roughness = 0.95
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3601
+name = "pe_palette_0_1"
+description = "a colour of the model pe_palette_0"
+color = "#280f05"
+roughness = 0.95
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3602
+name = "pe_palette_0_2"
+description = "a colour of the model pe_palette_0"
+color = "#371e0a"
+roughness = 0.95
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3603
+name = "pe_palette_0_3"
+description = "a colour of the model pe_palette_0"
+color = "#411e0f"
+roughness = 0.95
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3604
+name = "pe_palette_0_4"
+description = "a colour of the model pe_palette_0"
+color = "#46190a"
+roughness = 0.95
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3605
+name = "pe_palette_0_5"
+description = "a colour of the model pe_palette_0"
+color = "#5f2d0f"
+roughness = 0.95
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3606
+name = "pe_palette_0_6"
+description = "a colour of the model pe_palette_0"
+color = "#642d14"
+roughness = 0.95
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3607
+name = "pe_palette_0_7"
+description = "a colour of the model pe_palette_0"
+color = "#693c1e"
+roughness = 0.95
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3608
+name = "pe_palette_0_8"
+description = "a colour of the model pe_palette_0"
+color = "#78280f"
+roughness = 0.95
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3609
+name = "pe_palette_0_9"
+description = "a colour of the model pe_palette_0"
+color = "#874123"
+roughness = 0.95
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3610
+name = "pe_palette_0_10"
+description = "a colour of the model pe_palette_0"
+color = "#8c8c96"
+roughness = 0.95
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3611
+name = "pe_palette_0_11"
+description = "a colour of the model pe_palette_0"
+color = "#9b4114"
+roughness = 0.95
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3612
+name = "pe_palette_0_12"
+description = "a colour of the model pe_palette_0"
+color = "#a55f32"
+roughness = 0.95
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3613
+name = "pe_palette_0_13"
+description = "a colour of the model pe_palette_0"
+color = "#aa5a32"
+roughness = 0.95
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3614
+name = "pe_palette_0_14"
+description = "a colour of the model pe_palette_0"
+color = "#aa7d37"
+roughness = 0.95
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3615
+name = "pe_palette_0_15"
+description = "a colour of the model pe_palette_0"
+color = "#c87350"
+roughness = 0.95
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3616
+name = "pe_palette_0_16"
+description = "a colour of the model pe_palette_0"
+color = "#c87d46"
+roughness = 0.95
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3617
+name = "pe_palette_0_17"
+description = "a colour of the model pe_palette_0"
+color = "#d7b478"
+roughness = 0.95
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3618
+name = "pe_palette_0_18"
+description = "a colour of the model pe_palette_0"
+color = "#dc8c64"
+roughness = 0.95
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3619
+name = "pe_palette_0_19"
+description = "a colour of the model pe_palette_0"
+color = "#e19b64"
+roughness = 0.95
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3620
+name = "pe_palette_0_20"
+description = "a colour of the model pe_palette_0"
+color = "#f5a587"
+roughness = 0.95
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3621
+name = "pe_palette_0_21"
+description = "a colour of the model pe_palette_0"
+color = "#f5b482"
+roughness = 0.95
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3622
+name = "pe_palette_0_22"
+description = "a colour of the model pe_palette_0"
+color = "#f5f0eb"
+roughness = 0.95
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3623
+name = "pe_palette_0_23"
+description = "a colour of the model pe_palette_0"
+color = "#ffd2af"
+roughness = 0.95
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3624
+name = "pe_palette_1_0"
+description = "a colour of the model pe_palette_1"
+color = "#05000f"
+roughness = 0.95
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3625
+name = "pe_palette_1_1"
+description = "a colour of the model pe_palette_1"
+color = "#140a0a"
+roughness = 0.95
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3626
+name = "pe_palette_1_2"
+description = "a colour of the model pe_palette_1"
+color = "#140a23"
+roughness = 0.95
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3627
+name = "pe_palette_1_3"
+description = "a colour of the model pe_palette_1"
+color = "#1e1e23"
+roughness = 0.95
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3628
+name = "pe_palette_1_4"
+description = "a colour of the model pe_palette_1"
+color = "#1e5abe"
+roughness = 0.95
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3629
+name = "pe_palette_1_5"
+description = "a colour of the model pe_palette_1"
+color = "#23375a"
+roughness = 0.95
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3630
+name = "pe_palette_1_6"
+description = "a colour of the model pe_palette_1"
+color = "#23462d"
+roughness = 0.95
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3631
+name = "pe_palette_1_7"
+description = "a colour of the model pe_palette_1"
+color = "#23aaa0"
+roughness = 0.95
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3632
+name = "pe_palette_1_8"
+description = "a colour of the model pe_palette_1"
+color = "#281941"
+roughness = 0.95
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3633
+name = "pe_palette_1_9"
+description = "a colour of the model pe_palette_1"
+color = "#287dc3"
+roughness = 0.95
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3634
+name = "pe_palette_1_10"
+description = "a colour of the model pe_palette_1"
+color = "#412d64"
+roughness = 0.95
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3635
+name = "pe_palette_1_11"
+description = "a colour of the model pe_palette_1"
+color = "#416991"
+roughness = 0.95
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3636
+name = "pe_palette_1_12"
+description = "a colour of the model pe_palette_1"
+color = "#417d3c"
+roughness = 0.95
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3637
+name = "pe_palette_1_13"
+description = "a colour of the model pe_palette_1"
+color = "#467337"
+roughness = 0.95
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3638
+name = "pe_palette_1_14"
+description = "a colour of the model pe_palette_1"
+color = "#4b230a"
+roughness = 0.95
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3639
+name = "pe_palette_1_15"
+description = "a colour of the model pe_palette_1"
+color = "#556978"
+roughness = 0.95
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3640
+name = "pe_palette_1_16"
+description = "a colour of the model pe_palette_1"
+color = "#5a5541"
+roughness = 0.95
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3641
+name = "pe_palette_1_17"
+description = "a colour of the model pe_palette_1"
+color = "#6e5a4b"
+roughness = 0.95
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3642
+name = "pe_palette_1_18"
+description = "a colour of the model pe_palette_1"
+color = "#870f0f"
+roughness = 0.95
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3643
+name = "pe_palette_1_19"
+description = "a colour of the model pe_palette_1"
+color = "#8c96a0"
+roughness = 0.95
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3644
+name = "pe_palette_1_20"
+description = "a colour of the model pe_palette_1"
+color = "#917db4"
+roughness = 0.95
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3645
+name = "pe_palette_1_21"
+description = "a colour of the model pe_palette_1"
+color = "#af9b87"
+roughness = 0.95
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3646
+name = "pe_palette_1_22"
+description = "a colour of the model pe_palette_1"
+color = "#b94b28"
+roughness = 0.95
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3647
+name = "pe_palette_1_23"
+description = "a colour of the model pe_palette_1"
+color = "#b94b41"
+roughness = 0.95
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3648
+name = "pe_palette_1_24"
+description = "a colour of the model pe_palette_1"
+color = "#be230a"
+roughness = 0.95
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3649
+name = "pe_palette_1_25"
+description = "a colour of the model pe_palette_1"
+color = "#e6780f"
+roughness = 0.95
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3650
+name = "pe_palette_1_26"
+description = "a colour of the model pe_palette_1"
+color = "#f0af1e"
+roughness = 0.95
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3651
+name = "pe_palette_1_27"
+description = "a colour of the model pe_palette_1"
+color = "#f5e6c8"
+roughness = 0.95
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3652
+name = "pe_palette_1_28"
+description = "a colour of the model pe_palette_1"
+color = "#fffae6"
+roughness = 0.95
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3710
+name = "hero_minstrel_5"
+description = "a colour of the model hero_minstrel"
+color = "#562710"
+roughness = 0.94185084
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 3720
+name = "hero_minstrel_15"
+description = "a colour of the model hero_minstrel"
+color = "#f6ead0"
+roughness = 0.94185084
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
 id = 3759
 name = "i_t_quarry_12"
 description = "a colour of the model i_t_quarry"
@@ -41644,9 +42359,9 @@ variation = 0.07
 
 [material.surface]
 texture = "stone_blocks"
-size = 2.0
 relief = 1.0
 round = 0.0
+size = 2.0
 
 [[material]]
 id = 2319
@@ -41659,9 +42374,9 @@ variation = 0.1
 
 [material.surface]
 texture = "concrete"
-size = 2.0
 relief = 1.0
 round = 0.0
+size = 2.0
 
 [[material]]
 id = 2320
@@ -41674,9 +42389,9 @@ variation = 0.05
 
 [material.surface]
 texture = "concrete"
-size = 2.0
 relief = 1.0
 round = 0.0
+size = 2.0
 
 [[material]]
 id = 2321
@@ -41689,9 +42404,9 @@ variation = 0.07
 
 [material.surface]
 texture = "concrete"
-size = 2.0
 relief = 1.0
 round = 0.0
+size = 2.0
 
 [[material]]
 id = 2322
@@ -41704,9 +42419,9 @@ variation = 0.06
 
 [material.surface]
 texture = "concrete"
-size = 2.0
 relief = 1.0
 round = 0.0
+size = 2.0
 
 [[material]]
 id = 2323
@@ -41733,9 +42448,9 @@ variation = 0.12
 
 [material.surface]
 texture = "concrete"
-size = 2.0
 relief = 1.0
 round = 0.0
+size = 2.0
 
 [[material]]
 id = 2326
@@ -41748,9 +42463,9 @@ variation = 0.14
 
 [material.surface]
 texture = "stone_blocks"
-size = 2.0
 relief = 1.0
 round = 0.0
+size = 2.0
 
 [[material]]
 id = 2328
@@ -41844,9 +42559,9 @@ variation = 0.14
 
 [material.surface]
 texture = "concrete"
-size = 1.0
 relief = 1.0
 round = 0.0
+size = 1.0
 
 [[material]]
 id = 2334
@@ -42146,695 +42861,6 @@ name = "i_sand_veil_0"
 description = "a colour of the model i_sand_veil"
 color = "#1e73c8"
 roughness = 0.75
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 1235
-name = "pe_palette_0_0"
-description = "a colour of the model pe_palette_0"
-color = "#140f14"
-roughness = 0.95
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 1236
-name = "pe_palette_0_1"
-description = "a colour of the model pe_palette_0"
-color = "#280f05"
-roughness = 0.95
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 1237
-name = "pe_palette_0_2"
-description = "a colour of the model pe_palette_0"
-color = "#371e0a"
-roughness = 0.95
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 1238
-name = "pe_palette_0_3"
-description = "a colour of the model pe_palette_0"
-color = "#411e0f"
-roughness = 0.95
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 1239
-name = "pe_palette_0_4"
-description = "a colour of the model pe_palette_0"
-color = "#46190a"
-roughness = 0.95
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 1241
-name = "pe_palette_0_5"
-description = "a colour of the model pe_palette_0"
-color = "#5f2d0f"
-roughness = 0.95
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 1242
-name = "pe_palette_0_6"
-description = "a colour of the model pe_palette_0"
-color = "#642d14"
-roughness = 0.95
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 1243
-name = "pe_palette_0_7"
-description = "a colour of the model pe_palette_0"
-color = "#693c1e"
-roughness = 0.95
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 1244
-name = "pe_palette_0_8"
-description = "a colour of the model pe_palette_0"
-color = "#78280f"
-roughness = 0.95
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 1245
-name = "pe_palette_0_9"
-description = "a colour of the model pe_palette_0"
-color = "#874123"
-roughness = 0.95
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 1246
-name = "pe_palette_0_10"
-description = "a colour of the model pe_palette_0"
-color = "#8c8c96"
-roughness = 0.95
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 1247
-name = "pe_palette_0_11"
-description = "a colour of the model pe_palette_0"
-color = "#9b4114"
-roughness = 0.95
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 1248
-name = "pe_palette_0_12"
-description = "a colour of the model pe_palette_0"
-color = "#a55f32"
-roughness = 0.95
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 1249
-name = "pe_palette_0_13"
-description = "a colour of the model pe_palette_0"
-color = "#aa5a32"
-roughness = 0.95
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 1252
-name = "pe_palette_0_14"
-description = "a colour of the model pe_palette_0"
-color = "#aa7d37"
-roughness = 0.95
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 1253
-name = "pe_palette_0_15"
-description = "a colour of the model pe_palette_0"
-color = "#c87350"
-roughness = 0.95
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 1254
-name = "pe_palette_0_16"
-description = "a colour of the model pe_palette_0"
-color = "#c87d46"
-roughness = 0.95
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 1255
-name = "pe_palette_0_17"
-description = "a colour of the model pe_palette_0"
-color = "#d7b478"
-roughness = 0.95
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 1257
-name = "pe_palette_0_18"
-description = "a colour of the model pe_palette_0"
-color = "#dc8c64"
-roughness = 0.95
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 1258
-name = "pe_palette_0_19"
-description = "a colour of the model pe_palette_0"
-color = "#e19b64"
-roughness = 0.95
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 1259
-name = "pe_palette_0_20"
-description = "a colour of the model pe_palette_0"
-color = "#f5a587"
-roughness = 0.95
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 1262
-name = "pe_palette_0_21"
-description = "a colour of the model pe_palette_0"
-color = "#f5b482"
-roughness = 0.95
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 1263
-name = "pe_palette_0_22"
-description = "a colour of the model pe_palette_0"
-color = "#f5f0eb"
-roughness = 0.95
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 1265
-name = "pe_palette_0_23"
-description = "a colour of the model pe_palette_0"
-color = "#ffd2af"
-roughness = 0.95
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 1266
-name = "pe_palette_1_0"
-description = "a colour of the model pe_palette_1"
-color = "#05000f"
-roughness = 0.95
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 1268
-name = "pe_palette_1_1"
-description = "a colour of the model pe_palette_1"
-color = "#140a0a"
-roughness = 0.95
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2327
-name = "pe_palette_1_2"
-description = "a colour of the model pe_palette_1"
-color = "#140a23"
-roughness = 0.95
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2335
-name = "pe_palette_1_3"
-description = "a colour of the model pe_palette_1"
-color = "#1e1e23"
-roughness = 0.95
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2465
-name = "pe_palette_1_4"
-description = "a colour of the model pe_palette_1"
-color = "#1e5abe"
-roughness = 0.95
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2469
-name = "pe_palette_1_5"
-description = "a colour of the model pe_palette_1"
-color = "#23375a"
-roughness = 0.95
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2472
-name = "pe_palette_1_6"
-description = "a colour of the model pe_palette_1"
-color = "#23462d"
-roughness = 0.95
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2473
-name = "pe_palette_1_7"
-description = "a colour of the model pe_palette_1"
-color = "#23aaa0"
-roughness = 0.95
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2475
-name = "pe_palette_1_8"
-description = "a colour of the model pe_palette_1"
-color = "#281941"
-roughness = 0.95
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2476
-name = "pe_palette_1_9"
-description = "a colour of the model pe_palette_1"
-color = "#287dc3"
-roughness = 0.95
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2477
-name = "pe_palette_1_10"
-description = "a colour of the model pe_palette_1"
-color = "#412d64"
-roughness = 0.95
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2478
-name = "pe_palette_1_11"
-description = "a colour of the model pe_palette_1"
-color = "#416991"
-roughness = 0.95
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2479
-name = "pe_palette_1_12"
-description = "a colour of the model pe_palette_1"
-color = "#417d3c"
-roughness = 0.95
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2481
-name = "pe_palette_1_13"
-description = "a colour of the model pe_palette_1"
-color = "#467337"
-roughness = 0.95
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2484
-name = "pe_palette_1_14"
-description = "a colour of the model pe_palette_1"
-color = "#4b230a"
-roughness = 0.95
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2485
-name = "pe_palette_1_15"
-description = "a colour of the model pe_palette_1"
-color = "#556978"
-roughness = 0.95
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2486
-name = "pe_palette_1_16"
-description = "a colour of the model pe_palette_1"
-color = "#5a5541"
-roughness = 0.95
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2487
-name = "pe_palette_1_17"
-description = "a colour of the model pe_palette_1"
-color = "#6e5a4b"
-roughness = 0.95
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2488
-name = "pe_palette_1_18"
-description = "a colour of the model pe_palette_1"
-color = "#870f0f"
-roughness = 0.95
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2489
-name = "pe_palette_1_19"
-description = "a colour of the model pe_palette_1"
-color = "#8c96a0"
-roughness = 0.95
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2490
-name = "pe_palette_1_20"
-description = "a colour of the model pe_palette_1"
-color = "#917db4"
-roughness = 0.95
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2491
-name = "pe_palette_1_21"
-description = "a colour of the model pe_palette_1"
-color = "#af9b87"
-roughness = 0.95
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2492
-name = "pe_palette_1_22"
-description = "a colour of the model pe_palette_1"
-color = "#b94b28"
-roughness = 0.95
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2493
-name = "pe_palette_1_23"
-description = "a colour of the model pe_palette_1"
-color = "#b94b41"
-roughness = 0.95
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2494
-name = "pe_palette_1_24"
-description = "a colour of the model pe_palette_1"
-color = "#be230a"
-roughness = 0.95
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2498
-name = "pe_palette_1_25"
-description = "a colour of the model pe_palette_1"
-color = "#e6780f"
-roughness = 0.95
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2499
-name = "pe_palette_1_26"
-description = "a colour of the model pe_palette_1"
-color = "#f0af1e"
-roughness = 0.95
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2501
-name = "pe_palette_1_27"
-description = "a colour of the model pe_palette_1"
-color = "#f5e6c8"
-roughness = 0.95
-emission = 0.0
-variation = 0.06
-
-[material.surface]
-relief = 1.0
-round = 1.0
-
-[[material]]
-id = 2502
-name = "pe_palette_1_28"
-description = "a colour of the model pe_palette_1"
-color = "#fffae6"
-roughness = 0.95
 emission = 0.0
 variation = 0.06
 

@@ -1,5 +1,5 @@
 format = 1
-model = "bc1be008273cfdd00664c54462afde83"
+model = "1d65d89d029d94d95c2245cdc7d1d284"
 size = [
     1,
     2,
@@ -10,12 +10,12 @@ description = "part of the model pe_hair_5b"
 source = "part of assets/clay/pe_hair_5b.clay"
 created = "2026-12-30T16:32:09Z"
 materials = [[
-    1247,
+    3611,
     1,
 ]]
 
 [fine]
-model = "c2b5420950809b22ae4963fc5f159194"
+model = "2f364626fab8bb51eeb697c8b645e918"
 size = [
     8,
     11,

@@ -1,5 +1,5 @@
 format = 1
-model = "2b3b0985f457c84e2fca8cf71c6004cd"
+model = "128572be345f602eac831b8928e7e00a"
 size = [
     5,
     3,
@@ -10,12 +10,12 @@ description = "part of the model pe_skin_7_1"
 source = "part of assets/clay/pe_skin_7_1.clay"
 created = "2026-12-30T16:31:18Z"
 materials = [[
-    1241,
+    3605,
     9,
 ]]
 
 [fine]
-model = "1a32a6a041bf033ada4624618a8c5445"
+model = "435fa8fa0eef683f905f0334437891b6"
 size = [
     33,
     17,

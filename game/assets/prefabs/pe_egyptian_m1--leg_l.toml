@@ -1,5 +1,5 @@
 format = 1
-model = "3405e2a136ea505841fd58349371324a"
+model = "767b5e45bfc2c57ac949d8ecc002ab99"
 size = [
     4,
     6,
@@ -10,12 +10,12 @@ description = "part of the model pe_egyptian_m1"
 source = "part of assets/clay/pe_egyptian_m1.clay"
 created = "2026-12-30T16:30:29Z"
 materials = [[
-    2502,
+    3652,
     36,
 ]]
 
 [fine]
-model = "caf83e23cb9696c64f0c60ce9abb54b7"
+model = "84f0fb101e9d3f5dac0735787c222138"
 size = [
     26,
     47,

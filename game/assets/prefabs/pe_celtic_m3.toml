@@ -1,5 +1,5 @@
 format = 1
-model = "7d5d25c80f8e8b52290fe4aba3d61970"
+model = "0516c45564926401959fbcf93013653e"
 size = [
     7,
     24,
@@ -11,11 +11,11 @@ source = "written in Clay (assets/clay/pe_celtic_m3.clay)"
 created = "2026-12-30T16:30:07Z"
 materials = [
     [
-    2481,
+    3637,
     432,
 ],
     [
-    2472,
+    3630,
     147,
 ],
     [
@@ -23,11 +23,11 @@ materials = [
     68,
 ],
     [
-    2498,
+    3649,
     53,
 ],
     [
-    2478,
+    3635,
     42,
 ],
     [
@@ -41,7 +41,7 @@ materials = [
 ]
 
 [fine]
-model = "e95096f75c17caa3a19c7942a0a3494a"
+model = "b623db746f302a5ff04559fa151f00a8"
 size = [
     55,
     190,

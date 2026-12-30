@@ -1,5 +1,5 @@
 format = 1
-model = "a306d88b8d507d6a87bd5ef4c4b7ecf4"
+model = "118dde4a597ae06c1d6b14993551d9a5"
 size = [
     5,
     24,
@@ -10,12 +10,12 @@ description = "bare forearms, hands and calves, skin 3, build 3"
 source = "written in Clay (assets/clay/pe_skin_3_3.clay)"
 created = "2026-12-30T16:30:59Z"
 materials = [[
-    1258,
+    3619,
     274,
 ]]
 
 [fine]
-model = "bb8c76356df768ded77be38ee3e1c96d"
+model = "e229e0629617bd96ff5bdad32c5a3c1d"
 size = [
     35,
     188,

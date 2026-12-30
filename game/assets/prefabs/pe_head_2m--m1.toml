@@ -1,5 +1,5 @@
 format = 1
-model = "7b8d46ec6c23649c16a593dfed5bad93"
+model = "e560fe92296435ff197a819346296d32"
 size = [
     5,
     5,
@@ -10,12 +10,12 @@ description = "part of the model pe_head_2m"
 source = "part of assets/clay/pe_head_2m.clay"
 created = "2026-12-30T16:31:19Z"
 materials = [[
-    1262,
+    3621,
     50,
 ]]
 
 [fine]
-model = "fbdf4458116767a6ce6c22ea6cce05ea"
+model = "ac9e77d23d5ce1c87026421ec5ecf9e0"
 size = [
     33,
     38,

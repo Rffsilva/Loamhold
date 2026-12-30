@@ -1,5 +1,5 @@
 format = 1
-model = "03593a8e9ba3270e49d006f6accdba35"
+model = "ca2ce4f48382f591f01c2b494b4181dc"
 size = [
     5,
     6,
@@ -11,11 +11,11 @@ source = "part of assets/clay/pe_celtic_m2.clay"
 created = "2026-12-30T16:29:58Z"
 materials = [
     [
-    2472,
+    3630,
     78,
 ],
     [
-    2481,
+    3637,
     75,
 ],
     [
@@ -25,7 +25,7 @@ materials = [
 ]
 
 [fine]
-model = "828654958409d3fd5998636723937192"
+model = "680198d655ce54f8827d1f224185d14e"
 size = [
     40,
     42,

@@ -1,5 +1,5 @@
 format = 1
-model = "925b339d6dfafd794d8a91dfce914312"
+model = "bdefac911be7282a3ec0912cdc0913cb"
 size = [
     4,
     4,
@@ -10,12 +10,12 @@ description = "part of the model pe_arm_7"
 source = "part of assets/clay/pe_arm_7.clay"
 created = "2026-12-30T16:31:45Z"
 materials = [[
-    1241,
+    3605,
     192,
 ]]
 
 [fine]
-model = "e78d87e2927d92576666fc34abc7196f"
+model = "8381948ee121f3694242b9d1acb0e56b"
 size = [
     32,
     32,

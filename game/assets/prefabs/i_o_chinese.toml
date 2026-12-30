@@ -1,5 +1,5 @@
 format = 1
-model = "c78970e43f6de52e40828d6e6fa81d96"
+model = "a5a925fcf509b03f7f6d0e55915ddb79"
 size = [
     13,
     13,
@@ -11,17 +11,17 @@ source = "written in Clay (assets/clay/i_o_chinese.clay)"
 created = "2026-12-30T16:29:08Z"
 materials = [
     [
-    2488,
+    3642,
     215,
 ],
     [
-    2499,
+    3650,
     34,
 ],
 ]
 
 [fine]
-model = "c46528c6dcd62e634236ceeac96a5479"
+model = "4feadfad9e9f35f866a9005e5a00fd48"
 size = [
     52,
     52,
