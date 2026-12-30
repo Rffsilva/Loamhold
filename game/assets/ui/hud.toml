@@ -261,7 +261,7 @@ show_if = "armor"
 id = "airb"
 kind = "bar"
 anchor = "bottom"
-offset = [203.0, -156.0]
+offset = [203.0, -158.0]
 size = [290.0, 12.0]
 font = 32.0
 color = "#58B6F0"
@@ -269,6 +269,19 @@ background = "#14141AA0"
 value = "air"
 max = "100"
 show_if = "air"
+
+[[elements]]
+id = "stamb"
+kind = "bar"
+anchor = "bottom"
+offset = [203.0, -146.0]
+size = [290.0, 9.0]
+font = 32.0
+color = "{stam_c}"
+background = "#14141AA0"
+value = "stam"
+max = "100"
+show_if = "stam"
 
 [[elements]]
 id = "name"

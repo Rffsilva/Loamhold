@@ -173,6 +173,7 @@ function C.is_soft(p)
 end
 
 local WALK, RUN, JUMP, GRAVITY = 4.4, 6.4, 1.235, 24
+local WEARY = 1.16 -- the highest jump when out of breath (stamina.luau). The ticks take 0.12 off: below 1.13 no block is climbed
 
 local function body(p)
     if not kit.is_player(p) then
@@ -191,10 +192,14 @@ local function body(p)
     if m.dash then
         speed, jump = 0, 0 -- the dash carries them
     end
-    if speed == 1 and jump == JUMP and gravity == GRAVITY and not next(base) and not m.air then
+    if m.weary then
+        jump = math.min(jump, WEARY)
+    end
+    if speed == 1 and not m.weary and jump == JUMP and gravity == GRAVITY and not next(base) and not m.air then
         game.set_movement(nil, p)
     else
-        game.set_movement({ walk = (base.walk or WALK) * speed, run = (base.run or RUN) * speed, jump = jump, gravity = gravity, step = base.step, air_accel = m.air }, p)
+        local walk = base.walk or WALK
+        game.set_movement({ walk = walk * speed, run = (if m.weary then walk else base.run or RUN) * speed, jump = jump, gravity = gravity, step = base.step, air_accel = m.air }, p)
     end
     game.set_prop(p, "hidden", hidden)
     -- unseen for real: other players and bots no longer see the body
@@ -252,7 +257,7 @@ end
 -- b: label, and any of cut (share of damage taken away), immune, hidden,
 -- dmg (times, skills only), might (times, everything), leech (share of damage healed), speed (times), jump, lift (times the jump), gravity,
 -- regen (health a second), shield (damage it takes), charges (blows it
--- softens), thorns (slows who strikes), haste (times), guard (fn(by): true
+-- softens), thorns (slows who strikes), haste (times), breath (stamina.luau: 1 is twice as fast back), guard (fn(by): true
 -- when this blow is stopped), arm, rig, claws, on_end.
 function C.buff(p, key, seconds, b)
     C.unbuff(p, key)

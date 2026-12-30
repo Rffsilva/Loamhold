@@ -55,6 +55,7 @@ local feel = require("feel")
 local on_server = require("on_server")
 local guide = require("guide")
 local foes = require("foes")
+local stamina = require("stamina")
 local shade = require("shade")
 local void = require("void")
 local horde = require("horde")
@@ -3246,7 +3247,7 @@ local function hold_use(p, s, dt)
                 require("flair").effect("heal_aura", game.entity(p).pos)
             end
             if d.brew then -- rock tea: focus and stamina
-                combat.buff(p, "tea", 180, { label = "Rock tea", sooner = 0.15, speed = 1.1, steady = 1 })
+                combat.buff(p, "tea", 180, { label = "Rock tea", sooner = 0.15, speed = 1.1, breath = 1 })
             end
             use_up(p)
             flag(p, "ate")
@@ -3685,7 +3686,7 @@ game.every(1, function()
             local moved = if s.walk_from then kit.dist(s.walk_from, q.pos) else 0
             s.walk_from = q.pos
             local least = if worlds.hard().calm then 20 else 0
-            s.food = math.max(math.min(s.food, least), s.food - (0.05 + (if moved > 2 and combat.armour(p, "steady") > 0 then 0 elseif moved > 5.5 then 0.12 elseif moved > 2 then 0.04 else 0)) * (worlds.hard().hunger or 1) * (1 - 0.1 * trees.rank(p, "belly")))
+            s.food = math.max(math.min(s.food, least), s.food - (0.05 + (if moved > 2 then 0.04 else 0)) * (worlds.hard().hunger or 1) * (1 - 0.1 * trees.rank(p, "belly")))
             local hp, max = health.get(p), health.max(p)
             if s.food <= 0 then
                 game.damage(p, 2)
@@ -4135,6 +4136,13 @@ feel.setup({
         return spells.class_of(p) ~= nil
     end,
 })
+stamina.setup({
+    food = function(p)
+        return st(p).food
+    end,
+    hint = hint,
+})
+
 guide.setup({
     playing = function(p)
         local s = state[p]

@@ -119,6 +119,17 @@ things follow these rules.
   and R, its big move. No suit or tool takes Space, Shift, W A S D or E, or changes what
   they do; a suit may jump higher or run faster. Armour works under every suit.
 
+## Stamina: the rules
+
+Ricardo (2026-12-30): running, dodging and jumping tire you. `scripts/stamina.luau` has it all, with its numbers at the top.
+
+- Out of breath nobody is stuck: they walk, and jump one block high with a pause after it (`PANT`). `WEARY` in combat.luau must stay above 1.13, or the
+  jump no longer clears a block; `stamina-small-jump` tests it.
+- A drink, a wonder or something worn that helps gets `breath` (1 is twice as fast back) in its buff or among what armour does; they add up.
+  Nothing may be needed for it: no upkeep.
+- A skill that is a dodge has `tires` (the fifth value in classes.luau). Any other effort: `stamina.ready(p)`, then `stamina.spend(p, n)`.
+- Riding, swimming, flying, a suit's F and R and dashes take none. Stamina does the tiring, so running costs no extra food.
+
 ## Trees, lands and bosses: the rules
 
 `scripts/trees.luau` holds it all as data; the screen (`assets/ui/trees.glass`), saves and lands follow.
