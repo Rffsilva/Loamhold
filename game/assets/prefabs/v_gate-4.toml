@@ -1,0 +1,37 @@
+format = 1
+model = "f7dd322e6caffe9040f60e67484ba2eb"
+size = [
+    144,
+    179,
+    256,
+]
+solid = 1085730
+description = "A river of lava, one bridge without rails, a red gate, a court, and the mountain with a bull's face"
+source = "sources/lands"
+created = "2026-12-30T16:13:31Z"
+materials = [
+    [
+    2002,
+    25203,
+],
+    [
+    2009,
+    160,
+],
+    [
+    3929,
+    43008,
+],
+    [
+    3930,
+    640898,
+],
+    [
+    3931,
+    368640,
+],
+    [
+    3934,
+    7821,
+],
+]

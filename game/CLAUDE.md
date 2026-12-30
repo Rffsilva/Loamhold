@@ -173,13 +173,19 @@ The plains are Rome (the first land done like this). The forest is the Celts'. E
   Trees that bear are in `items.PLANTS` and `items.SEEDS`, crops on tilled soil in `items.CROPS`.
 - **The city**: `scripts/city.luau`, and the look of the dead in it by `look`.
 
+The volcano has the last four of these too: its deep is `dungeon.LANDS.volcano` with `lava = true` (rooms become islands and paths over
+lava, see `flood`), its people the `court` in `warbands.luau` (duels, one at a time; `wary`: they find their way round lava with `round`,
+since `stride.luau` knows nothing of it), its models `sources/lands/china.py`. A way in with `life` has something living at it
+(`dungeon.LIFE`, filled by `volcano.luau`: the lions, the incense). Lava pools wait until `dungeon.settled`, or they would spoil the door's ground.
+`game.edits` takes 1000 boxes at most and drops the whole list beyond that.
+
 The deep is new once a week, the same for everybody: `dungeon.week()`. On the always-on server that is seven real days of it running (kept
 over restarts, key "deep"), in any other game seven days of the game, since scripts have no real clock (engine issue 275). Three minutes
 of warning, then whoever is inside dies and what they carried lies on the land above. The last chest opens once a week, for all together.
 The great door moves every second week, once nobody is near. Nothing in the deep can be built in or saved.
 
 The models are made by `sources/lands/*.py` (art/models are never changed by hand). Material ids 1281 to 1629 are kept for lands.
-To see it: developer menu, Go: "Great door", "The last chest", "Light the braziers", "The deep: a week on". Goods: Items, "Goods of the plains", "Goods of the forest". Creatures: "The legion", "The clans", "The druids".
+To see it: developer menu, Go: "Great door", "The last chest", "Light the braziers", "The deep: a week on", "The Bull Gate" (within 1 km of its square). Goods: Items, "Goods of the plains", "Goods of the forest". Creatures: "The legion", "The clans", "The druids".
 To a land: Go, the lair of its boss, then "Great door".
 
 ## The explorer: the rules

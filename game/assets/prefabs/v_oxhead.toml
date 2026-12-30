@@ -1,0 +1,37 @@
+format = 1
+model = "4670dac5c702ca889b1aac7225f62816"
+size = [
+    32,
+    48,
+    32,
+]
+solid = 6744
+description = "of the fire caves: oxhead"
+source = "sources/lands"
+created = "2026-12-30T16:20:31Z"
+materials = [
+    [
+    6,
+    2906,
+],
+    [
+    2009,
+    264,
+],
+    [
+    2319,
+    72,
+],
+    [
+    2328,
+    58,
+],
+    [
+    3930,
+    2904,
+],
+    [
+    3933,
+    540,
+],
+]
