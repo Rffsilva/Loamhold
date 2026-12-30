@@ -12,7 +12,6 @@ local C = require("combat")
 local moves = require("moves")
 local aiming = require("aim")
 local flair = require("flair")
-local city = require("city")
 local shaman = require("shaman")
 
 local M = {}
@@ -1020,61 +1019,6 @@ local ACTS = {
     evoker = { "cast", "cast", "cast", "call", "call", "slam" },
 }
 
--- What skills do to the walls of the dead cities: { radius, power, seconds
--- until it lands, "self" where the caster stands or "aim" where they look }.
--- Bolts that meet a wall hit it by themselves (combat.luau, C.on_wall).
-local WRECK = {
-    warrior = { { 1.4, 70, 0.2, "aim" }, false, { 3, 60, 0.4, "self" }, false, { 2.2, 160, 0.3, "aim" } },
-    paladin = { { 1.4, 80, 0.25, "aim" }, { 1.8, 90, 0.4, "aim" }, { 4, 45, 0.5, "self" }, false, false },
-    hunter = { { 1.2, 90, 0.2, "aim" }, false, false, false, false },
-    rogue = { { 1.2, 60, 0.2, "aim" }, false, false, false, { 2.4, 45, 0.3, "self" } },
-    priest = { false, false, false, false, { 2.2, 130, 0.3, "aim" } },
-    shaman = { { 2, 100, 0.2, "aim" }, { 5, 90, 0.5, "self" }, false, false, false },
-    mage = { { 2.4, 120, 0, "bolt" }, false, false, false, { 4.6, 320, 1.1, "aim" } },
-    warlock = { false, { 2.6, 150, 0, "bolt" }, false, false, false },
-    monk = { { 1.6, 90, 0.3, "aim" }, false, { 2, 40, 0.2, "self" }, false, { 1.8, 110, 0.3, "aim" } },
-    druid = { { 2.4, 120, 0.4, "aim" }, false, false, false, false },
-    demonhunter = { { 1.4, 70, 0, "bolt" }, { 1.8, 70, 0.3, "self" }, { 1.4, 120, 0.3, "aim" }, false, false },
-    deathknight = { { 1.4, 80, 0.2, "aim" }, false, { 4, 45, 0.5, "self" }, false, false },
-    evoker = { { 2, 90, 0, "bolt" }, { 3, 110, 0.3, "aim" }, false, false, { 4, 90, 0.3, "self" } },
-}
-
--- Where the player looks, on whatever wall is there.
-local function wall_at(p, aim, eye, range)
-    local hit = game.raycast(eye, aim, range)
-    return hit and hit.point
-end
-
-local loaded = {} -- player -> what the bolt in the air does to a wall
-C.on_wall = function(p, pos)
-    local w = loaded[p]
-    if w and game.time() < w.till then
-        loaded[p] = nil
-        city.hit(pos, w.radius, w.power * C.power(p), p)
-    else
-        city.hit(pos, 0.9, 24, p)
-    end
-end
-
-local function wreck(p, class, k, aim, eye, pos)
-    local w = WRECK[class][k]
-    if not w or not city.at(pos.x, pos.z, 40) then
-        return false
-    end
-    if w[4] == "bolt" then
-        loaded[p] = { radius = w[1], power = w[2], till = game.time() + 2.5 }
-        return true
-    end
-    local range = if w[1] < 1.7 and w[2] < 85 then 5 else 32
-    local at_ = if w[4] == "self" then { x = pos.x, y = pos.y + 1.2, z = pos.z } else wall_at(p, aim, eye, range)
-    if at_ then
-        game.after(w[3], function()
-            city.hit(at_, w[1], w[2] * C.power(p), p)
-        end)
-    end
-    return at_ ~= nil
-end
-
 -- A key from 1 to 5. Returns the skill's name, or nil and why not.
 function M.cast(p, k, aim, eye)
     local b = book(p)
@@ -1103,24 +1047,14 @@ function M.cast(p, k, aim, eye)
     me.channel = nil
     local act = if c.new then shaman.SKILLS[k][shaman.element(p, k)].act else ACTS[c.id][k + 1]
     local why, cd = S[c.id][k]({ p = p, e = e, pos = e.pos, aim = aim, eye = eye, me = me })
-    local spent = false
     if why then
-        -- no foe to use it on: a wall in front will do
-        local w = WRECK[c.id][k]
-        spent = w and w[4] == "aim" and wreck(p, c.id, k, aim, eye, e.pos)
-        if not spent then
-            return nil, why
-        end
-        cd = nil
+        return nil, why
     end
     b.pools[c.id] = math.max(0, (b.pools[c.id] or 0) - s.cost)
     cd = cd or (if c.new then shaman.cooldown(p, s.cd) else s.cd)
     b.ready[key], b.full[key] = now + cd, cd
     b.gcd = now + 0.4
     b.fought = now
-    if not spent then
-        wreck(p, c.id, k, aim, eye, e.pos)
-    end
     game.swing(p)
     moves.act(p, act)
     game.track("cast_" .. c.id .. k, p)
@@ -1167,12 +1101,6 @@ function M.strike(p, aim, eye)
             C.hurt(p, id, k.damage, k.fx .. "_hit")
         end
         M.gain(p, 12)
-    elseif city.at(e.pos.x, e.pos.z, 4) then
-        -- no one there: the wall takes it
-        local wall = wall_at(p, aim, eye, k.reach + 0.6)
-        if wall then
-            city.hit(wall, 0.8, k.damage * 1.5, p)
-        end
     end
 end
 

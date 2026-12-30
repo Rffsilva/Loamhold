@@ -406,9 +406,9 @@ The top right of the screen points to the nearest one you have not freed.
 - **Four nests** in each city send out more as long as there is noise. Destroy
   all four and the city is free: gold, breach charges and, the first time,
   starstone. After about 25 minutes the dead return.
-- **Everything there breaks.** Every class can knock walls down with some of its
-  skills (the mage's meteor takes most of a house). So can the suits' slams, a
-  giant Morel, powder kegs, the *Wrecker's maul* and *breach charges*. Take away
+- **Fighting breaks no buildings**: no weapon, skill or slam of a suit harms a wall.
+  What is made for it does: powder kegs, the *Wrecker's maul* and *breach charges*.
+  A giant Morel walks through houses, and the dead break through walls. Take away
   what a building stands on and the rest comes down, on whoever is under it.
 - The cities stand whole again the next time you start the game; what you built
   in them yourself stays.
