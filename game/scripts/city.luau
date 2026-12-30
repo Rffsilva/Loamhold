@@ -32,9 +32,10 @@ M.LIST = {
         look = { walker = "dead_legionary", runner = "dead_archer", brute = "dead_centurion" },
     },
     {
-        id = "rootholm", name = "Rootholm", biome = "forest", at = { 0, 0 }, about = "a town hung in giant trees",
-        mats = { "city_log", "city_trunk", "city_planks", "city_moss", "glass", "city_cobble", "city_rope", "glowshard", "lib_leaf", "city_log", "planks" },
-        hp = { 42, 70, 36, 18, 5, 100, 30, 5, 4, 16, 45 }, ground = "grass", street = "dirt", under = "dirt", zombie = "zombie_moss",
+        id = "rootholm", name = "Rootholm", biome = "forest", at = { 0, 0 }, about = "the hill fort of the clans: round houses, and halls hung in giant trees",
+        mats = { "stucco", "city_trunk", "city_planks", "thatch", "su_leather", "menhir", "hemp_rope", "spiral_glow", "lib_leaf", "city_log", "city_trunk" },
+        hp = { 36, 70, 36, 16, 8, 110, 30, 5, 4, 16, 45 }, ground = "grass", street = "dirt", under = "dirt", zombie = "zombie_moss",
+        look = { walker = "dead_clansman", runner = "dead_hunter", brute = "dead_wicker" },
     },
     {
         id = "cinderforge", name = "Cinderforge", biome = "mountains", at = { 0, 0 }, about = "a foundry town of brick and iron",

@@ -1,0 +1,14 @@
+model i_vervain "a bunch of vervain, tied"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color a #4f7a3f
+color b #8a7ad0
+color c #b8955a
+cyl at=0,0,0 r=0.03 height=0.6 color=a
+cyl at=-0.12,0.02,0 r=0.025 height=0.52 color=a
+cyl at=0.12,0.02,0.02 r=0.025 height=0.5 color=a
+box base at=0,0.2,0 size=0.34,0.07,0.1 color=c
+ball at=0,0.72,0 size=0.12,0.34,0.12 color=b
+ball at=-0.13,0.62,0 size=0.11,0.3,0.11 color=b
+ball at=0.13,0.6,0.02 size=0.11,0.3,0.11 color=b
+ball at=-0.22,0.4,0 size=0.22,0.08,0.12 color=a
+ball at=0.22,0.38,0 size=0.22,0.08,0.12 color=a

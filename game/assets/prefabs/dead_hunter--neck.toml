@@ -1,0 +1,30 @@
+format = 1
+model = "9325afcf4cb6ba6a629c03be31f49de3"
+size = [
+    4,
+    2,
+    4,
+]
+solid = 24
+description = "part of the figure dead_hunter"
+source = "sources/lands"
+created = "2026-12-30T16:09:30Z"
+materials = [
+    [
+    1063,
+    4,
+],
+    [
+    2328,
+    20,
+],
+]
+
+[fine]
+model = "dc0b97b3daffbfa8e9d673a696d3f6d2"
+size = [
+    16,
+    8,
+    16,
+]
+detail = 4
