@@ -4,8 +4,8 @@ color main #a884ff
 color core #ffffff
 color edge #1c1030
 at 0-1 disc pos=0,1.7,0 size=2.4 rough=0.05 eaten=0 color=#050308 core=#050308 edge=#050308 behind=-0.1 follow
-at 0-1 ring pos=0,1.7,0 size=2.5 width=0.12 rough=0.15 color=core core=core edge=main behind=-0.12 follow
-at 0-1 ring pos=0,1.7,0 dir=0.25,1,0.2 face=dir size=5 width=0.34 rough=0.3 flow=3 spin=-90 core=core color=main follow
+at 0-1 ring pos=0,1.7,0 size=2.5 width=0.12 rough=0.15 color=core core=core edge=main behind=-0.12 eaten=0 fade=1 follow
+at 0-1 ring pos=0,1.7,0 dir=0.25,1,0.2 face=dir size=5 width=0.34 rough=0.3 flow=3 spin=-90 core=core color=main eaten=0 fade=1 follow
 at 0-1 glow pos=0,1.7,0 size=5 fade=0.5 behind=0.4 follow
 at 0-1 spark rate=130 pos=0,1.7,0 dir=in area=6..9 within=shell speed=13 orbit=70 size=0.1>0.02 stretch=9 life=0.55 color=main>core
 at 0-1 shard rate=22 pos=0,1.2,0 dir=in area=4..8 within=rim speed=9 orbit=120 rise=0 size=0.1..0.3>0.02 life=0.7 core=#d8c8b0 color=#8f7c64 edge=#54473a
