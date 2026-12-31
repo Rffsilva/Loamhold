@@ -1,0 +1,29 @@
+format = 1
+model = "d750cf6effe35c1c42e160be6333066e"
+size = [
+    16,
+    16,
+    1,
+]
+solid = 138
+description = ""
+source = "imported from i_as_5_proliferation.vox"
+created = "2026-12-31T14:14:21Z"
+materials = [
+    [
+    3892,
+    64,
+],
+    [
+    3910,
+    40,
+],
+    [
+    447,
+    24,
+],
+    [
+    637,
+    10,
+],
+]

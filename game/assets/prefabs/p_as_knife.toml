@@ -1,0 +1,40 @@
+format = 1
+model = "292c44fffd0b94e3102b1bce2347cc01"
+size = [
+    5,
+    1,
+    1,
+]
+solid = 5
+description = "a throwing knife"
+source = "written in Clay (assets/clay/p_as_knife.clay)"
+created = "2026-12-31T14:14:13Z"
+materials = [
+    [
+    3914,
+    3,
+],
+    [
+    3483,
+    2,
+],
+]
+
+[fine]
+model = "f5099bdb6841f76371ecacddd95ab9d8"
+size = [
+    18,
+    2,
+    2,
+]
+detail = 4
+
+[[colours]]
+name = "a"
+color = "#c8d0d8"
+materials = [3483]
+
+[[colours]]
+name = "b"
+color = "#643a22"
+materials = [3914]

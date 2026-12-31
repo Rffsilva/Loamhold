@@ -787,7 +787,7 @@ The practice dummies cannot die; the bell calls three waves of creatures.
 | Warrior | Oathcleaver | Rending Blow | Charge | Steel Cyclone | Iron Stance | Last Word |
 | Paladin | Dawnhammer | Sunstrike | Verdict | Hallowed Ground | Mending Light | Dawnward |
 | Hunter | Farwind | Deadeye Shot | Fan of Arrows | Frost Snare | Leap Away | Call of the Wild |
-| Rogue | Quiet Twins | Twin Fangs | Shadowstep | Vanish | Smoke Bomb | Storm of Knives |
+| Assassin | Knives | Throws | Shadows | Movement | Marks | Surge |
 | Priest | Vesper | Whispered Pain | Renewal | Word of Warding | Night Terror | Starfire Lance |
 | Shaman | Mace | Hurl Element | Call Element | Summon Totem | Imbue Weapon | Avatar of the Elements |
 | Wizard | Wand | Lance | Reality Augment | Reality Denial | Aura | Singularity |
@@ -840,6 +840,25 @@ skills comes in gravity, space, time and matter, picked with V as the shaman's e
   the force you used last. Both count Strength only, so they stay weak while Intelligence makes the skills grow.
 - Bosses are hurt by all of it, but not moved or held.
 - **Better wands** are made as better maces are, from the wooden one up to the Heart wand.
+
+### The assassin
+
+A thief of strength: marks a foe, strikes with everything at once, then keeps cutting and throwing until the next
+moment. The third class of the new system. Each skill has four versions of its own, picked with V.
+
+| Skill | One | Two | Three | Four |
+|---|---|---|---|---|
+| Throws | Kunai fan: a big hit on all in front, 9 m | Boomerang: 22 m out and back, hits twice | Bola: holds one foe 3 seconds, two more hits on its mark | Smoke bomb: a poison cloud in which half of the foes' blows miss |
+| Shadows | Vanish: unseen 5 seconds, the next hit is critical | Decoy: foes strike your copy, which bursts | Shadow Twin: repeats your throws and slashes at 40% | Nightfall: a dark circle, foes lose sight of you and you hit harder from behind |
+| Movement | Phantom Cut: jump from foe to foe, or cut one five times | Rending Line: dash through all, then they are pushed together | Shadow Step: behind the marked foe, the next hit is critical | Grapple Hook: pulls you 22 m; a heavy stab if it is a foe |
+| Marks, 8 seconds | Death: ends with a part of the damage you did | Blood: your group gets breath and speed, then you a frenzy | Leech: steals attack speed, then gives back cooldowns | Slowness: slower with each hit, then stunned |
+| Surge | Proliferation: foes near share the wounds of the marked one, then flee | Storms: every throw three times | Shadows: four of you, each with every skill | Lightning: very fast, and movement is ready again at once |
+
+- Left click is a quick cut, right click a throwing knife that flies 32 m, one every third of a second. Both count Strength only.
+- Every hit on the marked foe makes its mark grow, up to ten. What a mark steals and how it ends grow with it.
+- Try this: mark, Surge of Proliferation, Shadow Step, Kunai fan.
+- Bosses are hurt, and their marks end as others do, with half the stun. They are not held, moved, fooled or frightened.
+- **Better knives** are made as better maces are, a pair at a time, from wood up to the Heart knives.
 
 ## Sounds
 

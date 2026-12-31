@@ -1,0 +1,25 @@
+format = 1
+model = "ad1f33d34a3c0723b9fc341a6fecdf44"
+size = [
+    16,
+    16,
+    1,
+]
+solid = 126
+description = ""
+source = "imported from i_as_4_death.vox"
+created = "2026-12-31T14:14:20Z"
+materials = [
+    [
+    3892,
+    56,
+],
+    [
+    447,
+    48,
+],
+    [
+    756,
+    22,
+],
+]

@@ -1,4 +1,4 @@
--- What the class skills do (those of the new classes are in shaman.luau and wizard.luau), and the bar that shows them.
+-- What the class skills do (those of the new classes are in shaman.luau, wizard.luau and assassin.luau), and the bar that shows them.
 -- world: none
 --
 -- A spell is fn(c) with c = { p, e, pos, aim, eye, me }: it returns nothing
@@ -14,6 +14,7 @@ local aiming = require("aim")
 local flair = require("flair")
 local shaman = require("shaman")
 local wizard = require("wizard")
+local assassin = require("assassin")
 local school = require("school")
 local stamina = require("stamina")
 
@@ -238,71 +239,6 @@ S.hunter = {
     end,
 }
 
----------------------------------------------------------------- rogue
-
-S.rogue = {
-    function(c)
-        local id, _, no = aimed(c, 3.8)
-        if not id then
-            return no
-        end
-        C.channel(c.p, 2, 0.16, function(e)
-            play("sk_rogue_1", e.pos, 0.25)
-            game.swing(c.p)
-            if game.entity(id) then
-                C.dot(c.p, id, "poison", 18, 6, "nature_hit")
-                C.hurt(c.p, id, 15, "blood_hit")
-            end
-        end)
-    end,
-    function(c)
-        local id, e, no = aimed(c, 18)
-        if not id then
-            return no
-        end
-        local away = { x = e.pos.x - c.pos.x, y = 0, z = e.pos.z - c.pos.z }
-        local spot = C.beyond(e.pos, away, 1.6) or C.beyond(e.pos, { x = -away.x, y = 0, z = -away.z }, 1.6)
-        if not spot then
-            return "There is no room behind it"
-        end
-        flair.effect("shadow_burst", at(c.e))
-        play("sk_rogue_2", c.pos, 0.29)
-        C.soften(c.p, 1)
-        game.move(c.p, spot)
-        flair.effect("shadow_burst", { x = spot.x, y = spot.y + 1, z = spot.z })
-        C.stun(id, 1)
-        C.buff(c.p, "step", 3, { label = "From behind", dmg = 1.3 })
-    end,
-    function(c)
-        flair.effect("smoke", at(c.e, 0.5))
-        flair.effect("shadow_burst", at(c.e))
-        play("sk_rogue_3", c.pos, 0.23)
-        C.buff(c.p, "vanish", 6, { label = "Unseen", hidden = true, dmg = 2.5, speed = 1.25 })
-    end,
-    function(c)
-        local pos = c.pos
-        play("sk_rogue_4", pos, 0.29)
-        C.zone({ pos = pos, radius = 4.5, seconds = 4, every = 0.5, fx = "smoke", tick = function()
-            for _, id in C.around(pos, 4.5) do
-                C.stun(id, 0.8, "stars")
-            end
-        end })
-    end,
-    function(c)
-        play("sk_rogue_5", c.pos, 0.32)
-        ring("steel_hit", { x = c.pos.x, y = c.pos.y + 1, z = c.pos.z }, 1, 8)
-        local any = false
-        for _, id in C.around(c.pos, 7) do
-            any = true
-            beam("steel_trail", at(c.e, 1.2), at(game.entity(id)))
-            C.hurt(c.p, id, 26, "blood_hit")
-        end
-        if not any then
-            ring("steel_trail", { x = c.pos.x, y = c.pos.y + 1, z = c.pos.z }, 5, 16)
-        end
-    end,
-}
-
 ---------------------------------------------------------------- priest
 
 S.priest = {
@@ -365,7 +301,7 @@ S.priest = {
 ---------------------------------------------------------------- the new classes
 
 -- Their skills have a version for each element or force (shaman.luau, wizard.luau).
-for id, cl in { shaman = shaman, wizard = wizard } do
+for id, cl in { shaman = shaman, wizard = wizard, assassin = assassin } do
     S[id] = {}
     for k = 1, 5 do
         S[id][k] = function(c)
@@ -818,6 +754,17 @@ shaman.setup({ ready = function(p)
     end
 end })
 
+-- A share of the time until skills 1 to 4 (or only skill k) are ready again is gone.
+assassin.setup({ sooner = function(p, share, only)
+    local ready, now = book(p).ready, game.time()
+    for k = only or 1, only or 4 do
+        local t = ready["assassin" .. k]
+        if t and t > now then
+            ready["assassin" .. k] = now + (t - now) * (1 - share)
+        end
+    end
+end })
+
 function M.class_of(p)
     return books[p] and books[p].class
 end
@@ -967,9 +914,8 @@ local ACTS = {
     warrior = { "slash", "smash", "thrust", "spin", "call", "smash" },
     paladin = { "smash", "smash", "cast", "slam", "call", "call" },
     hunter = { "shoot", "shoot", "shoot", "use", false, "call" },
-    rogue = { "twin", "twin", false, "use", "use", "spin" },
     priest = { "cast", "cast", "call", "call", "call", "cast" },
-    shaman = { "slash" }, wizard = { "slash" }, -- (the rest is in their own scripts)
+    shaman = { "slash" }, wizard = { "slash" }, assassin = { "cut" }, -- (the rest is in their own scripts)
     warlock = { "cast", "cast", "cast", "cast", "call", "call" },
     monk = { "staff", "palms", false, "spin", "eat", "thrust" },
     druid = { "cast", "call", "cast", "call", false, false },
@@ -1042,7 +988,11 @@ function M.strike(p, aim, eye)
     game.swing(p)
     local how = ACTS[c.id][1]
     b.back = not b.back
-    moves.act(p, if how == "slash" and b.back then "slash_back" else how)
+    moves.act(p, if b.back and (how == "slash" or how == "cut") then how .. "_back" else how)
+    if c.new and not shape and school.CLASS[c.id].swing then
+        school.CLASS[c.id].swing({ p = p, e = e, pos = e.pos, aim = aim, eye = eye, me = C.of(p) }, k)
+        return
+    end
     if k.model then
         play(if c.id == "hunter" then "bow_shot" else "zap_shot", e.pos, 0.2)
         bolt({ p = p, e = e, pos = e.pos, aim = aim, eye = eye }, { speed = k.speed, gravity = k.gravity, model = k.model, fx = k.fx .. "_hit" }, function(id)
@@ -1083,7 +1033,7 @@ function M.second(p, aim, eye)
     end
     local clip, every = school.CLASS[c.id].second({ p = p, e = e, pos = e.pos, aim = aim, eye = eye, me = C.of(p) })
     b.second = now + every / C.haste(p)
-    b.next = math.max(b.next or 0, now + 0.5)
+    b.next = math.max(b.next or 0, now + math.min(every, 0.5))
     b.fought = now
     game.swing(p)
     moves.act(p, clip)

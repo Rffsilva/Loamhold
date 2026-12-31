@@ -1,0 +1,29 @@
+format = 1
+model = "62c3df98e6086f79dc1237d98b695e89"
+size = [
+    16,
+    16,
+    1,
+]
+solid = 106
+description = ""
+source = "imported from i_wood_knives.vox"
+created = "2026-12-31T14:14:18Z"
+materials = [
+    [
+    3892,
+    56,
+],
+    [
+    3895,
+    20,
+],
+    [
+    3913,
+    17,
+],
+    [
+    3912,
+    13,
+],
+]

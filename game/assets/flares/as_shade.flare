@@ -1,0 +1,5 @@
+flare as_shade "a shadow that walks: dark mist rises from it"
+loop 1
+color main #b06cff
+at 0-1 figure on=body size=1.02 fade=0.35 color=#7a4ad0 core=#b890ff edge=#3a2060 follow
+at 0-1 flame rate=9 on=body within=body size=0.22 stretch=2 life=0.4..0.6 rise=0.7 color=#5a3a9a core=#8a60d0 edge=#2a1a48 fade=0.75>0

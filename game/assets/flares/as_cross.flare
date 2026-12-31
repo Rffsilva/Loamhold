@@ -1,0 +1,6 @@
+flare as_cross "two cuts through somebody, one after the other"
+color main #ff7898
+at 0 slash pos=-1.7,0.3,0 dir=1,-0.42,0 arc=54 size=1.9 tilt=62 width=0.12>0.08 life=0.18 reach=0.4>1@0.2 from=0>0@0.4>0.5 eaten=0>0@0.6>1
+at 0.05 slash pos=-1.7,-0.1,0 dir=1,0.4,0 arc=54 size=1.9 tilt=-62 width=0.12>0.08 life=0.18 reach=0.4>1@0.2 from=0>0@0.4>0.5 eaten=0>0@0.6>1
+at 0.02 star size=0.5>0.95:out life=0.09 points=4 width=0.2 turn=45
+at 0.02 spark count=9 dir=any speed=4..9 rise=-10 life=0.18..0.34 size=0.06>0.02 stretch=6

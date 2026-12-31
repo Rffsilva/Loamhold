@@ -1,0 +1,9 @@
+// as_smoke: made from real recordings, see CREDITS.md
+meant smoke bomb hiss and a dull pop
+gain -2.3
+take t0 = explosions4@0+0.5: fade 0.002 0.080; onset; semi -2; level -3
+take t1 = p03-road-flare-ignite-burns-348767@0.1+1.6: level -3; filter hp cut=400; fade 0.02 1.0
+take t2 = hiss2-343927@0+0.9: level -6; semi -4; fade 0.05 0.5
+at 0 t0 x
+at 0 t1 x
+at 0 t2 x

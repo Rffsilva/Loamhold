@@ -1,0 +1,29 @@
+format = 1
+model = "c27bf420ff5397a359c489feba516b33"
+size = [
+    16,
+    16,
+    1,
+]
+solid = 131
+description = ""
+source = "imported from i_as_4_blood.vox"
+created = "2026-12-31T14:14:20Z"
+materials = [
+    [
+    672,
+    66,
+],
+    [
+    3892,
+    45,
+],
+    [
+    757,
+    14,
+],
+    [
+    447,
+    6,
+],
+]

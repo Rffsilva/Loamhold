@@ -1,0 +1,29 @@
+format = 1
+model = "1c9888c541e1885747404dfd5e618d39"
+size = [
+    16,
+    16,
+    1,
+]
+solid = 141
+description = ""
+source = "imported from i_as_2_vanish.vox"
+created = "2026-12-31T14:14:19Z"
+materials = [
+    [
+    430,
+    47,
+],
+    [
+    447,
+    46,
+],
+    [
+    3892,
+    44,
+],
+    [
+    918,
+    4,
+],
+]

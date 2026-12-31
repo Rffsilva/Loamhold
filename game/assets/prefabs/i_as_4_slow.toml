@@ -1,0 +1,29 @@
+format = 1
+model = "5a13982808b2d7ba29661f3037bfe29a"
+size = [
+    16,
+    16,
+    1,
+]
+solid = 132
+description = ""
+source = "imported from i_as_4_slow.vox"
+created = "2026-12-31T14:14:20Z"
+materials = [
+    [
+    3892,
+    48,
+],
+    [
+    986,
+    46,
+],
+    [
+    1029,
+    20,
+],
+    [
+    447,
+    18,
+],
+]

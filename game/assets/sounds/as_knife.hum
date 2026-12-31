@@ -1,0 +1,7 @@
+// as_knife: made from real recordings, see CREDITS.md
+meant knife thrown whoosh
+gain 8.4
+take t0 = swosh-14@0+0.22: fade 0.002 0.066; filter hp cut=500; semi 4
+take t1 = knife-unsheathe-04@0+0.12: fade 0.002 0.036; onset; level -9; semi 3
+at 0 t0 x
+at 0 t1 x

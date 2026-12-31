@@ -1,0 +1,8 @@
+model p_as_bomb "a smoke bomb: a dark ball with a burning fuse"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color a #5c6876
+color b #9cff6a glow=0.7
+color c #ff8a30 glow=1
+ball at=0,0.13,0 size=0.24 color=a
+ring r=0.12 thick=0.03 at=0,0.13,0 color=b
+box at=0.02,0.27,0 size=0.04,0.07,0.04 color=c

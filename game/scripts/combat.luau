@@ -183,7 +183,7 @@ local function body(p)
     end
     local m = C.of(p)
     local base = m.base or {}
-    local speed, hidden, light = 1 + 0.04 * trees.rank(p, "feet"), nil, nil
+    local speed, hidden, light, dark = 1 + 0.04 * trees.rank(p, "feet"), nil, nil, nil
     local jump, gravity = base.jump or JUMP, base.gravity or GRAVITY
     for _, b in m.buffs do
         speed *= b.speed or 1
@@ -191,6 +191,7 @@ local function body(p)
         gravity = b.gravity or gravity
         hidden = hidden or b.hidden
         light = light or b.light
+        dark = dark or b.dark
     end
     if m.dash then
         speed, jump = 0, 0 -- the dash carries them
@@ -204,7 +205,7 @@ local function body(p)
         local walk = base.walk or WALK
         game.set_movement({ walk = walk * speed, run = (if m.weary then walk else base.run or RUN) * speed, jump = jump, gravity = gravity, step = base.step, air_accel = m.air }, p)
     end
-    game.set_prop(p, "hidden", hidden)
+    game.set_prop(p, "hidden", hidden or dark)
     -- unseen for real: other players and bots no longer see the body
     if hidden then
         game.hide(p)
@@ -259,7 +260,7 @@ end
 
 -- b: label, and any of cut (share of damage taken away), immune (to blows), untouched (nothing at all hurts), hidden,
 -- light (jumps as high as `lift` says, also when out of breath),
--- dmg (times, skills only), might (times, everything), leech (share of damage healed), speed (times), jump, lift (times the jump), gravity,
+-- dark (foes can't see them, also when they strike; others do), flat (more damage with every blow), dmg (times, skills only), might (times, everything), leech (share of damage healed), speed (times), jump, lift (times the jump), gravity,
 -- regen (health a second), shield (damage it takes), charges (blows it
 -- softens), thorns (slows who strikes), haste (times), breath (stamina.luau: 1 is twice as fast back), guard (fn(by): true
 -- when this blow is stopped), arm, rig, claws, on_end.
@@ -328,6 +329,9 @@ health.filter(function(id, amount, by)
     if not by or by == id then
         return nil -- hunger, drowning and falls are your own business
     end
+    if C.misses(by) then
+        return 0
+    end
     for key, b in table.clone(m.buffs) do
         if b.immune or (b.guard and amount > 0 and b.guard(by)) then
             amount = 0
@@ -369,15 +373,17 @@ function C.hurt(p, id, amount, fx, crit)
         return false
     end
     local m = C.of(p)
-    local leech = 0
+    local leech, flat = 0, 0
     amount *= C.power(p)
     for key, b in table.clone(m.buffs) do
         amount *= b.dmg or 1
         leech += b.leech or 0
+        flat += b.flat or 0
         if b.hidden then
             C.unbuff(p, key) -- striking gives you away
         end
     end
+    amount += flat
     m.target, m.seen = id, game.time()
     if fx then
         flair.effect(fx, at(e))
@@ -465,8 +471,8 @@ function C.target(p, aim, eye, range)
     for _, id in game.entities("companion") do
         table.insert(pass, id)
     end
-    for _, o in C.allies() do
-        table.insert(pass, o.id)
+    for _, id in game.entities("ally") do
+        table.insert(pass, id)
     end
     for _, id in game.entities("totem") do
         table.insert(pass, id)
@@ -655,6 +661,7 @@ end
 -- near, as ever, until someone in metal hurts them: then for that player, as long as nobody else's
 -- threat is higher and the blows go on.
 local HOLDS, FAR = 8, 30 -- seconds since the last blow, metres
+local dims = {} -- foe -> { sum, by = { key -> { share, ends } } }
 local drawn = {} -- foe -> { by = { player -> threat }, last = { player -> when }, to }
 
 function C.threat(p, amount)
@@ -743,7 +750,7 @@ kit.on("damage", function(id, amount, by)
     end
 end)
 kit.on("death", function(id)
-    drawn[id] = nil
+    drawn[id], dims[id] = nil, nil
 end)
 
 -- A wound that goes on: `total` damage in `seconds`, once a second.
@@ -792,6 +799,43 @@ function C.drag(id, to, speed)
         C.sweep(id, 0.35)
         launch(id, { x = x * k, y = 3.2, z = z * k })
     end
+end
+
+-- A share of a foe's blows and shots comes to nothing for a while (an assassin's smoke, the mark of
+-- Leech). No luck: with a half it is every second one. Bosses lose half as much.
+function C.dim(id, key, share, seconds)
+    if foe(id) then
+        local d = dims[id] or { sum = 0, by = {} }
+        dims[id] = d
+        d.by[key] = { share = share, ends = game.time() + seconds }
+    end
+end
+
+function C.misses(id)
+    local d = dims[id]
+    if not d then
+        return false
+    end
+    local share, now = 0, game.time()
+    for key, b in d.by do
+        if b.ends < now then
+            d.by[key] = nil
+        else
+            share += b.share
+        end
+    end
+    local e = game.entity(id)
+    if share == 0 or not e then
+        dims[id] = nil
+        return false
+    end
+    d.sum += math.min(share, 0.7) * (if e.kind == "boss" or e.kind == "warden" then 0.5 else 1)
+    if d.sum < 1 then
+        return false
+    end
+    d.sum -= 1
+    game.effect("poof", at(e, 1.4))
+    return true
 end
 
 -- Pull a foe through the air to a place.

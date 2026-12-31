@@ -1,0 +1,104 @@
+format = 1
+model = "ec9d541f7382f7edcc794af63ac1a48b"
+size = [
+    3,
+    6,
+    3,
+]
+solid = 17
+description = "part of the model wayfarer_bolt"
+source = "part of assets/clay/wayfarer_bolt.clay"
+created = "2026-12-31T14:43:40Z"
+materials = [
+    [
+    426,
+    8,
+],
+    [
+    408,
+    6,
+],
+    [
+    425,
+    2,
+],
+    [
+    390,
+    1,
+],
+]
+
+[fine]
+model = "548937b22c31d248aa5549e5ff91cbb2"
+size = [
+    18,
+    42,
+    19,
+]
+detail = 8
+
+[[colours]]
+name = "boot"
+color = "#ffe878"
+materials = [
+    332,
+    347,
+    356,
+    361,
+    372,
+    374,
+    383,
+    390,
+    425,
+    426,
+    434,
+]
+
+[[colours]]
+name = "eyes"
+color = "#ffd22e"
+materials = [
+    407,
+    2986,
+    3024,
+]
+
+[[colours]]
+name = "scarf"
+color = "#fffbe0"
+materials = [
+    329,
+    355,
+    363,
+    364,
+    377,
+    401,
+]
+
+[[colours]]
+name = "skin"
+color = "#fff8d0"
+materials = [398]
+
+[[colours]]
+name = "trim"
+color = "#ffffff"
+materials = [
+    322,
+    349,
+    380,
+    421,
+]
+
+[[colours]]
+name = "trouser"
+color = "#fff0a0"
+materials = [
+    321,
+    327,
+    354,
+    369,
+    403,
+    408,
+    409,
+]

@@ -1,0 +1,29 @@
+format = 1
+model = "c713b5aa9e87667a67afa9ddbf873bbe"
+size = [
+    16,
+    16,
+    1,
+]
+solid = 99
+description = ""
+source = "imported from i_as_5_storms.vox"
+created = "2026-12-31T14:14:21Z"
+materials = [
+    [
+    3892,
+    64,
+],
+    [
+    758,
+    13,
+],
+    [
+    447,
+    11,
+],
+    [
+    1010,
+    11,
+],
+]

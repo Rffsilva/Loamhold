@@ -572,9 +572,13 @@ local function think(z, now, players)
         local d = (p.pos.x - z.x) ^ 2 + (p.pos.z - z.z) ^ 2 + ((p.pos.y - z.y) * 1.5) ^ 2
         if taunted and p.id ~= taunted then
             continue
-        elseif d < d2 and not game.hidden(p.id) then
+        elseif d < d2 and not C.hidden(p.id) then
             near, d2 = p, d
         end
+    end
+    if taunted and not near and not kit.is_player(taunted) then -- (an assassin's decoy)
+        near = game.entity(taunted)
+        d2 = (near.pos.x - z.x) ^ 2 + (near.pos.z - z.z) ^ 2 + ((near.pos.y - z.y) * 1.5) ^ 2
     end
     if z.wake and now >= z.wake then
         rouse(z)
@@ -696,7 +700,7 @@ game.on("tick", function(dt)
         elseif a.n > 0 and now - (a.fresh or 0) > 0.35 then
             local starts = {}
             for _, p in near_players(a.c, 14) do
-                if not game.hidden(p.id) then
+                if not C.hidden(p.id) then
                     local at = cell_of(a.c, p.pos)
                     if at then
                         table.insert(starts, at)

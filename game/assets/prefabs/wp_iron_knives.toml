@@ -1,0 +1,45 @@
+format = 1
+model = "09bdf03c52f1c18c26a16ec48bbca2d1"
+size = [
+    3,
+    10,
+    1,
+]
+solid = 3
+description = "an iron knife with a groove along the blade"
+source = "written in Clay (assets/clay/wp_iron_knives.clay)"
+created = "2026-12-31T14:14:10Z"
+materials = [
+    [
+    3914,
+    2,
+],
+    [
+    3483,
+    1,
+],
+]
+
+[fine]
+model = "caa700894a189a6beb715fe4b5e8de65"
+size = [
+    11,
+    40,
+    3,
+]
+detail = 4
+
+[[colours]]
+name = "dark"
+color = "#5c6876"
+materials = [3917]
+
+[[colours]]
+name = "iron"
+color = "#c8d0d8"
+materials = [3483]
+
+[[colours]]
+name = "wrap"
+color = "#643a22"
+materials = [3914]

@@ -54,17 +54,6 @@ M.LIST = {
         },
     },
     {
-        id = "rogue", name = "Rogue", weapon = "quiet_twins", label = "Quiet Twins", about = "Two daggers for work nobody sees",
-        power = ENERGY, colour = "#FFF27A", strike = { damage = 12, every = 0.34, reach = 3.4, fx = "steel" },
-        skills = {
-            { "Twin Fangs", 25, 3, "Two stabs that leave poison behind" },
-            { "Shadowstep", 15, 10, "Appear behind what you look at, up to 18 m away" },
-            { "Vanish", 20, 24, "Unseen for 6 seconds; your next hit does 2.5 times the damage" },
-            { "Smoke Bomb", 20, 18, "Foes in the smoke stand blind for 4 seconds" },
-            { "Storm of Knives", 35, 7, "Knives at everything within 7 m" },
-        },
-    },
-    {
         id = "priest", name = "Priest", weapon = "vesper", label = "Vesper", about = "A staff with a star in it: light for friends, whispers for foes",
         power = MANA, colour = "#FFFFFF", strike = { damage = 14, every = 0.6, speed = 30, model = "p_holy", fx = "holy" },
         skills = {
@@ -110,6 +99,23 @@ M.LIST = {
             { "Reality Denial", 0, 15, "One force no longer holds you" },
             { "Aura", 0, 30, "A force stands around you for 12 seconds" },
             { "Singularity", 0, 120, "A black hole; the force decides how it ends" },
+        },
+    },
+    {
+        -- The third new class. Its skills have four versions each, all their own, and live in assassin.luau.
+        id = "assassin", name = "Assassin", new = true, weapon = "wood_knives", label = "Wooden knives", about = "Everything at once, then knives until the next moment. What you mark makes you stronger",
+        tiers = {
+            { "wood_knives", "Wooden knives", 1, 0 }, { "stone_knives", "Stone knives", 1.2, 0 }, { "iron_knives", "Iron knives", 1.4, 0 },
+            { "glow_knives", "Glowshard knives", 1.7, 3 }, { "star_knives", "Starstone knives", 2, 6 }, { "heart_knives", "Heart knives", 2.4, 9 },
+        },
+        held = "a pair of knives", right = "a throwing knife",
+        power = GLOW, colour = "#C64A78", strike = { damage = 7, every = 0.3, reach = 3.2, fx = "steel" },
+        skills = {
+            { "Throws", 0, 7, "Throw something at what you look at" },
+            { "Shadows", 0, 20, "Foes lose you, or strike at the wrong one" },
+            { "Movement", 0, 12, "Every way to get there is an attack" },
+            { "Marks", 0, 18, "Mark a foe: your hits steal from it, and it pops at the end" },
+            { "Surge", 0, 120, "For some seconds one of the other four is far more than it was" },
         },
     },
     {
@@ -180,6 +186,12 @@ M.LIST = {
     },
 }
 
+-- The picture of each skill of a new class where nobody has chosen a version yet.
+local FACES = {
+    shaman = { "i_sh_", { "fire", "water", "earth", "air", "fire" } }, wizard = { "i_wz_", { "gravity", "gravity", "gravity", "gravity", "gravity" } },
+    assassin = { "i_as_", { "kunai", "vanish", "cuts", "death", "storms" } },
+}
+
 M.BY_WEAPON, M.BY_ID = {}, {}
 M.TIER = {} -- weapon of a new class -> { n, label, strength, crafter, class }
 for i, c in M.LIST do
@@ -190,7 +202,7 @@ for i, c in M.LIST do
         M.TIER[t[1]] = { n = n, label = t[2], strength = t[3], crafter = t[4], class = c }
     end
     for k, s in c.skills do
-        c.skills[k] = { name = s[1], cost = s[2], cd = s[3], tip = s[4], tires = s[5], icon = if c.id == "shaman" then "i_sh_" .. k .. "_" .. ({ "fire", "water", "earth", "air", "fire" })[k] elseif c.id == "wizard" then "i_wz_" .. k .. "_gravity" else "i_k_" .. c.id .. "_" .. k }
+        c.skills[k] = { name = s[1], cost = s[2], cd = s[3], tip = s[4], tires = s[5], icon = if FACES[c.id] then FACES[c.id][1] .. k .. "_" .. FACES[c.id][2][k] else "i_k_" .. c.id .. "_" .. k }
     end
 end
 

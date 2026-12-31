@@ -1,0 +1,34 @@
+format = 1
+model = "d38886fed6f9709577425860c48d31e2"
+size = [
+    10,
+    3,
+    10,
+]
+solid = 22
+description = "a bola: three weights on ropes"
+source = "written in Clay (assets/clay/p_as_bola.clay)"
+created = "2026-12-31T14:14:16Z"
+materials = [[
+    3917,
+    22,
+]]
+
+[fine]
+model = "427bf9b052d6e527897f5691ff81ac11"
+size = [
+    37,
+    9,
+    40,
+]
+detail = 4
+
+[[colours]]
+name = "a"
+color = "#5c6876"
+materials = [3917]
+
+[[colours]]
+name = "b"
+color = "#d6a064"
+materials = [312]

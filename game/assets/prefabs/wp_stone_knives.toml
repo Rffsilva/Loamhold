@@ -1,0 +1,50 @@
+format = 1
+model = "4d970362bd7ff10430b9435951126994"
+size = [
+    3,
+    8,
+    1,
+]
+solid = 3
+description = "a knife of chipped stone, bound to a stick"
+source = "written in Clay (assets/clay/wp_stone_knives.clay)"
+created = "2026-12-31T14:14:09Z"
+materials = [
+    [
+    3914,
+    2,
+],
+    [
+    4064,
+    1,
+],
+]
+
+[fine]
+model = "b70d5d40d103d61c38cea97bc596d9c3"
+size = [
+    11,
+    32,
+    4,
+]
+detail = 4
+
+[[colours]]
+name = "dark"
+color = "#5c6876"
+materials = [3917]
+
+[[colours]]
+name = "grey"
+color = "#8b97a4"
+materials = [4064]
+
+[[colours]]
+name = "wood"
+color = "#8a5230"
+materials = [3915]
+
+[[colours]]
+name = "wrap"
+color = "#643a22"
+materials = [3914]

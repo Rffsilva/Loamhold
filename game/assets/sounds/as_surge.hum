@@ -1,0 +1,11 @@
+// as_surge: made from real recordings, see CREDITS.md
+meant power rushes in and breaks out
+gain -3.3
+take t0 = shade9@0.1+1.0: reverse; semi -3; fade 0.4 0.02
+take t1 = explosions4@0+0.9: fade 0.002 0.080; onset; semi -4
+take t2 = wind-spell-impact-3-s07@0.2+1.5: semi -2; level -3; fade 0.01 1.0
+take t3 = swosh-24@0+0.4: fade 0.002 0.080; semi -4
+at 0 t0 x
+at 0.55 t1 x
+at 0.55 t2 x
+at 0.5 t3 x

@@ -1,0 +1,9 @@
+// as_pop: made from real recordings, see CREDITS.md
+meant dark energy bursts
+gain -3.0
+take t0 = explosions4@0+0.6: fade 0.002 0.080; onset; semi 2
+take t1 = shade9@0.2+0.9: semi -2; level -4; fade 0.01 0.6
+take t2 = knife-unsheathe-04@0+0.4: fade 0.002 0.080; semi -3; level -7
+at 0 t0 x
+at 0.02 t1 x
+at 0 t2 x
