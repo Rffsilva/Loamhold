@@ -1,0 +1,201 @@
+{
+  "description": "The wizard as plasma and then as the black hole, both at once for a while, and in the own body again",
+  "world": "main",
+  "bots": [
+    "ana"
+  ],
+  "steps": [
+    {
+      "ticks": 30
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "t_sim"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "s_class_2"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "s_go"
+        }
+      ]
+    },
+    {
+      "ticks": 80
+    },
+    {
+      "ticks": 6,
+      "inputs": [
+        {
+          "bot": "ana",
+          "cheat": {
+            "teleport": [
+              -383.9,
+              5.1,
+              900.5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "aim_at": [
+            -381.5,
+            6.0,
+            900.5
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 3,
+      "inputs": [
+        {
+          "bot": "ana",
+          "controls": {
+            "class": true
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 3,
+      "inputs": [
+        {
+          "bot": "ana",
+          "controls": {
+            "class": false
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 2,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "d.3"
+        }
+      ]
+    },
+    {
+      "ticks": 2,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "b.5"
+        }
+      ]
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "close"
+        }
+      ]
+    },
+    {
+      "ticks": 30,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "key3",
+          "aim_at": [
+            -381.5,
+            6.0,
+            900.5
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 30,
+      "inputs": [
+        {
+          "bot": "ana",
+          "act": "key5",
+          "aim_at": [
+            -381.5,
+            6.0,
+            900.5
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 20,
+      "inputs": [
+        {
+          "bot": "ana",
+          "move": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "ticks": 190
+    },
+    {
+      "ticks": 20,
+      "inputs": [
+        {
+          "bot": "ana",
+          "hold_primary": true,
+          "aim_at": [
+            -381.5,
+            6.0,
+            900.5
+          ]
+        }
+      ]
+    }
+  ],
+  "expect": [
+    {
+      "expect": "no_errors"
+    },
+    {
+      "expect": "heard",
+      "sound": "sk_mage_5",
+      "bot": "ana"
+    },
+    {
+      "expect": "heard",
+      "sound": "wz_hole",
+      "bot": "ana"
+    },
+    {
+      "expect": "heard",
+      "sound": "boom",
+      "bot": "ana"
+    },
+    {
+      "expect": "heard",
+      "sound": "sword_swing",
+      "bot": "ana"
+    }
+  ]
+}

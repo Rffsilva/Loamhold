@@ -291,7 +291,7 @@ local function show_hand(p)
     -- what everyone else sees: the item in the hand, the armour worn
     local animal = false
     for _, b in combat.of(p).buffs do
-        animal = animal or (b.rig ~= nil and not people.is_person(b.rig))
+        animal = animal or b.form ~= nil or (b.rig ~= nil and not people.is_person(b.rig))
     end
     local inv = s.inv
     local function piece(i) -- a piece of armour that is set to be hidden protects all the same
@@ -3677,6 +3677,13 @@ end
 
 -- Third person: the camera fits the body, and the block in view has its outline.
 local function behind(p, s)
+    local view
+    for _, b in combat.of(p).buffs do
+        view = view or b.view
+    end
+    if aiming.outside(p, view) then
+        title.view(p)
+    end
     -- first person with a weapon of the new classes: through the eyes of the real body
     local c, body = spells.class_of(p), game.entity(p)
     if aiming.own.set(p, c ~= nil and c.new == true and s.menu ~= "town" and aiming.eyes(p) and aiming.own.fits(body.rig)

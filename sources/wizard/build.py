@@ -2,7 +2,7 @@
 """Makes the wizard's wands, bolts and wall (Clay) and the pictures of the wands and skills (drawn here, dot by dot).
 Run it from the repository's top folder: python3 sources/wizard/build.py [names]
 Colours are those other models and pictures of the game have already, so that this adds next to no materials."""
-import json, math, os, re, struct, subprocess, sys
+import json, math, os, random, re, struct, subprocess, sys
 
 GAME = "game"
 only = set(sys.argv[1:])
@@ -30,6 +30,40 @@ def wand(about, body, wood="wood", knob="wrap", top=0.3 + LONGER):
     body = "\n".join(slimmer(line) for line in body.split("\n"))
     used = [c for c in COLORS if re.search(rf"color={c}\b", HANDLE.format(top=top, wood=wood, knob=knob) + body)]
     return about, "".join(f"color {c} {COLORS[c]}\n" for c in used) + HANDLE.format(top=top, wood=wood, knob=knob) + body
+
+
+def plasma():
+    """The body of who is plasma: one glowing shape with the joints of "player", bright threads running over it."""
+    dice = random.Random(4)
+    ball = lambda size, y=0, x=0: f"ball at={x},{y},0 size={size} color=gas"
+    tube = lambda points, r: f"tube {points} r={r} color=gas"
+    round_ = lambda c, h, w: lambda y: w * math.sqrt(max(0.05, 1 - ((y - c) / h) ** 2))  # how far out a ball's skin is at y
+    slim = lambda a, b, y1: lambda y: a + (b - a) * y / y1 + 0.001  # and a limb's
+
+    def threads(first, step, n, y0, y1, bits, ahead, aside, middle=lambda y: 0):
+        for k in range(n):
+            turn, points = first + step * k, []
+            for i in range(bits + 1):
+                y = y0 + (y1 - y0) * i / bits
+                points.append(f"{ahead(y) * math.cos(turn):.3f},{y:.3f},{middle(y) + aside(y) * math.sin(turn):.3f}")
+                turn += dice.uniform(-0.7, 0.7)
+            yield "tube " + " ".join(points) + " r=0.007 color=hot"
+
+    limb = lambda first, y1, a, b, end, middle=lambda y: 0: threads(first, 3.1, 2, 0, y1, 5, slim(a, b, end), slim(a, b, end), middle)
+    parts = {
+        "hips at=0,0.82,0": [ball("0.27,0.3,0.36", 0.05), *threads(0, 1.57, 4, 0.16, -0.06, 4, round_(0.05, 0.15, 0.136), round_(0.05, 0.15, 0.181))],
+        "belly on hips at=0,0.16,0": [ball("0.25,0.34,0.32", 0.08), *threads(0.8, 1.57, 4, 0.2, -0.06, 4, round_(0.08, 0.17, 0.126), round_(0.08, 0.17, 0.161))],
+        "torso on belly at=0,0.17,0": [ball("0.29,0.42,0.46", 0.1), *threads(0.3, 1.05, 6, 0.28, -0.08, 6, round_(0.1, 0.21, 0.146), round_(0.1, 0.21, 0.231))],
+        "head on torso at=0,0.258,0": [ball("0.25,0.3,0.24", 0.14), tube("0,-0.04,0 0,0.06,0", 0.06), *threads(0.4, 1.57, 4, 0.27, 0.02, 5, round_(0.14, 0.15, 0.126), round_(0.14, 0.15, 0.121))],
+        "arm on torso at=0,0.22,0.28 pair": [tube("0,0.02,-0.03 0,-0.12,-0.01 0,-0.25,0", "0.075,0.066,0.055"), *limb(0, -0.24, 0.073, 0.056, -0.25, lambda y: -0.027 - 0.11 * y)],
+        "elbow on arm at=0,-0.25,0": [tube("0,0.01,0 0,-0.2,0", "0.056,0.044"), *limb(0.5, -0.19, 0.056, 0.044, -0.2)],
+        "hand on elbow at=0,-0.202,0": [ball("0.1,0.15,0.09", -0.05)],
+        "leg on hips at=0,0,0.1 pair": [tube("0,0.02,0 0,-0.4,0", "0.092,0.07"), *limb(0.2, -0.39, 0.09, 0.07, -0.4)],
+        "knee on leg at=0,-0.394,0": [tube("0,0.01,0 0,-0.33,0", "0.071,0.05"), *limb(0.9, -0.32, 0.071, 0.05, -0.33)],
+        "foot on knee at=0,-0.326,0": [ball("0.25,0.12,0.12", -0.03, 0.045)],
+    }
+    return "a body made of plasma: bright threads run over glowing gas", "color gas #7a28d8 glow=0.4\ncolor hot #ffd0f0 glow=1\n" + "".join(
+        f"part {part}\n" + "".join(f"  {line}\n" for line in lines) for part, lines in parts.items())
 
 
 CLAY = {
@@ -60,6 +94,7 @@ box at=-0.1,0.385,0 size=0.04,0.04,0.04 color=wind
 box at=0,0.42,0.1 size=0.04,0.04,0.04 color=star
 box at=0,0.42,-0.1 size=0.04,0.04,0.04 color=star
 """, wood="dark", knob="core"),
+    "wz_plasma_body": plasma(),
     # what flies: forward is the way it goes
     "p_wz_bolt": ("a small bolt of a wand", "color a #b8fff4 glow=0.7\nball at=0,0.1,0 size=0.26,0.14,0.14 color=a\n"),
     "p_wz_gravity": ("a gravity lance: a heavy ball that drags a ring along", "color a #b278ff glow=0.35\ncolor b #2c2340\nball at=0,0.25,0 size=0.36 color=b\nring r=0.24 thick=0.05 at=0,0.25,0 aim=front color=a\nhull 0.42,0.25,0 0.12,0.33,0 0.12,0.17,0 0.12,0.25,0.08 0.12,0.25,-0.08 color=a\n"),

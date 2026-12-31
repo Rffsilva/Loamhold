@@ -11,6 +11,7 @@
 local kit = require("kit/core")
 local health = require("kit/health")
 local C = require("combat")
+local aiming = require("aim")
 local flair = require("flair")
 local school = require("school")
 
@@ -435,7 +436,14 @@ S[3].matter = {
         play("sk_mage_5", c.pos, 0.15)
         local harm, next_hit = magic(c.p, 16), {}
         C.soften(c.p, DENIAL + 1)
-        C.buff(c.p, "plasma", DENIAL, { label = "Plasma", untouched = true, speed = 1.25, on_end = shine(c.p, "wz_plasma", "matter", 7) })
+        local dark = shine(c.p, "wz_plasma", "matter", 7)
+        local eyes = aiming.eyes(c.p) and game.flare("wz_plasma_eyes", c.p, { player = c.p, color = M.LIGHT.matter })
+        C.buff(c.p, "plasma", DENIAL, { label = "Plasma", untouched = true, speed = 1.25, form = "wz_plasma_body", on_end = function()
+            dark()
+            if eyes then
+                game.flare_stop(eyes)
+            end
+        end })
         C.zone({ pos = c.pos, radius = 1.6, seconds = DENIAL, every = 0.1, tick = function(z)
             local e = game.entity(c.p)
             if not e or not C.of(c.p).buffs.plasma then
@@ -558,6 +566,7 @@ local HOLE = {
     time = { radius = 9, pull = 11, seconds = 4, burst = 70, wide = 9 },
     matter = { radius = 9, pull = 11, seconds = 4, burst = 110, wide = 10 },
 }
+local VIEW = { far = 8, up = 1.6, side = 2.4 } -- who is the hole sees it from behind: from inside it all would be black
 local HOLD = 1.7 -- this near the middle nothing is pulled any more
 
 local function hole(c, el)
@@ -592,7 +601,7 @@ local function hole(c, el)
     end
     local beat = 0
     if h.self then
-        C.buff(c.p, "hole", h.seconds + 0.2, { label = "Singularity" })
+        C.buff(c.p, "hole", h.seconds + 0.2, { label = "Singularity", form = "pe_none", view = VIEW })
     end
     C.zone({ pos = pos, radius = h.radius, seconds = h.seconds, every = 0.2, tick = function(z)
         if h.self then

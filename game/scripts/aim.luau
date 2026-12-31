@@ -20,9 +20,21 @@ local FIT = {
     suit_morel_giant = { far = 9, up = 1.2, side = 1.6 }, suit_morel_small = { far = 3, up = -0.5, side = 0.5 },
 }
 
+-- Seen from outside for a while, whatever view they chose: { far, up, side }, or nil. True if that is new, and the camera
+-- has to be set again (not while a menu or the view from above has it: those set it themselves at their end).
+local outside = {}
+function M.outside(p, fit)
+    if outside[p] == fit then
+        return false
+    end
+    outside[p] = fit
+    return not away[p]
+end
+
 -- The camera of a player: what game.set_camera takes.
 function M.camera(p, third, fov, rig)
-    local fit = FIT[rig or ""] or USUAL
+    local fit = outside[p] or FIT[rig or ""] or USUAL
+    third = third or outside[p] ~= nil
     behind[p] = if third then fit else nil
     away[p] = nil
     if third then
@@ -152,6 +164,7 @@ function M.forget(p)
     M.outline(p, nil)
     behind[p], away[p] = nil, nil
     own.forget(p)
+    outside[p] = nil
 end
 
 return M

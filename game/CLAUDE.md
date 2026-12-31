@@ -502,6 +502,9 @@ replaced. Build nothing for a class before its design is settled.
 - What drags or pushes a foe again and again uses `combat.drag`, or `combat.sweep` before the push: else it walks on against
   it. Ask `combat.heavy(id)` first: bosses are never moved or held. In a buff, `untouched` stops all damage and `light`
   lets somebody out of breath jump as high as the buff's `lift` says.
+- Who becomes something is ONE thing: give the buff a `form`, a model drawn in place of the body and all it wears
+  (`people.form`; it needs the parts of `player`, or `pe_none` for no body, with an effect in its place). In Flare never use `figure of=flame`
+  or `of=glow` for that, nor `within=body` with big shapes: they draw one on every limb. `view` in the buff shows it to the player from outside.
 - Foes' shots: put the id in `combat.hostile`, or the totem of air can't pull it in. Foes that choose whom to hit ask
   `combat.taunted(id)` first (it returns a player's id).
 - First person with a new class's weapon is the real body (`scripts/own.luau`), shown by the engine (`body` of
