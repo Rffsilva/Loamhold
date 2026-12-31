@@ -870,6 +870,10 @@ local function show_target(p)
     if e then
         local ail = C.ailing(id)
         local name = if e.name ~= "" then e.name else NAMES[e.kind] or e.kind
+        if e.kind == "boss" and C.boss[p] then
+            C.show_foe(p, ail, nil) -- its own bar has the rest
+            return
+        end
         C.show_foe(p, name .. (if ail then "  (" .. ail .. ")" else ""), math.max(1, math.ceil(100 * health.get(id) / health.max(id))))
     else
         C.show_foe(p, nil)

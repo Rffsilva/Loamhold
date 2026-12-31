@@ -812,6 +812,7 @@ local function clear(f)
 end
 
 local function show(p, f)
+    combat.boss[p] = if f then true else nil
     if not f then
         game.ui_set(p, "boss", nil)
         game.ui_set(p, "boss_hp", nil)
