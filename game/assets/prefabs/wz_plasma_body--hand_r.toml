@@ -1,0 +1,34 @@
+format = 1
+model = "e52d7b88cb59b8e03e895eaa79fc367a"
+size = [
+    2,
+    3,
+    2,
+]
+solid = 2
+description = "part of the model wz_plasma_body"
+source = "part of assets/clay/wz_plasma_body.clay"
+created = "2026-12-31T14:48:49Z"
+materials = [[
+    2503,
+    2,
+]]
+
+[fine]
+model = "026241014474bd326600144cf08c946f"
+size = [
+    26,
+    43,
+    23,
+]
+detail = 16
+
+[[colours]]
+name = "gas"
+color = "#7a28d8"
+materials = [312]
+
+[[colours]]
+name = "hot"
+color = "#ffd0f0"
+materials = [317]

@@ -25824,3 +25824,29 @@ variation = 0.06
 [material.surface]
 relief = 1.0
 round = 1.0
+
+[[material]]
+id = 2503
+name = "wz_plasma_body_0"
+description = "a glowing colour of the model wz_plasma_body"
+color = "#8219ff"
+roughness = 0.75
+emission = 0.8
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 2504
+name = "wz_plasma_body_1"
+description = "a glowing colour of the model wz_plasma_body"
+color = "#ffd7ff"
+roughness = 0.75
+emission = 0.8
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
