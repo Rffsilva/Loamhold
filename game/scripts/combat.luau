@@ -44,6 +44,7 @@ C.foe = foe
 -- The name and health (0 to 100) at the top of a player's screen; no name: nothing there. Further
 -- down while the bar of a raid is in that place (C.low, set by raid.luau).
 C.low = {}
+C.boss = {} -- player -> true while the big bar of a boss is up (set by bosses.luau): it has the name and health already
 function C.show_foe(p, name, hp)
     local at, other = "foe", "foe2"
     if C.low[p] then
