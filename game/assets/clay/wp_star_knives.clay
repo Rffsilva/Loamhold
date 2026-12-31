@@ -1,0 +1,12 @@
+model wp_star_knives "a starstone knife in a golden guard"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color dark #5c6876
+color gold #ffcc40
+color star #b278ff glow=0.35
+cyl 0,-0.1,0 0,0.07,0 r=0.022 color=dark
+box at=0,-0.125,0 size=0.05,0.04,0.04 color=gold
+box at=0,0.085,0 size=0.17,0.032,0.05 color=gold
+hull 0.045,0.1,0 -0.045,0.1,0 0,0.1,0.018 0,0.1,-0.018 0.058,0.3,0 -0.034,0.34,0 0.022,0.55,0 0,0.3,0.015 0,0.3,-0.015 color=star
+hull 0.02,0.6,0 0.05,0.32,0.01 -0.02,0.36,0.01 0.05,0.32,-0.01 -0.02,0.36,-0.01 color=star
+box at=0.085,0.115,0 size=0.03,0.06,0.04 color=gold
+box at=-0.085,0.115,0 size=0.03,0.06,0.04 color=gold

@@ -1,0 +1,29 @@
+format = 1
+model = "55a814e73c1dfedc2b7096a9b32e8530"
+size = [
+    16,
+    16,
+    1,
+]
+solid = 144
+description = ""
+source = "imported from i_as_1_kunai.vox"
+created = "2026-12-31T14:14:19Z"
+materials = [
+    [
+    3892,
+    67,
+],
+    [
+    447,
+    35,
+],
+    [
+    931,
+    25,
+],
+    [
+    3896,
+    17,
+],
+]

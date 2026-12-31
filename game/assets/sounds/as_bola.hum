@@ -1,0 +1,7 @@
+// as_bola: made from real recordings, see CREDITS.md
+meant rope whirls and lets go whoosh
+gain 2.7
+take t0 = whoosh-rope-473583-a@0+0.3: fade 0.002 0.080; filter hp cut=200
+take t1 = whoosh-rope-473583-a@0+0.3: fade 0.002 0.080; filter hp cut=200; semi 3; level -3
+at 0 t0 x
+at 0.14 t1 x

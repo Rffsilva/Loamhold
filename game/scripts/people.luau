@@ -276,7 +276,7 @@ end
 
 -- Is this the body of a person (so it has a person's moves and wears
 -- armour)? A player without a rig of their own is one.
-local PERSON = { player = true, person_dark = true }
+local PERSON = { player = true, person_dark = true, person_bolt = true }
 function M.is_person(rig)
     return rig == nil or PERSON[rig] == true
 end

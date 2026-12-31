@@ -63,7 +63,13 @@ return {
         hollow_lantern = { r = { offset = { 0.201, -0.054, 0 }, turn = { 180, -75, -180 }, scale = 0.80 } },
         loamsong = { r = { offset = { 0.400, -0.107, 0 }, turn = { 180, -75, -180 }, scale = 0.88 } },
         oathcleaver = { r = { offset = { 0.378, -0.101, 0 }, turn = { 180, -75, -180 }, scale = 0.88 } },
-        quiet_twins = { r = { offset = { 0.179, -0.048, 0 }, turn = { 180, -75, -180 }, scale = 1.00 }, l = { offset = { 0.179, -0.048, 0 }, turn = { 180, -75, -180 }, scale = 1.00 } },
+        -- the assassin's knives, one in each hand
+        wood_knives = { r = { offset = { 0.179, -0.048, 0 }, turn = { 180, -75, -180 }, scale = 1.00 }, l = { offset = { 0.179, -0.048, 0 }, turn = { 180, -75, -180 }, scale = 1.00 } },
+        stone_knives = { r = { offset = { 0.179, -0.048, 0 }, turn = { 180, -75, -180 }, scale = 1.00 }, l = { offset = { 0.179, -0.048, 0 }, turn = { 180, -75, -180 }, scale = 1.00 } },
+        iron_knives = { r = { offset = { 0.179, -0.048, 0 }, turn = { 180, -75, -180 }, scale = 1.00 }, l = { offset = { 0.179, -0.048, 0 }, turn = { 180, -75, -180 }, scale = 1.00 } },
+        glow_knives = { r = { offset = { 0.179, -0.048, 0 }, turn = { 180, -75, -180 }, scale = 1.00 }, l = { offset = { 0.179, -0.048, 0 }, turn = { 180, -75, -180 }, scale = 1.00 } },
+        star_knives = { r = { offset = { 0.179, -0.048, 0 }, turn = { 180, -75, -180 }, scale = 1.00 }, l = { offset = { 0.179, -0.048, 0 }, turn = { 180, -75, -180 }, scale = 1.00 } },
+        heart_knives = { r = { offset = { 0.179, -0.048, 0 }, turn = { 180, -75, -180 }, scale = 1.00 }, l = { offset = { 0.179, -0.048, 0 }, turn = { 180, -75, -180 }, scale = 1.00 } },
         rimefang = { r = { offset = { 0.332, -0.089, 0 }, turn = { 180, -75, -180 }, scale = 0.88 } },
         palm_fan = { r = { offset = { 0.332, -0.089, 0 }, turn = { 180, -75, -180 }, scale = 0.88 } },
         -- the shaman's mace, step by step; the one with glowshards is lit by the element in it

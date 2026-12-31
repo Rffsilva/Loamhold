@@ -1,0 +1,11 @@
+body human height=1.75
+hold sword hand_r length=0.4 butt=0.1 blade
+hold knife hand_l length=0.4 butt=0.1 blade
+in_place
+at 0 : spine bend=-3; chest bend=0.6; hand_r at=0.36,1.13,0.4; sword to=0.92,0.44,-0.05 edge=down; hand_l at=0.42,1.16,-0.27; knife to=0.92,0.44,0.05 edge=down; foot_r at=0.12,0,0.13; foot_l at=-0.16,0,-0.13
+at 0.04 same : spine bend=-3 twist=-8; chest bend=0.6; hand_l at=0.28,1.12,-0.52; knife to=0.6,0.3,-0.75
+at 0.1 same linear: spine bend=-3 twist=6; chest bend=0.6; hand_l at=0.52,1.27,-0.2; knife to=0.95,0.22,0.1; hand_r at=0.3,1.1,0.44
+at 0.17 same out: spine bend=-3 twist=10; chest bend=0.6; hand_l at=0.48,1.23,0; knife to=0.86,0.16,0.5
+at 0.32 same stop: spine bend=-3 twist=0; chest bend=0.6; hand_r at=0.36,1.13,0.4; sword to=0.92,0.44,-0.05 edge=down; hand_l at=0.42,1.16,-0.27; knife to=0.92,0.44,0.05 edge=down
+length 0.32
+event 0.1 hit

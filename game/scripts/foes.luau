@@ -147,6 +147,12 @@ local function melee(id, now, k)
             best, prey = d, q
         end
     end
+    if wants and not kit.is_player(wants) then -- (an assassin's decoy)
+        local q = game.entity(wants)
+        if kit.dist(q.pos, e.pos) < k.reach then
+            prey = q
+        end
+    end
     if not prey then
         return
     end

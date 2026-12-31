@@ -1,0 +1,4 @@
+flare as_streak "somebody was here and is there: a dark streak with a bright heart"
+color main #a878ff
+at 0 beam to=target size=0.75>0.1 reach=0>1@0.12>1 from=0>0@0.25>1 rough=0.8 flow=-8 color=#2c2044 core=#4a3470 edge=#1a1228 life=0.38 fade=0.85
+at 0 beam to=target size=0.2>0.03 reach=0>1@0.1>1 from=0>0@0.3>1 rough=0.4 flow=-8 life=0.32

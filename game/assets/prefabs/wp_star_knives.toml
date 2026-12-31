@@ -1,0 +1,45 @@
+format = 1
+model = "4d6db171f0012b8794cfb36625e47362"
+size = [
+    4,
+    12,
+    1,
+]
+solid = 3
+description = "a starstone knife in a golden guard"
+source = "written in Clay (assets/clay/wp_star_knives.clay)"
+created = "2026-12-31T14:14:12Z"
+materials = [
+    [
+    3917,
+    2,
+],
+    [
+    3924,
+    1,
+],
+]
+
+[fine]
+model = "bfe0f2e88e55454dd2b785bb875b53c4"
+size = [
+    13,
+    46,
+    3,
+]
+detail = 4
+
+[[colours]]
+name = "dark"
+color = "#5c6876"
+materials = [3917]
+
+[[colours]]
+name = "gold"
+color = "#ffcc40"
+materials = [3924]
+
+[[colours]]
+name = "star"
+color = "#b278ff"
+materials = [3925]

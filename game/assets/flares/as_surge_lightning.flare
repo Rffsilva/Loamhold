@@ -1,0 +1,6 @@
+flare as_surge_lightning "Surge of Lightning: light round the feet of the one who is lightning now"
+loop 0.6
+color main #ffe650
+at 0-0.6 bolt every=0.2 on=body pos=0,0.1,0 dir=any long=1.1 size=0.07 life=0.1 jag=0.6 color=main core=white
+at 0-0.6 ring on=body pos=0,0.06,0 size=1.6 face=ground width=0.09 rough=0.9 spin=300 follow
+at 0-0.6 light on=body pos=0,1,0 size=7 amount=0.9

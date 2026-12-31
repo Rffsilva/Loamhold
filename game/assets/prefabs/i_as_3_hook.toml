@@ -1,0 +1,29 @@
+format = 1
+model = "45e0ec525c7cfa76b1b94affa4752f2c"
+size = [
+    16,
+    16,
+    1,
+]
+solid = 116
+description = ""
+source = "imported from i_as_3_hook.vox"
+created = "2026-12-31T14:14:20Z"
+materials = [
+    [
+    3892,
+    55,
+],
+    [
+    753,
+    26,
+],
+    [
+    766,
+    24,
+],
+    [
+    447,
+    11,
+],
+]

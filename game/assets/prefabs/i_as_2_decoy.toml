@@ -1,0 +1,25 @@
+format = 1
+model = "9f60cccadad5aa87e543b85b0ce63ef5"
+size = [
+    16,
+    16,
+    1,
+]
+solid = 152
+description = ""
+source = "imported from i_as_2_decoy.vox"
+created = "2026-12-31T14:14:19Z"
+materials = [
+    [
+    756,
+    55,
+],
+    [
+    746,
+    49,
+],
+    [
+    3892,
+    48,
+],
+]

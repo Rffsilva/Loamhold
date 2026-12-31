@@ -1704,7 +1704,7 @@ function open_elements(p)
         open_menu(p, "shaman")
         sound.to(p, "bag_open", 0.3)
     else
-        hint(p, "V is for a mace or a wand: take one out to choose what its skills do.", 3)
+        hint(p, "V is for a mace, a wand or knives: take one out to choose what its skills do.", 3)
     end
 end
 
@@ -3684,7 +3684,7 @@ local function behind(p, s)
     -- first person with a weapon of the new classes: through the eyes of the real body
     local c, body = spells.class_of(p), game.entity(p)
     if aiming.own.set(p, c ~= nil and c.new == true and s.menu ~= "town" and aiming.eyes(p) and aiming.own.fits(body.rig)
-        and not health.is_dead(p) and not game.in_water(p)) then
+        and not health.is_dead(p) and not game.in_water(p), c ~= nil and c.id == "assassin") then
         title.view(p)
     end
     if not aiming.third(p) then

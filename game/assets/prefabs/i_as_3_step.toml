@@ -1,0 +1,29 @@
+format = 1
+model = "9ba3516303c2fbf903ba07ae9a42613f"
+size = [
+    16,
+    16,
+    1,
+]
+solid = 153
+description = ""
+source = "imported from i_as_3_step.vox"
+created = "2026-12-31T14:14:20Z"
+materials = [
+    [
+    3892,
+    73,
+],
+    [
+    746,
+    56,
+],
+    [
+    447,
+    13,
+],
+    [
+    756,
+    11,
+],
+]

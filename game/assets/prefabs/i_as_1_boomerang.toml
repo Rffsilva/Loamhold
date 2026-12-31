@@ -1,0 +1,29 @@
+format = 1
+model = "debb59ac30afc6f50353632efe223a71"
+size = [
+    16,
+    16,
+    1,
+]
+solid = 133
+description = ""
+source = "imported from i_as_1_boomerang.vox"
+created = "2026-12-31T14:14:19Z"
+materials = [
+    [
+    3892,
+    66,
+],
+    [
+    1157,
+    39,
+],
+    [
+    420,
+    16,
+],
+    [
+    447,
+    12,
+],
+]

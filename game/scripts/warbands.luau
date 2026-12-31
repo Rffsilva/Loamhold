@@ -304,6 +304,14 @@ M.busy, M.strike, M.shoot, M.go, M.stand, M.face, M.say = busy, strike, shoot, g
 -- Who the band is after: the nearest one it can see, for as long as they stay near its place.
 local function prey_of(band, now)
     local best, prey, near = nil, nil, 1e9
+    for _, u in band.units do -- called out by somebody (an assassin's decoy, an avatar of earth)
+        local to = combat.taunted(u.id)
+        local q = to and game.entity(to)
+        if q and kit.dist(q.pos, band.home) < band.far then
+            best = kit.dist(q.pos, band.pos)
+            return q, best, best
+        end
+    end
     for _, q in kit.players() do
         if host.playing(q) and not health.is_dead(q.id) then
             local d = kit.dist(q.pos, band.pos)
