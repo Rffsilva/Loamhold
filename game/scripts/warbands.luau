@@ -340,8 +340,10 @@ local function prey_of(band, now)
             end
         end
     end
-    for _, o in if best then {} else danger.troops() do -- (soldiers somebody brought along)
-        local d = kit.dist(o.pos, band.pos)
+    for _, u in danger.troops() do -- (soldiers somebody brought along)
+        local o = game.entity(u.id)
+        local d = if o then kit.dist(o.pos, band.pos) else math.huge
+        near = math.min(near, d)
         if d < band.sees and (not best or d < best) and kit.dist(o.pos, band.home) < band.far and math.abs(o.pos.y - band.pos.y) < 9 then
             best, prey = d, o
         end

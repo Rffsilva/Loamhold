@@ -4175,6 +4175,37 @@ local function strike(t, u, now)
     end
 end
 
+-- Those who go with a player, however far from a town that sleeps.
+local function followers(t)
+    local list = {}
+    for _, u in t.units do
+        if u.job.type == "follow" or u.job.type == "attack" then
+            table.insert(list, u)
+        end
+    end
+    return list
+end
+
+-- The dead out there see the soldiers somebody brought along (danger.luau).
+local OUT = 60 -- metres from the town center: out in the wild
+local abroad, abroad_at = {}, -1
+danger.troops = function()
+    local now = game.time()
+    if now >= abroad_at + 0.5 or now < abroad_at then
+        abroad, abroad_at = {}, now
+        for _, t in towns do
+            local m = t.builds[1] and middle_of(t.builds[1])
+            for _, u in if m and not t.loading then t.units else {} do
+                local e = u.def.soldier and game.entity(u.id)
+                if e and kit.dist(e.pos, m) > OUT and not T.lit(e.pos.x, e.pos.z) then
+                    table.insert(abroad, e)
+                end
+            end
+        end
+    end
+    return abroad
+end
+
 local tick = 0
 game.on("tick", function(dt)
     tick += 1
@@ -4197,8 +4228,7 @@ game.on("tick", function(dt)
     for _, t in towns do
         if not t.loading then
             local busy = 0
-            local people = if t.asleep then {} else t.units
-            for i, u in people do
+            for i, u in if t.asleep then followers(t) else t.units do
                 if (i + tick) % 6 == 0 then
                     think(t, u, now)
                 end

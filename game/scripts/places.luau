@@ -8,6 +8,8 @@
 -- who come when somebody is near; one with `chest` keeps something for each player once.
 
 local kit = require("kit/core")
+local combat = require("combat")
+local danger = require("danger")
 local land = require("land")
 local lands = require("lands")
 local fields = require("fields")
@@ -18,39 +20,42 @@ local M = {}
 M.SITES = SITES
 
 local CELL = 92
+local WHOLE, OUTER = 9, 6 -- the most that keep a place together: at its middle, and in each band round it
 local LAY, WAKE = 170, 62 -- metres from a player: the place is laid, its dead come
 M.on = false
 
 -- biome -> what may stand in a piece: share (of all pieces), sites (one of them), name (on the
--- map once seen; none: not shown), chest = { x, y, z in the site }, loot, band = { people, how many, x, z }, guard.
+-- map once seen; none: not shown), chest = { x, y, z in the site }, loot, guard, band = { people, how many
+-- when the land is calm (danger.luau: guards), x, z; without them: beside the chest }. **Nothing with a chest
+-- goes without a band** (Ricardo, 2026-12-31).
 M.LANDS = {
     plains = {
         ground = "meadow",
-        { share = 0.08, sites = { "r_villa" }, name = "Lost villa", chest = { 4, 0, 20 }, loot = "house", around = { "r_cypress", 5 } },
-        { share = 0.05, sites = { "r_villa" }, name = "Lost villa", chest = { 24, 0, 21 }, loot = "house", band = { "rome", 4, 14, -8 }, around = { "r_cypress", 6 } },
+        { share = 0.08, sites = { "r_villa" }, name = "Lost villa", chest = { 4, 0, 20 }, loot = "house", band = { "rome", 4 }, around = { "r_cypress", 5 } },
+        { share = 0.05, sites = { "r_villa" }, name = "Lost villa", chest = { 24, 0, 21 }, loot = "house", band = { "rome", 6, 14, -8 }, around = { "r_cypress", 6 } },
         { share = 0.08, sites = { "r_well" }, around = { "r_olive", 2 } },
-        { share = 0.07, sites = { "r_shrine" }, name = "Shrine", chest = { 6, 0.5, 3 }, loot = "gift", around = { "r_cypress", 4 } },
+        { share = 0.07, sites = { "r_shrine" }, name = "Shrine", chest = { 6, 0.5, 3 }, loot = "gift", band = { "rome", 3 }, around = { "r_cypress", 4 } },
         { share = 0.06, sites = { "r_aqueduct1", "r_aqueduct2", "r_aqueduct3" }, name = "Aqueduct" },
-        { share = 0.06, sites = { "r_camp" }, name = "Camp of the dead", chest = { 18, 0, 7 }, loot = "camp", band = { "rome", 8, 11, 11 }, guard = true },
+        { share = 0.06, sites = { "r_camp" }, name = "Camp of the dead", chest = { 18, 0, 7 }, loot = "camp", band = { "rome", 11, 11, 11 }, guard = true },
         -- marble to mine, concrete to take: a statue, a quarry, the great buildings
         { share = 0.05, sites = { "r_monument" }, name = "Statue" },
         { share = 0.07, sites = { "r_quarry" }, name = "Marble quarry", pits = { { 2, -1, 2, 18, 0, 16 }, { 4, -2, 4, 16, -1, 14 }, { 7, -3, 6, 14, -2, 12 } } },
-        { share = 0.05, sites = { "r_temple" }, name = "Temple", chest = { 5, 2, 21 }, loot = "gift", band = { "rome", 8, 9, -3 }, guard = true, around = { "r_cypress", 4 } },
+        { share = 0.05, sites = { "r_temple" }, name = "Temple", chest = { 5, 2, 21 }, loot = "gift", band = { "rome", 9, 9, -3 }, guard = true, around = { "r_cypress", 4 } },
         { share = 0.04, sites = { "r_triumph" }, name = "Triumphal arch", band = { "rome", 4, 7, -5 } },
         { share = 0.07, band = { "rome", 4, 0, 0 } }, -- a patrol on its way
         { share = 0.06, sites = { "r_olive", "r_cypress" }, around = { "r_olive", 3 } },
     },
     volcano = {
         ground = "ash",
-        { share = 0.06, sites = { "v_teahouse" }, name = "Tea house", chest = { 2, 0, 5 }, loot = "tea" },
+        { share = 0.06, sites = { "v_teahouse" }, name = "Tea house", chest = { 2, 0, 5 }, loot = "tea", band = { "court", 3 } },
         { share = 0.05, band = { "court", 3, 0, 0 } }, -- two monks and a fire demon on their way
     },
     forest = {
         ground = "grass", bumps = 5, tries = 7,
-        { share = 0.08, sites = { "k_henge" }, name = "Stone ring", chest = { 8, 1.1, 8 }, loot = "gift" },
-        { share = 0.07, sites = { "k_dolmen" }, name = "Old grave", chest = { 4, 0, 4 }, loot = "gift", band = { "celt", 4, 4, -9 } },
-        { share = 0.09, sites = { "k_hamlet" }, name = "Round houses", chest = { 7, 0, 14 }, loot = "hut", band = { "celt", 4, 12, 7 } },
-        { share = 0.09, sites = { "k_camp" }, name = "Camp of the clans", chest = { 11, 0, 17 }, loot = "clans", band = { "celt", 8, 11, 9 }, guard = true },
+        { share = 0.08, sites = { "k_henge" }, name = "Stone ring", chest = { 8, 1.1, 8 }, loot = "gift", band = { "druids", 5 } },
+        { share = 0.07, sites = { "k_dolmen" }, name = "Old grave", chest = { 4, 0, 4 }, loot = "gift", band = { "celt", 5, 4, -9 } },
+        { share = 0.09, sites = { "k_hamlet" }, name = "Round houses", chest = { 7, 0, 14 }, loot = "hut", band = { "celt", 6, 12, 7 } },
+        { share = 0.09, sites = { "k_camp" }, name = "Camp of the clans", chest = { 11, 0, 17 }, loot = "clans", band = { "celt", 11, 11, 9 }, guard = true },
         { share = 0.06, sites = { "k_log" } },
         { share = 0.06, sites = { "k_stone" } },
         { share = 0.06, sites = { "k_spring" }, name = "Holy spring" },
@@ -61,10 +66,10 @@ M.LANDS = {
     mountains = {
         ground = "grass", bumps = 7, tries = 7,
         { share = 0.09, sites = { "i_terraces" }, name = "Terraces", band = { "inca", 4, 12, 0 } },
-        { share = 0.08, sites = { "i_tambo" }, name = "Messengers' house", chest = { 5, 0, 11 }, loot = "tambo", band = { "inca", 4, 11, 4 } },
-        { share = 0.1, sites = { "i_camp" }, name = "Camp of the sun", chest = { 12, 0, 20 }, loot = "sun", band = { "inca", 8, 11, 6 }, guard = true },
+        { share = 0.08, sites = { "i_tambo" }, name = "Messengers' house", chest = { 5, 0, 11 }, loot = "tambo", band = { "inca", 5, 11, 4 } },
+        { share = 0.1, sites = { "i_camp" }, name = "Camp of the sun", chest = { 12, 0, 20 }, loot = "sun", band = { "inca", 11, 11, 6 }, guard = true },
         { share = 0.09, sites = { "i_watch" }, name = "Watchtowers", band = { "inca", 5, 13, 6 }, guard = true },
-        { share = 0.06, sites = { "i_hitching" }, name = "Post of the sun", chest = { 5, 2, 2 }, loot = "gift" },
+        { share = 0.06, sites = { "i_hitching" }, name = "Post of the sun", chest = { 5, 2, 2 }, loot = "gift", band = { "inca", 3 } },
         { share = 0.06, sites = { "i_kings" }, name = "Kings of old" },
         { share = 0.06, sites = { "i_fall" }, name = "Waterfall" },
         { share = 0.06, sites = { "i_mine" }, name = "Old mine" },
@@ -74,10 +79,10 @@ M.LANDS = {
     },
     desert = {
         ground = "sand", bumps = 7, tries = 7,
-        { share = 0.08, sites = { "e_temple" }, name = "Temple of the jackal", chest = { 11, 0, 23 }, loot = "tomb", band = { "egypt", 8, 12, 14 }, guard = true },
+        { share = 0.08, sites = { "e_temple" }, name = "Temple of the jackal", chest = { 11, 0, 23 }, loot = "tomb", band = { "egypt", 9, 12, 14 }, guard = true },
         { share = 0.09, sites = { "e_mastaba" }, name = "Tomb of a lord", chest = { 4, 0, 8 }, loot = "tomb", band = { "egypt", 5, 9, 0 } },
         { share = 0.07, sites = { "e_pyramid" }, name = "Small pyramid", chest = { 9, 0, 2 }, loot = "gift", band = { "egypt", 5, 10, -3 } },
-        { share = 0.08, sites = { "e_embalmers" }, name = "Embalmers' tents", chest = { 5, 0, 13 }, loot = "salted", band = { "egypt", 7, 11, 7 }, guard = true },
+        { share = 0.08, sites = { "e_embalmers" }, name = "Embalmers' tents", chest = { 5, 0, 13 }, loot = "salted", band = { "egypt", 9, 11, 7 }, guard = true },
         { share = 0.12, sites = { "e_oasis" }, name = "Oasis", pits = { { 2, -1, 3, 14, 0, 13 } } },
         { share = 0.07, sites = { "e_saltpan" }, name = "Salt lake" },
         { share = 0.05, sites = { "e_obelisk" }, name = "Obelisks" },
@@ -89,16 +94,16 @@ M.LANDS = {
     },
     tundra = {
         ground = "snow", bumps = 6, tries = 6,
-        { share = 0.09, sites = { "n_hall" }, name = "Hall of a jarl", chest = { 24, 0, 8 }, loot = "jarl", band = { "norse", 7, 14, 1 }, guard = true },
+        { share = 0.09, sites = { "n_hall" }, name = "Hall of a jarl", chest = { 24, 0, 8 }, loot = "jarl", band = { "norse", 9, 14, 1 }, guard = true },
         { share = 0.06, sites = { "n_stave" }, name = "House of the old gods", chest = { 5, 0, 13 }, loot = "gift", band = { "norse", 5, 9, 0 } },
         { share = 0.08, sites = { "n_yard" }, name = "Shipyard", chest = { 7, 0, 13 }, loot = "ships", band = { "norse", 6, 13, 1 } },
-        { share = 0.10, sites = { "n_tents" }, name = "Camp of a crew", chest = { 13, 0, 9 }, loot = "ships", band = { "norse", 5, 9, 1 } },
+        { share = 0.10, sites = { "n_tents" }, name = "Camp of a crew", chest = { 13, 0, 9 }, loot = "ships", band = { "norse", 8, 9, 1 } },
         { share = 0.07, sites = { "n_cutting" }, name = "Peat cutting" },
-        { share = 0.06, sites = { "n_catch" }, name = "Fishers' racks", chest = { 13, 0, 5 }, loot = "ships" },
+        { share = 0.06, sites = { "n_catch" }, name = "Fishers' racks", chest = { 13, 0, 5 }, loot = "ships", band = { "norse", 4 } },
         { share = 0.05, sites = { "n_stones" }, name = "Ship of stones" },
         { share = 0.05, sites = { "n_whale" }, name = "Bones of a whale" },
         { share = 0.06, sites = { "n_rows" }, name = "Rune stones" },
-        { share = 0.05, sites = { "n_house" }, name = "Snowed-in house", chest = { 14, 0, 6 }, loot = "jarl" },
+        { share = 0.05, sites = { "n_house" }, name = "Snowed-in house", chest = { 14, 0, 6 }, loot = "jarl", band = { "norse", 3 } },
         { share = 0.03, sites = { "n_fishing" }, name = "Fishing hole" },
         { share = 0.03, sites = { "n_melt" }, name = "Stone where no snow lies" },
         { share = 0.10, band = { "norse", 5, 0, 0 } },
@@ -121,6 +126,7 @@ M.LOOT = {
     camp = { { "arrow", 8, 16, 1 }, { "ingot", 2, 5, 1 }, { "gold", 4, 9, 1 }, { "bread", 2, 4, 0.8 }, { "tonic", 1, 2, 0.6 }, { "starstone", 1, 1, 0.3 } },
 }
 
+-- cleared(p, by): nobody keeps this place any more, until the next day;
 -- free(x, z): may a place stand here? (lairs, cities, towns, the start); chest(x, y, z, turn, key, loot): puts one.
 local host = {}
 function M.setup(h)
@@ -361,23 +367,129 @@ local function furnish(p)
     end
 end
 
--- The dead of a place, once a day: beaten, they are gone until the next.
-local function wake(p)
-    local b = p.kind.band
-    local x, z = p.x, p.z
-    if p.site then
-        x, z = out(p, b[3], b[4])
+---------------------------------------------------------------- who keeps a place
+
+-- Room for a body beside something in a site (a chest): within a few metres of it, on its floor.
+local function beside(p, sx, sy, sz)
+    local x, z = out(p, sx + 0.5, sz + 0.5)
+    local y = p.y + math.floor(sy)
+    for r = 2, 5 do
+        for a = 0, 7 do
+            local at = { x = math.floor(x + math.cos(a * 0.785) * r) + 0.5, y = y + 0.05, z = math.floor(z + math.sin(a * 0.785) * r) + 0.5 }
+            local floor = game.raycast({ x = at.x, y = y + 1.2, z = at.z }, { x = 0, y = -1, z = 0 }, 2.5)
+            if floor and floor.point.y < y + 0.6 then
+                at.y = floor.point.y
+                if combat.room({ x = at.x, y = at.y + 0.1, z = at.z }) and not game.raycast({ x = x, y = y + 1.4, z = z }, { x = at.x - x, y = 0, z = at.z - z }, r) then
+                    return at
+                end
+            end
+        end
     end
-    local y = nodes.ground(x, z) or p.y
-    p.band = warbands.band(b[1], { x = x, y = if p.site then p.y else y, z = z }, {
-        count = b[2], guard = p.kind.guard, yaw = hash(p.x, p.z, 90) * 360,
-        gone = function()
-            p.band = nil
-        end,
-        beaten = function()
-            p.band, p.rest = nil, host.day()
-        end,
-    })
+    return nil
+end
+
+-- How many keep a place now: more, the more dangerous the land. In bands of at most nine, the
+-- first at the place itself, the others round it.
+local function bands_of(p, n)
+    n = math.floor(n * danger.at(p).guards + 0.5)
+    local list = { math.min(n, WHOLE) }
+    n -= list[1]
+    while n > 1 do
+        local k = math.min(n, OUTER)
+        k = if n - k == 1 then k - 1 else k -- (nobody stands there alone)
+        table.insert(list, k)
+        n -= k
+    end
+    return list
+end
+
+-- Once a day: beaten, they are gone until the next.
+-- p.keep: { people, how many (when calm), x, y, z }, or a place's kind says it.
+local function wake(p)
+    local at, people, n, guard = nil, nil, nil, true
+    if p.keep then
+        people, n, at = p.keep[1], p.keep[2], { x = p.keep[3], y = p.keep[4], z = p.keep[5] }
+    else
+        local b, c = p.kind.band, p.kind.chest
+        people, n, guard = b[1], b[2], p.kind.guard
+        if b[3] == nil and c then
+            at, guard = beside(p, c[1], c[2], c[3]), true
+        end
+        if not at then
+            local x, z = p.x, p.z
+            if p.site and b[3] then
+                x, z = out(p, b[3], b[4])
+            elseif p.site then -- (no room beside its chest: before it)
+                x, z = out(p, p.w / 2, -3)
+            end
+            at = { x = x, y = if p.site then p.y else nodes.ground(x, z) or p.y, z = z }
+        end
+    end
+    local list = bands_of(p, n)
+    p.band, p.down = {}, p.down or {}
+    local heads = 0
+    for _, k in list do
+        heads += k
+    end
+    local far = math.max(p.w or 8, p.d or 8) / 2 + 8
+    for i, k in list do
+        if p.down[i] == host.day() then
+            continue
+        end
+        local pos = at
+        if i > 1 then
+            local a = (i / math.max(1, #list - 1) + hash(p.x, p.z, 91)) * math.pi * 2
+            local x, z = p.x + math.cos(a) * far, p.z + math.sin(a) * far
+            local y = nodes.ground(x, z)
+            if not y or lands.wet(x, z, y) or math.abs(y - p.y) > 9 or not host.free(x, z) then
+                p.down[i] = host.day() -- (water, a cliff: nobody stands there)
+                continue
+            end
+            pos = { x = x, y = y, z = z }
+        end
+        p.band[i] = warbands.band(people, pos, {
+            count = k, guard = guard and i == 1, yaw = hash(p.x, p.z, 90 + i) * 360,
+            gone = function()
+                p.band[i] = nil
+            end,
+            beaten = function(by)
+                p.band[i], p.down[i] = nil, host.day()
+                for j in list do
+                    if p.down[j] ~= host.day() then
+                        return
+                    end
+                end
+                danger.won(p, heads)
+                host.cleared(p, by)
+            end,
+        })
+    end
+    if next(p.band) == nil then
+        p.band = nil
+    end
+end
+
+-- May they come now? Somebody is near, but not so near as to see them come out of nothing.
+local function call_for(p, d)
+    if p.band and next(p.band) == nil then
+        p.band = nil
+    end
+    if p.band or d >= WAKE or d <= 24 or host.calm() then
+        return
+    end
+    local list = bands_of(p, if p.keep then p.keep[2] else p.kind.band[2])
+    for i in list do
+        if not p.down or p.down[i] ~= host.day() then
+            wake(p)
+            return
+        end
+    end
+end
+
+-- A place somebody else built is kept, too (the old ruins, the pagodas). people: nil for the land's own.
+local posts = {}
+function M.post(name, pos, n, people)
+    table.insert(posts, { name = name, x = pos.x, y = pos.y, z = pos.z, w = 12, d = 12, turn = 0, keep = { people or danger.PEOPLE[lands.of(pos.x, pos.z) or "plains"] or "rome", n, pos.x, pos.y, pos.z } })
 end
 
 game.every(0.5, function()
@@ -386,6 +498,9 @@ game.every(0.5, function()
     end
     local worked = false
     for _, q in kit.players() do
+        for _, p in posts do
+            call_for(p, math.sqrt((p.x - q.pos.x) ^ 2 + (p.z - q.pos.z) ^ 2))
+        end
         local cx, cz = math.floor(q.pos.x / CELL), math.floor(q.pos.z / CELL)
         for r = 0, 2 do
             for dx = -r, r do
@@ -400,8 +515,8 @@ game.every(0.5, function()
                                 p.done = true
                                 furnish(p)
                                 worked = true
-                            elseif p.kind.band and not p.band and d < WAKE and d > 24 and p.rest ~= host.day() and not host.calm() then
-                                wake(p)
+                            elseif p.done and p.kind.band then
+                                call_for(p, d)
                             end
                             p.found = p.found or d < 40
                         end
@@ -415,6 +530,7 @@ end)
 function M.clear()
     M.on = false
     table.clear(plans)
+    table.clear(posts)
     table.clear(M.blocked)
 end
 

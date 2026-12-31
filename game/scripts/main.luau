@@ -2771,16 +2771,19 @@ local function build_ruin(i, at)
     end
     local chest = land.set(nil, "chest", x + 4, y, z + 2, 2)
     chest.loot = i
+    if i > 1 then -- (the nearest one is kept by three skeletons only: it is everybody's first)
+        wilds.places.post("Ruin", { x = x + 5, y = y, z = z + 16 }, ({ 0, 3, 5, 7 })[i])
+    end
     table.insert(ruins, { key = "loot" .. i, pos = { x = x + 5, y = y, z = z + 5 }, chest = middle(x + 4, y, z + 2) })
 end
 
 
 game.every(3, function()
-    for _, r in ruins do
+    for _, r in if worlds.hard().calm then {} else ruins do
         local p = kit.nearest_player(r.pos, 24)
         if p and worlds.inside(p) and not r.woken and not saves.data(p, r.key) then
             r.woken = true
-            for k = -1, 1, 2 do
+            for k = -1, 1 do
                 spawn_foe("rattler", { x = r.pos.x + k * 2, y = r.pos.y + 0.1, z = r.pos.z }, true)
             end
         end
@@ -4657,6 +4660,14 @@ wilds.places.setup({
         t.hoard, t.holds, t.all = key, holds, all
         return t
     end,
+    cleared = function(p, by)
+        local name = p.name or p.kind.name
+        for _, q in if name then kit.players() else {} do
+            if worlds.inside(q.id) and (q.id == by or kit.dist(q.pos, p) < 45) then
+                hint(q.id, name .. ": the dead who kept it are beaten, until tomorrow.", 5)
+            end
+        end
+    end,
 })
 land.fleeting = function(x, y, z)
     return wilds.dungeon.at({ x = x, y = y, z = z }) ~= nil or wilds.places.of_doors(x, z)
@@ -4847,6 +4858,7 @@ explorer.setup({
     end,
 })
 horde.setup({
+    below = under_ground,
     day_seconds = DAY_MINUTES * 60,
     playing = function(p)
         local s = state[p]

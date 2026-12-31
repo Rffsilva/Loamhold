@@ -19,10 +19,10 @@ D.LEVELS = {
     -- call: metres from which others come when one of them sees somebody
     -- leash: metres they follow from their place
     -- camps: at most so many around a place (horde.luau: AROUND)
-    { health = 1, harm = 1, packs = 0.12, size = { 2, 3 }, guards = 1, call = 8, leash = 34, camps = 1 },
-    { health = 1.15, harm = 1.25, packs = 0.3, size = { 3, 4 }, guards = 1.3, call = 14, leash = 42, camps = 3 },
-    { health = 1.35, harm = 1.6, packs = 0.55, size = { 4, 6 }, guards = 1.8, call = 24, leash = 55, camps = 6 },
-    { health = 1.6, harm = 2.1, packs = 0.9, size = { 6, 9 }, guards = 2.5, call = 36, leash = 75, camps = 9 },
+    { health = 1, harm = 1, packs = 0.2, size = { 2, 3 }, guards = 1, call = 8, leash = 34, camps = 1 },
+    { health = 1.15, harm = 1.25, packs = 0.42, size = { 3, 4 }, guards = 1.3, call = 14, leash = 42, camps = 3 },
+    { health = 1.35, harm = 1.6, packs = 0.65, size = { 4, 6 }, guards = 1.8, call = 24, leash = 55, camps = 6 },
+    { health = 1.6, harm = 1.8, packs = 0.9, size = { 6, 9 }, guards = 2.5, call = 36, leash = 75, camps = 9 },
 }
 D.PIECE = 46
 D.NIGHT = 1.35 -- times as many packs at night
