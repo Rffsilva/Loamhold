@@ -13,8 +13,8 @@ bosses; and break six dead cities down to the ground. Alone or together.
 
 | Download | |
 |---|---|
-| **Mac** (Apple silicon) | [Loamhold 0.40.0 for Mac](https://github.com/Rffsilva/Loamhold/releases/download/loamhold-v0.40.0/Loamhold-0.40.0-mac.zip): open the zip, then open Loamhold |
-| **Windows** 10 or 11 | [Loamhold 0.40.0 for Windows](https://github.com/Rffsilva/Loamhold/releases/download/loamhold-v0.40.0/Loamhold-0.40.0-windows.zip): unpack the zip, then run Loamhold |
+| **Mac** (Apple silicon) | [Loamhold 0.41.0 for Mac](https://github.com/Rffsilva/Loamhold/releases/download/loamhold-v0.41.0/Loamhold-0.41.0-mac.zip): open the zip, then open Loamhold |
+| **Windows** 10 or 11 | [Loamhold 0.41.0 for Windows](https://github.com/Rffsilva/Loamhold/releases/download/loamhold-v0.41.0/Loamhold-0.41.0-windows.zip): unpack the zip, then run Loamhold |
 | **Beta** | The newest changes, to try early: the one marked Pre-release in [all versions](https://github.com/Rffsilva/Loamhold/releases). It is a separate game with its own worlds; to play together, everyone needs the same version |
 
 Windows may warn about an unknown publisher: choose More info, then Run anyway.
