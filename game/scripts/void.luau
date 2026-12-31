@@ -11,6 +11,7 @@ local sound = require("sound")
 local kit = require("kit/core")
 local health = require("kit/health")
 local combat = require("combat")
+local danger = require("danger")
 local walk = require("walk")
 local stride = require("stride")
 local foes = require("foes")
@@ -111,7 +112,7 @@ end
 local function come_out(g, kind)
     local k = M.KINDS[kind]
     local pos = in_front(g)
-    local id = M.body(kind, pos, g.yaw, { hp = k.hp + 6 * g.n })
+    local id = M.body(kind, pos, g.yaw, { hp = (k.hp + 6 * g.n) * danger.TOUGH, props = { tough = danger.TOUGH } })
     if not id then
         return
     end

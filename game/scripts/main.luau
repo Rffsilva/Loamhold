@@ -27,7 +27,7 @@ local spells = require("spells")
 local school = require("school")
 local suits = require("suits")
 local nodes = require("nodes")
-local wilds = { fields = require("fields"), places = require("places"), dungeon = require("dungeon"), warbands = require("warbands"), merchants = require("merchants"), boats = require("boats") } -- (one name for six: 200 is the limit)
+local wilds = { fields = require("fields"), places = require("places"), dungeon = require("dungeon"), warbands = require("warbands"), merchants = require("merchants"), boats = require("boats"), danger = require("danger") } -- (one name for seven: 200 is the limit)
 local town = require("town")
 local roads = require("roads")
 local tasks = require("tasks")
@@ -2255,7 +2255,7 @@ local function enemy_props(damage, hp, extra)
 end
 
 local function spawn_foe(kind, pos, guard, tough, more)
-    tough = tough or 1
+    tough = (tough or 1) * wilds.danger.TOUGH
     require("flair").effect("poof", pos)
     if kind == "rattler" then
         local props = { attack = "none", damage = 7, range = 13, sight = 20, leash = if guard then 14 else 45,
@@ -2366,7 +2366,7 @@ local function foe_down(id, p)
     if dead then
         sound.at("zombie_die", e.pos, 0.4)
         for item, n in dead.drops do
-            local k = math.floor(n + game.random())
+            local k = math.floor(n * (if item == "gold" then 0.5 else 1) + game.random()) -- (there are many of them, and gold is rare)
             if k > 0 then
                 give(p, item, k)
             end

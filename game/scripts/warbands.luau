@@ -9,6 +9,7 @@
 local kit = require("kit/core")
 local health = require("kit/health")
 local combat = require("combat")
+local danger = require("danger")
 local flair = require("flair")
 local flames = require("flames")
 local foes = require("foes")
@@ -186,9 +187,10 @@ end)
 function M.band(people, pos, o)
     o = o or {}
     local how = M.PEOPLES[people]
+    local lv = if o.floor then danger.LEVELS[1] else danger.at(pos) -- (the deep is as strong as it is: no threat level there)
     local band = {
-        people = people, how = how, home = pos, pos = pos, yaw = math.rad(o.yaw or game.random(360)), units = {}, state = "calm", next = 0,
-        guard = o.guard, floor = o.floor, far = o.far or 34, gone = o.gone, beaten = o.beaten, seen = game.time(), sees = o.sees or 20, name = o.name,
+        lv = lv, people = people, how = how, home = pos, pos = pos, yaw = math.rad(o.yaw or game.random(360)), units = {}, state = "calm", next = 0,
+        guard = o.guard, floor = o.floor, far = (o.far or 34) * (lv.leash / danger.LEVELS[1].leash), gone = o.gone, beaten = o.beaten, seen = game.time(), sees = o.sees or 20, name = o.name,
     }
     local list = o.list or how.list(o.count or 4)
     band.first = #list
@@ -220,14 +222,18 @@ function M.join(band, kind, pos, o)
         end
     end
     pos = { x = pos.x, y = y + 0.05, z = pos.z }
-    local hp = k.hp
-    local id = game.spawn({ kind = "dead_" .. kind, name = k.name, pos = pos, yaw = math.deg(band.yaw), rig = k.rig, scale = k.scale, props = { max_hp = hp, hp = hp } })
+    local id = game.spawn({ kind = "dead_" .. kind, name = k.name, pos = pos, yaw = math.deg(band.yaw), rig = k.rig, scale = k.scale, props = danger.body(k.hp, band.lv.health) })
     if not id then
         return nil
     end
     game.set_movement({ walk = k.speed, run = k.run, jump = 1.235 }, id)
     if k.bow then
         foes.arm(id, k.bow)
+    end
+    if band.lv.harm ~= 1 then -- its kind, but it hits harder
+        band.sorts = band.sorts or {}
+        band.sorts[kind] = band.sorts[kind] or setmetatable({ damage = k.damage * band.lv.harm }, { __index = k })
+        k = band.sorts[kind]
     end
     local u = { id = id, kind = kind, sort = k, band = band, spot = { x = pos.x, y = pos.y, z = pos.z }, facing = math.deg(band.yaw), next = game.time() + 1 + game.random(), stay = 0, i = #band.units + 1 }
     table.insert(band.units, u)
@@ -326,7 +332,23 @@ local function prey_of(band, now)
             end
         end
     end
+    for _, o in if best then {} else danger.troops() do -- (soldiers somebody brought along)
+        local d = kit.dist(o.pos, band.pos)
+        if d < band.sees and (not best or d < best) and kit.dist(o.pos, band.home) < band.far and math.abs(o.pos.y - band.pos.y) < 9 then
+            best, prey = d, o
+        end
+    end
     return prey, best, near
+end
+
+-- Those near a place who stand about hear that somebody is there (not those who hide: they wait).
+function M.rouse(pos, far)
+    local now = game.time()
+    for _, band in bands do
+        if not band.floor and band.state ~= "low" and kit.dist(band.pos, pos) < far then
+            band.angry = math.max(band.angry or 0, now + 12)
+        end
+    end
 end
 
 ---------------------------------------------------------------- Rome: patrols, and the wall of shields
@@ -351,14 +373,10 @@ local Rome = {}
 
 -- Four: three shields and a bow. Eight: four in front, four bows behind them. More: an officer, too.
 function Rome.list(n)
-    if n <= 4 then
-        local l = {}
-        for i = 1, n do
-            l[i] = if i == 4 then "sagittarius" else "legionary"
-        end
-        return l
+    local l = {}
+    for i = 1, math.min(n, 8) do
+        l[i] = if i == 4 and n <= 4 or i > 4 then "sagittarius" else "legionary"
     end
-    local l = { "legionary", "legionary", "legionary", "legionary", "sagittarius", "sagittarius", "sagittarius", "sagittarius" }
     if n > 8 then
         table.insert(l, 3, "centurion")
     end
@@ -898,6 +916,9 @@ game.every(M.EVERY / 3, function()
             continue
         end
         local prey, d, near = prey_of(band, now)
+        if prey and not band.prey and not band.floor then
+            danger.call(band.pos, prey, band.lv.call)
+        end
         band.prey = prey and prey.id
         if near < M.AWAY then
             band.seen = now

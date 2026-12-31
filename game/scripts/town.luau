@@ -23,6 +23,7 @@ local roads = require("roads")
 local bag = require("bag")
 local nodes = require("nodes")
 local combat = require("combat")
+local danger = require("danger")
 local foes_of = require("foes")
 local walk = require("walk")
 local siege = require("siege")
@@ -4026,7 +4027,7 @@ local function fight(t, u, e, now)
                 local id = target.id
                 game.after(d / 28, function()
                     if game.entity(id) then
-                        game.damage(id, def.damage * treat(t, "dates", "hit", 1), u.id)
+                        danger.smite(id, def.damage * treat(t, "dates", "hit", 1), u.id)
                     end
                 end)
             else
@@ -4036,7 +4037,7 @@ local function fight(t, u, e, now)
                     if o and game.entity(u.id) then
                         game.effect("hit", { x = o.pos.x, y = o.pos.y + 0.9, z = o.pos.z })
                         sound.at("sword_hit", o.pos, 0.16)
-                        game.damage(id, def.damage * treat(t, "dates", "hit", 1), u.id)
+                        danger.smite(id, def.damage * treat(t, "dates", "hit", 1), u.id)
                     end
                 end)
             end
@@ -4337,7 +4338,7 @@ game.every(0.4, function()
                     sound.at("bow_shot", from, 0.25)
                     game.after(best / 32, function()
                         if game.entity(target.id) then
-                            game.damage(target.id, 6 + 4 * b.level)
+                            danger.smite(target.id, 6 + 4 * b.level)
                         end
                     end)
                 end
