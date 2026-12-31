@@ -1,0 +1,29 @@
+format = 1
+model = "09016e641cffd57f77109d0eb5f7b28c"
+size = [
+    16,
+    16,
+    1,
+]
+solid = 146
+description = ""
+source = "imported from i_as_4_leech.vox"
+created = "2026-12-31T14:14:20Z"
+materials = [
+    [
+    3892,
+    76,
+],
+    [
+    1024,
+    40,
+],
+    [
+    447,
+    16,
+],
+    [
+    560,
+    14,
+],
+]

@@ -1,0 +1,9 @@
+model p_as_boomerang "a boomerang with iron edges, lying flat"
+style painted round=0 shade=0 light=0 edges=0 grain=0 patina=0 warm=0
+color a #b07846
+color b #c8d0d8
+hull 0.05,0.05,0.05 -0.09,0.05,0.05 -0.3,0.05,0.5 -0.4,0.05,0.44 0,0.09,0.05 -0.35,0.08,0.47 color=a
+hull 0.05,0.05,-0.05 -0.09,0.05,-0.05 -0.3,0.05,-0.5 -0.4,0.05,-0.44 0,0.09,-0.05 -0.35,0.08,-0.47 color=a
+box at=0,0.06,0 size=0.12,0.07,0.16 color=a
+box at=-0.35,0.06,0.47 size=0.12,0.05,0.08 color=b
+box at=-0.35,0.06,-0.47 size=0.12,0.05,0.08 color=b

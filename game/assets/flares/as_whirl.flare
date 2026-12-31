@@ -1,0 +1,5 @@
+flare as_whirl "a boomerang whirls: rings of air round it"
+loop 0.3
+color main #ffb860
+at 0-0.3 ring size=1 face=ground width=0.07 spin=900 rough=0.6 fade=0.75 follow
+at 0-0.3 trail long=0.22 size=0.5>0.05 fade=0.55>0 follow=no

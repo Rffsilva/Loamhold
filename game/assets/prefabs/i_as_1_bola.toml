@@ -1,0 +1,29 @@
+format = 1
+model = "6c6c78f81fbaa902a0d956f5dcf6c2d6"
+size = [
+    16,
+    16,
+    1,
+]
+solid = 113
+description = ""
+source = "imported from i_as_1_bola.vox"
+created = "2026-12-31T14:14:19Z"
+materials = [
+    [
+    3892,
+    52,
+],
+    [
+    3896,
+    45,
+],
+    [
+    3903,
+    13,
+],
+    [
+    447,
+    3,
+],
+]

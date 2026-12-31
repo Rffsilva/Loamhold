@@ -1,0 +1,8 @@
+flare as_burst "a shadow bursts, 4 m"
+color main #b890ff
+at 0 disc size=1>5:out life=0.24 color=#2a1c44 core=#5a3a90 edge=main eaten=0>0.2>1
+at 0 ring size=1>8:out life=0.38 width=0.5>0.05 face=ground pos=0,-0.7,0
+at 0 star size=1.4>2.4:out life=0.1 points=9 width=0.2
+at 0.03 smoke count=12 dir=out speed=3..7 drag=4 size=0.5>1.2:out life=0.4..0.8 color=#3a3050 core=#5a4a7a edge=#1e1830 eaten=0>0.1>1
+at 0 spark count=22 dir=out speed=6..13 rise=-9 life=0.25..0.5 size=0.08>0.02 stretch=5
+at 0 light size=7 amount=2>0 life=0.25

@@ -1,0 +1,29 @@
+format = 1
+model = "bc3222348bb6d07ba20cb529ec668a08"
+size = [
+    16,
+    16,
+    1,
+]
+solid = 106
+description = ""
+source = "imported from i_heart_knives.vox"
+created = "2026-12-31T14:14:19Z"
+materials = [
+    [
+    3892,
+    56,
+],
+    [
+    3905,
+    24,
+],
+    [
+    3898,
+    13,
+],
+    [
+    3906,
+    13,
+],
+]

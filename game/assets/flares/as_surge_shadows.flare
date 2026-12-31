@@ -1,0 +1,4 @@
+flare as_surge_shadows "Surge of Shadows: a pool of shadow at the feet of the one who split"
+loop 1
+color main #9060ff
+at 0-1 ring on=body pos=0,0.06,0 size=1.6 face=ground width=0.14 rough=0.8 spin=-70 color=#4a2e80 core=main follow

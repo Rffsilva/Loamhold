@@ -1,0 +1,6 @@
+flare as_bound "a rope is wound round the legs"
+loop 1
+color main #e8c090
+at 0-1 ring on=body pos=0,0.35,0 size=0.85 face=ground width=0.09 spin=60 rough=0.35 outline=0.03 follow
+at 0-1 ring on=body pos=0,0.6,0 size=0.78 face=ground width=0.08 spin=-50 rough=0.35 outline=0.03 follow
+at 0-1 ring on=body pos=0,0.15,0 size=1 face=ground width=0.08 spin=-40 rough=0.35 outline=0.03 follow

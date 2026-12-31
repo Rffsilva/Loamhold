@@ -18,7 +18,7 @@ GAME = os.path.join(ROOT, "game")
 same = lambda s: (s, None, s)
 # Everybody runs with the clips they had: those come from recordings already.
 WAYS = {
-    "player": ("neutral", None, "neutral"), "person_dark": ("neutral", None, "neutral"),
+    "player": ("neutral", None, "neutral"), "person_dark": ("neutral", None, "neutral"), "person_bolt": ("neutral", None, "neutral"),
     # suits: upright ones only, or the head comes into a first person's view
     "suit_anvilgale": ("heavyset", None, "heavyset"), "suit_cinderwing": ("proud", None, "proud"), "suit_cloudstride": ("strutting", None, "akimbo"),
     "suit_emberpaw": ("swingshoulders", None, "proud"), "suit_harebell": ("tiptoe", None, "neutral"), "suit_jackspring": ("strutting", None, "akimbo"),

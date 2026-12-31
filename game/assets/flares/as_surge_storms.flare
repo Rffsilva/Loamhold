@@ -1,0 +1,6 @@
+flare as_surge_storms "Surge of Storms: blades of wind go round the waist"
+loop 0.6
+color main #90dcff
+at 0-0.6 slash on=body pos=0,0.75,0 face=ground arc=100 size=0.95 width=0.1 spin=600 fade=0.75 follow
+at 0-0.6 slash on=body pos=0,0.45,0 face=ground arc=80 size=1.15 width=0.09 spin=-600 turn=180 fade=0.65 follow
+at 0-0.6 spark rate=16 on=body pos=0,0.5,0 area=1 within=rim orbit=400 dir=up speed=0.3 life=0.25..0.4 size=0.05 stretch=6

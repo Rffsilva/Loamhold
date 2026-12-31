@@ -1,0 +1,9 @@
+// as_night: made from real recordings, see CREDITS.md
+meant darkness falls, a deep breath of wind
+gain -0.6
+take t0 = shade9@0.2+2.0: semi -7; fade 0.1 1.2
+take t1 = wind-spell-impact-3-s07@0.2+2.0: semi -5; level -4; fade 0.2 1.2
+take t2 = swosh-24@0+0.4: fade 0.002 0.080; semi -8; level -4
+at 0 t0 x
+at 0 t1 x
+at 0 t2 x

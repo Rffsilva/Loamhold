@@ -1,0 +1,7 @@
+// as_catch: made from real recordings, see CREDITS.md
+meant hand catches wood, a slap
+gain -9.6
+take t0 = chop@0+0.16: fade 0.002 0.048; onset; filter hp cut=200
+take t1 = step-cloth4@0+0.2: fade 0.002 0.060; level -4
+at 0 t0 x
+at 0 t1 x

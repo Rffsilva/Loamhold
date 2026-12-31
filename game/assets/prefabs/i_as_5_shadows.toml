@@ -1,0 +1,29 @@
+format = 1
+model = "287c57a1fb30b962c74ee5ca0bd88159"
+size = [
+    16,
+    16,
+    1,
+]
+solid = 206
+description = ""
+source = "imported from i_as_5_shadows.vox"
+created = "2026-12-31T14:14:21Z"
+materials = [
+    [
+    738,
+    90,
+],
+    [
+    643,
+    56,
+],
+    [
+    3892,
+    56,
+],
+    [
+    447,
+    4,
+],
+]

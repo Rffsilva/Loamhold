@@ -1,0 +1,49 @@
+format = 1
+model = "6621fab2e78d01945740df9e184b3436"
+size = [
+    4,
+    11,
+    2,
+]
+solid = 5
+description = "a heart knife: a splinter of the Loam Heart's core burns in the guard"
+source = "written in Clay (assets/clay/wp_heart_knives.clay)"
+created = "2026-12-31T14:14:12Z"
+materials = [
+    [
+    3917,
+    2,
+],
+    [
+    3919,
+    2,
+],
+    [
+    3924,
+    1,
+],
+]
+
+[fine]
+model = "c77214d60fba80dab7deee843fb35ec1"
+size = [
+    13,
+    44,
+    5,
+]
+detail = 4
+
+[[colours]]
+name = "core"
+color = "#ff8a30"
+materials = [3919]
+
+[[colours]]
+name = "dark"
+color = "#5c6876"
+materials = [3917]
+
+[[colours]]
+name = "gold"
+color = "#ffcc40"
+materials = [3924]

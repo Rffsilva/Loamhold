@@ -1,0 +1,40 @@
+format = 1
+model = "4f52c1bcd0e1fed790d9418cf543849d"
+size = [
+    8,
+    1,
+    17,
+]
+solid = 13
+description = "a boomerang with iron edges, lying flat"
+source = "written in Clay (assets/clay/p_as_boomerang.clay)"
+created = "2026-12-31T14:14:15Z"
+materials = [
+    [
+    3916,
+    9,
+],
+    [
+    3483,
+    4,
+],
+]
+
+[fine]
+model = "b6b6c05c83cd56d243cd623ffb30918e"
+size = [
+    30,
+    4,
+    66,
+]
+detail = 4
+
+[[colours]]
+name = "a"
+color = "#b07846"
+materials = [3916]
+
+[[colours]]
+name = "b"
+color = "#c8d0d8"
+materials = [3483]

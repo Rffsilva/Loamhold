@@ -1,0 +1,29 @@
+format = 1
+model = "fb68fb6bb6e9987cc5f940a029e2c99b"
+size = [
+    16,
+    16,
+    1,
+]
+solid = 106
+description = ""
+source = "imported from i_iron_knives.vox"
+created = "2026-12-31T14:14:18Z"
+materials = [
+    [
+    3892,
+    56,
+],
+    [
+    3893,
+    20,
+],
+    [
+    447,
+    17,
+],
+    [
+    3897,
+    13,
+],
+]

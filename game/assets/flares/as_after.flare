@@ -1,0 +1,3 @@
+flare as_after "an afterimage of somebody stays where the dash began"
+color main #ff6a5c
+at 0 figure on=body follow=no color=#5a1c28 core=main edge=#1e0a12 fade=0.8 eaten=0>0@0.6>1 life=0.75

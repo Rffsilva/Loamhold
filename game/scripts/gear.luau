@@ -145,6 +145,12 @@ function M.show(p, hand, armour, bare, suited, load, worn, open, own)
     goal[p] = want
 end
 
+-- Somebody who carries and wears all that `from` does (an assassin's decoy).
+function M.copy(from, to)
+    shown[to] = shown[to] or {}
+    goal[to] = table.clone(goal[from] or shown[from] or {})
+end
+
 -- One piece of armour on somebody else's body. `parts`: what their rig calls our parts, where it differs.
 function M.wear(id, model, parts)
     local f = FIT[model]
@@ -163,7 +169,7 @@ end
 -- What the player sees in their own hand: the model and how it is held. The
 -- class weapons and trophies are the same solid models others see; the rest
 -- are the flat pictures of the bag.
-local SOLID = { farwind = { 0.8, 0, 0 }, quiet_twins = { 1, 0, 0 }, duskfangs = { 1, 0, 0 } }
+local SOLID = { farwind = { 0.8, 0, 0 }, duskfangs = { 1, 0, 0 } }
 function M.in_hand(id)
     if not id then
         return "", nil

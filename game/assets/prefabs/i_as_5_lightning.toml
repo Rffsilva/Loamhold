@@ -1,0 +1,29 @@
+format = 1
+model = "21f36debc5fec3a3cfd582c815656c20"
+size = [
+    16,
+    16,
+    1,
+]
+solid = 138
+description = ""
+source = "imported from i_as_5_lightning.vox"
+created = "2026-12-31T14:14:21Z"
+materials = [
+    [
+    3892,
+    69,
+],
+    [
+    447,
+    57,
+],
+    [
+    666,
+    6,
+],
+    [
+    676,
+    6,
+],
+]

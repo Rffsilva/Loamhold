@@ -1,0 +1,43 @@
+format = 1
+model = "1a1fb68c8a67b16b656bfa8a30e20dd0"
+size = [
+    3,
+    9,
+    1,
+]
+solid = 3
+description = "a wooden knife, carved from one piece"
+source = "written in Clay (assets/clay/wp_wood_knives.clay)"
+created = "2026-12-31T14:14:09Z"
+materials = [
+    [
+    3915,
+    2,
+],
+    [
+    3914,
+    1,
+],
+]
+
+[fine]
+model = "520c68b8f31df7582f9c1e7307e8ec1e"
+size = [
+    11,
+    36,
+    3,
+]
+detail = 4
+
+[[colours]]
+name = "wood"
+color = "#8a5230"
+materials = [
+    3915,
+    3916,
+]
+
+[[colours]]
+name = "wrap"
+color = "#643a22"
+materials = [3914]
