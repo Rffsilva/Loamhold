@@ -263,12 +263,27 @@ end
 -- dark (foes can't see them, also when they strike; others do), flat (more damage with every blow), dmg (times, skills only), might (times, everything), leech (share of damage healed), speed (times), jump, lift (times the jump), gravity,
 -- regen (health a second), shield (damage it takes), charges (blows it
 -- softens), thorns (slows who strikes), haste (times), breath (stamina.luau: 1 is twice as fast back), guard (fn(by): true
--- when this blow is stopped), arm, rig, claws, on_end.
+-- when this blow is stopped), arm, rig, claws, on_end, form (a model drawn in place of the whole body and all it wears:
+-- people.form), view (seen from outside meanwhile: { far, up, side }, aim.luau).
+-- The one form they are drawn in, or their own body: what is seen from outside goes before the others.
+local function reform(p)
+    local form, first = nil, false
+    for _, b in C.of(p).buffs do
+        if b.form and not first then
+            form, first = b.form, b.view ~= nil
+        end
+    end
+    people.form(p, form)
+    return form ~= nil
+end
+
 function C.buff(p, key, seconds, b)
     C.unbuff(p, key)
     b.ends = game.time() + seconds
     C.of(p).buffs[key] = b
-    if b.rig then
+    if b.form then
+        reform(p)
+    elseif b.rig then
         game.rig(p, b.rig)
     end
     body(p)
@@ -280,7 +295,8 @@ function C.unbuff(p, key)
     if b then
         m.buffs[key] = nil
         if game.entity(p) then
-            if b.rig then
+            local formed = b.form ~= nil and reform(p)
+            if (b.rig or b.form) and not formed then
                 if m.rig then
                     game.rig(p, m.rig)
                 else
@@ -1092,6 +1108,15 @@ function C.room(pos)
         end
     end
     return true
+end
+
+-- This place, or the surface above it where it is solid now: up to 0.41.0 caves opened under
+-- the sky, and somebody may have a bed, or have fallen, in a mouth that is closed since.
+function C.dug_out(at, ground)
+    if C.room(at) then
+        return at
+    end
+    return { x = at.x, y = (ground(at.x, at.z) or at.y) + 0.1, z = at.z }
 end
 
 -- This place, or the nearest one beside it when another player stands on it:

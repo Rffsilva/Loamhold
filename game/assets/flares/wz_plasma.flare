@@ -1,9 +1,8 @@
-flare wz_plasma "a body turned to plasma"
-loop 0.9
+flare wz_plasma "one body of plasma: a soft halo round it, thin arcs leap from it"
+loop 1.2
 color main #ff6aa8
 color core #fff0f8
-color edge #a0206a
-at 0-0.9 figure of=flame on=body size=1.06 behind=-0.3 core=core color=main edge=edge fade=0.8 rough=0.4 flow=2 eaten=0 follow
-at 0-0.9 flame rate=16 on=body within=body behind=0.2 size=0.2..0.36 stretch=1.4>2 rough=0.6 life=0.25..0.4 eaten=0>0.1>1 follow=no
-at 0-0.9 bolt every=0.3 on=body pos=0,1,0 area=0.4 dir=any long=0.9 size=0.05 life=0.12 color=core
-at 0-0.9 light on=body pos=0,1,0 size=7 amount=1.2
+color edge #8a3cff
+at 0-1.2 glow on=body pos=0,0.95,0 size=1.9 stretch=1.5 behind=0.6 color=edge core=main edge=edge fade=0.7 follow
+at 0-1.2 bolt every=0.15 count=2 on=body pos=0,1.1,0 area=0.3 dir=out long=0.5..0.9 size=0.035 life=0.15 jag=0.6 color=main core=core edge=edge
+at 0-1.2 light on=body pos=0,1,0 size=8 amount=1.3

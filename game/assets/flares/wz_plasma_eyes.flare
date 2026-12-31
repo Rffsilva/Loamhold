@@ -1,0 +1,9 @@
+flare wz_plasma_eyes "the same plasma as who is it sees it from inside: light and thin arcs at both sides of the view"
+loop 1.2
+color main #ff6aa8
+color core #fff0f8
+color edge #8a3cff
+at 0-1.2 glow on=body pos=1.4,0.95,-1.25 size=1.3 stretch=2 color=edge core=main edge=edge fade=0.6 follow
+at 0-1.2 glow on=body pos=1.4,0.95,1.25 size=1.3 stretch=2 color=edge core=main edge=edge fade=0.6 follow
+at 0-1.2 bolt every=0.24 on=body pos=1.4,0.8,-0.95 area=0.1 dir=0.05,1,-0.05 long=0.9..1.5 size=0.03 life=0.18 jag=0.5 color=main core=core edge=edge
+at 0.1-1.2 bolt every=0.24 on=body pos=1.4,0.8,0.95 area=0.1 dir=0.05,1,0.05 long=0.9..1.5 size=0.03 life=0.18 jag=0.5 color=main core=core edge=edge

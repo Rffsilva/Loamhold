@@ -190,6 +190,16 @@ local function of(p)
     return now[p] or { look = M.read(nil), outfit = M.USUAL }
 end
 
+local forms = {} -- player -> the model drawn in place of their body (see M.form)
+local function draw(p, q)
+    if forms[p] then
+        game.set_model(p, nil)
+        game.set_model(p, forms[p])
+    else
+        M.body(p, q.look, q.outfit, false, q.armour)
+    end
+end
+
 function M.look(p)
     return of(p).look
 end
@@ -198,12 +208,25 @@ function M.outfit(p)
     return of(p).outfit
 end
 
+-- Something else drawn in place of the whole body, or nil: for a spell that makes one thing of somebody (combat.luau,
+-- `form`). The body still moves as a person's. The model needs the part names of "player" (as pe_none has them).
+function M.form(p, model)
+    forms[p] = model
+    if model then
+        M.own_body(p)
+    end
+end
+
+function M.formed(p)
+    return forms[p] ~= nil
+end
+
 -- Their own body, after something else had them in another (a suit, a spell), or in new clothes.
 function M.own_body(p)
     local q = of(p)
     game.set_prop(p, "clothes", q.outfit)
     game.rig(p, "player")
-    M.body(p, q.look, q.outfit, false, q.armour)
+    draw(p, q)
 end
 
 -- The armour that shows on them, whenever it may have changed.
@@ -217,7 +240,7 @@ function M.cover(p, armour)
     now[p] = q
     local e = game.entity(p)
     if e and e.rig == "player" then
-        M.body(p, q.look, q.outfit, false, armour)
+        draw(p, q)
     end
 end
 
@@ -230,7 +253,7 @@ function M.wear(p, outfit)
         game.set_prop(p, "clothes", outfit)
         local e = game.entity(p)
         if e and e.rig == "player" then
-            M.body(p, q.look, outfit, false, q.armour)
+            draw(p, now[p])
         end
     end
 end
@@ -248,7 +271,7 @@ end
 
 -- When a player leaves.
 function M.forget(p)
-    now[p] = nil
+    now[p], forms[p] = nil, nil
 end
 
 -- Is this the body of a person (so it has a person's moves and wears

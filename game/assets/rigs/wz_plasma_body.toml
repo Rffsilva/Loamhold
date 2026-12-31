@@ -1,0 +1,114 @@
+description = "a body made of plasma: bright threads run over glowing gas"
+
+[[parts]]
+name = "hips"
+model = "wz_plasma_body--hips"
+pivot = [0.0, 0.8121874928474426, 0.0]
+offset = [-0.00390625, 0.05109375715255737, 0.0]
+
+[[parts]]
+name = "belly"
+model = "wz_plasma_body--belly"
+parent = "hips"
+pivot = [0.0, 0.1600000262260437, 0.0]
+offset = [-0.00390625, 0.07859373092651367, 0.00390625]
+
+[[parts]]
+name = "torso"
+model = "wz_plasma_body--torso"
+parent = "belly"
+pivot = [0.0, 0.16999995708465576, 0.0]
+offset = [0.0, 0.10000002384185791, 0.0]
+
+[[parts]]
+name = "head"
+model = "wz_plasma_body--head"
+parent = "torso"
+pivot = [0.0, 0.2580000162124634, 0.0]
+offset = [0.0, 0.09590625762939453, 0.0]
+
+[[parts]]
+name = "arm_r"
+model = "wz_plasma_body--arm_r"
+parent = "torso"
+pivot = [0.0, 0.2200000286102295, 0.2800000011920929]
+offset = [0.0, -0.10828125476837158, -0.026093751192092896]
+
+[[parts]]
+name = "arm_l"
+model = "wz_plasma_body--arm_l"
+parent = "torso"
+pivot = [0.0, 0.2200000286102295, -0.2800000011920929]
+offset = [0.0, -0.10828125476837158, 0.026093751192092896]
+
+[[parts]]
+name = "elbow_r"
+model = "wz_plasma_body--elbow_r"
+parent = "arm_r"
+pivot = [0.0, -0.25, 0.0]
+offset = [-0.00390625, -0.08875000476837158, 0.0012499988079071045]
+
+[[parts]]
+name = "elbow_l"
+model = "wz_plasma_body--elbow_l"
+parent = "arm_l"
+pivot = [0.0, -0.25, 0.0]
+offset = [-0.00390625, -0.08875000476837158, -0.0012499988079071045]
+
+[[parts]]
+name = "hand_r"
+model = "wz_plasma_body--hand_r"
+parent = "elbow_r"
+pivot = [0.0, -0.20200002193450928, 0.0]
+offset = [0.0, -0.041046857833862305, -0.0007031261920928955]
+
+[[parts]]
+name = "hand_l"
+model = "wz_plasma_body--hand_l"
+parent = "elbow_l"
+pivot = [0.0, -0.20200002193450928, 0.0]
+offset = [0.0, -0.041046857833862305, 0.0007031261920928955]
+
+[[parts]]
+name = "leg_r"
+model = "wz_plasma_body--leg_r"
+parent = "hips"
+pivot = [0.0, 0.0, 0.10000000149011612]
+offset = [0.0, -0.17937499284744263, 0.0015624985098838806]
+
+[[parts]]
+name = "leg_l"
+model = "wz_plasma_body--leg_l"
+parent = "hips"
+pivot = [0.0, 0.0, -0.10000000149011612]
+offset = [0.0, -0.17937499284744263, -0.0015624985098838806]
+
+[[parts]]
+name = "knee_r"
+model = "wz_plasma_body--knee_r"
+parent = "leg_r"
+pivot = [0.0, -0.39399999380111694, 0.0]
+offset = [0.0, -0.14865624904632568, -0.0023437514901161194]
+
+[[parts]]
+name = "knee_l"
+model = "wz_plasma_body--knee_l"
+parent = "leg_l"
+pivot = [0.0, -0.39399999380111694, 0.0]
+offset = [0.0, -0.14865624904632568, 0.0023437514901161194]
+
+[[parts]]
+name = "foot_r"
+model = "wz_plasma_body--foot_r"
+parent = "knee_r"
+pivot = [0.0, -0.32600000500679016, 0.0]
+offset = [0.046875, -0.021874994039535522, -0.0023437514901161194]
+
+[[parts]]
+name = "foot_l"
+model = "wz_plasma_body--foot_l"
+parent = "knee_l"
+pivot = [0.0, -0.32600000500679016, 0.0]
+offset = [0.046875, -0.021874994039535522, 0.0023437514901161194]
+
+[clips]

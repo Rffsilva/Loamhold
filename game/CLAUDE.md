@@ -434,6 +434,21 @@ creatures carry; `vein` in `scripts/nodes.luau` where it lies.
 - To try it: developer menu, World: "Lit walls round the town", "Camp of the dead" (again: it grows), "Threat of this land +20", "The dead come tonight".
 - At most 16 lights show at once: only the lamps nearest to players light the ground, after dark.
 
+## How dangerous it is: the rules
+
+`danger.luau` has all the numbers (`D.LEVELS`: calm, uneasy, dangerous, deadly); `horde.luau` sets the hooks. Ricardo: monsters guard everything that has a chest;
+at the highest level groups overlap, so pulling one brings the next, and you prepare for it or bring your town's army.
+
+- **Every place with a chest is kept**: a kind in `places.luau` with a `chest` needs a `band` (how many when calm, more by level: `guards`). What another script
+  builds gets `places.post(name, pos, n, people)`. Beaten, they are gone until the next day. Not kept: the buried chests of the explorer.
+- **Packs** (`horde.luau`: `pack_at`, `wake`, `roam`) go about in the open by day, too: one may stand in each piece of 46 m, drawn anew every day, not saved.
+- **They call each other** (`danger.call`): whoever sees somebody wakes the packs and bands within `call` metres. Never a chain without end: called ones only call once they see for themselves.
+- **A foe's health** goes through `danger.body(hp, health)` (or times `danger.TOUGH`), never the bare number. Soldiers and towers strike with `danger.smite`,
+  which makes up for it by the prop `tough`: all of it in calm land, half in deadly land. Raids and sieges on towns keep the numbers of level 1.
+- Anybody who picks prey asks `combat.taunted`, `combat.hidden` and `danger.troops()` (soldiers more than 60 m from their town). Soldiers who follow or attack
+  go on thinking while their town is asleep (`followers` in town.luau).
+- Peaceful worlds have no packs, no camps and no guards. To measure: how many are within 80 m on a walk (about 50 in deadly land, 1 before 0.42).
+
 ## The story: pages
 
 - `scripts/tales.luau` holds ten pages of an old diary; `assets/ui/pages.glass` shows them (Esc, then Pages). Each
@@ -487,6 +502,9 @@ replaced. Build nothing for a class before its design is settled.
 - What drags or pushes a foe again and again uses `combat.drag`, or `combat.sweep` before the push: else it walks on against
   it. Ask `combat.heavy(id)` first: bosses are never moved or held. In a buff, `untouched` stops all damage and `light`
   lets somebody out of breath jump as high as the buff's `lift` says.
+- Who becomes something is ONE thing: give the buff a `form`, a model drawn in place of the body and all it wears
+  (`people.form`; it needs the parts of `player`, or `pe_none` for no body, with an effect in its place). In Flare never use `figure of=flame`
+  or `of=glow` for that, nor `within=body` with big shapes: they draw one on every limb. `view` in the buff shows it to the player from outside.
 - Foes' shots: put the id in `combat.hostile`, or the totem of air can't pull it in. Foes that choose whom to hit ask
   `combat.taunted(id)` first (it returns a player's id).
 - First person with a new class's weapon is the real body (`scripts/own.luau`), shown by the engine (`body` of
@@ -531,6 +549,9 @@ replaced. Build nothing for a class before its design is settled.
 - Which land is it: `lands.of(x, z)`, one of the six, never `game.biome` (which also says woods, steppe, foothills and sea). `lands.exact` tells woods from forest.
 - The plains are two entries, "plains" and "steppe": change both alike. The first look at a far place (`lands.of`, `game.ground`) can take 1 to 20 ms: `rest()` between them.
 - Is it dry: `lands.wet(x, z, y)`, never only `y < 1`. `game.ground` is the bed, and rivers and lakes lie above the height of the sea.
+- Natural caves never open in the ground one walks on (Ricardo, 2026-12-31: people fell into holes hidden by wheat): `min_depth_m` of
+  `params.land.caves` stays 6 or more. They open only in cliffs; the ways down are the deep's own doors. Anything new that digs a hole
+  needs a rim or a landmark, and nothing growing close to it.
 - Ore depths in world.toml (`below_m`) are heights above the sea, not depths: the mountains reach 130 m.
 - Worlds begin up to 70 km out. A key for a place is `(x + 524288) * 1048576 + z + 524288`, never a smaller one.
 - Lairs and cities are kilometres apart (`SITES`); `lands.way` says where one lies, `signs.luau` tells it on the way into a land.

@@ -200,6 +200,41 @@ function W.face(w, to)
     end
 end
 
+-- Straight on, as far as the land lets one see that far: no search, which matters when many
+-- come at once (w.bee). Returns the point to walk to, or nil when something is in the way.
+local BEE = 14
+local function straight(w, from, to)
+    if new >= NEW then
+        return nil
+    end
+    local dx, dz = to.x - from.x, to.z - from.z
+    local d = math.sqrt(dx * dx + dz * dz)
+    local far = math.min(d, BEE)
+    if far < 0.1 then
+        return nil
+    end
+    dx, dz = dx / d, dz / d
+    local cx, cz, y = math.floor(from.x), math.floor(from.z), from.y
+    for s = 0.4, far + 0.4, 0.4 do
+        s = math.min(s, far)
+        local x, z = math.floor(from.x + dx * s), math.floor(from.z + dz * s)
+        if x ~= cx or z ~= cz then
+            local h = height(x, z)
+            if not h or h - y > 1.05 or y - h > 3 or (w.shun and w.shun(x, z)) then
+                return nil
+            end
+            if x ~= cx and z ~= cz then -- not across a corner
+                local a, b = height(x, cz), height(cx, z)
+                if not a or not b or a - y > 1.05 or b - y > 1.05 then
+                    return nil
+                end
+            end
+            cx, cz, y = x, z, h
+        end
+    end
+    return { from.x + dx * far, from.z + dz * far }
+end
+
 -- Walk to within `near` of a place at `speed`. "there" once there, "stuck"
 -- when there is no way (the walker is then as close as it could come).
 function W.go(w, e, pos, near, speed, most)
@@ -217,6 +252,16 @@ function W.go(w, e, pos, near, speed, most)
             return "waiting"
         elseif w.short and game.time() < w.again then
             return "stuck"
+        end
+    end
+    if w.bee and not w.asked then
+        local point = straight(w, e.pos, pos)
+        if point then
+            w.to, w.near, w.most, w.short = pos, near, most or 2200, nil
+            w.way, w.k = { point }, 1
+            w.at = { x = e.pos.x, y = e.pos.y, z = e.pos.z }
+            walking[w] = true
+            return "walking"
         end
     end
     if not w.asked then

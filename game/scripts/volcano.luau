@@ -495,6 +495,7 @@ local function build_pagoda(i, at)
     box(3, 0, -3, 4, 1, -2, "city_gold") -- where incense burns
     local chest = land.set(nil, "chest", x, y + 8, z - 2, 2)
     chest.loot = M.LOOT + i
+    places.post("Pagoda", { x = x + 0.5, y = y, z = z + 15 }, 5, "court")
     M.pagodas[i] = { pos = { x = x + 0.5, y = y, z = z + 0.5 } }
     lion(x - 1.5, y, z + 9.5, 90, "won_bull")
     lion(x + 2.5, y, z + 9.5, 90, "won_bull")

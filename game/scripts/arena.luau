@@ -18,6 +18,7 @@ local worlds = require("worlds")
 local aiming = require("aim")
 local moves = require("moves")
 local foes = require("foes")
+local danger = require("danger")
 local gear = require("gear")
 local people = require("people")
 local walk = require("walk")
@@ -219,7 +220,7 @@ local function call_enemies(p)
     local turn = game.random() * math.pi * 2
     for i, kind in GROUP do
         local pos = place(9, turn + i * 0.45)
-        local id = void.body(kind, pos, 0, { props = { raid = true, guard = true } })
+        local id = void.body(kind, pos, 0, { hp = void.KINDS[kind].hp * danger.TOUGH, props = { raid = true, guard = true } })
         if id then
             flair.effect("shadow_burst", up(pos, 0.8))
             enemies[id] = { id = id, kind = kind, how = void.KINDS[kind], next = game.time() + 1 + 0.4 * i, stay = 0 }

@@ -27,7 +27,7 @@ local spells = require("spells")
 local school = require("school")
 local suits = require("suits")
 local nodes = require("nodes")
-local wilds = { fields = require("fields"), places = require("places"), dungeon = require("dungeon"), warbands = require("warbands"), merchants = require("merchants"), boats = require("boats") } -- (one name for six: 200 is the limit)
+local wilds = { fields = require("fields"), places = require("places"), dungeon = require("dungeon"), warbands = require("warbands"), merchants = require("merchants"), boats = require("boats"), danger = require("danger") } -- (one name for seven: 200 is the limit)
 local town = require("town")
 local roads = require("roads")
 local tasks = require("tasks")
@@ -291,7 +291,7 @@ local function show_hand(p)
     -- what everyone else sees: the item in the hand, the armour worn
     local animal = false
     for _, b in combat.of(p).buffs do
-        animal = animal or (b.rig ~= nil and not people.is_person(b.rig))
+        animal = animal or b.form ~= nil or (b.rig ~= nil and not people.is_person(b.rig))
     end
     local inv = s.inv
     local function piece(i) -- a piece of armour that is set to be hidden protects all the same
@@ -2255,7 +2255,7 @@ local function enemy_props(damage, hp, extra)
 end
 
 local function spawn_foe(kind, pos, guard, tough, more)
-    tough = tough or 1
+    tough = (tough or 1) * wilds.danger.TOUGH
     require("flair").effect("poof", pos)
     if kind == "rattler" then
         local props = { attack = "none", damage = 7, range = 13, sight = 20, leash = if guard then 14 else 45,
@@ -2366,7 +2366,7 @@ local function foe_down(id, p)
     if dead then
         sound.at("zombie_die", e.pos, 0.4)
         for item, n in dead.drops do
-            local k = math.floor(n + game.random())
+            local k = math.floor(n * (if item == "gold" then 0.5 else 1) + game.random()) -- (there are many of them, and gold is rare)
             if k > 0 then
                 give(p, item, k)
             end
@@ -2771,16 +2771,19 @@ local function build_ruin(i, at)
     end
     local chest = land.set(nil, "chest", x + 4, y, z + 2, 2)
     chest.loot = i
+    if i > 1 then -- (the nearest one is kept by three skeletons only: it is everybody's first)
+        wilds.places.post("Ruin", { x = x + 5, y = y, z = z + 16 }, ({ 0, 3, 5, 7 })[i])
+    end
     table.insert(ruins, { key = "loot" .. i, pos = { x = x + 5, y = y, z = z + 5 }, chest = middle(x + 4, y, z + 2) })
 end
 
 
 game.every(3, function()
-    for _, r in ruins do
+    for _, r in if worlds.hard().calm then {} else ruins do
         local p = kit.nearest_player(r.pos, 24)
         if p and worlds.inside(p) and not r.woken and not saves.data(p, r.key) then
             r.woken = true
-            for k = -1, 1, 2 do
+            for k = -1, 1 do
                 spawn_foe("rattler", { x = r.pos.x + k * 2, y = r.pos.y + 0.1, z = r.pos.z }, true)
             end
         end
@@ -3674,6 +3677,13 @@ end
 
 -- Third person: the camera fits the body, and the block in view has its outline.
 local function behind(p, s)
+    local view
+    for _, b in combat.of(p).buffs do
+        view = view or b.view
+    end
+    if aiming.outside(p, view) then
+        title.view(p)
+    end
     -- first person with a weapon of the new classes: through the eyes of the real body
     local c, body = spells.class_of(p), game.entity(p)
     if aiming.own.set(p, c ~= nil and c.new == true and s.menu ~= "town" and aiming.eyes(p) and aiming.own.fits(body.rig)
@@ -4285,6 +4295,11 @@ kit.on("respawn", function(p)
     game.show(p)
     title.view(p)
     wake_up(p)
+    local woke = game.entity(p).pos
+    local up = combat.dug_out(woke, ground_at)
+    if up ~= woke then
+        game.move(p, up)
+    end
     -- fallen on their own doorstep: not in the arms of what got up there
     local e, other = game.entity(p), s.shade and game.entity(s.shade)
     if other and kit.dist(e.pos, other.pos) < 6 then
@@ -4657,6 +4672,14 @@ wilds.places.setup({
         t.hoard, t.holds, t.all = key, holds, all
         return t
     end,
+    cleared = function(p, by)
+        local name = p.name or p.kind.name
+        for _, q in if name then kit.players() else {} do
+            if worlds.inside(q.id) and (q.id == by or kit.dist(q.pos, p) < 45) then
+                hint(q.id, name .. ": the dead who kept it are beaten, until tomorrow.", 5)
+            end
+        end
+    end,
 })
 land.fleeting = function(x, y, z)
     return wilds.dungeon.at({ x = x, y = y, z = z }) ~= nil or wilds.places.of_doors(x, z)
@@ -4847,6 +4870,7 @@ explorer.setup({
     end,
 })
 horde.setup({
+    below = under_ground,
     day_seconds = DAY_MINUTES * 60,
     playing = function(p)
         local s = state[p]
@@ -5222,6 +5246,17 @@ function enter_world(p, hero, first)
     local function stand()
         start = worlds.current().at.start
         start = { x = start[1] + 0.5, y = (ground_at(start[1] + 0.5, start[2] + 0.5) or 20) + 0.1, z = start[2] + 0.5 }
+        -- Up to 0.41.0 caves opened under the sky. Those mouths are closed: who left the game, sleeps or
+        -- fell far down would be shut in, so all that comes up to the surface, once.
+        if not saves.data(p, "mouths") then
+            for _, key in { "at", "home", "satchel_at" } do
+                local q = vec_of(saves.data(p, key))
+                if q and under_ground(q) then
+                    saves.set_data(p, key, string.format("%.2f,%.2f,%.2f", q.x, ground_at(q.x, q.z) + 0.1, q.z))
+                end
+            end
+            saves.set_data(p, "mouths", true)
+        end
         game.set_prop(p, "checkpoint", vec_of(saves.data(p, "home")) or start)
         game.move(p, vec_of(saves.data(p, "at")) or start)
         refresh(p)
@@ -5298,7 +5333,7 @@ function enter_world(p, hero, first)
     local function company()
         local sat = vec_of(saves.data(p, "satchel_at"))
         if sat and saves.data(p, "satchel") then
-            leave_behind(p, sat, saves.data(p, "satchel"), true)
+            leave_behind(p, combat.dug_out(sat, ground_at), saves.data(p, "satchel"), true)
         end
         pets.enter(p)
     end
