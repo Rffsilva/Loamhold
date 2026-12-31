@@ -1281,7 +1281,7 @@ S[5].shadows = {
     name = "Surge of Shadows", brief = "Four of you for 8 seconds, each with every skill", act = "call", tip = "You split: for 8 seconds three shadows fight beside you, each at a foe of its own. They do whatever you do, all skills too, and do as much damage as you. Then you are one again",
     cast = function(c)
         local p = c.p
-        local g = begin(c, "shadows", {})
+        local g = begin(c, "shadows", { rig = if people.is_person(c.e.rig) then "person_dark" else nil })
         dismiss(p, "twin")
         for n = 1, 3 do
             local a = math.atan2(c.aim.z, c.aim.x) + n * math.pi / 2
@@ -1314,7 +1314,7 @@ S[5].lightning = {
     name = "Surge of Lightning", brief = "60% faster; move and cut again and again", act = "call", tip = "For 8 seconds you move 60% faster and your third skill is ready again after half a second. Whoever you pass through is cut for {18} and marked. You can still be hit",
     cast = function(c)
         local p = c.p
-        local g = begin(c, "lightning", { speed = 1.6 })
+        local g = begin(c, "lightning", { speed = 1.6, rig = if people.is_person(c.e.rig) then "person_bolt" else nil })
         host.sooner(p, 1, 3)
         local harm, next_cut, from = magic(p, 18), {}, c.pos
         C.zone({ pos = c.pos, radius = 1.6, seconds = LONG.lightning, every = 0.1, tick = function(z)

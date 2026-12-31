@@ -25850,3 +25850,393 @@ variation = 0.06
 [material.surface]
 relief = 1.0
 round = 1.0
+
+[[material]]
+id = 321
+name = "wayfarer_bolt_0"
+description = "a glowing colour of the model wayfarer_bolt"
+color = "#6f5b3f"
+roughness = 0.75
+emission = 0.8
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 322
+name = "wayfarer_bolt_1"
+description = "a glowing colour of the model wayfarer_bolt"
+color = "#5d5262"
+roughness = 0.75
+emission = 0.8
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 327
+name = "wayfarer_bolt_2"
+description = "a glowing colour of the model wayfarer_bolt"
+color = "#826d4e"
+roughness = 0.75
+emission = 0.8
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 329
+name = "wayfarer_bolt_3"
+description = "a glowing colour of the model wayfarer_bolt"
+color = "#867478"
+roughness = 0.75
+emission = 0.8
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 332
+name = "wayfarer_bolt_4"
+description = "a glowing colour of the model wayfarer_bolt"
+color = "#705a2a"
+roughness = 0.75
+emission = 0.8
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 347
+name = "wayfarer_bolt_5"
+description = "a glowing colour of the model wayfarer_bolt"
+color = "#886e32"
+roughness = 0.75
+emission = 0.8
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 349
+name = "wayfarer_bolt_6"
+description = "a glowing colour of the model wayfarer_bolt"
+color = "#918099"
+roughness = 0.75
+emission = 0.8
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 354
+name = "wayfarer_bolt_7"
+description = "a glowing colour of the model wayfarer_bolt"
+color = "#a99163"
+roughness = 0.75
+emission = 0.8
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 355
+name = "wayfarer_bolt_8"
+description = "a glowing colour of the model wayfarer_bolt"
+color = "#a19388"
+roughness = 0.75
+emission = 0.8
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 356
+name = "wayfarer_bolt_9"
+description = "a glowing colour of the model wayfarer_bolt"
+color = "#a0813b"
+roughness = 0.75
+emission = 0.8
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 361
+name = "wayfarer_bolt_10"
+description = "a glowing colour of the model wayfarer_bolt"
+color = "#ac953d"
+roughness = 0.75
+emission = 0.8
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 363
+name = "wayfarer_bolt_11"
+description = "a glowing colour of the model wayfarer_bolt"
+color = "#bbb0a3"
+roughness = 0.75
+emission = 0.8
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 364
+name = "wayfarer_bolt_12"
+description = "a glowing colour of the model wayfarer_bolt"
+color = "#b19da4"
+roughness = 0.75
+emission = 0.8
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 369
+name = "wayfarer_bolt_13"
+description = "a glowing colour of the model wayfarer_bolt"
+color = "#bba368"
+roughness = 0.75
+emission = 0.8
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 372
+name = "wayfarer_bolt_14"
+description = "a glowing colour of the model wayfarer_bolt"
+color = "#ceba72"
+roughness = 0.75
+emission = 0.8
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 374
+name = "wayfarer_bolt_15"
+description = "a glowing colour of the model wayfarer_bolt"
+color = "#cbb248"
+roughness = 0.75
+emission = 0.8
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 377
+name = "wayfarer_bolt_16"
+description = "a glowing colour of the model wayfarer_bolt"
+color = "#dbd6bb"
+roughness = 0.75
+emission = 0.8
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 380
+name = "wayfarer_bolt_17"
+description = "a glowing colour of the model wayfarer_bolt"
+color = "#dad8da"
+roughness = 0.75
+emission = 0.8
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 383
+name = "wayfarer_bolt_18"
+description = "a glowing colour of the model wayfarer_bolt"
+color = "#dec44f"
+roughness = 0.75
+emission = 0.8
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 390
+name = "wayfarer_bolt_19"
+description = "a glowing colour of the model wayfarer_bolt"
+color = "#f3e085"
+roughness = 0.75
+emission = 0.8
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 398
+name = "wayfarer_bolt_20"
+description = "a glowing colour of the model wayfarer_bolt"
+color = "#f4ecc2"
+roughness = 0.75
+emission = 0.8
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 401
+name = "wayfarer_bolt_21"
+description = "a glowing colour of the model wayfarer_bolt"
+color = "#fdfae0"
+roughness = 0.75
+emission = 0.8
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 403
+name = "wayfarer_bolt_22"
+description = "a glowing colour of the model wayfarer_bolt"
+color = "#fdf8ae"
+roughness = 0.75
+emission = 0.8
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 407
+name = "wayfarer_bolt_23"
+description = "a glowing colour of the model wayfarer_bolt"
+color = "#ffee23"
+roughness = 0.75
+emission = 0.8
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 408
+name = "wayfarer_bolt_24"
+description = "a glowing colour of the model wayfarer_bolt"
+color = "#fffb95"
+roughness = 0.75
+emission = 0.8
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 409
+name = "wayfarer_bolt_25"
+description = "a glowing colour of the model wayfarer_bolt"
+color = "#ffffa4"
+roughness = 0.75
+emission = 0.8
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 421
+name = "wayfarer_bolt_26"
+description = "a glowing colour of the model wayfarer_bolt"
+color = "#fffef8"
+roughness = 0.75
+emission = 0.8
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 425
+name = "wayfarer_bolt_27"
+description = "a glowing colour of the model wayfarer_bolt"
+color = "#fbe889"
+roughness = 0.75
+emission = 0.8
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 426
+name = "wayfarer_bolt_28"
+description = "a glowing colour of the model wayfarer_bolt"
+color = "#feea5e"
+roughness = 0.75
+emission = 0.8
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 434
+name = "wayfarer_bolt_29"
+description = "a glowing colour of the model wayfarer_bolt"
+color = "#fff965"
+roughness = 0.75
+emission = 0.8
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0

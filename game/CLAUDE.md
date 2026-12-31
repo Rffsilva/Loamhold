@@ -563,7 +563,7 @@ replaced. Build nothing for a class before its design is settled.
   never `game.data`, or worlds will share them.
 - What builds things in the land has `place` / `clear`, called by `build_world`
   and `clear_world` in `main.luau`.
-- New clips in `assets/rigs/player.toml` go in `person_dark` too.
+- New clips in `assets/rigs/player.toml` go in `person_dark` too, and in `person_bolt`, which is the same file with `wayfarer_bolt` for `wayfarer_dark`.
 - `scripts/title.luau` and `assets/ui/title*.glass`, `pause.glass`: the menus.
   `scripts/dev.luau`: the developer menu (F3).
 - A play test starts on the main menu: wait 30 ticks, each bot clicks `t_play`,
