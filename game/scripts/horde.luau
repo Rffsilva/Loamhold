@@ -1078,6 +1078,7 @@ local function think(w, now)
     if prey and not w.siege and d < w.how.sight and now > (w.told or 0) then -- it sees them itself: others hear it
         w.told = now + 12
         danger.call(e.pos, prey, w.lv.call)
+        game.track("dead_called")
     end
     if prey then
         if d < w.how.reach + 0.2 and math.abs(prey.pos.y - e.pos.y) < 1.8 then

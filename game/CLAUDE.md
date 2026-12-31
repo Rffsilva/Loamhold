@@ -434,6 +434,21 @@ creatures carry; `vein` in `scripts/nodes.luau` where it lies.
 - To try it: developer menu, World: "Lit walls round the town", "Camp of the dead" (again: it grows), "Threat of this land +20", "The dead come tonight".
 - At most 16 lights show at once: only the lamps nearest to players light the ground, after dark.
 
+## How dangerous it is: the rules
+
+`danger.luau` has all the numbers (`D.LEVELS`: calm, uneasy, dangerous, deadly); `horde.luau` sets the hooks. Ricardo: monsters guard everything that has a chest;
+at the highest level groups overlap, so pulling one brings the next, and you prepare for it or bring your town's army.
+
+- **Every place with a chest is kept**: a kind in `places.luau` with a `chest` needs a `band` (how many when calm, more by level: `guards`). What another script
+  builds gets `places.post(name, pos, n, people)`. Beaten, they are gone until the next day. Not kept: the buried chests of the explorer.
+- **Packs** (`horde.luau`: `pack_at`, `wake`, `roam`) go about in the open by day, too: one may stand in each piece of 46 m, drawn anew every day, not saved.
+- **They call each other** (`danger.call`): whoever sees somebody wakes the packs and bands within `call` metres. Never a chain without end: called ones only call once they see for themselves.
+- **A foe's health** goes through `danger.body(hp, health)` (or times `danger.TOUGH`), never the bare number. Soldiers and towers strike with `danger.smite`,
+  which makes up for it by the prop `tough`: all of it in calm land, half in deadly land. Raids and sieges on towns keep the numbers of level 1.
+- Anybody who picks prey asks `combat.taunted`, `combat.hidden` and `danger.troops()` (soldiers more than 60 m from their town). Soldiers who follow or attack
+  go on thinking while their town is asleep (`followers` in town.luau).
+- Peaceful worlds have no packs, no camps and no guards. To measure: how many are within 80 m on a walk (about 50 in deadly land, 1 before 0.42).
+
 ## The story: pages
 
 - `scripts/tales.luau` holds ten pages of an old diary; `assets/ui/pages.glass` shows them (Esc, then Pages). Each

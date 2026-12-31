@@ -469,14 +469,22 @@ local function wake(p)
     end
 end
 
--- May they come now? Somebody is near, but not so near as to see them come out of nothing.
+-- May they come now? Somebody is near, but not so near as to see them come out of nothing. Whoever is
+-- there all of a sudden (joined beside the chest, came through the air) has CLOSE seconds.
+local CLOSE = 4
 local function call_for(p, d)
     if p.band and next(p.band) == nil then
         p.band = nil
     end
-    if p.band or d >= WAKE or d <= 24 or host.calm() then
+    if p.band or d >= WAKE or host.calm() then
         return
+    elseif d <= 24 then
+        p.close = p.close or game.time() + CLOSE
+        if game.time() < p.close then
+            return
+        end
     end
+    p.close = nil
     local list = bands_of(p, if p.keep then p.keep[2] else p.kind.band[2])
     for i in list do
         if not p.down or p.down[i] ~= host.day() then

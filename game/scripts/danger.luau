@@ -4,8 +4,8 @@
 -- world: none
 --
 -- Anyone who puts a foe in the world asks here. D.body gives its health as entity props: `tough` is how many
--- times more it stands than its kind's own number says. That is meant for players, whose skills hit whole
--- crowds: soldiers and towers of a town strike with D.smite, which makes up for it.
+-- times harder soldiers and towers of a town strike it (D.smite): the extra health is meant for players, whose
+-- skills hit whole crowds. The worse the land, the less it makes up for: half of it where it is deadly.
 
 local D = {}
 
@@ -51,8 +51,8 @@ end
 
 -- The props of a foe whose kind has `hp`, `health` times as strong.
 function D.body(hp, health)
-    local k = D.TOUGH * (health or 1)
-    return { hp = math.round(hp * k), max_hp = math.round(hp * k), tough = k }
+    local k, h = D.TOUGH, health or 1
+    return { hp = math.round(hp * k * h), max_hp = math.round(hp * k * h), tough = k * math.max(0.5, 1 - (h - 1) * 0.83) }
 end
 
 -- A blow by a town's soldier or tower.

@@ -928,6 +928,7 @@ game.every(M.EVERY / 3, function()
         local prey, d, near = prey_of(band, now)
         if prey and not band.prey and not band.floor then
             danger.call(band.pos, prey, band.lv.call)
+            game.track("guards_saw")
         end
         band.prey = prey and prey.id
         if near < M.AWAY then
