@@ -29,7 +29,7 @@ function M.camera(p, third, fov, rig)
         return { view = "third", distance = fit.far, height = fit.up, side = fit.side, fov = fov, hide_within = 1.7 }
     end
     if own.on(p) then -- at the eyes, with the body drawn (scripts/own.luau)
-        return { view = "third", distance = 0, height = 0, side = 0, fov = fov, hide_within = 0 }
+        return { view = "first", fov = fov, body = own.BODY }
     end
     return { view = "first", fov = fov }
 end
