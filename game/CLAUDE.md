@@ -97,14 +97,16 @@ and runs `../tools/cubiq play .`.
 ## Movement, effects, the main display
 
 - Walking and standing come from recordings: `sources/motions/build.py` says who has which style and fits them
-  (`CUBIQ=... python3 sources/motions/build.py rig`). Never put a fitted loop in by hand: its last key lies right before its
-  first, and the body swings out in between. `python3 sources/motions/seams.py` finds such loops, `joined` in it closes them.
+  (`CUBIQ=... python3 sources/motions/build.py rig`). A loop fitted by an engine before 0.21 swings the body out between
+  its last key and its first: `python3 sources/motions/seams.py` finds such loops, `joined` in it closes them.
 - Effects go through `flair.effect`, not `game.effect`: smoke, splashes, fire and explosions are drawn lifelike (`look real`, the
   table `REAL`), spells like a drawn film. Pieces of blocks (`dust`, `debris`) stay cubes. What burns or falls for as long as it
   does (hearths, braziers, kilns, rain) is named each second to `flair.keep`, only near players.
+- What burns on a weapon goes along it with `within=blade` and `follow` (`sh_blaze`, on the part named like the held model, `gear.weapon`),
+  not on a point near the hand: that stays behind when the weapon swings.
 - The main display is `assets/ui/hud.glass`. Texts have a `max_w`, so the goal, the hints and the places on the right never
-  meet; look at it with long texts. The bag, bench, chest and kiln are still `.toml` screens: Glass can't yet draw the stack that
-  hangs on the mouse.
+  meet; look at it with long texts. In the bag, bench, chest and kiln the stack on the mouse is the
+  slot `cur` with `follow`.
 
 ## Sound and aim: two rules
 
@@ -207,8 +209,8 @@ since `stride.luau` knows nothing of it), its models `sources/lands/china.py`. A
 (`dungeon.LIFE`, filled by `volcano.luau`: the lions, the incense). Lava pools wait until `dungeon.settled`, or they would spoil the door's ground.
 `game.edits` takes 1000 boxes at most and drops the whole list beyond that.
 
-The deep is new once a week, the same for everybody: `dungeon.week()`. On the always-on server that is seven real days of it running (kept
-over restarts, key "deep"), in any other game seven days of the game, since scripts have no real clock (engine issue 275). Three minutes
+The deep is new once a week, the same for everybody: `dungeon.week()`. On the always-on server it changes every Monday at 00:00 UTC
+(`game.now`), in any other game after seven days of the game. Three minutes
 of warning, then whoever is inside dies and what they carried lies on the land above. The last chest opens once a week, for all together.
 The great door moves every second week, once nobody is near. Nothing in the deep can be built in or saved.
 
@@ -257,7 +259,7 @@ and none of them only good for one land. `scripts/utility.luau` has the slots, t
 `scripts/sandstorm.luau` the desert's storms.
 
 - **The number of slots is `utility.SLOTS`** (2, which is our choice: one picks what to bring). The bag keeps them behind the 41 other
-  places, so changing it also needs `w3`, `wk3` in `bag.toml` and `hud.glass`, a third key in `KEYS` (B is there) and `neck_3`, `belt_3` in the rigs.
+  places, so changing it also needs `w3`, `wk3` in `bag.glass` and `hud.glass`, a third key in `KEYS` (B is there) and `neck_3`, `belt_3` in the rigs.
 - X and Z are theirs. No suit, tool or skill takes them, and a worn thing never takes a key everyone has: the parachute opens on
   Space only while one falls, so a jump stays a jump. Hook and parachute rest while a suit is on: that has its own way to move.
 - Nothing worn is used up, rests longer than a minute, or makes blows stronger in general.
@@ -458,6 +460,7 @@ creatures carry; `vein` in `scripts/nodes.luau` where it lies.
 
 - `scripts/map.luau`, screen `assets/ui/map.glass`. Known land is squares of 16 m, one character each (kind of land and height,
   looked at once: `game.ground` costs about 0.2 ms), 16 x 16 in one saved text: `mp1`.. for a player, `hm<slot>_1`.. for a house map.
+  The land is painted on the canvas `land`, only the cells that changed; `glass_preview` can't show it, `play_view` with screens does.
 - A player's map is theirs alone. Only the button on a house map shares it, and nothing is copied back to anyone's own map.
 - What stands in the world shows only on squares that are known (`places` in main.luau's `map.setup`): add new kinds of places there.
   The after-image always shows.
@@ -486,8 +489,8 @@ replaced. Build nothing for a class before its design is settled.
   lets somebody out of breath jump as high as the buff's `lift` says.
 - Foes' shots: put the id in `combat.hostile`, or the totem of air can't pull it in. Foes that choose whom to hit ask
   `combat.taunted(id)` first (it returns a player's id).
-- First person with a new class's weapon is the real body (`scripts/own.luau`): the camera at the eyes, the figure drawn a
-  step back so that the head stays behind it. Effects hang on `hand_r` as in third person. Its upper body plays the clips
+- First person with a new class's weapon is the real body (`scripts/own.luau`), shown by the engine (`body` of
+  `game.set_camera`; `own.BODY` says where it stands to the camera). Effects hang on `hand_r` as in third person. Its upper body plays the clips
   `own_*` (`assets/motions/player`), and others see those too; a new body clip needs one in `own.CLIPS`. They start with
   `fade = 0`: a fade lets the leaning walk below show through, and the head or mace fills the view for a frame. No clip may lean
   the back forward, or the head comes into view. After a change: `motion_write` on `player`, `suit_cinderwing` and

@@ -1,0 +1,8 @@
+flare sh_blaze "the head of the mace burns, and the flames drag behind when it swings"
+loop 0.8
+color main #ff7a1e
+color core #ffe27a
+color edge #c02a08
+at 0-0.8 flame rate=26 within=blade from=0.62 reach=1 area=0.1 follow=0.93 dir=up speed=0.2 size=0.12..0.19>0.05 stretch=1.4>2 rough=0.7 life=0.22..0.36 eaten=0>0.1>1 flow=2
+at 0-0.8 flame rate=12 within=blade from=0.62 reach=1 area=0.12 follow=0.86 dir=up speed=0.35 size=0.09..0.14>0.04 stretch=1.5>2.2 rough=0.8 life=0.25..0.4 eaten=0>0.1>1 flow=2
+at 0-0.8 spark rate=8 within=blade from=0.62 reach=1 area=0.1 follow=0.7 dir=up speed=0.4..1 size=0.04>0.015 life=0.3..0.5 color=core>main

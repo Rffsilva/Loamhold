@@ -336,7 +336,6 @@ end
 
 local WIDE, TALL = 1008, 720 -- of the map on the screen
 local ZOOMS = { { 16, 1 }, { 8, 1 }, { 8, 2 }, { 8, 4 }, { 8, 8 }, { 8, 16 } } -- units a square is wide, squares in one
-local LISTS, EACH = 8, 200 -- the screen shows at most 200 things of a list
 local view = {} -- player -> { x, z, zoom, h (a house map), name (typed) }
 
 local function shown_sheet(p)
@@ -372,81 +371,45 @@ local function small(t, by)
     return out
 end
 
--- The squares in view as few boxes of one colour, with five heights, two or none (`rough` 1 to 3).
-local ROUGH = { { 1, 2, 3, 4, 5 }, { 2, 2, 2, 4, 4 }, { 3, 3, 3, 3, 3 } }
-local function boxes(s, v, rough)
+-- The land in view goes on the canvas "land" of map.glass, 8 units a cell. Only cells that changed since the
+-- last time are painted, so a map one looks at while walking costs next to nothing.
+local DOT = 8
+local ACROSS, DOWN = WIDE // DOT, TALL // DOT
+local PAPER = "#2B2019"
+
+local function draw_land(p)
+    local v, s = view[p], shown_sheet(p)
     local px, by = ZOOMS[v.zoom][1], ZOOMS[v.zoom][2]
-    local nx, nz = WIDE // px, TALL // px
+    local nx, nz, wide = WIDE // px, TALL // px, px // DOT
     local x0 = math.floor(v.x / CELL / by) - nx // 2
     local z0 = math.floor(v.z / CELL / by) - nz // 2
-    local grid, n = {}, SIDE // by
+    if not v.drawn then
+        game.canvas(p, "land", { w = ACROSS, h = DOWN, fill = PAPER })
+        v.drawn = {}
+    end
+    local drawn, dots, n = v.drawn, {}, SIDE // by
     for k = 0, nz - 1 do
         for i = 0, nx - 1 do
             local x, z = x0 + i, z0 + k
             local t = s.by[(x // n) .. "," .. (z // n)]
-            local code = t and small(t, by)[(z % n) * n + x % n + 1]
-            if code and rough > 1 then
-                if code == 26 or code == 27 then
-                    code = 26
-                else
-                    local over = if code > 27 then 27 else 0
-                    code = over + (code - over - 1) // 5 * 5 + ROUGH[rough][(code - over - 1) % 5 + 1]
-                end
-            end
-            grid[k * nx + i + 1] = code or 0
-        end
-    end
-    local out = {}
-    for k = 0, nz - 1 do
-        for i = 0, nx - 1 do
-            local c = grid[k * nx + i + 1]
-            if c > 0 then
-                local w = 1
-                while i + w < nx and grid[k * nx + i + w + 1] == c do
-                    w += 1
-                end
-                local h = 1
-                while k + h < nz do
-                    local same = true
-                    for j = i, i + w - 1 do
-                        if grid[(k + h) * nx + j + 1] ~= c then
-                            same = false
-                            break
-                        end
-                    end
-                    if not same then
-                        break
-                    end
-                    h += 1
-                end
-                for m = k, k + h - 1 do
-                    for j = i, i + w - 1 do
-                        grid[m * nx + j + 1] = 0
+            local c = t and COLOR[small(t, by)[(z % n) * n + x % n + 1]] or PAPER
+            for dz = 0, wide - 1 do
+                for dx = 0, wide - 1 do
+                    local cx, cz = i * wide + dx, k * wide + dz
+                    local cell = cz * ACROSS + cx
+                    if (drawn[cell] or PAPER) ~= c then
+                        drawn[cell] = c
+                        local m = #dots
+                        dots[m + 1], dots[m + 2], dots[m + 3] = cx, cz, c
                     end
                 end
-                -- (a little too large: the next ones lie over it, and no seams show)
-                table.insert(out, { x = (i + w / 2) * px - WIDE / 2 + 0.5, y = (k + h / 2) * px - TALL / 2 + 0.5, w = w * px + 1, h = h * px + 1, c = COLOR[c] })
             end
         end
     end
-    return out, x0 * by * CELL, z0 * by * CELL, px / (by * CELL)
-end
-
-local function draw_land(p)
-    local v, s = view[p], shown_sheet(p)
-    local list, x, z, scale
-    for rough = 1, #ROUGH do
-        list, x, z, scale = boxes(s, v, rough)
-        if #list <= LISTS * EACH then
-            break
-        end
+    if #dots > 0 then
+        game.paint(p, "land", dots)
     end
-    v.left, v.top, v.scale, v.cells = x, z, scale, s.cells
-    for i = 1, LISTS do
-        local part = {}
-        table.move(list, (i - 1) * EACH + 1, i * EACH, 1, part)
-        game.ui_set(p, "mp_land" .. i, if #part > 0 then part else nil)
-    end
+    v.left, v.top, v.scale, v.cells = x0 * by * CELL, z0 * by * CELL, px / (by * CELL), s.cells
 end
 
 local ARROWS = { [0] = "arrow-right", "arrow-down-right", "arrow-down", "arrow-down-left", "arrow-left", "arrow-up-left", "arrow-up", "arrow-up-right" }
@@ -562,9 +525,7 @@ function M.close(p)
     local v = view[p]
     if v then
         view[p] = { zoom = v.zoom }
-        for i = 1, LISTS do
-            game.ui_set(p, "mp_land" .. i, nil)
-        end
+        game.canvas(p, "land", nil)
         game.ui_set(p, "mp_marks", nil)
     end
 end

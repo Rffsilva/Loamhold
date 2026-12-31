@@ -1,0 +1,207 @@
+glass bag "What a player carries and wears, small crafting, the recipes, suits, and the skills to read."
+look loam
+menu
+style slot fill=#574231 corner=round,8 line=2,#6B4C33
+style slot:focus fill=#6B5238 line=3,accent
+style slot:on fill=#6B4C2A line=3,accent glow=10,accent/45
+style small size=20 color=ink
+style label size=21 color=accent
+preview cls="Mage" guard="Armour turns away 45%" note="Made 4 planks" pow_c="#3D7DF0" a1={"icon":"i_iron_helmet"} a2={"icon":"i_iron_plate","left":0.5} a3={"icon":"i_ui_legs"} a4={"icon":"i_ui_boots"} b1={"icon":"i_planks","count":4,"dim":true} b10={"icon":"i_wood_sword","count":1,"dim":true} b11={"icon":"i_stone_pick","count":1,"dim":false} b12={"icon":"i_stone_axe","count":1,"dim":false}
+preview b13={"icon":"i_stone_shovel","count":1,"dim":true} b14={"icon":"i_stone_sword","count":1,"dim":false} b15={"icon":"i_iron_pick","count":1,"dim":false} b16={"icon":"i_iron_axe","count":1,"dim":true} b17={"icon":"i_iron_shovel","count":1,"dim":false} b18={"icon":"i_iron_sword","count":1,"dim":false} b19={"icon":"i_star_pick","count":1,"dim":true} b2={"icon":"i_stick","count":4,"dim":false}
+preview b20={"icon":"i_star_axe","count":1,"dim":false} b21={"icon":"i_star_shovel","count":1,"dim":false} b22={"icon":"i_star_sword","count":1,"dim":true} b23={"icon":"i_hide_helmet","count":1,"dim":false} b24={"icon":"i_hide_plate","count":1,"dim":false} b25={"icon":"i_hide_legs","count":1,"dim":true} b26={"icon":"i_hide_boots","count":1,"dim":false}
+preview b27={"icon":"i_iron_helmet","count":1,"dim":false} b28={"icon":"i_iron_plate","count":1,"dim":true} b29={"icon":"i_iron_legs","count":1,"dim":false} b3={"icon":"i_workbench","count":1,"dim":false} b30={"icon":"i_iron_boots","count":1,"dim":false} b31={"icon":"i_star_helmet","count":1,"dim":true} b32={"icon":"i_star_plate","count":1,"dim":false}
+preview b33={"icon":"i_star_legs","count":1,"dim":false} b34={"icon":"i_star_boots","count":1,"dim":true} b35={"icon":"i_kiln","count":1,"dim":false} b36={"icon":"i_chest","count":1,"dim":false} b37={"icon":"i_door","count":3,"dim":true} b38={"icon":"i_bed","count":1,"dim":false} b39={"icon":"i_slab","count":6,"dim":false} b4={"icon":"i_lantern","count":4,"dim":true}
+preview b40={"icon":"i_stairs","count":4,"dim":true} b41={"icon":"i_bread","count":1,"dim":false} b42={"icon":"i_hoe","count":1,"dim":false} b43={"icon":"i_bow","count":1,"dim":true} b44={"icon":"i_arrow","count":4,"dim":false} b45={"icon":"i_keg","count":1,"dim":false} b46={"icon":"i_heartstone","count":1,"dim":true} b47={"icon":"i_town_center","count":1,"dim":false}
+preview b5={"icon":"i_stone_brick","count":4,"dim":false} b6={"icon":"i_tonic","count":1,"dim":false} b7={"icon":"i_wood_pick","count":1,"dim":true} b8={"icon":"i_wood_axe","count":1,"dim":false} b9={"icon":"i_wood_shovel","count":1,"dim":false} g1={"icon":"i_planks","count":2} g2={"icon":"i_planks","count":2} k1={"icon":"i_wz_1_gravity","tip":"Fireball"}
+preview k2={"icon":"i_wz_2_gravity","tip":"Fireball"} k3={"icon":"i_wz_3_space","count":9,"left":0.4,"dim":true,"tip":"Fireball"} k4={"icon":"i_wz_4_matter","tip":"Fireball"} k5={"icon":"i_wz_5_gravity","tip":"Fireball"} res={"icon":"i_iron_pick"} s1={"icon":"i_iron_pick","left":0.6,"on":true} s10={"icon":"i_log","count":12} s11={"icon":"i_coal","count":30} s12={"icon":"i_raw_iron","count":7}
+preview s13={"icon":"i_glass","count":20} s14={"icon":"i_wool","count":4} s15={"icon":"i_stairs","count":16} s16={"icon":"i_chest","count":1} s2={"icon":"i_stone_axe","left":0.3} s3={"icon":"i_iron_sword"} s4={"icon":"i_dirt","count":64} s5={"icon":"i_stone","count":42} s6={"icon":"i_planks","count":17} s7={"icon":"i_lantern","count":9} s8={"icon":"i_bread","count":5} s9={"icon":"i_bow"}
+preview u1={"icon":"i_su_cinderwing","on":false} u10={"icon":"i_su_kitewright","on":false} u11={"icon":"i_su_jackspring","on":false} u12={"icon":"i_su_linesman","on":false} u13={"icon":"i_su_cloudstride","on":false} u14={"icon":"i_su_emberpaw","on":false} u2={"icon":"i_su_threadneedle","on":false} u3={"icon":"i_su_morel","on":false} u4={"icon":"i_su_anvilgale","on":true}
+preview u5={"icon":"i_su_marshleap","on":false} u6={"icon":"i_su_harebell","on":false} u7={"icon":"i_su_lamplighter","on":false} u8={"icon":"i_su_rimewalker","on":false} u9={"icon":"i_su_moldwarp","on":false} cur={"icon":"i_log","count":12}
+
+veil fill=deep/55
+panel at=center w=1152 pad=24
+  col gap=14 across=fill
+    row along=apart w=full across=middle
+      heading "Your things" size=38
+      row gap=10
+        button to_trees "Trees" icon=tree .primary h=54 pad=16,8
+        button close "Close" icon=x .quiet key="Esc" h=54 pad=16,8
+    card pad=14,10
+      row gap=8 across=middle
+        label "Suits" w=92
+        slot u1 value=u1 w=60 h=60 click
+        slot u2 value=u2 w=60 h=60 click
+        slot u3 value=u3 w=60 h=60 click
+        slot u4 value=u4 w=60 h=60 click
+        slot u5 value=u5 w=60 h=60 click
+        slot u6 value=u6 w=60 h=60 click
+        slot u7 value=u7 w=60 h=60 click
+        slot u8 value=u8 w=60 h=60 click
+        slot u9 value=u9 w=60 h=60 click
+        slot u10 value=u10 w=60 h=60 click
+        slot u11 value=u11 w=60 h=60 click
+        slot u12 value=u12 w=60 h=60 click
+        slot u13 value=u13 w=60 h=60 click
+        slot u14 value=u14 w=60 h=60 click
+    row gap=16 across=fill
+      card pad=14
+        col gap=10 w=378
+          label "Recipes: click to make"
+          grid cols=6 gap=6
+            slot b1 value=b1 w=58 h=58 click if=b1 fill=#463426
+            slot b2 value=b2 w=58 h=58 click if=b2 fill=#463426
+            slot b3 value=b3 w=58 h=58 click if=b3 fill=#463426
+            slot b4 value=b4 w=58 h=58 click if=b4 fill=#463426
+            slot b5 value=b5 w=58 h=58 click if=b5 fill=#463426
+            slot b6 value=b6 w=58 h=58 click if=b6 fill=#463426
+            slot b7 value=b7 w=58 h=58 click if=b7 fill=#463426
+            slot b8 value=b8 w=58 h=58 click if=b8 fill=#463426
+            slot b9 value=b9 w=58 h=58 click if=b9 fill=#463426
+            slot b10 value=b10 w=58 h=58 click if=b10 fill=#463426
+            slot b11 value=b11 w=58 h=58 click if=b11 fill=#463426
+            slot b12 value=b12 w=58 h=58 click if=b12 fill=#463426
+            slot b13 value=b13 w=58 h=58 click if=b13 fill=#463426
+            slot b14 value=b14 w=58 h=58 click if=b14 fill=#463426
+            slot b15 value=b15 w=58 h=58 click if=b15 fill=#463426
+            slot b16 value=b16 w=58 h=58 click if=b16 fill=#463426
+            slot b17 value=b17 w=58 h=58 click if=b17 fill=#463426
+            slot b18 value=b18 w=58 h=58 click if=b18 fill=#463426
+            slot b19 value=b19 w=58 h=58 click if=b19 fill=#463426
+            slot b20 value=b20 w=58 h=58 click if=b20 fill=#463426
+            slot b21 value=b21 w=58 h=58 click if=b21 fill=#463426
+            slot b22 value=b22 w=58 h=58 click if=b22 fill=#463426
+            slot b23 value=b23 w=58 h=58 click if=b23 fill=#463426
+            slot b24 value=b24 w=58 h=58 click if=b24 fill=#463426
+            slot b25 value=b25 w=58 h=58 click if=b25 fill=#463426
+            slot b26 value=b26 w=58 h=58 click if=b26 fill=#463426
+            slot b27 value=b27 w=58 h=58 click if=b27 fill=#463426
+            slot b28 value=b28 w=58 h=58 click if=b28 fill=#463426
+            slot b29 value=b29 w=58 h=58 click if=b29 fill=#463426
+            slot b30 value=b30 w=58 h=58 click if=b30 fill=#463426
+            slot b31 value=b31 w=58 h=58 click if=b31 fill=#463426
+            slot b32 value=b32 w=58 h=58 click if=b32 fill=#463426
+            slot b33 value=b33 w=58 h=58 click if=b33 fill=#463426
+            slot b34 value=b34 w=58 h=58 click if=b34 fill=#463426
+            slot b35 value=b35 w=58 h=58 click if=b35 fill=#463426
+            slot b36 value=b36 w=58 h=58 click if=b36 fill=#463426
+            slot b37 value=b37 w=58 h=58 click if=b37 fill=#463426
+            slot b38 value=b38 w=58 h=58 click if=b38 fill=#463426
+            slot b39 value=b39 w=58 h=58 click if=b39 fill=#463426
+            slot b40 value=b40 w=58 h=58 click if=b40 fill=#463426
+            slot b41 value=b41 w=58 h=58 click if=b41 fill=#463426
+            slot b42 value=b42 w=58 h=58 click if=b42 fill=#463426
+            slot b43 value=b43 w=58 h=58 click if=b43 fill=#463426
+            slot b44 value=b44 w=58 h=58 click if=b44 fill=#463426
+            slot b45 value=b45 w=58 h=58 click if=b45 fill=#463426
+            slot b46 value=b46 w=58 h=58 click if=b46 fill=#463426
+            slot b47 value=b47 w=58 h=58 click if=b47 fill=#463426
+            slot b48 value=b48 w=58 h=58 click if=b48 fill=#463426
+            slot b49 value=b49 w=58 h=58 click if=b49 fill=#463426
+            slot b50 value=b50 w=58 h=58 click if=b50 fill=#463426
+            slot b51 value=b51 w=58 h=58 click if=b51 fill=#463426
+            slot b52 value=b52 w=58 h=58 click if=b52 fill=#463426
+            slot b53 value=b53 w=58 h=58 click if=b53 fill=#463426
+            slot b54 value=b54 w=58 h=58 click if=b54 fill=#463426
+            slot b55 value=b55 w=58 h=58 click if=b55 fill=#463426
+            slot b56 value=b56 w=58 h=58 click if=b56 fill=#463426
+            slot b57 value=b57 w=58 h=58 click if=b57 fill=#463426
+            slot b58 value=b58 w=58 h=58 click if=b58 fill=#463426
+            slot b59 value=b59 w=58 h=58 click if=b59 fill=#463426
+            slot b60 value=b60 w=58 h=58 click if=b60 fill=#463426
+      col gap=12
+        card pad=14 w=full
+          row gap=22 across=end along=apart w=full
+            col gap=8
+              label "Armour"
+              grid cols=2 gap=6
+                stack w=70 h=70
+                  slot a1 value=a1 w=70 h=70 click
+                  plate at=bottom y=-2 pad=6,1 fill=deep/85 if=ah1
+                    text "{ah1}" size=16 color=ink
+                stack w=70 h=70
+                  slot a2 value=a2 w=70 h=70 click
+                  plate at=bottom y=-2 pad=6,1 fill=deep/85 if=ah2
+                    text "{ah2}" size=16 color=ink
+                stack w=70 h=70
+                  slot a3 value=a3 w=70 h=70 click
+                  plate at=bottom y=-2 pad=6,1 fill=deep/85 if=ah3
+                    text "{ah3}" size=16 color=ink
+                stack w=70 h=70
+                  slot a4 value=a4 w=70 h=70 click
+                  plate at=bottom y=-2 pad=6,1 fill=deep/85 if=ah4
+                    text "{ah4}" size=16 color=ink
+            col gap=8
+              label "Tool, clothes"
+              row gap=6
+                slot t1 value=t1 w=70 h=70 click
+                slot o1 value=o1 w=70 h=70 click
+              row gap=6
+                slot w1 value=w1 w=70 h=70 click key="X"
+                slot w2 value=w2 w=70 h=70 click key="Z"
+            col gap=8
+              label "Crafting"
+              row gap=14 across=middle
+                grid cols=2 gap=6
+                  slot g1 value=g1 w=70 h=70 click
+                  slot g2 value=g2 w=70 h=70 click
+                  slot g4 value=g4 w=70 h=70 click
+                  slot g5 value=g5 w=70 h=70 click
+                icon arrow-right icon_size=34 .accent
+                slot res value=res w=88 h=88 click
+        row w=full along=apart
+          small "{guard}" color=accent
+          small "Right click armour to hide it" color=faint
+        grid cols=9 gap=6
+          slot s10 value=s10 w=70 h=70 click
+          slot s11 value=s11 w=70 h=70 click
+          slot s12 value=s12 w=70 h=70 click
+          slot s13 value=s13 w=70 h=70 click
+          slot s14 value=s14 w=70 h=70 click
+          slot s15 value=s15 w=70 h=70 click
+          slot s16 value=s16 w=70 h=70 click
+          slot s17 value=s17 w=70 h=70 click
+          slot s18 value=s18 w=70 h=70 click
+          slot s19 value=s19 w=70 h=70 click
+          slot s20 value=s20 w=70 h=70 click
+          slot s21 value=s21 w=70 h=70 click
+          slot s22 value=s22 w=70 h=70 click
+          slot s23 value=s23 w=70 h=70 click
+          slot s24 value=s24 w=70 h=70 click
+          slot s25 value=s25 w=70 h=70 click
+          slot s26 value=s26 w=70 h=70 click
+          slot s27 value=s27 w=70 h=70 click
+          slot s28 value=s28 w=70 h=70 click
+          slot s29 value=s29 w=70 h=70 click
+          slot s30 value=s30 w=70 h=70 click
+          slot s31 value=s31 w=70 h=70 click
+          slot s32 value=s32 w=70 h=70 click
+          slot s33 value=s33 w=70 h=70 click
+          slot s34 value=s34 w=70 h=70 click
+          slot s35 value=s35 w=70 h=70 click
+          slot s36 value=s36 w=70 h=70 click
+        space h=6
+        grid cols=9 gap=6
+          slot s1 value=s1 w=70 h=70 click
+          slot s2 value=s2 w=70 h=70 click
+          slot s3 value=s3 w=70 h=70 click
+          slot s4 value=s4 w=70 h=70 click
+          slot s5 value=s5 w=70 h=70 click
+          slot s6 value=s6 w=70 h=70 click
+          slot s7 value=s7 w=70 h=70 click
+          slot s8 value=s8 w=70 h=70 click
+          slot s9 value=s9 w=70 h=70 click
+        small "{note}" h=26 color=good if=note
+        space h=26 if=!note
+    card pad=14,10 if=cls
+      row gap=10 across=middle
+        text "{cls}" size=26 font=lilita color=accent
+        small "Point at a skill to read it" color=faint
+        space w=20
+        slot k1 value=k1 w=66 h=66 click fill={k1_c}
+        slot k2 value=k2 w=66 h=66 click fill={k2_c}
+        slot k3 value=k3 w=66 h=66 click fill={k3_c}
+        slot k4 value=k4 w=66 h=66 click fill={k4_c}
+        slot k5 value=k5 w=66 h=66 click fill={k5_c}
+
+// What is carried on the mouse.
+slot cur value=cur w=70 h=70 follow

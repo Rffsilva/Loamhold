@@ -13,6 +13,7 @@ local saves = require("saves")
 local classes = require("classes")
 local C = require("combat")
 local aim = require("aim")
+local gear = require("gear")
 
 local M = {}
 
@@ -240,7 +241,7 @@ function M.glow(p, how)
     local step = if not how or not game.entity(p) then 0 else 1 + math.min(3, math.floor(dull * 4.2))
     local el = how and how.el
     local own = not aim.third(p) and not aim.own.on(p) -- (an animal shape or a suit: only the weapon is seen)
-    local look = if step == 0 then "" else how.class .. step .. (el or "") .. (if own then "o" else "")
+    local look = if step == 0 then "" else how.class .. step .. (el or "") .. (if own then "o" else gear.weapon(p) or "")
     if m.look == look then
         return
     end
@@ -276,7 +277,8 @@ function M.glow(p, how)
         local eyes = own and q.id == p
         local on = if eyes then { player = p, scale = 1.15 } else { part = "hand_r", offset = how.head, player = q.id }
         for _, name in { if step > 1 then "sh_glow_" .. step else "", if el then "sh_imbue_" .. el else "" } do
-            local id = name ~= "" and game.flare(name, if eyes then m.spot else p, on)
+            local held = not eyes and name == "sh_imbue_fire" and gear.weapon(p) -- (it lies along the weapon: `within=blade`)
+            local id = name ~= "" and game.flare(if held then "sh_blaze" else name, if eyes then m.spot else p, if held then { part = held, player = q.id } else on)
             if id then
                 table.insert(m.loops, id)
             end
