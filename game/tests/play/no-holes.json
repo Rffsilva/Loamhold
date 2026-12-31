@@ -1,0 +1,21 @@
+{
+  "description": "Caves do not open under the sky: over what was a hole 14 m deep one walks on grass",
+  "world": "main",
+  "bots": [
+    "ana"
+  ],
+  "steps": [
+    { "ticks": 30 },
+    { "ticks": 4, "inputs": [{ "bot": "ana", "click": "t_play" }] },
+    { "ticks": 60 },
+    { "ticks": 4, "inputs": [{ "bot": "ana", "cheat": { "teleport": [106.5, 12.2, -75.5] } }] },
+    { "ticks": 120 },
+    { "ticks": 40, "inputs": [{ "bot": "ana", "move": [1.0, 0.0], "yaw": 0.0 }] },
+    { "ticks": 30 }
+  ],
+  "expect": [
+    { "expect": "no_errors" },
+    { "expect": "far", "bot": "ana", "at": [106.5, 12.0, -75.5], "beyond": 3 },
+    { "expect": "above", "bot": "ana", "y": 11.5 }
+  ]
+}

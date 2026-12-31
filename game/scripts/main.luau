@@ -4285,6 +4285,11 @@ kit.on("respawn", function(p)
     game.show(p)
     title.view(p)
     wake_up(p)
+    local woke = game.entity(p).pos
+    local up = combat.dug_out(woke, ground_at)
+    if up ~= woke then
+        game.move(p, up)
+    end
     -- fallen on their own doorstep: not in the arms of what got up there
     local e, other = game.entity(p), s.shade and game.entity(s.shade)
     if other and kit.dist(e.pos, other.pos) < 6 then
@@ -5222,6 +5227,17 @@ function enter_world(p, hero, first)
     local function stand()
         start = worlds.current().at.start
         start = { x = start[1] + 0.5, y = (ground_at(start[1] + 0.5, start[2] + 0.5) or 20) + 0.1, z = start[2] + 0.5 }
+        -- Up to 0.41.0 caves opened under the sky. Those mouths are closed: who left the game, sleeps or
+        -- fell far down would be shut in, so all that comes up to the surface, once.
+        if not saves.data(p, "mouths") then
+            for _, key in { "at", "home", "satchel_at" } do
+                local q = vec_of(saves.data(p, key))
+                if q and under_ground(q) then
+                    saves.set_data(p, key, string.format("%.2f,%.2f,%.2f", q.x, ground_at(q.x, q.z) + 0.1, q.z))
+                end
+            end
+            saves.set_data(p, "mouths", true)
+        end
         game.set_prop(p, "checkpoint", vec_of(saves.data(p, "home")) or start)
         game.move(p, vec_of(saves.data(p, "at")) or start)
         refresh(p)
@@ -5298,7 +5314,7 @@ function enter_world(p, hero, first)
     local function company()
         local sat = vec_of(saves.data(p, "satchel_at"))
         if sat and saves.data(p, "satchel") then
-            leave_behind(p, sat, saves.data(p, "satchel"), true)
+            leave_behind(p, combat.dug_out(sat, ground_at), saves.data(p, "satchel"), true)
         end
         pets.enter(p)
     end

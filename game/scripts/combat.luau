@@ -1094,6 +1094,15 @@ function C.room(pos)
     return true
 end
 
+-- This place, or the surface above it where it is solid now: up to 0.41.0 caves opened under
+-- the sky, and somebody may have a bed, or have fallen, in a mouth that is closed since.
+function C.dug_out(at, ground)
+    if C.room(at) then
+        return at
+    end
+    return { x = at.x, y = (ground(at.x, at.z) or at.y) + 0.1, z = at.z }
+end
+
 -- This place, or the nearest one beside it when another player stands on it:
 -- two in one spot see only the inside of each other. here(q): is q in the world, not at a menu?
 function C.beside(p, at, ground, here)
