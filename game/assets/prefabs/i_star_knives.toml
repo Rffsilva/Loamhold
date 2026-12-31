@@ -1,0 +1,33 @@
+format = 1
+model = "31eeadf028b0cb7578d9aefabd5b5d5e"
+size = [
+    16,
+    16,
+    1,
+]
+solid = 106
+description = ""
+source = "imported from i_star_knives.vox"
+created = "2026-12-31T14:14:19Z"
+materials = [
+    [
+    3892,
+    56,
+],
+    [
+    3905,
+    20,
+],
+    [
+    430,
+    13,
+],
+    [
+    3909,
+    13,
+],
+    [
+    447,
+    4,
+],
+]

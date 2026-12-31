@@ -1,0 +1,25 @@
+format = 1
+model = "0c86b7e3946df7fb2a216a04693ebf97"
+size = [
+    16,
+    16,
+    1,
+]
+solid = 115
+description = ""
+source = "imported from i_as_2_nightfall.vox"
+created = "2026-12-31T14:14:20Z"
+materials = [
+    [
+    923,
+    58,
+],
+    [
+    3892,
+    52,
+],
+    [
+    447,
+    5,
+],
+]

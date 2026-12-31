@@ -1,11 +1,11 @@
 -- What the new classes share: how strong a click and a skill are, the version of each skill
 -- a player chose and the page for it, throwing things, and the weapon that glows. Each class has
--- a script of its own (shaman.luau, wizard.luau) that puts itself in M.CLASS.
+-- a script of its own (shaman.luau, wizard.luau, assassin.luau) that puts itself in M.CLASS.
 -- world: none
 --
--- A class's script has: KINDS, NAME, COLOUR, SKILLS[skill][kind], picks (M.picks), ICON, TITLE,
+-- A class's script has: KINDS (four, or a list of four for each skill), NAME, COLOUR, SKILLS[skill][kind], picks (M.picks), ICON, TITLE,
 -- magic(p, n), element(p, k), strike(p, id, damage), second(c), view(p, k), glow(p) and, if it
--- keeps anything of its own, reset(p).
+-- keeps anything of its own, reset(p). With swing(c, strike) the left click is all its own, also when it hits nothing.
 
 local sound = require("sound")
 local kit = require("kit/core")
@@ -158,6 +158,11 @@ function M.seconds(cl, k, el, usual)
     return cl.SKILLS[k][el].cd or usual
 end
 
+-- The four versions of a skill.
+local function kinds(cl, k)
+    return if type(cl.KINDS[1]) == "table" then cl.KINDS[k] else cl.KINDS
+end
+
 -- The class whose weapon a player has out, or nil.
 local function class_of(p)
     local c = classes.BY_WEAPON[C.of(p).weapon or ""]
@@ -174,7 +179,7 @@ function M.draw(p)
     local rows, pick = {}, cl.picks.of(p)
     for k, s in c.skills do
         local cells, least, most = {}, math.huge, 0
-        for i, el in cl.KINDS do
+        for i, el in kinds(cl, k) do
             local v = cl.SKILLS[k][el]
             local cd = math.max(1, math.round(M.cooldown(p, M.seconds(cl, k, el, s.cd))))
             least, most = math.min(least, cd), math.max(most, cd)
@@ -194,7 +199,7 @@ function M.click(p, id)
     local c = class_of(p)
     if col and c then
         local cl = M.CLASS[c.id]
-        cl.picks.set(p, tonumber(k), cl.KINDS[string.byte(col) - 96])
+        cl.picks.set(p, tonumber(k), kinds(cl, tonumber(k))[string.byte(col) - 96])
     end
 end
 

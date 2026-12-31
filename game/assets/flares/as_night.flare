@@ -1,0 +1,9 @@
+flare as_night "night falls on a round of ground, 7 m out, for 7 seconds"
+color main #6a78ff
+color core #c8d0ff
+at 0 ring size=1>14:out life=0.5 width=0.9>0.1 face=ground pos=0,0.1,0 color=#1c2048 core=main edge=#10122c
+at 0-7 disc size=0>14@0.05>14@0.95>0 face=ground pos=0,0.07,0 color=#0c0e24 core=#0a0c1e edge=#1c2250 fade=0.78 rough=0.35
+at 0-7 ring size=0>14@0.05>14@0.95>0 face=ground pos=0,0.12,0 width=0.14 rough=0.8 fade=0.9
+at 0.2-6.4 smoke rate=11 pos=0,0.35,0 area=6.8 within=rim dir=in spread=50 speed=0.2..0.7 rise=0.12 size=0.7>1.5:out life=1.2..1.8 rough=0.8 color=#232850 core=#38407a edge=#10122c fade=0>0.75@0.25>0
+at 0.2-6.6 gleam rate=9 pos=0,1.6,0 area=6 size=0.05..0.13 life=0.5..0.9 color=core
+at 0-7 light size=9 amount=0.35 pos=0,2,0

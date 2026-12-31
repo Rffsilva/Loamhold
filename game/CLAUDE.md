@@ -265,7 +265,7 @@ and none of them only good for one land. `scripts/utility.luau` has the slots, t
 - Nothing worn is used up, rests longer than a minute, or makes blows stronger in general.
 - A new one: `utility = true, max = 1` in `items.luau`, a line in its recipe list (it appears by itself once all it is made from exists),
   its work in `utility.luau`, where it hangs in `HANGS` (gear.luau), a model in `sources/utility/build.py`, the kit in dev.luau.
-- **Whoever picks somebody to chase asks `combat.hidden(p)`** (smoke, a rogue unseen); `combat.lose(p)` makes all foes forget someone.
+- **Whoever picks somebody to chase asks `combat.hidden(p)`** (smoke, an assassin unseen or in the dark); `combat.lose(p)` makes all foes forget someone.
 - Heat: `volcano.setup` gets `heat(p)`, the share of the harm that is left (0 for Emberpaw and the fan, a third with the scarf).
 - Sandstorms: only in the desert, about every six minutes. `utility.storm.blowing(pos)` and `.blind(p)` are there for foes that use them.
 - `main.luau` is at the limit of 200 names of its own: put new functions into a module's table (`utility.worn`), not into a new `local`.
@@ -470,7 +470,7 @@ creatures carry; `vein` in `scripts/nodes.luau` where it lies.
 - How far a player draws is `sight` (the field map and the talent Far sight); a survey draws a strip (`M.survey`), some squares a tick.
 - "Map table" is the table in a town center; this one is always called "house map".
 
-## The new classes (shaman, wizard)
+## The new classes (shaman, wizard, assassin)
 
 The owner designs them one at a time and the old class weapons stay until their class is
 replaced. Build nothing for a class before its design is settled.
@@ -498,6 +498,16 @@ replaced. Build nothing for a class before its design is settled.
 - Not so in the Morel suit, an animal shape and water: there the engine's hand holds the mace, which is no part of the body,
   and `M.EYES` in `shaman.luau` says where its head is.
 - The fifth skills of both carried weapons share one cooldown.
+- The assassin (`scripts/assassin.luau`, pictures and models in `sources/assassin/build.py`): each skill has versions of its own, so
+  `KINDS` is a list per skill. A skill gets a context `c`: `c.who` is the body that does it (the player or a shade), `c.k` the share of the
+  damage, `c.roll` the one critical roll. Hurt only through `hit` (counts for marks) or `wound` (goes on by itself), and always start
+  from `c.pos`, never from the player: twins and the shadows of the Surge do the same skill from where they stand (`perform`), and throws
+  go through `throw` so that Storms can repeat them.
+- Shades (shadow, twin, decoy) have the kind `ally`. A decoy calls foes with `combat.taunt`; a new kind of foe that asks
+  `combat.taunted` first is fooled by it too.
+- `combat.dim(id, key, share, seconds)`: a share of a foe's blows comes to nothing, with no luck in it. `flat` in a buff adds to each hit,
+  `dark` hides from foes only.
+- `game.move` does not turn a player's view. `title.turn(p, yaw)` does.
 
 ## The fighting simulator
 

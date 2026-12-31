@@ -1,0 +1,5 @@
+flare as_push "an afterimage runs along the line and sweeps all together"
+color main #ff6a5c
+at 0 beam to=target size=0.6>0.2 reach=0>1@0.45>1 from=0>0@0.4>1 rough=0.8 flow=-7 life=0.36 color=#3a1420 core=main edge=#1e0a12 fade=0.85
+at 0 beam to=target size=0.14>0.03 reach=0>1@0.4>1 from=0>0@0.45>1 rough=0.4 flow=-8 life=0.32
+at 0.1 ring on=target size=4>0.6:in life=0.3 width=0.12>0.3 face=ground pos=0,-0.7,0

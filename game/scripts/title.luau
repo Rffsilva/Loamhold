@@ -83,6 +83,29 @@ function M.view(p)
     aiming.cursor(p)
 end
 
+-- Turns what they look at (degrees), as game.move cannot for a player: the camera is held that way for a moment.
+local turned = {}
+function M.turn(p, yaw)
+    local e = game.entity(p)
+    if titles[p] or not e then
+        return
+    end
+    local s = M.settings(p)
+    local cam = aiming.camera(p, s.view == "third", s.fov, e.rig)
+    cam.yaw, cam.pitch = yaw, -4
+    game.set_camera(cam, p)
+    local mine = (turned[p] or 0) + 1
+    turned[p] = mine
+    game.after(0.15, function()
+        if turned[p] == mine then
+            turned[p] = nil
+            if aiming.eyes(p) or aiming.third(p) then -- (not once a menu has the camera)
+                M.view(p)
+            end
+        end
+    end)
+end
+
 local function click(p, name)
     sound.to(p, name or "ui_click", 0.25)
 end

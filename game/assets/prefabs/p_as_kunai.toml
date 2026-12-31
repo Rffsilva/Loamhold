@@ -1,0 +1,40 @@
+format = 1
+model = "0ab8543a40375d1c8c2510f7e8a0e771"
+size = [
+    8,
+    2,
+    1,
+]
+solid = 15
+description = "a kunai"
+source = "written in Clay (assets/clay/p_as_kunai.clay)"
+created = "2026-12-31T14:14:14Z"
+materials = [
+    [
+    4064,
+    11,
+],
+    [
+    3914,
+    4,
+],
+]
+
+[fine]
+model = "a0deebc3e11f8a8a2e7fb356a89d8ff1"
+size = [
+    30,
+    7,
+    3,
+]
+detail = 4
+
+[[colours]]
+name = "a"
+color = "#8b97a4"
+materials = [4064]
+
+[[colours]]
+name = "b"
+color = "#643a22"
+materials = [3914]

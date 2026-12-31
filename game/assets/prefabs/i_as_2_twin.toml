@@ -1,0 +1,25 @@
+format = 1
+model = "1931649455189f86bbd0c38f7bc3e294"
+size = [
+    16,
+    16,
+    1,
+]
+solid = 161
+description = ""
+source = "imported from i_as_2_twin.vox"
+created = "2026-12-31T14:14:19Z"
+materials = [
+    [
+    447,
+    56,
+],
+    [
+    3892,
+    56,
+],
+    [
+    608,
+    49,
+],
+]

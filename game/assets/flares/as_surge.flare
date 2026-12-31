@@ -1,0 +1,8 @@
+flare as_surge "a Surge begins: all rushes in, then it breaks out over the ground"
+color main #9060ff
+at 0 lines on=body pos=0,0.55h,0 size=3 life=0.18 count=18
+at 0-0.16 spark rate=170 on=body pos=0,0.55h,0 area=3 within=shell dir=in speed=14 life=0.2 size=0.08 stretch=6
+at 0.16 ring on=ground pos=0,0.1,0 size=1>9:out life=0.45 width=0.5>0.04 face=ground
+at 0.16 ring on=body pos=0,0.55h,0 size=0.6>4:out life=0.3 width=0.3>0.03
+at 0.16 spark count=26 on=body pos=0,0.4h,0 dir=out speed=6..12 rise=-5 life=0.3..0.6 size=0.08>0.02 stretch=5
+at 0.16 light on=body size=8 amount=2.6>0 life=0.35

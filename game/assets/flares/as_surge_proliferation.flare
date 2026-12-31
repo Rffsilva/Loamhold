@@ -1,0 +1,6 @@
+flare as_surge_proliferation "Surge of Proliferation: rings of small marks turn round the feet"
+loop 1.2
+color main #e060ff
+at 0-1.2 ring on=body pos=0,0.08,0 size=1.9 face=ground width=0.1 rough=0.4 spin=90 follow
+at 0-1.2 star count=5 on=body pos=0,0.3,0 area=1.1 within=rim size=0.16 points=4 width=0.3 orbit=150 spin=120
+at 0-1.2 spark rate=10 on=body pos=0,0.1,0 area=1 within=floor dir=up speed=0.6..1.4 life=0.4..0.7 size=0.05>0.01 stretch=4

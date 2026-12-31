@@ -1,0 +1,33 @@
+format = 1
+model = "38c15e8a05c0d5faf5334b34b6d6178e"
+size = [
+    16,
+    16,
+    1,
+]
+solid = 106
+description = ""
+source = "imported from i_glow_knives.vox"
+created = "2026-12-31T14:14:18Z"
+materials = [
+    [
+    3892,
+    56,
+],
+    [
+    3893,
+    20,
+],
+    [
+    3897,
+    13,
+],
+    [
+    3900,
+    13,
+],
+    [
+    447,
+    4,
+],
+]

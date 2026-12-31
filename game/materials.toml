@@ -25824,3 +25824,29 @@ variation = 0.06
 [material.surface]
 relief = 1.0
 round = 1.0
+
+[[material]]
+id = 312
+name = "p_as_bola_0"
+description = "a colour of the model p_as_bola"
+color = "#eba055"
+roughness = 0.75
+emission = 0.0
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0
+
+[[material]]
+id = 317
+name = "p_as_bomb_0"
+description = "a glowing colour of the model p_as_bomb"
+color = "#96ff50"
+roughness = 0.75
+emission = 0.8
+variation = 0.06
+
+[material.surface]
+relief = 1.0
+round = 1.0

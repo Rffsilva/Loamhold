@@ -1,0 +1,7 @@
+flare as_mark "a mark hangs over somebody and turns"
+loop 1.2
+color main #b060ff
+at 0-1.2 ring on=body pos=0,1.36h,0 size=0.62 face=eye width=0.2 rough=0.3 spin=90 outline=0.03 follow
+at 0-1.2 star on=body pos=0,1.36h,0 size=0.6 points=4 width=0.36 spin=-75 core=white follow
+at 0-1.2 spark rate=6 on=body pos=0,1.32h,0 area=0.3 dir=down speed=0.4..1 life=0.4..0.7 size=0.06>0.01 stretch=3
+at 0-1.2 ring on=body pos=0,0.06,0 size=1.5 face=ground width=0.14 rough=0.5 spin=-60 fade=0.9 follow

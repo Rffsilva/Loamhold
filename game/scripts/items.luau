@@ -13,7 +13,7 @@ M.ORDER = {
     "wood_shovel", "stone_shovel", "iron_shovel", "star_shovel", "wood_sword", "stone_sword", "iron_sword", "star_sword",
     "hide_helmet", "hide_plate", "hide_legs", "hide_boots", "iron_helmet", "iron_plate", "iron_legs", "iron_boots",
     "star_helmet", "star_plate", "star_legs", "star_boots",
-    "oathcleaver", "dawnhammer", "farwind", "quiet_twins", "vesper", "wood_mace", "wood_wand", "hollow_lantern", "stillwater", "elderbough", "duskfangs", "gravetide", "emberheart",
+    "oathcleaver", "dawnhammer", "farwind", "wood_knives", "vesper", "wood_mace", "wood_wand", "hollow_lantern", "stillwater", "elderbough", "duskfangs", "gravetide", "emberheart",
     "town_center", "gold",
     "harrow_crown", "bramble_mantle", "crag_greaves", "dune_treads", "rimefang", "loamsong",
     "maul", "breach_charge",
@@ -38,6 +38,7 @@ M.ORDER = {
     "stone_wand", "iron_wand", "glow_wand", "star_wand", "heart_wand",
     "o_roman", "o_celtic", "o_inca", "o_egyptian", "o_norse", "o_chinese",
     "peat", "hearth", "sailcloth", "boat", "barley", "beer",
+    "stone_knives", "iron_knives", "glow_knives", "star_knives", "heart_knives",
 }
 
 local I = {}
@@ -209,7 +210,7 @@ for name, set in SETS do
         if more.sooner then
             tip ..= "\nSkills are ready " .. percent(more.sooner) .. " sooner"
         elseif more.crit then
-            tip ..= "\n" .. percent(more.crit) .. " more critical blows (maces and wands)"
+            tip ..= "\n" .. percent(more.crit) .. " more critical blows (maces, wands and knives)"
         else
             tip ..= "\nFoes you hurt come for you: " .. percent(more.threat) .. " more threat"
         end
@@ -224,10 +225,10 @@ item("crag_greaves", "Crag Greaves", "Stone from Cragmaw's knees.\nTurns away 26
 item("dune_treads", "Dune Treads", "The Sand Tyrant's shell, made into boots.\nTurns away 13% of every blow", { max = 1, uses = 4000, part = 4, cut = 0.13 })
 item("rimefang", "Rimefang", "A tooth of Rimewarden's ice. Hits for 52 damage", { max = 1, uses = 4000, tool = "sword", tier = 4, damage = 52 })
 item("palm_fan", "Palm-leaf Fan", "It puts out any fire: in your hand, you walk on lava unharmed.\nHits for 44 damage and blows back whoever stands before you", { max = 1, uses = 4000, tool = "sword", tier = 4, damage = 44 })
--- (no longer dropped: the Loam Heart leaves its core, for the last mace or wand)
+-- (no longer dropped: the Loam Heart leaves its core, for the last mace, wand or knives)
 item("loamsong", "Loamsong", "Grown from the Loam Heart itself. Hits for 64 damage", { max = 1, uses = 6000, tool = "sword", tier = 4, damage = 64 })
 
-item("loam_core", "Core of the Loam", "The Loam Heart's own heart, still beating.\nA crafter can set it in a starstone mace or wand", { max = 4 })
+item("loam_core", "Core of the Loam", "The Loam Heart's own heart, still beating.\nA crafter can set it in a starstone mace, wand or pair of knives", { max = 4 })
 
 -- What is worn for the place one goes to (utility.luau): one or two from each land, in slots of their own.
 item("grapple", "Grappling hook", "Worn on the belt. Its key throws it where you look, up to 24 m,\nand pulls you there: into a tree, up a cliff, onto a wall", { max = 1, utility = true })
@@ -451,7 +452,7 @@ end
 -- and what its maker needs to have earned in the crafter's tree.
 local L = { p = "planks", s = "stone", o = "log", t = "stick", c = "coal", i = "ingot", m = "starstone", h = "hide", w = "wool", g = "glowshard",
     f = "feather", d = "gloom", a = "sand", e = "wheat", b = "berries",
-    v = "wood_mace", W = "wood_wand", k = "copper", l = "flax", r = "amber", n = "obsidian", q = "tar", j = "ice_crystal", u = "cinnabar", x = "brick", y = "sulfur", M = "marble", z = "olives", O = "olive_oil", G = "gold_bar", V = "vervain", P = "papyrus", E = "peat", S = "sailcloth", B = "barley" }
+    v = "wood_mace", W = "wood_wand", K = "wood_knives", k = "copper", l = "flax", r = "amber", n = "obsidian", q = "tar", j = "ice_crystal", u = "cinnabar", x = "brick", y = "sulfur", M = "marble", z = "olives", O = "olive_oil", G = "gold_bar", V = "vervain", P = "papyrus", E = "peat", S = "sailcloth", B = "barley" }
 M.RECIPES = {}
 local function recipe(out, n, ...)
     local rows, cost, cells, wide = { ... }, {}, {}, 0
@@ -526,6 +527,9 @@ recipe("stone_mace", 1, "sss", "svs", "sss")
 -- and the wand
 recipe("wood_wand", 1, "  p", " t ", "t  ")
 recipe("stone_wand", 1, " ss", " Ws", "s  ")
+-- and the knives
+recipe("wood_knives", 1, "p p", "t t")
+recipe("stone_knives", 1, "s s", "sKs")
 
 at("forge", "carbon", 1, { coal = 2 })
 at("forge", "steel", 1, { ingot = 1, carbon = 1 }, 3)
@@ -549,6 +553,10 @@ at("forge", "iron_wand", 1, { stone_wand = 1, ingot = 4 })
 at("forge", "glow_wand", 1, { iron_wand = 1, glowshard = 8 })
 at("forge", "star_wand", 1, { glow_wand = 1, starstone = 4 })
 at("forge", "heart_wand", 1, { star_wand = 1, loam_core = 1, starstone = 3 })
+at("forge", "iron_knives", 1, { stone_knives = 1, ingot = 4 })
+at("forge", "glow_knives", 1, { iron_knives = 1, glowshard = 8 })
+at("forge", "star_knives", 1, { glow_knives = 1, starstone = 4 })
+at("forge", "heart_knives", 1, { star_knives = 1, loam_core = 1, starstone = 3 })
 -- Armour: the first of each kind is made, the better one is the same piece made better.
 for i, part in M.PARTS do
     at("forge", "iron_" .. part, 1, { ingot = ({ 5, 8, 7, 4 })[i] })

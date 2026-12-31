@@ -1,0 +1,5 @@
+flare as_spread "somebody shares the wounds of the one who is marked"
+loop 1
+color main #e060ff
+at 0-1 ring on=body pos=0,1.25h,0 size=0.3 width=0.2 rough=0.4 spin=120 follow
+at 0-1 ring on=body pos=0,0.06,0 size=1.1 face=ground width=0.1 rough=0.6 spin=80 fade=0.7 follow

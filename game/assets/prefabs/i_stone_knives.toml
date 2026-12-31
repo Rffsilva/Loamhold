@@ -1,0 +1,29 @@
+format = 1
+model = "7bad356fd2bba945dc83d1cc79ab84cf"
+size = [
+    16,
+    16,
+    1,
+]
+solid = 106
+description = ""
+source = "imported from i_stone_knives.vox"
+created = "2026-12-31T14:14:18Z"
+materials = [
+    [
+    3892,
+    56,
+],
+    [
+    3895,
+    20,
+],
+    [
+    3897,
+    17,
+],
+    [
+    3896,
+    13,
+],
+]

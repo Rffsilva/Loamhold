@@ -1,0 +1,7 @@
+flare as_pop "a mark goes off"
+color main #b060ff
+at 0 star size=1.2>2.4:out life=0.12 points=8 width=0.24
+at 0 ring size=0.6>4.5:out life=0.34 width=0.45>0.04
+at 0.02 ring size=0.5>3.4:out life=0.4 width=0.3>0.03 face=ground pos=0,-0.9,0
+at 0 spark count=24 dir=out speed=6..14 rise=-6 life=0.25..0.5 size=0.09>0.02 stretch=5
+at 0 light size=7 amount=2.4>0 life=0.22

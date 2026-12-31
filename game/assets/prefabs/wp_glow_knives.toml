@@ -1,0 +1,45 @@
+format = 1
+model = "534dd9a3df32fedb1c21803857bfbe04"
+size = [
+    3,
+    10,
+    1,
+]
+solid = 3
+description = "an iron knife with a glowshard let into the blade"
+source = "written in Clay (assets/clay/wp_glow_knives.clay)"
+created = "2026-12-31T14:14:11Z"
+materials = [
+    [
+    3914,
+    2,
+],
+    [
+    2023,
+    1,
+],
+]
+
+[fine]
+model = "5b9fced88502a8ef975658930dc414c3"
+size = [
+    11,
+    40,
+    3,
+]
+detail = 4
+
+[[colours]]
+name = "gem"
+color = "#8fe8ff"
+materials = [2023]
+
+[[colours]]
+name = "iron"
+color = "#c8d0d8"
+materials = [3483]
+
+[[colours]]
+name = "wrap"
+color = "#643a22"
+materials = [3914]

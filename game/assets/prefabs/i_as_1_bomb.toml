@@ -1,0 +1,29 @@
+format = 1
+model = "954e08611b050bae68751970a9d6f901"
+size = [
+    16,
+    16,
+    1,
+]
+solid = 111
+description = ""
+source = "imported from i_as_1_bomb.vox"
+created = "2026-12-31T14:14:19Z"
+materials = [
+    [
+    901,
+    49,
+],
+    [
+    3892,
+    40,
+],
+    [
+    640,
+    18,
+],
+    [
+    447,
+    4,
+],
+]

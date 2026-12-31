@@ -1,0 +1,39 @@
+format = 1
+model = "2a92380e8f53a37c41dae58d335aaa38"
+size = [
+    5,
+    5,
+    5,
+]
+solid = 30
+description = "a smoke bomb: a dark ball with a burning fuse"
+source = "written in Clay (assets/clay/p_as_bomb.clay)"
+created = "2026-12-31T14:14:18Z"
+materials = [[
+    3917,
+    30,
+]]
+
+[fine]
+model = "991a686c49f2fa9110570d7f64ab1481"
+size = [
+    18,
+    19,
+    17,
+]
+detail = 4
+
+[[colours]]
+name = "a"
+color = "#5c6876"
+materials = [3917]
+
+[[colours]]
+name = "b"
+color = "#9cff6a"
+materials = [317]
+
+[[colours]]
+name = "c"
+color = "#ff8a30"
+materials = [3919]

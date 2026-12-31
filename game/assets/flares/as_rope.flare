@@ -1,0 +1,4 @@
+flare as_rope "a thin rope to a hook"
+loop 1
+color main #d8c8a0
+at 0-1 beam to=target size=0.05 rough=0.1 flow=0 color=main core=#f4e8c8 edge=#4a3a20

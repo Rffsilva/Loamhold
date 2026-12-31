@@ -1,0 +1,5 @@
+flare as_fan "a fan of kunai is thrown: thin white lines spread over 9 m ahead"
+color main #cfe0f0
+at 0 slash pos=0.2,-0.1,0 dir=forward face=ground arc=100 size=1.5 width=0.16>0.03 life=0.18 from=0>0@0.4>0.6 eaten=0>0@0.6>1
+at 0 spark count=16 dir=forward spread=44 speed=28..40 drag=3 life=0.2..0.28 size=0.07>0.02 stretch=16
+at 0 light size=4 amount=0.8>0 life=0.12
