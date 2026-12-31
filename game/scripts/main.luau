@@ -5213,7 +5213,6 @@ function enter_world(p, hero, first)
             game.set_time_of_day(server_hour or saves.data(p, "hour") or 7, DAY_MINUTES)
             first_clock, was_night = true, false
         end
-        wilds.dungeon.read(saves.data(p, "deep"))
         starts_over = trees.enter(p) or starts_over
         wonders.read(p, saves.data(p, "gifts"))
         show_body(p)
@@ -5382,7 +5381,6 @@ function save(p)
     saves.set_data(p, "food", math.floor(s.food))
     saves.set_data(p, "gifts", wonders.text(p))
     saves.set_data(p, "day", day)
-    saves.set_data(p, "deep", wilds.dungeon.text())
     saves.set_data(p, "hour", math.floor((game.time_of_day() or 7) * 100) / 100)
     town.save(p)
     local camps = horde.text()

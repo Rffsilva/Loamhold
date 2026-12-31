@@ -2,7 +2,6 @@ glass map "The map: the land a player has seen, or a house map everyone draws on
 look loam
 menu
 preview mp_title="Your map" mp_size="0.42 km² seen" mp_name="" mp_list=[{"t":"Good iron","d":"7.3 km NE"},{"t":"Quiet bay","d":"96 m S"}]
-preview mp_land1=[{"x":-60,"y":-40,"w":360,"h":240,"c":"#8DAA56"},{"x":160,"y":20,"w":80,"h":300,"c":"#567F49"},{"x":-60,"y":120,"w":360,"h":80,"c":"#5C93AD"}]
 preview mp_marks=[{"x":-150,"y":-60,"i":"castle-turret","c":"#F2C75C","t":"Plains town"},{"x":60,"y":-90,"i":"map-pin","c":"#FFD9A0","t":"Good iron"},{"x":150,"y":60,"i":"ghost","c":"#D9A6FF","t":"Your after-image"},{"x":0,"y":0,"i":"arrow-up","c":"#FFFFFF","t":""}]
 
 veil fill=deep/55
@@ -15,14 +14,7 @@ panel at=center w=1520 gap=14
     button close "Back" icon=arrow-left .quiet first key="Esc" w=230
   row gap=24 w=full across=start
     stack w=1008 h=720 fill=#2B2019 corner=round,4 line=3,#8A6A48
-      shape each=mp_land1 at=center x={it.x} y={it.y} w={it.w} h={it.h} fill={it.c}
-      shape each=mp_land2 at=center x={it.x} y={it.y} w={it.w} h={it.h} fill={it.c}
-      shape each=mp_land3 at=center x={it.x} y={it.y} w={it.w} h={it.h} fill={it.c}
-      shape each=mp_land4 at=center x={it.x} y={it.y} w={it.w} h={it.h} fill={it.c}
-      shape each=mp_land5 at=center x={it.x} y={it.y} w={it.w} h={it.h} fill={it.c}
-      shape each=mp_land6 at=center x={it.x} y={it.y} w={it.w} h={it.h} fill={it.c}
-      shape each=mp_land7 at=center x={it.x} y={it.y} w={it.w} h={it.h} fill={it.c}
-      shape each=mp_land8 at=center x={it.x} y={it.y} w={it.w} h={it.h} fill={it.c}
+      canvas land at=center w=1008 h=720
       shape at=center w=1016 h=728 fill=#00000000 corner=round,4 line=4,#8A6A48
       stack each=mp_marks at=center x={it.x} y={it.y} w=38 h=38
         shape at=center w=38 h=38 fill=#1A110B/85 corner=round,19 line=2,{it.c}

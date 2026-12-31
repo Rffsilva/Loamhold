@@ -194,9 +194,9 @@ end
 
 -- The engine starts every game from the original world, so what a player
 -- changes is kept in their saved data, 4 characters a block: 16 x 16 m
--- columns ("regions") in texts of 4 + 74 x 4 characters.
+-- columns ("regions") in texts of at most 4 + 1000 x 4 characters (74 a text before 0.42).
 local books = {}
-local MAX_TEXTS, PER_TEXT = 400, 74
+local MAX_TEXTS, PER_TEXT = 1200, 1000
 
 local function book(p)
     local b = books[p]
@@ -522,6 +522,9 @@ function M.restore(p, breathe)
             -- cubes of one material in rows, so a dug cave is a few edits
             local rows = {}
             for k = 5, #text - 3, 4 do
+                if k % 400 == 5 then
+                    breathe()
+                end
                 local n = bag.read(text, k, 4)
                 local at, what = n // 512, n % 512
                 cells.at[at] = what

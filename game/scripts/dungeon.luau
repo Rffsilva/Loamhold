@@ -25,8 +25,8 @@ local warbands = require("warbands")
 local M = {}
 
 local ERA = 2 -- weeks the doors stay
-local WEEK = 7 -- days: how long what is inside stays. On the always-on server they are real days, in every
--- other game days of the game: scripts have no real clock, and a closed world does not know how long it was.
+local WEEK = 7 -- days: how long what is inside stays. On the always-on server a week is a real one (Monday to Sunday), in every
+-- other game days of the game.
 local LEAVE = 180 -- seconds from the end of the week until the deep falls in on those inside
 local CELL = 2000 -- metres: in every square this big each land in it has one great door
 local SEEK = 900 -- metres from a square: its doors are looked for
@@ -200,27 +200,21 @@ local doors = {} -- land:square -> what stands now
 M.doors = doors
 local turn = 0 -- goes up when the world is closed: work for the old one stops
 
-local ran, seen = 0, game.time() -- seconds this server has run (kept with the players: see text and read)
-game.every(5, function()
-    ran, seen = ran + game.time() - seen, game.time()
-end)
-
-function M.text()
-    return if on_server then tostring(math.floor(ran)) else nil
-end
-
-function M.read(text)
-    ran = math.max(ran, tonumber(text) or 0)
+-- Weeks on the always-on server begin on Monday 00:00 UTC, the same moment for everybody, however often it was
+-- started again. Counted from Monday the 28th of December 2026.
+local FIRST_MONDAY, DAY = game.date("2026-12-28T00:00:00Z").time, 86400
+local function real_days()
+    return (game.now() - FIRST_MONDAY) / DAY
 end
 
 local skipped = 0 -- weeks the developer menu went on
 function M.week()
-    return 1 + skipped + (if on_server then ran // (WEEK * 86400) else (host.day() - 1) // WEEK)
+    return 1 + skipped + (if on_server then math.floor(real_days() / WEEK) else (host.day() - 1) // WEEK)
 end
 
 -- How long until all of it is new.
 local function left()
-    local days = if on_server then math.ceil(WEEK - ran / 86400 % WEEK) else WEEK - (host.day() - 1) % WEEK
+    local days = if on_server then math.ceil(WEEK - real_days() % WEEK) else WEEK - (host.day() - 1) % WEEK
     return if days <= 1 then "It falls in within a day" else "It falls in after " .. days .. " days"
 end
 

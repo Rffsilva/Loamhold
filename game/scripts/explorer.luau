@@ -258,7 +258,7 @@ local function dig_up(p, c)
     end
     table.sort(list)
     for _, q in kit.players() do
-        saves.set_data(q.id, "xc", string.sub(era .. ":" .. table.concat(list, ";"), 1, 295))
+        saves.set_data(q.id, "xc", string.sub(era .. ":" .. table.concat(list, ";"), 1, 8000))
     end
 end
 
