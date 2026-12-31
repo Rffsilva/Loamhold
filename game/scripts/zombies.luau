@@ -16,6 +16,7 @@ local city = require("city")
 local C = require("combat")
 local moves = require("moves")
 local flames = require("flames")
+local danger = require("danger")
 
 local M = {}
 local S, H = city.S, city.H
@@ -40,7 +41,7 @@ local KINDS = {
 M.KINDS = KINDS
 M.cap = 60 -- how many walk at once for one player; each friend adds 15
 local POOL = 120 -- how many a city has in all
-local NEST_HP = 350
+local NEST_HP = 500
 
 local all = {} -- entity id -> zombie
 local count = 0
@@ -205,9 +206,11 @@ local function spawn(a, kind, x, y, z, how)
     local k = KINDS[kind]
     local scale = (k.scale or 1) * (0.94 + 0.12 * game.random())
     local pos = { x = c.ox + x + 0.5, y = c.oy + y, z = c.oz + z + 0.5 }
+    local props = danger.body(k.hp)
+    props.type = kind
     local id = game.spawn({
         kind = "zombie", name = k.name, pos = pos, yaw = game.random(360), rig = c.look and c.look[kind] or k.rig or c.zombie, scale = if scale > 1.2 then scale else nil,
-        props = { hp = k.hp, max_hp = k.hp, type = kind },
+        props = props,
     })
     if not id then
         return nil

@@ -23,6 +23,7 @@ local roads = require("roads")
 local bag = require("bag")
 local nodes = require("nodes")
 local combat = require("combat")
+local danger = require("danger")
 local foes_of = require("foes")
 local walk = require("walk")
 local siege = require("siege")
@@ -4026,7 +4027,7 @@ local function fight(t, u, e, now)
                 local id = target.id
                 game.after(d / 28, function()
                     if game.entity(id) then
-                        game.damage(id, def.damage * treat(t, "dates", "hit", 1), u.id)
+                        danger.smite(id, def.damage * treat(t, "dates", "hit", 1), u.id)
                     end
                 end)
             else
@@ -4036,7 +4037,7 @@ local function fight(t, u, e, now)
                     if o and game.entity(u.id) then
                         game.effect("hit", { x = o.pos.x, y = o.pos.y + 0.9, z = o.pos.z })
                         sound.at("sword_hit", o.pos, 0.16)
-                        game.damage(id, def.damage * treat(t, "dates", "hit", 1), u.id)
+                        danger.smite(id, def.damage * treat(t, "dates", "hit", 1), u.id)
                     end
                 end)
             end
@@ -4174,6 +4175,37 @@ local function strike(t, u, now)
     end
 end
 
+-- Those who go with a player, however far from a town that sleeps.
+local function followers(t)
+    local list = {}
+    for _, u in t.units do
+        if u.job.type == "follow" or u.job.type == "attack" then
+            table.insert(list, u)
+        end
+    end
+    return list
+end
+
+-- The dead out there see the soldiers somebody brought along (danger.luau).
+local OUT = 60 -- metres from the town center: out in the wild
+local abroad, abroad_at = {}, -1
+danger.troops = function()
+    local now = game.time()
+    if now >= abroad_at + 0.5 or now < abroad_at then
+        abroad, abroad_at = {}, now
+        for _, t in towns do
+            local m = t.builds[1] and middle_of(t.builds[1])
+            for _, u in if m and not t.loading then t.units else {} do
+                local e = u.def.soldier and game.entity(u.id)
+                if e and kit.dist(e.pos, m) > OUT and not T.lit(e.pos.x, e.pos.z) then
+                    table.insert(abroad, e)
+                end
+            end
+        end
+    end
+    return abroad
+end
+
 local tick = 0
 game.on("tick", function(dt)
     tick += 1
@@ -4196,8 +4228,7 @@ game.on("tick", function(dt)
     for _, t in towns do
         if not t.loading then
             local busy = 0
-            local people = if t.asleep then {} else t.units
-            for i, u in people do
+            for i, u in if t.asleep then followers(t) else t.units do
                 if (i + tick) % 6 == 0 then
                     think(t, u, now)
                 end
@@ -4337,7 +4368,7 @@ game.every(0.4, function()
                     sound.at("bow_shot", from, 0.25)
                     game.after(best / 32, function()
                         if game.entity(target.id) then
-                            game.damage(target.id, 6 + 4 * b.level)
+                            danger.smite(target.id, 6 + 4 * b.level)
                         end
                     end)
                 end

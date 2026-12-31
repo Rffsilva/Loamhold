@@ -5,7 +5,8 @@
 -- world: none
 --
 -- A camp is a place and a size (1 to 5), known for the whole world and saved with every player who
--- is in it, as the threat levels are. Its bodies are only there while somebody is near. At night the camps around a town send
+-- is in it, as the threat levels are. Between the camps packs of them go about, by day and by night: how many, how big
+-- and how strong follows from the threat (danger.luau). Its bodies are only there while somebody is near. At night the camps around a town send
 -- their dead to it. They never set foot on lit land (town.lit: what a closed ring of walls
 -- encloses): they stand in the dark around it, and take what was left outside. Nights that nobody
 -- sees are worked out (town.dead_unseen), and never cost a town more than it can get over.
@@ -15,6 +16,8 @@ local sound = require("sound")
 local kit = require("kit/core")
 local health = require("kit/health")
 local combat = require("combat")
+local danger = require("danger")
+local warbands = require("warbands")
 local town = require("town")
 local nodes = require("nodes")
 local walk = require("walk")
@@ -32,24 +35,26 @@ end
 H.LANDS = { "plains", "forest", "mountains", "desert", "tundra", "volcano" } -- (as game.biome calls them)
 local FIRST_THREAT, FLOOR, TOP = 12, 5, 100 -- the threat level of a land on the first day, at least, at most
 local RISES = 5 -- more of it for a day without a fight there
-local FALLS = { 14, 18, 24, 30, 40 } -- less of it for a camp that is burnt down, by size
-local FIGHT = 5 -- so many of the dead beaten in a day count as a fight
+local FALLS = { 6, 9, 13, 18, 26 } -- less of it for a camp that is burnt down, by size
+local KEPT = 2 -- and for a place whose dead are beaten
+local FIGHT = { 8, 14, 22, 32 } -- so many of the dead beaten in a day count as a fight, by the level of the land
 local STEPS = { 20, 40, 80 } -- from these on it is uneasy, dangerous, deadly
 H.WORDS = {
-    { "Calm", "#9BE08A", "Few of the dead are about." },
-    { "Uneasy", "#F2D06B", "The dead have camps here. Keep your eyes open." },
-    { "Dangerous", "#F29A4A", "The dead have outposts here. Be careful." },
-    { "Deadly", "#F0604A", "The dead hold a stronghold here. Come well armed, or stay away." },
+    { "Calm", "#9BE08A", "Few of the dead are about, but whatever is worth something is kept." },
+    { "Uneasy", "#F2D06B", "The dead have camps here, and packs of them go about." },
+    { "Dangerous", "#F29A4A", "The dead have outposts here, and come when they hear a fight. Be ready." },
+    { "Deadly", "#F0604A", "The dead hold this land. Fight one pack and the next is upon you: come well armed, and bring soldiers." },
 }
-H.MOST, H.BIGGEST = 16, 5 -- camps in a world, and how big one gets
+H.MOST, H.BIGGEST = 40, 5 -- camps in a world, and how big one gets
 local AROUND = 420 -- metres around a place in which a land has at most as many camps as its threat allows
 local GROWS = 0.75 -- chance that a camp grows in a day
 local BREEDS, YOUNG = 3, 0.45 -- from this size on it may send out a new camp, with this chance a day
 local REST = 2 -- dawns before a land where a camp was burnt down gets a new one
 local SENDS = { 0, 1, 3, 5, 5 } -- how many a camp sends to a town in a night, by size
 local RAID, RAIDS = 10, 0.5 -- how many a stronghold sends on a night of a raid, and the chance of one
-local HEADS = { 3, 5, 8, 12, 16 } -- the dead in a camp, by size
-local NESTS = { 1, 1, 1, 2, 3 } -- to be burst before it is gone
+local HEADS = { 5, 9, 15, 22, 30 } -- the dead in a camp, by size
+local NESTS = { 1, 1, 2, 3, 4 } -- to be burst before it is gone
+local AGAIN = { 25, 20, 15, 11, 8 } -- seconds until its nests have made a new one for one that fell
 local NEST_HP = 110 -- and 30 more for each size
 local FIRST = { 95, 150 } -- metres from a town (or the start) where the first camp comes up
 local STEP = { 45, 75 } -- and from a camp to the one it sends out
@@ -58,7 +63,6 @@ local APART = 40 -- or to another camp
 local REACH = 190 -- camps this near to a town send their dead there at night
 local TROOP = 20 -- at most so many stand around a town
 local AWAKE, ASLEEP = 75, 100 -- metres from a player at which a camp is there, and is gone again
-local LEASH = 34 -- how far they follow someone from their camp
 local NEAR = 120 -- a town with a player this near has its nights played out
 local WALLS = 0.2 -- how much of their blows a wall feels: there must be time to come and help
 local AGE = 2 -- from this age on the dead come for a town: a new one has no walls yet
@@ -72,6 +76,14 @@ local KINDS = {
     brute = { name = "Brute", hp = 240, damage = 20, speed = 2.1, every = 2.1, reach = 2.4, sight = 15, wreck = 30, scale = 1.5, xp = 40, from = 4, share = 1 },
 }
 local ORDER = { "walker", "runner", "spitter", "brute" }
+local HOW = {} -- the same for each level of the threat: they hit harder
+for i, lv in danger.LEVELS do
+    HOW[i] = {}
+    for kind, k in KINDS do
+        HOW[i][kind] = table.clone(k)
+        HOW[i][kind].damage = k.damage * lv.harm
+    end
+end
 
 -- The bodies of each land: { walker =, runner =, spitter =, brute = } (what is missing is as in LOOK.other).
 H.LOOK = {
@@ -89,6 +101,7 @@ local nests = {} -- entity id -> its camp
 local threat = {} -- [land] = its level, FLOOR to TOP
 local rest = {} -- [land] = dawns before a new camp may come up there
 local fought = {} -- [land] = how many of the dead fell there today
+local days = 0 -- dawns since the game was started
 local on = false
 local world = nil -- the key of the world these are in
 local kept = {} -- [world] = { text, at }: worlds closed since the game was started
@@ -159,7 +172,7 @@ local function allowed(land, pos)
     for _, c in camps do
         n += if c.land == land and flat(c, pos) < AROUND then 1 else 0
     end
-    return (rest[land] or 0) == 0 and n < H.level(land)
+    return (rest[land] or 0) == 0 and n < danger.LEVELS[H.level(land)].camps
 end
 
 -- For the screen: { land, threat, word, color, about }, or nil in a peaceful world.
@@ -177,8 +190,9 @@ function H.set_threat(land, v)
     threat[land] = math.clamp(v, FLOOR, TOP)
 end
 
+-- How many live in a camp, or go about in a pack.
 local function n_of(c)
-    return math.max(0, HEADS[c.size] - (c.down or 0))
+    return math.max(0, (c.heads or HEADS[c.size]) - (c.down or 0))
 end
 
 ---------------------------------------------------------------- where a camp may come up
@@ -278,9 +292,10 @@ function H.day(quiet)
     if not on then
         return
     end
+    days += 1
     for _, land in H.LANDS do
         local was = H.level(land)
-        if (fought[land] or 0) < FIGHT then
+        if (fought[land] or 0) < FIGHT[was] then
             change(land, RISES)
         end
         if H.level(land) > was and not quiet then
@@ -337,10 +352,11 @@ end
 -- Whoever goes somewhere finds the dead of that land there, as many as its threat says.
 local function meet(q)
     local land = land_of(q.pos)
-    if select(2, nearest(camps, q.pos)) < 170 or not allowed(land, q.pos) or not make_room(hearts()) then
+    if not allowed(land, q.pos) or not make_room(hearts()) then
         return
     end
-    local spot = place(q.pos, 95, 160)
+    -- the first one near, the others all about
+    local spot = if select(2, nearest(camps, q.pos)) > 170 then place(q.pos, 95, 160) else place(q.pos, 95, 330)
     if spot then
         found(spot, game.random(math.max(1, most_size(land_of(spot)) - 2), most_size(land_of(spot))))
     end
@@ -411,16 +427,18 @@ local function body(kind, x, z, o)
     if not y then
         return nil
     end
-    local k = KINDS[kind]
+    local lv = if o.siege then 1 else H.level(o.camp.land) -- (a town's nights are as hard as they were)
+    local k = HOW[lv][kind]
+    local props = danger.body(k.hp, danger.LEVELS[lv].health)
+    props.type = kind
     local id = game.spawn({
-        kind = "zombie", name = k.name, pos = { x = x, y = y + 0.05, z = z }, yaw = game.random(360), rig = rig_of(kind, x, z), scale = k.scale,
-        props = { hp = k.hp, max_hp = k.hp, type = kind },
+        kind = "zombie", name = k.name, pos = { x = x, y = y + 0.05, z = z }, yaw = game.random(360), rig = rig_of(kind, x, z), scale = k.scale, props = props,
     })
     if not id then
         return nil
     end
     game.set_movement({ walk = k.speed, run = k.speed, jump = 1.235 }, id)
-    local w = { id = id, kind = kind, how = k, camp = o.camp, siege = o.siege, home = { x = x, z = z }, next = 0, stay = game.time() + game.random() * 0.5, shun = lit, pace = k.speed * (0.88 + 0.24 * game.random()), bad = {} }
+    local w = { id = id, kind = kind, how = k, camp = o.camp, siege = o.siege, home = { x = x, z = z }, next = 0, stay = game.time() + game.random() * 0.5, shun = lit, bee = true, lv = danger.LEVELS[lv], pace = k.speed * (0.88 + 0.24 * game.random()), bad = {} }
     all[id] = w
     return w
 end
@@ -459,7 +477,7 @@ local THINGS = {
 for i, size in { 3, 5, 3, 4, 5, 3, 4, 5, 3, 5, 4, 3, 5, 4, 3 } do
     table.insert(THINGS, { "wall", 12, i / 16 + 0.0625, size })
 end
-local NEST_AT = { { 0, 0 }, { 5.5, 0.15 }, { 6, 0.62 } }
+local NEST_AT = { { 0, 0 }, { 5.5, 0.15 }, { 6, 0.62 }, { 9, 0.28 } }
 
 local function around(c, far, turn)
     local a = (turn + (c.x * 0.37 + c.z * 0.61) % 1) * math.pi * 2 -- (each camp turned its own way, always the same)
@@ -480,7 +498,7 @@ local function furnish(c)
     for i = g.made + 1, NESTS[c.size] do
         local pos = around(c, NEST_AT[i][1], NEST_AT[i][2])
         local hp = NEST_HP + 30 * c.size
-        local id = game.spawn({ kind = "nest", name = "Nest", pos = pos, model = "zombie_nest", size = { x = 1.8, y = 1.9, z = 1.8 }, props = { hp = hp, max_hp = hp } })
+        local id = game.spawn({ kind = "nest", name = "Nest", pos = pos, model = "zombie_nest", size = { x = 1.8, y = 1.9, z = 1.8 }, props = danger.body(hp) })
         if id then
             nests[id] = c
             g.nests += 1
@@ -491,7 +509,7 @@ local function furnish(c)
 end
 
 local function open(c)
-    c.body = { things = {}, nests = 0, made = 0, n = 0, more = game.time() + 25 }
+    c.body = { things = {}, nests = 0, made = 0, n = 0, more = game.time() + AGAIN[c.size] }
     furnish(c)
 end
 
@@ -554,7 +572,7 @@ local function fallen(c, by)
     c.body = nil
     change(c.land, -FALLS[c.size])
     rest[c.land] = REST
-    fought[c.land] = (fought[c.land] or 0) + FIGHT
+    fought[c.land] = (fought[c.land] or 0) + FIGHT[H.level(c.land)]
     game.track("horde_cleared", by)
     host.cleared(c, by, H.WORDS[H.level(c.land)][1])
     local h, far = nearest(hearts(), c)
@@ -567,18 +585,34 @@ local function fallen(c, by)
     end
 end
 
--- Those who live there, on their feet.
-local function fill(c, now)
+-- How many go about under the sky, and is that all there may be?
+local function crowd()
+    local n = 0
+    for _ in all do
+        n += 1
+    end
+    for _, band in warbands.bands do
+        n += if band.floor then 0 else #band.units
+    end
+    return n
+end
+danger.count = crowd
+local function full()
+    return crowd() >= danger.MOST + danger.EACH * math.max(0, #kit.players() - 1)
+end
+
+-- Those who live there, on their feet: many at once while nobody is close enough to see it.
+local function fill(c, now, close)
     local g = c.body
     g.n = 0
     for _, w in all do
         g.n += if w.camp == c and not w.siege then 1 else 0
     end
     if (c.down or 0) > 0 and now > g.more then -- the nests make new ones, slowly
-        g.more = now + 25
+        g.more = now + AGAIN[c.size]
         c.down -= 1
     end
-    if g.n < n_of(c) then
+    for _ = 1, if g.n >= n_of(c) or full() then 0 elseif close < 40 then 1 else math.min(4, n_of(c) - g.n) do
         local pos = around(c, 2.5 + game.random() * (3 + 1.4 * c.size), game.random())
         if walk.height(math.floor(pos.x), math.floor(pos.z)) then
             body(pick_kind(c.size), pos.x, pos.z, { camp = c })
@@ -703,10 +737,173 @@ local function look_out(s, now)
     end
 end
 
+---------------------------------------------------------------- packs, between the camps
+
+-- The land is cut into pieces of danger.PIECE metres. Each has a place for a pack, another one every day; whether one
+-- is there follows from the threat of the land. Nothing of it is saved. Beaten, it is gone until the next day.
+local packs = {} -- "cx,cz" -> false (no room there), or { x, y, z, land, size, heads, down, body, luck }
+local packs_of = 0 -- the day these are from
+local PIECE = danger.PIECE
+local FROM, UNSEEN, GONE = 82, 44, 108 -- metres from a player: a pack is there, but never comes up nearer than this; it is let go
+H.packs = packs
+
+local function luck(a, b, c)
+    local v = math.sin(a * 12.9898 + b * 78.233 + c * 37.719) * 43758.5453
+    return v - math.floor(v)
+end
+
+local function pack_at(cx, cz)
+    local x = math.floor((cx + 0.15 + 0.7 * luck(cx, cz, days + 3)) * PIECE) + 0.5
+    local z = math.floor((cz + 0.15 + 0.7 * luck(cx, cz, days + 5)) * PIECE) + 0.5
+    local here = { x = x, z = z }
+    if select(2, nearest(camps, here)) < 24 or not host.free(x, z) or town.lit(x, z) then
+        return false
+    end
+    local s = host.start()
+    if s and flat(s, here) < 48 then
+        return false
+    end
+    for _, t in town.towns do
+        for _, b in t.builds do
+            if flat(town.middle_of(b), here) < CLEAR then
+                return false
+            end
+        end
+    end
+    local y = level(x, z)
+    return if y then { x = x, y = y, z = z, land = land_of(here), down = 0, luck = luck(cx, cz, days + 7) } else false
+end
+
+local function wake(k)
+    local lv = danger.LEVELS[H.level(k.land)]
+    k.size = H.level(k.land) + 1 -- (which kinds: as in a camp of this size)
+    k.heads = k.heads or game.random(lv.size[1], lv.size[2])
+    k.body, k.at, k.on = true, { x = k.x, z = k.z }, game.time() + 8 + 10 * game.random()
+    for i = 1, k.heads - k.down do
+        local a = i * 2.4
+        local x, z = k.x + math.cos(a) * (0.8 + 0.45 * i), k.z + math.sin(a) * (0.8 + 0.45 * i)
+        if walk.height(math.floor(x), math.floor(z)) then
+            body(pick_kind(k.size), x, z, { camp = k })
+        end
+    end
+end
+
+-- On to another place in its piece of land, all of them together.
+local function wander(k, now)
+    k.on = now + 14 + 16 * game.random()
+    local a, r = game.random() * math.pi * 2, 6 + 10 * game.random()
+    local x, z = k.x + math.cos(a) * r, k.z + math.sin(a) * r
+    if not walk.height(math.floor(x), math.floor(z)) or town.lit(x, z) then
+        return
+    end
+    k.at = { x = x, z = z }
+    for _, w in all do
+        if w.camp == k then
+            local b = w.id * 2.4
+            w.home = { x = x + math.cos(b) * 2.2, z = z + math.sin(b) * 2.2 }
+        end
+    end
+end
+
+local function roam()
+    if packs_of ~= days then -- a new day: other packs. Those somebody is near stay until they are let go.
+        packs_of = days
+        for key, k in table.clone(packs) do
+            if not k or not k.body then
+                packs[key] = nil
+            end
+        end
+    end
+    local hour = game.time_of_day() or 12
+    local more = if hour >= 20 or hour < 5 then danger.NIGHT else 1
+    local fresh = 0
+    for _, q in kit.players() do
+        if not host.playing(q.id) or host.below(q.pos) then
+            continue
+        end
+        local cx, cz = math.floor(q.pos.x / PIECE), math.floor(q.pos.z / PIECE)
+        for dx = -2, 2 do
+            for dz = -2, 2 do
+                local key = (cx + dx) .. "," .. (cz + dz)
+                local k = packs[key]
+                if k == nil and fresh < 4 then
+                    fresh += 1
+                    k = pack_at(cx + dx, cz + dz)
+                    packs[key] = k
+                end
+                if k and not k.body and (not k.heads or k.down < k.heads) and k.luck < danger.LEVELS[H.level(k.land)].packs * more then
+                    local near = math.huge
+                    for _, o in kit.players() do
+                        near = math.min(near, flat(o.pos, k))
+                    end
+                    if near > UNSEEN and near < FROM and not full() then
+                        wake(k)
+                        return -- (one at a time)
+                    end
+                end
+            end
+        end
+    end
+end
+
+local function mind(now)
+    local left = {}
+    for _, w in all do
+        left[w.camp] = true
+    end
+    for _, k in packs do
+        if not k or not k.body then
+            continue
+        end
+        local d = math.huge
+        for _, q in kit.players() do
+            d = math.min(d, flat(q.pos, k.at))
+        end
+        if not left[k] then
+            k.body, k.down = nil, k.heads
+        elseif d > GONE then
+            for _, w in table.clone(all) do
+                if w.camp == k then
+                    forget(w)
+                    game.remove(w.id)
+                end
+            end
+            k.body = nil
+        elseif now > k.on then
+            wander(k, now)
+        end
+    end
+end
+
+-- One of them has seen somebody: whoever is within `far` metres comes, too.
+danger.call = function(pos, prey, far)
+    if not on or not prey then
+        return
+    end
+    local till = game.time() + 12
+    for id, w in all do
+        local e = not w.siege and game.entity(id)
+        if e and flat(e.pos, pos) < far then
+            w.angry, w.angry_till = prey.id, till
+        end
+    end
+    warbands.rouse(pos, far)
+end
+danger.level = function(pos)
+    return if on then H.level(land_of(pos)) else 1
+end
+danger.won = function(pos, heads)
+    if on then
+        local land = land_of(pos)
+        fought[land] = (fought[land] or 0) + heads
+        change(land, -KEPT)
+    end
+end
+
 ---------------------------------------------------------------- what one of them does
 
 local function alive(q)
-    return host.playing(q.id) and not health.is_dead(q.id) and not game.hidden(q.id) and not game.prop(q.id, "hidden")
+    return host.playing(q.id) and not health.is_dead(q.id) and not combat.hidden(q.id)
 end
 
 local function prey_of(w, e, now)
@@ -719,11 +916,11 @@ local function prey_of(w, e, now)
     for _, q in kit.players() do
         local d = kit.dist(q.pos, e.pos)
         local far = if w.angry == q.id and now < w.angry_till then 40 else w.how.sight
-        if d < far and (not best or d < best) and (w.bad[q.id] or 0) < now and alive(q) and not town.lit(q.pos.x, q.pos.z) and (w.siege or flat(q.pos, w.camp) < LEASH) then
+        if d < far and (not best or d < best) and (w.bad[q.id] or 0) < now and alive(q) and not town.lit(q.pos.x, q.pos.z) and (w.siege or flat(q.pos, w.camp) < w.lv.leash) then
             best, prey = d, q
         end
     end
-    for _, u in if w.siege then w.siege.people else {} do
+    for _, u in if w.siege then w.siege.people else danger.troops() do -- (soldiers somebody brought along)
         local d = kit.dist(u.pos, e.pos)
         if d < w.how.sight and (not best or d < best) and game.entity(u.id) then
             best, prey = d, game.entity(u.id)
@@ -878,6 +1075,11 @@ local function think(w, now)
         end
     end
     local prey, d = prey_of(w, e, now)
+    if prey and not w.siege and d < w.how.sight and now > (w.told or 0) then -- it sees them itself: others hear it
+        w.told = now + 12
+        danger.call(e.pos, prey, w.lv.call)
+        game.track("dead_called")
+    end
     if prey then
         if d < w.how.reach + 0.2 and math.abs(prey.pos.y - e.pos.y) < 1.8 then
             if now >= w.next then
@@ -894,11 +1096,16 @@ local function think(w, now)
             end
             return
         end
-        -- (a way is only looked for again when they have moved a good bit)
-        if not w.goal or flat(w.goal, prey.pos) > math.max(0.8, d * 0.25) then
-            w.goal = { x = prey.pos.x, y = prey.pos.y, z = prey.pos.z }
+        -- (a way is only looked for again when they have moved a good bit; each comes from a side of its own)
+        if not w.chased or flat(w.chased, prey.pos) > math.max(0.8, d * 0.25) then
+            local r, a = math.min(1.1, d * 0.2), w.id * 2.4
+            w.chased = { x = prey.pos.x, z = prey.pos.z }
+            w.goal = { x = prey.pos.x + math.cos(a) * r, y = prey.pos.y, z = prey.pos.z + math.sin(a) * r }
+            if not walk.height(math.floor(w.goal.x), math.floor(w.goal.z)) then
+                w.goal.x, w.goal.z = prey.pos.x, prey.pos.z
+            end
         end
-        if walk.go(w, e, w.goal, w.how.reach * 0.6, w.pace * slow, 900) == "stuck" then
+        if walk.go(w, e, w.goal, w.how.reach * 0.4, w.pace * slow, 900) == "stuck" then
             w.bad[prey.id] = now + 4
         end
         if now > (w.call or 0) then
@@ -907,7 +1114,7 @@ local function think(w, now)
         end
         return
     end
-    w.goal = nil
+    w.goal, w.chased = nil, nil
     if w.going then
         walk.go(w, e, { x = w.camp.x, y = w.camp.y, z = w.camp.z }, 4, w.pace, 900)
     elseif w.siege then
@@ -964,6 +1171,8 @@ game.every(0.5, function()
         return
     end
     local now = game.time()
+    roam()
+    mind(now)
     for i = #sieges, 1, -1 do
         local s = sieges[i]
         local seen, left = false, #s.out
@@ -997,7 +1206,7 @@ game.every(0.5, function()
             close(c)
         end
         if c.body then
-            fill(c, now)
+            fill(c, now, d)
         end
     end
 end)
@@ -1099,7 +1308,7 @@ kit.on("death", function(id, by)
     if by then -- (soldiers and towers fight for the land too)
         fought[w.camp.land] = (fought[w.camp.land] or 0) + 1
     end
-    w.camp.down = math.min(HEADS[w.camp.size], (w.camp.down or 0) + 1)
+    w.camp.down = math.min(w.camp.heads or HEADS[w.camp.size], (w.camp.down or 0) + 1)
     local e = game.entity(id)
     sound.at("zombie_die", e.pos, 0.2)
     if lying < 16 then
@@ -1231,6 +1440,7 @@ function H.clear()
     table.clear(all)
     table.clear(nests)
     table.clear(camps)
+    table.clear(packs)
     table.clear(sieges)
 end
 
