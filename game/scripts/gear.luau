@@ -185,6 +185,12 @@ function M.load(res, own)
     return model, { offset = { 0.36, 0.26, 0 } }
 end
 
+-- The model of what is in their right hand, as others see it.
+function M.weapon(p)
+    local w = (goal[p] or shown[p] or {}).hand_r
+    return w and w[1]
+end
+
 function M.forget(p)
     shown[p], goal[p] = nil, nil
 end

@@ -102,6 +102,8 @@ and runs `../tools/cubiq play .`.
 - Effects go through `flair.effect`, not `game.effect`: smoke, splashes, fire and explosions are drawn lifelike (`look real`, the
   table `REAL`), spells like a drawn film. Pieces of blocks (`dust`, `debris`) stay cubes. What burns or falls for as long as it
   does (hearths, braziers, kilns, rain) is named each second to `flair.keep`, only near players.
+- What burns on a weapon goes along it with `within=blade` and `follow` (`sh_blaze`, on the part named like the held model, `gear.weapon`),
+  not on a point near the hand: that stays behind when the weapon swings.
 - The main display is `assets/ui/hud.glass`. Texts have a `max_w`, so the goal, the hints and the places on the right never
   meet; look at it with long texts. In the bag, bench, chest and kiln the stack on the mouse is the
   slot `cur` with `follow`.
