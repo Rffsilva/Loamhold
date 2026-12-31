@@ -166,7 +166,7 @@ cliff_slope = 9.0
 
 [params.land.caves]
 max_depth_m = 56.0
-min_depth_m = 0.0
+min_depth_m = 6.0
 thickness = 0.08500000089406967
 wavelength_m = 34.0
 

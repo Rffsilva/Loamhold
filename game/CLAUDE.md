@@ -549,6 +549,9 @@ replaced. Build nothing for a class before its design is settled.
 - Which land is it: `lands.of(x, z)`, one of the six, never `game.biome` (which also says woods, steppe, foothills and sea). `lands.exact` tells woods from forest.
 - The plains are two entries, "plains" and "steppe": change both alike. The first look at a far place (`lands.of`, `game.ground`) can take 1 to 20 ms: `rest()` between them.
 - Is it dry: `lands.wet(x, z, y)`, never only `y < 1`. `game.ground` is the bed, and rivers and lakes lie above the height of the sea.
+- Natural caves never open in the ground one walks on (Ricardo, 2026-12-31: people fell into holes hidden by wheat): `min_depth_m` of
+  `params.land.caves` stays 6 or more. They open only in cliffs; the ways down are the deep's own doors. Anything new that digs a hole
+  needs a rim or a landmark, and nothing growing close to it.
 - Ore depths in world.toml (`below_m`) are heights above the sea, not depths: the mountains reach 130 m.
 - Worlds begin up to 70 km out. A key for a place is `(x + 524288) * 1048576 + z + 524288`, never a smaller one.
 - Lairs and cities are kilometres apart (`SITES`); `lands.way` says where one lies, `signs.luau` tells it on the way into a land.
