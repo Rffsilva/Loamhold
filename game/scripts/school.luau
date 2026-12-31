@@ -12,6 +12,7 @@ local kit = require("kit/core")
 local saves = require("saves")
 local classes = require("classes")
 local C = require("combat")
+local people = require("people")
 local aim = require("aim")
 local gear = require("gear")
 
@@ -243,7 +244,7 @@ function M.glow(p, how)
         lit[p] = m
     end
     local dull = (C.of(p).dull or 0) * C.crit_first(p)
-    local step = if not how or not game.entity(p) then 0 else 1 + math.min(3, math.floor(dull * 4.2))
+    local step = if not how or not game.entity(p) or people.formed(p) then 0 else 1 + math.min(3, math.floor(dull * 4.2))
     local el = how and how.el
     local own = not aim.third(p) and not aim.own.on(p) -- (an animal shape or a suit: only the weapon is seen)
     local look = if step == 0 then "" else how.class .. step .. (el or "") .. (if own then "o" else gear.weapon(p) or "")
