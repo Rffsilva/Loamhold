@@ -447,6 +447,7 @@ at the highest level groups overlap, so pulling one brings the next, and you pre
   which makes up for it by the prop `tough`: all of it in calm land, half in deadly land. Raids and sieges on towns keep the numbers of level 1.
 - Anybody who picks prey asks `combat.taunted`, `combat.hidden` and `danger.troops()` (soldiers more than 60 m from their town). Soldiers who follow or attack
   go on thinking while their town is asleep (`followers` in town.luau).
+- Whoever comes back to a world stands unseen (`H.arrived`, a buff with `dark`) until they take a few steps or strike, 60 s at most.
 - Peaceful worlds have no packs, no camps and no guards. To measure: how many are within 80 m on a walk (about 50 in deadly land, 1 before 0.42).
 
 ## The story: pages
