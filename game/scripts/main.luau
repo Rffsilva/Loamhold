@@ -5338,6 +5338,9 @@ function enter_world(p, hero, first)
         pets.enter(p)
     end
     local function dress()
+        if saves.data(p, "at") then
+            horde.arrived(p)
+        end
         local suit = saves.data(p, "suit")
         if suit and suits.BY_ID[suit] and trees.suit_open(p, suit) then
             suits.wear(p, suit)

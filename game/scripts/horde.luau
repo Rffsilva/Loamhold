@@ -1269,7 +1269,41 @@ end
 
 ---------------------------------------------------------------- struck, and beaten
 
+-- Whoever comes back to where they left the world may stand among the dead: these do not notice them
+-- until they have done something (a few steps, a blow), and ARRIVED seconds at most.
+local ARRIVED, STEPS, HEAD_START = 60, 3, 10
+local arrived = {}
+function H.arrived(p)
+    local e = game.entity(p)
+    if e then
+        arrived[p] = { x = e.pos.x, z = e.pos.z }
+        combat.buff(p, "arrived", ARRIVED, { dark = true, on_end = function()
+            arrived[p] = nil
+        end })
+        if on and H.level(land_of(e.pos)) > 2 and not town.lit(e.pos.x, e.pos.z) and not host.below(e.pos) then
+            kit.message(p, "The dead have not noticed you yet.", 6)
+        end
+    end
+end
+game.every(0.25, function()
+    for p, at in table.clone(arrived) do
+        local e = game.entity(p)
+        if not e then
+            arrived[p] = nil
+        elseif not at.off and flat(e.pos, at) > STEPS then
+            at.off = true
+            local b = combat.of(p).buffs.arrived
+            if b then
+                b.ends = math.min(b.ends, game.time() + HEAD_START)
+            end
+        end
+    end
+end)
+
 kit.on("damage", function(id, _, by)
+    if by and arrived[by] and by ~= id then
+        combat.unbuff(by, "arrived")
+    end
     local w = all[id]
     if w then
         walk.halt(w) -- it may be thrown: where it lands the way is found anew
