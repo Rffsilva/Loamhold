@@ -94,6 +94,9 @@ local function show_foe(p, e, left)
     if host.has_class(p) then
         return -- the class bar shows its own target
     end
+    if e.kind == "boss" and combat.boss[p] then
+        return -- its own bar is up
+    end
     foe_turn[p] = (foe_turn[p] or 0) + 1
     local mine = foe_turn[p]
     local name = if e.name ~= "" then e.name elseif e.kind == "animal" then string.gsub(e.props.species or "animal", "^%l", string.upper) else NAMES[e.kind] or e.kind

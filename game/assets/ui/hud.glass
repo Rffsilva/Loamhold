@@ -21,7 +21,7 @@ shape at=right w=90 h=full x=18 fill=#E02020/0>#E02020/75:right if=hurt_r
 
 plate goalp at=top_left gap=12 across=middle if=goal enter=left,0.25
   icon flag-banner .gold icon_size=26
-  text "{goal}" size=22 color=accent max_w=370
+  text "{goal}" size=22 color=accent max_w=460
 
 plate wherep at=top_right pad=16,10
   col gap=5 across=end
@@ -44,10 +44,10 @@ col top at=top gap=8 across=middle
     text "{boss_tip}" size=22 color=#B8F0FF max_w=600 text=center outline=2,black/70 drop=0,2,4,black/70 if=boss_tip
   col foec gap=4 across=middle if=foe enter=fade,0.15
     text "{foe}" size=24 color=white outline=2,black/70 drop=0,2,4,black/70
-    bar foeb value=foe_hp h=18 w=420 full=#D8432F react=foe_hp,flash
+    bar foeb value=foe_hp h=18 w=420 full=#D8432F react=foe_hp,flash if=foe_hp
   col foec2 gap=4 across=middle if=foe2 enter=fade,0.15
     text "{foe2}" size=24 color=white outline=2,black/70 drop=0,2,4,black/70
-    bar foeb2 value=foe2_hp h=18 w=420 full=#D8432F react=foe2_hp,flash
+    bar foeb2 value=foe2_hp h=18 w=420 full=#D8432F react=foe2_hp,flash if=foe2_hp
   plate sackp pad=14,6 if=sack
     text "{sack}" size=22 color=accent
   plate hintp pad=18,8 if=hint enter=fade,0.15
