@@ -10,7 +10,7 @@ style plate fill=#14141A/95 corner=round,8 line=none pad=12,8
 style slot fill=#3A3A44 corner=round,6 line=2,black/40
 preview t_made=true
 preview tm_flour="12"
-preview tr_flour="+3/min  2/3 at work"
+preview tr_flour="+3/min, needs 1 more"
 preview tq_flour="#A8E898"
 preview tc_flour="#FFFFFF"
 preview t_food="240"
@@ -25,8 +25,8 @@ preview t_g1="House 1/2"
 preview t_gc1="#E8E8EC"
 preview t_g2="Farm 1/1"
 preview t_gc2="#8CFF6A"
-preview t_popq="6 more fit"
-preview tr_food="+34/min  4/4 at work"
+preview t_popq="room for 6"
+preview tr_food="+34/min"
 preview tq_food="#A8E898"
 preview tc_food="#FFFFFF"
 preview t_line="Right click: send them there, to work, to build or to fight"
@@ -60,8 +60,11 @@ preview ta6={"icon": "i_t_wall", "dim": false, "on": true}
 preview ta7={"icon": "i_t_gate", "dim": false, "on": false}
 preview ta8={"icon": "i_t_tower", "dim": true, "on": false}
 preview ta9={"icon": "i_t_stop", "dim": false, "on": false}
-preview tr_wood="+12/min  3/4 at work" tq_wood="#A8E898" tc_wood="#FFFFFF" tr_stone="+12/min  3/4 at work" tq_stone="#A8E898" tc_stone="#FFFFFF" tr_gold="+12/min  3/4 at work" tq_gold="#A8E898" tc_gold="#FFFFFF" tr_coal="+12/min  3/4 at work" tq_coal="#A8E898" tc_coal="#FFFFFF" tr_planks="+12/min  3/4 at work" tq_planks="#A8E898" tc_planks="#FFFFFF" tr_bread="+12/min  3/4 at work" tq_bread="#A8E898" tc_bread="#FFFFFF" tr_tools="+12/min  3/4 at work" tq_tools="#A8E898" tc_tools="#FFFFFF" t_coal="1240 / 1500" t_evtext="Good food gets them well at once. Without it, all work at half speed for a while."
-preview hint="House is ready." t_agego=true t_treats="Jam 12    Iron 5" tm_planks="98" tm_bread="121" tm_tools="0" tr_planks="+0/min  0/0 at work" tr_bread="+3/min  1/3 at work" tr_tools="+0/min  0/3 at work"
+preview tr_wood="+12/min, needs 1 more" tq_wood="#A8E898" tc_wood="#FFFFFF" tr_stone="+12/min, needs 1 more" tq_stone="#A8E898" tc_stone="#FFFFFF" tr_gold="+12/min, needs 1 more" tq_gold="#A8E898" tc_gold="#FFFFFF" tr_coal="+12/min, needs 1 more" tq_coal="#A8E898" tc_coal="#FFFFFF" tr_planks="+12/min, needs 1 more" tq_planks="#A8E898" tc_planks="#FFFFFF" tr_bread="+12/min, needs 1 more" tq_bread="#A8E898" tc_bread="#FFFFFF" tr_tools="+12/min, needs 1 more" tq_tools="#A8E898" tc_tools="#FFFFFF" t_coal="1240 / 1500" t_evtext="Good food gets them well at once. Without it, all work at half speed for a while."
+preview t_low=150
+preview t_menu=true tm_name="Sawmill" tm_cost="120 wood" tm_about="Saws 2 wood into 1 plank: for upgrades and later buildings" t_up="Can be upgraded now"
+preview t_rows=[{"name": "Settlement", "state": "Open", "brings": "Homes, wheat, wood and a market", "color": "#C8C8D0", "fill": "#FFFFFF0C", "eco": [{"name": "Farm", "icon": "i_t_farm", "key": "X", "fill": "#22331E", "line": "#4E7A3A", "color": "#A8D890", "mark": "✓"}, {"name": "Woodcutter camp", "icon": "i_t_camp", "key": "C", "fill": "#3E4A34", "line": "#8CB060", "color": "#FFFFFF"}], "adm": [{"name": "House", "icon": "i_t_house", "key": "Z", "fill": "#3E4A34", "line": "#8CB060", "color": "#FFFFFF"}, {"name": "Warehouse", "icon": "i_t_store", "key": "V", "fill": "#3E4A34", "line": "#8CB060", "color": "#FFFFFF"}, {"name": "Market", "icon": "i_t_market", "key": "N", "fill": "#2C2C34", "line": "#4A4A55", "color": "#B8B8C2"}], "mil": [], "def": []}, {"name": "Village", "state": "Your age now", "brings": "Militia and slingers, wooden walls, level 2 of every building", "color": "#FFE9A8", "fill": "#FFE9A81C", "eco": [{"name": "Mill", "icon": "i_t_mill", "key": "M", "fill": "#3E4A34", "line": "#8CB060", "color": "#FFFFFF"}, {"name": "Sawmill", "icon": "i_t_sawmill", "key": "J", "fill": "#3E4A34", "line": "#8CB060", "color": "#FFFFFF"}, {"name": "Quarry", "icon": "i_t_quarry", "key": "K", "fill": "#3E4A34", "line": "#8CB060", "color": "#FFFFFF"}, {"name": "Gold mine", "icon": "i_t_goldmine", "key": "L", "fill": "#3E4A34", "line": "#8CB060", "color": "#FFFFFF"}], "adm": [{"name": "Road", "icon": "i_t_road", "key": null, "fill": "#3E4A34", "line": "#8CB060", "color": "#FFFFFF"}, {"name": "Well", "icon": "i_t_well", "key": null, "fill": "#3E4A34", "line": "#8CB060", "color": "#FFFFFF"}], "mil": [{"name": "Archery range", "icon": "i_t_range", "key": "O", "fill": "#3E4A34", "line": "#8CB060", "color": "#FFFFFF"}, {"name": "Barracks", "icon": "i_t_barracks", "key": "P", "fill": "#3E4A34", "line": "#8CB060", "color": "#FFFFFF"}], "def": [{"name": "Palisade", "icon": "i_t_wall", "key": "I", "fill": "#3E4A34", "line": "#8CB060", "color": "#FFFFFF"}, {"name": "Gate", "icon": "i_t_gate", "key": "U", "fill": "#3E4A34", "line": "#8CB060", "color": "#FFFFFF"}, {"name": "Watchtower", "icon": "i_t_tower", "key": null, "fill": "#3E4A34", "line": "#8CB060", "color": "#FFFFFF"}]}, {"name": "Town", "state": "Next age", "brings": "Swordsmen, archers and riders, walls half of stone", "color": "#8C8C98", "fill": "#00000040", "eco": [{"name": "Bakery", "icon": "i_t_bakery", "key": null, "fill": "#1C1C22", "line": "#2A2A32", "color": "#74747E", "dim": true}, {"name": "Coal pit", "icon": "i_t_coalpit", "key": null, "fill": "#1C1C22", "line": "#2A2A32", "color": "#74747E", "dim": true}, {"name": "Iron mine", "icon": "i_t_ironmine", "key": null, "fill": "#1C1C22", "line": "#2A2A32", "color": "#74747E", "dim": true}, {"name": "Firework workshop", "icon": "i_fireworks", "key": null, "fill": "#1C1C22", "line": "#2A2A32", "color": "#74747E", "dim": true}], "adm": [{"name": "Station", "icon": "i_t_station", "key": null, "fill": "#1C1C22", "line": "#2A2A32", "color": "#74747E", "dim": true}], "mil": [{"name": "Stable", "icon": "i_t_stable", "key": null, "fill": "#1C1C22", "line": "#2A2A32", "color": "#74747E", "dim": true}], "def": []}, {"name": "City", "state": "Later", "brings": "Knights, crossbowmen and lancers, stone walls, level 3 of every building", "color": "#8C8C98", "fill": "#00000040", "eco": [{"name": "Smithy", "icon": "i_t_smithy", "key": null, "fill": "#1C1C22", "line": "#2A2A32", "color": "#74747E", "dim": true}], "adm": [{"name": "The Triumphal Arch", "icon": "i_t_wonder", "key": null, "fill": "#1C1C22", "line": "#2A2A32", "color": "#74747E", "dim": true}], "mil": [], "def": []}]
+preview hint="House is ready." t_agego=true t_treats="Jam 12    Iron 5" tm_planks="98" tm_bread="121" tm_tools="0" tr_planks="nobody makes it" tr_bread="+3/min, needs 2 more" tr_tools="+0/min, needs 3 more"
 preview ta10={"icon":"i_t_range"}
 preview ta11={"icon":"i_t_range"}
 preview ta12={"icon":"i_t_range"}
@@ -78,27 +81,27 @@ col w=full h=full gap=8 across=middle pad=14
           picture "i_wheat" w=42 h=42
           col gap=0
             text "{t_food}" size=23 color={tc_food} lead=1.05
-            small "{tr_food}" color={tq_food}
+            small "{tr_food}" color={tq_food} if=tr_food
         row gap=8 across=middle w=206
           picture "i_log" w=42 h=42
           col gap=0
             text "{t_wood}" size=23 color={tc_wood} lead=1.05
-            small "{tr_wood}" color={tq_wood}
+            small "{tr_wood}" color={tq_wood} if=tr_wood
         row gap=8 across=middle w=206
           picture "i_stone" w=42 h=42
           col gap=0
             text "{t_stone}" size=23 color={tc_stone} lead=1.05
-            small "{tr_stone}" color={tq_stone}
+            small "{tr_stone}" color={tq_stone} if=tr_stone
         row gap=8 across=middle w=206
           picture "i_gold" w=42 h=42
           col gap=0
             text "{t_gold}" size=23 color={tc_gold} lead=1.05
-            small "{tr_gold}" color={tq_gold}
+            small "{tr_gold}" color={tq_gold} if=tr_gold
         row gap=8 across=middle w=206
           picture "i_coal" w=42 h=42
           col gap=0
             text "{t_coal}" size=23 color={tc_coal} lead=1.05
-            small "{tr_coal}" color={tq_coal}
+            small "{tr_coal}" color={tq_coal} if=tr_coal
         row gap=8 across=middle w=150
           picture "i_t_villager" w=42 h=42
           col gap=0
@@ -110,32 +113,100 @@ col w=full h=full gap=8 across=middle pad=14
           picture "i_flour" w=42 h=42
           col gap=0
             text "{tm_flour}" size=23 color={tc_flour} lead=1.05
-            small "{tr_flour}" color={tq_flour}
+            small "{tr_flour}" color={tq_flour} if=tr_flour
         row gap=8 across=middle w=206 if=t_made
           picture "i_planks" w=42 h=42
           col gap=0
             text "{tm_planks}" size=23 color={tc_planks} lead=1.05
-            small "{tr_planks}" color={tq_planks}
+            small "{tr_planks}" color={tq_planks} if=tr_planks
         row gap=8 across=middle w=206 if=t_made
           picture "i_bread" w=42 h=42
           col gap=0
             text "{tm_bread}" size=23 color={tc_bread} lead=1.05
-            small "{tr_bread}" color={tq_bread}
+            small "{tr_bread}" color={tq_bread} if=tr_bread
         row gap=8 across=middle w=206 if=t_made
           picture "i_tools" w=42 h=42
           col gap=0
             text "{tm_tools}" size=23 color={tc_tools} lead=1.05
-            small "{tr_tools}" color={tq_tools}
+            small "{tr_tools}" color={tq_tools} if=tr_tools
         space grow=1
         button tt_idle "{t_idle}" if=t_idle size=18 w=200 h=42 pad=4 fill=#FFB060 color=#201408
       text "{t_treats}" color=#FFE9A8 w=full text=middle if=t_treats
-  plate if=t_raid w=1000
+  plate if=t_raid&!t_menu w=1000
     row w=full gap=12 across=middle
       col grow=1 gap=1
         text "{t_raidh}" size=25 color={t_raidc} w=full text=middle
         text "{t_raid}" size=19 w=full text=middle
       button t_look "Look (T)" size=19 w=150 h=40 pad=4 .danger
-  row w=full grow=1 along=apart across=start
+  plate if=t_menu w=full max_w=1700 h=800 pad=12,16 fill=#14141A/97
+    col w=full gap=7
+      row w=full gap=12 across=middle
+        text "Build" size=30 color=#FFE9A8
+        text "{tm_news}" size=20 color=#FFB060 grow=1 if=tm_news
+        space grow=1 if=!tm_news
+        button t_clear "Tear down walls" size=18 w=210 h=42 pad=4 .quiet
+        button t_back "Back (B)" size=18 w=150 h=42 pad=4 .quiet
+      row w=full gap=10 pad=8,0
+        space w=15%
+        col w=25.6% gap=0
+          text "Economy" size=22 color=#FFFFFF lead=1.1
+          text "makes goods" size=18 color=#A4A4AE lead=1.1
+        col w=25.6% gap=0
+          text "Administration" size=22 color=#FFFFFF lead=1.1
+          text "homes, stores, trade, travel" size=18 color=#A4A4AE lead=1.1
+        col w=12.8% gap=0
+          text "Military" size=22 color=#FFFFFF lead=1.1
+          text "trains soldiers" size=18 color=#A4A4AE lead=1.1
+        col w=19.2% gap=0
+          text "Defence" size=22 color=#FFFFFF lead=1.1
+          text "keeps the enemy out" size=18 color=#A4A4AE lead=1.1
+      col w=full gap=7 each=t_rows as=row
+        card w=full h=138 pad=8,6 fill={row.fill} line=none
+          row w=full h=full gap=10 across=middle
+            col w=15% gap=1
+              text "{row.name}" size=26 color={row.color} lead=1.1
+              text "{row.state}" size=19 color={row.color} lead=1.15
+              text "{row.brings}" size=16 color=#A4A4AE lead=1.15
+            row w=25.6% h=full gap=6
+              button eco each=row.eco as=it w=23.6% h=124 pad=3,4 fill={it.fill} line=2,{it.line} shadow=none say="{it.name}"
+                stack w=full h=full
+                  picture "{it.icon}" w=62 h=62 at=top y=2 if=!it.dim
+                  picture "{it.icon}" w=62 h=62 at=top y=2 opacity=0.35 if=it.dim
+                  text "{it.key}" at=top_left x=3 y=0 size=16 color=#FFE9A8 outline=2,black if=it.key
+                  text "{it.mark}" at=top_right x=-4 y=0 size=20 color=#8CFF6A outline=2,black if=it.mark
+                  text "{it.name}" at=bottom w=full size=15.5 lead=1.0 text=middle color={it.color}
+            row w=25.6% h=full gap=6
+              button adm each=row.adm as=it w=23.6% h=124 pad=3,4 fill={it.fill} line=2,{it.line} shadow=none say="{it.name}"
+                stack w=full h=full
+                  picture "{it.icon}" w=62 h=62 at=top y=2 if=!it.dim
+                  picture "{it.icon}" w=62 h=62 at=top y=2 opacity=0.35 if=it.dim
+                  text "{it.key}" at=top_left x=3 y=0 size=16 color=#FFE9A8 outline=2,black if=it.key
+                  text "{it.mark}" at=top_right x=-4 y=0 size=20 color=#8CFF6A outline=2,black if=it.mark
+                  text "{it.name}" at=bottom w=full size=15.5 lead=1.0 text=middle color={it.color}
+            row w=12.8% h=full gap=6
+              button mil each=row.mil as=it w=48% h=124 pad=3,4 fill={it.fill} line=2,{it.line} shadow=none say="{it.name}"
+                stack w=full h=full
+                  picture "{it.icon}" w=62 h=62 at=top y=2 if=!it.dim
+                  picture "{it.icon}" w=62 h=62 at=top y=2 opacity=0.35 if=it.dim
+                  text "{it.key}" at=top_left x=3 y=0 size=16 color=#FFE9A8 outline=2,black if=it.key
+                  text "{it.mark}" at=top_right x=-4 y=0 size=20 color=#8CFF6A outline=2,black if=it.mark
+                  text "{it.name}" at=bottom w=full size=15.5 lead=1.0 text=middle color={it.color}
+            row w=19.2% h=full gap=6
+              button def each=row.def as=it w=31.8% h=124 pad=3,4 fill={it.fill} line=2,{it.line} shadow=none say="{it.name}"
+                stack w=full h=full
+                  picture "{it.icon}" w=62 h=62 at=top y=2 if=!it.dim
+                  picture "{it.icon}" w=62 h=62 at=top y=2 opacity=0.35 if=it.dim
+                  text "{it.key}" at=top_left x=3 y=0 size=16 color=#FFE9A8 outline=2,black if=it.key
+                  text "{it.mark}" at=top_right x=-4 y=0 size=20 color=#8CFF6A outline=2,black if=it.mark
+                  text "{it.name}" at=bottom w=full size=15.5 lead=1.0 text=middle color={it.color}
+      card w=full h=92 pad=14,8 fill=#00000060 line=none
+        col w=full gap=2
+          row gap=14 across=middle
+            text "{tm_name}" size=23 color=#FFE9A8
+            text "{tm_cost}" size=20 color=#FFFFFF if=tm_cost
+            text "{tm_why}" size=18 color=#FFB060 if=tm_why
+          text "{tm_about}" size=19 color=#DCDCE2
+  row w=full grow=1 along=apart across=start if=!t_menu
     col gap=8 w=340
       plate w=full if=t_age
         col w=full gap=3
@@ -165,81 +236,86 @@ col w=full h=full gap=8 across=middle pad=14
           small "{t_evt5}" size=18
           button ev_yes "{t_evy}" size=18 w=full min_h=44 pad=6 fill=#4E7A3A color={t_evc}
           button ev_no "{t_evn}" size=18 w=full min_h=44 pad=6 .quiet
-  col w=1400 gap=6 across=start
+  space grow=1 if=t_menu
+  col w=1400 gap=6 across=start if=!t_menu
     plate if=t_groups
       text "{t_groups}" color=#FFE9A8
-    plate w=full
-      col w=full gap=6
+    plate w=full h={t_low}
+      col w=full h=full gap=6 along=apart
         row w=full gap=16 along=apart across=start
-          col grow=1 gap=6
+          col grow=1 gap=4
             text "{t_title}" size=25 color=#FFE9A8 w=full
             text "{t_line}" size=20 w=full
-          col gap=6
-            row gap=6 h=68
-              stack w=68 h=68
-                slot ta1 value=ta1 w=68 h=68 click if=ta1
-                text "{tk1}" at=top_left x=4 y=0 size=17 color=#FFE9A8 outline=2,black if=tk1
-              stack w=68 h=68
-                slot ta2 value=ta2 w=68 h=68 click if=ta2
-                text "{tk2}" at=top_left x=4 y=0 size=17 color=#FFE9A8 outline=2,black if=tk2
-              stack w=68 h=68
-                slot ta3 value=ta3 w=68 h=68 click if=ta3
-                text "{tk3}" at=top_left x=4 y=0 size=17 color=#FFE9A8 outline=2,black if=tk3
-              stack w=68 h=68
-                slot ta4 value=ta4 w=68 h=68 click if=ta4
-                text "{tk4}" at=top_left x=4 y=0 size=17 color=#FFE9A8 outline=2,black if=tk4
-              stack w=68 h=68
-                slot ta5 value=ta5 w=68 h=68 click if=ta5
-                text "{tk5}" at=top_left x=4 y=0 size=17 color=#FFE9A8 outline=2,black if=tk5
-              stack w=68 h=68
-                slot ta6 value=ta6 w=68 h=68 click if=ta6
-                text "{tk6}" at=top_left x=4 y=0 size=17 color=#FFE9A8 outline=2,black if=tk6
-              stack w=68 h=68
-                slot ta7 value=ta7 w=68 h=68 click if=ta7
-                text "{tk7}" at=top_left x=4 y=0 size=17 color=#FFE9A8 outline=2,black if=tk7
-              stack w=68 h=68
-                slot ta8 value=ta8 w=68 h=68 click if=ta8
-                text "{tk8}" at=top_left x=4 y=0 size=17 color=#FFE9A8 outline=2,black if=tk8
-              stack w=68 h=68
-                slot ta9 value=ta9 w=68 h=68 click if=ta9
-                text "{tk9}" at=top_left x=4 y=0 size=17 color=#FFE9A8 outline=2,black if=tk9
-              stack w=68 h=68
-                slot ta10 value=ta10 w=68 h=68 click if=ta10
-                text "{tk10}" at=top_left x=4 y=0 size=17 color=#FFE9A8 outline=2,black if=tk10
-              stack w=68 h=68
-                slot ta11 value=ta11 w=68 h=68 click if=ta11
-                text "{tk11}" at=top_left x=4 y=0 size=17 color=#FFE9A8 outline=2,black if=tk11
-              stack w=68 h=68
-                slot ta12 value=ta12 w=68 h=68 click if=ta12
-                text "{tk12}" at=top_left x=4 y=0 size=17 color=#FFE9A8 outline=2,black if=tk12
-            row gap=6 h=68
-              stack w=68 h=68
-                slot ta13 value=ta13 w=68 h=68 click if=ta13
+            text "<#FFD95E>▲</> {t_upyes}" size=18 w=full color=#FFE9A8 if=t_upyes
+            text "<#FF5A4A>▲</> {t_upno}" size=18 w=full color=#FFB0A4 if=t_upno
+            text "{t_about}" size=17 w=full color=#B4B4BE if=t_about
+          col gap=6 across=end
+            row gap=12 across=middle
+              row gap=6 h=68 if=ta1
+                stack w=68 h=68 if=ta1
+                  slot ta1 value=ta1 w=68 h=68 click
+                  text "{tk1}" at=top_left x=4 y=0 size=17 color=#FFE9A8 outline=2,black if=tk1
+                stack w=68 h=68 if=ta2
+                  slot ta2 value=ta2 w=68 h=68 click
+                  text "{tk2}" at=top_left x=4 y=0 size=17 color=#FFE9A8 outline=2,black if=tk2
+                stack w=68 h=68 if=ta3
+                  slot ta3 value=ta3 w=68 h=68 click
+                  text "{tk3}" at=top_left x=4 y=0 size=17 color=#FFE9A8 outline=2,black if=tk3
+                stack w=68 h=68 if=ta4
+                  slot ta4 value=ta4 w=68 h=68 click
+                  text "{tk4}" at=top_left x=4 y=0 size=17 color=#FFE9A8 outline=2,black if=tk4
+                stack w=68 h=68 if=ta5
+                  slot ta5 value=ta5 w=68 h=68 click
+                  text "{tk5}" at=top_left x=4 y=0 size=17 color=#FFE9A8 outline=2,black if=tk5
+                stack w=68 h=68 if=ta6
+                  slot ta6 value=ta6 w=68 h=68 click
+                  text "{tk6}" at=top_left x=4 y=0 size=17 color=#FFE9A8 outline=2,black if=tk6
+                stack w=68 h=68 if=ta7
+                  slot ta7 value=ta7 w=68 h=68 click
+                  text "{tk7}" at=top_left x=4 y=0 size=17 color=#FFE9A8 outline=2,black if=tk7
+                stack w=68 h=68 if=ta8
+                  slot ta8 value=ta8 w=68 h=68 click
+                  text "{tk8}" at=top_left x=4 y=0 size=17 color=#FFE9A8 outline=2,black if=tk8
+                stack w=68 h=68 if=ta9
+                  slot ta9 value=ta9 w=68 h=68 click
+                  text "{tk9}" at=top_left x=4 y=0 size=17 color=#FFE9A8 outline=2,black if=tk9
+                stack w=68 h=68 if=ta10
+                  slot ta10 value=ta10 w=68 h=68 click
+                  text "{tk10}" at=top_left x=4 y=0 size=17 color=#FFE9A8 outline=2,black if=tk10
+                stack w=68 h=68 if=ta11
+                  slot ta11 value=ta11 w=68 h=68 click
+                  text "{tk11}" at=top_left x=4 y=0 size=17 color=#FFE9A8 outline=2,black if=tk11
+                stack w=68 h=68 if=ta12
+                  slot ta12 value=ta12 w=68 h=68 click
+                  text "{tk12}" at=top_left x=4 y=0 size=17 color=#FFE9A8 outline=2,black if=tk12
+              button t_build "Build (B)" .primary size=24 w=190 h=68 pad=4
+            row gap=6 h=68 if=ta13
+              stack w=68 h=68 if=ta13
+                slot ta13 value=ta13 w=68 h=68 click
                 text "{tk13}" at=top_left x=4 y=0 size=17 color=#FFE9A8 outline=2,black if=tk13
-              stack w=68 h=68
-                slot ta14 value=ta14 w=68 h=68 click if=ta14
-                text "{tk14}" at=top_left x=4 y=0 size=17 color=#FFE9A8 outline=2,black if=tk14
-              stack w=68 h=68
-                slot ta15 value=ta15 w=68 h=68 click if=ta15
-              stack w=68 h=68
-                slot ta16 value=ta16 w=68 h=68 click if=ta16
-              stack w=68 h=68
-                slot ta17 value=ta17 w=68 h=68 click if=ta17
-              stack w=68 h=68
-                slot ta18 value=ta18 w=68 h=68 click if=ta18
-              stack w=68 h=68
-                slot ta19 value=ta19 w=68 h=68 click if=ta19
-              stack w=68 h=68
-                slot ta20 value=ta20 w=68 h=68 click if=ta20
-              stack w=68 h=68
-                slot ta21 value=ta21 w=68 h=68 click if=ta21
-              stack w=68 h=68
-                slot ta22 value=ta22 w=68 h=68 click if=ta22
-              stack w=68 h=68
-                slot ta23 value=ta23 w=68 h=68 click if=ta23
-              stack w=68 h=68
-                slot ta24 value=ta24 w=68 h=68 click if=ta24
-        small "Pull a box: choose people     Right click: send them     Right button or W A S D: move     Wheel: height     Q R: turn     Dot: all idle     T: raid     Ctrl + 1 to 9: group" w=full text=middle
+              stack w=68 h=68 if=ta14
+                slot ta14 value=ta14 w=68 h=68 click
+              stack w=68 h=68 if=ta15
+                slot ta15 value=ta15 w=68 h=68 click
+              stack w=68 h=68 if=ta16
+                slot ta16 value=ta16 w=68 h=68 click
+              stack w=68 h=68 if=ta17
+                slot ta17 value=ta17 w=68 h=68 click
+              stack w=68 h=68 if=ta18
+                slot ta18 value=ta18 w=68 h=68 click
+              stack w=68 h=68 if=ta19
+                slot ta19 value=ta19 w=68 h=68 click
+              stack w=68 h=68 if=ta20
+                slot ta20 value=ta20 w=68 h=68 click
+              stack w=68 h=68 if=ta21
+                slot ta21 value=ta21 w=68 h=68 click
+              stack w=68 h=68 if=ta22
+                slot ta22 value=ta22 w=68 h=68 click
+              stack w=68 h=68 if=ta23
+                slot ta23 value=ta23 w=68 h=68 click
+              stack w=68 h=68 if=ta24
+                slot ta24 value=ta24 w=68 h=68 click
+        text "Left click: choose     Right click: send there     Pull with the right button: turn the view     W A S D: move     Wheel: height     <#FFD95E>▲</> can be upgraded     <#FF5A4A>▲</> goods or something else missing" size=16 color=#C8C8D0 w=full text=middle
 
 panel at=center w=1000 gap=8 if=t_help fill=#14141A/96
   text "Running your town" size=32 color=#FFE9A8 w=full text=middle
@@ -260,10 +336,19 @@ panel at=center w=1000 gap=8 if=t_help fill=#14141A/96
     text "on the ground with a hall chosen: where new people go" size=20 grow=1
   row gap=16 w=full
     text "W A S D, arrows" size=20 w=260 color=#8CFF6A
-    text "move the view. Or pull it with the right button, or go to the edge" size=20 grow=1
+    text "move the view. Or pull the land with the middle button, or go to the edge" size=20 grow=1
   row gap=16 w=full
-    text "Wheel, Q, R" size=20 w=260 color=#8CFF6A
-    text "height, turn left, turn right" size=20 grow=1
+    text "Pull, right button" size=20 w=260 color=#8CFF6A
+    text "turn and tilt the view. Q and R: an eighth round" size=20 grow=1
+  row gap=16 w=full
+    text "Wheel" size=20 w=260 color=#8CFF6A
+    text "nearer and further" size=20 grow=1
+  row gap=16 w=full
+    text "B" size=20 w=260 color=#8CFF6A
+    text "what you can build, by age and by what it is for" size=20 grow=1
+  row gap=16 w=full
+    text "Shift + pull, with walls" size=20 w=260 color=#8CFF6A
+    text "a box over walls and gates tears them down" size=20 grow=1
   row gap=16 w=full
     text "Ctrl + 1 to 9" size=20 w=260 color=#8CFF6A
     text "make a group. 1 to 9 chooses it, twice goes there" size=20 grow=1
@@ -278,7 +363,7 @@ panel at=center w=1000 gap=8 if=t_help fill=#14141A/96
     text "go to those chosen, to the town center" size=20 grow=1
   row gap=16 w=full
     text "The letters in the slots" size=20 w=260 color=#8CFF6A
-    text "the slots at the bottom" size=20 grow=1
+    text "the slots at the bottom, and the buildings in the menu" size=20 grow=1
   row gap=16 w=full
     text "Delete, twice" size=20 w=260 color=#8CFF6A
     text "tear the chosen building down (wait 2 seconds between)" size=20 grow=1

@@ -384,6 +384,9 @@ function M.clear_tree(x, y, z, top, wide)
     local low = math.max(y + 2, top - 5)
     land.box({ x = x, y = y, z = z }, { x = x + 1, y = top + 1, z = z + 1 }, nil)
     land.box({ x = x - wide, y = low, z = z - wide }, { x = x + wide + 1, y = top + 4, z = z + wide + 1 }, nil)
+    if M.cleared then -- (town.luau: a wall beside it stays whole)
+        M.cleared(x - wide, z - wide, x + wide + 1, z + wide + 1)
+    end
 end
 
 function M.forget_tree(node)

@@ -207,10 +207,19 @@
       ]
     },
     {
+      "ticks": 2,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "t_build"
+        }
+      ]
+    },
+    {
       "ticks": 3,
       "inputs": [
         {
-          "click": "ta1",
+          "click": "adm.1.1",
           "bot": "ana"
         }
       ]

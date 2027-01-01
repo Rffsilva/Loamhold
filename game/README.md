@@ -257,15 +257,18 @@ list of the keys shows; F1 or "All keys" brings it back.
 | Shift + click or box | Add people, or take them out |
 | Right click (without pulling) | Send them: a tree, berry bush, boulder or gold to gather, a building to work on or mend, a place to work, a raider to fight, or just there, in rows |
 | Right click, with a hall or barracks chosen | Where its new people go |
-| Pull with the right button (or the middle one) | Take hold of the land and move the view with it |
+| Pull with the right button | Turn and tilt the view round the middle of the screen |
+| Pull with the middle button | Take hold of the land and move the view with it |
 | W A S D, arrows, the edge of the screen | Move the view |
-| Wheel, Q, R | Change its height, turn it left and right |
+| Wheel, Q, R | Change its height, turn it an eighth left and right |
+| B, or the Build button | Everything that can be built: a row for each age, a column for what it is for |
+| Shift + pull, while placing walls | A box: the walls and gates in it are torn down |
 | Ctrl (or Cmd) + 1 to 9 | Make a group; 1 to 9 chooses it, twice goes there |
 | . (dot), or the orange button | Everybody with nothing to do; again: one after the other |
 | F / G | All soldiers / all villagers |
 | T | Where raiders are, or will come from |
 | Space / H | Go to those chosen / to the town center |
-| Z X C V B N M J K L O P I U | The first 14 slots at the bottom, from the left: build, hire, stop... |
+| Z X C V N M J K L O P I U | The slots at the bottom, from the left: hire, upgrade, stop... In the build menu: the building with that letter |
 | Delete, wait 2 seconds, Delete | Tear the chosen building down (or click its button twice) |
 | Esc | Cancel what you are placing, then choose nobody, then back to the table |
 | E | Back to the table |
@@ -278,7 +281,8 @@ What you are about to build shows as an outline under the mouse: green where
 it may stand, red where it may not (the panel says why, and a red ring shows what is
 in the way). The ground may be one block higher or lower than the building; trees,
 bushes and boulders are cleared, and the building moves up to 4 m aside to fit. Shift puts
-down more than one. Pull a wall from where it starts to where it ends. A ring round
+down more than one. Pull a wall from where it starts to where it ends; where
+no wall can stand there is a red cross, and the panel says what is in the way. A ring round
 someone chosen is green, yellow or red by their health.
 
 Villagers have a tool for each kind of work and carry their load on their
@@ -286,7 +290,8 @@ back. They carry 10 at a time to the town center or the nearest warehouse.
 Food, wood and stone pay for people and buildings, later also planks, bread, tools and iron. Gold pays for none of it: it is for trading. Under each good at the top stands
 what came in during the last minute, and how many of its places for workers are taken. Over
 each building stands how many of its workers are there: green when all are, amber when some
-are missing.
+are missing. An arrow over a building means that it can be upgraded: amber now, red once you have
+what is missing (click the building to read what).
 From the second night on raiders come for the town (see "Soldiers and raids"). Soldiers fight by themselves; "Guard me" makes
 them come along when you leave the table. A town holds 80 villagers and 20 soldiers.
 

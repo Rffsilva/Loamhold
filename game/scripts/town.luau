@@ -81,10 +81,10 @@ local NIGHT = 840 -- seconds from one night to the next (DAY_MINUTES in main.lua
 -- A town grows through these ages, as in Age of Empires: do the first round, pay, and the next
 -- buildings open. `needs`: finished buildings; `any`: one of these is enough; `people`: villagers.
 local AGES = {
-    { name = "Settlement" },
-    { name = "Village", cost = { food = 300, wood = 250 }, needs = { house = 2, farm = 1, camp = 1 }, people = 8, seconds = 45, opens = "mill, sawmill, quarry, gold mine, archery range, barracks, walls, watchtower, and level 2" },
-    { name = "Town", cost = { food = 300, flour = 100, planks = 120, stone = 250 }, needs = { mill = 1, sawmill = 1, quarry = 1 }, people = 16, seconds = 60, opens = "swordsmen, archers, a stable for riders, bakery, coal pit, iron mine, walls half of stone and what only this land has" },
-    { name = "City", cost = { bread = 150, planks = 250, stone = 500, iron = 120 }, needs = { bakery = 1, coalpit = 1, barracks = 1 }, people = 26, seconds = 90, opens = "knights, crossbowmen, lancers, smithy, stone walls, and level 3 of every building" },
+    { name = "Settlement", brings = "Homes, wheat, wood and a market" },
+    { name = "Village", cost = { food = 300, wood = 250 }, needs = { house = 2, farm = 1, camp = 1 }, people = 8, seconds = 45, brings = "Militia and slingers, wooden walls, level 2 of every building", opens = "mill, sawmill, quarry, gold mine, archery range, barracks, walls, watchtower, and level 2" },
+    { name = "Town", cost = { food = 300, flour = 100, planks = 120, stone = 250 }, needs = { mill = 1, sawmill = 1, quarry = 1 }, people = 16, seconds = 60, brings = "Swordsmen, archers and riders, walls half of stone", opens = "swordsmen, archers, a stable for riders, bakery, coal pit, iron mine, walls half of stone and what only this land has" },
+    { name = "City", cost = { bread = 150, planks = 250, stone = 500, iron = 120 }, needs = { bakery = 1, coalpit = 1, barracks = 1 }, people = 26, seconds = 90, brings = "Knights, crossbowmen and lancers, stone walls, level 3 of every building", opens = "knights, crossbowmen, lancers, smithy, stone walls, and level 3 of every building" },
 }
 T.AGES = AGES
 -- What a building's levels multiply; what the next one costs (times its price, and more); its age.
@@ -285,7 +285,7 @@ local B = {
         end,
     },
     farm = {
-        one = true, name = "Farm", about = "Grows food. A market turns it into meat, wheat and meals. Villagers come to work here by themselves", icon = "t_farm", age = 1, grows = "staff", size = 7, tall = 3, hp = 120, work = 18, cost = { wood = 60 }, flat = true, staff = 4, makes = "food", every = 2.5, act = "hoe", who = "farmers",
+        one = true, name = "Farm", about = "Grows food for new villagers and soldiers. A market turns it into meat, wheat and meals", icon = "t_farm", age = 1, grows = "staff", size = 7, tall = 3, hp = 120, work = 18, cost = { wood = 60 }, flat = true, staff = 4, makes = "food", every = 2.5, act = "hoe", who = "farmers",
         plan = function()
             local l = { { 0, -1, 0, 7, 0, 7, "tilled" } }
             for x = 1, 5, 2 do
@@ -300,7 +300,7 @@ local B = {
         end,
     },
     camp = {
-        one = true, name = "Woodcutter camp", about = "Makes wood. Villagers come to work here by themselves", icon = "t_camp", age = 1, grows = "staff", size = 7, tall = 5, hp = 180, work = 22, cost = { wood = 60 }, staff = 4, makes = "wood", every = 2.7, act = "chop", who = "woodcutters",
+        one = true, name = "Woodcutter camp", about = "Cuts wood by itself: for building, and for planks", icon = "t_camp", age = 1, grows = "staff", size = 7, tall = 5, hp = 180, work = 22, cost = { wood = 60 }, staff = 4, makes = "wood", every = 2.7, act = "chop", who = "woodcutters",
         plan = function()
             local l = { { 0, -1, 0, 7, 0, 7, "dirt" } }
             local function box(...)
@@ -332,7 +332,7 @@ local B = {
         end,
     },
     quarry = {
-        one = true, name = "Quarry", about = "Makes stone. Villagers come to work here by themselves", icon = "t_quarry", age = 2, grows = "staff", size = 7, tall = 6, hp = 260, work = 30, cost = { wood = 100 }, staff = 4, makes = "stone", every = 3.4, act = "mine", who = "stonecutters",
+        one = true, name = "Quarry", about = "Cuts stone: for walls, upgrades and roads", icon = "t_quarry", age = 2, grows = "staff", size = 7, tall = 6, hp = 260, work = 30, cost = { wood = 100 }, staff = 4, makes = "stone", every = 3.4, act = "mine", who = "stonecutters",
         plan = function()
             local l = { { 0, -1, 0, 7, 0, 7, "lib_stone_dark" } }
             local function box(...)
@@ -387,7 +387,7 @@ local B = {
         end,
     },
     ironmine = {
-        one = true, name = "Iron mine", about = "Digs iron, for the later ages and for players' weapons and armour. Villagers come to work here by themselves", icon = "t_ironmine", age = 3, grows = "staff", size = 7, tall = 7, hp = 280, work = 40, cost = { planks = 80, stone = 80 }, staff = 4, makes = "iron", every = 10, act = "mine", who = "iron miners",
+        one = true, name = "Iron mine", about = "Digs iron, for the later ages and for players' weapons and armour", icon = "t_ironmine", age = 3, grows = "staff", size = 7, tall = 7, hp = 280, work = 40, cost = { planks = 80, stone = 80 }, staff = 4, makes = "iron", every = 10, act = "mine", who = "iron miners",
         plan = function()
             local l = { { 0, -1, 0, 7, 0, 7, "lib_stone_dark" } }
             local function box(...)
@@ -419,7 +419,7 @@ local B = {
         end,
     },
     coalpit = {
-        one = true, name = "Coal pit", about = "Makes coal, for war villagers. Villagers come to work here by themselves", icon = "t_coalpit", age = 3, grows = "staff", size = 7, tall = 6, hp = 260, work = 34, cost = { planks = 60, stone = 60 }, staff = 4, makes = "coal", every = 4.2, act = "mine", who = "coal miners",
+        one = true, name = "Coal pit", about = "Digs coal: the smithy makes tools with it", icon = "t_coalpit", age = 3, grows = "staff", size = 7, tall = 6, hp = 260, work = 34, cost = { planks = 60, stone = 60 }, staff = 4, makes = "coal", every = 4.2, act = "mine", who = "coal miners",
         plan = function()
             local l = { { 0, -1, 0, 7, 0, 7, "lib_stone_dark" } }
             local function box(...)
@@ -702,7 +702,7 @@ local B = {
         end,
     },
     mill = {
-        one = true, name = "Mill", about = "Grinds 2 food into 1 flour. Villagers come to work here by themselves", icon = "t_mill", age = 2, grows = "staff", size = 7, tall = 12, hp = 220, work = 30, cost = { wood = 120, stone = 40 }, staff = 3, makes = "flour", uses = { food = 2 }, every = 8, act = "gather", who = "millers",
+        one = true, name = "Mill", about = "Grinds 2 food into 1 flour: the bakery makes bread of it", icon = "t_mill", age = 2, grows = "staff", size = 7, tall = 12, hp = 220, work = 30, cost = { wood = 120, stone = 40 }, staff = 3, makes = "flour", uses = { food = 2 }, every = 8, act = "gather", who = "millers",
         plan = function()
             local l = { { 0, -1, 0, 7, 0, 7, "lib_stone" } }
             local function box(...)
@@ -732,7 +732,7 @@ local B = {
         end,
     },
     sawmill = {
-        one = true, name = "Sawmill", about = "Saws 2 wood into 1 plank, and always leaves some wood for your buildings. A market turns planks back into wood. Villagers come to work here by themselves", icon = "t_sawmill", age = 2, grows = "staff", size = 7, tall = 6, hp = 220, work = 28, cost = { wood = 120 }, staff = 3, makes = "planks", uses = { wood = 2 }, every = 7, act = "chop", who = "sawyers",
+        one = true, name = "Sawmill", about = "Saws 2 wood into 1 plank, and always leaves some wood for your buildings. A market turns planks back", icon = "t_sawmill", age = 2, grows = "staff", size = 7, tall = 6, hp = 220, work = 28, cost = { wood = 120 }, staff = 3, makes = "planks", uses = { wood = 2 }, every = 7, act = "chop", who = "sawyers",
         plan = function()
             local l = { { 0, -1, 0, 7, 0, 7, "dirt" } }
             local function box(...)
@@ -760,7 +760,7 @@ local B = {
         end,
     },
     bakery = {
-        one = true, name = "Bakery", about = "Bakes 1 flour into 1 bread. Villagers come to work here by themselves", icon = "t_bakery", age = 3, grows = "staff", size = 7, tall = 7, hp = 260, work = 34, cost = { planks = 70, stone = 80 }, staff = 3, makes = "bread", uses = { flour = 1 }, every = 8, act = "gather", who = "bakers",
+        one = true, name = "Bakery", about = "Bakes 1 flour into 1 bread: better soldiers and the City age need it", icon = "t_bakery", age = 3, grows = "staff", size = 7, tall = 7, hp = 260, work = 34, cost = { planks = 70, stone = 80 }, staff = 3, makes = "bread", uses = { flour = 1 }, every = 8, act = "gather", who = "bakers",
         plan = function()
             local l = { { 0, -1, 0, 7, 0, 7, "lib_stone" } }
             local function box(...)
@@ -790,7 +790,7 @@ local B = {
         end,
     },
     smithy = {
-        one = true, name = "Smithy", about = "Makes 1 tools of 2 coal and 1 plank: for level 3, and iron at the market. Villagers come to work here by themselves", icon = "t_smithy", age = 4, grows = "staff", size = 7, tall = 7, hp = 320, work = 40, cost = { planks = 100, stone = 150 }, staff = 3, makes = "tools", uses = { coal = 2, planks = 1 }, every = 11, act = "hammer", who = "smiths",
+        one = true, name = "Smithy", about = "Makes 1 tools of 2 coal and 1 plank: for level 3, and iron at the market", icon = "t_smithy", age = 4, grows = "staff", size = 7, tall = 7, hp = 320, work = 40, cost = { planks = 100, stone = 150 }, staff = 3, makes = "tools", uses = { coal = 2, planks = 1 }, every = 11, act = "hammer", who = "smiths",
         plan = function()
             local l = { { 0, -1, 0, 7, 0, 7, "lib_stone_dark" } }
             local function box(...)
@@ -1015,6 +1015,12 @@ local B = {
     } },
 }
 T.B = B
+-- What a building is for, the columns of the build menu. It follows from what the building does, so a new one finds its place by itself.
+T.PURPOSES = { "economy", "town", "army", "defence" }
+function T.purpose(kind)
+    local def = B[kind]
+    return if def.staff then "economy" elseif def.army then "army" elseif def.tiers then "defence" else "town"
+end
 T.BUILD = { "house", "farm", "camp", "store", "market", "mill", "sawmill", "quarry", "goldmine", "range", "barracks", "wall", "gate", "tower", "bakery", "coalpit", "ironmine", "stable", "smithy", "road", "well", "station" } -- by age
 local NUMBERED = { "center", "house", "store", "farm", "barracks", "range", "tower", "wall", "gate", "camp", "quarry", "coalpit", "kitchen", "coffee", "tea", "dates", "smokehouse", "goldmine", "mill", "sawmill", "bakery", "smithy", "market", "stable", "well", "crown", "worldtree", "skystair", "sunstep", "froststar", "station", "firework_shop", "jadepagoda", "ironmine" } -- only add at the end
 local NUMBER = {}
@@ -1365,6 +1371,20 @@ function T.up_short(t, b)
         return want
     end
     return lacks(t, T.up_cost(t, b))
+end
+-- Is there something to upgrade here in this age? "ready": now, "short": something is missing (and what); nil: no.
+-- (Not for pieces of wall: there are too many of them.)
+function T.up_state(t, b)
+    if b.kind == "center" then
+        local a = not t.aging and T.next_age(t)
+        return if a and a.ready then "ready" else nil
+    elseif not b.done or b.grow or b.kind == "wall" or not T.up_cost(t, b) then
+        return nil
+    elseif if B[b.kind].tiers then T.tier(t) <= b.level else t.age < LEVELS[b.level + 1].age then
+        return nil
+    end
+    local why = T.up_short(t, b)
+    return if why then "short" else "ready", why
 end
 function T.upgrade(t, b, way)
     if not b.done or b.grow or not T.up_cost(t, b) then
@@ -1815,7 +1835,8 @@ local function wall_boxes(b)
     for k, c in cells_of(b) do
         local x, z = c[1], c[2]
         local y = b.ys[k]
-        table.insert(l, { x, y - 2, z, x + 1, y + 3, z + 1, if b.level == 1 then (if (x + z) % 2 == 0 then "lib_bark" else "planks") elseif (x + z) % 4 == 0 then "lib_stone_dark" else "lib_stone" })
+        local foot = math.min(y, b.ys[k - 1] or y, b.ys[k + 1] or y) - 2 -- (down to its neighbour, where the land falls away)
+        table.insert(l, { x, foot, z, x + 1, y + 3, z + 1, if b.level == 1 then (if (x + z) % 2 == 0 then "lib_bark" else "planks") elseif (x + z) % 4 == 0 then "lib_stone_dark" else "lib_stone" })
         if b.level == 2 then
             table.insert(l, { x, y + 1, z, x + 1, y + 3, z + 1, if (x + z) % 2 == 0 then "lib_bark" else "planks" })
         end
@@ -1885,6 +1906,40 @@ end
 local function put_box(q, fill)
     land.box({ x = q[1], y = q[2], z = q[3] }, { x = q[4], y = q[5], z = q[6] }, fill)
 end
+
+-- The ground a piece of wall stands on: beside a building that is under the edge of its roof, not on top of it.
+local function wall_ground(x, z)
+    local y = nodes.ground(x + 0.5, z + 0.5)
+    for _, d in if y then { { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } } else {} do
+        local by = used[x + d[1] .. "," .. z + d[2]]
+        if by and not by.len and y > by.y + 2 then
+            y = by.y
+        end
+    end
+    return y
+end
+
+-- Something cleared this box of land (a felled tree, a building taken down beside it): what stands
+-- of other buildings in it is put back, else walls have holes.
+function T.patch(x0, z0, x1, z1)
+    local seen = {}
+    for x = x0 - 1, x1 do
+        for z = z0 - 1, z1 do -- (a roof reaches a metre further)
+            local b = used[x .. "," .. z]
+            if b and not seen[b] and b.up > 0 and b.kind ~= "farm" then
+                seen[b] = true
+                for i = 1, b.up do
+                    local q = boxes_of(b)[i]
+                    local ax, az, bx, bz = math.max(q[1], x0), math.max(q[3], z0), math.min(q[4], x1), math.min(q[6], z1)
+                    if ax < bx and az < bz then
+                        put_box({ ax, q[2], az, bx, q[5], bz }, if b.dark and q[7] == "lantern_light" then "lib_black" else q[7])
+                    end
+                end
+            end
+        end
+    end
+end
+nodes.cleared = T.patch
 
 -- The lamps of a wall or gate go out, or burn again.
 function T.darken(b, dark)
@@ -1966,6 +2021,7 @@ local function site(b)
     land.box({ x = b.x - 1, y = b.y, z = b.z - 1 }, { x = b.x + s + 1, y = b.y + B[b.kind].tall, z = b.z + s + 1 }, nil)
     land.box({ x = b.x, y = b.y - 6, z = b.z }, { x = b.x + s, y = b.y - 1, z = b.z + s }, "dirt")
     land.box({ x = b.x, y = b.y - 1, z = b.z }, { x = b.x + s, y = b.y, z = b.z + s }, "dirt")
+    T.patch(b.x - 1, b.z - 1, b.x + s + 1, b.z + s + 1)
     walk.changed(b.x - 2, b.z - 2, b.x + s + 1, b.z + s + 1)
 end
 
@@ -2077,10 +2133,12 @@ local function wreck(t, b)
             local y = b.ys and b.ys[k] or b.y
             land.box({ x = c[1], y = y, z = c[2] }, { x = c[1] + 1, y = y + 7, z = c[2] + 1 }, nil)
         end
+        T.patch(cs[1][1], cs[1][2], cs[#cs][1] + 1, cs[#cs][2] + 1)
     else
         local s = B[b.kind].size
         land.box({ x = b.x - 1, y = b.y, z = b.z - 1 }, { x = b.x + s + 1, y = b.y + math.max(B[b.kind].tall, b.top or 0), z = b.z + s + 1 }, nil)
         land.box({ x = b.x, y = b.y - 1, z = b.z }, { x = b.x + s, y = b.y, z = b.z + s }, "dirt")
+        T.patch(b.x - 1, b.z - 1, b.x + s + 1, b.z + s + 1)
     end
     for _, id in { b.table_id or 0, b.flag or 0 } do
         if id ~= 0 and game.entity(id) then
@@ -2099,7 +2157,7 @@ local function new_build(t, kind, x, y, z, turn, len)
     if kind == "wall" then
         b.ys = {}
         for k, c in cells_of(b) do
-            b.ys[k] = nodes.ground(c[1] + 0.5, c[2] + 0.5) or y
+            b.ys[k] = wall_ground(c[1], c[2]) or y
         end
     end
     table.insert(t.builds, b)
@@ -2339,18 +2397,25 @@ function T.build(t, kind, pos, who, by)
     return b
 end
 
+-- Is a cell free for a wall or road? Else what is there: a building, or "stones" of a ruin.
 local function clear_for_line(x, z)
     local b = used[x .. "," .. z]
-    return not b and not host.avoid(x + 0.5, z + 0.5, 0)
+    if b then
+        return false, b
+    end
+    return not host.avoid(x + 0.5, z + 0.5, 0), "stones"
 end
 
--- The straight runs of cells from a to b: first along the longer way.
+-- The straight runs of cells from a to b: first along the longer way. And the cells left out: { x, z, what is there }.
 local function runs(a, b)
     local ax, az, bx, bz = math.floor(a.x), math.floor(a.z), math.floor(b.x), math.floor(b.z)
-    local list = {}
+    local list, missed = {}, {}
     local function add(x, z)
-        if clear_for_line(x, z) then
+        local free, what = clear_for_line(x, z)
+        if free then
             table.insert(list, { x, z })
+        else
+            table.insert(missed, { x, z, what })
         end
     end
     local sx, sz = if bx >= ax then 1 else -1, if bz >= az then 1 else -1
@@ -2373,18 +2438,52 @@ local function runs(a, b)
             end
         end
     end
-    return list
+    return list, missed
 end
 
--- A wall from one place to another, in pieces of at most 6 m.
-function T.wall(t, a, b, who, by)
-    local list = {}
-    for _, c in runs(a, b) do
-        local y = nodes.ground(c[1] + 0.5, c[2] + 0.5)
+-- The cells of a wall from a to b: { x, z, y }, and those where none can stand: { x, z, what is there }.
+local function wall_cells(a, b)
+    local line, missed = runs(a, b)
+    local list, out = {}, {}
+    for _, c in line do
+        local y = wall_ground(c[1], c[2])
         if y and y >= 0 then
             table.insert(list, { c[1], c[2], y })
+        else
+            table.insert(out, { c[1], c[2], "water" })
         end
     end
+    for _, c in missed do
+        if type(c[3]) == "string" or not c[3].len then -- (a wall or a gate there already is no gap)
+            table.insert(out, c)
+        end
+    end
+    return list, out
+end
+
+-- In words: where a wall leaves cells out, and why. Second: how many of them are a real gap. (What stands on
+-- its own, and water, keep the dead out as a wall does: T.look_light.)
+local function gaps(missed)
+    local n, open, what, most = {}, 0, nil, 0
+    for _, c in missed do
+        local name = if c[3] == "stones" then "old stones" elseif c[3] == "water" then "water" else "the " .. string.lower(B[c[3].kind].name)
+        n[name] = (n[name] or 0) + 1
+        if n[name] > most then
+            what, most = name, n[name]
+        end
+        open += if c[3] == "stones" or (type(c[3]) == "table" and (c[3].kind == "farm" or not c[3].done)) then 1 else 0
+    end
+    if not what then
+        return nil, 0
+    end
+    local where = #missed .. " m left out: " .. what .. (if what == "old stones" then " stand there" else " is in the way")
+    return where .. (if open == 0 then ", and closes the ring just as well" else ". That leaves a gap: build round it"), open
+end
+
+-- A wall from one place to another, in pieces of at most 6 m. Returns its first piece, or nil and why not;
+-- third: what was left out (gaps).
+function T.wall(t, a, b, who, by)
+    local list, missed = wall_cells(a, b)
     if #t.builds + #list // 4 > MOST_BUILDS then
         return nil, "The town has all the walls it can hold"
     elseif #list == 0 then
@@ -2411,10 +2510,13 @@ function T.wall(t, a, b, who, by)
         end
         local last = list[i + n - 1]
         local x, z = math.min(c[1], last[1]), math.min(c[2], last[2])
-        local tree = nodes.tree(c[1] + 0.5, c[3], c[2] + 0.5)
-        if tree and math.abs(tree.x - c[1] - 0.5) < 1.5 and math.abs(tree.z - c[2] - 0.5) < 1.5 then
-            nodes.forget_tree(tree)
-            nodes.clear_tree(math.floor(tree.x), tree.y, math.floor(tree.z), tree.top, tree.wide)
+        for k = 0, n - 1 do -- (finding a tree is slow, so only where a trunk is in the way, or beside the first cell)
+            local q = list[i + k]
+            local tree = (k == 0 or land.name(q[1], q[3], q[2]) == "log") and nodes.tree(q[1] + 0.5, q[3], q[2] + 0.5)
+            if tree and math.abs(tree.x - q[1] - 0.5) < 1.5 and math.abs(tree.z - q[2] - 0.5) < 1.5 then
+                nodes.forget_tree(tree)
+                nodes.clear_tree(math.floor(tree.x), tree.y, math.floor(tree.z), tree.top, tree.wide)
+            end
         end
         local piece = new_build(t, "wall", x, c[3], z, if dx ~= 0 then 0 else 1, n)
         piece.by = by
@@ -2422,7 +2524,7 @@ function T.wall(t, a, b, who, by)
         i += n
     end
     send_builders(t, first, who)
-    return first
+    return first, nil, gaps(missed)
 end
 
 -- The cells of a road from a to b, two wide: { x, z, y, there already }.
@@ -2597,6 +2699,33 @@ local function gate_spot(t, pos)
     return { x = x, z = z, y = low, turn = turn, olds = olds }
 end
 
+-- Take the cells of a wall that are `inside(x, z)` out of it: what is left stands on as shorter pieces.
+local function split(t, old, inside)
+    local rest = {}
+    for k, c in cells_of(old) do
+        if not inside(c[1], c[2]) then
+            local last = rest[#rest]
+            if last and last.k + last.n == k then
+                last.n += 1
+            else
+                table.insert(rest, { k = k, n = 1, x = c[1], z = c[2], y = old.ys[k] })
+            end
+        end
+    end
+    local done, ys, hurt = old.done, old.ys, old.hp / old.max
+    wreck(t, old)
+    for _, r in rest do
+        local piece = new_build(t, "wall", r.x, r.y, r.z, old.turn, r.n)
+        piece.ys = table.move(ys, r.k, r.k + r.n - 1, 1, {})
+        piece.level, piece.by, piece.firm = old.level, old.by, old.firm
+        piece.max = amount(piece, "hp")
+        piece.hp = piece.max * hurt
+        if done then
+            finish(t, piece)
+        end
+    end
+end
+
 -- A gate where a wall is (it takes the wall's place), or on open ground.
 function T.gate(t, pos, who, by)
     local at, no = gate_spot(t, pos)
@@ -2606,31 +2735,9 @@ function T.gate(t, pos, who, by)
     local x, z, low, turn, olds = at.x, at.z, at.y, at.turn, at.olds
     pay(t, price(t, "gate"))
     for old in olds do
-        -- what is left of the old wall on both sides
-        local rest = {}
-        for k, c in cells_of(old) do
-            local inside = if turn == 0 then c[1] >= x and c[1] <= x + 4 and c[2] == z else c[2] >= z and c[2] <= z + 4 and c[1] == x
-            if not inside then
-                local last = rest[#rest]
-                if last and last.k + last.n == k then
-                    last.n += 1
-                else
-                    table.insert(rest, { k = k, n = 1, x = c[1], z = c[2], y = old.ys[k] })
-                end
-            end
-        end
-        local done, ys, hurt = old.done, old.ys, old.hp / old.max
-        wreck(t, old)
-        for _, r in rest do
-            local piece = new_build(t, "wall", r.x, r.y, r.z, old.turn, r.n)
-            piece.ys = table.move(ys, r.k, r.k + r.n - 1, 1, {})
-            piece.level = old.level
-            piece.max = amount(piece, "hp")
-            piece.hp = piece.max * hurt
-            if done then
-                finish(t, piece)
-            end
-        end
+        split(t, old, function(cx, cz)
+            return if turn == 0 then cx >= x and cx <= x + 4 and cz == z else cz >= z and cz <= z + 4 and cx == x
+        end)
     end
     local b = new_build(t, "gate", x, low, z, turn, 5)
     b.by = by
@@ -2683,24 +2790,80 @@ function T.outline(t, kind, pos)
     return { x, z, x + s, z + s, if at then at.y else pos.y, tall }, no or why or (if not at then "Looking at the ground" else nil), bad, at and at.rocks
 end
 
--- The same for a wall between two points: its straight runs, how long it is, and why not.
+-- The same for a wall between two points: its straight runs, how long it is, why not, the cells left
+-- out, what to say about those, and how many of them are a gap.
 function T.wall_outline(t, a, b)
-    local list = runs(a, b)
+    local list, missed = wall_cells(a, b)
     local out, last = {}, nil
     for _, c in list do
-        local y = nodes.ground(c[1] + 0.5, c[2] + 0.5)
-        if y and y >= 0 then
-            if last and y == last[5] and ((c[2] == last[2] and last[4] - last[2] == 1 and (c[1] == last[3] or c[1] == last[1] - 1)) or (c[1] == last[1] and last[3] - last[1] == 1 and (c[2] == last[4] or c[2] == last[2] - 1))) then
-                last[1], last[2] = math.min(last[1], c[1]), math.min(last[2], c[2])
-                last[3], last[4] = math.max(last[3], c[1] + 1), math.max(last[4], c[2] + 1)
-            else
-                last = { c[1], c[2], c[1] + 1, c[2] + 1, y, 3 }
-                table.insert(out, last)
+        local y = c[3]
+        if last and y == last[5] and ((c[2] == last[2] and last[4] - last[2] == 1 and (c[1] == last[3] or c[1] == last[1] - 1)) or (c[1] == last[1] and last[3] - last[1] == 1 and (c[2] == last[4] or c[2] == last[2] - 1))) then
+            last[1], last[2] = math.min(last[1], c[1]), math.min(last[2], c[2])
+            last[3], last[4] = math.max(last[3], c[1] + 1), math.max(last[4], c[2] + 1)
+        else
+            last = { c[1], c[2], c[1] + 1, c[2] + 1, y, 3 }
+            table.insert(out, last)
+        end
+    end
+    local why = if #list == 0 then (if #missed == 0 then nil else "No room for a wall there") elseif #list > 60 then "Too long: at most 60 m at once" else lacks(t, price(t, "wall"), #list)
+    return out, #list, why, missed, gaps(missed)
+end
+
+-- What was ordered and not begun is paid back. `len`: for so many metres of a wall.
+local function refund(t, b, len)
+    len = if b.kind == "wall" then len or b.len else 1
+    if b.prog == 0 then
+        for k, n in price(t, b.kind, b.level) do
+            t.stock[k] += math.ceil(n * len)
+        end
+    end
+    if b.grow == 0 then
+        for k, n in T.up_cost(t, b) do
+            t.stock[k] += math.ceil(n * (if b.kind == "wall" then b.len else 1)) -- (what is left of it stays as it is)
+        end
+    end
+end
+
+-- The walls and gates in a box pulled over the land from a to b (and a metre round it): a list of { the building, its
+-- cells in there }, the metres of wall, and the gates. `off`: they are taken down. A gate goes as a whole.
+function T.walls_in(t, a, b, off)
+    local x0, z0 = math.floor(math.min(a.x, b.x)) - 1, math.floor(math.min(a.z, b.z)) - 1
+    local x1, z1 = math.floor(math.max(a.x, b.x)) + 1, math.floor(math.max(a.z, b.z)) + 1
+    local function inside(x, z)
+        return x >= x0 and x <= x1 and z >= z0 and z <= z1
+    end
+    local list, metres, gates = {}, 0, 0
+    for _, o in t.builds do
+        if o.len then
+            local cells = {}
+            for k, c in cells_of(o) do
+                if inside(c[1], c[2]) then
+                    table.insert(cells, { c[1], c[2], o.ys and o.ys[k] or o.y })
+                end
+            end
+            if #cells > 0 then
+                table.insert(list, { o, cells })
+                metres += if o.kind == "wall" then #cells else 0
+                gates += if o.kind == "gate" then 1 else 0
             end
         end
     end
-    local why = if #list == 0 then "No room for a wall there" elseif #list > 60 then "Too long: at most 60 m at once" else lacks(t, price(t, "wall"), #list)
-    return out, #list, why
+    for i, q in if off then list else {} do
+        local o, n = q[1], #q[2]
+        if i <= 6 then
+            require("flair").effect("poof", middle_of(o))
+        end
+        if i == 1 then
+            sound.at("rock_break", middle_of(o), 0.25)
+        end
+        refund(t, o, n)
+        if o.kind == "wall" and n < o.len then
+            split(t, o, inside)
+        else
+            wreck(t, o)
+        end
+    end
+    return list, metres, gates
 end
 
 -- Take a building down. What was not begun is paid back.
@@ -2708,16 +2871,7 @@ function T.raze(t, b)
     if b.kind == "center" then
         return "The town center stays"
     end
-    if b.prog == 0 then
-        for k, n in price(t, b.kind, b.level) do
-            t.stock[k] += math.ceil(n * (b.len and b.kind == "wall" and b.len or 1))
-        end
-    end
-    if b.grow == 0 then
-        for k, n in T.up_cost(t, b) do
-            t.stock[k] += math.ceil(n * (if b.kind == "wall" then b.len else 1))
-        end
-    end
+    refund(t, b)
     for _, kind in b.queue do
         for k, n in U[kind].cost do
             t.stock[k] += n
