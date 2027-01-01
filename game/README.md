@@ -314,7 +314,7 @@ center is built anew each time, from a log hall to a castle. A higher level adds
 ### Levels and neighbours
 
 - A town has one of each workplace, so more goods come from upgrades: choose a building and press the
-  yellow arrow. Houses, warehouses, walls, gates and towers have no limit. Level 2 also costs planks, level 3 tools. Levels 2 and 3
+  green arrow. Houses, warehouses, walls, gates and towers have no limit. Level 2 also costs planks, level 3 tools. Levels 2 and 3
   give a workplace room for 8 and 12 villagers, a house for 8 and 12 people, a warehouse for 1000 and
   1500 of each good, a barracks or range for 8 and 12 soldiers.
 - A house within 5 m of a workplace makes it 10% faster, a house of level 2 or 3 20% or 30%; that is
