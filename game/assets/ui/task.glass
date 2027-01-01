@@ -3,7 +3,7 @@ look loam
 menu
 style button.pic fill=clear line=none shadow=none pad=0 corner=round,12
 style button.pic:focus fill=#FFF4C8/22 line=2,#FFF4C8/60
-preview k_scene="field" k_title="Farm" k_say="Cut the ripe wheat. Leave the green" k_bad="Not ripe yet: leave the green ones" k_step=3 k_steps=8 k_made="+16 wheat"
+preview k_scene="field" k_title="Farm" k_say="Cut the ripe wheat. Leave the green" k_bad="Not ripe yet: leave the green ones" k_step=3 k_steps=8 k_made="+16 food"
 preview k_art=[{"x":0,"y":100,"w":100,"s":240,"h":70,"c":"#5A3D22"}]
 preview k_bits=[{"x":-100,"y":50,"w":40,"s":240,"h":240,"c":"#E8BC48","t":""},{"x":100,"y":50,"w":200,"s":240,"h":240,"c":"#00000000","p":"kt_sheaf","t":"Bind"}]
 preview k_top=[{"x":100,"y":50,"w":200,"s":240,"h":240,"p":"kt_axe_1"}]

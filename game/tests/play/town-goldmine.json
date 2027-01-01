@@ -145,11 +145,20 @@
       ]
     },
     {
+      "ticks": 2,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "t_build"
+        }
+      ]
+    },
+    {
       "ticks": 3,
       "inputs": [
         {
           "bot": "ana",
-          "click": "ta9"
+          "click": "eco.2.4"
         }
       ]
     },

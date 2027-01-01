@@ -154,11 +154,20 @@
       ]
     },
     {
+      "ticks": 2,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "t_build"
+        }
+      ]
+    },
+    {
       "ticks": 3,
       "inputs": [
         {
           "bot": "ana",
-          "click": "ta20"
+          "click": "adm.1.4"
         }
       ]
     },
@@ -380,7 +389,7 @@
     {
       "expect": "hud",
       "bot": "ana",
-      "contains": "0 m: "
+      "contains": "Click where the next piece ends"
     }
   ]
 }

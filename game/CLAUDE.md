@@ -296,6 +296,10 @@ creatures carry; `vein` in `scripts/nodes.luau` where it lies.
 - Goods chains: `uses` in `B` is what one piece takes, `T.starved` and `T.craft` do it, `KEEP` stays for the people. Each age opens the next step.
 - What the town gives players goes over the market (`T.trade`) only; warehouses and the hall just take things in. Keep `T.WORTH` at or below
   what the same thing costs at the market, or players can trade in circles.
+- The market (Ricardo, 2027-01-01): the town's `food` is one general good (players read "food"), and the market turns it into meat, wheat, berries or
+  meals to take, so a city feeds animals too. `T.TRADES` has a list for each column of the screen (`T.SHELVES`: food, wood, rock, treat); at most 10 rows in one.
+- Planks never eat all the wood: sawyers leave `T.leaves(t, "sawmill", "wood")` (the dearest new building, or 30% of the room up to 400), unless the player
+  pushes planks. `T.unsaw` turns planks back, 2 wood each and nothing lost: planks are wood kept in a second place, which is meant.
 - `scripts/tasks.luau`: the job a player does by hand at a workplace. A new workplace needs a line in `ROUND`, `NOISE` and `SCENE` and a `START`
   function. Its pictures are clay models `kt_*`, drawn in `sources/task-art/sprites.py` and made by `build.py` there (one shared palette:
   each new colour is a material). `pic` places one by its foot, `strike` lets a tool hit, `burst` throws bits. `town-task` and `town-carry` test it.
@@ -305,7 +309,10 @@ creatures carry; `vein` in `scripts/nodes.luau` where it lies.
 - Every kind of soldier has a body of its own (`town_<kind>`), so it is known from above by its shape and colours.
 - The town's screen is `assets/ui/town.glass`: everything on the left stands in one column, so nothing lies over anything. Look at it at 1.5:1 too (the owner's Mac).
 - Ages (`AGES`) open buildings (`age` in `B`) and levels (`LEVELS`). `T.next_age` says what is missing and is what the
-  screen shows; keep its rows to 8. Order `T.BUILD` by age. The panel has 24 slots (`SLOTS`), all in use, the first 14 with a key (`HOTKEYS`).
+  screen shows; keep its rows to 8. Order `T.BUILD` by age. 
+- What can be built is the menu (B, or the button): a row for each age, a column for each purpose (`T.PURPOSES`). `T.purpose(kind)` reads the purpose from
+  what the building does, so a new one finds its place by itself. The slots at the bottom (`SLOTS`, 24, the first 13 with a key in `HOTKEYS`) are only for
+  what is chosen. New keys go at the end of `OTHER`, because play tests press them by number.
 - A building with `grows` has levels: read posts, beds, rooms and room for goods with `T.amount(b, what)`, never from
   `B` directly. `grown` draws what a level adds; it comes after the plan's own boxes. `b.grow` is an upgrade being built.
 - Placing (`fits`, `room_for`): the ground may lie 1 block above or below the floor (`slack`). Only water, steep ground,
@@ -314,7 +321,13 @@ creatures carry; `vein` in `scripts/nodes.luau` where it lies.
 - Pace: a post gives about 14 goods a minute with the walk. A scripted average player reached the Village age after about
   10 minutes. It should stay slow and tactical: never a big town in 15 minutes.
 - What the player must see from above: `tag_of` (over buildings), `raid.news` (one line), `draw_raid` (arrow). All marks go through
-  `draw`, since the engine throws an error above 256 marks for everybody together.
+  `draw`: a player has 256, and the window draws them over the screen (Cubiq-Engine issue 333), so `draw` cuts them where a panel is. Panels are listed
+  in `v.plates` with the heights in `PLATE`: a panel of town.glass that changes its size or place changes there too.
+- Over a building, the colour of the words is its work (blue waits for builders, amber is being built or short of people, green all at work, grey closed,
+  red attacked). Whether it can be upgraded is a mark of its own, `T.up_state`: amber arrow now, red arrow something is missing.
+- A slot has its tip only while the mouse is on it: the engine keeps showing the last one (Cubiq-Engine issue 334).
+- Whatever clears land near a town calls `T.patch` for the same box, or it leaves holes in walls and roofs (trees do it through `nodes.cleared`).
+  A wall never leaves cells out in silence: `gaps` says how many metres and why.
 - Room in the stores is the limit on what a town makes: goods come in through `T.room`.
 - Everything is shared by everyone in the world. `towns` is by `t.name` (the founder's name, with a number from the second
   town on), `t.p` is nil while they are away: use `T.of(p)` (the nearest), `T.own(p)` (a list), `T.rank(id)` and `T.tell(t, text)`, never `t.p` alone.

@@ -2,7 +2,7 @@ glass stores "A warehouse: what the town has, how much fits, and a button to put
 look loam
 menu
 preview st_line="5 of 6 places at work are filled. 1 villager has nothing to do." st_note="Stored 40 wood"
-preview st_goods=[{"name":"Wheat","icon":{"icon":"i_wheat"},"have":320,"cap":1000,"text":"320 / 1000","color":"#ff9a8a","full":false,"off":false},{"name":"Wood","icon":{"icon":"i_log"},"have":1000,"cap":1000,"text":"1000 / 1000","color":"#e0b070","full":true,"off":false},{"name":"Coal","icon":{"icon":"i_coal"},"have":12,"cap":1000,"text":"12 / 1000","color":"#8f95a8","full":false,"off":true}]
+preview st_goods=[{"name":"Food","icon":{"icon":"i_wheat"},"have":320,"cap":1000,"text":"320 / 1000","color":"#ff9a8a","full":false,"off":false},{"name":"Wood","icon":{"icon":"i_log"},"have":1000,"cap":1000,"text":"1000 / 1000","color":"#e0b070","full":true,"off":false},{"name":"Coal","icon":{"icon":"i_coal"},"have":12,"cap":1000,"text":"12 / 1000","color":"#8f95a8","full":false,"off":true}]
 
 veil fill=deep/60
 panel at=center w=1080 gap=16

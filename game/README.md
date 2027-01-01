@@ -257,15 +257,18 @@ list of the keys shows; F1 or "All keys" brings it back.
 | Shift + click or box | Add people, or take them out |
 | Right click (without pulling) | Send them: a tree, berry bush, boulder or gold to gather, a building to work on or mend, a place to work, a raider to fight, or just there, in rows |
 | Right click, with a hall or barracks chosen | Where its new people go |
-| Pull with the right button (or the middle one) | Take hold of the land and move the view with it |
+| Pull with the right button | Turn and tilt the view round the middle of the screen |
+| Pull with the middle button | Take hold of the land and move the view with it |
 | W A S D, arrows, the edge of the screen | Move the view |
-| Wheel, Q, R | Change its height, turn it left and right |
+| Wheel, Q, R | Change its height, turn it an eighth left and right |
+| B, or the Build button | Everything that can be built: a row for each age, a column for what it is for |
+| Shift + pull, while placing walls | A box: the walls and gates in it are torn down |
 | Ctrl (or Cmd) + 1 to 9 | Make a group; 1 to 9 chooses it, twice goes there |
 | . (dot), or the orange button | Everybody with nothing to do; again: one after the other |
 | F / G | All soldiers / all villagers |
 | T | Where raiders are, or will come from |
 | Space / H | Go to those chosen / to the town center |
-| Z X C V B N M J K L O P I U | The first 14 slots at the bottom, from the left: build, hire, stop... |
+| Z X C V N M J K L O P I U | The slots at the bottom, from the left: hire, upgrade, stop... In the build menu: the building with that letter |
 | Delete, wait 2 seconds, Delete | Tear the chosen building down (or click its button twice) |
 | Esc | Cancel what you are placing, then choose nobody, then back to the table |
 | E | Back to the table |
@@ -278,15 +281,17 @@ What you are about to build shows as an outline under the mouse: green where
 it may stand, red where it may not (the panel says why, and a red ring shows what is
 in the way). The ground may be one block higher or lower than the building; trees,
 bushes and boulders are cleared, and the building moves up to 4 m aside to fit. Shift puts
-down more than one. Pull a wall from where it starts to where it ends. A ring round
+down more than one. Pull a wall from where it starts to where it ends; where
+no wall can stand there is a red cross, and the panel says what is in the way. A ring round
 someone chosen is green, yellow or red by their health.
 
 Villagers have a tool for each kind of work and carry their load on their
 back. They carry 10 at a time to the town center or the nearest warehouse.
-Wheat, wood and stone pay for people and buildings, later also planks, bread, tools and iron. Gold pays for none of it: it is for trading. Under each good at the top stands
+Food, wood and stone pay for people and buildings, later also planks, bread, tools and iron. Gold pays for none of it: it is for trading. Under each good at the top stands
 what came in during the last minute, and how many of its places for workers are taken. Over
 each building stands how many of its workers are there: green when all are, amber when some
-are missing.
+are missing. An arrow over a building means that it can be upgraded: amber now, red once you have
+what is missing (click the building to read what).
 From the second night on raiders come for the town (see "Soldiers and raids"). Soldiers fight by themselves; "Guard me" makes
 them come along when you leave the table. A town holds 80 villagers and 20 soldiers.
 
@@ -299,8 +304,8 @@ town center).
 | Age | Needs | Opens |
 |---|---|---|
 | Settlement | | House, farm, woodcutter camp, warehouse, market |
-| Village | 2 houses, a farm, a woodcutter camp, 8 villagers; 300 wheat, 250 wood | Mill, sawmill, quarry, gold mine, barracks (militia), archery range (slingers), well, wooden walls, gates and towers; level 2 |
-| Town | A mill, a sawmill, a quarry, 16 villagers; 300 wheat, 100 flour, 120 planks, 250 stone | Bakery, coal pit, iron mine, the land's own building; swordsmen, archers, a stable, a station; walls half of stone |
+| Village | 2 houses, a farm, a woodcutter camp, 8 villagers; 300 food, 250 wood | Mill, sawmill, quarry, gold mine, barracks (militia), archery range (slingers), well, wooden walls, gates and towers; level 2 |
+| Town | A mill, a sawmill, a quarry, 16 villagers; 300 food, 100 flour, 120 planks, 250 stone | Bakery, coal pit, iron mine, the land's own building; swordsmen, archers, a stable, a station; walls half of stone |
 | City | A bakery, a coal pit, a barracks, 26 villagers; 150 bread, 250 planks, 500 stone, 120 iron | Smithy; knights, crossbowmen, lancers; stone walls; level 3 |
 
 Every building shows its age: logs and thatch, then planks, then plaster and stone, then cut stone and slate. The town
@@ -356,12 +361,12 @@ place it there. Each land has one building that stands nowhere else (4 villagers
 ### Soldiers and raids
 
 - A barracks keeps 5 soldiers who fight hand to hand, an archery range 5 who shoot. They fill up by
-  themselves, and who falls is replaced from the warehouses. The last 50 wheat stay with the villagers.
+  themselves, and who falls is replaced from the warehouses. The last 50 food stay with the villagers.
   Set a smaller army in the panel.
 
 | Age | Barracks | Archery range | Stable |
 |---|---|---|---|
-| Village | Militia: 40 wheat, 20 wood | Slinger: 30 wheat, 10 stone | |
+| Village | Militia: 40 food, 20 wood | Slinger: 30 food, 10 stone | |
 | Town | Swordsman: 15 bread, 2 iron | Archer: 10 bread, 15 planks | Horseman: 15 bread, 10 planks, 1 horse |
 | City | Knight: 25 bread, 4 iron, 1 starstone | Crossbowman: 20 bread, 20 planks, 3 iron | Lancer: 25 bread, 4 iron, 1 horse |
 
@@ -409,12 +414,14 @@ place it there. Each land has one building that stands nowhere else (4 villagers
 ### The market
 
 Build a market (80 wood) and press E at its stall: it trades the town's goods for things you can use.
-Every age adds better ones, and the next age's are shown grey.
+It has a column each for food, wood, stone and metal, and treats. Every age adds better ones, and the next age's are shown grey.
+The town's food becomes meat for a wildcat or wheat for a horse here. Planks turn back into wood in the stores, 2 for each: nothing is
+lost, so planks are a second store of wood.
 
 | Age | Trades |
 |---|---|
-| Settlement | Porridge, logs, stone, arrows, and any treat the town has |
-| Village | Flat bread, planks, bricks, gold nuggets |
+| Settlement | Porridge, wheat, raw meat, berries, seeds, logs, stone, arrows, and any treat the town has |
+| Village | Flat bread, cooked meat, planks, bricks, gold nuggets |
 | Town | Bread, coal, glass, raw iron |
 | City | Harvest pie (feeds 90 and heals), iron ingots, glow tonic |
 
@@ -434,7 +441,7 @@ want their goods: fetch them with E at a warehouse, or where they are made, and 
 | Woodcutter camp | Wood | 60 wood |
 | Quarry | Stone | 100 wood |
 | Gold mine | Gold, slowly, until its rocks are empty | 120 wood |
-| Mill | 1 flour of 2 wheat | 120 wood, 40 stone |
+| Mill | 1 flour of 2 food | 120 wood, 40 stone |
 | Sawmill | 1 plank of 2 wood | 120 wood |
 | Coal pit | Coal | 60 planks, 60 stone |
 | Bakery | 1 bread of 1 flour | 70 planks, 80 stone |
@@ -442,7 +449,8 @@ want their goods: fetch them with E at a warehouse, or where they are made, and 
 
 - A gold mine stands on gold rocks: yellow rings show where some are while you place it. A whole patch
   holds 700 gold for a mine. Gathering gold by hand is very slow.
-- Mills, sawmills and bakeries leave the last 60 wheat and 60 wood alone.
+- Mills leave the last 60 food alone. Sawyers leave wood for your buildings: 160, and up to 400 with more warehouses. Only while
+  the town works harder on planks do they saw down to 60.
 - Each has places for 3 or 4 villagers, more when it is upgraded. Whoever has nothing to do builds what is
   waiting, takes a free place where the town has least, or mends what is broken.
   Those you send somewhere yourself stay with it; "Stop and wait" keeps them out of it.
@@ -452,7 +460,7 @@ want their goods: fetch them with E at a warehouse, or where they are made, and 
 - Everyone in the world runs the towns and trades there. A friend's town goes on
   while they are away.
 - Choose a building to set how many work there, or to have its good made half as fast
-  again for 3 minutes, for 40 wheat. That is for whoever is there to look after the town.
+  again for 3 minutes, for 40 food. That is for whoever is there to look after the town.
 - When everybody has left the world, the towns go on making goods until the warehouses are full, and
   you are told what came in. This counts as long as the game or the server runs; the time
   after you quit the game on your own computer does not count yet.

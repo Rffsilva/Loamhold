@@ -1,27 +1,91 @@
-glass market "The market: the town's goods for things a player can use, more with every age."
+glass market "The market: the town's goods for things a player can use, a column for each sort. Planks become wood again."
 look loam
 menu
-preview m_note="Not enough wheat: 20 wheat"
-preview m_have="Wheat 240    Wood 120    Stone 80    Flour 12"
-preview m_list=[{"slot":{"icon":"i_porridge","count":2},"name":"2 porridge","about":"Feeds 25","cost":"20 wheat","off":false,"id":1},{"slot":{"icon":"i_bread","count":4},"name":"4 bread","about":"Opens in the Town age","cost":"12 bread","off":true,"id":2}]
+preview m_note="48 planks are 96 wood again" m_bad=false m_saw=true m_few=false m_some=true m_full=false
+preview m_have=[{"icon":{"icon":"i_wheat"},"n":240},{"icon":{"icon":"i_log"},"n":120},{"icon":{"icon":"i_stone"},"n":80},{"icon":{"icon":"i_gold"},"n":35},{"icon":{"icon":"i_coal"},"n":410},{"icon":{"icon":"i_flour"},"n":6},{"icon":{"icon":"i_planks"},"n":48},{"icon":{"icon":"i_bread"},"n":33},{"icon":{"icon":"i_ingot"},"n":18}]
+preview m_food=[{"slot":{"icon":"i_porridge","count":2},"name":"Porridge","cost":"20 food","about":"feeds 25","off":false,"later":false,"poor":false},{"slot":{"icon":"i_wheat","count":4},"name":"Wheat","cost":"20 food","about":"","off":false,"later":false,"poor":false},{"slot":{"icon":"i_raw_meat","count":2},"name":"Raw meat","cost":"25 food","about":"feeds 10","off":false,"later":false,"poor":false},{"slot":{"icon":"i_berries","count":4},"name":"Berries","cost":"20 food","about":"feeds 12","off":false,"later":false,"poor":false},{"slot":{"icon":"i_seeds","count":4},"name":"Seeds","cost":"10 food","about":"","off":false,"later":false,"poor":false},{"slot":{"icon":"i_flatbread","count":2,"dim":true},"name":"Flat bread","cost":"10 flour","about":"feeds 40","off":true,"later":false,"poor":true},{"slot":{"icon":"i_cooked_meat","count":2},"name":"Cooked meat","cost":"35 food","about":"feeds 45","off":false,"later":false,"poor":false},{"slot":{"icon":"i_bread","count":4},"name":"Bread","cost":"12 bread","about":"feeds 35","off":false,"later":false,"poor":false},{"slot":{"icon":"i_pie","count":2,"dim":true},"name":"Harvest pie","cost":"Opens in the City age","about":"feeds 90","off":true,"later":true,"poor":false}]
+preview m_wood=[{"slot":{"icon":"i_log","count":8},"name":"Oak log","cost":"40 wood","about":"","off":false,"later":false,"poor":false},{"slot":{"icon":"i_arrow","count":12},"name":"Arrow","cost":"20 wood, 5 stone","about":"","off":false,"later":false,"poor":false},{"slot":{"icon":"i_planks","count":24},"name":"Planks","cost":"12 planks","about":"","off":false,"later":false,"poor":false}]
+preview m_rock=[{"slot":{"icon":"i_stone","count":8},"name":"Stone","cost":"40 stone","about":"","off":false,"later":false,"poor":false},{"slot":{"icon":"i_brick","count":12},"name":"Brick","cost":"10 wood, 30 stone","about":"","off":false,"later":false,"poor":false},{"slot":{"icon":"i_gold","count":4},"name":"Gold nugget","cost":"40 gold","about":"","off":false,"later":false,"poor":false},{"slot":{"icon":"i_coal","count":8},"name":"Coal","cost":"40 coal","about":"","off":false,"later":false,"poor":false},{"slot":{"icon":"i_glass","count":12},"name":"Glass","cost":"20 stone, 10 coal","about":"","off":false,"later":false,"poor":false},{"slot":{"icon":"i_raw_iron","count":4},"name":"Raw iron","cost":"16 iron","about":"","off":false,"later":false,"poor":false},{"slot":{"icon":"i_ingot","count":4,"dim":true},"name":"Iron ingot","cost":"Opens in the City age","about":"","off":true,"later":true,"poor":false}]
+preview m_treat=[{"slot":{"icon":"i_tonic","count":2,"dim":true},"name":"Glow tonic","cost":"Opens in the City age","about":"heals 80","off":true,"later":true,"poor":false},{"slot":{"icon":"i_jam","count":20},"name":"Jam","cost":"20 jam","about":"24 in the stores","off":false,"later":false,"poor":false},{"slot":{"icon":"i_smoked_fish","count":20},"name":"Smoked fish","cost":"20 smoked fish","about":"21 in the stores","off":false,"later":false,"poor":false}]
 
 veil fill=deep/60
-panel at=center w=1500 gap=12
+panel at=center w=1580 h=1010 gap=12
   row along=apart w=full across=middle
-    heading "Market"
-    button close "Back" icon=arrow-left .quiet key="Esc" w=290
-  small "The town's goods for things you can use. The further the town, the better they get."
-  text "{m_have}" size=22 color=accent
+    row gap=16 across=middle
+      heading "Market"
+      small "The town's goods for things you can use. More with every age."
+    button close "Back" icon=arrow-left .quiet key="Esc" w=240
+  row gap=22 w=full across=middle
+    label "In the stores"
+    row each=m_have gap=4 across=middle
+      slot value=it.icon w=38 h=38
+      text "{it.n}" size=21
   rule
-  grid cols=3 gap=10 w=full
-    button trade each=m_list off=it.off min_h=70 .quiet say="{it.name} for {it.cost}"
-      row gap=16 w=full across=middle
-        slot value=it.slot w=54 h=54
-        col gap=2 grow=1
-          text "{it.name}" size=23
-          small "{it.about}"
-        text "{it.cost}" size=21 color=accent
+  row gap=18 grow=1 w=full across=fill
+    col gap=7 grow=1 across=fill
+      label "Food"
+      button food each=m_food off=it.off first min_h=66 .quiet pad=8,4 say="{it.name} for {it.cost}"
+        row gap=12 w=full across=middle
+          slot value=it.slot w=52 h=52
+          col gap=1 grow=1 across=fill
+            row along=apart w=full across=middle
+              text "{it.name}" size=21 if=!it.off
+              text "{it.name}" size=21 color=faint if=it.off
+              small "{it.about}"
+            text "{it.cost}" size=19 color=accent if=!it.off
+            text "{it.cost}" size=19 color=bad if=it.poor
+            text "{it.cost}" size=19 color=faint if=it.later
+    col gap=7 grow=1 across=fill
+      label "Wood"
+      button wood each=m_wood off=it.off min_h=66 .quiet pad=8,4 say="{it.name} for {it.cost}"
+        row gap=12 w=full across=middle
+          slot value=it.slot w=52 h=52
+          col gap=1 grow=1 across=fill
+            row along=apart w=full across=middle
+              text "{it.name}" size=21 if=!it.off
+              text "{it.name}" size=21 color=faint if=it.off
+              small "{it.about}"
+            text "{it.cost}" size=19 color=accent if=!it.off
+            text "{it.cost}" size=19 color=bad if=it.poor
+            text "{it.cost}" size=19 color=faint if=it.later
+      col gap=8 w=full across=fill if=m_saw
+        rule
+        label "Planks back into wood"
+        small "In the stores: 1 plank gives 2 wood"
+        row gap=8 w=full
+          button saw10 "10" .quiet grow=1 off=m_few
+          button saw50 "50" .quiet grow=1 off=m_some
+          button saw_all "All" .quiet grow=1 off=m_full
+    col gap=7 grow=1 across=fill
+      label "Stone and metal"
+      button rock each=m_rock off=it.off min_h=66 .quiet pad=8,4 say="{it.name} for {it.cost}"
+        row gap=12 w=full across=middle
+          slot value=it.slot w=52 h=52
+          col gap=1 grow=1 across=fill
+            row along=apart w=full across=middle
+              text "{it.name}" size=21 if=!it.off
+              text "{it.name}" size=21 color=faint if=it.off
+              small "{it.about}"
+            text "{it.cost}" size=19 color=accent if=!it.off
+            text "{it.cost}" size=19 color=bad if=it.poor
+            text "{it.cost}" size=19 color=faint if=it.later
+    col gap=7 grow=1 across=fill
+      label "Treats and tonics"
+      button treat each=m_treat off=it.off min_h=66 .quiet pad=8,4 say="{it.name} for {it.cost}"
+        row gap=12 w=full across=middle
+          slot value=it.slot w=52 h=52
+          col gap=1 grow=1 across=fill
+            row along=apart w=full across=middle
+              text "{it.name}" size=21 if=!it.off
+              text "{it.name}" size=21 color=faint if=it.off
+              small "{it.about}"
+            text "{it.cost}" size=19 color=accent if=!it.off
+            text "{it.cost}" size=19 color=bad if=it.poor
+            text "{it.cost}" size=19 color=faint if=it.later
+      small "Nothing yet. Towns in other lands make jam, coffee, tea and more" if=m_no_treat
   rule
   row along=apart w=full across=middle gap=20
-    small "{m_note}" color=bad grow=1
-    button put "Put in what you carry" icon=package .primary first w=360 min_h=58
+    row grow=1
+      text "{m_note}" size=21 color=good if=m_note&!m_bad
+      text "{m_note}" size=21 color=bad if=m_note&m_bad
+    button put "Put in what you carry" icon=package .primary w=360 min_h=58
