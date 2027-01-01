@@ -93,11 +93,20 @@
       ]
     },
     {
+      "ticks": 2,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "t_build"
+        }
+      ]
+    },
+    {
       "ticks": 10,
       "inputs": [
         {
           "bot": "ana",
-          "click": "ta8"
+          "click": "eco.2.3"
         }
       ]
     }

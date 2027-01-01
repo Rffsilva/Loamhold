@@ -226,11 +226,20 @@
       ]
     },
     {
+      "ticks": 2,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "t_build"
+        }
+      ]
+    },
+    {
       "ticks": 3,
       "inputs": [
         {
           "bot": "ana",
-          "click": "ta12"
+          "click": "def.2.1"
         }
       ]
     },

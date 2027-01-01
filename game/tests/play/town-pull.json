@@ -1,5 +1,5 @@
 {
-  "description": "From above: pulling with the right button takes hold of the land and sends nobody",
+  "description": "From above: pulling with the middle button takes hold of the land and sends nobody",
   "world": "main",
   "bots": [
     "ana"
@@ -243,7 +243,7 @@
               13.0,
               26.5
             ],
-            "button": "right",
+            "button": "middle",
             "start": [
               0.5,
               0.5
@@ -268,7 +268,7 @@
               13.0,
               26.5
             ],
-            "button": "right",
+            "button": "middle",
             "start": [
               0.5,
               0.5
@@ -293,7 +293,7 @@
               13.0,
               26.5
             ],
-            "button": "right",
+            "button": "middle",
             "start": [
               0.5,
               0.5
@@ -318,7 +318,7 @@
               13.0,
               26.5
             ],
-            "button": "right",
+            "button": "middle",
             "start": [
               0.5,
               0.5
@@ -343,7 +343,7 @@
               13.0,
               26.5
             ],
-            "button": "right",
+            "button": "middle",
             "start": [
               0.5,
               0.5
@@ -368,7 +368,7 @@
               13.0,
               26.5
             ],
-            "button": "right",
+            "button": "middle",
             "start": [
               0.5,
               0.5
@@ -393,7 +393,7 @@
               13.0,
               26.5
             ],
-            "button": "right",
+            "button": "middle",
             "start": [
               0.5,
               0.5
@@ -418,7 +418,7 @@
               13.0,
               26.5
             ],
-            "button": "right",
+            "button": "middle",
             "start": [
               0.5,
               0.5
@@ -443,7 +443,7 @@
               13.0,
               26.5
             ],
-            "button": "right",
+            "button": "middle",
             "start": [
               0.5,
               0.5
@@ -468,7 +468,7 @@
               13.0,
               26.5
             ],
-            "button": "right",
+            "button": "middle",
             "start": [
               0.5,
               0.5
@@ -493,7 +493,7 @@
               13.0,
               26.5
             ],
-            "button": "right",
+            "button": "middle",
             "start": [
               0.5,
               0.5
@@ -518,7 +518,7 @@
               13.0,
               26.5
             ],
-            "button": "right",
+            "button": "middle",
             "start": [
               0.5,
               0.5
@@ -543,7 +543,7 @@
               13.0,
               26.5
             ],
-            "button": "right",
+            "button": "middle",
             "start": [
               0.5,
               0.5
