@@ -1225,7 +1225,7 @@ local function info(v)
         end
         local up, short = town.up_state(t, b)
         return town.called(t, b.kind, b.level) .. (if def.grows then ", level " .. b.level else "") .. "   " .. math.ceil(b.hp) .. " / " .. b.max, line, if line == def.about then nil else def.about,
-            if up == "ready" then (if b.kind == "center" then "The next age can begin" else "Can be upgraded now: the yellow arrow") else nil, if up == "short" then "To upgrade it: " .. string.lower(string.sub(short, 1, 1)) .. string.sub(short, 2) else nil
+            if up == "ready" then (if b.kind == "center" then "The next age can begin" else "Can be upgraded now: press the green arrow below") else nil, if up == "short" then "To upgrade it: " .. string.lower(string.sub(short, 1, 1)) .. string.sub(short, 2) else nil
     elseif #v.units == 1 then
         local u = v.units[1]
         return u.def.name .. "   " .. math.ceil(health.get(u.id)) .. " / " .. u.def.hp, "Is " .. doing(u) .. (if u.carry and u.carry.n > 0 then ", carries " .. u.carry.n .. " " .. town.good(u.carry.res) else "")
