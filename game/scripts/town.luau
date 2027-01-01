@@ -46,8 +46,8 @@ T.RAW = { "food", "wood", "stone", "gold", "coal" } -- comes from the land
 T.MADE = { "flour", "planks", "bread", "tools" } -- made of other goods
 T.BROUGHT = { "starstone", "horses" } -- nobody in a town makes these: players dig them and put them in a warehouse, or lead them to a stable (horses.luau)
 local HERD, FOAL = 12, 240 -- two horses or more have a foal every so many seconds, up to so many
--- What players read: the farm's good is wheat, "food" is only its name in here.
-local NAMES = { food = "wheat", fish = "smoked fish" }
+-- What players read.
+local NAMES = { fish = "smoked fish" }
 local function good(res)
     return NAMES[res] or res
 end
@@ -285,7 +285,7 @@ local B = {
         end,
     },
     farm = {
-        one = true, name = "Farm", about = "Grows wheat. Villagers come to work here by themselves", icon = "t_farm", age = 1, grows = "staff", size = 7, tall = 3, hp = 120, work = 18, cost = { wood = 60 }, flat = true, staff = 4, makes = "food", every = 2.5, act = "hoe", who = "farmers",
+        one = true, name = "Farm", about = "Grows food. A market turns it into meat, wheat and meals. Villagers come to work here by themselves", icon = "t_farm", age = 1, grows = "staff", size = 7, tall = 3, hp = 120, work = 18, cost = { wood = 60 }, flat = true, staff = 4, makes = "food", every = 2.5, act = "hoe", who = "farmers",
         plan = function()
             local l = { { 0, -1, 0, 7, 0, 7, "tilled" } }
             for x = 1, 5, 2 do
@@ -702,7 +702,7 @@ local B = {
         end,
     },
     mill = {
-        one = true, name = "Mill", about = "Grinds 2 wheat into 1 flour. Villagers come to work here by themselves", icon = "t_mill", age = 2, grows = "staff", size = 7, tall = 12, hp = 220, work = 30, cost = { wood = 120, stone = 40 }, staff = 3, makes = "flour", uses = { food = 2 }, every = 8, act = "gather", who = "millers",
+        one = true, name = "Mill", about = "Grinds 2 food into 1 flour. Villagers come to work here by themselves", icon = "t_mill", age = 2, grows = "staff", size = 7, tall = 12, hp = 220, work = 30, cost = { wood = 120, stone = 40 }, staff = 3, makes = "flour", uses = { food = 2 }, every = 8, act = "gather", who = "millers",
         plan = function()
             local l = { { 0, -1, 0, 7, 0, 7, "lib_stone" } }
             local function box(...)
@@ -732,7 +732,7 @@ local B = {
         end,
     },
     sawmill = {
-        one = true, name = "Sawmill", about = "Saws 2 wood into 1 plank. Villagers come to work here by themselves", icon = "t_sawmill", age = 2, grows = "staff", size = 7, tall = 6, hp = 220, work = 28, cost = { wood = 120 }, staff = 3, makes = "planks", uses = { wood = 2 }, every = 7, act = "chop", who = "sawyers",
+        one = true, name = "Sawmill", about = "Saws 2 wood into 1 plank, and always leaves some wood for your buildings. A market turns planks back into wood. Villagers come to work here by themselves", icon = "t_sawmill", age = 2, grows = "staff", size = 7, tall = 6, hp = 220, work = 28, cost = { wood = 120 }, staff = 3, makes = "planks", uses = { wood = 2 }, every = 7, act = "chop", who = "sawyers",
         plan = function()
             local l = { { 0, -1, 0, 7, 0, 7, "dirt" } }
             local function box(...)
@@ -817,7 +817,7 @@ local B = {
         end,
     },
     market = {
-        one = true, name = "Market", about = "Trades the town's goods for things you can use. Better things with every age. Press E at the stall", icon = "t_market", age = 1, size = 7, tall = 5, hp = 180, work = 20, cost = { wood = 80 },
+        one = true, name = "Market", about = "Trades the town's goods for things you can use: meat, wheat, logs, stone. Turns planks back into wood. Better things with every age. Press E at the stall", icon = "t_market", age = 1, size = 7, tall = 5, hp = 180, work = 20, cost = { wood = 80 },
         plan = function()
             local l = { { 0, -1, 0, 7, 0, 7, "lib_stone" } }
             local function box(...)
@@ -1123,7 +1123,9 @@ end
 local function lacks(t, cost, times)
     for _, k in KINDS do
         if cost[k] and t.stock[k] < math.ceil(cost[k] * (times or 1)) then
+            local most = math.ceil(cost[k] * (times or 1)) -- (planks would do, sawn for it or not)
             return "Not enough " .. good(k) .. ": " .. cost_text(cost, times)
+                .. (if k == "wood" and t.stock.wood + T.BACK * math.max(0, t.stock.planks - (cost.planks or 0) * (times or 1)) >= most then ". A market turns planks into wood" else "")
         end
     end
     return nil
@@ -1149,14 +1151,30 @@ function T.standing(t, kind)
     return nil
 end
 
--- What a building works with is short: which good (nil: enough). Wheat and wood are needed for
+-- What a building works with is short: which good (nil: enough). Food and wood are needed for
 -- people and houses as well, so the last KEEP of them are left.
+-- Sawyers leave more wood: as much as the dearest new building takes, and with more room in the stores a
+-- share of it (Ricardo, 2027-01-01: planks ate all the wood). Not while planks are what the player pushes.
 local SPUR = { faster = 1.5, seconds = 60 } -- after a player lent a hand there
 T.SPUR = SPUR
 local KEEP = { food = 60, wood = 60 }
+local SPARED = { share = 0.3, most = 400 }
+T.BACK = 2 -- wood for a plank turned back at the market: all that went into it, so planks are wood kept in a second place
+function T.leaves(t, kind, k)
+    if kind ~= "sawmill" or T.pushed(t, "planks") then
+        return KEEP[k] or 0
+    end
+    local dear = 0
+    for _, other in T.BUILD do
+        if (B[other].age or 1) <= t.age then
+            dear = math.max(dear, B[other].cost and B[other].cost.wood or 0)
+        end
+    end
+    return math.max(dear, math.min(SPARED.most, math.floor(T.cap(t) * SPARED.share)))
+end
 function T.starved(t, kind)
     for k, n in B[kind].uses or {} do
-        if t.stock[k] < n + (KEEP[k] or 0) then
+        if t.stock[k] < n + T.leaves(t, kind, k) then
             return k
         end
     end
@@ -1166,7 +1184,7 @@ end
 -- Makes n of a building's good out of what it takes, as far as there is enough. Returns how many.
 function T.craft(t, kind, n)
     for k, each in B[kind].uses or {} do
-        n = math.min(n, (t.stock[k] - (KEEP[k] or 0)) / each)
+        n = math.min(n, (t.stock[k] - T.leaves(t, kind, k)) / each)
     end
     n = math.max(0, n)
     for k, each in B[kind].uses or {} do
@@ -3494,7 +3512,7 @@ function T.push(t, res)
     if T.pushed(t, res) then
         return "They work as hard as they can already"
     elseif t.stock.food < PUSH.food then
-        return "Not enough wheat: " .. PUSH.food .. " wheat"
+        return "Not enough food: " .. PUSH.food .. " food"
     end
     t.stock.food -= PUSH.food
     t.push = { res = res, till = game.time() + PUSH.seconds }
@@ -4564,14 +4582,23 @@ T.WORTH = {
     raw_meat = { "food", 8 }, cooked_meat = { "food", 12 }, coal = { "coal", 5 }, raw_iron = { "iron", 1 }, ingot = { "iron", 1 }, starstone = { "starstone", 1 },
     jam = { "jam", 1 }, coffee = { "coffee", 1 }, tea = { "tea", 1 }, dates = { "dates", 1 }, smoked_fish = { "fish", 1 }, fireworks = { "fireworks", 1 },
 }
--- What the market gives a player for the town's goods: { age it opens in, item, how many, price }.
--- The further the town, the more each thing is worth.
+-- What the market gives a player for the town's goods, by the column it stands in: { age it opens in, item, how many, price }.
+-- The further the town, the more each thing is worth. What a thing can be made into counts for WORTH too (raw meat is cooked).
+T.SHELVES = { "food", "wood", "rock", "treat" }
 T.TRADES = {
-    { 1, "porridge", 2, { food = 20 } }, { 1, "log", 8, { wood = 40 } }, { 1, "stone", 8, { stone = 40 } }, { 1, "arrow", 12, { wood = 20, stone = 5 } },
-    { 2, "flatbread", 2, { flour = 10 } }, { 2, "planks", 24, { planks = 12 } }, { 2, "brick", 12, { stone = 30, wood = 10 } }, { 2, "gold", 4, { gold = 40 } },
-    { 3, "bread", 4, { bread = 12 } }, { 3, "coal", 8, { coal = 40 } }, { 3, "glass", 12, { stone = 20, coal = 10 } }, { 3, "raw_iron", 4, { iron = 16 } },
-    { 4, "pie", 2, { bread = 12, flour = 8 } }, { 4, "ingot", 4, { iron = 16, coal = 10 } }, { 4, "tonic", 2, { bread = 15, coal = 20 } },
-    { 1, "jam", 20, { jam = 20 } }, { 1, "coffee", 20, { coffee = 20 } }, { 1, "tea", 20, { tea = 20 } }, { 1, "dates", 20, { dates = 20 } }, { 1, "smoked_fish", 20, { fish = 20 } }, { 1, "fireworks", 20, { fireworks = 20 } },
+    food = {
+        { 1, "porridge", 2, { food = 20 } }, { 1, "wheat", 4, { food = 20 } }, { 1, "raw_meat", 2, { food = 25 } }, { 1, "berries", 4, { food = 20 } }, { 1, "seeds", 4, { food = 10 } },
+        { 2, "flatbread", 2, { flour = 10 } }, { 2, "cooked_meat", 2, { food = 35 } }, { 3, "bread", 4, { bread = 12 } }, { 4, "pie", 2, { bread = 12, flour = 8 } },
+    },
+    wood = { { 1, "log", 8, { wood = 40 } }, { 1, "arrow", 12, { wood = 20, stone = 5 } }, { 2, "planks", 24, { planks = 12 } } },
+    rock = {
+        { 1, "stone", 8, { stone = 40 } }, { 2, "brick", 12, { stone = 30, wood = 10 } }, { 2, "gold", 4, { gold = 40 } }, { 3, "coal", 8, { coal = 40 } },
+        { 3, "glass", 12, { stone = 20, coal = 10 } }, { 3, "raw_iron", 4, { iron = 16 } }, { 4, "ingot", 4, { iron = 16, coal = 10 } },
+    },
+    treat = {
+        { 4, "tonic", 2, { bread = 15, coal = 20 } },
+        { 1, "jam", 20, { jam = 20 } }, { 1, "coffee", 20, { coffee = 20 } }, { 1, "tea", 20, { tea = 20 } }, { 1, "dates", 20, { dates = 20 } }, { 1, "smoked_fish", 20, { fish = 20 } }, { 1, "fireworks", 20, { fireworks = 20 } },
+    },
 }
 
 -- Everything of use a player carries goes into the stores, as far as it fits.
@@ -4590,22 +4617,32 @@ function T.deposit(t, p)
     return if next(got) then "Stored " .. cost_text(got) elseif over then "The warehouses are full" else "You carry nothing the town can use"
 end
 
-T.FIRST_TREAT = #T.TRADES - 5
 -- Why a trade can't be made now (nil: it can).
-function T.no_trade(t, i)
-    local o = T.TRADES[i]
+function T.no_trade(t, o)
     return if t.age < o[1] then "Opens in the " .. AGES[o[1]].name .. " age" else lacks(t, o[4])
 end
-function T.trade(t, i, p)
-    local why = T.no_trade(t, i)
+function T.trade(t, o, p)
+    local why = T.no_trade(t, o)
     if why then
         return why
     end
-    local o = T.TRADES[i]
     pay(t, o[4])
     host.give(p, o[2], o[3])
     game.track("town_took", p)
     return nil
+end
+
+-- Planks back into wood, in the stores: as many as n, as the town has and as there is room for. Returns what to tell, and if it worked.
+T.UNSAW = { saw10 = 10, saw50 = 50, saw_all = math.huge } -- the market's buttons for it
+function T.unsaw(t, n)
+    n = math.floor(math.min(n, t.stock.planks, T.room(t, "wood") / T.BACK))
+    if n < 1 then
+        return if t.stock.planks < 1 then "The town has no planks" else "The warehouses are full of wood", false
+    end
+    t.stock.planks -= n
+    t.stock.wood += n * T.BACK
+    t.dirty = true
+    return n .. " planks are " .. n * T.BACK .. " wood again", true
 end
 
 -- A player did a round of work in a building by hand (tasks.luau): n goods come in at once, and

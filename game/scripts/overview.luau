@@ -800,7 +800,7 @@ local function actions(v)
         end
         if def.staff then
             local res = def.makes
-            table.insert(out, { do_ = "push", arg = res, icon = "t_push", tip = "Work harder on " .. town.good(res) .. ": " .. town.PUSH.food .. " wheat\nHalf as much again for " .. town.PUSH.seconds // 60 .. " minutes, from everyone who makes it. One good at a time", dim = t.stock.food < town.PUSH.food, on = town.pushed(t, res) })
+            table.insert(out, { do_ = "push", arg = res, icon = "t_push", tip = "Work harder on " .. town.good(res) .. ": " .. town.PUSH.food .. " food\nHalf as much again for " .. town.PUSH.seconds // 60 .. " minutes, from everyone who makes it. One good at a time", dim = t.stock.food < town.PUSH.food, on = town.pushed(t, res) })
         end
         if b.kind == "station" and b.done then
             for _, o in town.towns do -- a line to each other town, then what goes on the trains
@@ -817,7 +817,7 @@ local function actions(v)
             end
         end
         if def.store and b.done then
-            table.insert(out, { do_ = "deposit", icon = "t_gift", tip = "Give the town what you carry\nLogs, stone, gold, wheat, meat, iron and starstone, treats from other towns" })
+            table.insert(out, { do_ = "deposit", icon = "t_gift", tip = "Give the town what you carry\nLogs, stone, gold, food, meat, iron and starstone, treats from other towns" })
         end
         if b.kind ~= "center" then
             table.insert(out, { do_ = "raze", icon = "t_raze", tip = if b.prog == 0 then "Call it off (Delete)\nYou get the cost back" else "Tear it down (Delete)\nClick twice, or press Delete twice with a pause" })
@@ -880,7 +880,7 @@ local function next_step(t)
     if #t.units < 6 and t.stock.food >= 50 then
         return "Click the town center to hire more villagers"
     elseif not have.farm then
-        return "Build a farm for wheat. Villagers go and work there by themselves, and you can lend a hand"
+        return "Build a farm for food. Villagers go and work there by themselves, and you can lend a hand"
     elseif not have.camp then
         return "A woodcutter camp brings in wood by itself"
     elseif not have.market and t.stock.wood >= 80 then
@@ -888,7 +888,7 @@ local function next_step(t)
     elseif t.age >= 2 and not have.sawmill then
         return "A sawmill makes planks of wood: for upgrades and the next age"
     elseif t.age >= 2 and not have.mill then
-        return "A mill grinds wheat into flour: the next age needs it"
+        return "A mill grinds food into flour: the next age needs it"
     elseif t.age >= 2 and not have.quarry then
         return "A quarry brings in stone by itself: you need it for walls, upgrades and the next age"
     elseif t.age >= 3 and not have.bakery then
@@ -903,7 +903,7 @@ local function next_step(t)
         local def = B[town.special(t)]
         return "Only this land has a " .. string.lower(def.name) .. ". With " .. string.lower(town.TREATS[def.makes].name) .. ", " .. town.TREATS[def.makes].does
     elseif t.age >= 2 and soldiers == 0 then
-        return "No soldiers yet: militia need wheat and wood, slingers wheat and stone"
+        return "No soldiers yet: militia need food and wood, slingers food and stone"
     elseif t.age >= 2 and not t.light then
         return "Close a ring of walls, with gates in it: their lamps keep the dead off all that is inside"
     elseif t.light and #town.exposed(t) > 0 then
@@ -945,7 +945,7 @@ local function info(v)
         elseif def.trains then
             line = "Right click the ground: where new people go"
         elseif def.staff then
-            line = #town.staff(t, b) .. " of " .. b.want .. " " .. def.who .. ". " .. (if town.room(t, def.makes) < 1 then "They rest: the warehouses are full" elseif town.starved(t, b.kind) then "They wait for more " .. town.good(town.starved(t, b.kind)) elseif t.slow and game.time() < t.slow.till then t.slow.why .. ", slow for another " .. math.ceil(t.slow.till - game.time()) .. " s" elseif town.pushed(t, def.makes) then "Working hard: " .. math.ceil(t.push.till - game.time()) .. " s" elseif b.want == 0 then "Closed" elseif #town.staff(t, b) < b.want then "Hire more: they come by themselves" else "All at work") .. (if (t.fair or 0) > 0 then ". Marble: " .. math.round(t.fair * 100) .. "% faster" else "")
+            line = #town.staff(t, b) .. " of " .. b.want .. " " .. def.who .. ". " .. (if town.room(t, def.makes) < 1 then "They rest: the warehouses are full" elseif b.kind == "sawmill" and town.starved(t, b.kind) then "They leave the last " .. town.leaves(t, b.kind, "wood") .. " wood for your buildings" elseif town.starved(t, b.kind) then "They wait for more " .. town.good(town.starved(t, b.kind)) elseif t.slow and game.time() < t.slow.till then t.slow.why .. ", slow for another " .. math.ceil(t.slow.till - game.time()) .. " s" elseif town.pushed(t, def.makes) then "Working hard: " .. math.ceil(t.push.till - game.time()) .. " s" elseif b.want == 0 then "Closed" elseif #town.staff(t, b) < b.want then "Hire more: they come by themselves" else "All at work") .. (if (t.fair or 0) > 0 then ". Marble: " .. math.round(t.fair * 100) .. "% faster" else "")
             local near = town.nearby(t, b.x, b.z, def.size)
             line ..= if near > 0 then ". Houses close by: " .. math.floor(near * 100 + 0.5) .. "% faster" else ". A house close by would make it faster"
             if b.rich or b.way == 2 then

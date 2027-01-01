@@ -296,6 +296,10 @@ creatures carry; `vein` in `scripts/nodes.luau` where it lies.
 - Goods chains: `uses` in `B` is what one piece takes, `T.starved` and `T.craft` do it, `KEEP` stays for the people. Each age opens the next step.
 - What the town gives players goes over the market (`T.trade`) only; warehouses and the hall just take things in. Keep `T.WORTH` at or below
   what the same thing costs at the market, or players can trade in circles.
+- The market (Ricardo, 2027-01-01): the town's `food` is one general good (players read "food"), and the market turns it into meat, wheat, berries or
+  meals to take, so a city feeds animals too. `T.TRADES` has a list for each column of the screen (`T.SHELVES`: food, wood, rock, treat); at most 10 rows in one.
+- Planks never eat all the wood: sawyers leave `T.leaves(t, "sawmill", "wood")` (the dearest new building, or 30% of the room up to 400), unless the player
+  pushes planks. `T.unsaw` turns planks back, 2 wood each and nothing lost: planks are wood kept in a second place, which is meant.
 - `scripts/tasks.luau`: the job a player does by hand at a workplace. A new workplace needs a line in `ROUND`, `NOISE` and `SCENE` and a `START`
   function. Its pictures are clay models `kt_*`, drawn in `sources/task-art/sprites.py` and made by `build.py` there (one shared palette:
   each new colour is a material). `pic` places one by its foot, `strike` lets a tool hit, `burst` throws bits. `town-task` and `town-carry` test it.

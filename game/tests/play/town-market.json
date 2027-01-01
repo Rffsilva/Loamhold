@@ -1,5 +1,5 @@
 {
-  "description": "The market gives porridge for wheat from the stores",
+  "description": "The market gives porridge for food from the stores",
   "world": "main",
   "bots": [
     "ana"
@@ -295,7 +295,7 @@
       "inputs": [
         {
           "bot": "ana",
-          "click": "trade.1"
+          "click": "food.1"
         }
       ]
     },

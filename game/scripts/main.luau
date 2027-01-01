@@ -1367,35 +1367,45 @@ local function click_stores(p, id)
     end
 end
 
--- At the market: the town's goods for things a player can use.
+-- At the market: the town's goods for things a player can use, a column for each sort of thing.
 local function draw_market(p)
     local t = st(p).stores
     if not t or not town.towns[t.name] then
         close_menu(p)
         return
     end
-    local list, have, ids = {}, {}, {}
+    local ids = {}
     st(p).goods = ids
-    for i, o in town.TRADES do
-        local d, why = I[o[2]], town.no_trade(t, i)
-        local treat = i > town.FIRST_TREAT - 1
-        if o[1] > t.age + 1 or (treat and why) then
-            continue -- (the next age's show, as something to look forward to)
+    for _, shelf in town.SHELVES do
+        local list = {}
+        for _, o in town.TRADES[shelf] do
+            local d, why = I[o[2]], town.no_trade(t, o)
+            local own = o[4][if o[2] == "smoked_fish" then "fish" else o[2]]
+            if o[1] > t.age + 1 or (shelf == "treat" and own and why) then
+                continue -- (the next age's show, as something to look forward to; treats only where there are any)
+            end
+            table.insert(list, {
+                slot = { icon = "i_" .. o[2], count = o[3], dim = why ~= nil or nil }, name = d.label, off = why ~= nil,
+                cost = if o[1] > t.age then why else town.cost_text(o[4]), poor = why ~= nil and o[1] <= t.age, later = o[1] > t.age,
+                about = if shelf == "treat" and own then math.floor(t.stock[if o[2] == "smoked_fish" then "fish" else o[2]]) .. " in the stores" elseif d.food and d.food > 0 then "feeds " .. d.food elseif d.heals then "heals " .. d.heals else "",
+            })
+            ids[shelf .. "." .. #list] = o
         end
-        table.insert(ids, i)
-        table.insert(list, {
-            slot = { icon = "i_" .. o[2], count = o[3], dim = why ~= nil or nil }, name = o[3] .. " " .. lower(o[2]), cost = town.cost_text(o[4]), off = why ~= nil,
-            about = if o[1] > t.age then why elseif d.food and d.food > 0 then "Each feeds " .. d.food elseif d.heals then "Each heals " .. d.heals else "",
-        })
+        game.ui_set(p, "m_" .. shelf, list)
+        game.ui_set(p, "m_no_" .. shelf, #list == 0)
     end
+    local have = {}
     for _, res in town.KINDS do
-        if t.stock[res] >= 1 then
-            local name = town.good(res)
-            table.insert(have, string.upper(string.sub(name, 1, 1)) .. string.sub(name, 2) .. " " .. math.floor(t.stock[res]))
+        if t.stock[res] >= 1 and not town.TREATS[res] and not table.find(town.BROUGHT, res) then
+            table.insert(have, { icon = { icon = "i_" .. (GOOD_LOOKS[res] or res) }, n = math.floor(t.stock[res]) })
         end
     end
-    game.ui_set(p, "m_list", list)
-    game.ui_set(p, "m_have", table.concat(have, "    "))
+    game.ui_set(p, "m_have", have)
+    game.ui_set(p, "m_saw", t.stock.planks >= 1)
+    local full = town.room(t, "wood") < town.BACK
+    game.ui_set(p, "m_few", full or t.stock.planks < 10)
+    game.ui_set(p, "m_some", full or t.stock.planks < 50)
+    game.ui_set(p, "m_full", full)
 end
 
 local function open_market(p, pos)
@@ -1412,15 +1422,22 @@ end
 
 local function click_market(p, id)
     local t, why = st(p).stores, nil
-    local i = (st(p).goods or {})[tonumber(string.match(id, "^trade%.(%d+)$") or "") or 0]
+    local o = (st(p).goods or {})[id]
     if not t then
         return
-    elseif i then
-        why = town.trade(t, i, p)
+    elseif o then
+        why = town.trade(t, o, p)
         game.ui_set(p, "m_note", why)
+        game.ui_set(p, "m_bad", why ~= nil)
         sound.to(p, if why then "ui_error" else "coin", 0.25)
+    elseif town.UNSAW[id] then
+        local text, done = town.unsaw(t, town.UNSAW[id])
+        game.ui_set(p, "m_note", text)
+        game.ui_set(p, "m_bad", not done)
+        sound.to(p, if done then "coin" else "ui_error", 0.25)
     elseif id == "put" then
         game.ui_set(p, "m_note", town.deposit(t, p))
+        game.ui_set(p, "m_bad", false)
         sound.to(p, "ui_click", 0.2)
     end
     draw_market(p)
