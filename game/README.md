@@ -290,7 +290,7 @@ back. They carry 10 at a time to the town center or the nearest warehouse.
 Food, wood and stone pay for people and buildings, later also planks, bread, tools and iron. Gold pays for none of it: it is for trading. Under each good at the top stands
 what came in during the last minute, and how many of its places for workers are taken. Over
 each building stands how many of its workers are there: green when all are, amber when some
-are missing. An arrow over a building means that it can be upgraded: amber now, red once you have
+are missing. An arrow over a building means that it can be upgraded: yellow now, red once you have
 what is missing (click the building to read what).
 From the second night on raiders come for the town (see "Soldiers and raids"). Soldiers fight by themselves; "Guard me" makes
 them come along when you leave the table. A town holds 80 villagers and 20 soldiers.
@@ -314,7 +314,7 @@ center is built anew each time, from a log hall to a castle. A higher level adds
 ### Levels and neighbours
 
 - A town has one of each workplace, so more goods come from upgrades: choose a building and press the
-  green arrow. Houses, warehouses, walls, gates and towers have no limit. Level 2 also costs planks, level 3 tools. Levels 2 and 3
+  yellow arrow. Houses, warehouses, walls, gates and towers have no limit. Level 2 also costs planks, level 3 tools. Levels 2 and 3
   give a workplace room for 8 and 12 villagers, a house for 8 and 12 people, a warehouse for 1000 and
   1500 of each good, a barracks or range for 8 and 12 soldiers.
 - A house within 5 m of a workplace makes it 10% faster, a house of level 2 or 3 20% or 30%; that is

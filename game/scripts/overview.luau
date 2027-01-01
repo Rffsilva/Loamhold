@@ -464,7 +464,7 @@ end
 ---------------------------------------------------------------- what is selected
 
 -- The window draws marks (lines, rings, words over the land) on top of the screen (Cubiq-Engine issue 333), so what would
--- lie over a panel is left out here: a line is cut where it goes under one, a ring or a word is not drawn. Every mark goes
+-- lie over a panel is left out here: a line or a ring on the land is cut where it goes under one, a ring round somebody or a word is not drawn. Every mark goes
 -- through `draw`, which also keeps going when all of a player's 256 marks are in use.
 
 -- Where the panels are: { left, top, right, bottom }, 0 to 1 of the screen. It follows assets/ui/town.glass.
@@ -484,60 +484,86 @@ local function panels(v)
     return out
 end
 
+-- The parts of a line that no panel is over, added to `show`. Returns which parts, as a text.
+local function cut(v, a, b, opts, show)
+    local eye = v.at or v.pos
+    local function seen(q)
+        local dx, dy, dz = q.x - eye.x, q.y - eye.y, q.z - eye.z
+        local f, r, u = v.f, v.r, v.u
+        return dx * r.x + dz * r.z, dx * u.x + dy * u.y + dz * u.z, dx * f.x + dy * f.y + dz * f.z
+    end
+    local ax, ay, az = seen(a)
+    local bx, by, bz = seen(b)
+    local parts = { { 0, 1 } }
+    for _, q in v.covers do
+        -- a panel covers a wedge of the world: the part of the line within its four sides
+        local from, to = 0, 1
+        local function side(p0, p1) -- inside where this is above 0
+            if p0 < 0 and p1 < 0 then
+                to = -1
+            elseif p0 < 0 then
+                from = math.max(from, p0 / (p0 - p1))
+            elseif p1 < 0 then
+                to = math.min(to, p0 / (p0 - p1))
+            end
+        end
+        local l, t, r, d = (2 * q[1] - 1) * TAN, (1 - 2 * q[2]) * v.tv, (2 * q[3] - 1) * TAN, (1 - 2 * q[4]) * v.tv
+        side(az - 0.1, bz - 0.1)
+        side(ax - l * az, bx - l * bz)
+        side(r * az - ax, r * bz - bx)
+        side(t * az - ay, t * bz - by)
+        side(ay - d * az, by - d * bz)
+        if from < to then
+            local left = {}
+            for _, s in parts do
+                if from > s[1] then
+                    table.insert(left, { s[1], math.min(s[2], from) })
+                end
+                if to < s[2] then
+                    table.insert(left, { math.max(s[1], to), s[2] })
+                end
+            end
+            parts = left
+        end
+    end
+    local key = ""
+    for _, s in parts do
+        if s[2] - s[1] > 0.004 then
+            local function at(k)
+                return { x = a.x + (b.x - a.x) * k, y = a.y + (b.y - a.y) * k, z = a.z + (b.z - a.z) * k }
+            end
+            table.insert(show, { at(s[1]), at(s[2]), opts })
+            key ..= math.round(s[1] * 200) .. "-" .. math.round(s[2] * 200) .. " "
+        end
+    end
+    return key
+end
+
+local ROUND = 24 -- lines a ring on the land is made of where a panel is over a part of it
+
 -- Shows a mark as far as no panel is over it; done again when the view or the panels change.
 local function place(v, e)
-    local key, show = "", {}
+    local key, show, fn = "", {}, e.fn
     if not v then
         show = { e.args }
     elseif e.fn == game.beam then
-        local eye, a, b = v.at or v.pos, e.args[1], e.args[2]
-        local function seen(q)
-            local dx, dy, dz = q.x - eye.x, q.y - eye.y, q.z - eye.z
-            local f, r, u = v.f, v.r, v.u
-            return dx * r.x + dz * r.z, dx * u.x + dy * u.y + dz * u.z, dx * f.x + dy * f.y + dz * f.z
+        key = cut(v, e.args[1], e.args[2], e.args[3], show)
+    elseif e.fn == game.ring and type(e.args[1]) == "table" then
+        -- a ring on the land can be wide: whole where no panel is over it, else the lines of it that can be seen
+        local m, r, whole = e.args[1], e.args[2], true
+        local function at(i)
+            local k = i / ROUND * 2 * math.pi
+            return { x = m.x + math.cos(k) * r, y = m.y, z = m.z + math.sin(k) * r }
         end
-        local ax, ay, az = seen(a)
-        local bx, by, bz = seen(b)
-        local parts = { { 0, 1 } }
-        for _, q in v.covers do
-            -- a panel covers a wedge of the world: the part of the line within its four sides
-            local from, to = 0, 1
-            local function side(p0, p1) -- inside where this is above 0
-                if p0 < 0 and p1 < 0 then
-                    to = -1
-                elseif p0 < 0 then
-                    from = math.max(from, p0 / (p0 - p1))
-                elseif p1 < 0 then
-                    to = math.min(to, p0 / (p0 - p1))
-                end
-            end
-            local l, t, r, d = (2 * q[1] - 1) * TAN, (1 - 2 * q[2]) * v.tv, (2 * q[3] - 1) * TAN, (1 - 2 * q[4]) * v.tv
-            side(az - 0.1, bz - 0.1)
-            side(ax - l * az, bx - l * bz)
-            side(r * az - ax, r * bz - bx)
-            side(t * az - ay, t * bz - by)
-            side(ay - d * az, by - d * bz)
-            if from < to then
-                local left = {}
-                for _, s in parts do
-                    if from > s[1] then
-                        table.insert(left, { s[1], math.min(s[2], from) })
-                    end
-                    if to < s[2] then
-                        table.insert(left, { math.max(s[1], to), s[2] })
-                    end
-                end
-                parts = left
-            end
+        for i = 1, ROUND do
+            local part = cut(v, at(i - 1), at(i), e.args[3], show)
+            whole = whole and part == "0-200 "
+            key ..= i .. ":" .. part
         end
-        for _, s in parts do
-            if s[2] - s[1] > 0.004 then
-                local function at(k)
-                    return { x = a.x + (b.x - a.x) * k, y = a.y + (b.y - a.y) * k, z = a.z + (b.z - a.z) * k }
-                end
-                table.insert(show, { at(s[1]), at(s[2]), e.args[3] })
-                key ..= math.round(s[1] * 200) .. "-" .. math.round(s[2] * 200) .. " "
-            end
+        if whole then
+            key, show = "all", { e.args }
+        else
+            fn = game.beam
         end
     else
         local at, over = e.args[1], false
@@ -574,7 +600,7 @@ local function place(v, e)
     e.key = key
     table.clear(e.ids)
     for _, args in show do
-        local ok, id = pcall(e.fn, table.unpack(args))
+        local ok, id = pcall(fn, table.unpack(args))
         if ok and id then
             table.insert(e.ids, id)
         end
@@ -1199,7 +1225,7 @@ local function info(v)
         end
         local up, short = town.up_state(t, b)
         return town.called(t, b.kind, b.level) .. (if def.grows then ", level " .. b.level else "") .. "   " .. math.ceil(b.hp) .. " / " .. b.max, line, if line == def.about then nil else def.about,
-            if up == "ready" then (if b.kind == "center" then "The next age can begin" else "Can be upgraded now: the green arrow") else nil, if up == "short" then "To upgrade it: " .. string.lower(string.sub(short, 1, 1)) .. string.sub(short, 2) else nil
+            if up == "ready" then (if b.kind == "center" then "The next age can begin" else "Can be upgraded now: the yellow arrow") else nil, if up == "short" then "To upgrade it: " .. string.lower(string.sub(short, 1, 1)) .. string.sub(short, 2) else nil
     elseif #v.units == 1 then
         local u = v.units[1]
         return u.def.name .. "   " .. math.ceil(health.get(u.id)) .. " / " .. u.def.hp, "Is " .. doing(u) .. (if u.carry and u.carry.n > 0 then ", carries " .. u.carry.n .. " " .. town.good(u.carry.res) else "")
