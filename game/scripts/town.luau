@@ -81,7 +81,7 @@ local NIGHT = 840 -- seconds from one night to the next (DAY_MINUTES in main.lua
 -- A town grows through these ages, as in Age of Empires: do the first round, pay, and the next
 -- buildings open. `needs`: finished buildings; `any`: one of these is enough; `people`: villagers.
 local AGES = {
-    { name = "Settlement", brings = "Homes, wheat, wood and a market" },
+    { name = "Settlement", brings = "Homes, food, wood and a market" },
     { name = "Village", cost = { food = 300, wood = 250 }, needs = { house = 2, farm = 1, camp = 1 }, people = 8, seconds = 45, brings = "Militia and slingers, wooden walls, level 2 of every building", opens = "mill, sawmill, quarry, gold mine, archery range, barracks, walls, watchtower, and level 2" },
     { name = "Town", cost = { food = 300, flour = 100, planks = 120, stone = 250 }, needs = { mill = 1, sawmill = 1, quarry = 1 }, people = 16, seconds = 60, brings = "Swordsmen, archers and riders, walls half of stone", opens = "swordsmen, archers, a stable for riders, bakery, coal pit, iron mine, walls half of stone and what only this land has" },
     { name = "City", cost = { bread = 150, planks = 250, stone = 500, iron = 120 }, needs = { bakery = 1, coalpit = 1, barracks = 1 }, people = 26, seconds = 90, brings = "Knights, crossbowmen and lancers, stone walls, level 3 of every building", opens = "knights, crossbowmen, lancers, smithy, stone walls, and level 3 of every building" },
