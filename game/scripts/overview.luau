@@ -616,6 +616,7 @@ end
 
 local function wipe(list)
     for _, e in list do
+        e.gone = true
         for _, id in e.ids do
             game.unmark(id)
         end
@@ -623,16 +624,49 @@ local function wipe(list)
     table.clear(list)
 end
 
--- The view moved, or a panel came or went: all marks again, as far as that changes them.
+-- The view moved, or a panel came or went: all marks again, as far as that changes them. A big
+-- town has hundreds, and they are looked at again on every tick the view moves: so only as many
+-- as fit in PORTION, the rest on the next ticks. (All scripts of a tick have 50 ms, and a script
+-- that needs more again and again is stopped for good: on the server, for everybody.)
+local PORTION, SPARE = 3, 22 -- ms; what the rest of the game should still have
 local function uncover(v)
+    if v.todo then
+        v.again = true -- (once more from the start when these are done)
+        return
+    end
+    local todo = {}
     for _, list in { v.marks, v.ghost, v.plans, v.arrow, v.foes } do
         for _, e in list do
-            place(v, e)
+            table.insert(todo, e)
         end
     end
     for _, tag in v.tags do
         for _, e in tag.ids do
-            place(v, e)
+            table.insert(todo, e)
+        end
+    end
+    v.todo, v.done_to = todo, 0
+end
+local function uncover_some(v)
+    if not v.todo then
+        return
+    end
+    local began, i = game.clock(), v.done_to
+    while v.todo[i + 1] do
+        i += 1
+        if not v.todo[i].gone then
+            place(v, v.todo[i])
+        end
+        if i % 4 == 0 and (game.clock() - began > PORTION or game.time_left() < SPARE) then
+            break
+        end
+    end
+    v.done_to = i
+    if not v.todo[i + 1] then
+        v.todo = nil
+        if v.again then
+            v.again = nil
+            uncover(v)
         end
     end
 end
@@ -990,8 +1024,13 @@ local function offer(t, kind)
     }
 end
 
+local ROWS = 0.7 -- seconds
 local function menu_rows(v)
     local t, rows, n = v.t, {}, 0
+    if v.rows and game.time() < v.rows_till and v.rows_age == t.age then
+        return v.rows, true
+    end
+    v.rows, v.rows_till, v.rows_age = rows, game.time() + ROWS, t.age
     local kinds = table.clone(town.BUILD)
     table.insert(kinds, town.special(t))
     table.insert(kinds, town.wonder(t))
@@ -1243,8 +1282,9 @@ local function info(v)
         end
         return table.concat(parts, ", "), (if defend > 0 then defend .. " defend the town. " else "") .. "Right click: send them there, to work, to build or to fight"
     end
-    local b = v.under
-    if b and not b.gone and not v.menu then -- the mouse is over it
+    local at = v.ptr
+    local b = at and at.point and not at.on_screen and not v.menu and town.building_at(at.point.x + at.dir.x * 0.3, at.point.z + at.dir.z * 0.3)
+    if b and b.t == t then -- the mouse is over it (looked at only when the panel is drawn anyway, four times a second)
         return town.called(t, b.kind, b.level) .. (if B[b.kind].grows then ", level " .. b.level else ""), B[b.kind].about .. ". Click for more"
     end
     return town.title(t) .. ", a " .. town.AGES[t.age].name, next_step(t)
@@ -1255,6 +1295,7 @@ local PLATE = { top = 68, goods = 56, treats = 32, foot = 52, groups = 42, menu 
 
 function O.show(v)
     local p, t = v.p, v.t
+    v.stale, v.shown = nil, game.time()
     local treats = {}
     local income, crew, posts = town.income(t), {}, {}
     for _, b in t.builds do
@@ -1343,9 +1384,9 @@ function O.show(v)
     end
     game.ui_set(p, "t_menu", v.menu or nil)
     if v.menu then
-        local rows = menu_rows(v)
+        local rows, same = menu_rows(v)
         local shown = {}
-        for i, row in rows do -- (only what the screen draws)
+        for i, row in if same and v.rows_on then {} else rows do -- (only what the screen draws)
             shown[i] = table.clone(row)
             for _, column in COLUMNS do
                 shown[i][column] = {}
@@ -1354,7 +1395,10 @@ function O.show(v)
                 end
             end
         end
-        game.ui_set(p, "t_rows", shown)
+        if not (same and v.rows_on) then
+            game.ui_set(p, "t_rows", shown)
+            v.rows_on = true
+        end
         -- what the pointer is on, in words, at the foot of the menu
         local column, row, i = string.match(v.over or "", "^(%a+)%.(%d+)%.(%d+)$")
         local q = column and rows[tonumber(row)] and rows[tonumber(row)][column]
@@ -1366,6 +1410,7 @@ function O.show(v)
         game.ui_set(p, "tm_news", if t.raid then "Raiders are coming" elseif card then card.title .. ": " .. math.max(0, math.ceil(card.till - game.time())) .. " s to decide" else nil)
     else
         game.ui_set(p, "t_rows", nil)
+        v.rows, v.rows_on = nil, nil
     end
     -- where the panels are, for the marks over the land
     local two, lower = made or idle > 0, #v.acts > 12
@@ -1414,7 +1459,7 @@ local function help(v, on)
 end
 
 function O.open(p, t)
-    if views[p] or not t or t.loading or not t.builds[1].done then
+    if views[p] or not t or t.loading or not t.builds[1].done or O.stuck() then
         return false
     end
     local e = game.entity(p)
@@ -1499,8 +1544,10 @@ function O.close(p)
     end
 end
 
-game.every(0.25, function()
-    for _, v in views do
+-- What is looked at again four times a second, in three parts. Each tick does one part for one
+-- view at most, so that several players over a big town cost no more at a time than one.
+local PARTS = {
+    function(v)
         -- who comes to fight, easy to see in the dark: a ring each, for as long as they are near
         local me, n, near = game.entity(v.p), 0, {}
         for kind in combat.FOES do
@@ -1523,11 +1570,15 @@ game.every(0.25, function()
                 v.foes[id] = nil
             end
         end
+    end,
+    function(v)
         if not v.at or (v.grab and not v.grab.pivot) then
             land_level(v)
         end
         draw_tags(v)
         draw_raid(v)
+    end,
+    function(v)
         -- a soft light over the town at night: whoever looks down has to see
         local hour = game.time_of_day() or 12
         local dark = hour >= 19 or hour < 5.5
@@ -1557,8 +1608,27 @@ game.every(0.25, function()
             end
             O.show(v)
         end
+    end,
+}
+local EACH, LATE = 0.25, 1.5 -- seconds from one look to the next; after this it is done on a full tick, too
+
+local function look_again(now)
+    local first
+    for _, v in views do
+        v.part, v.due = v.part or 1, v.due or now
+        if now >= v.due and (not first or v.due < first.due) then
+            first = v
+        end
     end
-end)
+    if not first or (game.time_left() < SPARE and now < first.due + LATE) then
+        return
+    end
+    local v = first
+    local part = v.part
+    v.part = part % #PARTS + 1
+    v.due = now + EACH / #PARTS
+    PARTS[part](v)
+end
 
 ---------------------------------------------------------------- pointing
 
@@ -2231,14 +2301,11 @@ game.on("pointer", function(p, at)
     learn_shape(v, at)
     -- (the window tells the innermost thing under the mouse, such as a picture in a button: `eco_b.1.2` stands in `eco.1.2`, the letter
     -- `ta1_k` on `ta1`. So everything in them has such a name in town.glass)
-    local over = if at.on_screen then string.gsub(string.gsub(at.over or "panel", "^(%a+)_%a%.", "%1."), "^(ta%d+)_k$", "%1") else nil
-    local under = if at.on_screen or not at.point then nil else town.building_at(at.point.x + at.dir.x * 0.3, at.point.z + at.dir.z * 0.3)
-    if under and under.t ~= v.t then
-        under = nil
-    end
-    if over ~= v.over or not v.mouse or under ~= v.under then
-        v.over, v.mouse, v.under = over, v.mouse or at.on_screen, under
-        O.show(v)
+    local raw = if at.on_screen then at.over or "panel" else nil
+    if raw ~= v.raw or not v.mouse then
+        v.raw, v.mouse = raw, v.mouse or at.on_screen
+        v.over = if raw then string.gsub(string.gsub(raw, "^(%a+)_%a%.", "%1."), "^(ta%d+)_k$", "%1") else nil
+        v.stale = true -- (shown on the next tick: many of these can come in one)
     end
     if at.phase == "press" then
         if at.on_screen then
@@ -2542,8 +2609,16 @@ function O.action(p, which)
     return true
 end
 
+-- The engine stops a script for good that is too slow again and again. Nobody may be left up here
+-- then, where no key and no button answers any more: main.luau asks, and brings them down.
+local beat
+function O.stuck()
+    return beat ~= nil and game.time() - beat > 5 -- (it may rest for 2 seconds and go on)
+end
+
 game.on("tick", function(dt)
     local now = game.time()
+    beat = now
     for p, v in table.clone(views) do
         if not game.entity(p) then
             continue
@@ -2560,11 +2635,16 @@ game.on("tick", function(dt)
                 v.seen = seen
                 uncover(v)
             end
+            uncover_some(v)
+            if v.stale and (game.time_left() > SPARE or now > (v.shown or 0) + 0.5) then
+                O.show(v)
+            end
             if v.box or #v.lines > 0 then
                 draw_box(v)
             end
         end
     end
+    look_again(now)
 end)
 
 return O
