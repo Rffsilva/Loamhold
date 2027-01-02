@@ -13,10 +13,12 @@ bosses; and break six dead cities down to the ground. Alone or together.
 
 | Download | |
 |---|---|
-| **Mac** (Apple silicon) | [Loamhold 0.43.0 for Mac](https://github.com/Rffsilva/Loamhold/releases/download/loamhold-v0.43.0/Loamhold-0.43.0-mac.zip): open the zip, then open Loamhold |
-| **Windows** 10 or 11 | [Loamhold 0.43.0 for Windows](https://github.com/Rffsilva/Loamhold/releases/download/loamhold-v0.43.0/Loamhold-0.43.0-windows.zip): unpack the zip, then run Loamhold |
+| **Mac** (Apple silicon) | [Loamhold Launcher for Mac](https://github.com/Rffsilva/Loamhold/releases/download/launcher/Loamhold-Launcher-mac.zip): open the zip, drag Loamhold Launcher to Applications and open it |
+| **Windows** 10 or 11 | [Loamhold Launcher for Windows](https://github.com/Rffsilva/Loamhold/releases/download/launcher/Loamhold-Launcher.exe): run it |
+| **Without the launcher** | The zips of [the newest version](https://github.com/Rffsilva/Loamhold/releases/latest) |
 | **Beta** | The newest changes, to try early: the one marked Pre-release in [all versions](https://github.com/Rffsilva/Loamhold/releases). It is a separate game with its own worlds; to play together, everyone needs the same version |
 
+Download the launcher once: it gets the game and every new version after it.
 Windows may warn about an unknown publisher: choose More info, then Run anyway.
 
 ![Harrowgate, one of the dead cities](media/harrowgate.jpg)
