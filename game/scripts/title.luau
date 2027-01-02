@@ -26,7 +26,7 @@ local pauses = {} -- player -> the same for the pause screen
 ---------------------------------------------------------------- settings
 
 local VIEWS = { "Through my eyes", "Behind me" }
-local USUAL = { me_view = VIEWS[1], me_fov = 75, me_bright = 100, me_colour = 100, me_tips = true }
+local USUAL = { me_view = VIEWS[1], me_fov = 75, me_bright = 100, me_colour = 100, me_tips = true, me_mini = true }
 for key, v in sound.USUAL do
     USUAL[key] = v
 end
@@ -51,6 +51,10 @@ function M.settings(p)
         colour = setting(p, "me_colour") / 100,
         tips = setting(p, "me_tips"),
     }
+end
+
+function M.mini(p) -- is the mini map wanted?
+    return setting(p, "me_mini")
 end
 
 -- Their light, over that of the world. Left alone while it is as usual, so rain can still dim it.
@@ -125,7 +129,7 @@ local function change(p, key, text)
             return
         end
         v = math.clamp(math.floor(v + 0.5), limit[1], limit[2])
-    elseif key == "me_tips" then
+    elseif key == "me_tips" or key == "me_mini" then
         v = text == true or text == "true" or text == "1" or text == "on"
     elseif not table.find(VIEWS, text) then
         return

@@ -4472,6 +4472,13 @@ map.setup({
         return s ~= nil and not s.restoring and s.menu ~= "town" and worlds.inside(p) and not health.is_dead(p)
     end,
     below = under_ground, home = home_of,
+    mini = function(p)
+        local s = state[p]
+        if not s or s.restoring or not worlds.inside(p) or arena.on() then
+            return false
+        end
+        return if s.menu then nil else title.mini(p)
+    end,
     places = function()
         local list = {}
         local function add(pos, icon, color, name)

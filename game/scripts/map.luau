@@ -12,6 +12,7 @@ local kit = require("kit/core")
 local bag = require("bag")
 local saves = require("saves")
 local worlds = require("worlds")
+local mini = require("minimap")
 local M = {}
 
 local CELL, SIDE = 16, 16 -- metres a square, squares along one text
@@ -26,9 +27,11 @@ local host = {}
 -- open(p): puts the screen up; hint(p, text, seconds); below(pos): under the ground?;
 -- sees(p): out in the world, not at a menu or above a town; places(): what stands where,
 -- a list of { x, z, i = icon, c = colour, t = name }; home(p); fallen(p): where their things
--- lie, and is it an after-image?; sight(p): how much farther than usual p sees; day()
+-- lie, and is it an after-image?; sight(p): how much farther than usual p sees; day();
+-- mini(p): does p have the mini map up? (nil: not now, leave it as it is)
 function M.setup(h)
     host = h
+    mini.setup({ shows = h.mini, color = M.color, inside = worlds.inside, places = h.places, home = h.home, fallen = h.fallen })
 end
 
 ---------------------------------------------------------------- squares
@@ -66,6 +69,7 @@ for i = 0, 63 do
     CODE[string.byte(LETTER[i])] = i
 end
 
+local own = {} -- player -> their map, with `marks`
 local looked = {} -- square -> what it is, for everyone in this world
 
 local function look(x, z)
@@ -141,6 +145,17 @@ local function read(s, text)
     return s.by[bx .. "," .. bz]
 end
 
+-- For the mini map: the colour of a square on p's own map (nil: not seen yet), and how much p has seen.
+function M.color(p)
+    local s = own[p]
+    if not s or not s.ready then
+        return nil
+    end
+    return function(x, z)
+        return COLOR[at(s, x, z)]
+    end, s.cells
+end
+
 local function area(cells)
     return string.format(if cells < 39000 then "%.2f km²" else "%.0f km²", cells * CELL * CELL / 1e6)
 end
@@ -161,8 +176,6 @@ local function read_mark(text)
 end
 
 ---------------------------------------------------------------- each player's own map
-
-local own = {} -- player -> their map, with `marks`
 
 local function keep_marks(p, s)
     for i = 1, MARKS do
@@ -412,8 +425,6 @@ local function draw_land(p)
     v.left, v.top, v.scale, v.cells = x0 * by * CELL, z0 * by * CELL, px / (by * CELL), s.cells
 end
 
-local ARROWS = { [0] = "arrow-right", "arrow-down-right", "arrow-down", "arrow-down-left", "arrow-left", "arrow-up-left", "arrow-up", "arrow-up-right" }
-
 local function draw_marks(p)
     local v, s, e = view[p], shown_sheet(p), game.entity(p)
     if not e then
@@ -447,7 +458,11 @@ local function draw_marks(p)
     if lost then
         show(lost.x, lost.z, if ghost then "ghost" else "tote", "#D9A6FF", if ghost then "Your after-image" else "Your things", true)
     end
-    show(e.pos.x, e.pos.z, ARROWS[math.floor((e.yaw or 0) / 45 + 0.5) % 8], "#FFFFFF", nil)
+    local friends = mini.friends(p, e.pos)
+    for i = #friends, 1, -1 do
+        show(friends[i].x, friends[i].z, "user", friends[i].c, friends[i].name, true)
+    end
+    show(e.pos.x, e.pos.z, mini.arrow(e.yaw or 0), "#FFFFFF", nil)
     -- a name that would lie over another is left out: the later in the list, the more it counts
     for i = #list, 1, -1 do
         local a = list[i]
@@ -838,6 +853,7 @@ end
 
 function M.leave(p)
     own[p], view[p], todo[p], strips[p] = nil, nil, nil, nil
+    mini.leave(p)
 end
 
 -- How many squares of 16 m p's own map has.
@@ -847,6 +863,7 @@ end
 
 -- The world is shut.
 function M.clear()
+    mini.clear()
     table.clear(looked)
     table.clear(own)
     table.clear(todo)

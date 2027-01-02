@@ -497,6 +497,9 @@ at the highest level groups overlap, so pulling one brings the next, and you pre
   Taken down, it keeps what is on it for the next one.
 - The screen shows 200 things of a list, so land is drawn as boxes of one colour in 8 lists, with fewer heights when there are too many.
 - How far a player draws is `sight` (the field map and the talent Far sight); a survey draws a strip (`M.survey`), some squares a tick.
+- The mini map (`scripts/minimap.luau`, Ricardo, 2027-01-02: "so that we can see each other easily") is on the hud, 1 unit a metre, and a setting
+  turns it off. Everyone in the world is on it and on the map (M), however far: at the edge as an arrow, with the distance under it. It paints only
+  cells that changed and keeps one number a cell: the server's scripts have 64 MB for everything.
 - "Map table" is the table in a town center; this one is always called "house map".
 
 ## The new classes (shaman, wizard, assassin)

@@ -10,6 +10,7 @@ style key size=18
 preview life=76 life_t="84 / 110" fed=70 armor=45 air=70 stam=60 stam_c="#F2D06B" buffs="Frost Barrier 40" clock="Day 2  Morning" where="Home 45 m NE" things=true draw=50
 preview feat="Achievement: City founder" feat2="+4 points for the builder (T)" feat_c="#7FB3E8" foe="Rattler  (held)" foe_hp=60 hint="Hold left click: mine" tree="Crafter +2" tree_c="#E0B04A" xp=40
 preview message="Night falls" goal="Make a pick (0/1)" sel_name="Iron pick" threat="Plains: uneasy" threat_n=32 threat_c="#F2D06B" pow=70 pow_c="#3D7DF0" pow_t="Mana 70"
+preview mini=true mi_marks=[{"x":0,"y":0,"i":"arrow-up","c":"#FFFFFF"},{"x":60,"y":-30,"i":"user","c":"#5CD0FF"},{"x":-93,"y":40,"i":"arrow-left","c":"#FF9F4A"}] mi_who1="Ana" mi_far1="67 m NE" mi_col1="#5CD0FF" mi_who2="Bo" mi_far2="1.2 km W" mi_col2="#FF9F4A"
 preview suit="Marshleap" suit_1="F: spring, 3 more in the air" suit_2="Hold F at a wall: cling" suit_3="R in the air: belly flop" suit_i={"icon":"i_su_marshleap"} got_1="+3 Oak log" got_2="+1 Stone" wk1="X" wk2="Z"
 preview w1={"icon":"i_lantern"} t1={"icon":"i_iron_pick","left":0.6} s1={"icon":"i_iron_pick","left":0.6,"on":true} s2={"icon":"i_stone_axe","left":0.3} s3={"icon":"i_iron_sword"} s4={"icon":"i_dirt","count":64} s5={"icon":"i_stone","count":42} s6={"icon":"i_planks","count":17} s7={"icon":"i_lantern","count":9} s8={"icon":"i_bread","count":5} s9={"icon":"i_bow"}
 
@@ -23,14 +24,34 @@ plate goalp at=top_left gap=12 across=middle if=goal enter=left,0.25
   icon flag-banner .gold icon_size=26
   text "{goal}" size=22 color=accent max_w=460
 
-plate wherep at=top_right pad=16,10
-  col gap=5 across=end
-    text "{clock}" size=24 color=ink
-    text "{where}" size=19 color=faint max_w=330 text=right if=where
-    row gap=8 across=middle if=threat
-      icon skull icon_size=20 icon_color={threat_c}
-      text "{threat}" size=20 color={threat_c}
-    bar thb value=threat_n h=8 w=190 full={threat_c} if=threat
+col right at=top_right gap=8 across=end
+  plate minip pad=8 if=mini
+    col gap=6 across=fill
+      stack w=216 h=216
+        canvas mini at=center w=216 h=216
+        icon "{it.i}" each=mi_marks at=center x={it.x} y={it.y} color={it.c} icon_size=26 readable=no outline=3,#1A110B
+        text "N" at=top y=2 size=18 color=#FFF6E0 readable=no outline=3,#1A110B
+      row gap=10 along=apart across=middle if=mi_who1
+        text "{mi_who1}" size=20 color={mi_col1} max_w=110
+        text "{mi_far1}" size=18 color=ink
+      row gap=10 along=apart across=middle if=mi_who2
+        text "{mi_who2}" size=20 color={mi_col2} max_w=110
+        text "{mi_far2}" size=18 color=ink
+      row gap=10 along=apart across=middle if=mi_who3
+        text "{mi_who3}" size=20 color={mi_col3} max_w=110
+        text "{mi_far3}" size=18 color=ink
+      row gap=10 along=apart across=middle if=mi_who4
+        text "{mi_who4}" size=20 color={mi_col4} max_w=110
+        text "{mi_far4}" size=18 color=ink
+      text "{mi_more}" size=18 color=faint if=mi_more
+  plate wherep pad=16,10
+    col gap=5 across=end
+      text "{clock}" size=24 color=ink
+      text "{where}" size=19 color=faint max_w=330 text=right if=where
+      row gap=8 across=middle if=threat
+        icon skull icon_size=20 icon_color={threat_c}
+        text "{threat}" size=20 color={threat_c}
+      bar thb value=threat_n h=8 w=190 full={threat_c} if=threat
 
 col top at=top gap=8 across=middle
   plate raidp fill=#4A0C0C/92 line=3,#C8402F pad=20,8 if=t_raid enter=drop,0.25
@@ -57,10 +78,10 @@ col top at=top gap=8 across=middle
       text "{feat}" size=32 font=lilita color={feat_c}
       text "{feat2}" size=22 color=ink if=feat2
 
-text msg at=center y=-170 "{message}" size=46 font=lilita color=white outline=3,black/75 drop=0,4,8,black/60 if=message enter=pop,0.2
+text msg at=center y=-170 "{message}" max_w=900 text=center size=46 font=lilita color=white outline=3,black/75 drop=0,4,8,black/60 if=message enter=pop,0.2
 bar drawb at=center y=34 value=draw w=96 h=10 full=accent if=draw
 
-col got at=right y=100 gap=5 across=end
+col got at=right y=170 gap=5 across=end
   plate g4 pad=12,4 if=got_4 opacity=0.6
     text "{got_4}" size=20 color=ink
   plate g3 pad=12,4 if=got_3 opacity=0.7
