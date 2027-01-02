@@ -5456,6 +5456,16 @@ game.every(3, function()
     town.save_others()
 end)
 
+-- The town view answers nobody any more (overview.luau, O.stuck): down to the ground with everyone.
+game.every(1, function()
+    for _, p in if overview.stuck() then game.players() else {} do
+        if overview.on(p) then
+            close_menu(p)
+            kit.message(p, "The view over the town has stopped. All else goes on; it is back when the game is started again.", 8)
+        end
+    end
+end)
+
 -- shapes and suits come and go with buffs: keep the body's gear in step
 game.every(0.5, function()
     for _, p in game.players() do

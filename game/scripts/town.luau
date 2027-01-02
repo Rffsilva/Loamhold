@@ -1461,12 +1461,18 @@ function T.faster(t, b)
 end
 
 -- How much of each good the stores hold, and what still fits of one.
+-- (Asked for every good, by every workplace, many times a tick: so counted once in each.)
 function T.cap(t)
+    local now = game.time()
+    if t.cap_at == now and t.cap_of == #t.builds then
+        return t.cap_n
+    end
     local n = 0
     for _, b in t.builds do
         n += if b.done then amount(b, "holds") or 0 else 0
     end
-    return math.floor(n * (1 + 0.04 * T.rank("shelves")))
+    t.cap_at, t.cap_of, t.cap_n = now, #t.builds, math.floor(n * (1 + 0.04 * T.rank("shelves")))
+    return t.cap_n
 end
 function T.room(t, res)
     return math.max(0, T.cap(t) - t.stock[res])
@@ -2092,7 +2098,7 @@ local function finish(t, b)
     end
     furnish(t, b)
     t.relight = game.time() + 1
-    t.dirty = true
+    t.dirty, t.cap_at = true, nil
     if B[b.kind].wonder and not t.loading then
         T.credit(t, "wonder", 1)
     end
@@ -2105,6 +2111,7 @@ local function level_up(t, b)
     local full = b.want and b.want >= amount(b, "staff")
     local army = b.army and b.army >= amount(b, "army")
     b.level, b.grow, b.to = b.to or b.level + 1, nil, nil
+    t.cap_at = nil
     b.way, b.way_to = b.way_to, nil
     b.max = amount(b, "hp")
     b.hp = b.max
