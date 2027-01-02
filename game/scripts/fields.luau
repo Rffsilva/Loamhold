@@ -27,7 +27,78 @@ M.KINDS = {
 local free = function(_x, _z)
     return true
 end -- may something grow here? (set by main)
-local pieces = {} -- "px,pz" -> false (nothing here), or { kind, y = { by cell, false where none } }
+
+-- What was laid, packed: players cross thousands of pieces a minute, and all scripts together
+-- have 64 MB (a table a piece filled them in a quarter of an hour).
+-- A chunk is 32 x 32 pieces: `all`, 2 bytes a piece: 0 not looked at yet, 1 nothing here, or
+-- 2 + its kind's number - 1 + 4 x (its lowest height + 512) and UNEVEN; `cells`, only where a piece
+-- is uneven: a byte a cell, how much higher than that it is, or NONE.
+local CHUNK, UNEVEN, NONE = 32, 32768, 255
+local KINDS = { "wheat", "grass", "fern", "reed" }
+local NUMBER = {}
+for i, k in KINDS do
+    NUMBER[k] = i - 1
+end
+local chunks = {} -- by place -> { all, cells }
+
+local function chunk(px, pz, make)
+    local k = (px // CHUNK + 32768) * 65536 + pz // CHUNK + 32768
+    local c = chunks[k]
+    if not c and make then
+        c = { all = buffer.create(CHUNK * CHUNK * 2) }
+        chunks[k] = c
+    end
+    return c, (px % CHUNK) * CHUNK + pz % CHUNK
+end
+
+local function looked(px, pz)
+    local c, i = chunk(px, pz)
+    return c ~= nil and buffer.readu16(c.all, i * 2) ~= 0
+end
+
+-- ys: the height of each cell, false where nothing grows; nil: nothing here at all.
+local function keep(px, pz, kind, ys)
+    local c, i = chunk(px, pz, true)
+    local low, same = nil, true
+    for n = 0, SIDE * SIDE - 1 do
+        local y = ys and ys[n]
+        if y then
+            same = same and (low == nil or y == low)
+            low = math.min(low or y, y)
+        else
+            same = false
+        end
+    end
+    if not low then
+        buffer.writeu16(c.all, i * 2, 1)
+        return
+    end
+    buffer.writeu16(c.all, i * 2, 2 + NUMBER[kind] + 4 * (low + 512) + (if same then 0 else UNEVEN))
+    if not same then
+        c.cells = c.cells or buffer.create(CHUNK * CHUNK * SIDE * SIDE)
+        for n = 0, SIDE * SIDE - 1 do
+            local y = ys[n]
+            buffer.writeu8(c.cells, i * SIDE * SIDE + n, if y then math.min(y - low, NONE) else NONE)
+        end
+    end
+end
+
+-- The kind of a piece and the heights of its cells (as `keep` takes them), or nil.
+local function piece_of(px, pz)
+    local c, i = chunk(px, pz)
+    local v = if c then buffer.readu16(c.all, i * 2) else 0
+    if v < 2 then
+        return nil
+    end
+    local uneven = v >= UNEVEN
+    v = v % UNEVEN - 2
+    local low, ys = v // 4 - 512, {}
+    for n = 0, SIDE * SIDE - 1 do
+        local up = if uneven then buffer.readu8(c.cells, i * SIDE * SIDE + n) else 0
+        ys[n] = up ~= NONE and low + up
+    end
+    return KINDS[v % 4 + 1], ys
+end
 
 function M.setup(fn)
     free = fn
@@ -35,7 +106,7 @@ end
 
 function M.clear()
     M.on = false
-    table.clear(pieces)
+    table.clear(chunks)
 end
 
 local function hash(a, b, c)
@@ -85,6 +156,7 @@ local function lay(px, pz)
     local x0, z0 = px * SIDE, pz * SIDE
     local kind = M.grows(x0 + 2, z0 + 2)
     if not kind then
+        keep(px, pz)
         return false
     end
     local ys, first, level, some = {}, nil, true, false
@@ -102,6 +174,7 @@ local function lay(px, pz)
             ys[dx * SIDE + dz] = y
         end
     end
+    keep(px, pz, kind, ys)
     if not some then
         return false
     end
@@ -118,7 +191,7 @@ local function lay(px, pz)
             end
         end
     end
-    return { kind = kind, y = ys }
+    return true
 end
 
 local ring = {} -- the pieces around, nearest first
@@ -150,10 +223,8 @@ game.on("tick", function()
         while s[3] <= #ring do
             local r = ring[s[3]]
             local x, z = s[1] + r[1], s[2] + r[2]
-            local key = x .. "," .. z
-            if pieces[key] == nil then
-                pieces[key] = lay(x, z)
-                stamps += if pieces[key] then 1 else 0
+            if not looked(x, z) then
+                stamps += if lay(x, z) then 1 else 0
                 if stamps >= 3 or game.clock() - began > WORK or game.time_left() < 12 then
                     s[3] += 1
                     return
@@ -168,7 +239,10 @@ end)
 function M.forget(x0, z0, x1, z1)
     for px = x0 // SIDE, (x1 - 1) // SIDE do
         for pz = z0 // SIDE, (z1 - 1) // SIDE do
-            pieces[px .. "," .. pz] = nil
+            local c, i = chunk(px, pz)
+            if c then
+                buffer.writeu16(c.all, i * 2, 0)
+            end
         end
     end
     for _, s in seen do
@@ -179,11 +253,17 @@ end
 -- The plant in a cell: its kind, or nil.
 function M.at(x, y, z)
     local px, pz = x // SIDE, z // SIDE
-    local piece = pieces[px .. "," .. pz]
-    if piece and piece.y[(x - px * SIDE) * SIDE + z - pz * SIDE] == y and land.name(x, y, z) == "air" then
-        return piece.kind
+    local c, i = chunk(px, pz)
+    local v = if c then buffer.readu16(c.all, i * 2) else 0
+    if v < 2 then
+        return nil
     end
-    return nil
+    local low = (v % UNEVEN - 2) // 4 - 512
+    if v >= UNEVEN then
+        local up = buffer.readu8(c.cells, i * SIDE * SIDE + (x - px * SIDE) * SIDE + z - pz * SIDE)
+        low = if up == NONE then nil else low + up
+    end
+    return if low == y and land.name(x, y, z) == "air" then KINDS[(v % UNEVEN - 2) % 4 + 1] else nil
 end
 
 -- Cut the plants within r cells of one, on one level. Returns how many of each kind went.
@@ -197,7 +277,9 @@ function M.cut(x, y, z, r)
                     local kind = M.at(cx, y + up, cz)
                     if kind then
                         local px, pz = cx // SIDE, cz // SIDE
-                        pieces[px .. "," .. pz].y[(cx - px * SIDE) * SIDE + cz - pz * SIDE] = false
+                        local _, ys = piece_of(px, pz)
+                        ys[(cx - px * SIDE) * SIDE + cz - pz * SIDE] = false
+                        keep(px, pz, kind, ys)
                         game.box({ x = cx, y = y + up, z = cz }, { x = cx + 1, y = y + up + 1, z = cz + 1 }, nil)
                         if land.name(cx, y + up - 1, cz) == "grass" then
                             game.box({ x = cx, y = y + up - SKIN, z = cz }, { x = cx + 1, y = y + up, z = cz + 1 }, M.KINDS[kind].bare or "meadow")

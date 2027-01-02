@@ -1461,12 +1461,18 @@ function T.faster(t, b)
 end
 
 -- How much of each good the stores hold, and what still fits of one.
+-- (Asked for every good, by every workplace, many times a tick: so counted once in each.)
 function T.cap(t)
+    local now = game.time()
+    if t.cap_at == now and t.cap_of == #t.builds then
+        return t.cap_n
+    end
     local n = 0
     for _, b in t.builds do
         n += if b.done then amount(b, "holds") or 0 else 0
     end
-    return math.floor(n * (1 + 0.04 * T.rank("shelves")))
+    t.cap_at, t.cap_of, t.cap_n = now, #t.builds, math.floor(n * (1 + 0.04 * T.rank("shelves")))
+    return t.cap_n
 end
 function T.room(t, res)
     return math.max(0, T.cap(t) - t.stock[res])
@@ -2092,7 +2098,7 @@ local function finish(t, b)
     end
     furnish(t, b)
     t.relight = game.time() + 1
-    t.dirty = true
+    t.dirty, t.cap_at = true, nil
     if B[b.kind].wonder and not t.loading then
         T.credit(t, "wonder", 1)
     end
@@ -2105,6 +2111,7 @@ local function level_up(t, b)
     local full = b.want and b.want >= amount(b, "staff")
     local army = b.army and b.army >= amount(b, "army")
     b.level, b.grow, b.to = b.to or b.level + 1, nil, nil
+    t.cap_at = nil
     b.way, b.way_to = b.way_to, nil
     b.max = amount(b, "hp")
     b.hp = b.max
@@ -4889,10 +4896,41 @@ local function key_of(slot, key)
     return if slot == 1 then key else "c" .. slot .. "_" .. key
 end
 
+-- A town belongs to the world: its copy there (game.world_data) is the one that counts, and brings it
+-- back whoever comes first. Under what: saves.town_key.
+local place_of = saves.town_key
+
+-- also(key, text), if given, gets every text too.
+local function write_world(t, also)
+    local data = {}
+    write(t, function(key, text)
+        data[key] = text
+        if also then
+            also(key, text)
+        end
+    end)
+    game.set_world_data(place_of(host.world(), t.name), { founder = t.founder, slot = t.slot, data = data })
+    t.dirty, t.saved = false, game.time()
+end
+
+local function due(t)
+    return not t.loading and (t.dirty or game.time() >= (t.saved or 0) + 20)
+end
+
+-- The towns whose founder is away, one at a time.
+function T.save_others()
+    for _, t in towns do
+        if not t.p and due(t) then
+            write_world(t)
+            return
+        end
+    end
+end
+
+-- The towns of a player. They keep a copy of their own, as before 0.44 (towns from then have only that).
 function T.save(p)
     for _, t in T.own(p) do
-        if t.p == p and not t.loading and (t.dirty or game.time() >= (t.saved or 0) + 20) then
-            t.dirty, t.saved = false, game.time()
+        if t.p == p and due(t) then
             -- (what the town became while its founder was away, or before there were achievements)
             trees.reach(p, "builder", "age", t.age)
             trees.reach(p, "builder", "line", if t.lines and #t.lines > 0 then 1 else 0)
@@ -4901,16 +4939,15 @@ function T.save(p)
                     trees.reach(p, "builder", "wonder", 1)
                 end
             end
-            write(t, function(key, text)
+            write_world(t, function(key, text)
                 saves.set_data(p, key_of(t.slot, key), text)
             end)
         end
     end
 end
 
--- Towns of worlds that are closed now, for as long as the game runs: { [world] = { [name] =
--- { founder, slot, data, at } } }, newer than what their founders' saves say. `at`: when it closed.
-local kept = {}
+-- When the towns of a world that is closed now were shut, for as long as the game runs: [place_of] = time.
+local shut = {}
 
 local function read_list(get, key, per, most)
     local out = {}
@@ -4935,7 +4972,11 @@ local function restore(founder, slot, p, get, away)
         return if old.loading == p then old else nil -- (cut short after it began: goes on)
     end
     local read = bag.read
-    local t = new_town(founder, slot, if kit.name(p) == founder then p else nil)
+    local here -- the founder, who may have come before their town did
+    for _, q in host.inside() do
+        here = if kit.name(q) == founder then q else here
+    end
+    local t = new_town(founder, slot, here)
     t.loading, t.get, t.away = p, get, away
     local n = {}
     for d in string.gmatch(text, "%d+") do
@@ -5038,26 +5079,21 @@ function T.build_on(t)
     return #t.steps > 0
 end
 
--- Someone comes into the world. first: nobody is in it yet, so its towns come back too.
--- A town is a lot of work: they are lined up here, and T.enter_next brings one at a time.
+-- Someone comes into the world, and with them every town that is not there yet: whoever came first may
+-- leave before all are. A town is a lot of work: they are lined up here, and T.enter_next brings one at a time.
 local coming = {} -- player -> functions
-function T.enter(p, first)
+function T.enter(p)
     local list = {}
     coming[p] = list
-    local closed = kept[host.world()] or {}
-    if first then
-        for name, k in closed do
-            table.insert(list, function()
-                local t = restore(k.founder, k.slot, p, function(key)
-                    return k.data[key]
-                end, game.time() - k.at)
-                closed[name] = nil
-                if t then
-                    t.closed = k
-                end
-                return t
-            end)
-        end
+    local there = {}
+    for _, place in game.world_data_keys(place_of(host.world(), "")) do
+        there[place] = true
+        table.insert(list, function()
+            local w = game.world_data(place)
+            return restore(w.founder, w.slot, p, function(key)
+                return w.data[key]
+            end, if shut[place] then game.time() - shut[place] else 0)
+        end)
     end
     for _, t in T.own(p) do
         t.p, t.dirty = p, true
@@ -5067,14 +5103,12 @@ function T.enter(p, first)
     end
     local name = kit.name(p)
     for slot = 1, MOST_TOWNS do
-        if saves.data(p, key_of(slot, "town")) then
+        -- a town from before 0.44
+        if not there[place_of(host.world(), name_of(name, slot))] and saves.data(p, key_of(slot, "town")) then
             table.insert(list, function()
-                if not closed[name_of(name, slot)] then
-                    return restore(name, slot, p, function(key)
-                        return saves.data(p, key_of(slot, key))
-                    end, 0)
-                end
-                return nil
+                return restore(name, slot, p, function(key)
+                    return saves.data(p, key_of(slot, key))
+                end, 0)
             end)
         end
     end
@@ -5135,7 +5169,8 @@ local function wake(t, breathe)
     end
     T.look_light(t, breathe)
     t.told_light = true
-    t.loading, t.get, t.closed = nil, nil, nil
+    t.loading, t.get = nil, nil
+    shut[place_of(host.world(), t.name)] = nil
     local got, raids = T.while_away(t, t.away)
     local news = {}
     if next(got) then
@@ -5186,7 +5221,7 @@ local function drop(t)
 end
 
 -- Someone goes. The towns go on as long as anybody is in the world; the last one out shuts
--- them, and they are kept until someone opens the world again.
+-- them, until someone opens the world again.
 function T.leave(p)
     coming[p] = nil
     local heir
@@ -5219,18 +5254,9 @@ function T.leave(p)
                 go_on()
             end
         else
-            if not t.loading then
-                local data = {}
-                write(t, function(key, text)
-                    data[key] = text
-                end)
-                local world = host.world()
-                kept[world] = kept[world] or {}
-                kept[world][t.name] = { founder = t.founder, slot = t.slot, data = data, at = game.time() }
-            elseif t.closed then -- left before it was all there: as it was
-                local world = host.world()
-                kept[world] = kept[world] or {}
-                kept[world][t.name] = t.closed
+            if not t.loading then -- (left before it was all there: it stays as it was)
+                write_world(t)
+                shut[place_of(host.world(), t.name)] = game.time()
             end
             drop(t)
         end

@@ -5307,7 +5307,7 @@ function enter_world(p, hero, first)
         game.not_busy("Making the land ready")
     end
     local function towns_lined()
-        town.enter(p, first)
+        town.enter(p)
     end
     local function towns_there(breathe)
         while town.enter_next(p) do
@@ -5459,6 +5459,17 @@ end
 game.every(3, function()
     for _, p in game.players() do
         save(p)
+    end
+    town.save_others()
+end)
+
+-- The town view answers nobody any more (overview.luau, O.stuck): down to the ground with everyone.
+game.every(1, function()
+    for _, p in if overview.stuck() then game.players() else {} do
+        if overview.on(p) then
+            close_menu(p)
+            kit.message(p, "The view over the town has stopped. All else goes on; it is back when the game is started again.", 8)
+        end
     end
 end)
 
