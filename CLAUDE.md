@@ -37,7 +37,7 @@ and `tools/release --beta "What is new"`. The steps for a main version:
 1. Raise `version` in `game/package.toml`; `tools/cubiq check game` must pass. Commit and push.
 2. `tools/cubiq package game --platform mac,windows`
 3. `tools/release "What is new"` makes the tag `loamhold-v<version>` and uploads both builds.
-4. Raise the version in the download links of `README.md`, and in Cubiq-Engine those of
+4. Raise the version in the links to the zips in Cubiq-Engine, those of
    `site/public/loamhold/index.html` and `site/public/demos.html`, before step 5: its site
    check fails on a download that is gone. Update what the page says about the game too.
    The website also moves its links to the newest release by itself.
