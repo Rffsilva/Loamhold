@@ -11,6 +11,9 @@ Rffsilva/Cubiq-game-studio at version 0.19.0, with its history.
 - `server/` sets up the always-on game server behind "Play online" (loamhold.cubiqengine.com).
 - The version at the bottom of the main menu is put in by `tools/cubiq package` (`game/scripts/version.luau`),
   so always package through it; "beta" comes from the name "Loamhold Beta".
+- `launcher/` is the program that keeps players' game up to date (`launcher/README.md`). It follows main versions by
+  itself: a game release needs no step for it. Its own release has the fixed tag `launcher`: never delete it, and
+  never mark it as the latest. `tools/launcher` publishes it.
 - `tools/cubiq` runs the engine. `workshop/` is this computer's own and is never committed.
 - We make the game, not the engine. An engine problem becomes an issue on
   Rffsilva/Cubiq-Engine with the label `from-loamhold`: what happened, where in

@@ -1,0 +1,51 @@
+# Tests the launcher on real computers, updates the real game with it, and keeps the programs it built.
+name: Launcher
+on:
+  pull_request:
+    paths: [launcher/**, .github/workflows/launcher.yml]
+  push:
+    branches: [main]
+    paths: [launcher/**, .github/workflows/launcher.yml]
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: bash
+        working-directory: launcher
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo test --locked
+      - run: cargo build --release --locked
+      - name: Get the game with it, twice
+        run: |
+          target/release/loamhold-launcher --update | tee ../one.txt
+          target/release/loamhold-launcher --update | tee ../two.txt
+          grep -q "newest: " ../two.txt
+      - name: The Mac game it put together is whole and signed
+        if: runner.os == 'macOS'
+        run: |
+          app="$HOME/Library/Application Support/Loamhold Launcher/Loamhold.app"
+          codesign --verify --deep --strict --verbose=2 "$app"
+          spctl --assess --type execute --verbose "$app"
+      - name: The window opens and stays open
+        run: |
+          target/release/loamhold-launcher & p=$!
+          sleep 20
+          kill -0 $p
+          [ "$RUNNER_OS" != macOS ] || screencapture -x ../window.png || true
+          kill $p
+      - uses: actions/upload-artifact@v4
+        with:
+          name: launcher-${{ runner.os }}
+          path: |
+            launcher/target/release/loamhold-launcher
+            launcher/target/release/loamhold-launcher.exe
+            window.png
