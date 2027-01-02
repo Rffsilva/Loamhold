@@ -1243,6 +1243,10 @@ local function info(v)
         end
         return table.concat(parts, ", "), (if defend > 0 then defend .. " defend the town. " else "") .. "Right click: send them there, to work, to build or to fight"
     end
+    local b = v.under
+    if b and not b.gone and not v.menu then -- the mouse is over it
+        return town.called(t, b.kind, b.level) .. (if B[b.kind].grows then ", level " .. b.level else ""), B[b.kind].about .. ". Click for more"
+    end
     return town.title(t) .. ", a " .. town.AGES[t.age].name, next_step(t)
 end
 
@@ -2225,9 +2229,15 @@ game.on("pointer", function(p, at)
     end
     v.ptr, v.ptr_at = at, game.time()
     learn_shape(v, at)
-    local over = if at.on_screen then at.over or "panel" else nil
-    if over ~= v.over or not v.mouse then
-        v.over, v.mouse = over, v.mouse or at.on_screen
+    -- (the window tells the innermost thing under the mouse, such as a picture in a button: `eco_b.1.2` stands in `eco.1.2`, the letter
+    -- `ta1_k` on `ta1`. So everything in them has such a name in town.glass)
+    local over = if at.on_screen then string.gsub(string.gsub(at.over or "panel", "^(%a+)_%a%.", "%1."), "^(ta%d+)_k$", "%1") else nil
+    local under = if at.on_screen or not at.point then nil else town.building_at(at.point.x + at.dir.x * 0.3, at.point.z + at.dir.z * 0.3)
+    if under and under.t ~= v.t then
+        under = nil
+    end
+    if over ~= v.over or not v.mouse or under ~= v.under then
+        v.over, v.mouse, v.under = over, v.mouse or at.on_screen, under
         O.show(v)
     end
     if at.phase == "press" then

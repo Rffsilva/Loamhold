@@ -169,36 +169,36 @@ col w=full h=full gap=8 across=middle pad=14
               text "{row.brings}" size=16 color=#A4A4AE lead=1.15
             row w=25.6% h=full gap=6
               button eco each=row.eco as=it w=23.6% h=124 pad=3,4 fill={it.fill} line=2,{it.line} shadow=none say="{it.name}"
-                stack w=full h=full
-                  picture "{it.icon}" w=62 h=62 at=top y=2 if=!it.dim
-                  picture "{it.icon}" w=62 h=62 at=top y=2 opacity=0.35 if=it.dim
-                  text "{it.key}" at=top_left x=3 y=0 size=16 color=#FFE9A8 outline=2,black if=it.key
-                  text "{it.mark}" at=top_right x=-4 y=0 size=20 color=#8CFF6A outline=2,black if=it.mark
-                  text "{it.name}" at=bottom w=full size=15.5 lead=1.0 text=middle color={it.color}
+                stack eco_a w=full h=full
+                  picture id=eco_b "{it.icon}" w=62 h=62 at=top y=2 if=!it.dim
+                  picture id=eco_c "{it.icon}" w=62 h=62 at=top y=2 opacity=0.35 if=it.dim
+                  text eco_d "{it.key}" at=top_left x=3 y=0 size=16 color=#FFE9A8 outline=2,black if=it.key
+                  text eco_e "{it.mark}" at=top_right x=-4 y=0 size=20 color=#8CFF6A outline=2,black if=it.mark
+                  text eco_f "{it.name}" at=bottom w=full size=15.5 lead=1.0 text=middle color={it.color}
             row w=25.6% h=full gap=6
               button adm each=row.adm as=it w=23.6% h=124 pad=3,4 fill={it.fill} line=2,{it.line} shadow=none say="{it.name}"
-                stack w=full h=full
-                  picture "{it.icon}" w=62 h=62 at=top y=2 if=!it.dim
-                  picture "{it.icon}" w=62 h=62 at=top y=2 opacity=0.35 if=it.dim
-                  text "{it.key}" at=top_left x=3 y=0 size=16 color=#FFE9A8 outline=2,black if=it.key
-                  text "{it.mark}" at=top_right x=-4 y=0 size=20 color=#8CFF6A outline=2,black if=it.mark
-                  text "{it.name}" at=bottom w=full size=15.5 lead=1.0 text=middle color={it.color}
+                stack adm_a w=full h=full
+                  picture id=adm_b "{it.icon}" w=62 h=62 at=top y=2 if=!it.dim
+                  picture id=adm_c "{it.icon}" w=62 h=62 at=top y=2 opacity=0.35 if=it.dim
+                  text adm_d "{it.key}" at=top_left x=3 y=0 size=16 color=#FFE9A8 outline=2,black if=it.key
+                  text adm_e "{it.mark}" at=top_right x=-4 y=0 size=20 color=#8CFF6A outline=2,black if=it.mark
+                  text adm_f "{it.name}" at=bottom w=full size=15.5 lead=1.0 text=middle color={it.color}
             row w=12.8% h=full gap=6
               button mil each=row.mil as=it w=48% h=124 pad=3,4 fill={it.fill} line=2,{it.line} shadow=none say="{it.name}"
-                stack w=full h=full
-                  picture "{it.icon}" w=62 h=62 at=top y=2 if=!it.dim
-                  picture "{it.icon}" w=62 h=62 at=top y=2 opacity=0.35 if=it.dim
-                  text "{it.key}" at=top_left x=3 y=0 size=16 color=#FFE9A8 outline=2,black if=it.key
-                  text "{it.mark}" at=top_right x=-4 y=0 size=20 color=#8CFF6A outline=2,black if=it.mark
-                  text "{it.name}" at=bottom w=full size=15.5 lead=1.0 text=middle color={it.color}
+                stack mil_a w=full h=full
+                  picture id=mil_b "{it.icon}" w=62 h=62 at=top y=2 if=!it.dim
+                  picture id=mil_c "{it.icon}" w=62 h=62 at=top y=2 opacity=0.35 if=it.dim
+                  text mil_d "{it.key}" at=top_left x=3 y=0 size=16 color=#FFE9A8 outline=2,black if=it.key
+                  text mil_e "{it.mark}" at=top_right x=-4 y=0 size=20 color=#8CFF6A outline=2,black if=it.mark
+                  text mil_f "{it.name}" at=bottom w=full size=15.5 lead=1.0 text=middle color={it.color}
             row w=19.2% h=full gap=6
               button def each=row.def as=it w=31.8% h=124 pad=3,4 fill={it.fill} line=2,{it.line} shadow=none say="{it.name}"
-                stack w=full h=full
-                  picture "{it.icon}" w=62 h=62 at=top y=2 if=!it.dim
-                  picture "{it.icon}" w=62 h=62 at=top y=2 opacity=0.35 if=it.dim
-                  text "{it.key}" at=top_left x=3 y=0 size=16 color=#FFE9A8 outline=2,black if=it.key
-                  text "{it.mark}" at=top_right x=-4 y=0 size=20 color=#8CFF6A outline=2,black if=it.mark
-                  text "{it.name}" at=bottom w=full size=15.5 lead=1.0 text=middle color={it.color}
+                stack def_a w=full h=full
+                  picture id=def_b "{it.icon}" w=62 h=62 at=top y=2 if=!it.dim
+                  picture id=def_c "{it.icon}" w=62 h=62 at=top y=2 opacity=0.35 if=it.dim
+                  text def_d "{it.key}" at=top_left x=3 y=0 size=16 color=#FFE9A8 outline=2,black if=it.key
+                  text def_e "{it.mark}" at=top_right x=-4 y=0 size=20 color=#8CFF6A outline=2,black if=it.mark
+                  text def_f "{it.name}" at=bottom w=full size=15.5 lead=1.0 text=middle color={it.color}
       card w=full h=92 pad=14,8 fill=#00000060 line=none
         col w=full gap=2
           row gap=14 across=middle
@@ -254,45 +254,45 @@ col w=full h=full gap=8 across=middle pad=14
               row gap=6 h=68 if=ta1
                 stack w=68 h=68 if=ta1
                   slot ta1 value=ta1 w=68 h=68 click
-                  text "{tk1}" at=top_left x=4 y=0 size=17 color=#FFE9A8 outline=2,black if=tk1
+                  text ta1_k "{tk1}" at=top_left x=4 y=0 size=17 color=#FFE9A8 outline=2,black if=tk1
                 stack w=68 h=68 if=ta2
                   slot ta2 value=ta2 w=68 h=68 click
-                  text "{tk2}" at=top_left x=4 y=0 size=17 color=#FFE9A8 outline=2,black if=tk2
+                  text ta2_k "{tk2}" at=top_left x=4 y=0 size=17 color=#FFE9A8 outline=2,black if=tk2
                 stack w=68 h=68 if=ta3
                   slot ta3 value=ta3 w=68 h=68 click
-                  text "{tk3}" at=top_left x=4 y=0 size=17 color=#FFE9A8 outline=2,black if=tk3
+                  text ta3_k "{tk3}" at=top_left x=4 y=0 size=17 color=#FFE9A8 outline=2,black if=tk3
                 stack w=68 h=68 if=ta4
                   slot ta4 value=ta4 w=68 h=68 click
-                  text "{tk4}" at=top_left x=4 y=0 size=17 color=#FFE9A8 outline=2,black if=tk4
+                  text ta4_k "{tk4}" at=top_left x=4 y=0 size=17 color=#FFE9A8 outline=2,black if=tk4
                 stack w=68 h=68 if=ta5
                   slot ta5 value=ta5 w=68 h=68 click
-                  text "{tk5}" at=top_left x=4 y=0 size=17 color=#FFE9A8 outline=2,black if=tk5
+                  text ta5_k "{tk5}" at=top_left x=4 y=0 size=17 color=#FFE9A8 outline=2,black if=tk5
                 stack w=68 h=68 if=ta6
                   slot ta6 value=ta6 w=68 h=68 click
-                  text "{tk6}" at=top_left x=4 y=0 size=17 color=#FFE9A8 outline=2,black if=tk6
+                  text ta6_k "{tk6}" at=top_left x=4 y=0 size=17 color=#FFE9A8 outline=2,black if=tk6
                 stack w=68 h=68 if=ta7
                   slot ta7 value=ta7 w=68 h=68 click
-                  text "{tk7}" at=top_left x=4 y=0 size=17 color=#FFE9A8 outline=2,black if=tk7
+                  text ta7_k "{tk7}" at=top_left x=4 y=0 size=17 color=#FFE9A8 outline=2,black if=tk7
                 stack w=68 h=68 if=ta8
                   slot ta8 value=ta8 w=68 h=68 click
-                  text "{tk8}" at=top_left x=4 y=0 size=17 color=#FFE9A8 outline=2,black if=tk8
+                  text ta8_k "{tk8}" at=top_left x=4 y=0 size=17 color=#FFE9A8 outline=2,black if=tk8
                 stack w=68 h=68 if=ta9
                   slot ta9 value=ta9 w=68 h=68 click
-                  text "{tk9}" at=top_left x=4 y=0 size=17 color=#FFE9A8 outline=2,black if=tk9
+                  text ta9_k "{tk9}" at=top_left x=4 y=0 size=17 color=#FFE9A8 outline=2,black if=tk9
                 stack w=68 h=68 if=ta10
                   slot ta10 value=ta10 w=68 h=68 click
-                  text "{tk10}" at=top_left x=4 y=0 size=17 color=#FFE9A8 outline=2,black if=tk10
+                  text ta10_k "{tk10}" at=top_left x=4 y=0 size=17 color=#FFE9A8 outline=2,black if=tk10
                 stack w=68 h=68 if=ta11
                   slot ta11 value=ta11 w=68 h=68 click
-                  text "{tk11}" at=top_left x=4 y=0 size=17 color=#FFE9A8 outline=2,black if=tk11
+                  text ta11_k "{tk11}" at=top_left x=4 y=0 size=17 color=#FFE9A8 outline=2,black if=tk11
                 stack w=68 h=68 if=ta12
                   slot ta12 value=ta12 w=68 h=68 click
-                  text "{tk12}" at=top_left x=4 y=0 size=17 color=#FFE9A8 outline=2,black if=tk12
+                  text ta12_k "{tk12}" at=top_left x=4 y=0 size=17 color=#FFE9A8 outline=2,black if=tk12
               button t_build "Build (B)" .primary size=24 w=190 h=68 pad=4
             row gap=6 h=68 if=ta13
               stack w=68 h=68 if=ta13
                 slot ta13 value=ta13 w=68 h=68 click
-                text "{tk13}" at=top_left x=4 y=0 size=17 color=#FFE9A8 outline=2,black if=tk13
+                text ta13_k "{tk13}" at=top_left x=4 y=0 size=17 color=#FFE9A8 outline=2,black if=tk13
               stack w=68 h=68 if=ta14
                 slot ta14 value=ta14 w=68 h=68 click
               stack w=68 h=68 if=ta15
