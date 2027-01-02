@@ -87,7 +87,16 @@ impl Window {
         let shore = ctx.load_texture("shore", shore, egui::TextureOptions::LINEAR);
 
         let home = own::home().ok_or_else(|| "This computer has no home folder.".to_string());
-        let (game, now) = match home.and_then(Game::open) {
+        let mut opened = home.clone().and_then(Game::open);
+        // The launcher that started this one after an update is still closing.
+        for _ in 0..50 {
+            if update_self || !matches!(opened, Ok(None)) {
+                break;
+            }
+            std::thread::sleep(Duration::from_millis(100));
+            opened = home.clone().and_then(Game::open);
+        }
+        let (game, now) = match opened {
             Ok(Some(g)) => (Some(Arc::new(g)), Now::Looking),
             Ok(None) => (None, Now::Trouble("The launcher is already open in another window.".into(), None)),
             Err(e) => (None, Now::Trouble(e, None)),
