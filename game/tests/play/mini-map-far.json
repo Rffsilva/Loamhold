@@ -1,0 +1,88 @@
+{
+  "description": "A friend far away: the mini map says how far and which way, for both",
+  "world": "main",
+  "bots": [
+    "ana",
+    "ben"
+  ],
+  "steps": [
+    {
+      "ticks": 30
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "t_play"
+        }
+      ]
+    },
+    {
+      "ticks": 60
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ben",
+          "click": "t_play"
+        }
+      ]
+    },
+    {
+      "ticks": 200
+    },
+    {
+      "ticks": 6,
+      "inputs": [
+        {
+          "bot": "ben",
+          "cheat": {
+            "teleport": [
+              75,
+              15.5,
+              -20
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 30
+    },
+    {
+      "ticks": 6,
+      "inputs": [
+        {
+          "bot": "ben",
+          "cheat": {
+            "teleport": [
+              -1100,
+              18,
+              500
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 30
+    }
+  ],
+  "expect": [
+    {
+      "expect": "no_errors"
+    },
+    {
+      "expect": "hud",
+      "bot": "ana",
+      "contains": "1.2 km SW"
+    },
+    {
+      "expect": "hud",
+      "bot": "ben",
+      "contains": "1.2 km NE"
+    }
+  ]
+}

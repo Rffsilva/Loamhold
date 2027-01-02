@@ -1,0 +1,70 @@
+{
+  "description": "The mini map names a friend who is near, with how far and which way",
+  "world": "main",
+  "bots": [
+    "ana",
+    "ben"
+  ],
+  "steps": [
+    {
+      "ticks": 30
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ana",
+          "click": "t_play"
+        }
+      ]
+    },
+    {
+      "ticks": 60
+    },
+    {
+      "ticks": 4,
+      "inputs": [
+        {
+          "bot": "ben",
+          "click": "t_play"
+        }
+      ]
+    },
+    {
+      "ticks": 200
+    },
+    {
+      "ticks": 6,
+      "inputs": [
+        {
+          "bot": "ben",
+          "cheat": {
+            "teleport": [
+              75,
+              15.5,
+              -20
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "ticks": 30
+    }
+  ],
+  "expect": [
+    {
+      "expect": "no_errors"
+    },
+    {
+      "expect": "hud",
+      "bot": "ana",
+      "contains": "54 m NE"
+    },
+    {
+      "expect": "hud",
+      "bot": "ben",
+      "contains": "54 m SW"
+    }
+  ]
+}
