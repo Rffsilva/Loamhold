@@ -326,6 +326,8 @@ creatures carry; `vein` in `scripts/nodes.luau` where it lies.
 - Over a building, the colour of the words is its work (blue waits for builders, amber is being built or short of people, green all at work, grey closed,
   red attacked). Whether it can be upgraded is a mark of its own, `T.up_state`: amber arrow now, red arrow something is missing.
 - A slot has its tip only while the mouse is on it: the engine keeps showing the last one (Cubiq-Engine issue 334).
+  In the window `at.over` is the innermost thing under the mouse, never the button around it, and bots can't send it: whatever stands in a button of
+  town.glass needs a name that leads back to it (`eco_b` for `eco`, `ta1_k` for `ta1`). Check such things with `cubiq play --replay`.
 - Whatever clears land near a town calls `T.patch` for the same box, or it leaves holes in walls and roofs (trees do it through `nodes.cleared`).
   A wall never leaves cells out in silence: `gaps` says how many metres and why.
 - Room in the stores is the limit on what a town makes: goods come in through `T.room`.
