@@ -5308,9 +5308,10 @@ function enter_world(p, hero, first)
         end
     end
     local function blocks_there(breathe)
-        land.restore(p, breathe)
+        land.restore(p, worlds.key(), breathe)
     end
     local function find_room()
+        land.entered(p)
         local at = vec_of(saves.data(p, "at")) or start
         if at and game.entity(p) then
             -- (the hall may have been built where an older save left them)
@@ -5408,7 +5409,7 @@ function save(p)
     if not s or s.restoring then
         return
     end
-    if not land.save(p) and not s.full then
+    if not land.save() and not s.full then
         s.full = true
         hint(p, "The land can hold no more changes between visits: new ones last until you leave.", 8)
     end

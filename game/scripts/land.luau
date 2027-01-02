@@ -192,22 +192,47 @@ end
 
 ---------------------------------------------------------------- remembering
 
--- The engine starts every game from the original world, so what a player
--- changes is kept in their saved data, 4 characters a block: 16 x 16 m
--- columns ("regions") in texts of at most 4 + 1000 x 4 characters (74 a text before 0.42).
-local books = {}
-local MAX_TEXTS, PER_TEXT = 1200, 1000
+-- The engine starts every game from the original world, so what players change is kept with the world
+-- (game.world_data), whoever did it: a value for each 16 x 16 m column ("region") under saves.land_key, a
+-- list of texts with 4 characters a block. Until 0.43 each player kept their own (w1 to w1200): M.restore
+-- brings those over. Scripts have little memory, so a region nobody looked at for a while is let go (`at`
+-- is nil) and read again when somebody does.
+M.WORLD = 0 -- stands for a player in M.set: remembered, but nobody here did it
+local PER_TEXT, REST = 15000, 30 -- blocks a text; seconds until a region is let go
+local book -- of the open world: { world, regions = { ["rx,rz"] = { rx, rz, at, used, dirty } }, dirty, ready, by }
+local function new_book(world)
+    return { world = world, regions = {}, dirty = {} }
+end
+book = new_book(nil)
 
-local function book(p)
-    local b = books[p]
-    if not b then
-        b = { regions = {}, texts = {}, dirty = {}, free = {} }
-        for i = MAX_TEXTS, 1, -1 do
-            table.insert(b.free, i)
+-- fn(at, what) for every block of a region as it was saved.
+local function each_saved(r, fn)
+    for _, text in game.world_data(saves.land_key(book.world, r)) or {} do
+        for k = 1, #text - 3, 4 do
+            local n = bag.read(text, k, 4)
+            fn(n // 512, n % 512)
         end
-        books[p] = b
     end
-    return b
+end
+
+-- The region with this cell in it, its blocks at hand. nil: nobody changed anything there.
+local function region(r)
+    local cells = book.regions[r]
+    if cells then
+        if not cells.at then
+            local all = {}
+            each_saved(r, function(at, what)
+                all[at] = what
+            end)
+            cells.at = all
+        end
+        cells.used = game.time()
+    end
+    return cells
+end
+
+local function cell_of(x, y, z)
+    return ((y + 48) * 16 + x % 16) * 16 + z % 16
 end
 
 M.fleeting = function(_x, _y, _z) -- set by main: here nothing is remembered (the inside of a dungeon)
@@ -218,87 +243,87 @@ local function remember(p, x, y, z, name, turn)
     if not p or M.fleeting(x, y, z) then
         return
     end
-    local b = book(p)
     local r = (x // 16) .. "," .. (z // 16)
-    local cells = b.regions[r]
+    local cells = region(r)
     if not cells then
-        cells = { rx = x // 16, rz = z // 16, at = {} }
-        b.regions[r] = cells
+        cells = { rx = x // 16, rz = z // 16, at = {}, used = game.time() }
+        book.regions[r] = cells
     end
-    cells.at[((y + 48) * 16 + x % 16) * 16 + z % 16] = B[name].number * 4 + (turn or 0)
-    b.dirty[r] = true
+    cells.at[cell_of(x, y, z)] = B[name].number * 4 + (turn or 0)
+    cells.dirty, book.dirty[r] = true, true
 end
 
 -- Something other than a player broke what players built here.
 function M.lose(x, y, z)
-    for p, b in books do
-        local cells = b.regions[(x // 16) .. "," .. (z // 16)]
-        if cells and cells.at[((y + 48) * 16 + x % 16) * 16 + z % 16] then
-            remember(p, x, y, z, "air")
-        end
+    if M.changed(x, y, z) then
+        remember(M.WORLD, x, y, z, "air")
     end
 end
 
--- Has anyone here changed this cell?
+-- Has anyone changed this cell?
 function M.changed(x, y, z)
-    for _, b in books do
-        local cells = b.regions[(x // 16) .. "," .. (z // 16)]
-        if cells and cells.at[((y + 48) * 16 + x % 16) * 16 + z % 16] then
-            return true
-        end
-    end
-    return false
+    local cells = region((x // 16) .. "," .. (z // 16))
+    return cells ~= nil and cells.at[cell_of(x, y, z)] ~= nil
 end
 
--- Write what changed into the player's saved data. False: no room left.
-function M.save(p)
-    local b = books[p]
-    if not b or b.loading then
+-- One region into the world's values. False: no room left.
+local function write_region(r)
+    local cells = book.regions[r]
+    local texts, row = {}, {}
+    for at, what in cells.at do
+        table.insert(row, bag.num(at * 512 + what, 4))
+        if #row == PER_TEXT then
+            table.insert(texts, table.concat(row))
+            row = {}
+        end
+    end
+    if #row > 0 then
+        table.insert(texts, table.concat(row))
+    end
+    book.dirty[r] = nil
+    if pcall(game.set_world_data, saves.land_key(book.world, r), texts) then
+        cells.dirty = nil
+        return true
+    end
+    return false -- (`dirty` stays, so it is not let go)
+end
+
+-- Write what changed into the world's values. False: no room left (it lasts until the world is closed).
+function M.save()
+    if not book.world then
         return true
     end
     local fits = true
-    for r in b.dirty do
-        local cells = b.regions[r]
-        local used, texts = b.texts[r] or {}, {}
-        local top = bag.num(cells.rx + 2048, 2) .. bag.num(cells.rz + 2048, 2)
-        local row = { top }
-        for at, what in cells.at do
-            table.insert(row, bag.num(at * 512 + what, 4))
-            if #row > PER_TEXT then
-                table.insert(texts, table.concat(row))
-                row = { top }
-            end
-        end
-        if #row > 1 then
-            table.insert(texts, table.concat(row))
-        end
-        for i, text in texts do
-            local slot = used[i] or table.remove(b.free)
-            if slot then
-                used[i] = slot
-                saves.set_data(p, "w" .. slot, text)
-            else
-                fits = false
-            end
-        end
-        for i = #used, #texts + 1, -1 do
-            saves.set_data(p, "w" .. used[i], nil)
-            table.insert(b.free, used[i])
-            used[i] = nil
-        end
-        b.texts[r] = used
+    for r in table.clone(book.dirty) do
+        fits = write_region(r) and fits
     end
-    b.dirty = {}
+    for _, cells in book.regions do
+        if cells.at and not cells.dirty and game.time() > cells.used + REST then
+            cells.at = nil
+        end
+    end
     return fits
 end
 
+-- p begins to play: whoever waits for the blocks they brought can go on, also if it was given up half way.
+function M.entered(p)
+    if book.by == p then
+        book.ready, book.by = true, nil
+    end
+end
+
+-- Someone goes. Did they bring the world's blocks? Then the next one who waits for them does.
 function M.forget_player(p)
-    books[p] = nil
+    if book.by == p then
+        book.by = nil
+    end
 end
 
 -- The world is closed: nothing grows or shines there now. What was built
 -- stays standing (another world lies elsewhere).
 function M.clear()
+    M.save()
+    book = new_book(nil)
     table.clear(M.lanterns)
     table.clear(M.hearths)
     table.clear(M.crops)
@@ -343,11 +368,12 @@ end
 -- Put a block in a cell (what is there goes). turn: 0 to 3, which way it faces.
 function M.set(p, name, x, y, z, turn, quiet)
     local b = B[name]
+    local by = if p == M.WORLD then nil else p
     turn = turn or 0
     if b.fill then
         things[key(x, y, z)] = nil
         edit({ lo = { x = x, y = y, z = z }, hi = { x = x + 1, y = y + 1, z = z + 1 }, fill = b.fill })
-        M.on_cell(x, y, z, name ~= "water", p)
+        M.on_cell(x, y, z, name ~= "water", by)
     elseif name == "air" then
         M.remove(p, x, y, z)
         return nil
@@ -375,9 +401,9 @@ function M.set(p, name, x, y, z, turn, quiet)
         draw(t)
         remember(p, x, y, z, name, turn)
         if name ~= "lantern" and name ~= "wall_lantern" and name ~= "oil_lamp" and name ~= "slab" then
-            M.on_cell(x, y, z, true, p)
+            M.on_cell(x, y, z, true, by)
             if x2 then
-                M.on_cell(x2, y2, z2, true, p)
+                M.on_cell(x2, y2, z2, true, by)
             end
         end
         t.owner = p
@@ -449,15 +475,13 @@ end
 
 -- Has a player here changed anything in this piece of land?
 function M.touched(x0, z0, x1, z1)
-    for _, b in books do
-        for rx = x0 // 16, (x1 - 1) // 16 do
-            for rz = z0 // 16, (z1 - 1) // 16 do
-                local cells = b.regions[rx .. "," .. rz]
-                for at in if cells then cells.at else {} do
-                    local x, z = rx * 16 + at // 16 % 16, rz * 16 + at % 16
-                    if x >= x0 and x < x1 and z >= z0 and z < z1 then
-                        return true
-                    end
+    for rx = x0 // 16, (x1 - 1) // 16 do
+        for rz = z0 // 16, (z1 - 1) // 16 do
+            local cells = region(rx .. "," .. rz)
+            for at in if cells then cells.at else {} do
+                local x, z = rx * 16 + at // 16 % 16, rz * 16 + at % 16
+                if x >= x0 and x < x1 and z >= z0 and z < z1 then
+                    return true
                 end
             end
         end
@@ -478,20 +502,18 @@ end
 
 -- Something was laid over this land: what players changed here is put back on top.
 function M.again(x0, z0, x1, z1)
-    for _, b in books do
-        for rx = x0 // 16, (x1 - 1) // 16 do
-            for rz = z0 // 16, (z1 - 1) // 16 do
-                local cells = b.regions[rx .. "," .. rz]
-                for at, what in if cells then cells.at else {} do
-                    local x, y, z = rx * 16 + at // 16 % 16, at // 256 - 48, rz * 16 + at % 16
-                    local block = items.BLOCKS[what // 4]
-                    if block and x >= x0 and x < x1 and z >= z0 and z < z1 then
-                        local t = things[key(x, y, z)]
-                        if t then
-                            draw(t)
-                        elseif block.name == "air" or block.fill then
-                            edit({ lo = { x = x, y = y, z = z }, hi = { x = x + 1, y = y + 1, z = z + 1 }, fill = block.fill })
-                        end
+    for rx = x0 // 16, (x1 - 1) // 16 do
+        for rz = z0 // 16, (z1 - 1) // 16 do
+            local cells = region(rx .. "," .. rz)
+            for at, what in if cells then cells.at else {} do
+                local x, y, z = rx * 16 + at // 16 % 16, at // 256 - 48, rz * 16 + at % 16
+                local block = items.BLOCKS[what // 4]
+                if block and x >= x0 and x < x1 and z >= z0 and z < z1 then
+                    local t = things[key(x, y, z)]
+                    if t then
+                        draw(t)
+                    elseif block.name == "air" or block.fill then
+                        edit({ lo = { x = x, y = y, z = z }, hi = { x = x + 1, y = y + 1, z = z + 1 }, fill = block.fill })
                     end
                 end
             end
@@ -501,68 +523,136 @@ end
 
 ---------------------------------------------------------------- building a save again
 
--- In pieces (steps.luau): it may start again from the top.
-function M.restore(p, breathe)
-    books[p] = nil
-    local b = book(p)
-    b.loading = true
-    local later = {}
-    b.free = {}
-    for i = MAX_TEXTS, 1, -1 do
-        local text = saves.data(p, "w" .. i)
-        if not text then
-            table.insert(b.free, i)
-        else
-            local rx, rz = bag.read(text, 1, 2) - 2048, bag.read(text, 3, 2) - 2048
-            local r = rx .. "," .. rz
-            local cells = b.regions[r] or { rx = rx, rz = rz, at = {} }
-            b.regions[r] = cells
-            b.texts[r] = b.texts[r] or {}
-            table.insert(b.texts[r], i)
-            -- cubes of one material in rows, so a dug cave is a few edits
-            local rows = {}
-            for k = 5, #text - 3, 4 do
-                if k % 400 == 5 then
-                    breathe()
-                end
-                local n = bag.read(text, k, 4)
-                local at, what = n // 512, n % 512
-                cells.at[at] = what
-                local block, turn = items.BLOCKS[what // 4], what % 4
-                local x, y, z = rx * 16 + at // 16 % 16, at // 256 - 48, rz * 16 + at % 16
-                if block and (block.name == "air" or block.fill) then
-                    rows[at] = block
-                    if block.fill and block.name ~= "water" then
-                        M.on_cell(x, y, z, true, p)
-                    end
-                elseif block then
-                    table.insert(later, { block.name, x, y, z, turn })
-                end
-            end
-            for at, block in rows do
-                if at % 16 == 0 or rows[at - 1] ~= block then
-                    local long = 1
-                    while (at + long) % 16 ~= 0 and rows[at + long] == block do
-                        long += 1
-                    end
-                    local x, y, z = rx * 16 + at // 16 % 16, at // 256 - 48, rz * 16 + at % 16
-                    table.insert(queue, { lo = { x = x, y = y, z = z }, hi = { x = x + 1, y = y + 1, z = z + long }, fill = block.fill })
-                end
-            end
+-- Blocks go into the world: get(fn) calls fn(at, what) for each; things go in `later`.
+local function lay(rx, rz, get, later, breathe)
+    -- cubes of one material in rows, so a dug cave is a few edits
+    local rows, n = {}, 0
+    get(function(at, what)
+        n += 1
+        if n % 100 == 0 then
+            breathe()
         end
-        breathe()
+        local block, turn = items.BLOCKS[what // 4], what % 4
+        local x, y, z = rx * 16 + at // 16 % 16, at // 256 - 48, rz * 16 + at % 16
+        if block and (block.name == "air" or block.fill) then
+            rows[at] = block
+            if block.fill and block.name ~= "water" then
+                M.on_cell(x, y, z, true, nil)
+            end
+        elseif block then
+            table.insert(later, { block.name, x, y, z, turn })
+        end
+    end)
+    for at, block in rows do
+        if at % 16 == 0 or rows[at - 1] ~= block then
+            local long = 1
+            while (at + long) % 16 ~= 0 and rows[at + long] == block do
+                long += 1
+            end
+            local x, y, z = rx * 16 + at // 16 % 16, at // 256 - 48, rz * 16 + at % 16
+            table.insert(queue, { lo = { x = x, y = y, z = z }, hi = { x = x + 1, y = y + 1, z = z + long }, fill = block.fill })
+        end
     end
-    for _, t in later do
-        M.set(p, t[1], t[2], t[3], t[4], t[5], true)
-        breathe()
+    while M.waiting() > 400 do -- (each takes memory until it is done)
+        breathe(true)
     end
-    b.loading, b.dirty = false, {}
+end
+
+local function in_world(breathe)
     local there = false
     M.after_edits(function()
         there = true
     end)
     while not there do
         breathe(true)
+    end
+end
+
+-- Someone comes into `world` (worlds.key). The first brings all that players ever changed there, others wait
+-- until it stands. In pieces (steps.luau): it may start again from the top.
+function M.restore(p, world, breathe)
+    while not (book.world == world and book.ready) and book.by and book.by ~= p do
+        breathe(true)
+    end
+    if not (book.world == world and book.ready) then
+        book = new_book(world)
+        book.by = p
+        local later, top = {}, saves.land_key(world, "")
+        -- (all of them are known before anything else: a region the book does not know would be written over)
+        for _, place in game.world_data_keys(top) do
+            local r = string.sub(place, #top + 1)
+            local rx, rz = string.match(r, "^(-?%d+),(-?%d+)$")
+            if rx then
+                book.regions[r] = { rx = tonumber(rx), rz = tonumber(rz), used = game.time() }
+            end
+        end
+        for r, cells in table.clone(book.regions) do
+            lay(cells.rx, cells.rz, function(fn)
+                each_saved(r, fn)
+            end, later, breathe)
+            breathe()
+        end
+        -- (a thing that is put down writes itself into the book: it says what it said, and is not saved again)
+        for _, t in later do
+            M.set(M.WORLD, t[1], t[2], t[3], t[4], t[5], true)
+            breathe()
+        end
+        for r in book.dirty do
+            book.regions[r].dirty = nil
+        end
+        table.clear(book.dirty)
+        in_world(breathe)
+        book.ready, book.by = true, nil
+    end
+    if saves.data(p, "moved") then
+        return
+    end
+    -- what they built until 0.43. Where somebody changed the same block since, that stays.
+    local later, fits = {}, true
+    for i = 1, 1200 do
+        local text = saves.data(p, "w" .. i)
+        if text then
+            local rx, rz = bag.read(text, 1, 2) - 2048, bag.read(text, 3, 2) - 2048
+            local r = rx .. "," .. rz
+            local cells, new = region(r), {}
+            for k = 5, #text - 3, 4 do
+                local n = bag.read(text, k, 4)
+                if not cells or cells.at[n // 512] == nil then
+                    new[n // 512] = n % 512
+                end
+            end
+            lay(rx, rz, function(fn)
+                for at, what in new do
+                    fn(at, what)
+                end
+            end, later, breathe)
+            -- (written and let go at once: all of someone's land together would not fit in memory)
+            if not region(r) then
+                book.regions[r] = { rx = rx, rz = rz, at = {}, used = game.time() }
+            end
+            cells = region(r)
+            for at, what in new do
+                local block = items.BLOCKS[what // 4]
+                if block and (block.name == "air" or block.fill) and not M.fleeting(rx * 16 + at // 16 % 16, at // 256 - 48, rz * 16 + at % 16) then
+                    cells.at[at] = what
+                end
+            end
+            cells.dirty = true
+            if write_region(r) then
+                cells.at = nil
+            else
+                fits = false
+            end
+        end
+        breathe()
+    end
+    for _, t in later do
+        M.set(M.WORLD, t[1], t[2], t[3], t[4], t[5], true)
+        breathe()
+    end
+    in_world(breathe)
+    if M.save() and fits then
+        saves.set_data(p, "moved", true)
     end
 end
 

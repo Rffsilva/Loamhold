@@ -185,12 +185,16 @@ end
 function M.town_key(world, town)
     return "town/" .. short(world, 24) .. "/" .. short(town, 32)
 end
+-- The same for what players changed in 16 x 16 m of its land (land.luau).
+function M.land_key(world, region)
+    return "land/" .. short(world, 24) .. "/" .. region
+end
 
 -- Every key a world may have (as many parts as town.luau's write saves), but for chests and kilns (their number is not
 -- used again, so what is left of them does no harm).
 local function keys(fn)
     for _, k in {
-        "started", "bag1", "bag2", "worn", "outfit", "hide", "food", "day", "hour", "at", "home", "satchel", "satchel_at", "satchel_look", "mouths", "opened_map", "rifts", "pages", "page_last", "cr_found", "cr_made", "xp", "suit", "wolf", "pets", "llama", "oath", "founded", "town", "ts", "ta", "town_kit",
+        "started", "bag1", "bag2", "worn", "outfit", "hide", "food", "day", "hour", "at", "home", "satchel", "satchel_at", "satchel_look", "mouths", "opened_map", "rifts", "pages", "page_last", "cr_found", "cr_made", "xp", "suit", "wolf", "pets", "llama", "oath", "founded", "town", "ts", "ta", "town_kit", "moved",
         "town_keys", "wore_suit", "trial_won", "ran_town", "opened_bag", "ate", "planted", "loot1", "loot2", "loot3", "loot4", "loot5", "loot6", "hoards", "deep", "met_king",
         "won_harrow", "won_bramble", "won_crag", "won_dune", "won_rime", "won_heart", "won_bull",
         "sh_pick", "tr_start", "tr_suits", "tr_seen", "tr_fighter", "tr_crafter", "tr_builder", "tr_explorer",
@@ -247,8 +251,11 @@ function M.delete_world(p, slot)
             game.set_data(p, w.uid .. "/" .. k, nil)
         end
     end)
-    for _, place in game.world_data_keys(M.town_key(game.entity(p).name .. "/" .. w.uid, "")) do -- its towns (town.luau)
-        game.set_world_data(place, nil)
+    local world = game.entity(p).name .. "/" .. w.uid
+    for _, top in { M.town_key(world, ""), M.land_key(world, "") } do
+        for _, place in game.world_data_keys(top) do
+            game.set_world_data(place, nil)
+        end
     end
     for _, k in { "me_world", "me_place" } do
         game.set_data(p, k .. slot, nil)
