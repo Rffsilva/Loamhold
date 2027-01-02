@@ -334,6 +334,9 @@ creatures carry; `vein` in `scripts/nodes.luau` where it lies.
 - A town is saved with the world (`game.world_data`, under `saves.town_key`), also while its founder is away, and comes back with whoever opens the world.
   The founder's own copy is read only when the world has none (towns from before 0.44). Saved play tests cannot restart the game: after a change to saving, try it
   with `play_restart` and let only the other player press Play, with `scripts/on_server.luau` returning true in a copy of the project.
+- What players place and dig is saved with the world too (land.luau, a value for each 16 x 16 m under `saves.land_key`), whoever did it, and a player's
+  own `w1`.. from before is brought over once (`moved`). Scripts have 64 MB for everything: regions nobody looks at are let go and read again. Cubes of one
+  material cost nothing then; every block with a model (planks, log, glass, a door) stays in `things` at about half a KB. `t.owner` is `land.WORLD` for what was there already.
 - A barracks or range has a `line` (`T.LINES`, from the weakest kind) and `army` in `B`: beds, and `b.army` is how many the players want. `T.recruit` keeps
   the town at that with the best kind it can pay for (`T.best`), and swaps weaker ones; `T.heads(t, line)` counts a line. New kinds go at the end of `ROLES`. Looks: `rig`, `tool` in `U`; soldiers and villagers are counted apart (`T.heads(t, kind)`).
 - Riders (`line = "horse"`) are the rig `horse` with a seated model (`rider` in `U`) on its spine; `pace` makes them faster. Horses are the good `horses`:
