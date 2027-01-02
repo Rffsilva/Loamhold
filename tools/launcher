@@ -1,0 +1,65 @@
+#!/bin/sh
+# Packs and publishes the launcher, on the Mac that has the signing certificate.
+#   tools/launcher pack WINDOWS.EXE   makes workshop/launcher/: the signed Mac app, the Windows program, version.json
+#   tools/launcher publish            puts them on the release "launcher", whose links never change
+# WINDOWS.EXE comes from the "Launcher" workflow's run on GitHub:
+#   gh run download RUN -n launcher-Windows -D workshop/launcher-windows
+# Launchers that players have replace themselves once version.json names a higher version.
+set -e
+cd "$(dirname "$0")/.."
+out=workshop/launcher
+version=$(sed -n 's/^version = "\(.*\)"/\1/p' launcher/Cargo.toml | head -1)
+sum() { shasum -a 256 "$1" | cut -d' ' -f1; }
+case ${1:-} in
+pack)
+  exe=${2:?the Windows program}
+  [ -f "$exe" ] || { echo "no such file: $exe" >&2; exit 1; }
+  rm -rf "$out"; mkdir -p "$out"
+  cargo build --release --locked --manifest-path launcher/Cargo.toml --target aarch64-apple-darwin
+  app="$out/Loamhold Launcher.app"
+  mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources" "$out/icon.iconset"
+  cp launcher/target/aarch64-apple-darwin/release/loamhold-launcher "$app/Contents/MacOS/"
+  for n in 16 32 128 256 512; do
+    sips -z $n $n game/icon.png --out "$out/icon.iconset/icon_${n}x$n.png" >/dev/null
+    sips -z $((n * 2)) $((n * 2)) game/icon.png --out "$out/icon.iconset/icon_${n}x$n@2x.png" >/dev/null
+  done
+  iconutil -c icns "$out/icon.iconset" -o "$app/Contents/Resources/AppIcon.icns"
+  rm -r "$out/icon.iconset"
+  cat > "$app/Contents/Info.plist" <<P
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleName</key><string>Loamhold Launcher</string>
+<key>CFBundleIdentifier</key><string>com.loamhold.launcher</string>
+<key>CFBundleExecutable</key><string>loamhold-launcher</string>
+<key>CFBundleIconFile</key><string>AppIcon</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleShortVersionString</key><string>$version</string>
+<key>CFBundleVersion</key><string>$version</string>
+<key>LSMinimumSystemVersion</key><string>13.0</string>
+<key>NSHighResolutionCapable</key><true/>
+</dict></plist>
+P
+  who=$(security find-identity -v -p codesigning | sed -n 's/^ *[0-9]*) \([0-9A-F]\{40\}\) "Developer ID Application: .*/\1/p' | head -1)
+  [ -n "$who" ] || { echo "no Developer ID Application certificate on this Mac" >&2; exit 1; }
+  codesign --force --options runtime --timestamp --sign "$who" "$app"
+  zip="$out/Loamhold-Launcher-mac.zip"
+  ditto -c -k --keepParent "$app" "$zip"
+  xcrun notarytool submit "$zip" --keychain-profile voxel-notary --wait
+  xcrun stapler staple "$app"    # fails when Apple said no
+  spctl --assess --type execute --verbose "$app"
+  rm "$zip"; ditto -c -k --keepParent "$app" "$zip"
+  cp "$exe" "$out/Loamhold-Launcher.exe"
+  printf '{"version": "%s", "mac_sha256": "%s", "windows_sha256": "%s"}\n' \
+    "$version" "$(sum "$zip")" "$(sum "$out/Loamhold-Launcher.exe")" > "$out/version.json"
+  cat "$out/version.json";;
+publish)
+  grep -q "\"$version\"" "$out/version.json" || { echo "pack version $version first" >&2; exit 1; }
+  # Never "latest": the website and the launcher itself look there for the game.
+  gh release view launcher >/dev/null 2>&1 || gh release create launcher --latest=false --title "Loamhold Launcher" \
+    --notes "Keeps Loamhold at the newest version and starts it. Download it once: Loamhold-Launcher-mac.zip for a Mac, Loamhold-Launcher.exe for Windows."
+  # version.json last: only then do launchers look for the other two.
+  gh release upload launcher --clobber "$out/Loamhold-Launcher-mac.zip" "$out/Loamhold-Launcher.exe"
+  gh release upload launcher --clobber "$out/version.json";;
+*) sed -n '2,8s/^# \{0,1\}//p' "$0"; exit 1;;
+esac
