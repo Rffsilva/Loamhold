@@ -5300,7 +5300,7 @@ function enter_world(p, hero, first)
         game.not_busy("Making the land ready")
     end
     local function towns_lined()
-        town.enter(p, first)
+        town.enter(p)
     end
     local function towns_there(breathe)
         while town.enter_next(p) do
@@ -5453,6 +5453,7 @@ game.every(3, function()
     for _, p in game.players() do
         save(p)
     end
+    town.save_others()
 end)
 
 -- shapes and suits come and go with buffs: keep the body's gear in step

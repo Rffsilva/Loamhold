@@ -170,6 +170,22 @@ function M.add_world(p, w)
     return nil
 end
 
+-- Under what the world keeps a town (game.world_data): world is worlds.key(), town the town's name; with ""
+-- it is how all keys of that world begin. A key has 64 characters at most, a player's name may be longer.
+local function short(text, most)
+    if #text <= most then
+        return text
+    end
+    local n = 0
+    for i = 1, #text do
+        n = (n * 131 + string.byte(text, i)) % 2 ^ 40
+    end
+    return string.format("#%.0f", n)
+end
+function M.town_key(world, town)
+    return "town/" .. short(world, 24) .. "/" .. short(town, 32)
+end
+
 -- Every key a world may have (as many parts as town.luau's write saves), but for chests and kilns (their number is not
 -- used again, so what is left of them does no harm).
 local function keys(fn)
@@ -231,6 +247,9 @@ function M.delete_world(p, slot)
             game.set_data(p, w.uid .. "/" .. k, nil)
         end
     end)
+    for _, place in game.world_data_keys(M.town_key(game.entity(p).name .. "/" .. w.uid, "")) do -- its towns (town.luau)
+        game.set_world_data(place, nil)
+    end
     for _, k in { "me_world", "me_place" } do
         game.set_data(p, k .. slot, nil)
     end
